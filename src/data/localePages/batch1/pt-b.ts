@@ -5,7 +5,7 @@ export const PT_B: LocalePageConfig[] = [
     path: "/pt/gerador-de-nomes-japoneses",
     enPath: "/japanese-name-generator",
     englishLabel: "Japanese Name Generator",
-    metaTitle: "Gerador de Nomes Japoneses: {n} Nomes e Significados (2026)",
+    metaTitle: "Gerador de Nomes Japoneses: {n} Nomes Japoneses e Significados",
     description:
       "Gerador de nomes japoneses grátis: {n} nomes completos femininos, masculinos e unissex, com kanji e significado em português. Ideal para RPG, histórias, animes e jogos.",
     title: "Gerador de nomes japoneses",

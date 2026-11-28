@@ -649,6 +649,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/1-or-2",
+    emoji: "✌️",
+    label: { en: "1 or 2 Picker" },
+    detail: { en: "Pick 1 or 2 at random, best of 3 or 5" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/flip-a-coin",
     emoji: "🪙",
     label: { en: "Flip a Coin" },
