@@ -1,5 +1,6 @@
 "use client";
 
+import { NEXT_GENERATOR_RESULT_EVENT } from "@/data/nextGenerator";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@/lib/track";
 import { motion, AnimatePresence } from "framer-motion";
@@ -110,6 +111,7 @@ export default function WheelGenerator({ mode = null, title, subtitle, directAns
       saveTopicResult(sessionScope, { topicIds: [picked.id], usedIds: [...usedTopics.current], mode, category: cat, depth: null, count: 1 });
     }
     setSpinning(false);
+    if (picked) window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT));
     track(picked ? "spin_success" : "spin_error", {
       tool_type: "topic_wheel",
       generator_mode: mode ?? "any",
