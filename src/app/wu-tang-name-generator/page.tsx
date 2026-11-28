@@ -8,8 +8,8 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/wu-tang-name-generator";
-const TITLE = "Wu-Tang Name Generator (Wutang Clan Name) — Get Your Wu Name";
-const DESCRIPTION = "Free Wu-Tang (Wutang Clan) name generator: type your name to get your own Wu name — same name, same result — or roll a random one. Download a share card.";
+const TITLE = "Wu Tang Name Generator: Get Your Wu-Tang Clan Name (Free)";
+const DESCRIPTION = "What's your Wu-Tang name? Type your name, get your Wu-Tang Clan style name in one tap, plus a card to share. Same name, same result. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Name Generator — a bold black and gold name card" });
 
@@ -73,7 +73,7 @@ export default function WuTangNameGeneratorPage() {
       heading={["Wu-Tang Name", "Generator"]}
       intro="Type your name and find out what your Wu-Tang name is — the same name always gets the same result. Or roll a random one and download a share card."
       description={DESCRIPTION}
-      updated="2026-10-14"
+      updated="2026-11-29"
       faq={FAQ}
       related={[
         { href: "/character-name-generator", label: "Character name generator" },

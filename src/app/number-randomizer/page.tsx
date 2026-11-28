@@ -69,7 +69,7 @@ export default function NumberRandomizerPage() {
           <SectionTitle>Pick a number 1 or 2</SectionTitle>
           <p>
             The fastest way to settle a two-way choice: option 1 or option 2. Decide beforehand which choice is which, press the button and accept the number. For three
-            choices use 1–3. If you need a yes or no instead, try the <Link prefetch={false} href="/yes-or-no-wheel" className={linkClass}>yes or no wheel</Link>.
+            choices use 1–3. Only choosing between two? The <Link prefetch={false} href="/1-or-2" className={linkClass}>1 or 2 picker</Link> does it in one tap. If you need a yes or no instead, try the <Link prefetch={false} href="/yes-or-no-wheel" className={linkClass}>yes or no wheel</Link>.
           </p>
           <QuickRow>
             <QuickSet tool="numbers" id="1-2">Pick 1 or 2</QuickSet>

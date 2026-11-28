@@ -170,6 +170,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-name-generator", label: "Random Name Generator", emoji: "🧑", blurb: "Names from 24 nationalities", groups: ["names"] },
   { href: "/fantasy-name-generator", label: "Fantasy Name Generator", emoji: "🧝", blurb: "Elf, dwarf, orc and more", groups: ["names"] },
   { href: "/random-country-generator", label: "Random Country Generator", emoji: "🌍", blurb: "A random real country", groups: ["classroom", "party"] },
+  { href: "/1-or-2", label: "1 or 2 Picker", emoji: "✌️", blurb: "Fair 50/50 between two choices", groups: ["party", "classroom"] },
   { href: "/flip-a-coin", label: "Flip a Coin", emoji: "🪙", blurb: "Heads or tails, 1 to 10 coins", groups: ["party", "classroom"] },
   { href: "/toss-a-coin", label: "Toss a Coin", emoji: "🪙", blurb: "Call it, best of 3, cricket toss", groups: ["party", "classroom"] },
   { href: "/heads-or-tails", label: "Heads or Tails", emoji: "🪙", blurb: "Flip, keep score, see your streaks", groups: ["party", "classroom"] },
