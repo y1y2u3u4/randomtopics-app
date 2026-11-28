@@ -1,3 +1,4 @@
+import NextGenerator from "@/components/NextGenerator";
 import PublicAdPlacement from "@/components/PublicAdPlacement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -77,6 +78,7 @@ export default function SpinTheWheelPage() {
           subtitle="Spin the random topic wheel across 16 categories — one click, one topic, endless combinations."
           directAnswer={`Spin the wheel to land on a random topic from ${CATEGORIES.length} categories, from science and technology to food, travel, history, and the weird. Each result is a full prompt with talking points, not just a word, drawn from ${topics.length} curated topics, so you can start a conversation, a debate, a class warm-up, or a writing exercise right away. Free, with no signup.`}
         />
+        <NextGenerator path="/spin-the-wheel" />
         <TryNext path="/spin-the-wheel" />
         <RosterWheel />
 

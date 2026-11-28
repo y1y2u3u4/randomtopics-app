@@ -472,3 +472,6 @@ footer {
 .dm-shake { animation: dm-shake 0.55s ease-in-out 2; transform-origin: 50% 90%; }
 .dm-flip { animation: dm-flip 1.25s cubic-bezier(0.3, 0.7, 0.4, 1); }
 @media (prefers-reduced-motion: reduce) { .dm-shake, .dm-flip { animation: none; } }
+
+/* The post-result "Play another generator" row replaces the static "Play next" cards. */
+main:has([data-next-generator]) [data-play-next] { display: none; }
