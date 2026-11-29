@@ -18,6 +18,7 @@ interface Round {
 }
 
 const source = "es_most_likely_article";
+const stageId = `${source}-stage`;
 const eventParams = { tool_type: "inline_question_generator", content_source: source, locale: "es" };
 const playRule = "Lee cada pregunta y voten todos a la cuenta de tres. Cualquiera puede pasar sin dar explicaciones.";
 const secondaryButton = "inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] disabled:opacity-50";
@@ -41,24 +42,35 @@ export default function SpanishPartyRound({ groups }: SpanishPartyRoundProps) {
     window.addEventListener("rt:party-category", selectCategory);
     return () => window.removeEventListener("rt:party-category", selectCategory);
   }, [groups]);
-  const selectedGroup = groups.find((_, index) => `group_${index}` === activeGroup);
-  const pool = [...new Set(selectedGroup?.items ?? allItems)];
+  const groupById = (id: string) => groups.find((_, index) => `group_${index}` === id);
+  const poolFor = (id: string) => [...new Set(groupById(id)?.items ?? allItems)];
+  const pool = poolFor(activeGroup);
+  const friendSets = groups.flatMap((group, index) => /para amigos$/.test(group.label)
+    ? [{ id: `group_${index}`, strong: /fuertes/i.test(group.label) }] : []);
   const roundItems = round?.items.filter((_, index) => !round.skipped.includes(index)) ?? [];
   const current = round?.items[round.index];
   const completed = !!round && !current;
   const roundId = `es-most-likely-round-${roundItems.map((item) => allItems.indexOf(item)).join("-")}`;
   const roundText = round ? `Quién es más probable · ${round.groupLabel}\n${playRule}\n\n${roundItems.map((item, index) => `${index + 1}. ${item}`).join("\n")}` : "";
 
-  function createRound() {
-    if (!pool.length) return;
-    const params = { ...eventParams, generator_category: activeGroup, requested_count: size };
+  function createRound(groupId = activeGroup, entryPoint = "round_button") {
+    const roundPool = poolFor(groupId);
+    if (!roundPool.length) return;
+    const params = { ...eventParams, generator_category: groupId, requested_count: size, entry_point: entryPoint };
+    setActiveGroup(groupId);
     if (round) track("repeat_generate", params);
     track("generate_start", params);
     setCategoryNotice("");
-    const draw = drawUnseen(pool, used, (item) => item, size);
+    const draw = drawUnseen(roundPool, used, (item) => item, size);
     setUsed(draw.used);
-    setRound({ items: draw.picked, groupId: activeGroup, groupLabel: selectedGroup?.label ?? "Todas las categorías", index: 0, skipped: [] });
+    setRound({ items: draw.picked, groupId, groupLabel: groupById(groupId)?.label ?? "Todas las categorías", index: 0, skipped: [] });
     track("generate_success", { ...params, result_count: draw.picked.length, result_source: "article_collection" });
+  }
+
+  // On a phone the question sits below the filters, so a one-tap start has to bring it into view.
+  function startWithFriends(groupId: string) {
+    createRound(groupId, "friends_quick_start");
+    if (typeof document !== "undefined") requestAnimationFrame(() => document.getElementById(stageId)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   function advance(skip: boolean) {
@@ -84,6 +96,17 @@ export default function SpanishPartyRound({ groups }: SpanishPartyRoundProps) {
       </div>
 
       {categoryNotice && <p role="status" className="mt-4 rounded-xl border border-[var(--neon-cyan)]/30 p-3 text-sm text-[var(--neon-cyan)]">{categoryNotice}</p>}
+      {friendSets.length > 0 && <div className="mt-6 rounded-2xl border border-[var(--neon-cyan)]/30 bg-[rgba(0,229,255,0.06)] p-4 text-center">
+        <h3 className="font-semibold text-[var(--text-primary)]">Preguntas de ¿Quién es más probable? para amigos</h3>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">Un toque y sale la primera pregunta. Al terminar, saquen otra ronda sin repetir.</p>
+        <div className="mt-3 flex flex-col justify-center gap-2 sm:flex-row">
+          {friendSets.map((set) => <button key={set.id} type="button" onClick={() => startWithFriends(set.id)}
+            className={set.strong ? secondaryButton : "btn-generate justify-center"}>
+            <span aria-hidden="true" className="mr-1.5">{set.strong ? "🌶️" : "🍻"}</span>{set.strong ? "Versión fuerte para amigos" : "Jugar con amigos"}
+          </button>)}
+        </div>
+      </div>}
+
       <div className="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
         <label className="min-w-0 text-sm text-[var(--text-secondary)]">
           {round ? "Categoría para la próxima ronda" : "Elige una categoría"}
@@ -107,13 +130,13 @@ export default function SpanishPartyRound({ groups }: SpanishPartyRoundProps) {
       </div>
       <p className="mt-3 text-xs text-[var(--text-muted)]">{pool.length} preguntas disponibles · sin repeticiones hasta recorrer la categoría.</p>
       <div className="mt-4 text-center">
-        <button type="button" data-generate-button onClick={createRound} disabled={!pool.length} className="btn-generate disabled:opacity-50">
+        <button type="button" data-generate-button onClick={() => createRound()} disabled={!pool.length} className="btn-generate disabled:opacity-50">
           <span aria-hidden="true">🎲</span> {round ? "Preparar otra ronda" : "Preparar ronda"}
         </button>
         {round ? <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">Los filtros se aplican al preparar otra ronda. Copia o guarda esta antes de reemplazarla.</p> : null}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-white/10 bg-black/10 px-4 py-6 sm:px-6" aria-live="polite">
+      <div id={stageId} className="mt-6 scroll-mt-24 rounded-2xl border border-white/10 bg-black/10 px-4 py-6 sm:px-6" aria-live="polite">
         {!round ? <p className="py-4 text-center text-sm text-[var(--text-muted)]">Prepara una ronda para ver la primera pregunta. Puedes revisar las {allItems.length} preguntas en la lista de abajo.</p> : <>
           <p className="text-center text-xs font-bold uppercase tracking-wider text-[var(--neon-cyan)]">
             {completed ? "Ronda terminada" : `Pregunta ${round.index + 1} de ${round.items.length}`}
@@ -131,7 +154,12 @@ export default function SpanishPartyRound({ groups }: SpanishPartyRoundProps) {
                 saveTopic={{ id: `inline-${source}-${allItems.indexOf(current)}`, text: current, category: "relationships", modes: ["icebreaker", "conversation"], depth: "light", talkingPoints: [] }}
                 locale="es" toolType="inline_question_generator" contentSource={source} actionSurface="party_round_question" isPostGenerate />
             </div>
-          </> : <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">{round.items.length - round.skipped.length} jugadas · {round.skipped.length} omitidas. Reutiliza la selección o prepara otra ronda.</p>}
+          </> : <>
+            <p className="mt-4 text-center text-sm text-[var(--text-secondary)]">{round.items.length - round.skipped.length} jugadas · {round.skipped.length} omitidas. Reutiliza la selección o prepara otra ronda.</p>
+            <div className="mt-4 text-center">
+              <button type="button" onClick={() => createRound(round.groupId, "round_completed")} className="btn-generate">Otra ronda del mismo grupo</button>
+            </div>
+          </>}
         </>}
       </div>
 
