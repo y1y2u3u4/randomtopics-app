@@ -124,3 +124,31 @@ assert.ok(bridge.action("party_round_collection").saveTopic.talkingPoints.slice(
 bridge.chooseFromArticle("group_999");
 assert.equal(bridge.render().find((node) => node.type === "select").props.value, "group_2");
 console.log("PASS: article category entry preserves active round until explicit preparation and uses the actual chosen corpus.");
+
+// 2026-11-29: friends quick start (GSC "quien es más probable preguntas amigos") and the second draw.
+const friendIds = groups.map((group, index) => (/para amigos$/.test(group.label) ? index : -1)).filter((index) => index >= 0);
+assert.deepEqual(friendIds, [0, 5], "The corpus keeps an everyday and a strong friends set");
+for (const [button, index] of [["Jugar con amigos", 0], ["Versión fuerte para amigos", 5]]) {
+  const friends = harness(groups);
+  friends.click(button);
+  const first = friends.action("party_round_collection").saveTopic.talkingPoints.slice(1);
+  assert.equal(first.length, 5, "One tap deals a playable round");
+  assert.ok(first.every((item) => groups[index].items.includes(item)));
+  assert.ok(friends.action("party_round_question").text);
+  assert.equal(friends.render().find((node) => node.type === "select").props.value, `group_${index}`);
+  assert.equal(friends.events.find((event) => event.name === "generate_success").params.entry_point, "friends_quick_start");
+  for (let i = 0; i < 4; i++) friends.click("Ya jugamos · siguiente");
+  friends.click("Terminar ronda");
+  friends.click("Otra ronda del mismo grupo");
+  const second = friends.action("party_round_collection").saveTopic.talkingPoints.slice(1);
+  assert.ok(second.every((item) => groups[index].items.includes(item) && !first.includes(item)), "Second draw stays with friends, no repeats");
+  assert.equal(friends.events.filter((event) => event.name === "repeat_generate").length, 1);
+  assert.equal(friends.events.filter((event) => event.name === "generate_success").at(-1).params.entry_point, "round_completed");
+}
+assert.equal(harness([{ label: "Sparse", items: ["A"] }]).render().some((node) => node.type === "button" && label(node).includes("amigos")), false);
+console.log("PASS: friends quick start deals a round in one tap and the second draw stays in the friends set.");
+
+// The friends round is read back from Umami, so its two params must survive the Umami prop allow-list.
+const umamiKeys = readFileSync(new URL("../src/lib/track.ts", import.meta.url), "utf8").match(/function umamiProps[\s\S]*?for \(const key of \[([^\]]+)\]/)[1];
+for (const key of ["content_source", "generator_category", "entry_point"]) assert.ok(umamiKeys.includes(`"${key}"`), `Umami drops ${key}`);
+console.log("PASS: friends round params reach Umami.");
