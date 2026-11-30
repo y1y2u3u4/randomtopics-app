@@ -17,7 +17,7 @@ const SOCIAL = generatorSocial({ card: "decision-maker", title: TITLE, descripti
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["decision maker", "choice maker", "random choice maker", "choice maker wheel", "decider machine", "random decider", "random decision maker", "decision maker wheel", "yes or no decision maker", "help me decide", "make a decision for me", "decision wheel", "draw lots"],
+  keywords: ["decision maker", "choice maker", "random choice maker", "choice maker wheel", "decider machine", "random decider", "random decision maker", "decision maker wheel", "yes or no decision maker", "choose between two things", "help me decide", "make a decision for me", "decision wheel", "draw lots"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -34,6 +34,7 @@ const FAQ = [
   { question: "Is the decision really random?", answer: "Yes. Each decision uses your browser's random number generator. Nothing is pre-set, and nobody — including us — can steer the result." },
   { question: "Can I share my wheel or my result?", answer: "Yes. “Copy link to these options” makes a link that opens the same question and options for friends. “Share result card” makes an image of the answer for a group chat or story." },
   { question: "How do I decide between two things?", answer: "Tap Between 2 options below the tool, or type your two options and press Decide. The wheel picks one with a 50/50 chance. Rename the options to your own, for example Pizza and Tacos, and spin again." },
+  { question: "How can I choose between two things fairly?", answer: "To choose between two things with zero bias, tap Decide between 2 below the wheel (or enter your two choices directly) and press Decide for an exact 50/50 pick. If you lean slightly toward one option, tap ×2 or ×3 to weight it." },
   { question: "I can't decide at all. What should I do?", answer: "Add every option you are considering, press Decide, and notice how you feel about the answer. Relief means go with it; disappointment shows what you really wanted. Use Draw lots if you need to work through the whole list in order." },
   { question: "Can I use it for big decisions?", answer: "Use it as a nudge, not a verdict. For big, hard-to-reverse choices, list the options, weight the ones you lean toward, and treat the result as a tie-breaker after you have done the thinking." },
   { question: "Is it free, and are my options saved?", answer: "It is free with no account. Your options and your last six decisions are saved only in this browser so they are there next time; nothing is uploaded." },
@@ -48,7 +49,7 @@ export default function DecisionMakerPage() {
       heading={["Decision", "Maker"]}
       intro="Can't decide? Type your options and let the wheel, a cup of lots or a yes-or-no coin choose — weighted if you like, free and no signup."
       description={DESCRIPTION}
-      updated="2026-11-23"
+      updated="2026-11-30"
       faq={FAQ}
       hero={{ src: "/generators/hero/decide.webp", alt: "A spinning decision wheel, a cup of drawing lots and a tossed coin" }}
       heroHideOnShort
@@ -106,8 +107,11 @@ export default function DecisionMakerPage() {
           <QuickRow>
             <QuickSet tool="decision" id="yesno">Flip yes or no</QuickSet>
           </QuickRow>
-          <SectionTitle>Decide between 2 options</SectionTitle>
-          <p>Two choices, one answer. This loads Stay in or Go out into the wheel and spins it; edit the labels to your own two options and spin again.</p>
+          <SectionTitle>Choose between two things (Decide between 2 options)</SectionTitle>
+          <p>
+            Need to <strong>choose between two things</strong> without overthinking? This loads Stay in or Go out into the wheel for a fair
+            50/50 spin — edit the labels to your own two choices (such as Pizza vs. Tacos or Movie A vs. Movie B) and spin again.
+          </p>
           <QuickRow>
             <QuickSet tool="decision" id="two">Decide between 2</QuickSet>
           </QuickRow>

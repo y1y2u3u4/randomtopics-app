@@ -8,8 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/wu-tang-name-generator";
-const TITLE = "Wu Tang Name Generator: Get Your Wu-Tang Clan Name (Free)";
-const DESCRIPTION = "What's your Wu-Tang name? Type your name, get your Wu-Tang Clan style name in one tap, plus a card to share. Same name, same result. Free, no signup.";
+// Old title (2026-11-29): "Wu Tang Name Generator: Get Your Wu-Tang Clan Name (Free)"
+const TITLE = "Wu Tang Name Generator: Instant Wu-Tang Clan Name (Free)";
+const DESCRIPTION = "Find out your Wu-Tang Clan name in 1 second. Type your name into this free Wu Tang name generator for your fixed Wu alias + share card. No signup.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Name Generator — a bold black and gold name card" });
 
@@ -59,6 +60,10 @@ const FAQ = [
     answer: "Sure. Results are generic word pairs, so they work well as gamertags, Discord and Twitch handles, DJ or rapper stage names, fantasy-team names or party icebreakers. If you plan to use one commercially, do a quick search first to make sure nobody else is already using it.",
   },
   {
+    question: "How does this Wu Tang Clan name generator work?",
+    answer: `Type any name into this Wu Tang name generator and press "Get my Wu name" for an instant, fixed Wu-Tang Clan style alias out of ${COMBOS} combinations, plus a short origin legend. Or hit Random to roll fresh Wu names with no repeats.`,
+  },
+  {
     question: "Can I share my Wu-Tang name?",
     answer: "Yes. Download a ready-made square PNG card for Instagram, TikTok or a group chat, share it straight from your phone, or copy a link — anyone who opens the link sees exactly the same name.",
   },
@@ -71,9 +76,9 @@ export default function WuTangNameGeneratorPage() {
       path={PATH}
       name="Wu-Tang Name Generator"
       heading={["Wu-Tang Name", "Generator"]}
-      intro="Type your name and find out what your Wu-Tang name is — the same name always gets the same result. Or roll a random one and download a share card."
+      intro="Type your name into this free Wu Tang name generator to get your Wu-Tang Clan style name in one tap — same name, same result — or roll a random Wu name and save a share card."
       description={DESCRIPTION}
-      updated="2026-11-29"
+      updated="2026-11-30"
       faq={FAQ}
       related={[
         { href: "/character-name-generator", label: "Character name generator" },
@@ -101,9 +106,9 @@ export default function WuTangNameGeneratorPage() {
             <li><strong>Second word</strong> — a character out of an old martial-arts film or comic: Assassin, Monk, Swordsman, Professor, Mantis.</li>
             <li><strong>Origin line</strong> — a one-line, tongue-in-cheek legend explaining how you earned it.</li>
           </ul>
-          <SectionTitle>Wu-Tang Clan name generator vs. a random Wu name</SectionTitle>
+          <SectionTitle>Wu Tang Clan name generator vs. a random Wu name</SectionTitle>
           <p>
-            Most <strong>Wu-Tang Clan name generator</strong> sites only do one thing: your name in, one name out. This one does that, and
+            Most <strong>Wu Tang Clan name generator</strong> (or <strong>Wu-Tang Clan name generator</strong>) sites only do one thing: your name in, one name out. This one does that, and
             also has a random mode that never repeats a recent result — handy for picking a gamertag or naming a whole crew. Every result
             comes with a downloadable square card and a link that reopens the exact same <strong>Wu name</strong>.
           </p>

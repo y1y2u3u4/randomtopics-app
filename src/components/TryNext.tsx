@@ -66,6 +66,7 @@ export function topicTryNext(slug: string): TryNextTool[] {
 const CATEGORY_FAMILIES: TryNextTool[][] = [
   [
     { href: "/question-of-the-day", label: "Daily", emoji: "☀️" },
+    { href: "/question-of-the-day/christmas", label: "Christmas", emoji: "🎄" },
     { href: "/funny-question-of-the-day", label: "Funny", emoji: "😄" },
     { href: "/question-of-the-day-for-students", label: "For students", emoji: "🎒" },
     { href: "/question-of-the-day-for-work", label: "For work", emoji: "💼" },

@@ -16,7 +16,7 @@ const SOCIAL = generatorSocial({ card: "headcanon-generator", title: TITLE, desc
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["headcanon generator", "headcanons", "random headcanon generator", "oc headcanons", "character headcanon ideas", "found family headcanons"],
+  keywords: ["headcanon generator", "head canon generator", "headcanons", "random headcanon generator", "oc headcanons", "character headcanon ideas", "found family headcanons"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -34,6 +34,7 @@ const FAQ = [
   { question: "How many headcanons are there?", answer: `There are ${HEADCANONS.length} original headcanons in six categories: wholesome, funny, angsty-lite, habits and quirks, found family and modern AU.` },
   { question: "What does angsty-lite mean?", answer: "Soft sad: the emotional, rainy-day side of a character, such as keeping an old letter or hating goodbyes. It stays gentle and never graphic, so it suits all readers." },
   { question: "Can I use them for fanfiction or an OC?", answer: "Yes. They are written for this site and free to use as prompts, character sheet notes or social posts. Edit them to fit your story." },
+  { question: "Is a head canon generator the same as a headcanon generator?", answer: "Yes — 'headcanon' and 'head canon' mean the exact same thing: an unofficial character detail you imagine for a story, OC or fandom. This head canon generator works with any character name (or blank) across six moods." },
   { question: "Do they mention specific shows or books?", answer: "No. They are fandom-neutral, so they fit any character from any series or one you invented." },
 ];
 
@@ -46,7 +47,7 @@ export default function HeadcanonGeneratorPage() {
       heading={["Headcanon", "Generator"]}
       intro={`${HEADCANONS.length} original headcanons for any character — type a name or leave it blank.`}
       description={DESCRIPTION}
-      updated="2026-10-22"
+      updated="2026-11-30"
       faq={FAQ}
       related={[
         { href: "/incorrect-quote-generator", label: "Incorrect quote generator" },
@@ -70,6 +71,12 @@ export default function HeadcanonGeneratorPage() {
             <li><strong>Found family</strong> — how they act with friends, rivals and chosen family.</li>
             <li><strong>Modern AU</strong> — what they would be like with phones, jobs and rent.</li>
           </ul>
+          <SectionTitle>Head canon generator for OCs, ships and fandoms</SectionTitle>
+          <p>
+            Whether you spell it <strong>headcanon generator</strong> or <strong>head canon generator</strong>, the tool works the same way:
+            type a character name (or leave it blank), filter by vibe and roll fresh character details in one tap. Every prompt is written to
+            feel specific rather than generic, so it fits original characters, roleplay profiles and fandom prompts alike.
+          </p>
           <SectionTitle>Using headcanons in your writing</SectionTitle>
           <p>
             Roll five at a time, keep the ones that surprise you and rewrite the rest in your own words. For dialogue to go with them, try the{" "}

@@ -7,8 +7,8 @@ import { CHRISTMAS_CHARADES_WORDS, CHRISTMAS_CHARADES_CATEGORIES } from "@/data/
 
 const PATH = "/charades/christmas";
 const COUNT = CHRISTMAS_CHARADES_WORDS.length;
-const TITLE = `Christmas Charades — ${COUNT} Holiday Words, Movies & Songs to Act Out`;
-const DESCRIPTION = `${COUNT} Christmas charades words in ${CHRISTMAS_CHARADES_CATEGORIES.length} categories: holiday movies, carols, traditions, characters and winter actions, tagged easy to hard. Random word generator with a timer, team scores and printable cards.`;
+const TITLE = `Christmas Charades: ${COUNT} Free Words, Generator & Timer`;
+const DESCRIPTION = `Play Christmas charades free: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes, easy to hard. Random generator, timer, team scores & printable cards.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,8 +30,8 @@ const FAQ = [
     answer: "Pick things with a clear action: decorating the tree, wrapping a present, building a snowman, ice skating or Santa squeezing down a chimney. Holiday movies and carols make great medium and hard rounds because the actor has to split the title into words. Every word here is tagged easy, medium or hard.",
   },
   {
-    question: "Are these Christmas charades OK for kids?",
-    answer: "Yes. Every word is family-safe. Set difficulty to Easy for young children — reindeer, snowball fight, opening presents — and give them 90 or 120 seconds, or switch the timer off.",
+    question: "Are these Christmas charades OK for kids and office parties?",
+    answer: "Yes. Every word is family- and workplace-safe. Set difficulty to Easy for young children — reindeer, snowball fight, opening presents — and give them 90 or 120 seconds, or pick Movies & Carols on Medium and Hard for adult or office Christmas parties.",
   },
   {
     question: "How do you play Christmas charades?",
@@ -42,12 +42,12 @@ const FAQ = [
     answer: "Signal the category first — crank a camera for a film, or mime singing for a carol — then hold up fingers for the number of words. Act the easiest word first; for 'Jingle Bells', shaking a bell is usually enough.",
   },
   {
-    question: "Can I print Christmas charades cards?",
-    answer: "Yes. Choose a category and difficulty, then press Print this deck for a sheet of every matching word. Cut them into cards and draw them from a stocking or a Santa hat.",
+    question: "Can I print Christmas charades cards for free?",
+    answer: "Yes, free with no signup. Choose a category and difficulty, then press Print this deck for a clean sheet of every matching word. Cut them into cards and draw them from a stocking or a Santa hat.",
   },
   {
     question: "What else can we play at a Christmas party?",
-    answer: "Alternate charades rounds with Christmas trivia: the trivia page has a host mode with a timer and a scoreboard for up to eight teams, so the same teams can keep playing.",
+    answer: "Warm up with today's Christmas question of the day, alternate charades rounds with Christmas trivia (timer and scoreboard for up to eight teams), or run quick rounds of Christmas this or that and Christmas would you rather — all linked below.",
   },
 ];
 
@@ -58,15 +58,17 @@ export default function ChristmasCharadesPage() {
       path={PATH}
       name="Christmas Charades"
       heading={["Christmas", "Charades"]}
-      intro={`${COUNT} Christmas charades words: holiday movies, carols, traditions and winter fun. Tap for a random word, start the timer and act it out.`}
+      intro={`Free Christmas charades generator with ${COUNT} holiday words, movies, songs and winter actions. Tap for a random word, start the timer and act it out — no signup.`}
       description={DESCRIPTION}
-      updated="2026-10-22"
+      updated="2026-11-30"
       faq={FAQ}
       related={[
+        { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
         { href: "/trivia-questions/christmas", label: "Christmas trivia" },
+        { href: "/this-or-that/christmas", label: "Christmas this or that" },
+        { href: "/would-you-rather/christmas", label: "Christmas would you rather" },
+        { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/charades", label: "Charades generator (all words)" },
-        { href: "/pictionary-word-generator", label: "Pictionary words" },
-        { href: "/topics/questions-to-ask-at-a-party", label: "Questions to ask at a party" },
       ]}
       afterTool={
         <section id="christmas-charades-list" className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 scroll-mt-24">
@@ -117,9 +119,12 @@ export default function ChristmasCharadesPage() {
             <li>For a printed game, print a deck and draw the cards from a stocking.</li>
           </ul>
           <p>
-            Between rounds, switch to <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> with the same
-            teams, or play the full year-round <Link prefetch={false} href="/charades" className={linkClass}>charades generator</Link> once the holiday deck is
-            used up.
+            Between rounds, start the night with today&apos;s <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>,
+            switch to <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> with the same teams,
+            play rapid-fire <Link prefetch={false} href="/this-or-that/christmas" className={linkClass}>Christmas this or that</Link> or{" "}
+            <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link>, draw gift names with the{" "}
+            <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link>, or open the full year-round{" "}
+            <Link prefetch={false} href="/charades" className={linkClass}>charades generator</Link> once the holiday deck is used up.
           </p>
         </>
       }

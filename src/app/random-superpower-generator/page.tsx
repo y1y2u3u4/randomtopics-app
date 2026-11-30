@@ -8,15 +8,16 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-superpower-generator";
-const TITLE = `Random Superpower Generator — ${POWERS.length} Powers with Weaknesses & Power Levels`;
-const DESCRIPTION = `Free random superpower generator: ${POWERS.length} superpowers, each explained in plain words, with a power level and a random weakness. Filter by elemental, mind, body, cosmic or weird & funny powers. Get 10 per click for characters, stories and games.`;
+// Old title (rollback, 2026-11-30, 71 chars): `Random Superpower Generator — ${POWERS.length} Powers with Weaknesses & Power Levels`
+const TITLE = `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses (Free)`;
+const DESCRIPTION = `Roll from ${POWERS.length} random superpowers with plain explanations, power levels & weaknesses. Filter elemental, mind, body, cosmic or funny. Free, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Superpower Generator — powers, levels and weaknesses" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["random superpower generator", "superpower generator", "superpower generator with weaknesses", "random superpower", "superpower ideas", "superpower wheel", "superhero power generator", "funny superpowers", "superpowers and weaknesses"],
+  keywords: ["random superpower generator", "superpower generator", "random ability generator", "random ability", "superpower generator with weaknesses", "random superpower", "superpower ideas", "superpower wheel", "superhero power generator", "funny superpowers", "superpowers and weaknesses"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -56,6 +57,11 @@ const FAQ = [
       "Yes. The Weird & funny category has 20 small, oddly specific powers, like always finding a parking space, perfect toast or being a cat magnet. They work well for party games, icebreakers and comedy characters.",
   },
   {
+    question: "Can I use this as a random ability generator for fantasy or RPG characters?",
+    answer:
+      "Yes. As a random ability generator, this tool works beyond comic-book superheroes — filter by elemental, mind, body, cosmic or weird abilities and pair any roll with a weakness for tabletop RPGs, anime OCs or fantasy magic systems.",
+  },
+  {
     question: "Can I use this for writing prompts or games?",
     answer:
       "Yes. Writers use it to build heroes and villains, teachers use it for creative writing, and friends use it for \"would you rather\" rounds: generate two powers each and argue who wins. You can copy one result or the whole list.",
@@ -71,7 +77,7 @@ export default function RandomSuperpowerGeneratorPage() {
       heading={["Random Superpower", "Generator"]}
       intro={`A superpower generator that gives you a random superpower from ${POWERS.length}, each with what it does, a power level and a weakness. Filter by category, then generate 10 at a time — free, no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-11-30"
       faq={FAQ}
       inShort={
         <>
@@ -102,6 +108,12 @@ export default function RandomSuperpowerGeneratorPage() {
             <li><strong>Cosmic</strong> — teleportation, time, gravity, portals and reality itself.</li>
             <li><strong>Weird &amp; funny</strong> — tiny, oddly specific powers like perfect toast and parking luck.</li>
           </ul>
+          <SectionTitle>Use it as a random ability generator for OCs &amp; RPGs</SectionTitle>
+          <p>
+            Looking for a <strong>random ability generator</strong> for an original character, tabletop campaign or anime-style magic system?
+            Every power here describes what the ability actually does and how far it reaches (street, city or world level), so you can drop a
+            rolled ability straight into a character sheet — with or without a balancing weakness.
+          </p>
           <SectionTitle>Ways to play with it</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Make a hero:</strong> roll one city-level power with a weakness, then give them a name with the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link>.</li>

@@ -856,6 +856,52 @@ export const ES_ARTICLE_EXTRAS: Record<string, ArticleExtras> = {
       { href: "/es/this-or-that", label: "Esto o aquello", emoji: "🎯" },
     ],
   },
+
+  // ---------------------------------------------------------------------------
+  "this-or-that-questions": {
+    blocks: [
+      {
+        id: "si-o-no-sin-debatir-preguntas",
+        heading: "Sí o no sin debatir: preguntas rápidas para jugar",
+        intro:
+          "Si buscas preguntas de sí o no sin debatir (también buscado como «si o no sin debatir preguntas»), las reglas son las mismas que en Esto o Aquello rápido: respondes «sí» o «no» en menos de tres segundos, sin justificarte ni discutir. Ideales para amigos, parejas, viajes o retos cortos.",
+        items: [
+          "¿Responderías a un mensaje de tu ex a las tres de la mañana?",
+          "¿Volverías a vivir tu adolescencia exactamente igual?",
+          "¿Comerías piña en la pizza sin quejarte?",
+          "¿Perdonarías a un amigo que se olvidó de tu cumpleaños?",
+          "¿Te irías de viaje hoy mismo con solo dos horas de aviso?",
+          "¿Dejarías el celular apagado todo un fin de semana?",
+          "¿Te mudarías a otro país si te ofrecieran tu trabajo ideal?",
+          "¿Prefieres saber siempre la verdad aunque duela?",
+          "¿Guardarías un secreto incómodo solo por lealtad?",
+          "¿Saldrías con alguien que no soporta a tu mejor amigo?",
+          "¿Aprenderías a volar aunque tuvieras vértigo?",
+          "¿Cantarías karaoke frente a desconocidos por un premio?",
+        ],
+        outro:
+          "¿Quieren seguir con decisiones rápidas de dos opciones? Abran el [generador de Esto o Aquello](/es/this-or-that) o giren la [ruleta de sí o no](/es/ruleta-si-o-no).",
+      },
+    ],
+    faq: [
+      {
+        question: "¿Cómo se juega a sí o no sin debatir con preguntas rápidas?",
+        answer:
+          "Una persona lee las preguntas de sí o no sin debatir una tras otra y quien responde solo puede decir «sí» o «no» en menos de tres segundos, sin explicar por qué ni discutir la respuesta. Si duda o intenta justificarse, pasa el turno.",
+      },
+      {
+        question: "¿En qué se parecen sí o no sin debatir preguntas y Esto o Aquello?",
+        answer:
+          "Ambos son juegos de respuesta instantánea de dos opciones para romper el hielo. En Esto o Aquello eliges entre dos alternativas (playa o montaña) y en sí o no sin debatir respondes solo sí o no sin pausas ni debate.",
+      },
+    ],
+    tryNext: [
+      { href: "/es/this-or-that", label: "Generador de Esto o Aquello", emoji: "⚖️" },
+      { href: "/es/ruleta-si-o-no", label: "Ruleta de sí o no", emoji: "✅" },
+      { href: "/es/would-you-rather", label: "¿Qué preferirías?", emoji: "🤔" },
+      { href: "/es/conversation", label: "Temas de conversación", emoji: "💬" },
+    ],
+  },
 };
 
 // ---------------------------------------------------------------------------

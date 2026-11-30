@@ -13,6 +13,13 @@ const PARTY_GAMES = [
   { href: "/21-questions", emoji: "🔍", label: "21 Questions", detail: "Friends, couples, kids + guessing" },
 ];
 
+const CHRISTMAS_PICKS = [
+  { href: "/charades/christmas", emoji: "🎅", label: "Christmas Charades", detail: "272 holiday words, movies, songs & timer" },
+  { href: "/question-of-the-day/christmas", emoji: "🎄", label: "Christmas Question of the Day", detail: "40 December QOTD prompts for class, family & work" },
+  { href: "/trivia-questions/christmas", emoji: "❓", label: "Christmas Trivia", detail: "Holiday Q&As with timer & team scoreboard" },
+  { href: "/secret-santa-generator", emoji: "🎁", label: "Secret Santa Generator", detail: "Name draw with exclusions & private links" },
+];
+
 export const metadata: Metadata = withSocial({
   title: "Browse Topics by Category | Random Topic Generator",
   description:
@@ -67,6 +74,17 @@ export default function CategoriesPage() {
                 <p className="text-sm text-[var(--text-muted)]">
                   {cat.description}
                 </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10" data-categories-christmas>
+          <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-display)" }}>🎄 December &amp; Christmas games</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {CHRISTMAS_PICKS.map((g) => (
+              <Link prefetch={false} key={g.href} href={g.href} className="glass-card p-4 border-[var(--neon-pink)]/20 hover:border-[var(--neon-cyan)]/40 transition-all">
+                <span className="font-semibold">{g.emoji} {g.label}</span>
+                <span className="block text-sm text-[var(--text-muted)] mt-1">{g.detail}</span>
               </Link>
             ))}
           </div>

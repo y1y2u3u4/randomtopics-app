@@ -66,8 +66,10 @@ export default function ChristmasTriviaPage() {
       faq={FAQ}
       related={[
         { href: "/charades/christmas", label: "Christmas charades" },
+        { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
+        { href: "/this-or-that/christmas", label: "Christmas this or that" },
+        { href: "/would-you-rather/christmas", label: "Christmas would you rather" },
         { href: "/trivia-questions", label: "All trivia questions" },
-        { href: "/trivia-questions/halloween", label: "Halloween trivia" },
         { href: "/random-movie-generator", label: "Random movie generator" },
       ]}
       afterTool={
@@ -106,8 +108,9 @@ export default function ChristmasTriviaPage() {
           <SectionTitle>Tips for a festive trivia round</SectionTitle>
           <p>
             Set the timer to 20 seconds for the easy round and 40 for the hard one, and play the easy questions with kids on one team and adults on
-            another. Award a bonus point for the best ugly sweater, and let the team in last place choose the next round&apos;s difficulty. Between
-            rounds, act out movies and carols with <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>, or switch to the
+            another. Award a bonus point for the best ugly sweater, and let the team in last place choose the next round&apos;s difficulty. Warm up
+            with today&apos;s <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>, act out movies and carols with{" "}
+            <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>, or switch to the
             year-round <Link prefetch={false} href="/trivia-questions" className={linkClass}>trivia questions</Link> in ten categories.
           </p>
           <p>
