@@ -66,10 +66,12 @@ export default function SecretSantaGeneratorPage() {
         </>
       }
       related={[
+        { href: "/charades/christmas", label: "Christmas charades" },
+        { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
+        { href: "/trivia-questions/christmas", label: "Christmas trivia" },
         { href: "/random-name-picker", label: "Random name picker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/random-team-generator", label: "Random team generator" },
-        { href: "/question-of-the-day", label: "Question of the day" },
       ]}
       content={
         <>
@@ -89,7 +91,7 @@ export default function SecretSantaGeneratorPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Theme it:</strong> &quot;something handmade&quot;, &quot;a book you love&quot; or &quot;under $10 and funny&quot;.</li>
             <li><strong>Wish lists:</strong> ask everyone to post three ideas in the group chat before the draw.</li>
-            <li><strong>Party games:</strong> break the ice at the exchange with a <Link prefetch={false} href="/question-of-the-day" className={linkClass}>question of the day</Link>, or pick who opens first with the <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link>.</li>
+            <li><strong>Party games:</strong> break the ice at the exchange with a <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>, play a round of <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>, or pick who opens first with the <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link>.</li>
           </ul>
         </>
       }

@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-word-generator";
 // Old title (rollback, 2026-11-06): "Random Word Generator — Nouns, Verbs & Adjectives by Difficulty"
-const TITLE = `Random Word Generator: Words at Random, ${WORDS.en.length}+ Nouns, Verbs & Adjectives`;
-const DESCRIPTION = `Get words at random in one click: ${WORDS.en.length}+ hand-picked English words. Filter by noun, verb or adjective, difficulty, length and first letter, or get only drawable words for Pictionary and charades. Up to 50 random words at once, no repeats, one-click copy. Free, no sign-up.`;
+// Old title (rollback, 2026-11-30, 71 chars): `Random Word Generator: Words at Random, ${WORDS.en.length}+ Nouns, Verbs & Adjectives`
+const TITLE = `Random Word Generator: ${WORDS.en.length}+ Free Words (Nouns, Verbs)`;
+const DESCRIPTION = `Generate 1–50 random words instantly from ${WORDS.en.length}+ English words. Filter by noun, verb, adjective, letter, length or drawable words. Free, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-word-generator", title: TITLE, description: DESCRIPTION, alt: "Random Word Generator — dictionary with word cards" });
 
@@ -47,6 +48,11 @@ const FAQ = [
       "Yes — every word is a common English word in standard American spelling, chosen by hand rather than pulled from a dictionary dump. That means no obscure archaic terms, no proper nouns and nothing unsuitable for a classroom.",
   },
   {
+    question: "Can I generate multiple random words at once without repeats?",
+    answer:
+      "Yes. Pick 1 to 50 random words per click and copy the full list in one tap. Words never repeat until you have gone through every matching word in the pool.",
+  },
+  {
     question: "How can I use random words for writing?",
     answer:
       "Generate three random words and write a story, poem or paragraph that uses all three. Hard adjectives make great vocabulary warm-ups, and a random verb is a quick way to break writer's block.",
@@ -60,9 +66,9 @@ export default function RandomWordGeneratorPage() {
       path={PATH}
       name="Random Word Generator"
       heading={["Random Word", "Generator"]}
-      intro={`Words at random, one click: ${WORDS.en.length}+ hand-picked English words, up to 50 at a time. Filter by part of speech, difficulty, length or first letter — or only words you can draw or act out. Free, no sign-up.`}
+      intro={`Generate 1 to 50 random words in one click from ${WORDS.en.length}+ hand-picked English words. Filter by noun, verb, adjective, difficulty, length, first letter or drawable words — free, no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-10-10"
+      updated="2026-11-30"
       faq={FAQ}
       related={[
         { href: "/random-drawing-generator", label: "Random drawing generator" },
@@ -87,7 +93,7 @@ export default function RandomWordGeneratorPage() {
             <li>Press <strong>Generate</strong>. Words are drawn at random and do not repeat until you have seen every match.</li>
             <li>Copy the list, share the link, or press Generate again for a fresh set.</li>
           </ol>
-          <SectionTitle>Filters</SectionTitle>
+          <SectionTitle>Filter random words by type, letter or difficulty</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Part of speech</strong> — nouns, verbs, adjectives, adverbs, or any mix.</li>
             <li><strong>Difficulty</strong> — easy words kids know, everyday words, or advanced vocabulary like &quot;ephemeral&quot;.</li>

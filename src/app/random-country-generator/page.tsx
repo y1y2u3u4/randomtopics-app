@@ -8,9 +8,10 @@ import { COUNTRIES, CONTINENTS } from "@/data/geo/countries";
 
 const PATH = "/random-country-generator";
 // Old title (rollback, 2026-11-06): "Random Country Generator — Pick a Country with Flag & Capital"
-const TITLE = "Random Country Generator: Pick a Random Country from All 195 (Flag & Capital)";
+// Old title (rollback, 2026-11-30, 77 chars): "Random Country Generator: Pick a Random Country from All 195 (Flag & Capital)"
+const TITLE = "Random Country Generator: All 195 Countries & Flags (Free)";
 const DESCRIPTION =
-  "Get a random country in one click from all 195 countries of the world, with its flag, capital, continent and population band. Filter by continent or size, draw up to 20 at once, no repeats. Full country list below. Free, no sign-up.";
+  "Pick a random country in one click from all 195 countries with flag, capital & continent. Filter by region or size, draw up to 20, no repeats. Free.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator — world flags" });
 
@@ -48,6 +49,10 @@ const FAQ = [
     answer: "Not until every country in your current filter has been shown, which is like drawing names from a hat. Change the filters or reload the page to start the pool again.",
   },
   {
+    question: "Can I draw multiple random countries at once?",
+    answer: "Yes. Choose 1, 5, 10 or 20 countries per click, combine continent and population filters, and copy the whole list or share a link with one tap.",
+  },
+  {
     question: "What can I use it for?",
     answer: "Choosing a destination for a holiday daydream, geography quizzes and classroom 'country of the day' routines, picking a country for a research project, or deciding which cuisine to cook this weekend.",
   },
@@ -60,9 +65,9 @@ export default function RandomCountryGeneratorPage() {
       path={PATH}
       name="Random Country Generator"
       heading={["Random Country", "Generator"]}
-      intro="Get a random country from all 195 in one click, with its flag, capital and continent. Filter by continent or population and draw several at once. Free, no sign-up."
+      intro="Pick a random country from all 195 in one click — with its flag, capital, continent and population band. Filter by region or size, draw up to 20 at once. Free, no sign-up."
       description={DESCRIPTION}
-      updated="2026-10-28"
+      updated="2026-11-30"
       faq={FAQ}
       inShort="Press Generate to get a random real country with its flag, capital and continent. Choose a continent or a population band to narrow the draw, ask for 1, 5, 10 or 20 at once, and copy the list or share a link. The pool covers all 193 UN member states plus Vatican City and Palestine."
       related={[
@@ -74,7 +79,7 @@ export default function RandomCountryGeneratorPage() {
       ]}
       content={
         <>
-          <SectionTitle>What you get with every country</SectionTitle>
+          <SectionTitle>Random country picker by continent, flag &amp; capital</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Flag</strong> — shown as an emoji, so it works on phones and projectors without loading images.</li>
             <li><strong>Capital</strong> — handy for quick quizzes (&lsquo;Can you name the capital before you press again?&rsquo;).</li>

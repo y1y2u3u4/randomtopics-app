@@ -131,6 +131,23 @@ export default function QuestionOfTheDayPage() {
         </p>
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8">
+          <div className="glass-card p-5 sm:p-6 mb-4 border-[var(--neon-pink)]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">🎄 December seasonal set</p>
+              <h2 className="mt-1 text-lg font-bold text-[var(--text-primary)]">Christmas Question of the Day</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                40 holiday QOTD ideas for kids, classrooms, families and work — ready for a 25-day countdown or a holiday party warm-up.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
+                🎄 Open Christmas QOTD →
+              </Link>
+              <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                🎅 Christmas Charades
+              </Link>
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Link prefetch={false} href="/question-of-the-day-for-students" className="glass-card p-6 border-[var(--neon-cyan)]/20 hover:border-[var(--neon-cyan)]/40 transition-colors">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-cyan)]">For classrooms</p>

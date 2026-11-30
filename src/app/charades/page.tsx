@@ -322,6 +322,29 @@ export default function CharadesPage() {
         </div>
         <TryNext path="/charades" />
 
+        {/* December seasonal spotlight: route holiday traffic straight into the Christmas charades & QOTD pages */}
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-4">
+          <div className="glass-card p-5 border-[var(--neon-pink)]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">🎄 December holiday deck</p>
+              <p className="text-sm font-semibold text-[var(--text-primary)] mt-1">
+                Hosting a holiday party or class countdown?
+              </p>
+              <p className="text-xs text-[var(--text-muted)] mt-1">
+                Play 272 dedicated holiday words, movies and carols, or kick off the night with today&apos;s Christmas QOTD.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
+                🎅 Christmas Charades →
+              </Link>
+              <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                🎄 Christmas QOTD
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <PublicAdPlacement path="/charades" placement="result" />
 
         {/* Why this one */}

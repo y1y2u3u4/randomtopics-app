@@ -13,9 +13,10 @@ import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Temas de Conversación: 320 Temas para Hablar en Persona o por Chat (2026)" },
+  // Old title (rollback, 2026-11-30, 73 chars): "Temas de Conversación: 320 Temas para Hablar en Persona o por Chat (2026)"
+  title: { absolute: "Temas de Conversación: 320 Temas para Hablar (Gratis)" },
   description:
-    "Temas de conversación para hablar con amigos, con una chica o un chico, en una primera cita o por WhatsApp: 320 ideas en español y 12 preguntas con repreguntas. Gratis y sin registro.",
+    "320 temas de conversación gratis para amigos, citas, pareja o WhatsApp. Generador al azar en español + 12 preguntas con repreguntas. Sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación: 320 Temas para Hablar en Persona o por Chat (2026)",
+    title: "Temas de Conversación: 320 Temas para Hablar (Gratis)",
     description:
-      "12 preguntas listas para conversar con repreguntas y un generador de 320 temas en español. Copia, guarda o comparte sin registro.",
+      "320 temas de conversación gratis en español y 12 preguntas con repreguntas para amigos, citas o WhatsApp. Copia, guarda o comparte sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -75,6 +76,11 @@ const FAQ_ITEMS = [
     question: "¿Cuántos iniciadores de conversación tiene este generador?",
     answer:
       "La colección incluye 320 temas de conversación en español en 16 categorías. El generador muestra cuántos temas quedan disponibles con tus filtros, desactiva las profundidades vacías y evita repetir hasta agotar la selección. Si pides más resultados de los disponibles, muestra únicamente los que existen.",
+  },
+  {
+    question: "¿Cuáles son los mejores temas de conversación para hablar de todo un poco?",
+    answer:
+      "Los mejores temas de conversación combinan algo fácil de responder con espacio para contar una historia: viajes pendientes, anécdotas de la infancia, comida favorita, series o dilemas divertidos. Arriba tienes un generador gratuito con 320 temas de conversación filtrables por categoría y profundidad.",
   },
   {
     question: "¿Puedo usarlos para practicar idiomas o clases de español como lengua extranjera?",
@@ -152,7 +158,7 @@ export default function ConversationPageEs() {
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
           <div className="glass-card p-8 sm:p-10">
             <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
-              ¿Qué Son los Iniciadores de Conversación?
+              Temas de Conversación Interesantes: Cómo Empezar sin Silencios
             </h2>
             <div className="space-y-4 text-[var(--text-secondary)] text-sm leading-relaxed">
               <p>
@@ -269,6 +275,11 @@ export default function ConversationPageEs() {
                 Nuestra base de datos incluye más de 300 temas de conversación seleccionados a mano en más de 15
                 categorías. El contador muestra cuántos coinciden con tus filtros. Las profundidades sin temas
                 están desactivadas y los resultados no se repiten hasta agotar la selección disponible.
+              </p>
+
+              <h4 className="text-base font-semibold text-[var(--text-primary)] pt-2">¿Cuáles son los mejores temas de conversación para hablar de todo un poco?</h4>
+              <p>
+                Los mejores temas de conversación combinan algo fácil de responder con espacio para contar una historia: viajes pendientes, anécdotas de la infancia, comida favorita, series o dilemas divertidos. Arriba tienes un generador gratuito con 320 temas de conversación filtrables por categoría y profundidad.
               </p>
 
               <h4 className="text-base font-semibold text-[var(--text-primary)] pt-2">¿Puedo usarlos para practicar idiomas o clases de español como lengua extranjera?</h4>

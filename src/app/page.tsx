@@ -24,6 +24,36 @@ export default function Home() {
         <LazyPracticeDemo />
         <HomeQotdEntry />
 
+        {/* December seasonal hub: prominent direct entries to the two rising Christmas pages */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8" aria-labelledby="december-christmas-picks">
+          <div className="flex items-baseline justify-between gap-2 mb-3">
+            <h2 id="december-christmas-picks" className="text-sm font-bold text-[var(--text-primary)]">
+              🎄 December &amp; Christmas picks
+            </h2>
+            <span className="text-xs text-[var(--text-muted)]">Ready for parties, class &amp; work</span>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { emoji: "🎅", label: "Christmas Charades", detail: "272 holiday words, movies & timer", href: "/charades/christmas" },
+              { emoji: "🎄", label: "Christmas Question of the Day", detail: "40 December QOTD prompts", href: "/question-of-the-day/christmas" },
+              { emoji: "❓", label: "Christmas Trivia", detail: "Holiday Q&As + team scoreboard", href: "/trivia-questions/christmas" },
+              { emoji: "🎁", label: "Secret Santa Generator", detail: "Exclusions + private reveal links", href: "/secret-santa-generator" },
+            ].map((tool) => (
+              <Link prefetch={false}
+                key={tool.href}
+                href={tool.href}
+                className="glass-card p-4 border-[var(--neon-pink)]/20 hover:border-[var(--neon-cyan)]/40 transition-all group"
+              >
+                <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
+                <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
+                  {tool.label}
+                </p>
+                <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* High-intent handoff: helps the dedicated subject page own its query
             instead of forcing Google to route "random subject generator" to /. */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
