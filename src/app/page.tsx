@@ -54,9 +54,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* High-intent handoff: helps the dedicated subject page own its query
-            instead of forcing Google to route "random subject generator" to /. */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+        {/* High-intent handoffs: help dedicated subject and research pages own their
+            queries instead of forcing Google/Bing to route them to /. */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8 space-y-3">
           <div className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-[var(--neon-cyan)]/20">
             <div>
               <p className="text-sm font-bold text-[var(--text-primary)]">Need a school subject instead of a topic?</p>
@@ -71,6 +71,20 @@ export default function Home() {
               Random Subject Generator →
             </Link>
           </div>
+          <div className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-[var(--neon-cyan)]/20">
+            <div>
+              <p className="text-sm font-bold text-[var(--text-primary)]">Looking for a research paper or project topic?</p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                Generate a focused research question with a scope note across 96 topics by field and difficulty.
+              </p>
+            </div>
+            <Link prefetch={false}
+              href="/research-topic-generator"
+              className="text-sm font-semibold text-[var(--neon-cyan)] whitespace-nowrap hover:underline"
+            >
+              Random Research Topic Generator →
+            </Link>
+          </div>
         </section>
 
         {/* Search intent handoff: each tool has its own filters and result shape,
@@ -82,7 +96,7 @@ export default function Home() {
               { heading: "Writing & speaking", tools: [
                 { emoji: "✍️", label: "Writing Topic Generator", detail: "Essay, journal, fiction", href: "/writing-topic-generator" },
                 { emoji: "🎤", label: "Speech Practice", detail: "Topics + a practice timer", href: "/speech" },
-                { emoji: "🔎", label: "Random Research Topics", detail: "Topics to research + a question", href: "/research-topic-generator" },
+                { emoji: "🔎", label: "Random Research Topic Generator", detail: "96 research questions + scope notes", href: "/research-topic-generator" },
                 { emoji: "📊", label: "Present It", detail: "Audience + slide angle", href: "/presentation-topic-generator" },
                 { emoji: "⏱️", label: "1-Minute Speech Topics", detail: "Quick topics + 60s timer", href: "/1-minute-speech-topics" },
               ] },
@@ -488,9 +502,9 @@ export default function Home() {
                 topic includes multiple talking points to help you explore the subject in depth.
               </p>
               <p>
-                Looking for interesting topics to research for a paper or project? The{" "}
-                <Link prefetch={false} href="/research-topic-generator" className="text-[var(--neon-cyan)] underline underline-offset-2">research topic generator</Link>{" "}
-                gives you a ready research question with a scope note, by field and difficulty.
+                Looking for interesting topics to research for a paper or project? Use the{" "}
+                <Link prefetch={false} href="/research-topic-generator" className="text-[var(--neon-cyan)] underline underline-offset-2">random research topic generator</Link>{" "}
+                to get a ready research question with a scope note, by field and difficulty.
               </p>
 
               <h3

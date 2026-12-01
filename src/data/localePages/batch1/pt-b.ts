@@ -5,9 +5,11 @@ export const PT_B: LocalePageConfig[] = [
     path: "/pt/gerador-de-nomes-japoneses",
     enPath: "/japanese-name-generator",
     englishLabel: "Japanese Name Generator",
-    metaTitle: "Gerador de Nomes Japoneses: {n} Nomes Japoneses e Significados",
+    // Old metaTitle (rollback, 2026-12-01, 61 chars): "Gerador de Nomes Japoneses: {n} Nomes Japoneses e Significados"
+    // Old description (rollback, 2026-12-01, 167 chars): "Gerador de nomes japoneses grátis: {n} nomes completos femininos, masculinos e unissex, com kanji e significado em português. Ideal para RPG, histórias, animes e jogos."
+    metaTitle: "Gerador de Nomes Japoneses Grátis: {n} Nomes e Significados",
     description:
-      "Gerador de nomes japoneses grátis: {n} nomes completos femininos, masculinos e unissex, com kanji e significado em português. Ideal para RPG, histórias, animes e jogos.",
+      "Gerador de nomes japoneses grátis: {n} nomes femininos, masculinos e unissex com kanji e significado em português. Para RPG, animes e jogos. Sem cadastro.",
     title: "Gerador de nomes japoneses",
     lead: "Sorteie um nome japonês completo, com nome, sobrenome e o significado em português. Serve para criar personagens de RPG, escrever histórias, escolher um nick ou só descobrir como se diz “flor de cerejeira” em japonês.",
     buttonLabel: "Gerar nome japonês",
