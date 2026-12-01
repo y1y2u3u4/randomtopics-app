@@ -48,6 +48,7 @@
 - [APA Citation Generator](https://randomtopics.app/apa-citation-generator): APA 7th edition references and in-text citations from a DOI, ISBN or URL; paste many sources at once to build a full APA reference page (sorted in APA order, 2020a/2020b suffixes, bold centered "References" heading, double spacing, hanging indent) and copy it or download it for Word.
 - [Random Movie Generator](https://randomtopics.app/random-movie-generator): picks a movie by genre, decade, rating band, runtime and streaming originals, with three similar-movie recommendations and a shareable result link. "Where to watch" links to a live search because streaming availability changes.
 - [Wu-Tang Name Generator](https://randomtopics.app/wu-tang-name-generator): an unofficial fan tool — type your name to get a fixed Wu-Tang-style name (the same name always gives the same result), or roll a random one, and download a share card.
+- [Adopt Me Font Generator](https://randomtopics.app/adopt-me-font-generator): an unofficial fan tool — type a pet name, username or bio and copy it in 17 preppy, bubble and cute Unicode font styles with optional frames (ʚ ɞ, ₊˚⊹♡), or download Adopt Me style bubble letters as a transparent PNG. Free, no sign-up, runs in the browser.
 
 ## Citation generators
 

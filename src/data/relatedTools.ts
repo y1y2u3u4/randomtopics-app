@@ -144,6 +144,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/trivia-questions/christmas", label: "Christmas Trivia", emoji: "🎄", blurb: "Holiday Q&As with a timer", groups: ["party", "classroom"] },
   { href: "/charades/christmas", label: "Christmas Charades", emoji: "🎅", blurb: "Holiday words to act out", groups: ["party", "classroom"] },
   { href: "/wu-tang-name-generator", label: "Wu-Tang Name Generator", emoji: "🥋", blurb: "Your Wu-Tang name", groups: ["names", "party"] },
+  { href: "/adopt-me-font-generator", label: "Adopt Me Font Generator", emoji: "🐾", blurb: "Preppy & bubble fonts to copy", groups: ["names", "party"] },
   { href: "/apa-citation-generator", label: "APA Citation Generator", emoji: "📝", blurb: "APA 7 reference page", groups: ["citation"] },
   { href: "/asa-citation-generator", label: "ASA Citation Generator", emoji: "📑", blurb: "ASA 7th from a DOI", groups: ["citation"] },
   { href: "/acs-citation-generator", label: "ACS Citation Generator", emoji: "🧪", blurb: "Numbered ACS references", groups: ["citation"] },

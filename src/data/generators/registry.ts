@@ -570,6 +570,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/adopt-me-font-generator",
+    emoji: "🐾",
+    label: { en: "Adopt Me Font Generator" },
+    detail: { en: "Preppy & bubble fonts to copy" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/decision-maker",
     emoji: "🧭",
     label: { en: "Decision Maker" },
