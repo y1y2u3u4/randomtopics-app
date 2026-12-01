@@ -48,7 +48,7 @@ const POPULAR_TOOLS = [
   { emoji: "⚖️", title: "Dilemas Éticos", detail: "60 preguntas morales", href: "/es/topics/ethical-dilemma-questions" },
   { emoji: "💬", title: "Conversaciones", detail: "Temas para hablar", href: "/es/conversation" },
   { emoji: "📊", title: "Temas para Exponer", detail: "Área + nivel + enfoque", href: "/es/generador-de-temas-para-exponer" },
-  { emoji: "🔎", title: "Temas para Investigar", detail: "Pregunta + alcance", href: "/es/generador-de-temas-para-investigar" },
+  { emoji: "🔎", title: "Temas Aleatorios para Investigar", detail: "Pregunta + alcance por nivel", href: "/es/generador-de-temas-para-investigar" },
   { emoji: "🧠", title: "Temas para Estudiar", detail: "Materia + dificultad", href: "/es/generador-de-temas-para-estudiar" },
 ];
 
@@ -87,6 +87,25 @@ export default function HomeEs() {
           subtitle="Genera temas al azar para conversar, escribir, debatir, practicar discursos o romper el hielo — más de 500 ideas, gratis y sin registro."
         />
         <TryNext path="/es" tools={ES_TRY_NEXT} locale="es" />
+
+        {/* High-intent handoff: helps /es/generador-de-temas-para-investigar own
+            "temas aleatorios para investigar" instead of routing to /es. */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+          <div className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-[var(--neon-cyan)]/20">
+            <div>
+              <p className="text-sm font-bold text-[var(--text-primary)]">¿Buscas temas aleatorios para investigar en un trabajo o proyecto?</p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                Elige área y nivel (secundaria, bachillerato o universidad) para recibir una pregunta investigable con alcance inicial.
+              </p>
+            </div>
+            <Link prefetch={false}
+              href="/es/generador-de-temas-para-investigar"
+              className="text-sm font-semibold text-[var(--neon-cyan)] whitespace-nowrap hover:underline"
+            >
+              Temas aleatorios para investigar →
+            </Link>
+          </div>
+        </section>
 
         {/* Social proof / stats bar */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
@@ -307,6 +326,11 @@ export default function HomeEs() {
                 reunión, un generador de temas al azar ahorra tiempo y elimina el esfuerzo mental de tener que
                 improvisar ideas desde cero. Cada tema incluye varios puntos de conversación para ayudarte a
                 explorar el asunto en profundidad.
+              </p>
+              <p>
+                ¿Necesitas ideas concretas para un proyecto escolar, monografía o feria de ciencias? Usa nuestro generador de{" "}
+                <Link prefetch={false} href="/es/generador-de-temas-para-investigar" className="text-[var(--neon-cyan)] underline underline-offset-2">temas aleatorios para investigar</Link>{" "}
+                y obtén una pregunta investigable con alcance inicial según tu área y nivel.
               </p>
 
               <h3 className="text-lg font-semibold text-[var(--text-primary)] pt-4" style={{ fontFamily: "var(--font-display)" }}>
