@@ -52,7 +52,7 @@ function drawLogo(canvas: HTMLCanvasElement, raw: string, style: LogoStyle, bg: 
   const font = `700 ${size}px ${family}`;
   ctx.font = font;
   const spacing = size * 0.02;
-  const outerW = size * 0.2;
+  const outerW = size * 0.17;
   const innerW = size * 0.1;
   const pad = outerW + 70;
   const lineH = size * 1.08;
@@ -212,6 +212,17 @@ export default function AdoptMeFontGenerator() {
       setCopied(id);
       setTimeout(() => setCopied((c) => (c === id ? "" : c)), 1500);
       track("copy_result", { tool_type: TOOL, locale: "en", result_type: id });
+      return;
+    }
+    // Clipboard blocked (in-app browsers): select the text so a long-press / Cmd+C copies it.
+    const node = document.querySelector(`[data-font-output="${id}"]`);
+    const selection = window.getSelection();
+    if (node && selection) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      setCopied(`select:${id}`);
     }
   };
 
@@ -310,11 +321,11 @@ export default function AdoptMeFontGenerator() {
                 className="w-full flex items-center gap-3 text-left rounded-xl border border-white/10 bg-white/[0.03] hover:border-[var(--neon-pink)]/60 px-4 py-3 transition-colors"
               >
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider text-[var(--text-muted)]">{style.label}</span>
-                  <span className="block text-xl text-[var(--text-primary)] break-words">{output}</span>
+                  <span className="block text-[11px] tracking-wide text-[var(--text-muted)]">{style.label}</span>
+                  <span data-font-output={style.id} className="block text-xl text-[var(--text-primary)] break-words">{output}</span>
                 </span>
                 <span className={`shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg ${copied === style.id ? "bg-[var(--neon-green)]/20 text-[var(--neon-green)]" : "bg-white/5 text-[var(--text-secondary)]"}`}>
-                  {copied === style.id ? "Copied!" : "Copy"}
+                  {copied === style.id ? "Copied!" : copied === `select:${style.id}` ? "Selected — press Copy" : "Copy"}
                 </span>
               </button>
             </li>
