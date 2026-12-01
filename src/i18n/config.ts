@@ -253,6 +253,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/apa-citation-generator",
   "/random-movie-generator",
   "/wu-tang-name-generator",
+  "/adopt-me-font-generator",
   "/asa-citation-generator",
   "/acs-citation-generator",
   "/chicago-citation-generator",

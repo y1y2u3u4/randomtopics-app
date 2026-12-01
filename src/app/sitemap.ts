@@ -142,6 +142,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ path: `/${p}`, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-10-14" });
   }
 
+  // 2026-12-01 Adopt Me font generator (old-demand inner page).
+  entries.push({ path: "/adopt-me-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-01" });
+
   // Trivia question bank + seasonal Halloween page (2026-10-14).
   for (const p of ["trivia-questions", "trivia-questions/halloween", "trivia-questions/christmas", "charades/christmas", "charades/kids"]) {
     entries.push({ path: `/${p}`, changeFrequency: "weekly", priority: 0.88, lastModified: "2026-10-14" });

@@ -105,6 +105,8 @@ const CARDS = [
     paper: ["<b>lantern</b>", "bridge", "pepper", "ladder", "glacier"], paperTitle: "Nouns" },
   { id: "g1", slug: "random-emoji-generator", title: "Random Emoji Generator", line: "794 emoji, tap to copy", chips: ["8 categories", "1 to 20 at once", "No repeats"],
     paper: ["🦊 🍜 🚀", "🎸 🌵 🧁", "🐙 🏔️ 🎈"], paperTitle: "Emoji" },
+  { id: "adoptme", slug: "adopt-me-font-generator", title: "Adopt Me Font Generator", line: "Preppy & bubble fonts to copy — plus a bubble PNG", chips: ["17 copy & paste styles", "Cute frames ʚ ɞ", "Transparent PNG"],
+    paper: ["ʚ α∂σρт мє ɞ", "Ⓢⓗⓐⓓⓞⓦ Ⓓⓡⓐⓖⓞⓝ", "₊˚⊹♡ ꜰʀᴏꜱᴛ ꜰᴜʀʏ ♡⊹˚₊", "𝓜𝓮𝓰𝓪 𝓝𝓮𝓸𝓷", "🐾 𝒸𝓊𝓉𝒾ℯ 𝓅𝒾ℯ 🐾"], paperTitle: "Copy & paste" },
   { id: "pick", slug: "number-randomizer", title: "Number Randomizer", line: "Random numbers in any range", chips: ["1–100 in one tap", "No repeats", "Up to 1,000 at once"], mosaic: true },
   { id: "pick", slug: "random-name-picker", title: "Random Name Picker", line: "Draw names from a hat — no repeats", chips: ["Paste a class list", "Pick 1 or 10", "Random order"],
     paper: ["Ava", "Ben", "<b>✓ Chloe</b>", "Diego", "Emma", "Finn"], paperTitle: "Picked" },
