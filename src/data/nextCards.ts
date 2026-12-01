@@ -23,9 +23,11 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
     members: [
       "/couples-daily-question", "/this-or-that/couples", "/21-questions", "/deep-conversation-question-generator",
       "/topics/first-date-conversation-topics", "/topics/conversation-starters-for-couples", "/topics/couples-game-night-questions",
+      "/date-ideas-generator", "/double-date-ideas", "/group-date-ideas", "/cheap-date-ideas", "/date-night-generator",
     ],
     picks: [
       t("/couples-daily-question", "Couples Daily Question", "💞"), t("/this-or-that/couples", "This or That for couples", "💞"),
+      t("/date-ideas-generator", "Date Ideas Generator", "💘"),
       t("/21-questions"), t("/deep-conversation-question-generator"), t("/topics/first-date-conversation-topics", "First date topics", "☕"),
       t("/topics/couples-game-night-questions", "Couples game night", "🎲"), t("/would-you-rather"),
     ],
@@ -118,6 +120,7 @@ export const NEXT_STEPS: Record<string, NextStep> = {
 // "Switch category" families added 2026-10-28 for pages that had no switch row.
 export const EXTRA_CATEGORY_FAMILIES: NextTool[][] = [
   [t("/topics/team-building-questions", "Team building", "🤝"), t("/topics/workplace-ethical-dilemmas", "Workplace ethics", "⚖️"), t("/question-of-the-day-for-work", "Daily for work", "💼"), t("/this-or-that/work", "This or That at work", "💼")],
+  [t("/date-ideas-generator", "Date ideas", "💘"), t("/double-date-ideas", "Double dates", "👯"), t("/group-date-ideas", "Group dates", "🎉"), t("/cheap-date-ideas", "Cheap dates", "🪙"), t("/date-night-generator", "Date night", "🕯️")],
   [t("/topics/couples-game-night-questions", "Game night", "🎲"), t("/topics/conversation-starters-for-couples", "Conversation starters", "💬"), t("/couples-daily-question", "Daily question", "💞"), t("/this-or-that/couples", "This or That", "⚖️")],
   [t("/topics/get-to-know-you-questions-for-students", "Get to know you", "🤝"), t("/question-of-the-day-for-students", "Daily for students", "🎒"), t("/this-or-that/kids", "This or That", "🧒"), t("/would-you-rather/kids", "Would You Rather", "🤔"), t("/charades/kids", "Charades", "🧸")],
   [t("/topics/ethical-dilemma-questions", "Ethical dilemmas", "⚖️"), t("/topics/ethical-dilemmas-for-adults", "For adults", "🧑"), t("/topics/ethical-dilemmas-for-students", "For students", "🎒"), t("/moral-dilemma-examples", "Famous dilemmas", "📚"), t("/philosophical-questions", "Philosophical", "🤔")],
