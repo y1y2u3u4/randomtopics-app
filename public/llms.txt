@@ -49,6 +49,11 @@
 - [Random Movie Generator](https://randomtopics.app/random-movie-generator): picks a movie by genre, decade, rating band, runtime and streaming originals, with three similar-movie recommendations and a shareable result link. "Where to watch" links to a live search because streaming availability changes.
 - [Wu-Tang Name Generator](https://randomtopics.app/wu-tang-name-generator): an unofficial fan tool — type your name to get a fixed Wu-Tang-style name (the same name always gives the same result), or roll a random one, and download a share card.
 - [Adopt Me Font Generator](https://randomtopics.app/adopt-me-font-generator): an unofficial fan tool — type a pet name, username or bio and copy it in 17 preppy, bubble and cute Unicode font styles with optional frames (ʚ ɞ, ₊˚⊹♡), or download Adopt Me style bubble letters as a transparent PNG. Free, no sign-up, runs in the browser.
+- [Date Ideas Generator](https://randomtopics.app/date-ideas-generator): 111 random date ideas filterable by budget (free, under $10/$20/$60, splurge), at home / indoors / outdoors, couple / double / group and vibe; each pick comes with a 3-step plan, a shareable card and a link, plus a date idea of the day.
+- [Double Date Ideas](https://randomtopics.app/double-date-ideas): double date ideas for two couples with a random picker that splits the plan between Couple A and Couple B.
+- [Group Date Ideas](https://randomtopics.app/group-date-ideas): group date ideas for adults and teens (teen mode drops bars and alcohol); the plan is split between everyone in the group.
+- [Cheap Date Ideas](https://randomtopics.app/cheap-date-ideas): cheap date ideas, all under $20 for two and many free, with a random picker and rough cost for each.
+- [Date Night Generator](https://randomtopics.app/date-night-generator): rolls a whole date night — activity, food and a twist — for a night in or out within a budget; lock cards and re-roll the rest.
 
 ## Citation generators
 

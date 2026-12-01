@@ -319,6 +319,7 @@ export const SEO_ARTICLES: SeoArticle[] = [
       },
     ],
     relatedLinks: [
+      { label: "Date Ideas Generator", href: "/date-ideas-generator" },
       { label: "Funny Conversation Topics", href: "/topics/funny-conversation-topics" },
       { label: "Deep Philosophical Questions", href: "/topics/deep-philosophical-questions" },
       { label: "Browse Conversation Topics", href: "/conversation" },
@@ -3314,6 +3315,7 @@ export const SEO_ARTICLES: SeoArticle[] = [
       { question: "What topics should you avoid on a first date?", answer: "Generally avoid ex-partners, salary or financial details, controversial political opinions, complaints about your life, and anything that feels like a job interview. Save deeper or heavier topics for when you have built more rapport." },
     ],
     relatedLinks: [
+      { label: "Cheap First Date Ideas", href: "/cheap-date-ideas" },
       { label: "Conversation Starters for Couples", href: "/topics/conversation-starters-for-couples" },
       { label: "Get to Know You Questions", href: "/topics/get-to-know-you-questions-for-adults" },
       { label: "Conversation Generator", href: "/conversation" },

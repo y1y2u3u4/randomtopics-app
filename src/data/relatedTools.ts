@@ -2,7 +2,7 @@
 // belongs to one or more groups; a page recommends three tools from its own
 // groups, in the order listed, starting after itself so neighbours differ.
 
-export type ToolGroup = "party" | "classroom" | "speaking" | "names" | "creative" | "my9" | "citation" | "text";
+export type ToolGroup = "party" | "classroom" | "speaking" | "names" | "creative" | "my9" | "citation" | "text" | "dates";
 
 export interface RelatedTool { href: string; label: string; emoji: string; blurb: string; groups: ToolGroup[] }
 
@@ -145,6 +145,11 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/charades/christmas", label: "Christmas Charades", emoji: "🎅", blurb: "Holiday words to act out", groups: ["party", "classroom"] },
   { href: "/wu-tang-name-generator", label: "Wu-Tang Name Generator", emoji: "🥋", blurb: "Your Wu-Tang name", groups: ["names", "party"] },
   { href: "/adopt-me-font-generator", label: "Adopt Me Font Generator", emoji: "🐾", blurb: "Preppy & bubble fonts to copy", groups: ["names", "party"] },
+  { href: "/date-ideas-generator", label: "Date Ideas Generator", emoji: "💘", blurb: "Random date ideas by budget", groups: ["dates"] },
+  { href: "/double-date-ideas", label: "Double Date Ideas", emoji: "👯", blurb: "Couples-vs-couples date picks", groups: ["dates"] },
+  { href: "/group-date-ideas", label: "Group Date Ideas", emoji: "🎉", blurb: "Group dates for adults & teens", groups: ["dates"] },
+  { href: "/cheap-date-ideas", label: "Cheap Date Ideas", emoji: "🪙", blurb: "Free & under $20 dates", groups: ["dates"] },
+  { href: "/date-night-generator", label: "Date Night Generator", emoji: "🕯️", blurb: "Roll a plan, food & twist", groups: ["dates"] },
   { href: "/apa-citation-generator", label: "APA Citation Generator", emoji: "📝", blurb: "APA 7 reference page", groups: ["citation"] },
   { href: "/asa-citation-generator", label: "ASA Citation Generator", emoji: "📑", blurb: "ASA 7th from a DOI", groups: ["citation"] },
   { href: "/acs-citation-generator", label: "ACS Citation Generator", emoji: "🧪", blurb: "Numbered ACS references", groups: ["citation"] },
@@ -201,6 +206,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
 /** When a group has fewer than three other tools, continue with these. */
 const FALLBACK: Partial<Record<ToolGroup, ToolGroup[]>> = {
   citation: ["speaking", "creative"],
+  dates: ["party"],
   my9: ["creative", "party"],
   names: ["creative"],
   speaking: ["classroom"],
