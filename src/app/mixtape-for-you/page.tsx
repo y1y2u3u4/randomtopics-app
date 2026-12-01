@@ -6,9 +6,10 @@ import { EXAMPLES, STYLES, MAX_TRACKS, sides, styleById } from "@/lib/generators
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/mixtape-for-you";
-const TITLE = "Mixtape for You — Free Mixtape Maker for a Friend";
+// Old title (rollback, 2026-12-01, 50 chars): "Mixtape for You — Free Mixtape Maker for a Friend"
+const TITLE = "Mixtape for You: Free Cassette Mixtape Maker (No Signup)";
 const DESCRIPTION =
-  "Make a mixtape for someone: pick a cassette, add 6–12 songs and a note, then send a share link or save a PNG. The playlist lives in the link — no signup, nothing stored. Free, unofficial mixtape maker.";
+  "Make a mixtape for someone in 2 minutes: pick a cassette, add 6–12 songs & a note, then send a share link or PNG. Free, no signup (unofficial tool).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -63,7 +64,7 @@ export default function MixtapeForYouPage() {
       heading={["Mixtape", "for You"]}
       intro="Make a mixtape for someone: cassette, songs, a note — send the link or save a PNG. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-11-07"
+      updated="2026-12-01"
       faq={FAQ}
       related={[
         { href: "/my-9-songs", label: "My 9 songs grid" },
