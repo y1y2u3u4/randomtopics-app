@@ -194,6 +194,7 @@
  "/fake-identity-generator",
  "/fake-name-generator",
  "/fake-person-generator",
+ "/fake-word-generator",
  "/fancy-text-generator",
  "/fantasy-map-maker",
  "/fantasy-name-generator",

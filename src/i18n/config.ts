@@ -211,6 +211,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/elf-name-generator",
   "/orc-name-generator",
   "/dragonborn-name-generator",
+  "/fake-word-generator",
   "/dwarf-name-generator",
   "/god-name-generator",
   "/german-name-generator",

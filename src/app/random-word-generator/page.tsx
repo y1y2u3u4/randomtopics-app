@@ -77,6 +77,7 @@ export default function RandomWordGeneratorPage() {
         { href: "/writing", label: "Writing prompt generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/random-character-generator", label: "Random character generator" },
+        { href: "/fake-word-generator", label: "Fake word generator (made-up words)" },
       ]}
       content={
         <>
