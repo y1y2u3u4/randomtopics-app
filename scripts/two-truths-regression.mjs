@@ -54,7 +54,7 @@ function loadModule(relativePath, overrides, globals = {}) {
 }
 const article = loadModule("../src/data/seoContent.ts", { "./twoTruthsIdeas": ideas, "./thisOrThatCategories": { THIS_OR_THAT_CATEGORIES: [] }, "./questionBanks/apply": { applyQuestionBanks() {} } }).SEO_ARTICLES.find((item) => item.slug === "two-truths-and-a-lie-ideas");
 assert.deepEqual(article.sections.flatMap((section) => section.items), all, "The printable list and builder must share the same 120 ideas");
-assert.equal(article.metaTitle, "120 Two Truths and a Lie Ideas — Good Examples for Work & Fun | RandomTopics", "Keep the established title stable this iteration");
+assert.equal(article.metaTitle, "120 Two Truths and a Lie Ideas for Work & Friends (Free)", "G-11 tightened title (<=58 chars)");
 assert.equal(article.publishDate, "2026-07-06", "Do not rewrite publication history");
 
 // Exercise the actual component's event handlers, without a dev server or a DOM dependency.
