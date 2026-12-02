@@ -7,9 +7,9 @@ export const seoArticlesEsPart5: SeoArticle[] = [
   {
     slug: "truth-or-dare-questions",
     title: "150 preguntas de Verdad o Reto (limpias, divertidas y para todos)",
-    metaTitle: "150 preguntas de Verdad o Reto — limpias, divertidas y para todos | RandomTopics",
+    metaTitle: "Preguntas de Verdad o Reto: 150 Ideas Gratis para Amigos",
     metaDescription:
-      "150 preguntas de Verdad o Reto para adolescentes, amigos, parejas y familia: limpias, divertidas y justo lo bastante atrevidas. Lista gratis y generador aleatorio. Sin registro.",
+      "150 preguntas de Verdad o Reto para amigos, parejas y adolescentes: limpias y atrevidas, con generador aleatorio gratis sin registro.",
     heroTitle: "150 preguntas de Verdad o Reto para cualquier grupo",
     heroSubtitle:
       "Verdades y retos limpios, divertidos y justo lo bastante vergonzosos para adolescentes, amigos, parejas y noches de juego en familia.",
