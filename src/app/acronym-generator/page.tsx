@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/acronym-generator";
-const TITLE = "Acronym Generator — Make an Acronym from Any Phrase or 10 Backronym Meanings";
+const TITLE = "Acronym & Backronym Generator: Instant Ideas (Free)";
 const DESCRIPTION =
-  "Free acronym generator: turn any phrase into an acronym (skip small words, add periods, keep or drop numbers), or type letters like TEAM and get 10 backronym meanings from business, funny, motivational, school and tech word lists.";
+  "Free acronym & backronym generator: turn any phrase into an acronym or enter letters for 10 instant backronym ideas across themed lists. No signup.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Acronym generator — phrase to acronym and letters to backronym ideas" });
 

@@ -7,9 +7,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/fantasy-name-generator";
 // Old title (rollback, 2026-11-06): "Fantasy Name Generator — Elf, Dwarf, Orc, Dragonborn & More"
-const TITLE = "Fantasy Name Generator: 1,000+ Elf, Dwarf, Orc & Dragonborn Names with Meanings";
+const TITLE = "Fantasy Name Generator: 1,000+ Elf, Dwarf & Orc Names";
 const DESCRIPTION =
-  "Free fantasy name generator with over 1,000 first names and matching surnames for elves, dwarves, halflings, gnomes, orcs, tieflings, dragonborn, humans and Norse heroes. Filter by race and gender and see each name's meaning.";
+  "Generate 1,000+ fantasy names with surnames & meanings for elves, dwarves, orcs & more. Built for D&D characters and fantasy writing. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Fantasy Name Generator — a dragon and a spellbook" });
 
