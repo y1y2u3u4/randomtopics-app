@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
-import RandomSentenceGenerator from "@/components/generators/RandomSentenceGenerator";
+import RandomSentenceWorkspace from "@/components/generators/RandomSentenceWorkspace";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
@@ -92,7 +92,7 @@ export default function RandomSentenceGeneratorPage() {
         </>
       }
     >
-      <RandomSentenceGenerator />
+      <RandomSentenceWorkspace />
     </GeneratorPageShell>
   );
 }
