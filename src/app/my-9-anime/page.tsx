@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-anime";
-const TITLE = "My 9 Anime Template — Make a 3×3 Grid of the 9 Anime That Made You";
+const TITLE = "My 9 Anime Template: Free 3x3 Anime Grid Maker (PNG)";
 const DESCRIPTION =
-  "Free My 9 Anime template: search any anime series or film, pick the 9 anime that made you and download a 1080×1080 3×3 grid or story image. English or romaji titles, no signup, no watermark.";
+  "Make a free 3x3 My 9 Anime grid: search anime series or films, drag & drop posters, and export a 1080x1080 HD PNG to share. No signup, no watermark.";
 
 const SOCIAL = generatorSocial({ card: "my-9-anime", title: TITLE, description: DESCRIPTION, alt: "My 9 Anime template — a 3×3 grid of anime posters" });
 

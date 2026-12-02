@@ -9,9 +9,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/japanese-name-converter";
-const TITLE = "English Name to Japanese Converter — Katakana, Romaji & Kanji with Meanings";
+const TITLE = "Japanese Name Converter: Katakana, Romaji & Kanji (Free)";
 const DESCRIPTION =
-  "Free English to Japanese name converter: type your name and get the katakana spelling, romaji, hiragana and three kanji spellings picked by sound, with the meaning of every character. Copy, share or listen — no sign-up.";
+  "Convert any English name to Japanese instantly: get katakana, romaji, hiragana & 3 kanji spellings with character meanings. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "japanese-name-generator", title: TITLE, description: DESCRIPTION, alt: "Your name in Japanese — katakana, romaji and kanji with meanings" });
 
