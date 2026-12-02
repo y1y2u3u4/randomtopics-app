@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/city-name-generator";
-const TITLE = "City Name Generator: Random Fantasy, Sci-Fi & Real City Names";
-const DESCRIPTION = `Free city name generator: fantasy, dark fantasy, sci-fi and real-world style (English, Spanish, German, Nordic, Italian) city and town names. Pick a size from village to capital — every name comes with a population and a one-line story hook.`;
+const TITLE = "City Name Generator: Fantasy & Real City Names (Free)";
+const DESCRIPTION =
+  "Generate fantasy, dark fantasy, sci-fi & real-style city and town names for writing and D&D. Filter by size with population & story hooks. Free.";
 
 const SOCIAL = generatorSocial({ card: "dnd-name-generator", title: TITLE, description: DESCRIPTION, alt: "City Name Generator — fantasy, sci-fi and real-style town names" });
 

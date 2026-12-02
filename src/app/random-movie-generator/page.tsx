@@ -13,8 +13,8 @@ import {
 const PATH = "/random-movie-generator";
 const STATS = movieStats();
 const COUNT = `${Math.floor(STATS.total / 50) * 50}+`;
-const TITLE = "Random Movie Generator — Pick a Movie by Genre, Decade & Rating";
-const DESCRIPTION = `Can't decide what to watch? Pick a random movie from ${COUNT} great films by genre, decade, critic reception and runtime, with 3 similar picks.`;
+const TITLE = "Random Movie Generator: Filter by Genre, Mood & Streaming";
+const DESCRIPTION = `Can't decide what to watch? Pick a random movie from ${COUNT} films—filter by genre, mood, decade & streaming originals, plus 3 similar picks. Free.`;
 
 const SOCIAL = generatorSocial({ card: "random-movie-generator", title: TITLE, description: DESCRIPTION, alt: "Random Movie Generator — a random film pick with genre, runtime and similar movies" });
 
