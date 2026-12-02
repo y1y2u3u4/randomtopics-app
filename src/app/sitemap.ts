@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/topics", changeFrequency: "weekly", priority: 0.8 },
     { path: "/categories", changeFrequency: "weekly", priority: 0.8 },
     { path: "/funny", changeFrequency: "weekly", priority: 0.8 },
-    { path: "/yo-mama-randomizer", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-10-04" },
+    { path: "/yo-mama-randomizer", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-02" },
     { path: "/press", changeFrequency: "monthly", priority: 0.4 },
     { path: "/stats", changeFrequency: "weekly", priority: 0.6 },
     { path: "/about", changeFrequency: "monthly", priority: 0.5 },
@@ -186,7 +186,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/1-or-2", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-11-29" });
   entries.push({ path: "/megacorp-name-generator", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-26" });
   entries.push({ path: "/bracket-maker", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-08" });
-  entries.push({ path: "/secret-santa-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-11-08" });
+  entries.push({ path: "/secret-santa-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-02" });
   entries.push({ path: "/question-of-the-day/november", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-11-08" });
   entries.push({ path: "/question-of-the-day/december", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-11-08" });
   entries.push({ path: "/question-of-the-day/thanksgiving", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-11-08" });

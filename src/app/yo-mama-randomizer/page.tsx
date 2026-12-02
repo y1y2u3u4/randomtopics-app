@@ -16,9 +16,10 @@ const path = "/yo-mama-randomizer";
 // Old title/meta (rollback, 2026-11-06): `Yo Mama Randomizer: Free Yo Mama Joke Generator (${YO_MAMA_JOKES.length} Clean Jokes + Remix)` /
 // `Spin the yo mama randomizer for a random clean yo mama joke, or remix a setup with an absurd ending. ${YO_MAMA_JOKES.length} jokes, six themes, ${YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length} remix pairs, one-tap copy, no repeats in a round. Free text tool, no sign-up.`
 // Old title (2026-11-23, 73 chars > 70): `Yo Mama Randomizer: Yo Mama Joke Generator, ${n} Clean Jokes + Remix (Free)`
-const title = `Yo Mama Randomizer: Yo Mama Joke Generator + ${YO_MAMA_JOKES.length} Clean Jokes`;
-const description = `Tap the yo mama randomizer for a random clean yo mama joke, or remix a setup with an absurd ending. All ${YO_MAMA_JOKES.length} jokes are listed on the page, with ${YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length} remix pairs, one-tap copy and no repeats in a round. Free, no sign-up.`;
+// Old title/meta (rollback, 2026-12-02): `Yo Mama Randomizer: Yo Mama Joke Generator + ${YO_MAMA_JOKES.length} Clean Jokes`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
+const title = `Yo Mama Randomizer: Free Clean & Funny Joke Generator (${YO_MAMA_JOKES.length})`;
+const description = `Free yo mama randomizer & joke generator: tap for ${YO_MAMA_JOKES.length} clean, funny yo mama jokes or ${combinations} absurd remixes with instant copy. No repeats, no sign-up.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -42,7 +43,7 @@ export default function Page() {
       <header className="py-5 sm:py-7 text-center">
         <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · Free · No sign-up</p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer</h1>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">Get a random yo mama joke in one tap: a clean one-liner, or a silly setup mixed with an even sillier ending.</p>
+        <p className="mt-3 text-base text-[var(--text-secondary)]">Get a random clean, funny yo mama joke in one tap — {YO_MAMA_JOKES.length} original one-liners and {combinations} absurd remixes with instant copy. Free, no sign-up.</p>
         <a href="#joke-collection" className="mt-2 inline-flex min-h-11 items-center text-xs text-[var(--neon-cyan)] underline underline-offset-4">Browse all {YO_MAMA_JOKES.length} clean jokes and the remix parts ↓</a>
       </header>
       <YoMamaRandomizer />
@@ -79,7 +80,7 @@ export default function Page() {
       </section>
 
       <section className="glass-card mt-8 p-5 sm:p-7"><h2 className="text-xl font-bold">Keep it playful</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">A good round needs people who want to join in. Keep the joke about the imaginary scene, skip personal insecurities, and let anyone pass. For a classroom, workplace or unfamiliar group, a <Link prefetch={false} href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] underline">funny question of the day</Link> may be a better opener.</p>
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-10-04">October 4, 2026</time>. <Link prefetch={false} href="/how-we-curate" className="underline">How we curate</Link></p>
+        <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-02">December 2, 2026</time>. <Link prefetch={false} href="/how-we-curate" className="underline">How we curate</Link></p>
       </section>
       <section className="mt-8"><h2 className="text-xl font-bold">Questions about the randomizer</h2><div className="mt-4 space-y-4">{faq.map(([question, answer]) => <div key={question} className="glass-card p-5"><h3 className="font-semibold">{question}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{answer}</p></div>)}</div></section>
       <section className="mt-8"><h2 className="font-bold">Keep the conversation going</h2><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--neon-cyan)]">

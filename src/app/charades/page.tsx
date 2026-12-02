@@ -341,6 +341,9 @@ export default function CharadesPage() {
               <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 🎄 Christmas QOTD
               </Link>
+              <Link prefetch={false} href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                🎁 Secret Santa Generator
+              </Link>
             </div>
           </div>
         </section>

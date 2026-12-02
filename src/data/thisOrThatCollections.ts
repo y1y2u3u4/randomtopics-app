@@ -409,6 +409,7 @@ export const THIS_OR_THAT_COLLECTIONS: ThisOrThatCollection[] = [
       { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
       { href: "/trivia-questions/christmas", label: "Christmas trivia" },
       { href: "/charades/christmas", label: "Christmas charades" },
+      { href: "/secret-santa-generator", label: "Secret Santa generator" },
     ],
     groups: [
       {

@@ -76,6 +76,7 @@ export default function WheelOfNamesPage() {
       afterTool={<WheelFamilyLinks path={PATH} />}
       inShort="Put one name per line in the box, press Spin and the wheel lands on a random winner. Turn on 'Remove the winner after each spin' to avoid repeats, shuffle or sort the list, and copy a link that reopens the same wheel. It is free, needs no signup and keeps your names in your browser."
       related={[
+        { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/random-name-picker", label: "Random name picker" },
         { href: "/spin-the-wheel", label: "Spin the wheel (topics)" },
         { href: "/random-team-generator", label: "Random team generator" },
@@ -105,7 +106,8 @@ export default function WheelOfNamesPage() {
           </p>
           <p>
             Need a topic or a question instead of a person? Use the <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>spin the wheel</Link> topic wheel,
-            or draw several names at once with the <Link prefetch={false} href="/random-name-picker" className={linkClass}>random name picker</Link>.
+            draw several names at once with the <Link prefetch={false} href="/random-name-picker" className={linkClass}>random name picker</Link>,
+            or run a private holiday gift draw with exclusions using the <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link>.
           </p>
         </>
       }

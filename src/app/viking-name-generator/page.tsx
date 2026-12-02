@@ -72,6 +72,7 @@ export default function VikingNameGeneratorPage() {
       faq={FAQ}
       related={[
         { href: "/dnd-name-generator", label: "D&D name generator" },
+        { href: "/german-name-generator", label: "German name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/last-name-generator", label: "Last name generator" },
       ]}

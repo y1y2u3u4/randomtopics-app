@@ -92,6 +92,7 @@ export const NEXT_STEPS: Record<string, NextStep> = {
   "/charades/kids": { next: t("/riddles-for-kids", "Try riddles for kids next", "🧩"), collection: t("/charades", "All 500+ charades words", "🎭") },
   "/charades/christmas": { next: t("/question-of-the-day/christmas", "Christmas question of the day", "🎄"), collection: t("/trivia-questions/christmas", "Christmas trivia questions", "🎅") },
   "/question-of-the-day/christmas": { next: t("/charades/christmas", "Play Christmas charades next", "🎅"), collection: t("/this-or-that/christmas", "48 Christmas This or That picks", "🎄") },
+  "/secret-santa-generator": { next: t("/charades/christmas", "Play Christmas charades next", "🎅"), collection: t("/question-of-the-day/christmas", "Christmas question of the day", "🎄") },
   "/pictionary-word-generator": { next: t("/charades", "Act it out: Charades", "🎭"), collection: t("/pictionary-words", "240 Pictionary words to print", "🖍️") },
   "/this-or-that": { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/topics/this-or-that-questions", "Full This or That question list", "📋") },
   "/would-you-rather": { next: t("/this-or-that", "Play This or That next", "⚖️"), collection: t("/topics/would-you-rather-questions", "Full Would You Rather list", "📋") },
