@@ -20,11 +20,14 @@ import DirectAnswer from "@/components/DirectAnswer";
 import FactTable from "@/components/FactTable";
 
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Speech Topic Generator: 296 Topics & Practice Timer (2026)" },
+  title: { absolute: "Speech Topic Generator: Persuasive, Informative, Impromptu" },
   description:
-    "Free speech topic generator: 296 random speech topics, updated October 2026, with talking points and a practice timer, for public speaking, Toastmasters and class speeches. No signup.",
+    "Free speech topic generator with 296 persuasive, informative & impromptu speech topics, talking points, and a practice timer. No signup.",
   keywords: [
     "speech topic generator",
+    "persuasive speech topics",
+    "informative speech topics",
+    "impromptu speech topics",
     "speak topic generator",
     "speaking topic generator",
     "random speech topics",
@@ -98,6 +101,11 @@ const FAQ_ITEMS = [
     question: "Is this Speech Topic Gen (speechtopicgen.com)?",
     answer:
       "No. Speech Topic Gen at speechtopicgen.com is a separate site by Baby Steps to the Mic, with a lever, a timer and recording. This is the Random Topics speech topic generator: every one of the 296 topics comes with three talking points, you practise against the same kind of timer, and after a 60-second answer you can get one specific tip to make it clearer. Both are free; use whichever fits how you practise.",
+  },
+  {
+    question: "What are good persuasive speech topics?",
+    answer:
+      "Strong persuasive speech topics take a clear, debatable stance your audience cares about — such as AI rules in schools, four-day workweeks, social media age limits, or public transit funding. Browse our curated persuasive speech topics list (/speech/persuasive) for 100+ ready-to-argue prompts with thesis angles and talking points.",
   },
   {
     question: "What are good impromptu speech topics?",
@@ -220,6 +228,11 @@ export default function SpeechPage() {
                   title: "Impromptu Practice",
                   detail: "Train fast thinking with short prompts, a simple structure, and timed delivery.",
                   href: "/impromptu-speech-topics",
+                },
+                {
+                  title: "Persuasive Speech Topics",
+                  detail: "Browse 100+ debatable persuasive speech topics with thesis angles, reasons, and counterpoints.",
+                  href: "/speech/persuasive",
                 },
                 {
                   title: "Presentation Planning",
