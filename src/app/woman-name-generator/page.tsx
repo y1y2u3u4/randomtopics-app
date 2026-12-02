@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/woman-name-generator";
-const TITLE = `Woman Name Generator — ${WOMAN_NAMES.length} Female Names from ${WOMAN_ORIGINS.length} Cultures with Meanings`;
-const DESCRIPTION = `Free woman name generator: ${WOMAN_NAMES.length} real female first names from ${WOMAN_ORIGINS.length} cultures, each with its origin, meaning and a matching surname. Filter by culture and by classic, modern, vintage or rare style. Made for characters, writing and forms.`;
+const TITLE = "Woman Name Generator: 237 Female Names & Meanings (Free)";
+const DESCRIPTION =
+  "Generate 237 real female first names from 15 cultures with origins, meanings, and matching surnames. Filter by era or style. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Woman Name Generator — female names with origin and meaning" });
 

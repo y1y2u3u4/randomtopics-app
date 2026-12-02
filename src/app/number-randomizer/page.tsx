@@ -7,10 +7,10 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/number-randomizer";
-const TITLE = "Number Randomizer — Pick a Number 1 or 2, 1–10, 1–100 & Any Range";
+const TITLE = "Number Randomizer: Pick 1–10, 1–100 or Any Range (Free)";
 // Meta, Open Graph, and Twitter only. WebApplication JSON-LD keeps the previous description.
 const META_DESCRIPTION =
-  "Pick a number 1 or 2 instantly — or use 1–10, 1–100, dice and lottery presets. Free randomizer for two-way choices, raffles and classroom picks. No signup.";
+  "Pick a random number in one click: 1 or 2, 1–10, 1–100, dice, or any custom range with no repeats. Free online number randomizer, no signup.";
 const SCHEMA_DESCRIPTION =
   "Free number randomizer: pick one or up to 1,000 random numbers in any range, with or without repeats, sorted or not. Presets for 1–10, 1–100, 1–1000 and dice. Raffles, classroom picks, games. No signup.";
 

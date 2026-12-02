@@ -4418,9 +4418,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
 {
   slug: "two-truths-and-a-lie-ideas",
   title: "120 Two Truths and a Lie Ideas (Good Examples for Work & Fun)",
-  metaTitle: "120 Two Truths and a Lie Ideas — Good Examples for Work & Fun | RandomTopics",
+  metaTitle: "120 Two Truths and a Lie Ideas for Work & Friends (Free)",
   metaDescription:
-    "120 two truths and a lie ideas for work, students, and friends. Pick a category, edit three statements, choose your lie, and copy a round. Free printable list.",
+    "Browse 120 funny and clever Two Truths and a Lie ideas for work, school, and parties. Pick a category, build your round, and copy fast. Free.",
   heroTitle: "120 Two Truths and a Lie Ideas",
   heroSubtitle:
     "30 ideas each for work, students, funny moments, and everyday life. Make two true for you and one false, then copy your round without revealing the answer.",

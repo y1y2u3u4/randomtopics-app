@@ -6,9 +6,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-city-generator";
-const TITLE = "Random City Generator — Real Cities Worldwide by Country";
+const TITLE = "Random City Generator: Real Cities in 176 Countries";
 const DESCRIPTION =
-  "Get a random real city from 176 countries. Filter by continent or country, show capitals only, and draw 1, 5, 10 or 20 at once. Great for travel ideas, geography games and quiz nights.";
+  "Generate a random real city from 176 countries. Filter by continent, country, or capitals only, and draw up to 20 at once. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-city-generator", title: TITLE, description: DESCRIPTION, alt: "Random City Generator — skyline and flags" });
 
