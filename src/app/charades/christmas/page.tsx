@@ -68,6 +68,7 @@ export default function ChristmasCharadesPage() {
         { href: "/this-or-that/christmas", label: "Christmas this or that" },
         { href: "/would-you-rather/christmas", label: "Christmas would you rather" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
+        { href: "/classroom-packs#christmas-hangman", label: "Christmas hangman words (classroom pack)" },
         { href: "/charades", label: "Charades generator (all words)" },
       ]}
       afterTool={

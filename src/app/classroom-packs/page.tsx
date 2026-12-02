@@ -8,6 +8,7 @@ import FaqSchema from "@/components/FaqSchema";
 import ClassroomBuyButtons from "@/components/ClassroomBuyButtons";
 import ClassroomLandingView from "@/components/ClassroomLandingView";
 import ClassroomToolLinks from "@/components/ClassroomToolLinks";
+import ChristmasHangmanPack from "@/components/ChristmasHangmanPack";
 import { CLASSROOM_PACKS, CLASSROOM_PRICES, classroomPreviews } from "@/lib/classroom/catalog";
 import { classroomSlides } from "@/lib/classroom/content";
 
@@ -136,6 +137,8 @@ export default function ClassroomPacksPage() {
             </div>
           </section>
         ))}
+
+        <ChristmasHangmanPack />
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-10">
           <div className="glass-card p-6 sm:p-8">
