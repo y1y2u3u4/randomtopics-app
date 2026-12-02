@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import MarvelCharacterGenerator from "@/components/generators/MarvelCharacterGenerator";
+import NextGenerator from "@/components/NextGenerator";
 import { MARVEL_CHARACTERS, TEAMS, ERAS, eraOf } from "@/lib/generators/marvel";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
@@ -120,6 +121,7 @@ export default function RandomMarvelCharacterGeneratorPage() {
       }
     >
       <MarvelCharacterGenerator />
+      <NextGenerator path="/random-marvel-character-generator" />
     </GeneratorPageShell>
   );
 }

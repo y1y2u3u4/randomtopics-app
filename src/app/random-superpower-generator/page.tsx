@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import SuperpowerGenerator from "@/components/generators/SuperpowerGenerator";
+import NextGenerator from "@/components/NextGenerator";
 import { POWERS, superpowerGenerator } from "@/lib/generators/superpower";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
@@ -127,6 +128,7 @@ export default function RandomSuperpowerGeneratorPage() {
       }
     >
       <SuperpowerGenerator />
+      <NextGenerator path="/random-superpower-generator" />
     </GeneratorPageShell>
   );
 }

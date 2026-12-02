@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import ThemeGenerator from "@/components/generators/ThemeGenerator";
+import NextGenerator from "@/components/NextGenerator";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { THEMES, THEME_USES, themeGenerator } from "@/lib/generators/themes";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
@@ -112,6 +113,7 @@ export default function RandomThemeGeneratorPage() {
       }
     >
       <ThemeGenerator />
+      <NextGenerator path="/random-theme-generator" />
     </GeneratorPageShell>
   );
 }
