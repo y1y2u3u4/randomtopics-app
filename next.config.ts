@@ -94,6 +94,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Canonicalize www host to apex domain (G-05): recover split low-RPM
+      // traffic and consolidate SEO signals while preserving path and query.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.randomtopics.app" }],
+        destination: "https://randomtopics.app/:path*",
+        permanent: true,
+      },
       // Legacy internal links pointed at /article/<slug>; canonical route is /topics/<slug>
       {
         source: "/article/:slug",

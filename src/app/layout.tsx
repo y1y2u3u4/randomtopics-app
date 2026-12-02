@@ -9,6 +9,7 @@ import { initialHistoryGuardScript } from "@/lib/initialHistoryGuard";
 import AnalyticsPageView from "@/components/AnalyticsPageView";
 import ClarityReplay from "@/components/ClarityReplay";
 import AnalyticsDiagnostics from "@/components/AnalyticsDiagnostics";
+import ClsBeacon from "@/components/ClsBeacon";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -142,6 +143,7 @@ export default function RootLayout({
         <AdDocumentBoundary enabled={adsEnabled}>
         <AnalyticsPageView />
         <AnalyticsDiagnostics />
+        <ClsBeacon />
         <ClarityReplay />
         {/* Structured data — Organization + WebSite + WebApplication.
             Bing reads these for rich results and entity understanding. */}
