@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/orc-name-generator";
-const TITLE = `Orc Name Generator — ${ORC_NAMES.length} Orc Names & ${ORC_CLANS.length} Clans with Meanings`;
-const DESCRIPTION = `Free orc name generator with ${ORC_NAMES.length} orc names and ${ORC_CLANS.length} clan names, each with its meaning. Filter by war band, mountain, swamp or ash-waste clan and by gender, or add a title like "Skull-Taker". For D&D, WoW-style games and fantasy writing.`;
+const TITLE = "Orc Name Generator: 750+ Orc Names & 80 Clans (Free)";
+const DESCRIPTION =
+  "Generate 750+ orc names and 80 clan names with meanings. Filter by clan type & gender for D&D characters and fantasy writing. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Orc Name Generator — orc names and clans with meanings" });
 

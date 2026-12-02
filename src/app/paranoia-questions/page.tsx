@@ -14,10 +14,13 @@ import { PARANOIA_QUESTIONS } from "@/data/paranoia";
 import { hreflangAlternates } from "@/i18n/config";
 import TryNext from "@/components/TryNext";
 
+const TITLE = "Paranoia Questions Generator: 60+ Clean Party Prompts";
+const DESCRIPTION =
+  "Get 60+ clean, funny paranoia questions for the whisper party game. Pick a name out loud, flip a coin to reveal—one-click prompts, free, no signup.";
+
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Paranoia Questions Generator — 60+ Clean Prompts | Random Topics" },
-  description:
-    "60+ paranoia questions for the whisper party game — whisper the question, say the name out loud, flip a coin to reveal. All clean and party-safe. One click per question, no repeats, free.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
     "paranoia questions",
     "paranoia game questions",
