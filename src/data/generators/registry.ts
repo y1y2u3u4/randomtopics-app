@@ -140,6 +140,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Orc names & clans with meanings" },
   },
   {
+    href: "/fake-word-generator",
+    emoji: "🧪",
+    label: { en: "Fake Word Generator" },
+    detail: { en: "Pronounceable made-up words" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/dragonborn-name-generator",
     emoji: "🐉",
     label: { en: "Dragonborn Name Generator" },

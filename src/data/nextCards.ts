@@ -239,6 +239,8 @@ export function localeSceneOf(enPath: string): "party" | "talk" | "learn" | "fun
 
 // Bingo card generator (2026-11-01).
 NEXT_STEPS["/bingo-card-generator"] = { next: t("/charades", "Party game next: charades", "🎭"), collection: t("/wheel-of-names", "Pick a prize winner with the wheel", "🎡") };
+// Fake word generator (2026-12-02).
+NEXT_STEPS["/fake-word-generator"] = { next: t("/fantasy-name-generator", "Turn them into fantasy names", "🗡️"), collection: t("/random-word-generator", "Need real words instead?", "🔠") };
 // Fantasy + language name pages (2026-11-02).
 NEXT_STEPS["/dragonborn-name-generator"] = { next: t("/god-name-generator", "Name the god they serve", "✨"), collection: t("/dnd-name-generator", "Names for every D&D race", "🗡️") };
 NEXT_STEPS["/dwarf-name-generator"] = { next: t("/elf-name-generator", "Name an elf rival next", "🧝"), collection: t("/dnd-name-generator", "Names for every D&D race", "🗡️") };

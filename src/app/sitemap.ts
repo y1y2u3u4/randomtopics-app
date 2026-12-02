@@ -230,6 +230,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "elf-name-generator",
     "orc-name-generator",
     "dragonborn-name-generator",
+    "fake-word-generator",
     "dwarf-name-generator",
     "god-name-generator",
     "german-name-generator",

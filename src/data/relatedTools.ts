@@ -75,6 +75,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/warrior-cat-name-generator", label: "Warrior Cat Name Generator", emoji: "🐈", blurb: "Prefixes, suffixes, ranks", groups: ["names"] },
   { href: "/elf-name-generator", label: "Elf Name Generator", emoji: "🧝", blurb: "Names & houses by elf type", groups: ["names"] },
   { href: "/orc-name-generator", label: "Orc Name Generator", emoji: "🪓", blurb: "Orc names & clans with meanings", groups: ["names"] },
+  { href: "/fake-word-generator", label: "Fake Word Generator", emoji: "🧪", blurb: "Pronounceable made-up words", groups: ["names", "creative"] },
   { href: "/dragonborn-name-generator", label: "Dragonborn Name Generator", emoji: "🐉", blurb: "5e names, clans & childhood names", groups: ["names"] },
   { href: "/dwarf-name-generator", label: "Dwarf Name Generator", emoji: "⚒️", blurb: "Dwarf names & clans by hold", groups: ["names"] },
   { href: "/god-name-generator", label: "God Name Generator", emoji: "✨", blurb: "Gods & goddesses for 12 domains", groups: ["names"] },
