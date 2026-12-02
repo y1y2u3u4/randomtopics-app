@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/oc-name-generator";
-const TITLE = `OC Name Generator — ${OC_FIRST.length + OC_LAST.length} Original Character Names + Quirk & Palette`;
-const DESCRIPTION = `Free OC name generator: original character names for anime, fantasy, sci-fi, modern, gothic and cute OCs. Every name comes with its meaning, a personality trait, a quirk, a color palette and a signature item. 10 per click.`;
+const TITLE = `OC Name Generator: ${OC_FIRST.length + OC_LAST.length} Unique OC Name Ideas + Meanings`;
+const DESCRIPTION =
+  "Free OC name generator for anime, fantasy, sci-fi & gothic OCs. Every name includes meanings, quirk & color palette. Get 10 per click, no signup.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "OC Name Generator — original character names with a quirk, palette and signature item" });
 
