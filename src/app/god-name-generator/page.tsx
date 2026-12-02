@@ -9,8 +9,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/god-name-generator";
-const TITLE = `God Name Generator — ${GOD_NAMES.length} God & Goddess Names for ${GOD_DOMAINS.length} Domains`;
-const DESCRIPTION = `Free god name generator with ${GOD_NAMES.length} original god, goddess and genderless deity names across ${GOD_DOMAINS.length} domains — war, death, sea, storm, sun, moon, nature, knowledge, trickery, love, forge and harvest. Every name has a meaning, an epithet and a holy symbol. For D&D pantheons, worldbuilding and fantasy writing.`;
+const TITLE = "God Name Generator: 703 Deity Names & Meanings (Free)";
+const DESCRIPTION =
+  "Generate 703 original god, goddess & deity names across 12 domains with meanings, epithets & symbols for D&D and fantasy. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "God Name Generator — gods and goddesses with domains and meanings" });
 
