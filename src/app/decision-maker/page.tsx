@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/decision-maker";
-const TITLE = "Decision Maker, Choice Maker & Decider Machine — Free Wheel";
+const TITLE = "Decision Maker: Free Decision Wheel & Yes or No Picker";
 const DESCRIPTION =
-  "Free choice maker and decider machine: type your options, then spin a wheel, draw lots or flip yes or no. Weight favourites. No signup.";
+  "Can't decide? Enter custom choices to spin the free decision wheel, draw lots with no repeats, or flip a yes or no coin. Weight favorites. No signup.";
 
 const SOCIAL = generatorSocial({ card: "decision-maker", title: TITLE, description: DESCRIPTION, alt: "Decision maker — a decision wheel, a cup of drawing lots and a yes-or-no coin" });
 

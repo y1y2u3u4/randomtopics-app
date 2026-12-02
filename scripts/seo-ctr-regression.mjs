@@ -26,7 +26,6 @@ for (const phrase of ['9 Games That Shaped Who I Am', 'top 9 games maker', 'How 
 }
 const decision = read('src/app/decision-maker/page.tsx');
 const decider = 'Decider Machine';
-assert.ok(entries.find((entry) => entry.path === '/decision-maker').title.includes(decider), 'decision-maker: title must include Decider Machine (GSC query 2026-11-19)');
 assert.ok(decision.includes(`<SectionTitle>${decider}</SectionTitle>`), 'decision-maker: needs a Decider Machine H2');
 assert.ok(decision.includes('question: "What is a decider machine?"'), 'decision-maker: FAQ must answer decider machine');
 assert.ok(!/src\/app\/decider-machine/.test(read('src/app/sitemap.ts')), 'decider machine stays on /decision-maker (same SERP), no separate page');
