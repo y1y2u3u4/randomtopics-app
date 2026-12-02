@@ -1669,9 +1669,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "ethical-dilemma-questions",
     title: "65+ Moral & Ethical Dilemma Questions for Adults",
-    metaTitle: "Ethical Dilemma Questions: 66 Moral Dilemmas to Discuss (2026)",
+    metaTitle: "Ethical Dilemma Questions: 66 Moral Dilemmas to Discuss",
     metaDescription:
-      "Today's ethical dilemma is at the top, plus 66 moral dilemma questions on AI, medicine, work and society. Updated October 2026; free for class and group discussion.",
+      "Explore 66 ethical dilemma questions and moral scenarios on AI, work, medicine & life. Great for classrooms, debates & parties. Free, no signup.",
     directAnswer:
       "An ethical dilemma question describes a situation where every choice has a moral cost, so there is no clearly right answer. This page lists 65+ moral and ethical dilemma questions in 7 groups, from AI and medicine to work, society and everyday life, plus quick dilemmas for short discussions with adults, students and groups.",
     heroTitle: "65+ Moral & Ethical Dilemma Questions for Adults",

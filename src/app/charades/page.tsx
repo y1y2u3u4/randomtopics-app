@@ -25,9 +25,9 @@ export const metadata: Metadata = withSocial({
   // Old title/meta (rollback, 2026-11-06): "Charades Generator: Random Charades Words to Act Out + Timer (528, Free)" /
   // "Free charades generator: tap for a random charades word to act out. 528 words for kids, adults and parties, sorted by category and easy to hard, with a hide-the-word round timer and printable cards. No signup."
   // Old title (2026-11-23, 71 chars, hard-coded 528 while the bank had 621): "Charades Generator: 528 Random Charades Words to Act Out + Timer (Free)"
-  title: { absolute: `Charades Generator: ${CHARADES_WORDS.length} Random Charades Words to Act Out + Timer` },
+  title: { absolute: `Charades Generator: ${CHARADES_WORDS.length} Words to Act Out + Timer (Free)` },
   description:
-    `Free charade generator: one tap gives a random charades word to act out. ${CHARADES_WORDS.length} charades ideas for kids, adults and parties, easy to hard, with a hide-the-word timer and printable cards. No sign-up, works on any phone.`,
+    `Get ${CHARADES_WORDS.length} actable charades words in one tap. Filter by difficulty and category with a built-in hide-the-word round timer. Free, no signup.`,
   keywords: [
     "charades generator",
     "charades word generator",
