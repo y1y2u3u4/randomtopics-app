@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-4-digit-number-generator";
-const TITLE = "Random 4 Digit Number Generator — Up to 100 Numbers, PIN-Style 0000–9999";
+const TITLE = "Random 4 Digit Number Generator (0000–9999, Free)";
 const DESCRIPTION =
-  "Free random 4 digit number generator: make 1 to 100 four-digit numbers from 0000–9999 (with leading zeros) or 1000–9999. Options for no repeats, no repeated digits and skipping weak PINs like 1234. Uses your browser's secure random generator.";
+  "Generate 1 to 100 random 4-digit numbers (0000–9999 or 1000–9999) with no repeats or weak PINs. Secure browser RNG, free & instant.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random 4 digit number generator — PIN-style numbers from 0000 to 9999" });
 
