@@ -9,8 +9,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/english-name-generator";
-const TITLE = `English Name Generator — ${ENGLISH_GIVEN.length} First Names & ${ENGLISH_SURNAMES.length} Surnames with Meanings`;
-const DESCRIPTION = `Free English name generator with ${ENGLISH_GIVEN.length} real English first names and ${ENGLISH_SURNAMES.length} surnames, each with its meaning. Filter by era — modern, Victorian and classic, or Old English (Anglo-Saxon) — and by gender, or add a middle name. For characters, games and choosing an English name.`;
+const TITLE = "English Name Generator: First & Last Names + Meanings";
+const DESCRIPTION =
+  "Generate real English first names and surnames with meanings. Filter by gender or era (Modern, Victorian, Old English). Free, instant, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-name-generator", title: TITLE, description: DESCRIPTION, alt: "English Name Generator — English first names and surnames with meanings" });
 
