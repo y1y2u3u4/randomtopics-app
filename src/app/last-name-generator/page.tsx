@@ -14,8 +14,9 @@ import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 
 const PATH = "/last-name-generator";
-const TITLE = "Last Name Generator – Free Surnames with Meanings";
-const DESCRIPTION = "Get random surnames with meanings and origins. Filter by culture and generate up to 20 last names for characters, stories or games. Free, no signup.";
+const TITLE = "Last Name Generator: Random Surnames by Origin & Meaning";
+const DESCRIPTION =
+  "Random last name & surname generator: filter by origin/culture for real surnames with meanings, up to 20 per click, free no signup for stories & games.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — surnames by origin with meanings" });
 

@@ -12,8 +12,9 @@ import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 
 const PATH = "/japanese-name-generator";
-const TITLE = "Japanese Name Generator – Free Kanji & Meanings";
-const DESCRIPTION = "Generate Japanese first and last names with kanji, hiragana, romaji and meanings. Filter boy, girl or neutral names. Free, instant, no signup.";
+const TITLE = "Japanese Name Generator: Male, Female & Surnames + Kanji";
+const DESCRIPTION =
+  "Generate male, female & neutral Japanese first and last names with kanji, romaji & meanings. Story & fake Japanese name ideas, instant & free.";
 
 const SOCIAL = generatorSocial({ card: "japanese-name-generator", title: TITLE, description: DESCRIPTION, alt: "Japanese Name Generator — cherry blossoms, torii gate and Mount Fuji" });
 
