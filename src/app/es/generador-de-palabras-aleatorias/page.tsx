@@ -7,8 +7,8 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/es/generador-de-palabras-aleatorias";
-const TITLE = "Generador de Palabras Aleatorias — Sustantivos, Verbos y Adjetivos";
-const DESCRIPTION = `Generador de palabras aleatorias gratis con más de ${WORDS.es.length} palabras en español. Filtra por sustantivo, verbo o adjetivo, dificultad, longitud y letra inicial, o solo palabras para dibujar y hacer mímica. Hasta 50 a la vez, sin repetir.`;
+const TITLE = "Generador de Palabras Aleatorias Gratis en Español";
+const DESCRIPTION = `Generador de palabras aleatorias gratis con ${WORDS.es.length}+ palabras en español. Filtra por sustantivo, verbo, adjetivo o mímica. Sin registro.`;
 
 const SOCIAL = generatorSocial({ card: "es-generador-de-palabras-aleatorias", title: TITLE, description: DESCRIPTION, alt: "Generador de palabras aleatorias — diccionario con tarjetas de palabras" });
 
