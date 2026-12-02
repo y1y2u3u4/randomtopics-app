@@ -9,16 +9,18 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/german-name-generator";
-const TITLE = `German Name Generator — ${GERMAN_GIVEN.length} First Names & ${GERMAN_SURNAMES.length} Surnames with Meanings`;
-const DESCRIPTION = `Free German name generator with ${GERMAN_GIVEN.length} real German first names and ${GERMAN_SURNAMES.length} common surnames, each with its meaning. Filter by era — modern, classic 1930s–70s or old Germanic — and by gender, or make a noble "von" name. For characters, games and baby-name ideas.`;
+// Old title (rollback, 2026-12-02): `German Name Generator — ${GERMAN_GIVEN.length} First Names & ${GERMAN_SURNAMES.length} Surnames with Meanings`
+const TITLE = "German Name Generator: Male, Female & Surnames + Meanings";
+const DESCRIPTION = `Free German name generator: ${GERMAN_GIVEN.length} authentic male & female first names plus ${GERMAN_SURNAMES.length} surnames with meanings. Filter modern, classic or noble "von" names.`;
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "German Name Generator — German first names and surnames with meanings" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["german name generator", "german names", "german last names", "german first names", "old german names", "german surnames meaning", "random german name", "german noble names"],
+  keywords: ["german name generator", "german male names", "german female names", "german last names", "german first names", "old german names", "german surnames meaning", "random german name", "german noble names"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
+  robots: { index: true, follow: true },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
 };
@@ -70,6 +72,11 @@ const FAQ = [
     answer:
       "A few rules cover most names: W sounds like English V (Wolfgang = Volfgang), J like Y (Jürgen = Yürgen), ei like \"eye\" and ie like \"ee\" (Heinz, Dieter). Ü is like ee with rounded lips; you can write it ue (Mueller) when a form will not take umlauts.",
   },
+  {
+    question: "Can I generate German male names, female names or German last names?",
+    answer:
+      `Yes. Use the gender filter for authentic German male names (such as Lukas, Wolfgang or Siegfried) or female names (such as Emilia, Ursula or Hildegard), and every roll pairs them with one of ${GERMAN_SURNAMES.length} real German surnames with meanings — or switch to Noble for an aristocratic "von" surname.`,
+  },
 ];
 
 export default function GermanNameGeneratorPage() {
@@ -79,9 +86,9 @@ export default function GermanNameGeneratorPage() {
       path={PATH}
       name="German Name Generator"
       heading={["German Name", "Generator"]}
-      intro={`Get real German names with meanings: ${GERMAN_GIVEN.length} first names and ${GERMAN_SURNAMES.length} surnames. Pick an era and gender, then generate 10 at a time — free, no sign-up.`}
+      intro={`Generate authentic German male and female names with meanings: ${GERMAN_GIVEN.length} real first names and ${GERMAN_SURNAMES.length} surnames across modern, classic and old Germanic eras — free, no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-02"
       faq={FAQ}
       inShort={
         <>

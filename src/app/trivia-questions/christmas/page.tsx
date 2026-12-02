@@ -67,6 +67,7 @@ export default function ChristmasTriviaPage() {
       related={[
         { href: "/charades/christmas", label: "Christmas charades" },
         { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
+        { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/this-or-that/christmas", label: "Christmas this or that" },
         { href: "/would-you-rather/christmas", label: "Christmas would you rather" },
         { href: "/trivia-questions", label: "All trivia questions" },
@@ -110,7 +111,8 @@ export default function ChristmasTriviaPage() {
             Set the timer to 20 seconds for the easy round and 40 for the hard one, and play the easy questions with kids on one team and adults on
             another. Award a bonus point for the best ugly sweater, and let the team in last place choose the next round&apos;s difficulty. Warm up
             with today&apos;s <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>, act out movies and carols with{" "}
-            <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>, or switch to the
+            <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>, draw gift-exchange names with the{" "}
+            <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link>, or switch to the
             year-round <Link prefetch={false} href="/trivia-questions" className={linkClass}>trivia questions</Link> in ten categories.
           </p>
           <p>

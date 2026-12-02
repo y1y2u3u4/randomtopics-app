@@ -146,6 +146,9 @@ export default function QuestionOfTheDayPage() {
               <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 🎅 Christmas Charades
               </Link>
+              <Link prefetch={false} href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                🎁 Secret Santa Generator
+              </Link>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

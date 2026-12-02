@@ -585,6 +585,7 @@ DECEMBER_QOTD_CONFIG.relatedLinks = [
   ...DECEMBER_QOTD_CONFIG.relatedLinks,
   { label: "Christmas charades", href: "/charades/christmas", description: "272 holiday words, movies and carols to act out with a timer." },
   { label: "Christmas trivia", href: "/trivia-questions/christmas", description: "Festive questions and answers with multiple choice and host mode." },
+  { label: "Secret Santa generator", href: "/secret-santa-generator", description: "Draw gift-exchange names with couple exclusions and private reveal links — no email needed." },
 ];
 THANKSGIVING_QOTD_CONFIG.relatedLinks = [
   ...THANKSGIVING_QOTD_CONFIG.relatedLinks,
