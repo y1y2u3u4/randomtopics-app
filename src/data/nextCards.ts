@@ -57,7 +57,7 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
   {
     scene: "party",
     members: [
-      "/truth-or-dare", "/never-have-i-ever", "/most-likely-to", "/would-you-rather", "/this-or-that", "/charades", "/pictionary-word-generator",
+      "/truth-or-dare", "/never-have-i-ever", "/most-likely-to", "/friends-wrapped", "/would-you-rather", "/this-or-that", "/charades", "/pictionary-word-generator",
       "/pictionary-words", "/pictionary-phrase-generator", "/two-truths-and-a-lie", "/hot-seat-questions", "/paranoia-questions", "/put-a-finger-down",
       "/yo-mama-randomizer", "/magic-8-ball", "/topics/truth-or-dare-questions", "/topics/never-have-i-ever-questions", "/topics/most-likely-to-questions",
       "/topics/would-you-rather-questions", "/topics/this-or-that-questions",
@@ -97,6 +97,7 @@ export const NEXT_STEPS: Record<string, NextStep> = {
   "/would-you-rather": { next: t("/this-or-that", "Play This or That next", "⚖️"), collection: t("/topics/would-you-rather-questions", "Full Would You Rather list", "📋") },
   "/truth-or-dare": { next: t("/never-have-i-ever", "Play Never Have I Ever next", "🙊"), collection: t("/topics/truth-or-dare-questions", "Full Truth or Dare list", "📋") },
   "/never-have-i-ever": { next: t("/truth-or-dare", "Play Truth or Dare next", "🎲"), collection: t("/topics/never-have-i-ever-questions", "Full Never Have I Ever list", "📋") },
+  "/friends-wrapped": { next: t("/most-likely-to", "Play Most Likely To next", "👉"), collection: t("/topics/random-questions-to-ask-friends", "Questions to ask friends", "💬") },
   "/most-likely-to": { next: t("/never-have-i-ever", "Play Never Have I Ever next", "🙊"), collection: t("/topics/most-likely-to-questions", "Full Most Likely To list", "📋") },
   "/two-truths-and-a-lie": { next: t("/hot-seat-questions", "Hot Seat questions next", "🔥"), collection: t("/topics/two-truths-and-a-lie-ideas", "Two Truths ideas list", "📋") },
   "/hot-seat-questions": { next: t("/truth-or-dare", "Play Truth or Dare next", "🎲"), collection: t("/question-generator", "500+ questions for any group", "🎯") },

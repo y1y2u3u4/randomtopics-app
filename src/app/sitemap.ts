@@ -146,6 +146,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/adopt-me-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-01" });
 
   // 2026-12-01 date ideas cluster (Tinder Year in Swipe trends).
+  // 2026-12-02 Friends Wrapped (December year-in-review season).
+  entries.push({ path: "/friends-wrapped", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-02" });
   for (const p of ["date-ideas-generator", "double-date-ideas", "group-date-ideas", "cheap-date-ideas", "date-night-generator"]) {
     entries.push({ path: `/${p}`, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-01" });
   }

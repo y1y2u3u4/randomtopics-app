@@ -612,6 +612,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/friends-wrapped",
+    emoji: "🎁",
+    label: { en: "Friends Wrapped" },
+    detail: { en: "Year-in-review cards for friends" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/decision-maker",
     emoji: "🧭",
     label: { en: "Decision Maker" },

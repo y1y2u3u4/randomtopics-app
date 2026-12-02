@@ -118,6 +118,9 @@ const CARDS = [
     paper: ["<b>Stargazing picnic</b> — Free", "<b>Blanket fort movie night</b> — Free", "<b>Farmers market challenge</b> — $20", "<b>Library book swap</b> — Free", "<b>Breakfast for dinner</b> — Under $10"], paperTitle: "Under $20" },
   { id: "dates", slug: "date-night-generator", title: "Date Night Generator", line: "Roll the plan, the food and a twist", chips: ["Night in or out", "Lock & re-roll", "Send the plan"],
     paper: ["🎟️ <b>The plan</b> — Blanket fort movie night", "🍝 <b>The food</b> — Build-your-own taco bar", "✨ <b>The twist</b> — Phones in a drawer all night", "💸 Rough cost: Under $20"], paperTitle: "Tonight" },
+  // 2026-12-02 Friends Wrapped.
+  { id: "wrapped", slug: "friends-wrapped", title: "Friends Wrapped Generator", line: "Your friend group's 2026 in 7 story cards", chips: ["An award for every friend", "Song & inside joke of the year", "Free · no sign-up · 1080×1920"],
+    paper: ["🎉 <b>112</b> hangouts · <b>18.4K</b> messages", "🛋️ <b>Group Therapist</b> — Priya", "👻 <b>Group Chat Ghost</b> — Sam", "🎧 Song of the year — <b>APT.</b>", "🗺️ We are <b>The Side Quest Squad</b>"], paperTitle: "Apartment 4B · 2026 Wrapped" },
   { id: "pick", slug: "number-randomizer", title: "Number Randomizer", line: "Random numbers in any range", chips: ["1–100 in one tap", "No repeats", "Up to 1,000 at once"], mosaic: true },
   { id: "pick", slug: "random-name-picker", title: "Random Name Picker", line: "Draw names from a hat — no repeats", chips: ["Paste a class list", "Pick 1 or 10", "Random order"],
     paper: ["Ava", "Ben", "<b>✓ Chloe</b>", "Diego", "Emma", "Finn"], paperTitle: "Picked" },
