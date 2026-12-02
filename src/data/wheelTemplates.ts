@@ -82,9 +82,9 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
   {
     slug: "name-wheel",
     pageId: "name_wheel",
-    title: "Name Wheel — Random Name Spinner for Any List",
+    title: "Name Wheel: Free Random Name Spinner (CSV & Share)",
     description:
-      "A name wheel that picks a random name from your list. Paste names or import a CSV, spin, remove winners after each spin and share the wheel with a link. Free, no signup, nothing uploaded.",
+      "Spin a free name wheel to pick random names from any list. Import CSV, remove winners for no-repeat draws & share by link. Free, no signup.",
     heading: ["Name", "Wheel"],
     name: "Name Wheel",
     intro: "Paste your names, spin the name wheel and let chance pick one.",

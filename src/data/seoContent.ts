@@ -2032,9 +2032,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "random-questions-to-ask-friends",
     title: "70 Random Questions to Ask Friends for Fun Conversations",
-    metaTitle: "70 Random Questions to Ask Friends for Fun Conversations | RandomTopics",
+    metaTitle: "70 Random Questions to Ask Friends for Fun Conversations",
     metaDescription:
-      "Keep conversations interesting with 70 random questions to ask friends. From hilarious hypotheticals to deep late-night questions, never run out of things to talk about.",
+      "Spark fun conversations with 70 random questions to ask friends—from hilarious hypotheticals to deep late-night topics for road trips & hangouts.",
     heroTitle: "70 Random Questions to Ask Friends for Fun Conversations",
     heroSubtitle:
       "The perfect mix of funny, random, and deep questions that keep friend group conversations going for hours.",
