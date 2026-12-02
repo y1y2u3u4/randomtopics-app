@@ -166,8 +166,8 @@ export const seoArticlesEsPart1: SeoArticle[] = [
   {
     slug: "conversation-starters-for-couples",
     title: "60 temas de conversación profundos para parejas",
-    metaTitle: "60 temas de conversación para parejas – Gratis",
-    metaDescription: "60 preguntas divertidas, románticas y profundas para hablar con tu pareja, novio o novia. Ideas gratis para citas, cenas o conversaciones por WhatsApp.",
+    metaTitle: "Temas de Conversación para Parejas, Novio o Novia (60)",
+    metaDescription: "60 temas y preguntas para hablar con tu pareja, novio o novia por chat/WhatsApp o en citas: ideas románticas, profundas y divertidas, gratis.",
     heroTitle: "60 temas de conversación profundos para parejas",
     heroSubtitle:
       "Temas para hablar con tu novio o tu novia: desde preguntas ligeras hasta conversaciones profundas que los acercan y mantienen viva la chispa.",
