@@ -70,8 +70,11 @@ const SMALL_TOOL_EVENT = /^(random_letter_generator|random_group_generator|rando
 // 2026-12-03: /my-9-grid "How We See Each Other" 2-person template funnel events.
 const HOW_WE_SEE_EVENT = /^how_we_see_(mode_open|lock_pass|partner_start|reveal|export)$/;
 
+// 2026-12-03: /random-sentence-generator optional "Idioms & Phrases Practice" mode events.
+const IDIOMS_PRACTICE_EVENT = /^idioms_practice_(mode_open|draw|reveal|copy)$/;
+
 export function umamiDirectEvent(eventName: string): boolean {
-  return UMAMI_DIRECT_EVENTS.has(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName);
+  return UMAMI_DIRECT_EVENTS.has(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName);
 }
 
 /** generate_success count in this browser tab session (drives the Host mode entry). */

@@ -79,3 +79,14 @@ for (const name of ['how_we_see_mode_open','how_we_see_lock_pass','how_we_see_pa
 }
 umami.length=0;track('how_we_see_other',{});assert.equal(umami.length,0);
 console.log('PASS: how_we_see_* 2-person grid events reach Umami');
+
+// 2026-12-03: /random-sentence-generator "Idioms & Phrases Practice" events reach Umami without leaking free text.
+for (const name of ['idioms_practice_mode_open','idioms_practice_draw','idioms_practice_reveal','idioms_practice_copy']) {
+  umami.length=0;track(name,{tool_type:'random_sentence_idioms',content_source:'everyday',entry_point:'mode_toggle',locale:'en',idiom_text:'Break the ice'});
+  assert.equal(umami.length,1,name);assert.equal(umami[0][0],name);
+  assert.equal(umami[0][1].tool_type,'random_sentence_idioms');
+  assert.equal(umami[0][1].content_source,'everyday');
+  assert.equal(umami[0][1].idiom_text,undefined,'no free text to Umami');
+}
+umami.length=0;track('idioms_practice_other',{});assert.equal(umami.length,0);
+console.log('PASS: idioms_practice_* events reach Umami');
