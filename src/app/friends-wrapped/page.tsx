@@ -1,64 +1,68 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
-import FriendsWrapped from "@/components/generators/FriendsWrapped";
-import { AWARDS, PERSONALITIES } from "@/data/generators/friendsWrapped";
+import WrappedMakerCta from "@/components/generators/WrappedMakerCta";
+import { AWARDS, CATEGORIES, PERSONALITIES, QUESTIONS, SUGGESTIONS } from "@/data/generators/friendsWrapped";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/friends-wrapped";
-const TITLE = "Friends Wrapped Generator 2026: Free Year in Review Cards";
-const DESCRIPTION = "Free Friends Wrapped generator for your friend group or best friend: 7 Wrapped-style 1080×1920 story cards with stats, an award for each friend, song, inside joke and group personality. No sign-up, no watermark.";
-const SOCIAL = generatorSocial({ card: "friends-wrapped", title: TITLE, description: DESCRIPTION, alt: "Friends Wrapped — a 2026 year-in-review story card for a friend group" });
+const IDEA_COUNT = CATEGORIES.length + AWARDS.length + PERSONALITIES.length + QUESTIONS.length;
+const TITLE = "Friends Wrapped Ideas: Awards, Categories & Questions to Ask";
+const DESCRIPTION = `${IDEA_COUNT} Friends Wrapped ideas: what to put on each slide, ${AWARDS.length} funny awards for your friends, friend group personalities and ${QUESTIONS.length} questions to ask the group chat — plus example cards.`;
+const SOCIAL = generatorSocial({ card: "friends-wrapped", title: TITLE, description: DESCRIPTION, alt: "Friends Wrapped ideas — example year-in-review cards for a friend group" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["friends wrapped", "friends wrapped generator", "friend wrapped", "friendship wrapped", "best friend wrapped", "friends wrapped template", "wrapped for friends", "friend group year in review", "spotify wrapped for friends"],
+  keywords: ["friends wrapped ideas", "friends wrapped", "friends wrapped categories", "friend group awards", "friendship wrapped questions", "wrapped for friends ideas", "best friend wrapped ideas"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
 };
 
+const IMG = "/generators/friends-wrapped";
+const DECK = [
+  ["college-cover", "Cover card"], ["college-numbers", "By the numbers card"], ["college-awards", "Awards card"], ["college-joke", "Song and inside joke card"],
+  ["college-year", "Moment of the year card"], ["college-personality", "Friend group personality card"], ["college-summary", "Summary card"],
+] as const;
+const EXAMPLES = [
+  { src: "college-summary", label: "College roommates", note: "4 friends · cozy nights in" },
+  { src: "bestie-summary", label: "Best friends", note: "2 names = a best-friend Wrapped" },
+  { src: "squad-summary", label: "Big friend group", note: "6 friends · chaotic plans" },
+];
+
 const FAQ = [
   {
-    question: "What is Friends Wrapped?",
-    answer: "Friends Wrapped is a year-in-review for your friend group, in the style of the music-app Wrapped recaps that come out every December. Instead of your top artists it shows how many times you hung out, your group chat's message count, your song and inside joke of the year, the moment everyone still talks about, an award for each friend and your friend group's personality.",
+    question: "What should I put in a Friends Wrapped?",
+    answer: "The classic set is: a cover with everyone's names, your numbers (hangouts and group chat messages), your top spot, an award for each friend, the song and inside joke of the year, the moment of the year, your friend group personality, a goal for next year and one summary card. You don't need exact numbers — a confident guess is part of the joke.",
   },
   {
-    question: "How do I make a Friends Wrapped?",
-    answer: "Type your group name and add 2–8 friends, fill in hangouts and a rough message count, then add your top spot, song, inside joke, moment of the year and next year's goal (or press \"Fill the rest for me\"). The 7 cards update as you type. Press \"Save all 7 cards\" to download them, or share them straight to Instagram Stories from your phone.",
+    question: "What are good Friends Wrapped awards?",
+    answer: `Pick awards everyone will recognise instantly: Always Fashionably Late, Group Therapist, Group Chat Ghost, Aux Cord Royalty, Designated Photographer, Agent of Chaos, Group Mom and Main Character. The list above has ${AWARDS.length} with a one-line roast for each — give every friend exactly one so nobody is left out.`,
   },
   {
-    question: "Can I make a Wrapped for just my best friend?",
-    answer: "Yes. Add exactly two names and the cards switch to best-friend wording — \"Our year as best friends\", \"Messages between us\", \"Your friendship personality\" and \"The duo\" on the summary card.",
+    question: "How do I get my friends to help fill it in?",
+    answer: `Paste a few of the ${QUESTIONS.length} questions above into the group chat — "What song will always remind you of us this year?" and "What's the inside joke you could never explain?" get the most replies. Collect the answers, then drop them into the maker.`,
   },
   {
-    question: "What size are the cards? Will they fit Instagram Stories?",
-    answer: "Every card is 1080×1920 PNG, the exact size of an Instagram, TikTok or Snapchat story, so nothing gets cropped. On a phone, \"Save all 7 cards\" opens the share sheet with all seven images; on a computer they download one after another.",
+    question: "Can I make one for just my best friend?",
+    answer: "Yes. Use the same categories with two names and change the wording: \"Our year as best friends\", \"Messages between us\" and \"The duo\" on the summary card. Best-friend awards work best when they're about the two of you (e.g. who's the planner and who's always late).",
   },
   {
-    question: "Do I need to connect Spotify, Instagram or my group chat?",
-    answer: "No. Nothing is connected or uploaded — you type the numbers yourself (a rough guess is fine) and the cards are drawn in your browser. It's free, with no sign-up and no watermark. Friends Wrapped isn't affiliated with Spotify.",
-  },
-  {
-    question: "Can my friends see the same Wrapped?",
-    answer: "Press \"Copy link\". Everything you typed is stored inside the link itself (after the #), so when your friends open it they see the same cards and can save them too. We don't keep a copy on a server.",
-  },
-  {
-    question: "How are the awards and group personality picked?",
-    answer: `There are ${AWARDS.length} awards (Group Therapist, Always Fashionably Late, Group Chat Ghost, Aux Cord Royalty…). Each friend gets a different one at random; tap an award to swap it or press "Shuffle awards". The group personality is one of ${PERSONALITIES.length} — it's matched to the vibe chips you pick, such as cozy nights in, chaotic plans or deep talks.`,
+    question: "Where do I make the actual cards?",
+    answer: "Use the Friends Wrapped maker linked on this page: type your friends, numbers and highlights and it turns them into story cards you can save and post. This page is the idea list for planning what goes on them.",
   },
 ];
 
-export default function FriendsWrappedPage() {
+export default function FriendsWrappedIdeasPage() {
   return (
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Friends Wrapped"
-      heading={["Friends Wrapped", "Generator 2026"]}
-      intro="Your friend group's year in review: hangouts, inside jokes, song of the year and an award for everyone — 7 story cards to post or send to the group chat."
+      name="Friends Wrapped Ideas"
+      heading={["Friends Wrapped", "Ideas"]}
+      intro="What to put on every slide, funny awards for each friend and questions to ask the group chat — then make your cards in one click."
       description={DESCRIPTION}
       updated="2026-12-02"
       faq={FAQ}
@@ -70,75 +74,99 @@ export default function FriendsWrappedPage() {
       ]}
       inShort={
         <>
-          This Friends Wrapped generator is free, needs no sign-up and adds no watermark. It works for a friend group (3–8 people) or a best
-          friend (2 names). Add the names, your hangouts and message count, top spot, song
-          and inside joke of the year, and it makes 7 story cards (1080×1920): cover, by the numbers, awards for each friend, soundtrack and joke,
-          moment of the year, your friend group personality and a summary card. Save them as PNG images or share one link — nothing is uploaded.
+          A Friends Wrapped is a year-in-review for your friend group in the style of December&apos;s music Wrapped recaps. The usual slides are a cover,
+          your numbers (hangouts and messages), top spot, an award for each friend, song and inside joke of the year, moment of the year, friend group
+          personality, next year&apos;s goal and a summary card. Below: {CATEGORIES.length} slide ideas, {AWARDS.length} awards, {PERSONALITIES.length} friend
+          group personalities and {QUESTIONS.length} questions to ask — plus a maker that turns them into story cards.
         </>
       }
       content={
         <>
-          <SectionTitle>How to make your Friends Wrapped</SectionTitle>
+          <SectionTitle>{CATEGORIES.length} Friends Wrapped categories (slide by slide)</SectionTitle>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="text-left text-[var(--text-muted)]"><th className="py-2 pr-3">Slide</th><th className="py-2 pr-3">What goes on it</th><th className="py-2">Example</th></tr>
+              </thead>
+              <tbody className="[&_td]:py-2 [&_td]:pr-3 [&_tr]:border-t [&_tr]:border-white/10">
+                {CATEGORIES.map((c) => (
+                  <tr key={c.name}><td className="whitespace-nowrap">{c.emoji} {c.name}</td><td>{c.what}</td><td className="text-[var(--text-secondary)]">{c.example}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <SectionTitle>{AWARDS.length} funny awards for your friends</SectionTitle>
+          <ul className="grid sm:grid-cols-2 gap-2 not-prose">
+            {AWARDS.map((a) => (
+              <li key={a.id} className="rounded-xl border border-white/10 bg-black/20 px-3 py-2">
+                <span className="font-semibold text-[var(--text-primary)]">{a.emoji} {a.title}</span>
+                <span className="block text-xs text-[var(--text-muted)]">{a.line}</span>
+              </li>
+            ))}
+          </ul>
+
+          <SectionTitle>{QUESTIONS.length} questions to ask the group chat</SectionTitle>
           <ol className="list-decimal pl-5 space-y-1">
-            <li><strong>Name the group and add friends</strong> — 2–8 people. Two names makes it a best-friend Wrapped.</li>
-            <li><strong>Guess the numbers</strong> — times you hung out and roughly how many messages the group chat sent. Nobody&apos;s checking.</li>
-            <li><strong>Add the highlights</strong> — top spot, song of the year, inside joke, moment of the year and a goal for next year. Stuck? Tap a suggestion or &quot;Fill the rest for me&quot;.</li>
-            <li><strong>Hand out awards</strong> — everyone gets one. Tap to swap until the Group Chat Ghost is the right person.</li>
-            <li><strong>Save all 7 cards</strong> and post them as a story, or send the link so everyone gets a copy.</li>
+            {QUESTIONS.map((q) => <li key={q}>{q}</li>)}
           </ol>
 
-          <SectionTitle>The 7 cards</SectionTitle>
+          <SectionTitle>{PERSONALITIES.length} friend group personalities</SectionTitle>
+          <ul className="space-y-1.5">
+            {PERSONALITIES.map((p) => <li key={p.id}><strong>{p.emoji} {p.name}</strong> — {p.blurb}</li>)}
+          </ul>
+
+          <SectionTitle>Inside joke, moment and goal ideas</SectionTitle>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
-              <thead>
-                <tr className="text-left text-[var(--text-muted)]"><th className="py-2 pr-3">Card</th><th className="py-2 pr-3">What&apos;s on it</th><th className="py-2">Comes from</th></tr>
-              </thead>
               <tbody className="[&_td]:py-2 [&_td]:pr-3 [&_tr]:border-t [&_tr]:border-white/10">
-                <tr><td>1. Cover</td><td>Year, group name, everyone&apos;s names</td><td>Your names</td></tr>
-                <tr><td>2. By the numbers</td><td>Hangouts, ≈ hours together, messages, ≈ per day, top spot</td><td>Your guesses</td></tr>
-                <tr><td>3. Awards</td><td>One superlative per friend with a one-line roast</td><td>{AWARDS.length} awards, random or hand-picked</td></tr>
-                <tr><td>4. Song &amp; joke</td><td>&quot;On repeat&quot; song of the year and the inside joke</td><td>You (or a suggestion)</td></tr>
-                <tr><td>5. Moment of the year</td><td>The night everyone still talks about + next year&apos;s goal</td><td>You</td></tr>
-                <tr><td>6. Group personality</td><td>e.g. The Side Quest Squad, The 2am Philosophers</td><td>{PERSONALITIES.length} personalities matched to your vibe</td></tr>
-                <tr><td>7. Summary</td><td>The crew, awards, stats, song and personality on one card</td><td>Everything above</td></tr>
+                <tr><td className="whitespace-nowrap font-semibold">😂 Inside jokes</td><td>{SUGGESTIONS.joke.join(" · ")}</td></tr>
+                <tr><td className="whitespace-nowrap font-semibold">✨ Moments</td><td>{SUGGESTIONS.moment.join(" · ")}</td></tr>
+                <tr><td className="whitespace-nowrap font-semibold">📍 Top spots</td><td>{SUGGESTIONS.spot.join(" · ")}</td></tr>
+                <tr><td className="whitespace-nowrap font-semibold">🎯 Next year</td><td>{SUGGESTIONS.goal.join(" · ")}</td></tr>
               </tbody>
             </table>
           </div>
 
-          <SectionTitle>Friends Wrapped generator vs other options</SectionTitle>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse">
-              <thead>
-                <tr className="text-left text-[var(--text-muted)]"><th className="py-2 pr-3"></th><th className="py-2 pr-3">This generator</th><th className="py-2 pr-3">Single-card makers</th><th className="py-2">Editable template</th></tr>
-              </thead>
-              <tbody className="[&_td]:py-2 [&_td]:pr-3 [&_tr]:border-t [&_tr]:border-white/10">
-                <tr><td>Free cards</td><td>7 story cards</td><td>1 card (multi-card packs often paid)</td><td>Depends on the template</td></tr>
-                <tr><td>Time to make</td><td>About 2 minutes</td><td>About 2 minutes</td><td>20–40 minutes of dragging text boxes</td></tr>
-                <tr><td>An award for each friend</td><td>Yes, {AWARDS.length} to pick from</td><td>Rarely</td><td>Type them yourself</td></tr>
-                <tr><td>Ideas when you&apos;re stuck</td><td>Suggestions + random fill</td><td>Some</td><td>Blank boxes</td></tr>
-                <tr><td>Best-friend version</td><td>Automatic with 2 names</td><td>Sometimes</td><td>Separate template</td></tr>
-                <tr><td>Share with the group</td><td>One link, everyone sees the same cards</td><td>Send the image</td><td>Send images by hand</td></tr>
-                <tr><td>Sign-up / watermark</td><td>No / no</td><td>Varies</td><td>Usually an account</td></tr>
-              </tbody>
-            </table>
+          <SectionTitle>Examples</SectionTitle>
+          <div className="grid grid-cols-3 gap-3 sm:gap-5 not-prose">
+            {EXAMPLES.map((e) => (
+              <figure key={e.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static story-card examples, fixed size */}
+                <img src={`${IMG}/${e.src}.webp`} alt={`${e.label} Friends Wrapped summary card example`} width={540} height={960} loading="lazy" className="w-full h-auto rounded-2xl" />
+                <figcaption className="mt-1.5 text-sm"><span className="font-semibold text-[var(--text-primary)]">{e.label}</span><span className="block text-xs text-[var(--text-muted)]">{e.note}</span></figcaption>
+              </figure>
+            ))}
           </div>
+          <div className="mt-6 text-center"><WrappedMakerCta placement="examples" label="Make yours →" /></div>
 
-          <SectionTitle>Ideas for your highlights</SectionTitle>
           <p>
-            Not sure what to put? Good moments of the year are the ones with a story: the road trip that went sideways, the concert you screamed
-            through, someone moving in, the 3am diner run. For the inside joke, pick the one you&apos;d have to explain to anyone outside the chat.
-            Want more to talk about at the next hangout? Try{" "}
+            More for your next hangout:{" "}
             <Link prefetch={false} href="/most-likely-to" className={linkClass}>most likely to questions</Link>,{" "}
-            <Link prefetch={false} href="/topics/random-questions-to-ask-friends" className={linkClass}>random questions to ask friends</Link> or plan the
-            next one with{" "}
+            <Link prefetch={false} href="/topics/random-questions-to-ask-friends" className={linkClass}>random questions to ask friends</Link> and{" "}
             <Link prefetch={false} href="/group-date-ideas" className={linkClass}>group hangout ideas</Link>. Doing a music recap too? Make a{" "}
             <Link prefetch={false} href="/my-9-albums" className={linkClass}>My 9 albums grid</Link>.
           </p>
-          <p className="text-xs text-[var(--text-muted)]">Friends Wrapped is an independent fan-made tool and is not affiliated with or endorsed by Spotify.</p>
+          <p className="text-xs text-[var(--text-muted)]">Friends Wrapped is an independent idea, not affiliated with or endorsed by Spotify.</p>
         </>
       }
     >
-      <FriendsWrapped />
+      <section id="tool" className="max-w-4xl mx-auto px-4 sm:px-6 scroll-mt-20">
+        <div className="glass-card p-4 sm:p-6">
+          <div className="flex gap-3 overflow-x-auto pb-2 snap-x" aria-label="Example Friends Wrapped story cards">
+            {DECK.map(([src, alt], i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- static story-card examples, fixed size
+              <img key={src} src={`${IMG}/${src}.webp`} alt={`Friends Wrapped example — ${alt}`} width={540} height={960}
+                loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined}
+                className="snap-start shrink-0 w-[42%] sm:w-[23%] h-auto rounded-2xl shadow-lg shadow-black/30" />
+            ))}
+          </div>
+          <div className="mt-4 flex flex-col sm:flex-row items-center gap-3 sm:justify-between">
+            <p className="text-sm text-[var(--text-secondary)] text-center sm:text-left">Example deck: 7 story cards with an award for every friend</p>
+            <WrappedMakerCta placement="hero" />
+          </div>
+        </div>
+      </section>
     </GeneratorPageShell>
   );
 }

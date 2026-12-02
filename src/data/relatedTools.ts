@@ -15,7 +15,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/truth-or-dare", label: "Truth or Dare", emoji: "🎲", blurb: "Family-safe to spicy", groups: ["party"] },
   { href: "/never-have-i-ever", label: "Never Have I Ever", emoji: "🙊", blurb: "Statements for game night", groups: ["party"] },
   { href: "/most-likely-to", label: "Most Likely To", emoji: "👉", blurb: "Who in the room would…", groups: ["party"] },
-  { href: "/friends-wrapped", label: "Friends Wrapped", emoji: "🎁", blurb: "Year-in-review cards for friends", groups: ["party"] },
+  { href: "/friends-wrapped", label: "Friends Wrapped Ideas", emoji: "🎁", blurb: "Awards & categories for friends", groups: ["party"] },
   { href: "/two-truths-and-a-lie", label: "Two Truths and a Lie", emoji: "🕵️", blurb: "Icebreaker with examples", groups: ["party", "classroom"] },
   { href: "/spin-the-wheel", label: "Spin the Wheel", emoji: "🎡", blurb: "Pick a topic or a person", groups: ["party", "classroom"] },
   { href: "/yo-mama-randomizer", label: "Yo Mama Randomizer", emoji: "😂", blurb: "Clean roast jokes", groups: ["party"] },

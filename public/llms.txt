@@ -53,7 +53,7 @@
 - [Double Date Ideas](https://randomtopics.app/double-date-ideas): double date ideas for two couples with a random picker that splits the plan between Couple A and Couple B.
 - [Group Date Ideas](https://randomtopics.app/group-date-ideas): group date ideas for adults and teens (teen mode drops bars and alcohol); the plan is split between everyone in the group.
 - [Cheap Date Ideas](https://randomtopics.app/cheap-date-ideas): cheap date ideas, all under $20 for two and many free, with a random picker and rough cost for each.
-- [Friends Wrapped Generator](https://randomtopics.app/friends-wrapped): free Wrapped-style year in review for a friend group (2–8 friends; 2 names = best-friend version). Makes 7 story cards at 1080×1920 PNG — cover, hangouts & messages, an award for each friend, song and inside joke of the year, moment of the year, friend group personality, summary. No sign-up, no watermark, nothing uploaded; share link reproduces the same cards.
+- [Friends Wrapped Ideas](https://randomtopics.app/friends-wrapped): what to put on each slide of a Friends Wrapped (friend group year in review) — 11 slide categories, 16 funny awards for friends, 12 friend group personalities, 20 questions to ask the group chat, example story cards, and a link to a maker that builds the cards.
 - [Date Night Generator](https://randomtopics.app/date-night-generator): rolls a whole date night — activity, food and a twist — for a night in or out within a budget; lock cards and re-roll the rest.
 
 ## Citation generators

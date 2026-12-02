@@ -1,5 +1,5 @@
-// Friends Wrapped (2026-12-02): copy banks for the year-in-review cards.
-// Everything is hand-written; the tool only picks, fills and draws.
+// Friends Wrapped ideas (2026-12-02): hand-written idea lists for /friends-wrapped.
+// The generator itself lives on friendshipwrapped.com (branch friends-wrapped-generator-full).
 
 export interface Award {
   id: string;
@@ -67,7 +67,7 @@ export const PERSONALITIES: Personality[] = [
   { id: "snack-cartel", name: "The Snack Cartel", emoji: "🍕", blurb: "Every hangout is secretly a food tour. Every food tour is secretly a hangout.", tags: ["food", "games"] },
 ];
 
-/** Tap-to-fill suggestions for the free-text fields. */
+/** Fill-in ideas for each highlight. */
 export const SUGGESTIONS = {
   spot: ["Our usual booth", "Someone's couch", "The group chat", "That one taco place", "The beach", "The park bench", "Karaoke room 4", "The 24h diner"],
   song: ["Espresso", "APT.", "Birds of a Feather", "Die With A Smile", "Mr. Brightside", "Pink Pony Club", "Abracadabra", "Dancing Queen"],
@@ -76,53 +76,44 @@ export const SUGGESTIONS = {
   goal: ["Actually take the trip", "Monthly dinner, no excuses", "One photo with everyone in it", "Stop saying “we should hang out”", "A friend-group holiday", "Learn one TikTok dance together", "Finish the group chat backlog", "More beach days"],
 };
 
-export const GROUP_NAMES = ["The Group Chat", "The Usual Suspects", "Besties Inc.", "The Core Four", "The Gang", "Chaos Crew", "The Council", "The Squad"];
+/** Where the "Make yours" button goes (the standalone generator site). */
+export const WRAPPED_MAKER_URL = "https://friendshipwrapped.com/";
 
-export interface Theme {
-  id: string;
-  label: string;
-  /** Two gradient stops, an accent and a text colour on top. */
-  a: string;
-  b: string;
-  accent: string;
-  ink: string;
-}
-
-export const THEMES: Theme[] = [
-  { id: "neon", label: "Neon", a: "#1db954", b: "#0b3d2e", accent: "#c6ff4a", ink: "#ffffff" },
-  { id: "sunset", label: "Sunset", a: "#ff5c8a", b: "#ff9a3d", accent: "#fff2a8", ink: "#ffffff" },
-  { id: "berry", label: "Berry", a: "#7b2ff7", b: "#f107a3", accent: "#ffd6f5", ink: "#ffffff" },
-  { id: "ocean", label: "Ocean", a: "#0b4fff", b: "#00c2d1", accent: "#d8fbff", ink: "#ffffff" },
-  { id: "cream", label: "Cream", a: "#fff1dc", b: "#ffd7b5", accent: "#e2463b", ink: "#2a1720" },
+/** Slide/category ideas for a Friends Wrapped, in a good posting order. */
+export const CATEGORIES: { name: string; emoji: string; what: string; example: string }[] = [
+  { name: "Cover", emoji: "🎁", what: "Group name, the year and everyone's names", example: "Apartment 4B — 2026 Friends Wrapped" },
+  { name: "By the numbers", emoji: "📊", what: "Times you hung out, messages in the group chat, hours on FaceTime", example: "112 hangouts · 18.4K messages" },
+  { name: "Top spot", emoji: "📍", what: "Where you ended up most", example: "Someone's couch" },
+  { name: "Awards", emoji: "🏆", what: "One superlative per friend", example: "Group Therapist — Priya" },
+  { name: "Song of the year", emoji: "🎧", what: "The song the whole group screamed", example: "APT." },
+  { name: "Inside joke of the year", emoji: "😂", what: "The one you'd have to explain to anyone outside the chat", example: "“Who invited Kevin?”" },
+  { name: "Moment of the year", emoji: "✨", what: "The night everyone still talks about", example: "The road trip that went sideways" },
+  { name: "Most-used emoji / word", emoji: "💬", what: "What your group chat says most", example: "💀 (used 1,204 times)" },
+  { name: "Friend group personality", emoji: "🧭", what: "What kind of friend group you are", example: "The Side Quest Squad" },
+  { name: "Next year's goal", emoji: "🎯", what: "The plan you'll actually do next year", example: "Actually take the trip" },
+  { name: "Summary", emoji: "🗂️", what: "Everything on one card — the one people screenshot", example: "Crew, awards, stats, song, personality" },
 ];
 
-/** Example groups for the "examples" section and the first paint. */
-export const EXAMPLE_GROUPS = [
-  {
-    id: "college",
-    label: "College roommates",
-    state: {
-      group: "Apartment 4B", year: 2026, theme: "berry", names: ["Maya", "Jordan", "Priya", "Sam"],
-      hangouts: 112, messages: 18400, spot: "Someone's couch", song: "APT.", joke: "“Who invited Kevin?”",
-      moment: "Moving in together", goal: "Actually take the trip", tags: ["chill", "online"] as Tag[], seed: 7,
-    },
-  },
-  {
-    id: "bestie",
-    label: "Best friends",
-    state: {
-      group: "Us Two", year: 2026, theme: "sunset", names: ["Lena", "Ava"],
-      hangouts: 64, messages: 9200, spot: "The 24h diner", song: "Birds of a Feather", joke: "Five minutes away",
-      moment: "The 3am diner run", goal: "A friend-group holiday", tags: ["deep", "night"] as Tag[], seed: 21,
-    },
-  },
-  {
-    id: "squad",
-    label: "Big friend group",
-    state: {
-      group: "Chaos Crew", year: 2026, theme: "neon", names: ["Leo", "Nia", "Marcus", "Zoe", "Ben", "Isla"],
-      hangouts: 41, messages: 36500, spot: "Karaoke room 4", song: "Mr. Brightside", joke: "The parking lot incident",
-      moment: "The road trip that went sideways", goal: "One photo with everyone in it", tags: ["chaos", "travel"] as Tag[], seed: 3,
-    },
-  },
+/** Questions to send the group chat so everyone helps fill it in. */
+export const QUESTIONS: string[] = [
+  "What was our best night out this year?",
+  "Which trip or day out would you redo tomorrow?",
+  "What song will always remind you of us this year?",
+  "What's the inside joke you'd never be able to explain to anyone else?",
+  "Who was always late — and what was their best excuse?",
+  "Who sent the most unhinged text of the year?",
+  "Where did we end up the most?",
+  "What's the funniest photo of us from this year?",
+  "Who gave the best advice this year?",
+  "What did we eat way too much of?",
+  "What's one thing we said we'd do and never did?",
+  "Who changed the most this year?",
+  "Which group chat message did you screenshot?",
+  "What was our most chaotic plan?",
+  "Who's the most likely to plan next year's trip?",
+  "What new tradition did we start?",
+  "What's the best thing someone in the group did for you?",
+  "Which show or game took over our hangouts?",
+  "What's one word for our year?",
+  "What should we finally do next year?",
 ];
