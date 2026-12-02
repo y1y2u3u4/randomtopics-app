@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { load } from './lib/load-typescript.mjs';
 const server = load('src/lib/speech/server.ts');
-const { transcriptSchema } = load('src/lib/speech/schema.ts');
+const { FALLBACK_MODEL, MODEL, transcriptSchema } = load('src/lib/speech/schema.ts');
 const original = { fetch: globalThis.fetch, error: console.error, info: console.info, now: Date.now, timeout: AbortSignal.timeout };
 const privateText = 'PRIVATE_SPEECH_CONTENT: A short walk helps me think clearly before returning to work.';
 const privateAudio = [{ type: 'input_audio', input_audio: { data: 'PRIVATE_AUDIO', format: 'wav' } }];
@@ -55,7 +55,8 @@ try {
   reset([new Response('leaked', { status: 403 }), valid()]);
   const fallback = await server.modelCall(transcriptSchema, 'speech_transcript', 'Transcribe.', privateAudio);
   assert.equal(fallback.value.transcript, privateText); assert.equal(requests.length, 2);
-  assert.equal(requests[0].model, 'google/gemini-2.5-flash'); assert.equal(requests[1].model, 'qwen/qwen3.8-omni-flash');
+  assert.equal(MODEL, 'google/gemini-3.5-flash-lite'); assert.equal(FALLBACK_MODEL, 'qwen/qwen3.8-omni-flash');
+  assert.equal(requests[0].model, MODEL); assert.equal(requests[1].model, FALLBACK_MODEL);
   assert.deepEqual(requests[0].messages, requests[1].messages, 'Fallback sends the same request');
   assert.equal(requests[1].provider.data_collection, 'deny');
   assert.deepEqual(timeouts, [55000], 'Fallback shares the original deadline');

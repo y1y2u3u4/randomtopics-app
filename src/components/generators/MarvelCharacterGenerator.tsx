@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { NEXT_GENERATOR_RESULT_EVENT } from "@/data/nextGenerator";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { newSeed, createRng, shuffle } from "@/lib/randomGenerators";
@@ -247,7 +248,7 @@ function WheelMode({ pool }: { pool: MarvelCharacter[] }) {
     const target = 360 - (i * seg + seg / 2);
     const next = angle - (angle % 360) + 360 * 6 + target;
     setWinner(null); setSpinning(true); setAngle(next);
-    window.setTimeout(() => { setSpinning(false); setWinner(slots[i]); }, 4200);
+    window.setTimeout(() => { setSpinning(false); setWinner(slots[i]); window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT)); }, 4200);
     track("tool_use", { tool_type: TOOL, action: "wheel_spin", locale: "en" });
   };
 
@@ -378,6 +379,7 @@ function DailyMode() {
       setStreak(s); save(STREAK_KEY, s);
     }
     setMsg(solved ? "" : next.guesses.length >= MAX_GUESSES ? "" : "Not quite — here's another clue.");
+    if (solved || next.guesses.length >= MAX_GUESSES) window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT));
     track("tool_use", { tool_type: TOOL, action: solved ? "daily_solved" : "daily_guess", locale: "en" });
   };
   const shareText = `Marvel character of the day #${dayIdx}: ${state.solved ? `got it in ${state.guesses.length}/${MAX_GUESSES}` : "stumped"} ${grid}\n${PAGE_URL}`;

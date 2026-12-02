@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const MAX_AUDIO_BYTES = 3_500_000;
 export const MAX_SECONDS = 120;
-export const MODEL = "google/gemini-2.5-flash";
+export const MODEL = "google/gemini-3.5-flash-lite";
 // Non-Google fallback when the primary provider errors (audio in + strict JSON schema).
 export const FALLBACK_MODEL = "qwen/qwen3.8-omni-flash";
 const note = z.string().trim().min(1).max(700);

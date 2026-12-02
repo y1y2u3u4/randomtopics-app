@@ -14,10 +14,20 @@ const THIS_OR_THAT = card("/this-or-that", "This or That", "⚖️");
 const DEBATE = card("/debate", "Debate Topics", "⚔️");
 const CONVERSATION = card("/conversation", "Conversation Starters", "💬");
 const WYR = card("/would-you-rather", "Would You Rather", "🤔");
+const MARVEL = card("/random-marvel-character-generator", "Marvel Characters", "🦸");
+const SUPERPOWER = card("/random-superpower-generator", "Random Superpowers", "⚡");
+const CHARACTER = card("/random-character-generator", "Random Character", "🎭");
+const CHARACTER_NAME = card("/character-name-generator", "Character Names", "✒️");
+const WRITING = card("/writing", "Writing Prompts", "✍️");
 
-/** The three highest-traffic generators get the row first; roll out wider after the D+3 read. */
+/** Top 3 generators launched 2026-11-29 (+9.3% PV/sess); expanded 2026-12-02 to 5 more high-traffic tools. */
 export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/this-or-that": [QOTD, WYR, CONVERSATION],
   "/spin-the-wheel": [THIS_OR_THAT, QOTD, DEBATE],
   "/conversation": [QOTD, THIS_OR_THAT, DEBATE],
+  "/debate": [QOTD, THIS_OR_THAT, CONVERSATION],
+  "/speech": [DEBATE, QOTD, CONVERSATION],
+  "/random-marvel-character-generator": [SUPERPOWER, CHARACTER, CHARACTER_NAME],
+  "/random-superpower-generator": [MARVEL, CHARACTER, CHARACTER_NAME],
+  "/random-theme-generator": [WRITING, CHARACTER, THIS_OR_THAT],
 };
