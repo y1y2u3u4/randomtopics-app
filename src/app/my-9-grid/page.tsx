@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
-import NineGridMaker from "@/components/generators/NineGridMaker";
+import MyNineGridWorkspace from "@/components/generators/MyNineGridWorkspace";
 import NineGridTabs from "@/components/generators/NineGridTabs";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
@@ -46,13 +46,15 @@ export default function MyNineGridPage() {
         <>
           <SectionTitle>Any topic, nine pictures</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "The My 9 trend works for anything: K-pop groups, characters, foods, cities, TV shows. Add your nine pictures, give the grid a title like “My 9 Comfort Foods”, and download it. Ranking video games? The <a href=\"/my-9-games\" class=\"text-[var(--neon-cyan)] hover:underline\">My 9 Games template</a> searches games and adds the box art for you." }} />
+          <SectionTitle>How We See Each Other (2-Person Template)</SectionTitle>
+          <p>Switch to the <strong>How We See Each Other (2-Person)</strong> mode above for the viral couple or best-friend 9-grid challenge. Customize the 9 prompts (Animal, Place, Color, Food, Season, Drink, Vibe, Object, Song / Hobby), let Person A fill and lock their grid without spoilers, pass the device to Person B, then reveal and download one HD side-by-side comparison PNG.</p>
           <SectionTitle>Tips</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "Square pictures look best. Turn on Show titles to print each file name under its picture — rename files before adding them if you want neat captions." }} />
         </>
       }
     >
       <NineGridTabs current="any" />
-      <NineGridMaker kind="any" />
+      <MyNineGridWorkspace />
     </GeneratorPageShell>
   );
 }

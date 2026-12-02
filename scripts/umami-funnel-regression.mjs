@@ -69,3 +69,13 @@ for (const name of ['speech_timer_start','speech_reroll','speech_rubric_open','d
 }
 umami.length=0;track('speech_other',{});track('debate_rubric_open',{});assert.equal(umami.length,0);
 console.log('PASS: speech/debate timer, reroll, rubric events reach Umami');
+
+// 2026-12-03: /my-9-grid "How We See Each Other" 2-person events reach Umami without leaking free text.
+for (const name of ['how_we_see_mode_open','how_we_see_lock_pass','how_we_see_partner_start','how_we_see_reveal','how_we_see_export']) {
+  umami.length=0;track(name,{tool_type:'my_9_grid_how_we_see',share_method:'download',locale:'en',person_name:'Alex'});
+  assert.equal(umami.length,1,name);assert.equal(umami[0][0],name);
+  assert.equal(umami[0][1].tool_type,'my_9_grid_how_we_see');
+  assert.equal(umami[0][1].person_name,undefined,'no free text to Umami');
+}
+umami.length=0;track('how_we_see_other',{});assert.equal(umami.length,0);
+console.log('PASS: how_we_see_* 2-person grid events reach Umami');
