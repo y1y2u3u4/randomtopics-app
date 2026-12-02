@@ -259,6 +259,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/group-date-ideas",
   "/cheap-date-ideas",
   "/date-night-generator",
+  "/friends-wrapped",
   "/asa-citation-generator",
   "/acs-citation-generator",
   "/chicago-citation-generator",
