@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-place-generator";
-const TITLE = `Random Place Generator — ${PLACES.length} Places: Everyday, Real Landmarks & Fantasy`;
-const DESCRIPTION = `Free random place generator with ${PLACES.length} places, each with a one-line description: everyday settings, real landmarks and cities, natural wonders, and fantasy or sci-fi locations. Filter by type and mood for writing prompts, drawing and games.`;
+const TITLE = "Random Place Generator: 208 Real & Fantasy Places (Free)";
+const DESCRIPTION =
+  "Pick from 208 random places—everyday settings, real landmarks, cities & fantasy worlds—filtered by type and mood for writing or games. Free.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Place Generator — places with descriptions" });
 

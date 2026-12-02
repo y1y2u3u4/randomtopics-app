@@ -7,9 +7,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import { GEN_COUNTS, GEN_REGION, GEN_START, POKEMON, POKEMON_TYPES } from "@/lib/pokemon";
 
 const PATH = "/random-pokemon-generator";
-const TITLE = "Random Pokémon Generator — All 9 Generations, Types & Teams";
+const TITLE = "Random Pokémon Generator: All 1,025 Species & Teams (Free)";
 const DESCRIPTION =
-  "Get random Pokémon from all 1025 species. Filter by generation 1-9 and type, draw 1 to 24, lock favourites, reroll one card or build a random team of six. Share the exact result by link or image.";
+  "Pick random Pokémon from all 1,025 species across Gen 1–9. Filter by type, lock favorites, or build a random team of 6 instantly. Free.";
 
 const SOCIAL = generatorSocial({ card: "random-pokemon-generator", title: TITLE, description: DESCRIPTION, alt: "Random Pokémon Generator — type-colour cards for all nine generations" });
 
