@@ -234,9 +234,9 @@ export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
     toolType: "creepy_text_generator",
     name: "Creepy Text Generator",
     heading: ["Creepy Text", "Generator"],
-    title: "Creepy Text Generator — Haunted & Dripping Letters to Copy",
+    title: "Creepy Text Generator: Copy & Paste Scary Fonts (Free)",
     description:
-      "Free creepy text generator: 10 eerie styles — creepy letters, dripping, haunted Old English, whisper, mirror writing and possessed Zalgo — with a creepiness slider. Tap to copy for Halloween posts and horror bios.",
+      "Generate creepy, Zalgo & glitch fonts in one click. Copy and paste scary text styles for social bios, usernames & horror posts. Free, no signup.",
     keywords: ["creepy text generator", "creepy text", "creepy font", "creepy letters", "halloween text generator", "haunted font copy and paste", "spooky text generator"],
     intro: "Eerie, haunted, dripping text with a creepiness slider. Ten creepy styles for Halloween posts and horror bios.",
     inShort:

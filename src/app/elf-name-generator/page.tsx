@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/elf-name-generator";
-const TITLE = `Elf Name Generator — ${ELF_FIRST.length} Names & ${ELF_HOUSES.length} Houses by Elf Type`;
-const DESCRIPTION = `Free elf name generator: ${ELF_FIRST.length} first names and ${ELF_HOUSES.length} family house names with meanings. Filter by high elf, wood elf, dark elf (drow) or sea elf, and by gender. Original names for D&D and fantasy writing.`;
+const TITLE = "Elf Name Generator: 328 Fantasy Elf Names & Houses (Free)";
+const DESCRIPTION =
+  "Generate 328 fantasy elf names and family houses—high elf, dark elf (drow), wood & sea elf—with meanings for D&D and writing. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "dnd-name-generator", title: TITLE, description: DESCRIPTION, alt: "Elf Name Generator — names for high, wood, dark and sea elves" });
 
