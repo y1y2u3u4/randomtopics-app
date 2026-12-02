@@ -1,3 +1,4 @@
+import NextGenerator from "@/components/NextGenerator";
 import { IMPROMPTU_COLLECTIONS } from "@/data/impromptuCollections";
 import { SelectedTopicPractice } from "@/components/TopicHandoff";
 import Navbar from "@/components/Navbar";
@@ -170,6 +171,7 @@ export default function SpeechPage() {
           nextActions="speech"
           directAnswer="Need a speech topic fast? Tap Generate for a random topic with talking points, drawn from 296 speech topics for class presentations, Toastmasters table topics, and informative or persuasive speeches. Then practice a 60-second answer against the built-in timer and get one specific tip to make it clearer. Free, with no signup."
         />
+        <NextGenerator path="/speech" />
 
         <DirectAnswer question="What is a speech topic generator?">
           A speech topic generator gives you a random speech topic with talking points in one tap, then lets you practice it against a built-in timer. This one has 296 topics, updated October 2026, for public speaking, presentations, Toastmasters table topics, and informative or persuasive speeches. Try a 60-second answer and get one tip to make it clearer. Free, no signup.

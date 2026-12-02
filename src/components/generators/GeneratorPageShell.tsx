@@ -8,8 +8,10 @@ import { SITE_URL } from "@/i18n/config";
 import { generatorsFor } from "@/data/generators/registry";
 import heroSizes from "@/data/generators/heroImages.json";
 import KeepPlaying from "@/components/KeepPlaying";
+import NextGenerator from "@/components/NextGenerator";
 import TryNext from "@/components/TryNext";
 import PublicAdPlacement from "@/components/PublicAdPlacement";
+import { NEXT_GENERATORS } from "@/data/nextGenerator";
 
 export interface FaqItem { question: string; answer: string }
 
@@ -84,6 +86,7 @@ export default function GeneratorPageShell(props: Props) {
         </section>
 
         {children}
+        {NEXT_GENERATORS[path] && <NextGenerator path={path} />}
         <SubEntryFor path={path} />
 
         <TryNext path={path} />

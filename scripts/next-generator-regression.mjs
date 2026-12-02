@@ -9,7 +9,19 @@ const root = resolve(import.meta.dirname, "..");
 const read = (p) => readFileSync(resolve(root, p), "utf8");
 const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 
-assert.deepEqual(Object.keys(NEXT_GENERATORS).sort(), ["/conversation", "/spin-the-wheel", "/this-or-that"]);
+const expected = [
+  "/conversation",
+  "/debate",
+  "/random-marvel-character-generator",
+  "/random-superpower-generator",
+  "/random-theme-generator",
+  "/speech",
+  "/spin-the-wheel",
+  "/this-or-that",
+];
+assert.deepEqual(Object.keys(NEXT_GENERATORS).sort(), expected);
+const shell = read("src/components/generators/GeneratorPageShell.tsx");
+assert.ok(shell.includes("{NEXT_GENERATORS[path] && <NextGenerator path={path} />}"), "GeneratorPageShell must mount NextGenerator for listed paths");
 for (const [path, cards] of Object.entries(NEXT_GENERATORS)) {
   assert.equal(cards.length, 3, `${path}: needs 3 cards`);
   assert.equal(new Set(cards.map((c) => c.href)).size, 3, `${path}: duplicate card`);
@@ -18,15 +30,17 @@ for (const [path, cards] of Object.entries(NEXT_GENERATORS)) {
     assert.ok(existsSync(resolve(root, "src/app", c.href.slice(1), "page.tsx")), `${path}: ${c.href} is not a real route`);
   }
   const page = read(`src/app${path}/page.tsx`);
-  assert.ok(page.includes(`<NextGenerator path="${path}" />`), `${path}: row not mounted`);
+  const mounted = page.includes(`<NextGenerator path="${path}" />`) || page.includes("<GeneratorPageShell");
+  assert.ok(mounted, `${path}: row not mounted`);
 }
-console.log("PASS cards: 3 pages, 3 real targets each, mounted");
+console.log(`PASS cards: ${expected.length} pages, 3 real targets each, mounted`);
 
 const component = read("src/components/NextGenerator.tsx");
 assert.ok(component.includes('track("next_generator_click"'), "click event missing");
 assert.ok(component.includes('["rt:generate", NEXT_GENERATOR_RESULT_EVENT]'), "row must wait for a result");
-// The wheel reports spin_success, not generate_success, so it signals the row itself.
+// Tools that do not report generate_success (the wheels and Marvel daily guess) signal the row themselves.
 assert.ok(read("src/components/WheelGenerator.tsx").includes("if (picked) window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT));"), "wheel never reveals the row");
+assert.ok(read("src/components/generators/MarvelCharacterGenerator.tsx").includes("window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT))"), "marvel wheel/daily never reveals the row");
 assert.ok(/<a key=\{c\.href\} href=\{c\.href\}/.test(component) && !component.includes("next/link"), "must be a full page load, not client navigation");
 for (const banned of ["adsbygoogle", "setInterval", "setTimeout", "location.reload", "location.replace", "googletag", "window.open"]) {
   assert.ok(!component.includes(banned), `ad refresh / popup code not allowed: ${banned}`);
