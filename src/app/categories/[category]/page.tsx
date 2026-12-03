@@ -30,6 +30,16 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const label = cat?.label ?? "Topics";
   const count = topics.filter((t) => t.category === (category as Category)).length;
 
+  if (category === "philosophy") {
+    return {
+      title: { absolute: `Philosophy Topics: ${count} Deep Questions & Prompts (Free)` },
+      description: `Explore ${count} curated philosophy topics on ethics, free will, consciousness & meaning of life. Spin a random prompt with talking points for free.`,
+      alternates: {
+        canonical: `/categories/${category}`,
+      },
+    };
+  }
+
   return {
     title: { absolute: `Random ${label} Topics: ${count} Discussion Ideas & Prompts (2026)` },
     description: `Generate random ${label.toLowerCase()} topics for conversations, writing, debates, and more. ${cat?.description ?? "Explore interesting topics."}`,

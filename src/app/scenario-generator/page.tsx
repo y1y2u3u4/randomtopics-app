@@ -7,8 +7,8 @@ import { CASTS, GENRES, MODES, SCENARIOS, TONES, TWISTS, countBy, exampleRoll, r
 
 const PATH = "/scenario-generator";
 const N = SCENARIOS.length;
-const TITLE = "Random Scenario Generator — OC, Roleplay & Writing Scenarios";
-const DESCRIPTION = `Free random scenario generator: ${N} original scenarios for OCs, roleplay and story writing. Filter by genre, tone and number of characters, add your characters' names, a twist and an opening line. Copy or share.`;
+const TITLE = `Random Scenario Generator: ${N} OC, RP & Writing Ideas`;
+const DESCRIPTION = `Free random scenario generator with ${N} original OC, roleplay & writing prompts. Filter by genre, tone & cast, add names & a twist, then copy.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
