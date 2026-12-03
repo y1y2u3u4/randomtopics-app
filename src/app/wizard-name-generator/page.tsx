@@ -8,8 +8,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/wizard-name-generator";
-const TITLE = `Wizard Name Generator — ${WIZARD_NAMES.length} Wizard Names with Meanings & Epithets`;
-const DESCRIPTION = `Free wizard name generator: ${WIZARD_NAMES.length} wizard, witch and sorcerer names with meanings, plus ${WIZARD_EPITHETS.length} epithets like "the Archivist" with a backstory. Filter by school of magic (elemental, arcane, necromancer, druid, illusionist) and gender.`;
+const TITLE = `Wizard Name Generator — ${WIZARD_NAMES.length} Free Mage Names & Meanings`;
+const DESCRIPTION = `Free wizard name generator with ${WIZARD_NAMES.length} mage, witch & sorcerer names, meanings & ${WIZARD_EPITHETS.length} epithets. Filter by 5 magic schools and gender — copy instantly.`;
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wizard Name Generator — names by school of magic" });
 

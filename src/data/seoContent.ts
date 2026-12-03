@@ -4131,9 +4131,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
 {
   slug: "this-or-that-questions",
   title: "180 This or That Questions (Fun, Hard & For Couples or Kids)",
-  metaTitle: "180 This or That Questions — Fun, Hard & For Any Group | RandomTopics",
+  metaTitle: "207 This or That Questions: Funny, Hard & For Couples",
   metaDescription:
-    "180 this or that questions for kids, teens, couples, and friends — fun, funny, and surprisingly hard. Free printable list plus a random this-or-that generator. No signup.",
+    "Explore 207 this or that questions across 13 categories: funny, hard, couples, kids, food & work. Browse the full list, draw at random, or print free.",
   heroTitle: "180 This or That Questions for Any Group",
   heroSubtitle:
     "Quick-fire either/or choices for icebreakers, road trips, couples, and classrooms — easy to start, surprisingly hard to answer.",
@@ -4978,9 +4978,9 @@ applyQuestionBanks(SEO_ARTICLES);
     a.sections = [...a.sections, ...extra];
     const total = a.sections.reduce((n, sec) => n + sec.items.length, 0);
     a.title = `${total} This or That Questions (Funny, Hard, For Kids & Couples)`;
-    a.metaTitle = `${total} This or That Questions: Funny, Hard, Kids & Couples (2026) | RandomTopics`;
+    a.metaTitle = `${total} This or That Questions: Funny, Hard & For Couples`;
     a.heroTitle = `${total} This or That Questions for Any Group`;
-    a.metaDescription = `${total} this or that questions in ${a.sections.length} categories: funny, hard, for couples, kids, food, travel, school and work. Read the full list, tap a random question, or print it. Free, no signup.`;
+    a.metaDescription = `Explore ${total} this or that questions across ${a.sections.length} categories: funny, hard, couples, kids, food & work. Browse the full list, draw at random, or print free.`;
     a.intro = a.intro.replace("${TOT_TOTAL}", String(total));
     a.lastModified = "2026-11-06";
     a.faq = a.faq.map((f) => f.question.startsWith("How many This or That")
