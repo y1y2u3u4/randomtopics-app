@@ -16,10 +16,13 @@ import NextListLink from "@/components/NextListLink";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import TryNext from "@/components/TryNext";
 
+const TITLE = "Truth or Dare Generator: Clean Questions & Dares (Free)";
+const DESCRIPTION =
+  "Generate clean, party-safe Truth or Dare questions and dares with no repeats. One click per prompt for parties, sleepovers & family nights. Free.";
+
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Truth or Dare Generator — Clean Questions & Dares | Random Topics" },
-  description:
-    "Free Truth or Dare generator with clean, party-safe truths and dares. One click per prompt, no repeats — perfect for parties, sleepovers, road trips, and family game nights. No signup.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
     "truth or dare questions",
     "truth or dare generator",

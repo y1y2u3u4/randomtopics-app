@@ -9,8 +9,8 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/aesthetic-username-generator";
 const COUNT = AESTHETIC_HANDLES.length.toLocaleString("en-US");
-const TITLE = `Aesthetic Username Generator — ${COUNT} Soft, Dark & Y2K Handles`;
-const DESCRIPTION = `Free aesthetic username generator with ${COUNT} handles in ${AESTHETIC_VIBES.length} vibes: cottagecore, dark academia, kawaii, Y2K, ocean, celestial and grunge. Each one shows its length and whether it fits Instagram, TikTok, Pinterest and Discord.`;
+const TITLE = `Aesthetic Username Generator: ${COUNT} Cute Handles (Free)`;
+const DESCRIPTION = `Generate aesthetic usernames from ${COUNT} handles in ${AESTHETIC_VIBES.length} vibes: soft, dark academia, kawaii & Y2K. Checked for Instagram, TikTok & Discord. Free.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Aesthetic Username Generator — handles checked for Instagram, TikTok, Pinterest and Discord" });
 
