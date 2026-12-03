@@ -321,9 +321,9 @@ export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
     toolType: "strikethrough_text_generator",
     name: "Strikethrough Text Generator",
     heading: ["Strikethrough Text", "Generator"],
-    title: "Strikethrough Text Generator — Cross Out & Underline Text",
+    title: "Strikethrough Text Generator: 12 Cross-Out Styles (Free)",
     description:
-      "Free strikethrough text generator: cross out, slash, tilde strike, underline, double underline, overline and wavy underline — 12 styles you can paste into Instagram, X, Discord or LinkedIn. Tap to copy.",
+      "Free strikethrough text generator with 12 cross-out, slash, underline & overline styles. Copy and paste into Instagram, X, Discord or LinkedIn.",
     keywords: ["strikethrough text generator", "strikethrough text", "cross out text", "underline text generator", "strikethrough font", "line through text copy and paste", "strikethrough instagram"],
     intro: "Cross out or underline any text and paste it where there is no formatting button. Twelve line styles, one tap to copy.",
     inShort:
