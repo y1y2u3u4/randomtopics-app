@@ -6,9 +6,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-noun-generator";
-const TITLE = "Random Noun Generator — Get Random Nouns by Level, Length and Letter";
+const TITLE = "Random Noun Generator — 789 Free Nouns by Letter & Level";
 const DESCRIPTION =
-  "Generate random nouns from a list of 789 common English nouns. Filter by level, word length, category and starting letter, draw 1 to 20 at a time and copy. Free and instant.";
+  "Free random noun generator with 789 common English nouns. Filter by level, word length, category or starting letter — draw 1–20 at once & copy fast.";
 
 const SOCIAL = generatorSocial({ card: "random-noun-generator", title: TITLE, description: DESCRIPTION, alt: "Random Noun Generator" });
 

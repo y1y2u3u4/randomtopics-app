@@ -187,9 +187,9 @@ export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
     toolType: "weird_text_generator",
     name: "Weird Text Generator",
     heading: ["Weird Text", "Generator"],
-    title: "Weird Text Generator — 15 Strange Letter Styles to Copy",
+    title: "Weird Text Generator — 15 Strange Fonts to Copy & Paste",
     description:
-      "Free weird text generator: 15 strange styles — currency letters, runes, Thai-style, Greek-ish, upside down, backwards, squiggles and aLtErNaTiNg caps. See them all at once and tap to copy.",
+      "Free weird text generator with 15 strange styles: runes, currency, upside down, backwards & aLtErNaTiNg caps. Preview all at once and tap to copy.",
     keywords: ["weird text generator", "weird text", "weird fonts", "strange text generator", "odd letters", "weird letters copy and paste", "alternating caps generator"],
     intro: "Letters that look almost right: runes, currency signs, Thai-style, backwards and more. Fifteen weird styles, one tap to copy.",
     inShort:
