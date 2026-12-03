@@ -9,7 +9,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 const PATH = "/discord-qotd-bot";
 const TITLE = "Discord QOTD Bot — Question of the Day for Your Server";
 const DESCRIPTION =
-  "A Discord QOTD bot that posts a question of the day to your server channel through a webhook. Pick the category, days and time. Also works with Slack and Teams. 7 days free, then $7/month.";
+  "Discord QOTD bot that posts a daily question of the day via webhook. Pick category, days & time. Works with Slack & Teams too. 7 days free, $7/mo.";
 
 
 export const metadata: Metadata = {

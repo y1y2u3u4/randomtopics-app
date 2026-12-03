@@ -14,9 +14,9 @@ import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
 
 export const metadata: Metadata = withSocial({
-  title: "Most Likely To Questions Generator — Fun & Clean Party Prompts",
+  title: { absolute: "Most Likely To Questions Generator — Clean & Funny (Free)" },
   description:
-    "Free 'Most Likely To' question generator: clean, funny prompts for parties, classrooms, and team building. One click per question, no repeats — no signup needed.",
+    "Free Most Likely To question generator: clean, funny prompts for parties, classrooms & team building. One click per question, no repeats, no signup.",
   keywords: [
     "most likely to questions",
     "most likely to game",
