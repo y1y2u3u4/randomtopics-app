@@ -140,9 +140,9 @@ export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
     toolType: "glitch_text_generator",
     name: "Glitch Text Generator",
     heading: ["Glitch Text", "Generator"],
-    title: "Glitch Text Generator — Corrupted & Broken Text to Copy",
+    title: "Glitch Text Generator: 9 Corrupted Fonts to Copy (Free)",
     description:
-      "Free glitch text generator: 9 corrupted, broken and signal-lost styles with a glitch strength slider. Mixes look-alike letters, scanlines and block noise. Tap to copy for gamer tags, Discord and posts.",
+      "Free glitch text generator: 9 corrupted & signal-lost styles with a 1–10 strength slider. 1-tap copy & paste for Discord, gamer tags & social bios.",
     keywords: ["glitch text generator", "glitch text", "glitch font", "corrupted text generator", "broken text generator", "error text", "glitchy font copy and paste"],
     intro: "Broken, corrupted, signal-lost text — nine glitch styles with a strength slider, each copied in one tap.",
     inShort:
