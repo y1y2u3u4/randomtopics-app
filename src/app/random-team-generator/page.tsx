@@ -10,9 +10,9 @@ import { createRng, makeTeams } from "@/lib/randomGenerators";
 import { makeTeamNames } from "@/lib/generators/teamNames";
 
 const PATH = "/random-team-generator";
-const TITLE = "Random Team & Group Generator — Fair, Balanced Groups in One Click";
+const TITLE = "Random Team & Group Generator — Balanced Teams in 1 Click";
 const DESCRIPTION =
-  "Free random team and group generator: paste a list of names and split it into random or balanced teams or groups by number of groups or people per group. Fun team names, lock players, full-screen mode, share link. No signup.";
+  "Free random team & group generator: paste names to split into fair or balanced teams by group count or size. Lock players, share links, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-team-generator", title: TITLE, description: DESCRIPTION, alt: "Random Team & Group Generator — names split into fair teams" });
 

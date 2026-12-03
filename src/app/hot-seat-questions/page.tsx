@@ -16,9 +16,9 @@ import NextListLink from "@/components/NextListLink";
 import TryNext from "@/components/TryNext";
 
 export const metadata: Metadata = withSocial({
-  title: { absolute: "75 Hot Seat Questions to Ask Friends: Spicy but Clean (2026)" },
+  title: { absolute: "75 Hot Seat Questions for Friends: Spicy & Clean (2026)" },
   description:
-    "75 hot seat questions (updated October 2026) to put friends on the spot — warm-ups, revealing questions, rapid-fire rounds and deep cuts. All party-safe. One click per question, no repeats, free.",
+    "75 hot seat questions to put friends on the spot — warm-ups, revealing prompts, rapid-fire rounds & deep cuts. Party-safe, no repeats, free online.",
   keywords: [
     "hot seat questions",
     "hot seat game",

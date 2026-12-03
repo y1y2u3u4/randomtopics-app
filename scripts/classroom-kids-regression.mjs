@@ -223,7 +223,7 @@ test("group generator page: wiring, one h1, links both ways", () => {
   assert.match(page, /<ClassroomPackCard pack="question-of-the-day" page=\{PATH\}/);
   assert.ok(page.includes('href="/random-team-generator"'));
   assert.ok(src("src/app/random-team-generator/page.tsx").includes('href="/random-group-generator"'));
-  assert.ok(src("src/app/random-team-generator/page.tsx").includes('const TITLE = "Random Team & Group Generator — Fair, Balanced Groups in One Click";'), "team page title untouched");
+  assert.ok(src("src/app/random-team-generator/page.tsx").includes('const TITLE = "Random Team & Group Generator — Balanced Teams in 1 Click";'), "team page title matches G-33");
   assert.ok(sitemap.includes('"random-group-generator"') && config.includes('"/random-group-generator"'));
   readFileSync(resolve(root, "public/og/random-group-generator.jpg"));
 });
