@@ -9,8 +9,8 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { characterNameGenerator } from "@/lib/generators/characters";
 
 const PATH = "/character-name-generator";
-const TITLE = "Character Name Generator — Names for Stories, by Genre";
-const DESCRIPTION = `Free character name generator for writers: ${CHAR_FIRST.length}+ first names and ${CHAR_LAST.length}+ surnames for fantasy, sci-fi, modern and historical fiction, each with its meaning. Filter by genre and gender.`;
+const TITLE = `Character Name Generator: ${CHAR_FIRST.length}+ Names by Genre (Free)`;
+const DESCRIPTION = `Free character name generator: ${CHAR_FIRST.length}+ first names & ${CHAR_LAST.length}+ surnames with meanings for fantasy, sci-fi, modern & historical stories. Filter by gender.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Character Name Generator — characters rising from a writer's notebook" });
 

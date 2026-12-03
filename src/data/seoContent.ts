@@ -30,9 +30,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "debate-topics-for-students",
     title: "75 Best Debate Topics for Students in 2026",
-    metaTitle: "75 Best Debate Topics for Students in 2026 | RandomTopics",
+    metaTitle: "75 Best Debate Topics for Students in 2026 (Free List)",
     metaDescription:
-      "Discover 75 engaging debate topics for students across politics, technology, education, ethics, and more. Perfect for classroom debates, speech competitions, and critical thinking exercises.",
+      "75 engaging debate topics for students across tech, politics, education & ethics. Balanced pro/con ideas for classroom debates & speech competitions.",
     heroTitle: "75 Best Debate Topics for Students in 2026",
     heroSubtitle:
       "Thought-provoking topics that spark meaningful classroom discussions and sharpen critical thinking skills.",
@@ -710,9 +710,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "deep-philosophical-questions",
     title: "50 Deep Philosophical Questions to Make You Think",
-    metaTitle: "50 Deep Philosophical Questions to Make You Think | RandomTopics",
+    metaTitle: "50 Deep Philosophical Questions to Make You Think (Free)",
     metaDescription:
-      "Challenge your thinking with 50 deep philosophical questions about consciousness, morality, existence, free will, and the meaning of life. Perfect for thought-provoking discussions.",
+      "50 deep philosophical questions on consciousness, morality, free will, existence & meaning of life. Great for late-night talks, classes & journaling.",
     heroTitle: "50 Deep Philosophical Questions to Make You Think",
     heroSubtitle:
       "Questions that have puzzled humanity for centuries -- and still do not have easy answers.",
