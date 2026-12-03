@@ -10,6 +10,9 @@ on:
       - 'src/lib/metadata/**'
       - 'src/lib/citations/**'
       - 'src/data/relatedTools.ts'
+      - 'src/components/generators/GeneratorUI.tsx'
+      - 'scripts/generator-ui-pure-updaters-regression.mjs'
+      - 'package.json'
       - '.github/workflows/generators-regression.yml'
   push:
     branches: [main]
@@ -22,6 +25,9 @@ on:
       - 'src/lib/metadata/**'
       - 'src/lib/citations/**'
       - 'src/data/relatedTools.ts'
+      - 'src/components/generators/GeneratorUI.tsx'
+      - 'scripts/generator-ui-pure-updaters-regression.mjs'
+      - 'package.json'
 permissions:
   contents: read
 jobs:
