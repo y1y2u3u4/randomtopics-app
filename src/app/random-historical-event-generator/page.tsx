@@ -8,8 +8,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-historical-event-generator";
-const TITLE = `Random Historical Event Generator — ${HISTORICAL_EVENTS.length} Events with Dates`;
-const DESCRIPTION = `Free random historical event generator: ${HISTORICAL_EVENTS.length} well-known events from ancient times to today, each with its date, region and why it matters. Filter by era or region for history topics, quizzes and research.`;
+const TITLE = `Random Historical Event Generator: ${HISTORICAL_EVENTS.length} Events with Dates`;
+const DESCRIPTION = `Free random historical event generator with ${HISTORICAL_EVENTS.length} dated events from ancient times to today. Filter by era or region for study, quizzes & research.`;
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Historical Event Generator — events with dates" });
 

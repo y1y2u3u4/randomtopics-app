@@ -8,8 +8,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/catchphrase-generator";
-const TITLE = `Catchphrase Generator — ${CATCH_TOTAL.toLocaleString("en-US")} Original Catchphrases for Any Character`;
-const DESCRIPTION = `Free catchphrase generator with ${CATCH_TOTAL.toLocaleString("en-US")} original lines in ${CATCH_CATS.length} categories: hero, villain, funny sidekick, streamer sign-off, sports announcer, personal motto and brand slogan. Each shows who would say it.`;
+const TITLE = `Catchphrase Generator: ${CATCH_TOTAL.toLocaleString("en-US")} Catchphrases in ${CATCH_CATS.length} Categories`;
+const DESCRIPTION = `Free catchphrase generator with ${CATCH_TOTAL.toLocaleString("en-US")} original lines across ${CATCH_CATS.length} categories: hero, villain, sidekick, streamer, announcer, motto & brand slogan.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Catchphrase Generator — signature lines for characters, streamers and brands" });
 
