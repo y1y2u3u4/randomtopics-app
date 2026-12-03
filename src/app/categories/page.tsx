@@ -21,9 +21,9 @@ const CHRISTMAS_PICKS = [
 ];
 
 export const metadata: Metadata = withSocial({
-  title: "Browse Topics by Category | Random Topic Generator",
+  title: { absolute: "Browse Random Topics by 16 Categories — Free Directory" },
   description:
-    "Browse random topics across 16 categories including science, technology, philosophy, psychology, history, and more. Find the perfect topic for any occasion.",
+    "Browse free random topics across 16 categories: science, philosophy, psychology, history, tech & more. Pick any category for instant conversation ideas.",
   alternates: { canonical: "/categories" },
 });
 

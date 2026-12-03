@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import XboxUsernameGenerator from "@/components/generators/XboxUsernameGenerator";
-import { XBOX_TAGS, xboxGenerator } from "@/lib/generators/xbox";
+import { xboxGenerator } from "@/lib/generators/xbox";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/xbox-username-generator";
-const TITLE = "Xbox Username Generator — Xbox Name & Gamertag Ideas (12-Character Rule)";
-const DESCRIPTION = `Free Xbox username and Xbox name generator: ${XBOX_TAGS.length}+ gamertag ideas that all fit Xbox rules (12 characters or fewer, letters, numbers and spaces only). Pick sweaty, funny, OG or chill, short or full length, with or without numbers. Character count shown.`;
+const TITLE = "Xbox Username Generator — 1,266+ Gamertags (12-Char Rule)";
+const DESCRIPTION =
+  "Free Xbox username & gamertag generator: 1,266+ ideas built for the 12-character rule. Filter sweaty, funny, OG or chill with live character counts.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Xbox Username Generator — gamertag ideas" });
 
