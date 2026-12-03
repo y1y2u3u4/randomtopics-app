@@ -7,8 +7,8 @@ import { KIDS_CHARADES_WORDS, KIDS_CHARADES_CATEGORIES, KIDS_CHARADES_AGE_LABELS
 
 const PATH = "/charades/kids";
 const COUNT = KIDS_CHARADES_WORDS.length;
-const TITLE = "Charades Generator for Kids — Easy Words by Age, with Timer";
-const DESCRIPTION = `Free charades generator for kids: ${COUNT} kid-safe words in ${KIDS_CHARADES_CATEGORIES.length} categories, sorted by age (3–5, 6–8, 9–12). Random word, hidden while you act, 90-second timer, team scores and printable cards. No signup.`;
+const TITLE = `Kids Charades Generator: ${COUNT} Easy Words by Age (Free)`;
+const DESCRIPTION = `Free kids charades generator: ${COUNT} kid-safe words in ${KIDS_CHARADES_CATEGORIES.length} categories for ages 3–5, 6–8 & 9–12. Includes timer, team scores & printable cards. No login.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

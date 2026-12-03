@@ -3326,8 +3326,8 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "debate-topics-for-beginners",
     title: "40 Easy Debate Topics for Beginners",
-    metaTitle: "40 Easy Debate Topics for Beginners | RandomTopics",
-    metaDescription: "40 beginner-friendly debate topics with clear two-sided arguments. Perfect for new debaters, ESL students, and classroom introductions to structured debate.",
+    metaTitle: "40 Easy Debate Topics for Beginners: Pros & Cons (Free)",
+    metaDescription: "40 easy debate topics for beginners with clear pros & cons. Great for new debaters, ESL students & classroom practice. Free printable list, no login.",
     heroTitle: "40 Easy Debate Topics for Beginners",
     heroSubtitle: "Simple, clear topics with obvious two sides — perfect for your first debate experience.",
     intro: "Starting out in debate can feel intimidating, but it does not have to be. The key is choosing topics where both sides are easy to understand and argue without needing specialized knowledge. These 40 beginner-friendly debate topics are designed to help new debaters build confidence with structured argumentation while exploring issues they already have opinions about.",
@@ -3600,8 +3600,8 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "conversation-topics-for-teens",
     title: "50 Conversation Topics for Teenagers",
-    metaTitle: "50 Conversation Topics for Teenagers | RandomTopics",
-    metaDescription: "50 engaging conversation topics designed for teenagers. Perfect for classroom discussions, youth groups, and helping teens develop social and critical thinking skills.",
+    metaTitle: "50 Fun Conversation Topics for Teens: Class & Friends",
+    metaDescription: "50 fun conversation topics for teens: social media, friendships, future goals & hypotheticals. Ready for class, youth groups & friends. Free, no login.",
     heroTitle: "50 Conversation Topics for Teenagers",
     heroSubtitle: "Topics that teens actually want to talk about — from social media and identity to future goals and fun hypotheticals.",
     intro: "Getting teenagers to open up can be challenging, but the right topic makes all the difference. These 50 conversation topics are designed specifically for teens — they touch on issues that matter to this age group, from social media and friendship to identity and future plans. Whether you are a teacher, counselor, parent, or youth leader, these topics help spark genuine discussion.",
