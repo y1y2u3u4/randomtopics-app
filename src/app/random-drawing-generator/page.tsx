@@ -8,8 +8,8 @@ import { DRAWING_CATEGORIES, DRAWING_PROMPTS } from "@/data/drawingPrompts";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
-const title = "Random Drawing Generator — What to Draw & Drawing Prompts | Random Topics";
-const description = "Not sure what to draw? Get free random drawing ideas and drawing prompts with sketch tips. Pick a subject and difficulty; draw without repeats. No signup.";
+const title = "Random Drawing Generator: What to Draw & Prompts (Free)";
+const description = "Not sure what to draw? Get free random drawing ideas & prompts with sketch tips. Filter by subject and difficulty, draw without repeats. No signup.";
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: "/random-drawing-generator", languages: hreflangAlternates("/random-drawing-generator") },
