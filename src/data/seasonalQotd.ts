@@ -479,8 +479,8 @@ export const NOVEMBER_QOTD_CONFIG = config({
 export const DECEMBER_QOTD_CONFIG = config({
   slug: "december",
   title: "December Question of the Day",
-  metaTitle: "December Question of the Day — 40 Winter QOTD Ideas",
-  metaDescription: "A new December question of the day every morning: 40 winter, year-in-review, kindness and funny questions for kids, classrooms and work. Free, printable, no sign-up.",
+  metaTitle: "December Question of the Day: 40 Winter QOTD Ideas (Free)",
+  metaDescription: "40 December question of the day ideas: winter, year-in-review, kindness & funny prompts for kids, class & work. Free, printable, no sign-up.",
   eyebrow: "A question for every winter day",
   subtitle: "Winter fun, year-in-review, kindness and silly questions for the last month of the year — sorted for kids, classrooms and teams.",
   intro: "December questions work best when they fit a busy month: quick winter prompts for mornings, kindness questions for the giving season, and a few deeper year-in-review questions for the last week. These 40 original questions are tagged by audience and answer time, and they are written to include everyone whether or not they celebrate a particular holiday.",
