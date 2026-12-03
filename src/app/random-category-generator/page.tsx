@@ -14,8 +14,8 @@ import { SITE_URL } from "@/i18n/config";
 
 const path = "/random-category-generator";
 const UPDATED = "2026-10-18";
-const title = `Random Category Generator: ${CATEGORY_ITEMS.length} Categories + Letter`;
-const description = `Free random category generator with ${CATEGORY_ITEMS.length} Scattergories-style categories in ${CATEGORY_GROUPS.length} groups and a random letter roll. No repeats, kid-friendly options, print the full list.`;
+const title = `Random Category Generator: ${CATEGORY_ITEMS.length} Ideas + Letter (Free)`;
+const description = `Free random category generator with ${CATEGORY_ITEMS.length} Scattergories categories in ${CATEGORY_GROUPS.length} groups & a letter roll. No repeats, kid-friendly & printable list.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path },

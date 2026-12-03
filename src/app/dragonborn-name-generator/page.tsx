@@ -9,8 +9,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/dragonborn-name-generator";
-const TITLE = `Dragonborn Name Generator (5e) — ${DRAGONBORN_NAMES.length} Names & ${DRAGONBORN_CLANS.length} Clans with Meanings`;
-const DESCRIPTION = `Free D&D 5e dragonborn name generator: ${DRAGONBORN_NAMES.length} male, female and neutral dragonborn names, ${DRAGONBORN_CLANS.length} clan names and ${CHILDHOOD_NAMES.length} childhood nicknames, each with its meaning. Filter by chromatic, metallic or gem ancestry. Clan name first, as dragonborn custom demands.`;
+const TITLE = `Dragonborn Name Generator: ${DRAGONBORN_NAMES.length} 5e Names & Clans (Free)`;
+const DESCRIPTION = `Free D&D 5e dragonborn name generator: ${DRAGONBORN_NAMES.length} male, female & neutral names + ${DRAGONBORN_CLANS.length} clans with meanings. Filter chromatic, metallic or gem ancestry.`;
 
 const SOCIAL = generatorSocial({ card: "dnd-name-generator", title: TITLE, description: DESCRIPTION, alt: "Dragonborn Name Generator — dragonborn names and clans with meanings" });
 

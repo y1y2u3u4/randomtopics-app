@@ -8,8 +8,8 @@ import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/pictionary-words";
 const TOTAL = PICTIONARY_WORDS.length;
-const TITLE = `Pictionary Words: ${TOTAL} Ideas by Theme and Difficulty`;
-const DESCRIPTION = `A printable list of ${TOTAL} Pictionary words and ideas: animals, objects, actions and movies, each sorted easy, medium and hard. Copy, print or pick one at random.`;
+const TITLE = `Pictionary Words: ${TOTAL} Easy to Hard Ideas (Free)`;
+const DESCRIPTION = `Printable list of ${TOTAL} Pictionary words for kids & adults: animals, objects, actions & movies sorted easy, medium & hard. Copy, print or pick random.`;
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
