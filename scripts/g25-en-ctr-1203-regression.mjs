@@ -1,0 +1,95 @@
+// 2026-12-03 G-25 EN Tier-1 CTR metadata regression:
+// 4 zero-overlap high-impression English pages tightened to
+// title 50–58 chars (absolute, no template suffix) and description <=152 chars:
+//   - /random-name-generator
+//   - /random-animal-generator
+//   - /random-letter-generator
+//   - /random-wheel
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { load } from "./lib/load-typescript.mjs";
+
+const read = (p) => readFileSync(p, "utf8");
+const sitemap = read("src/app/sitemap.ts");
+
+const { WHEEL_TEMPLATES } = load("src/data/wheelTemplates.ts");
+const { ANIMALS } = load("src/lib/generators/animals.ts");
+
+assert.ok(ANIMALS.length >= 380, `ANIMALS.length=${ANIMALS.length} must support "380+" claim`);
+
+const nameSrc = read("src/app/random-name-generator/page.tsx");
+assert.match(nameSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-name-generator: must use title.absolute");
+const nameTitle = nameSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1];
+const nameDesc = nameSrc.match(/const DESCRIPTION =\s*"([^"]+)";/)?.[1];
+
+const animalSrc = read("src/app/random-animal-generator/page.tsx");
+assert.match(animalSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-animal-generator: must use title.absolute");
+const animalTitle = animalSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1];
+const animalDesc = animalSrc.match(/const DESCRIPTION =\s*"([^"]+)";/)?.[1];
+
+const letterSrc = read("src/app/random-letter-generator/page.tsx");
+assert.match(letterSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-letter-generator: must use title.absolute");
+const letterTitle = letterSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1];
+const letterDesc = letterSrc.match(/const DESCRIPTION =\s*"([^"]+)";/)?.[1];
+
+const wheelTplPageSrc = read("src/components/generators/WheelTemplatePage.tsx");
+assert.match(wheelTplPageSrc, /title:\s*\{\s*absolute:\s*t\.title\s*\}/, "/random-wheel: WheelTemplatePage must use title.absolute");
+const randomWheel = WHEEL_TEMPLATES.find((t) => t.slug === "random-wheel");
+assert.ok(randomWheel, "missing random-wheel in WHEEL_TEMPLATES");
+
+const pages = [
+  {
+    path: "/random-name-generator",
+    title: nameTitle,
+    description: nameDesc,
+    expectedTitle: "Random Name Generator: Country, Gender & Surnames (Free)",
+    expectedDesc:
+      "Free random name generator: 1–20 realistic first & last names from 24 countries. Filter by gender, origin & surname meanings. Instant, no signup.",
+    sitemapToken: "random-name-generator",
+  },
+  {
+    path: "/random-animal-generator",
+    title: animalTitle,
+    description: animalDesc,
+    expectedTitle: "Random Animal Generator: Pictures, Facts & Habitat (Free)",
+    expectedDesc:
+      "Free random animal generator: 380+ real animals with pictures & fun facts. Filter by habitat, type or kids-friendly, draw up to 12 with no repeats.",
+    sitemapToken: "random-animal-generator",
+  },
+  {
+    path: "/random-letter-generator",
+    title: letterTitle,
+    description: letterDesc,
+    expectedTitle: "Random Letter Generator: A–Z, Vowels & Multi-Draw (Free)",
+    expectedDesc:
+      "Free random letter generator (A–Z): draw 1–26 letters with no repeats. Filter vowels, consonants or no hard letters for Scattergories & classrooms.",
+    sitemapToken: "random-letter-generator",
+  },
+  {
+    path: "/random-wheel",
+    title: randomWheel.title,
+    description: randomWheel.description,
+    expectedTitle: "Random Wheel: Spin Custom Names, Numbers & Yes/No (Free)",
+    expectedDesc:
+      "Free random wheel spinner: spin numbers 1–12, custom names or Yes/No choices. Set weights, remove winners & share by link. Instant, no signup.",
+    sitemapToken: "random-wheel",
+  },
+];
+
+const seenTitles = new Set();
+
+for (const p of pages) {
+  assert.equal(p.title, p.expectedTitle, `${p.path}: title mismatch`);
+  assert.equal(p.description, p.expectedDesc, `${p.path}: description mismatch`);
+  assert.ok(p.title.length >= 50 && p.title.length <= 58, `${p.path}: title ${p.title.length} not in 50–58: ${p.title}`);
+  assert.ok(p.description.length > 0 && p.description.length <= 152, `${p.path}: desc ${p.description.length}/152: ${p.description}`);
+
+  const key = p.title.toLowerCase();
+  assert.ok(!seenTitles.has(key), `${p.path}: duplicate title "${p.title}"`);
+  seenTitles.add(key);
+
+  assert.ok(sitemap.includes(p.sitemapToken), `${p.path}: missing ${p.sitemapToken} in src/app/sitemap.ts`);
+  console.log(`PASS ${p.path}: title=${p.title.length}/58 desc=${p.description.length}/152`);
+}
+
+console.log("PASS G-25 EN CTR metadata regression (4 Tier-1 pages: title 50-58, desc <=152 verified)");
