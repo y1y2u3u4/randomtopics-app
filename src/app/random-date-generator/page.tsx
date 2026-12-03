@@ -6,9 +6,9 @@ import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/random-date-generator";
-const TITLE = "Random Date Generator: Pick Dates in Any Range";
+const TITLE = "Random Date Generator: 1–100 Dates, Any Range (Free)";
 const DESCRIPTION =
-  "Free random date generator: pick 1 to 100 random dates between any two days, exclude weekends, and get ISO, US or EU format. Copy the list or download CSV.";
+  "Free random date generator: pick 1–100 random dates between any two days, exclude weekends & choose ISO, US or EU format. Copy list or download CSV.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
