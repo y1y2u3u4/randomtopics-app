@@ -840,9 +840,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "speech-topics-for-college-students",
     title: "75 Engaging Speech Topics for College Students in 2026",
-    metaTitle: "75 Engaging Speech Topics for College Students in 2026 | RandomTopics",
+    metaTitle: "80 Speech Topics for College Students: Persuasive & Easy",
     metaDescription:
-      "Find the perfect speech topic with our list of 75+ engaging ideas for college presentations. Includes persuasive speech topics, informative speech topics for college, technology, health, and impromptu speech ideas.",
+      "80 speech topics for college students: persuasive, informative, tech, health & impromptu ideas for class presentations. Free random topic generator.",
     heroTitle: "75 Engaging Speech Topics for College Students in 2026",
     heroSubtitle:
       "Stand out in your next presentation with topics that are timely, thought-provoking, and audience-friendly.",
@@ -1845,9 +1845,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "presentation-ideas-for-school",
     title: "75 Unique Presentation Topics for School",
-    metaTitle: "75 Unique Presentation Topics for School | RandomTopics",
+    metaTitle: "75 Unique Presentation Topics for School (Easy & Free)",
     metaDescription:
-      "Choose from 75 unique presentation topics for school, including easy 5-minute ideas, science, history, technology, health, and current events for students.",
+      "75 unique presentation topics for school: easy 5-minute talks, science, history, tech & current events for middle and high school. Free topic picker.",
     heroTitle: "75 Unique Presentation Topics for School",
     heroSubtitle:
       "Researchable school presentation ideas for middle school, high school, short class talks, and creative projects — organized so you can find the right topic fast.",
