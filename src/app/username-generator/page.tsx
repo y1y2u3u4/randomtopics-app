@@ -8,8 +8,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/username-generator";
-const TITLE = "Username Generator — Gaming, Cute, Cool & Instagram Names";
-const DESCRIPTION = `Free username generator: ${USERNAME_NOUNS.length * 30}+ gaming, cute, cool and Instagram-style usernames. Pick a length, add numbers, choose a format, and see which platforms (Instagram, TikTok, Roblox, Xbox, Discord) each name fits.`;
+const TITLE = "Username Generator: Gaming, Cool & Aesthetic Names (Free)";
+const DESCRIPTION =
+  "Generate unique gaming, social, cool & aesthetic usernames in one click. Customize style, format & keywords to fit any platform. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Username Generator — gaming, cute, cool and Instagram usernames" });
 

@@ -7,9 +7,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-name-picker";
-const TITLE = "Random Name Picker — Draw Names from a Hat, No Repeats";
+const TITLE = "Random Name Picker: Draw Names from a Hat (Free)";
 const DESCRIPTION =
-  "Free random name picker: paste a list of names and draw one or several winners, with no repeats until everyone has been picked. Random order for presentations, classroom cold calls, raffles and giveaways. No signup; your list stays in your browser.";
+  "Paste a list of names and draw winners with no repeats until everyone is picked. Ideal for raffles, giveaways & classroom cold calls. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-name-picker", title: TITLE, description: DESCRIPTION, alt: "Random name picker — a list of names with one picked" });
 
