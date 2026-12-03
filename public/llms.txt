@@ -53,6 +53,8 @@
 - [Double Date Ideas](https://randomtopics.app/double-date-ideas): double date ideas for two couples with a random picker that splits the plan between Couple A and Couple B.
 - [Group Date Ideas](https://randomtopics.app/group-date-ideas): group date ideas for adults and teens (teen mode drops bars and alcohol); the plan is split between everyone in the group.
 - [Cheap Date Ideas](https://randomtopics.app/cheap-date-ideas): cheap date ideas, all under $20 for two and many free, with a random picker and rough cost for each.
+- [Christmas Name Generator](https://randomtopics.app/christmas-name-generator): funny and cute Christmas names, Secret Santa codenames for gift tags and reindeer/pet names (4 styles), plus a “your Christmas name” chart by first letter and birth month.
+- [New Year's Resolution Generator](https://randomtopics.app/new-years-resolution-generator): random New Year's resolutions in 7 areas of life (health, money, career, mind, people, home, fun), each realistic one with a first step for January, plus funny meme resolutions.
 - [Friends Wrapped Ideas](https://randomtopics.app/friends-wrapped): what to put on each slide of a Friends Wrapped (friend group year in review) — 11 slide categories, 16 funny awards for friends, 12 friend group personalities, 20 questions to ask the group chat, example story cards, and a link to a maker that builds the cards.
 - [Date Night Generator](https://randomtopics.app/date-night-generator): rolls a whole date night — activity, food and a twist — for a night in or out within a budget; lock cards and re-roll the rest.
 

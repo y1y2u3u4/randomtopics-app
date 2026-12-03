@@ -121,6 +121,11 @@ const CARDS = [
   // 2026-12-02 Friends Wrapped.
   { id: "wrapped", slug: "friends-wrapped", title: "Friends Wrapped Ideas", line: "What to put on every slide", chips: ["11 slide categories", "16 awards for your friends", "20 questions for the group chat"],
     paper: ["🎉 <b>112</b> hangouts · <b>18.4K</b> messages", "🛋️ <b>Group Therapist</b> — Priya", "👻 <b>Group Chat Ghost</b> — Sam", "🎧 Song of the year — <b>APT.</b>", "🐸 We are <b>The Meme Economy</b>"], paperTitle: "Apartment 4B · 2026 Wrapped" },
+  // 2026-12-04 holiday generators.
+  { id: "xmas", slug: "christmas-name-generator", title: "Christmas Name Generator", line: "Funny names, codenames & reindeer", chips: ["4 name styles", "Secret Santa gift-tag names", "Birth-month name chart"],
+    paper: ["😂 <b>Figgy Snowpants</b>", "🕵️ <b>Agent Tinsel</b>", "🧁 Twinkle Starbright", "🦌 Pinecone Frostantler", "🎁 Duchess Snowglobe"], paperTitle: "Christmas names" },
+  { id: "nyr", slug: "new-years-resolution-generator", title: "New Year's Resolution Generator", line: "Random resolutions with a first step", chips: ["7 areas of life", "First step for January", "Funny meme resolutions"],
+    paper: ["💪 <b>Walk 8,000 steps a day</b>", "💰 Build a $1,000 emergency fund", "📚 Read 12 books this year", "🧘 Keep your phone out of the bedroom", "😂 Procrastinate tomorrow"], paperTitle: "2027 resolutions" },
   { id: "pick", slug: "number-randomizer", title: "Number Randomizer", line: "Random numbers in any range", chips: ["1–100 in one tap", "No repeats", "Up to 1,000 at once"], mosaic: true },
   { id: "pick", slug: "random-name-picker", title: "Random Name Picker", line: "Draw names from a hat — no repeats", chips: ["Paste a class list", "Pick 1 or 10", "Random order"],
     paper: ["Ava", "Ben", "<b>✓ Chloe</b>", "Diego", "Emma", "Finn"], paperTitle: "Picked" },

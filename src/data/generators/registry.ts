@@ -134,6 +134,19 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Names & houses by elf type" },
   },
   {
+    href: "/christmas-name-generator",
+    emoji: "🎄",
+    label: { en: "Christmas Name Generator" },
+    detail: { en: "Funny names & Secret Santa codenames" },
+  },
+  {
+    href: "/new-years-resolution-generator",
+    emoji: "🎆",
+    label: { en: "New Year's Resolution Generator" },
+    detail: { en: "Random resolutions with a first step" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/orc-name-generator",
     emoji: "🪓",
     label: { en: "Orc Name Generator" },
