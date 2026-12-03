@@ -188,22 +188,20 @@ export default function GeneratorUI(props: GeneratorUIProps) {
 
   const toggle = useCallback(
     (group: FilterGroup, value: string) => {
-      setState((prev) => {
-        const current = prev[group.id] ?? [];
-        const nextValues = value === ""
-          ? []
-          : group.multi
-            ? current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
-            : [value];
-        const next = { ...prev, [group.id]: nextValues };
-        writeUrl(next, count, []);
-        return next;
-      });
+      const current = state[group.id] ?? [];
+      const nextValues = value === ""
+        ? []
+        : group.multi
+          ? current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
+          : [value];
+      const next = { ...state, [group.id]: nextValues };
+      setState(next);
+      writeUrl(next, count, []);
       setUsed([]);
       setResults([]);
       track("filter_select", { tool_type: toolType, filter_name: group.id, filter_value: value || "all", locale });
     },
-    [count, writeUrl, toolType, locale],
+    [state, count, writeUrl, toolType, locale],
   );
 
   // Letters and words are copied bare, one per line, ready to paste into a game.
