@@ -9,9 +9,9 @@ import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
 
 export const metadata: Metadata = withSocial({
-  title: "Debate Motions: 100+ Examples for BP & Parliamentary (This House Would…)",
+  title: { absolute: "Debate Motions: 104 This House Would & BP Examples (Free)" },
   description:
-    "100+ ready-to-run debate motions in This House Would format, organized by theme — politics, technology, ethics, education, economics, environment and more. Free motions bank for BP, parliamentary and club debate.",
+    "104 free debate motions in This House Would & Believes format for BP, parliamentary & club debate. Browse by politics, AI, ethics & education.",
   keywords: [
     "debate motions",
     "debate motion",

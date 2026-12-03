@@ -9,8 +9,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/dwarf-name-generator";
-const TITLE = `Dwarf Name Generator — ${DWARF_NAMES.length} Dwarf Names & ${DWARF_CLANS.length} Clans with Meanings`;
-const DESCRIPTION = `Free dwarf name generator with ${DWARF_NAMES.length} male, female and neutral dwarf names and ${DWARF_CLANS.length} clan names, each with its meaning. Filter by mountain, hill, deep or frost dwarf, or name them "son of" or "daughter of" a parent. For D&D 5e, Warhammer-style games and fantasy writing.`;
+const TITLE = `Dwarf Name Generator: ${DWARF_NAMES.length} Names & ${DWARF_CLANS.length} Clans with Meanings`;
+const DESCRIPTION = `Free dwarf name generator with ${DWARF_NAMES.length} male, female & neutral names and ${DWARF_CLANS.length} clans with meanings. Filter mountain, hill, deep or frost for D&D 5e.`;
 
 const SOCIAL = generatorSocial({ card: "dnd-name-generator", title: TITLE, description: DESCRIPTION, alt: "Dwarf Name Generator — dwarf names and clans with meanings" });
 
