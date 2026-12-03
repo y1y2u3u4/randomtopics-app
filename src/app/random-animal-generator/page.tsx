@@ -14,8 +14,8 @@ import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 
 const PATH = "/random-animal-generator";
-const TITLE = "Random Animal Generator – Free Pictures & Facts";
-const DESCRIPTION = "Get random animals with pictures and fun facts instantly. Filter by habitat or animal type, pick up to 12 at once, and avoid repeats. Free, no signup.";
+const TITLE = "Random Animal Generator: Pictures, Facts & Habitat (Free)";
+const DESCRIPTION = "Free random animal generator: 380+ real animals with pictures & fun facts. Filter by habitat, type or kids-friendly, draw up to 12 with no repeats.";
 
 const SOCIAL = generatorSocial({ card: "random-animal-generator", title: TITLE, description: DESCRIPTION, alt: "Random Animal Generator — illustrated animals with fun facts" });
 

@@ -7,8 +7,8 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-letter-generator";
-const TITLE = "Random Letter Generator – Free A–Z Picker";
-const DESCRIPTION = "Pick random letters from A to Z instantly. Choose vowels, consonants, uppercase or lowercase, and draw without repeats. Free for games and classrooms.";
+const TITLE = "Random Letter Generator: A–Z, Vowels & Multi-Draw (Free)";
+const DESCRIPTION = "Free random letter generator (A–Z): draw 1–26 letters with no repeats. Filter vowels, consonants or no hard letters for Scattergories & classrooms.";
 
 const SOCIAL = generatorSocial({ card: "random-letter-generator", title: TITLE, description: DESCRIPTION, alt: "Random Letter Generator — colorful alphabet blocks" });
 
