@@ -8,8 +8,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/warrior-cat-name-generator";
-const TITLE = `Warrior Cat Name Generator — ${CAT_PREFIXES.length} Prefixes, ${CAT_SUFFIXES.length} Suffixes & Ranks`;
-const DESCRIPTION = `Free warrior cat name generator: ${CAT_PREFIXES.length} prefixes and ${CAT_SUFFIXES.length} suffixes in seven themes, with kit (-kit), apprentice (-paw), warrior and leader (-star) ranks, plus ${CAT_CLANS.length} clan names. Every name explains its look or meaning.`;
+const TITLE = `Warrior Cat Name Generator: ${CAT_PREFIXES.length} Prefixes & Ranks (Free)`;
+const DESCRIPTION = `Generate warrior cat names from ${CAT_PREFIXES.length} prefixes & suffixes. Filter by clan, theme & rank (kit to leader) with character lore ideas. Free, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Warrior Cat Name Generator — clan cat names by rank and theme" });
 

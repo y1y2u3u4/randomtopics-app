@@ -10,9 +10,9 @@ import { DECADES, NBA_PLAYERS, NBA_TEAMS, POSITIONS, eraSummary } from "@/lib/nb
 
 const HERO_ON = fs.existsSync(path.join(process.cwd(), "public/nba/hero.jpg"));
 const PATH = "/random-nba-player-generator";
-const TITLE = "Random NBA Player Generator — Filter by Team, Era & Position";
+const TITLE = "Random NBA Player Generator: Filter by Team & Era (Free)";
 const DESCRIPTION =
-  "Get random NBA players from current stars to all-time legends. Filter by active or retired, team, position and decade, lock the picks you like, reroll the rest, and try the daily random starting five.";
+  "Pick random active and legendary NBA players by team, era & position. Build a starting five, run a draft, or play guessing games. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-nba-player-generator", title: TITLE, description: DESCRIPTION, alt: "Random NBA Player Generator — scoreboard-style player cards" });
 
