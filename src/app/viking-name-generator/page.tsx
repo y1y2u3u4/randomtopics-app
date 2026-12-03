@@ -9,8 +9,8 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { vikingGenerator } from "@/lib/generators/viking";
 
 const PATH = "/viking-name-generator";
-const TITLE = "Viking Name Generator — Norse Names with Meanings & Bynames";
-const DESCRIPTION = `Free Viking name generator with ${VIKING_NAMES.length}+ real Old Norse names, patronymics (Haraldsson, Thorsdottir) and ${BYNAMES.length}+ bynames like Ironside or the Bold — every part with its meaning. Male and female names.`;
+const TITLE = `Viking Name Generator: ${VIKING_NAMES.length} Old Norse Names & Meanings`;
+const DESCRIPTION = `Free Viking name generator with ${VIKING_NAMES.length} real Old Norse male & female names, patronymics & ${BYNAMES.length} bynames like Ironside — every part with its meaning.`;
 
 const SOCIAL = generatorSocial({ card: "viking-name-generator", title: TITLE, description: DESCRIPTION, alt: "Viking Name Generator — longship sailing a fjord" });
 
