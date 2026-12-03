@@ -9,8 +9,8 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { gnomeGenerator } from "@/lib/generators/gnome";
 
 const PATH = "/gnome-name-generator";
-const TITLE = "Gnome Name Generator — Names, Nicknames & Clan Names";
-const DESCRIPTION = `Free gnome name generator for D&D and fantasy stories: ${GNOME_FIRST.length}+ gnome first names, ${GNOME_NICKNAMES.length}+ nicknames and ${GNOME_CLANS.length}+ clan names, each with what it means. Rock, forest and tinker gnomes.`;
+const TITLE = `Gnome Name Generator: ${GNOME_FIRST.length + GNOME_NICKNAMES.length + GNOME_CLANS.length}+ Gnome Names & Meanings (Free)`;
+const DESCRIPTION = `Free gnome name generator for D&D: ${GNOME_FIRST.length}+ first names, ${GNOME_NICKNAMES.length}+ nicknames & ${GNOME_CLANS.length}+ clan names with meanings for rock, forest & tinker gnomes. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "gnome-name-generator", title: TITLE, description: DESCRIPTION, alt: "Gnome Name Generator — a gnome tinkering at a workbench" });
 

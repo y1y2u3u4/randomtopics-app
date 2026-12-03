@@ -9,8 +9,8 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { dndGenerator } from "@/lib/generators/dnd";
 
 const PATH = "/dnd-name-generator";
-const TITLE = "D&D Name Generator — Fantasy Names by Race & Gender";
-const DESCRIPTION = `Free D&D name generator: ${DND_FIRST.length}+ original first names and ${DND_FAMILY.length}+ family and clan names for elves, dwarves, halflings, gnomes, tieflings, dragonborn, half-orcs and more. Filter by race and gender, no signup.`;
+const TITLE = `D&D Name Generator: ${DND_FIRST.length + DND_FAMILY.length}+ D&D Names by Race & Gender (Free)`;
+const DESCRIPTION = `Free D&D name generator with ${DND_FIRST.length}+ first & ${DND_FAMILY.length}+ clan names for elves, dwarves, tieflings, dragonborn & more. Filter by race & gender, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "dnd-name-generator", title: TITLE, description: DESCRIPTION, alt: "D&D Name Generator — fantasy party of adventurers" });
 

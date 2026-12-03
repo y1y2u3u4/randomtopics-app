@@ -3977,9 +3977,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
 {
   slug: "never-have-i-ever-questions",
   title: "200 Never Have I Ever Questions (Clean, Funny & For Adults)",
-  metaTitle: "200 Never Have I Ever Questions — Clean, Funny & For Adults | RandomTopics",
+  metaTitle: "200 Never Have I Ever Questions — Clean & Funny (Free)",
   metaDescription:
-    "200 never have I ever questions for teens, friends, couples, and work — clean, funny, and embarrassing. Free printable list plus a random generator. No signup needed.",
+    "200 never have I ever questions for teens, friends, couples & work — clean, funny & bold. Free printable list + random generator, no signup.",
   heroTitle: "200 Never Have I Ever Questions",
   heroSubtitle:
     "Clean, funny, and revealing 'never have I ever' prompts for teens, friends, couples, road trips, and team icebreakers.",
