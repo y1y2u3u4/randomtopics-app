@@ -17,10 +17,13 @@ import NextListLink from "@/components/NextListLink";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import TryNext from "@/components/TryNext";
 
+const TITLE = "Would You Rather Generator: 60+ Clean Questions (Free)";
+const DESCRIPTION =
+  "Generate 60+ clean Would You Rather questions with a no-repeat deck. One click per dilemma for parties, road trips & classrooms. Free, no signup.";
+
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Would You Rather Generator — 60+ Questions | Random Topics" },
-  description:
-    "Free Would You Rather question generator: 60+ clean, party-safe dilemmas with a no-repeat deck. One click per question — perfect for parties, road trips, classrooms and icebreakers.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
     "would you rather questions",
     "would you rather generator",
