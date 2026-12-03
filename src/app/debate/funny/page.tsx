@@ -7,10 +7,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
 
+const TITLE = "Funny Debate Topics Generator: Silly Arguments (Free)";
+const DESCRIPTION =
+  "Generate funny debate topics: is a hot dog a sandwich, is cereal soup & 100+ silly arguments with pro/con points for parties, classrooms & icebreakers.";
+
 export const metadata: Metadata = withSocial({
-  title: "Funny Debate Topics Generator — Silly Arguments & Hot Takes",
-  description:
-    "Generate funny debate topics: is a hot dog a sandwich, is cereal soup, and hundreds more silly arguments with pro/con points. Free generator for parties, classrooms and icebreakers.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/debate/funny" },
 });
 

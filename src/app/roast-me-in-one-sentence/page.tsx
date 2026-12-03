@@ -6,9 +6,9 @@ import { EXAMPLE_ROASTS, HEATS, TRAITS, roastText } from "@/lib/generators/roast
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/roast-me-in-one-sentence";
-const TITLE = "Roast Me in One Sentence — Free One-Line Roast Generator";
+const TITLE = "Roast Me in One Sentence: Mild to Savage Roasts (Free)";
 const DESCRIPTION =
-  `Roast me in one sentence: type a name, pick what is painfully true (always late, gym, coffee, never texts back + ${TRAITS.length - 4} more) and choose Mild, Spicy or Savage. Instant one-line roast, share card and link. Free, no signup.`;
+  `Roast me in one sentence: enter a name, pick from ${TRAITS.length} habits & choose Mild, Spicy or Savage. Get an instant one-line roast, share card or link. Free.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

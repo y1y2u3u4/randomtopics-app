@@ -22,10 +22,12 @@ import { CATEGORIES } from "@/data/types";
 const ICEBREAKERS = topics.filter((t) => t.modes.includes("icebreaker"));
 const ICEBREAKER_GROUPS = CATEGORIES.map((c) => ({ ...c, items: ICEBREAKERS.filter((t) => t.category === c.id) })).filter((g) => g.items.length > 0);
 
+const TITLE = `Ice Breaker Questions Generator: ${ICEBREAKERS.length} Fun Prompts (Free)`;
+const DESCRIPTION = `One click for a random icebreaker question for meetings, team building, classrooms & virtual calls. All ${ICEBREAKERS.length} work-safe prompts to copy or print. Free.`;
+
 export const metadata: Metadata = {
-  title: { absolute: `Ice Breaker Questions Generator: ${ICEBREAKERS.length} Random Icebreakers (Free)` },
-  description:
-    `One click for a random icebreaker question for meetings, team building, classrooms and virtual events. All ${ICEBREAKERS.length} work-safe prompts listed to copy or print. Free, no signup.`,
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
     "icebreaker questions",
     "icebreaker generator",
@@ -41,9 +43,8 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/icebreaker"),
   },
   openGraph: {
-    title: `Ice Breaker Questions Generator: ${ICEBREAKERS.length} Random Icebreakers (Free)`,
-    description:
-      "One-click icebreaker questions for meetings, classrooms, team building and virtual events.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${SITE_URL}/icebreaker`,
     siteName: "Random Topics",
     type: "website",

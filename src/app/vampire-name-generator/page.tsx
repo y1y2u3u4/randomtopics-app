@@ -8,8 +8,8 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/vampire-name-generator";
-const TITLE = `Vampire Name Generator — ${VAMPIRE_FIRST.length} First Names, ${VAMPIRE_SURNAMES.length} Surnames & Titles`;
-const DESCRIPTION = `Free vampire name generator: ${VAMPIRE_FIRST.length} first names, ${VAMPIRE_SURNAMES.length} surnames and noble titles with ${VAMPIRE_PLACES.length} domains, such as Countess Seraphina Valcourt of Ravenmoor. Filter by gender and classic gothic, modern or ancient style.`;
+const TITLE = `Vampire Name Generator: ${VAMPIRE_FIRST.length} Gothic Names & Titles (Free)`;
+const DESCRIPTION = `Free vampire name generator: ${VAMPIRE_FIRST.length} first names, ${VAMPIRE_SURNAMES.length} surnames & noble titles across ${VAMPIRE_PLACES.length} domains. Filter by gender & gothic, modern or ancient style.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Vampire Name Generator — gothic, modern and ancient vampire names" });
 
