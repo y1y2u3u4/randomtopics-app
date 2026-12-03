@@ -9,8 +9,8 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/incorrect-quote-generator";
-const TITLE = `Incorrect Quote Generator — ${QUOTES.length} Quotes, 1–6 Names`;
-const DESCRIPTION = `Free incorrect quote generator: type 1 to 6 character names and get a funny dialogue with them in it. ${QUOTES.length} original templates in chaotic, wholesome and sarcastic moods. Copy or reroll.`;
+const TITLE = `Incorrect Quote Generator: ${QUOTES.length} Funny Quotes (Free)`;
+const DESCRIPTION = `Generate funny incorrect quotes for 1–6 character names from ${QUOTES.length} original templates in chaotic, wholesome & sarcastic moods. Copy or reroll. Free.`;
 
 const SOCIAL = generatorSocial({ card: "incorrect-quote-generator", title: TITLE, description: DESCRIPTION, alt: "Incorrect Quote Generator — funny dialogue with your own character names" });
 

@@ -14,12 +14,12 @@ import FullListActions from "@/components/FullListActions";
 import { topics } from "@/data/topics";
 
 const FUNNY_TOPICS = topics.filter((t) => t.category === "weird-fun");
+const TITLE = `Funny Topic Generator: ${FUNNY_TOPICS.length} Hilarious Questions (Free)`;
+const DESCRIPTION = `One click for a funny, weird or bizarre random topic that makes everyone laugh. All ${FUNNY_TOPICS.length} hilarious questions to copy or print for parties & groups. Free.`;
 
 export const metadata: Metadata = withSocial({
-  // Old title (rollback, 2026-10-26): "Funny Random Topic Generator | Hilarious Questions & Weird Discussion Topics"
-  title: "Funny Random Topic Generator: Free Hilarious Questions & Weird Discussion Topics",
-  description:
-    `One click for a funny, weird or bizarre random topic that makes everyone laugh. Free, no signup, with all ${FUNNY_TOPICS.length} hilarious questions listed to copy or print for parties, games and groups.`,
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
     "funny topic generator",
     "funny random topic generator",

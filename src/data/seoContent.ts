@@ -572,9 +572,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "funny-conversation-topics",
     title: "65 Funny Conversation Topics That Always Get Laughs",
-    metaTitle: "65 Funny Conversation Topics That Always Get Laughs | RandomTopics",
+    metaTitle: "65 Funny Conversation Topics for Parties & Friends (Free)",
     metaDescription:
-      "Need to lighten the mood? These 65 funny conversation topics are perfect for parties, dates, friend groups, and social gatherings. Guaranteed to spark laughter and fun discussions.",
+      "65 funny conversation topics for parties, dates & friend groups. Absurd hypotheticals, relatable humor & icebreakers to spark instant laughs. Free.",
     heroTitle: "65 Funny Conversation Topics That Always Get Laughs",
     heroSubtitle:
       "Break the ice, lighten the mood, and keep everyone laughing with these hilarious discussion starters.",

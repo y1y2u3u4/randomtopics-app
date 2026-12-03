@@ -9,8 +9,8 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { foodGenerator } from "@/lib/generators/foods";
 
 const PATH = "/random-food-generator";
-const TITLE = "Random Food Generator — What Should I Eat Today?";
-const DESCRIPTION = `Can't decide what to eat? The random food generator picks from ${FOODS.length}+ real dishes from ${Object.keys(CUISINES).length} cuisines. Filter by breakfast, lunch, dinner, snack or dessert, cuisine and vegetarian, vegan or gluten-free.`;
+const TITLE = `Random Food Generator: ${FOODS.length}+ Dishes to Eat (Free)`;
+const DESCRIPTION = `Can't decide what to eat? Pick from ${FOODS.length}+ dishes across ${Object.keys(CUISINES).length} cuisines. Filter by meal, cuisine & vegetarian, vegan or gluten-free. Free, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "Random Food Generator — a spread of dishes from around the world" });
 
