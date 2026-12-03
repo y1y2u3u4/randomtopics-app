@@ -24,8 +24,8 @@ const pages = {
     ],
   },
   dragon: {
-    name: "Dragon Name Generator", category: "Fantasy character naming", title: "Dragon Name Generator — 144 Dragon Names With Elements & Titles",
-    description: "Find dragon name ideas with Ember, Tide, Gale and Stone styles, suggested pronunciation and optional titles. Save a shortlist for your story or game, free.",
+    name: "Dragon Name Generator", category: "Fantasy character naming", title: "Dragon Name Generator — 144 Free Names, Elements & Titles",
+    description: "Free dragon name generator with 144 names across Ember, Tide, Gale & Stone styles, pronunciation guides & optional titles. Save your shortlist online.",
     intro: "Name a dragon for your story or game. Choose an element, try a shorter name, or add a story-ready title.",
     steps: ["Choose Ember, Tide, Gale or Stone to set a sound and landscape for your character.", "Try a short name for easy table talk or a longer name for a formal introduction. Titles are optional.", "Say the suggested pronunciation aloud and change it to suit your story. Use the title as a prompt for what the dragon protects, remembers or has lost."],
     faqs: [

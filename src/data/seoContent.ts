@@ -1562,9 +1562,9 @@ export const SEO_ARTICLES: SeoArticle[] = [
   {
     slug: "science-discussion-topics",
     title: "40 Fascinating Science Discussion Topics",
-    metaTitle: "40 Fascinating Science Discussion Topics | RandomTopics",
+    metaTitle: "40 Science Discussion Topics for Classrooms & Debates",
     metaDescription:
-      "Explore 40 fascinating science discussion topics spanning space, biology, AI, climate, and the future of humanity. Perfect for classrooms, science clubs, and curious minds.",
+      "Explore 40 science discussion topics on space, biology, AI & climate — ideal for classrooms, science clubs & debates. Free list with instant picker.",
     heroTitle: "40 Fascinating Science Discussion Topics",
     heroSubtitle:
       "From the depths of the ocean to the edge of the universe, these topics make science come alive through discussion.",
