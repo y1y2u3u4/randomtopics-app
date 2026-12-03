@@ -13,9 +13,9 @@ import { CHARACTER_BOOST } from "@/data/rankBoost";
 
 const PATH = "/random-character-generator";
 // Old title (rollback, 2026-11-06): "Random Character Generator: Free Traits, Backstory & Secrets"
-const TITLE = "Random Character Generator: Create a Random Character in One Click (Free)";
+const TITLE = "Random Character Generator: Name, Traits & Secrets (Free)";
 const DESCRIPTION =
-  "Make a random character in one click: every character gets a name, occupation, personality, look, motivation, secret, quirk and flaw — ready for stories, D&D and RPGs. Fantasy, sci-fi, modern or historical. Free, no sign-up.";
+  "Create a random character in one click: name, job, personality, look, motivation, secret, quirk & flaw for stories, OCs & D&D. 4 genres, free.";
 
 const SOCIAL = generatorSocial({ card: "random-character-generator", title: TITLE, description: DESCRIPTION, alt: "Random Character Generator — character cards and dice" });
 
