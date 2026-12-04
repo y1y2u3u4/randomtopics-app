@@ -53,3 +53,117 @@ export function roundName(r: number, total: number): string {
   if (left === 3) return "Quarterfinals";
   return `Round ${r + 1}`;
 }
+
+// Single-Round Cup Draw helpers (generic single-round pairing by input index).
+export const CUP_DRAW_BOARD_KEY = "2026-12-04/randomtopics/single-round-cup-draw";
+
+export interface CupTie {
+  home: number;
+  away: number;
+}
+
+export interface CupDrawResult {
+  ties: CupTie[];
+  bye: number | null;
+}
+
+export interface SharedCupDraw {
+  m: "cup";
+  t: string;
+  n: string[];
+  ties: [number, number][];
+  bye: number | null;
+}
+
+/**
+ * Pair entrant position indices into a single round of Home vs Away ties.
+ * Even count -> N/2 ties, bye = null.
+ * Odd count -> (N-1)/2 ties, bye = last entrant index.
+ * Operates strictly on input indices so duplicate names are never merged or lost.
+ */
+export function buildCupDraw(order: readonly number[]): CupDrawResult {
+  const ties: CupTie[] = [];
+  const pairLimit = Math.floor(order.length / 2) * 2;
+  for (let i = 0; i < pairLimit; i += 2) {
+    ties.push({ home: order[i], away: order[i + 1] });
+  }
+  const bye = order.length % 2 === 1 ? order[order.length - 1] : null;
+  return { ties, bye };
+}
+
+export function formatCupDrawText(
+  title: string,
+  names: readonly string[],
+  draw: CupDrawResult,
+): string {
+  const lines = [title.trim() || "Single-Round Cup Draw", ""];
+  draw.ties.forEach((tie, idx) => {
+    const home = names[tie.home] ?? "";
+    const away = names[tie.away] ?? "";
+    lines.push(`Match ${idx + 1}: ${home} (Home) vs ${away} (Away)`);
+  });
+  if (draw.bye !== null) {
+    lines.push("", `Bye: ${names[draw.bye] ?? ""}`);
+  }
+  return lines.join("\n");
+}
+
+export function serializeCupDraw(
+  title: string,
+  names: readonly string[],
+  draw: CupDrawResult,
+): SharedCupDraw {
+  return {
+    m: "cup",
+    t: title.slice(0, 80),
+    n: names.slice(0, 64),
+    ties: draw.ties.map((tie) => [tie.home, tie.away]),
+    bye: draw.bye,
+  };
+}
+
+export function deserializeCupDraw(
+  raw: unknown,
+): { title: string; names: string[]; draw: CupDrawResult } | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Record<string, unknown>;
+  if (obj.m !== "cup" || !Array.isArray(obj.n) || !Array.isArray(obj.ties)) return null;
+  const names = obj.n.slice(0, 64).map(String);
+  if (names.length < 2) return null;
+
+  const expectedTies = Math.floor(names.length / 2);
+  const expectBye = names.length % 2 === 1;
+  if (obj.ties.length !== expectedTies) return null;
+
+  const seen = new Set<number>();
+  const ties: CupTie[] = [];
+  for (const pair of obj.ties) {
+    if (!Array.isArray(pair) || pair.length !== 2) return null;
+    const home = Number(pair[0]);
+    const away = Number(pair[1]);
+    if (!Number.isInteger(home) || !Number.isInteger(away)) return null;
+    if (home < 0 || home >= names.length || away < 0 || away >= names.length) return null;
+    if (seen.has(home) || seen.has(away) || home === away) return null;
+    seen.add(home);
+    seen.add(away);
+    ties.push({ home, away });
+  }
+
+  let bye: number | null = null;
+  if (expectBye) {
+    if (typeof obj.bye !== "number" || !Number.isInteger(obj.bye)) return null;
+    if (obj.bye < 0 || obj.bye >= names.length || seen.has(obj.bye)) return null;
+    seen.add(obj.bye);
+    bye = obj.bye;
+  } else if (obj.bye !== null && obj.bye !== undefined) {
+    return null;
+  }
+
+  if (seen.size !== names.length) return null;
+
+  return {
+    title: String(obj.t ?? "").slice(0, 80),
+    names,
+    draw: { ties, bye },
+  };
+}

@@ -56,7 +56,7 @@ export default function BracketMakerPage() {
       heading={["Bracket", "Maker"]}
       intro="Make a tournament bracket for 2 to 64 teams, players or options. Random seeding, automatic byes, click to advance winners, then print or share it. Free, no sign-up."
       description={DESCRIPTION}
-      updated="2026-11-08"
+      updated="2026-12-04"
       faq={FAQ}
       inShort={
         <>
@@ -87,6 +87,13 @@ export default function BracketMakerPage() {
             <li><strong>Stream or group chat:</strong> best movie or best song, one round a day. Get candidates from the <Link prefetch={false} href="/random-movie-generator" className={linkClass}>random movie generator</Link>.</li>
             <li><strong>Hard choices:</strong> list your options and let head-to-head picks decide; for a quick yes or no, use the <Link prefetch={false} href="/decision-maker" className={linkClass}>decision maker</Link>.</li>
           </ul>
+          <SectionTitle>Single-Round Cup Draw mode</SectionTitle>
+          <p>
+            Need to draw just the next cup round without building a full tournament tree? Switch to <strong>Single-Round Cup Draw</strong> above.
+            Even lists are paired into random Home vs Away ties by draw order (for example, 6 teams make 3 ties with no bye). Odd lists pair all but
+            one team and list 1 standalone Bye (for example, 7 teams make 3 ties plus 1 Bye). Copy the round as text or share the link to reopen the
+            exact same pairings. This is a generic single-round draw and does not apply league-specific pots, seeding tiers, or home-ground exceptions.
+          </p>
           <SectionTitle>Bracket sizes</SectionTitle>
           <p>
             4 entries = 2 rounds, 8 = 3 rounds, 16 = 4 rounds, 32 = 5 rounds, 64 = 6 rounds. Odd numbers are fine: byes fill the gaps. If you need

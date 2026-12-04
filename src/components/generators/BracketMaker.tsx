@@ -4,8 +4,21 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { createRng, fromBase64Url, newSeed, parseNames, shuffle, toBase64Url } from "@/lib/randomGenerators";
-import { bracketSizeFor, buildSlots, resolveBracket, roundCount, roundName } from "@/lib/bracket";
+import {
+  bracketSizeFor,
+  buildCupDraw,
+  buildSlots,
+  CUP_DRAW_BOARD_KEY,
+  deserializeCupDraw,
+  formatCupDrawText,
+  resolveBracket,
+  roundCount,
+  roundName,
+  serializeCupDraw,
+  type CupDrawResult,
+} from "@/lib/bracket";
 
+type MakerMode = "bracket" | "cup-draw";
 interface Shared { t: string; n: string[]; s: number[]; p: number[][] }
 
 const SAMPLES: Record<string, { title: string; names: string[] }> = {
@@ -14,13 +27,22 @@ const SAMPLES: Record<string, { title: string; names: string[] }> = {
   players: { title: "Ping Pong Tournament", names: ["Ava", "Ben", "Chloe", "Diego", "Emma", "Finn", "Grace", "Hiro", "Isla", "Jonah"] },
 };
 
+const CUP_SAMPLES: Record<string, { title: string; names: string[] }> = {
+  six: { title: "6-Team Cup Round 1", names: ["Northside FC", "Harbor United", "Oakwood City", "Riverdale Athletic", "Redbridge Rovers", "Hilltop Wanderers"] },
+  seven: { title: "7-Team Cup Round 1", names: ["Northside FC", "Harbor United", "Oakwood City", "Riverdale Athletic", "Redbridge Rovers", "Hilltop Wanderers", "Westgate Albion"] },
+  ten: { title: "10-Player Knockout Round", names: ["Ava", "Ben", "Chloe", "Diego", "Emma", "Finn", "Grace", "Hiro", "Isla", "Jonah"] },
+};
+
 export default function BracketMaker() {
+  const [mode, setMode] = useState<MakerMode>("bracket");
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [randomSeed, setRandomSeed] = useState(true);
   const [names, setNames] = useState<string[]>([]);
   const [slots, setSlots] = useState<number[]>([]);
   const [picks, setPicks] = useState<number[][]>([]);
+  const [cupNames, setCupNames] = useState<string[]>([]);
+  const [cupDraw, setCupDraw] = useState<CupDrawResult | null>(null);
   const [flash, setFlash] = useState("");
 
   const typed = useMemo(() => parseNames(text).slice(0, 64), [text]);
@@ -33,11 +55,22 @@ export default function BracketMaker() {
       const raw = d ? fromBase64Url(d) : null;
       if (!raw) return;
       try {
-        const s = JSON.parse(raw) as Shared;
+        const parsed = JSON.parse(raw) as unknown;
+        const restoredCup = deserializeCupDraw(parsed);
+        if (restoredCup) {
+          setMode("cup-draw");
+          setTitle(restoredCup.title);
+          setText(restoredCup.names.join("\n"));
+          setCupNames(restoredCup.names);
+          setCupDraw(restoredCup.draw);
+          return;
+        }
+        const s = parsed as Shared;
         if (!Array.isArray(s.n) || !Array.isArray(s.s)) return;
         const n = s.n.slice(0, 64).map(String);
         const size = s.s.length;
         if (![4, 8, 16, 32, 64].includes(size)) return;
+        setMode("bracket");
         setTitle(String(s.t ?? "").slice(0, 80));
         setText(n.join("\n"));
         setNames(n);
@@ -62,6 +95,12 @@ export default function BracketMaker() {
     window.history.replaceState(null, "", `${window.location.pathname}${qs}${window.location.hash}`);
   }, []);
 
+  const shareCup = useCallback((n: string[], draw: CupDrawResult, t: string) => {
+    const encoded = toBase64Url(JSON.stringify(serializeCupDraw(t, n, draw)));
+    const qs = encoded.length < 6000 ? `?d=${encoded}` : "";
+    window.history.replaceState(null, "", `${window.location.pathname}${qs}${window.location.hash}`);
+  }, []);
+
   const build = (list = typed, t = title, shuffleIt = randomSeed) => {
     if (list.length < 2) return;
     const order = list.map((_, i) => i);
@@ -75,11 +114,38 @@ export default function BracketMaker() {
     window.setTimeout(() => document.getElementById("bracket-board")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
   };
 
+  const drawCupRound = (list = typed, t = title, shuffleIt = randomSeed) => {
+    if (list.length < 2) return;
+    const order = list.map((_, i) => i);
+    const seeded = shuffleIt ? shuffle(order, createRng(newSeed())) : order;
+    const draw = buildCupDraw(seeded);
+    setCupNames(list);
+    setCupDraw(draw);
+    shareCup(list, draw, t);
+    track("cup_draw_generate", {
+      tool_type: "bracket_maker",
+      mode: "cup_draw",
+      board_key: CUP_DRAW_BOARD_KEY,
+      result_count: draw.ties.length,
+      requested_count: list.length,
+      has_bye: draw.bye !== null,
+      locale: "en",
+    });
+    window.setTimeout(() => document.getElementById("bracket-board")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+  };
+
   const loadSample = (id: string) => {
     const sample = SAMPLES[id];
     setTitle(sample.title);
     setText(sample.names.join("\n"));
     build(sample.names, sample.title, true);
+  };
+
+  const loadCupSample = (id: string) => {
+    const sample = CUP_SAMPLES[id];
+    setTitle(sample.title);
+    setText(sample.names.join("\n"));
+    drawCupRound(sample.names, sample.title, true);
   };
 
   const choose = (r: number, m: number, who: number) => {
@@ -116,24 +182,63 @@ export default function BracketMaker() {
   const chip = "text-sm px-3.5 py-1.5 rounded-lg border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 transition-all";
   const size = bracketSizeFor(Math.max(typed.length, 2));
   const byes = typed.length >= 2 ? size - typed.length : 0;
+  const cupMatchCount = Math.floor(typed.length / 2);
+  const cupHasBye = typed.length >= 2 && typed.length % 2 === 1;
+  const cupAsText = () => (cupDraw ? formatCupDrawText(title, cupNames, cupDraw) : "");
 
   return (
     <section id="tool" className="max-w-6xl mx-auto px-4 sm:px-6 scroll-mt-20">
       <div className="glass-card p-5 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-white/10 print:hidden" role="tablist" aria-label="Bracket Maker mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "bracket"}
+            onClick={() => setMode("bracket")}
+            className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${mode === "bracket" ? "bg-[var(--neon-cyan)] text-black border-[var(--neon-cyan)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}
+          >
+            Tournament Bracket
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "cup-draw"}
+            onClick={() => setMode("cup-draw")}
+            className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${mode === "cup-draw" ? "bg-[var(--neon-cyan)] text-black border-[var(--neon-cyan)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}
+          >
+            Single-Round Cup Draw
+          </button>
+          <span className="text-xs text-[var(--text-muted)] w-full sm:w-auto sm:ml-auto">
+            {mode === "cup-draw"
+              ? "Draw this round only: random Home vs Away pairs + 1 Bye if odd."
+              : "Full single-elimination tree with automatic byes and clickable winners."}
+          </span>
+        </div>
+
         <div className="grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr]">
           <div className="print:hidden">
-            <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample brackets">
-              <button type="button" className={chip} onClick={() => loadSample("snacks")}>🍿 Best snack</button>
-              <button type="button" className={chip} onClick={() => loadSample("movies")}>🎬 Best movie</button>
-              <button type="button" className={chip} onClick={() => loadSample("players")}>🏓 10 players</button>
-            </div>
-            <label htmlFor="bracket-title" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">Bracket title</label>
+            {mode === "bracket" ? (
+              <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample brackets">
+                <button type="button" className={chip} onClick={() => loadSample("snacks")}>🍿 Best snack</button>
+                <button type="button" className={chip} onClick={() => loadSample("movies")}>🎬 Best movie</button>
+                <button type="button" className={chip} onClick={() => loadSample("players")}>🏓 10 players</button>
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample cup draws">
+                <button type="button" className={chip} onClick={() => loadCupSample("six")}>⚽ 6 teams</button>
+                <button type="button" className={chip} onClick={() => loadCupSample("seven")}>🏆 7 teams (1 bye)</button>
+                <button type="button" className={chip} onClick={() => loadCupSample("ten")}>🏓 10 players</button>
+              </div>
+            )}
+            <label htmlFor="bracket-title" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+              {mode === "cup-draw" ? "Cup round title" : "Bracket title"}
+            </label>
             <input
               id="bracket-title"
               value={title}
               maxLength={80}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Office Ping Pong Cup"
+              placeholder={mode === "cup-draw" ? "e.g. Saturday Cup Round 1" : "e.g. Office Ping Pong Cup"}
               className="mt-2 mb-4 w-full rounded-xl bg-[var(--bg-secondary)] border border-white/10 p-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
             />
             <label htmlFor="bracket-names" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">Teams, players or options — one per line</label>
@@ -147,26 +252,116 @@ export default function BracketMaker() {
             />
             <p className="text-xs text-[var(--text-muted)] mt-1">
               {typed.length} entr{typed.length === 1 ? "y" : "ies"}
-              {typed.length >= 2 && <> · {size}-slot bracket{byes > 0 && <>, {byes} bye{byes === 1 ? "" : "s"}</>}</>}
+              {mode === "bracket" && typed.length >= 2 && <> · {size}-slot bracket{byes > 0 && <>, {byes} bye{byes === 1 ? "" : "s"}</>}</>}
+              {mode === "cup-draw" && typed.length >= 2 && (
+                <> · {cupMatchCount} match{cupMatchCount === 1 ? "" : "es"}{cupHasBye ? ", 1 bye" : ", no bye"}</>
+              )}
               {typed.length >= 64 && <> · max 64</>}
             </p>
             <label className="flex items-center gap-2 mt-3 text-sm text-[var(--text-secondary)]">
               <input type="checkbox" checked={randomSeed} onChange={(e) => setRandomSeed(e.target.checked)} />
-              Random seeding (off = keep my order)
+              {mode === "cup-draw" ? "Random draw order (off = keep my order)" : "Random seeding (off = keep my order)"}
             </label>
             <button
               type="button"
-              onClick={() => build()}
+              onClick={() => (mode === "cup-draw" ? drawCupRound() : build())}
               disabled={typed.length < 2}
               className="mt-4 w-full rounded-xl px-5 py-3 font-semibold text-black bg-[var(--neon-cyan)] disabled:opacity-40"
             >
-              {slots.length ? "Make a new bracket" : "Make bracket"}
+              {mode === "cup-draw"
+                ? cupDraw ? "Redraw this round" : "Draw this round"
+                : slots.length ? "Make a new bracket" : "Make bracket"}
             </button>
             {typed.length < 2 && <p className="text-xs text-[var(--text-muted)] mt-2">Add at least two entries, or tap a sample above.</p>}
           </div>
 
           <div id="bracket-board" className="min-w-0">
-            {!slots.length ? (
+            {mode === "cup-draw" ? (
+              !cupDraw ? (
+                <div className="h-full min-h-[240px] rounded-2xl border border-dashed border-white/10 flex items-center justify-center text-center p-6 text-sm text-[var(--text-muted)]">
+                  Your single-round cup draw appears here. Teams are paired into Home vs Away ties for one round, with a standalone Bye if the count is odd.
+                </div>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 className="text-lg font-bold text-[var(--text-primary)]">{title || "Single-Round Cup Draw"}</h2>
+                    <div className="flex flex-wrap gap-2 print:hidden">
+                      <button
+                        type="button"
+                        className={ghost}
+                        onClick={async () => {
+                          if (await copyText(cupAsText())) {
+                            flashFor("cup-copy");
+                            track("cup_draw_copy", {
+                              tool_type: "bracket_maker",
+                              mode: "cup_draw",
+                              share_method: "text",
+                              board_key: CUP_DRAW_BOARD_KEY,
+                              locale: "en",
+                            });
+                          }
+                        }}
+                      >
+                        {flash === "cup-copy" ? "Copied ✓" : "Copy draw as text"}
+                      </button>
+                      <button
+                        type="button"
+                        className={ghost}
+                        onClick={async () => {
+                          if (await copyText(window.location.href)) {
+                            flashFor("cup-link");
+                            track("cup_draw_copy", {
+                              tool_type: "bracket_maker",
+                              mode: "cup_draw",
+                              share_method: "link",
+                              board_key: CUP_DRAW_BOARD_KEY,
+                              locale: "en",
+                            });
+                          }
+                        }}
+                      >
+                        {flash === "cup-link" ? "Link copied ✓" : "Copy share link"}
+                      </button>
+                      <button type="button" className={ghost} onClick={() => window.print()}>Print</button>
+                    </div>
+                  </div>
+                  <ol className="space-y-2.5" data-testid="cup-draw-list">
+                    {cupDraw.ties.map((tie, idx) => (
+                      <li
+                        key={`${idx}-${tie.home}-${tie.away}`}
+                        className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] px-3.5 py-3"
+                      >
+                        <p className="text-[11px] uppercase tracking-widest text-[var(--text-muted)] mb-1.5">Match {idx + 1}</p>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                          <span className="inline-flex items-center gap-1.5 min-w-0">
+                            <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--neon-cyan)]/15 text-[var(--neon-cyan)] font-semibold shrink-0">Home</span>
+                            <span className="font-medium text-[var(--text-primary)] break-words">{cupNames[tie.home]}</span>
+                          </span>
+                          <span className="text-xs text-[var(--text-muted)]">vs</span>
+                          <span className="inline-flex items-center gap-1.5 min-w-0">
+                            <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[var(--text-secondary)] font-semibold shrink-0">Away</span>
+                            <span className="font-medium text-[var(--text-primary)] break-words">{cupNames[tie.away]}</span>
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  {cupDraw.bye !== null && (
+                    <div
+                      className="mt-3 rounded-xl border border-[var(--neon-yellow)]/40 bg-[rgba(255,230,0,0.06)] px-3.5 py-3 text-sm"
+                      data-testid="cup-draw-bye"
+                    >
+                      <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--neon-yellow)]/20 text-[var(--neon-yellow)] font-semibold mr-2">Bye</span>
+                      <strong className="text-[var(--text-primary)] break-words">{cupNames[cupDraw.bye]}</strong>
+                      <span className="text-xs text-[var(--text-muted)] ml-2">(sits out this round)</span>
+                    </div>
+                  )}
+                  <p className="text-xs text-[var(--text-muted)] mt-3 print:hidden">
+                    Generic single-round draw by draw order (Home drawn first, Away second). Does not apply league pots, seeding tiers, or home-ground exceptions.
+                  </p>
+                </>
+              )
+            ) : !slots.length ? (
               <div className="h-full min-h-[240px] rounded-2xl border border-dashed border-white/10 flex items-center justify-center text-center p-6 text-sm text-[var(--text-muted)]">
                 Your bracket appears here. Tap a name in each match to send it to the next round.
               </div>
