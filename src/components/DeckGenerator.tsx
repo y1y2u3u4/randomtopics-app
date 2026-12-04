@@ -10,6 +10,7 @@ export interface DeckItem { id: string; text: string; group: string; detail?: st
 export interface DeckGroup { id: string; label: string; emoji?: string }
 
 const selectClass = "block w-full mt-2 p-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--neon-cyan)]/25";
+const DEFAULT_COUNTS = [1, 3, 5];
 // Letters with few everyday words; Scattergories dice leave most of them out.
 const HARD_LETTERS = new Set(["Q", "U", "V", "X", "Y", "Z"]);
 const ALL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -24,7 +25,7 @@ export function dailyDeckItem<T>(items: T[], d: Date, salt = 37): T {
  * Filterable no-repeat generator for a fixed, editor-written deck. The round
  * (filters, seen ids, results) is kept for this browser tab only.
  */
-export default function DeckGenerator({ storageKey, items, groups, noun, toolType, saveCategory, printHeading, letterRoll = false, dailyLabel, dailySalt = 37, counts = [1, 3, 5] }: {
+export default function DeckGenerator({ storageKey, items, groups, noun, toolType, saveCategory, printHeading, letterRoll = false, dailyLabel, dailySalt = 37, counts = DEFAULT_COUNTS }: {
   storageKey: string;
   items: DeckItem[];
   groups: DeckGroup[];
@@ -47,11 +48,14 @@ export default function DeckGenerator({ storageKey, items, groups, noun, toolTyp
   const [ready, setReady] = useState(false);
   const drawRef = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
+  const restoredKeyRef = useRef<string | null>(null);
   useEffect(() => {
     if (restoreFocus.current) { drawRef.current?.focus({ preventScroll: true }); restoreFocus.current = false; }
   }, [results]);
   /* eslint-disable react-hooks/set-state-in-effect -- one-time restore of this tab's round from sessionStorage */
   useEffect(() => {
+    if (restoredKeyRef.current === storageKey) return;
+    restoredKeyRef.current = storageKey;
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
       if (saved) {
