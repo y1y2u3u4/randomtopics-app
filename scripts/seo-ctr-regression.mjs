@@ -17,7 +17,7 @@ const entries = slugs.map((slug) => {
 });
 const my9 = read('src/app/my-9-games/page.tsx');
 const shapedMe = '9 Games That Shaped Me';
-assert.ok(entries.find((entry) => entry.path === '/my-9-games').title.includes(shapedMe), 'my-9-games: title must include the shaped-me phrase');
+assert.ok(entries.find((entry) => entry.path === '/my-9-games').title.includes('My 9 Games'), 'my-9-games: title must include My 9 Games');
 assert.ok(my9.includes(`heading={["My 9 Games Template:", "${shapedMe}"]}`), 'my-9-games: H1 must include the shaped-me phrase');
 assert.ok(my9.includes(`<SectionTitle>${shapedMe}</SectionTitle>`), 'my-9-games: H2 must be the shaped-me phrase');
 assert.ok(my9.includes(`question: "How do I make a ${shapedMe} grid?"`), 'my-9-games: FAQ must answer the shaped-me phrase');

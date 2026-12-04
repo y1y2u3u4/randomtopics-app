@@ -7,9 +7,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-number-generator";
-const TITLE = "Random Number Generator: Any Range, No Repeats (Free)";
+const TITLE = "Random Number Generator 1-100: Any Range, No Repeats";
 const DESCRIPTION =
-  "Pick random numbers in any range (1–100, 0–1000, or custom). Generate up to 1,000 numbers at once with no repeats, sort & copy. Free, no signup.";
+  "Generate random numbers 1-100 or any custom range instantly. Pick up to 1,000 numbers with no repeats, sort & copy in one click. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator — numbered tiles" });
 

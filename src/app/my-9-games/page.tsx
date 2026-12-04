@@ -9,9 +9,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-games";
-const TITLE = "My 9 Games 3x3 Template: 9 Games That Shaped Me (Free PNG)";
+const TITLE = "My 9 Games — Free 3x3 Video Game Grid Maker (HD PNG)";
 const DESCRIPTION =
-  "Free My 9 Games 3x3 PNG grid maker: search any game, auto-fill box art for your 9 Games That Shaped Me grid, and download 1080×1080 PNG. No signup.";
+  "Build your My 9 Games 3x3 video game grid free with no signup. Search any game to auto-fill box art and download a 1080x1080 HD PNG in seconds.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
