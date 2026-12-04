@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
 
 const lib = load("src/lib/generators/mixtape.ts");
@@ -39,11 +40,125 @@ test("url safety and normalize caps", () => {
 });
 
 test("decode rejects junk; location parsing", () => {
-  for (const bad of ["", "abc", "!!!", "a".repeat(7000), lib.encodeMix({ style: "classic", title: "x", to: "", from: "", note: "", tracks: [] })]) assert.equal(lib.decodeMix(bad), null);
+  for (const bad of ["", "abc", "!!!", "a".repeat(lib.MAX_SHARE_CODE_LENGTH + 1), lib.encodeMix({ style: "classic", title: "x", to: "", from: "", note: "", tracks: [] })]) assert.equal(lib.decodeMix(bad), null);
   const code = lib.encodeMix(lib.EXAMPLES[0].mix);
   assert.ok(lib.mixFromLocation(`#m=${code}`, ""));
   assert.ok(lib.mixFromLocation("", `?m=${code}`));
   assert.equal(lib.mixFromLocation("", ""), null);
+  assert.equal(lib.rawMixCodeFromLocation(`#m=${code}`, ""), code);
+  assert.equal(lib.rawMixCodeFromLocation("", ""), null);
+});
+
+test("12-track multilingual max-length roundtrip (ja/ko/zh/latin)", () => {
+  const prefixes = [
+    "窓に映る海", "夕暮れの駅", "満月の手紙", "海辺の列車", "雨上がりの道", "静かな港",
+    "별빛 아래서", "새벽 기차", "月光下的信", "夏夜微风", "Nuit d'été", "Último Tren",
+  ];
+  const tracks = prefixes.map((prefix, i) => ({
+    title: `${prefix}（海辺の小さな町で秋の夕暮れに録音した十二人のための特別演奏会より弦楽器とピアノによる長編組曲の最終楽章）`.slice(0, lib.LIMITS.song),
+    artist: `${i % 2 === 0 ? "北の港町の室内楽団と旅する弦楽奏者たちによる夏の野外演奏会特別編成" : "서울 야경 앙상블 · 台北室內樂團 · Orchestre d'Été"} (${i + 1})`.slice(0, lib.LIMITS.artist),
+    url: i % 2 === 0
+      ? `https://music.apple.com/jp/album/summer-evening-chamber-concert-special-edition-live-recording/1234567890?i=${1200000000 + i}&uo=4`
+      : `https://open.spotify.com/track/${String(i).padStart(22, "a")}?si=multilingualtestlongqueryparam${String(i).padStart(20, "0")}`,
+  }));
+  const mix = {
+    style: "midnight",
+    title: "十二曲の夕暮れの演奏会 · 밤의 기록 · 夏夜歌单".slice(0, lib.LIMITS.title),
+    to: "あかり / 민준 / 小雨".slice(0, lib.LIMITS.to),
+    from: "はるき / 지수 / Léo".slice(0, lib.LIMITS.from),
+    note: "十二曲を並べて聴くと、海辺の小さな町で過ごした秋の夕暮れを思い出します。밤바람과 夏夜微风，从第一首到第十二首按顺序听完吧！".repeat(3).slice(0, lib.LIMITS.note),
+    tracks,
+  };
+  const built = lib.buildShareCode(mix);
+  assert.equal(built.ok, true);
+  assert.ok(built.code.length > 6000, `expected >6000 char code, got ${built.code.length}`);
+  assert.ok(built.code.length <= lib.MAX_SHARE_CODE_LENGTH, `code ${built.code.length} exceeded MAX_SHARE_CODE_LENGTH ${lib.MAX_SHARE_CODE_LENGTH}`);
+  const decoded = lib.mixFromLocation(`#m=${built.code}`, "");
+  assert.ok(decoded, "12-track multilingual link must decode");
+  assert.deepEqual(decoded, lib.normalize(mix));
+  assert.equal(decoded.tracks.length, 12);
+  const [sideA, sideB] = lib.sides(decoded.tracks);
+  assert.equal(sideA.length, 6);
+  assert.equal(sideB.length, 6);
+  for (let i = 0; i < 12; i += 1) {
+    assert.equal(decoded.tracks[i].title, tracks[i].title);
+    assert.equal(decoded.tracks[i].artist, tracks[i].artist);
+    assert.equal(decoded.tracks[i].url, tracks[i].url);
+  }
+});
+
+test("single-track short link roundtrip", () => {
+  const shortMix = {
+    style: "clear",
+    title: "One Song",
+    to: "Sam",
+    from: "Jo",
+    note: "Just this one.",
+    tracks: [{ title: "Yellow", artist: "Coldplay", url: "https://open.spotify.com/track/3AJwUDP919kvQ9QcozQPxg" }],
+  };
+  const built = lib.buildShareCode(shortMix);
+  assert.equal(built.ok, true);
+  assert.ok(built.code.length < 300);
+  const decoded = lib.mixFromLocation(`#m=${built.code}`, "");
+  assert.deepEqual(decoded, lib.normalize(shortMix));
+  const [a, b] = lib.sides(decoded.tracks);
+  assert.equal(a.length, 1);
+  assert.equal(b.length, 0);
+});
+
+test("legacy 6,456-char v1 Japanese 12-track link compatibility", () => {
+  const titles = [
+    "窓に映る海", "夕暮れの駅", "満月の手紙", "海辺の列車", "雨上がりの道", "静かな港",
+    "最後の花びら", "空色の木陰", "小さな港", "夏の終りの席", "最初の雨", "光の足音",
+  ];
+  const suffix = "（海辺の小さな町で秋の夕暮れに録音した十二人のための特別演奏会より弦楽器とピアノによる長編組曲の最終楽章）";
+  const artist = "北の港町の室内楽団と旅する弦楽奏者たちによる夏の野外演奏会特別編成";
+  const note = "十二曲を並べて聴くと、海辺の小さな町で過ごした秋の夕暮れを思い出します。季節が変わっても静かに流れる旋律を、あの日の景色と一緒にもう一度届けたくて作りました。今年もこの手紙と一緒に送ります。次に会えたら、また最初の曲から一緒に聴きましょう。";
+  const legacyPayload = [
+    1,
+    "classic",
+    "十二曲の夕暮れの演奏会",
+    "",
+    "",
+    note,
+    titles.map((t, i) => [
+      `${t}${suffix}`,
+      artist,
+      `https://music.apple.com/jp/album/summer-evening-chamber-concert/1234567890?i=${1200000000 + i}`,
+    ]),
+  ];
+  const legacyCode = Buffer.from(JSON.stringify(legacyPayload), "utf8").toString("base64url");
+  assert.ok(legacyCode.length > 6400 && legacyCode.length < 6600, `legacy code length ${legacyCode.length}`);
+  const decoded = lib.mixFromLocation(`#m=${legacyCode}`, "");
+  assert.ok(decoded, "legacy 6,456-char link must decode");
+  assert.equal(decoded.title, "十二曲の夕暮れの演奏会");
+  assert.equal(decoded.note, note);
+  assert.equal(decoded.tracks.length, 12);
+  const [sideA, sideB] = lib.sides(decoded.tracks);
+  assert.equal(sideA.length, 6);
+  assert.equal(sideB.length, 6);
+  assert.equal(sideA[0].title, `${titles[0]}${suffix}`.slice(0, lib.LIMITS.song));
+  assert.equal(sideB[5].title, `${titles[11]}${suffix}`.slice(0, lib.LIMITS.song));
+  assert.equal(sideB[5].url, "https://music.apple.com/jp/album/summer-evening-chamber-concert/1234567890?i=1200000011");
+});
+
+test("over-limit input blocks share code and surfaces clear warning", () => {
+  const emptyRes = lib.buildShareCode({ style: "classic", title: "x", to: "", from: "", note: "", tracks: [] });
+  assert.equal(emptyRes.ok, false);
+  assert.equal(emptyRes.reason, "empty");
+  assert.match(lib.shareCodeErrorMessage(emptyRes), /at least one song/i);
+
+  const tooLongRes = lib.buildShareCode(lib.EXAMPLES[0].mix, 120);
+  assert.equal(tooLongRes.ok, false);
+  assert.equal(tooLongRes.reason, "too_long");
+  assert.ok(tooLongRes.codeLength > 120);
+  const msg = lib.shareCodeErrorMessage(tooLongRes);
+  assert.match(msg, /too long to share/i);
+  assert.match(msg, /shorten/i);
+
+  const uiSrc = readFileSync("src/components/generators/MixtapeMaker.tsx", "utf8");
+  assert.ok(uiSrc.includes("buildShareCode(mix, maxShareCodeLength)"), "copyLink must validate via buildShareCode before copying");
+  assert.ok(uiSrc.includes("shareCodeErrorMessage(share)"), "copyLink must show clear error message when blocked");
 });
 
 test("sides split and svg escaping", () => {
