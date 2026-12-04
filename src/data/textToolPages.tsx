@@ -83,9 +83,9 @@ export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
     toolType: "cursed_text_generator",
     name: "Cursed Text Generator",
     heading: ["Cursed Text", "Generator"],
-    title: "Cursed & Zalgo Text Generator: Copy & Paste Glitch Font",
+    title: "Cursed Text & Zalgo Text Generator — Free Copy & Paste",
     description:
-      "Zalgo & cursed text generator with a 1–10 glitch intensity slider and 10 styles. 1-tap copy & paste for Discord, TikTok & Reddit. Free, no signup.",
+      "Free Cursed Text & Zalgo Text Generator with a 1–10 glitch slider and 10 creepy styles. Instant copy & paste for Discord, TikTok & Reddit. No signup.",
     keywords: ["cursed text generator", "zalgo text generator", "cursed text", "zalgo text", "creepy zalgo", "glitchy text", "cursed font", "corrupted text generator"],
     intro: "Zalgo text with a strength slider: start subtle, crank it to chaos. Ten cursed styles, each one tap to copy.",
     inShort:

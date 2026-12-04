@@ -37,9 +37,9 @@ const pages = [
   {
     path: "/my-9-anime",
     file: "src/app/my-9-anime/page.tsx",
-    expectedTitle: "My 9 Anime Template: Free 3x3 Anime Grid Maker (PNG)",
+    expectedTitle: "My 9 Anime — Free 3x3 Anime Grid Maker (Instant HD PNG)",
     expectedDesc:
-      "Make a free 3x3 My 9 Anime grid: search anime series or films, drag & drop posters, and export a 1080x1080 HD PNG to share. No signup, no watermark.",
+      "Make your My 9 Anime 3x3 grid free with zero signup. Search anime posters, drag to arrange, and export a 1080x1080 HD PNG in seconds. No watermark.",
     inSitemap: "my-9-anime",
   },
   {
