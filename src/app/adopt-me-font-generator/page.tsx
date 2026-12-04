@@ -76,6 +76,7 @@ export default function AdoptMeFontGeneratorPage() {
       updated="2026-12-01"
       faq={FAQ}
       related={[
+        { href: "/roblox-font-generator", label: "Roblox font generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-animal-generator", label: "Random animal generator" },
         { href: "/band-name-generator", label: "Band name generator" },

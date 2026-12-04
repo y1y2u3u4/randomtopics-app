@@ -147,6 +147,26 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/aesthetic-bio-maker",
+    emoji: "✨",
+    label: { en: "Aesthetic Bio Maker" },
+    detail: { en: "Copy-paste bios for IG, TikTok & Discord" },
+    crossLinkOnly: true,
+  },
+  {
+    href: "/cyberpunk-name-generator",
+    emoji: "⚡",
+    label: { en: "Cyberpunk Name Generator" },
+    detail: { en: "Hacker handles, corps & street mercs" },
+  },
+  {
+    href: "/roblox-font-generator",
+    emoji: "🎮",
+    label: { en: "Roblox Font Generator" },
+    detail: { en: "Copy-paste Unicode fonts for Roblox" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/orc-name-generator",
     emoji: "🪓",
     label: { en: "Orc Name Generator" },

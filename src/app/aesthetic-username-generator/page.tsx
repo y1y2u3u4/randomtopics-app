@@ -83,6 +83,7 @@ export default function AestheticUsernameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/xbox-username-generator", label: "Xbox username generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
