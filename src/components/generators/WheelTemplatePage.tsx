@@ -68,7 +68,7 @@ export default function WheelTemplatePage({ slug }: { slug: string }) {
         </>
       }
     >
-      <WheelOfNames extended={{ pageId: t.pageId, pro: true, preset: t.preset, removeDefault: t.removeDefault }} />
+      <WheelOfNames extended={{ pageId: t.pageId, pro: true, preset: t.preset, removeDefault: t.removeDefault, classroomAttendance: t.slug === "classroom-name-picker-wheel" }} />
     </GeneratorPageShell>
   );
 }

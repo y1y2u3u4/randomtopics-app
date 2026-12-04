@@ -7,6 +7,15 @@ import { track } from "@/lib/track";
 import { parseNames } from "@/lib/randomGenerators";
 import { secureInt, weightedIndex } from "@/lib/generators/secure";
 import { buildWheelShareParams, effectiveWeight, parseWheelShareParams, resolveImportedWeights } from "@/lib/wheelWeights";
+import {
+  EMPTY_ATTENDANCE,
+  getAttendanceSummary,
+  markPickedStudent,
+  restoreFullClass,
+  toggleAbsentStudent,
+  type ClassAttendanceState,
+  type ClassRosterEntry,
+} from "@/lib/wheelAttendance";
 
 const SAMPLE = "Alex\nBlake\nCasey\nDana\nEllis\nFinn\nGray\nHarper";
 const SAMPLE_ES = "Ana\nLuis\nCarmen\nDiego\nElena\nMateo\nLucía\nHugo";
@@ -16,7 +25,7 @@ const SAVED_KEY_ES = "rt_picker_lists_es_v1";
 const LAST_KEY = "rt_picker_last_v1";
 const LAST_KEY_ES = "rt_picker_last_es_v1";
 const MAX_SAVED = 20;
-type Saved = { name: string; text: string };
+type Saved = { name: string; text: string; weights?: Record<string, number> };
 type WheelLocale = "en" | "es";
 const QUICK: { label: string; text: string }[] = [
   { label: "Yes / No", text: "Yes\nNo" },
@@ -76,6 +85,17 @@ const WHEEL_UI = {
     privacy: "Your names never leave your browser.",
     fair: " The winner is chosen with your device's secure random generator before the wheel starts turning, so every name has the same chance.",
     defaultList: (n: number) => `List ${n}`,
+    skipAbsentTitle: "Skip absent students for this class",
+    skipAbsentHint: "Tap a student to skip them today. Your saved roster order and weights stay intact.",
+    restoreFullClass: "Restore full class",
+    absentTag: "Absent",
+    pickedTag: "Picked",
+    allAbsentTitle: "All students are marked absent",
+    allAbsentHint: "Restore the full class or unmark someone to spin the wheel.",
+    allPickedTitle: "Everyone present has been picked",
+    allPickedHint: "Restore the full class to start another round with the original order and weights.",
+    attendanceStatus: (active: number, absent: number, picked: number) =>
+      `${active} in${absent > 0 ? ` · ${absent} absent` : ""}${picked > 0 ? ` · ${picked} picked` : ""}`,
   },
   es: {
     aria: (n: number) => `Ruleta con ${n} opciones`,
@@ -119,6 +139,17 @@ const WHEEL_UI = {
     privacy: "Tus nombres no salen de tu navegador.",
     fair: " El ganador se elige con el generador aleatorio seguro de tu dispositivo antes de que la ruleta empiece a girar, así que cada nombre tiene la misma probabilidad.",
     defaultList: (n: number) => `Lista ${n}`,
+    skipAbsentTitle: "Omitir estudiantes ausentes en esta clase",
+    skipAbsentHint: "Toca un nombre para omitirlo hoy. El orden y los pesos originales se conservan.",
+    restoreFullClass: "Restaurar clase completa",
+    absentTag: "Ausente",
+    pickedTag: "Elegido",
+    allAbsentTitle: "Todos los estudiantes están marcados como ausentes",
+    allAbsentHint: "Restaura la clase completa o desmarca a alguien para girar la ruleta.",
+    allPickedTitle: "Todos los presentes ya fueron elegidos",
+    allPickedHint: "Restaura la clase completa para empezar otra ronda con el orden y los pesos originales.",
+    attendanceStatus: (active: number, absent: number, picked: number) =>
+      `${active} activos${absent > 0 ? ` · ${absent} ausentes` : ""}${picked > 0 ? ` · ${picked} elegidos` : ""}`,
   },
 } as const;
 
@@ -135,6 +166,8 @@ export type WheelOfNamesOptions = {
   locale?: WheelLocale;
   /** Replaces the quick-list buttons. Omit to use the locale defaults. */
   quick?: { label: string; text: string }[];
+  /** Enables pre-class "Skip for this class (Absent)" and "Restore full class" controls. */
+  classroomAttendance?: boolean;
 };
 
 export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOptions } = {}) {
@@ -149,10 +182,12 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   const [listName, setListName] = useState("");
   const ready = useRef(false);
   const pro = Boolean(extended?.pro);
+  const classroomAttendance = Boolean(extended?.classroomAttendance);
   const preset = extended?.preset;
   const [text, setText] = useState(starter);
   const [weights, setWeights] = useState<Record<string, number>>({});
   const [useWeights, setUseWeights] = useState(false);
+  const [attendance, setAttendance] = useState<ClassAttendanceState>(EMPTY_ATTENDANCE);
   const [spins, setSpins] = useState(0);
   const [importMsg, setImportMsg] = useState("");
   const spinRef = useRef<() => void>(() => {});
@@ -164,9 +199,15 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   const [tally, setTally] = useState<Record<string, number>>({});
   const [flash, setFlash] = useState("");
   const names = useMemo(() => parseNames(text).slice(0, MAX), [text]);
+  const summary = useMemo(() => getAttendanceSummary(names, attendance), [names, attendance]);
+  const activeEntries = useMemo<ClassRosterEntry[]>(
+    () => (classroomAttendance ? summary.active : names.map((name, index) => ({ index, name }))),
+    [classroomAttendance, summary.active, names]
+  );
   // The wheel shows the list as it was when the spin started.
-  const [frozen, setFrozen] = useState<string[] | null>(null);
-  const shown = frozen ?? names;
+  const [frozen, setFrozen] = useState<ClassRosterEntry[] | null>(null);
+  const shownEntries = frozen ?? activeEntries;
+  const canSpin = !spinning && (classroomAttendance ? (names.length >= 2 && activeEntries.length >= 1) : names.length >= 2);
 
   useEffect(() => {
     const shared = parseWheelShareParams(window.location.search);
@@ -184,7 +225,28 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
       } catch { /* optional */ }
     }
     if (extended) {
-      try { const raw = JSON.parse(localStorage.getItem(savedKey) || "[]"); if (Array.isArray(raw)) void Promise.resolve().then(() => setSaved(raw.filter((x) => x && typeof x.name === "string" && typeof x.text === "string").slice(0, MAX_SAVED))); } catch { /* optional */ }
+      try {
+        const raw = JSON.parse(localStorage.getItem(savedKey) || "[]");
+        if (Array.isArray(raw)) {
+          const validSaved: Saved[] = raw
+            .filter((x) => x && typeof x.name === "string" && typeof x.text === "string")
+            .slice(0, MAX_SAVED)
+            .map((x) => {
+              const savedWeights =
+                x.weights && typeof x.weights === "object" && !Array.isArray(x.weights)
+                  ? Object.fromEntries(
+                      Object.entries(x.weights).filter(
+                        ([k, v]) => typeof k === "string" && typeof v === "number" && Number.isFinite(v) && v >= 1 && v <= 100
+                      )
+                    )
+                  : undefined;
+              return savedWeights && Object.keys(savedWeights).length > 0
+                ? { name: x.name, text: x.text, weights: savedWeights as Record<string, number> }
+                : { name: x.name, text: x.text };
+            });
+          void Promise.resolve().then(() => setSaved(validSaved));
+        }
+      } catch { /* optional */ }
     }
     void Promise.resolve().then(() => { ready.current = true; });
   }, [extended, preset, lastKey, savedKey]);
@@ -197,7 +259,15 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   const saveList = () => {
     const name = listName.trim().slice(0, 40) || ui.defaultList(saved.length + 1);
     if (names.length < 2) return;
-    persist([{ name, text }, ...saved.filter((x) => x.name !== name)].slice(0, MAX_SAVED));
+    const savedWeights = pro && useWeights
+      ? Object.fromEntries(
+          [...new Set(names)].map((n) => [n, effectiveWeight(n, weights, true)])
+        )
+      : undefined;
+    const entry: Saved = savedWeights && Object.keys(savedWeights).length > 0
+      ? { name, text, weights: savedWeights }
+      : { name, text };
+    persist([entry, ...saved.filter((x) => x.name !== name)].slice(0, MAX_SAVED));
     setListName("");
     flashMsg("saved");
   };
@@ -208,26 +278,46 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     setText(nextText);
     setWeights(next.weights);
     setUseWeights(next.useWeights);
+    setAttendance(restoreFullClass());
+    setTarget(null);
+  };
+  const restoreClass = () => {
+    setAttendance(restoreFullClass());
+    setTarget(null);
   };
   const spin = () => {
-    if (spinning || names.length < 2) return;
-    const index = useWeights ? weightedIndex(names.map(weightOf)) : secureInt(names.length);
-    setFrozen(names);
+    if (!canSpin) return;
+    const index = useWeights
+      ? weightedIndex(activeEntries.map((e) => weightOf(e.name)))
+      : secureInt(activeEntries.length);
+    setFrozen(activeEntries);
     setWinner("");
     setSpinning(true);
     setTarget({ index, nonce: Date.now() });
   };
   const done = (index: number) => {
-    const name = (frozen ?? names)[index];
+    const entry = (frozen ?? activeEntries)[index];
+    if (!entry) {
+      setSpinning(false);
+      setFrozen(null);
+      return;
+    }
+    const name = entry.name;
     setWinner(name);
     setHistory((h) => [name, ...h].slice(0, pro ? 200 : 15));
     setTally((t) => ({ ...t, [name]: (t[name] ?? 0) + 1 }));
     setSpins((n) => n + 1);
     setSpinning(false);
     setFrozen(null);
-    if (removeWinner) setText(parseNames(text).filter((n, i) => !(i === index && n === name)).join("\n"));
-    track("generate_success", { ...ev, result_count: 1, entries: names.length });
-    if (extended) track(`${extended.pageId}_use`, { ...ev, result_count: 1, entries: names.length });
+    if (removeWinner) {
+      if (classroomAttendance) {
+        setAttendance((prev) => markPickedStudent(prev, entry.index, names.length));
+      } else {
+        setText(parseNames(text).filter((n, i) => !(i === index && n === name)).join("\n"));
+      }
+    }
+    track("generate_success", { ...ev, result_count: 1, entries: activeEntries.length });
+    if (extended) track(`${extended.pageId}_use`, { ...ev, result_count: 1, entries: activeEntries.length });
   };
   const flashMsg = (m: string) => { setFlash(m); window.setTimeout(() => setFlash(""), 1500); };
   const share = async () => {
@@ -235,7 +325,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     if (await copyText(url)) { flashMsg("link"); track("copy_result", ev); if (extended) track(`${extended.pageId}_share`, { ...ev, share_method: "link" }); }
   };
 
-  const segments = shown.map((label) => ({ label, weight: weightOf(label) }));
+  const segments = shownEntries.map((entry) => ({ label: entry.name, weight: weightOf(entry.name) }));
   spinRef.current = spin;
   useEffect(() => {
     if (!pro) return;
@@ -259,9 +349,37 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     <section className="max-w-4xl mx-auto px-4 sm:px-6">
       <div className="glass-card p-4 sm:p-8 grid md:grid-cols-2 gap-6 items-start">
         <div className={extended ? "flex flex-col" : undefined}>
-          {shown.length >= 2 ? (
+          {(classroomAttendance ? names.length >= 2 && shownEntries.length >= 1 : shownEntries.length >= 2) ? (
             <div className={extended ? "order-2 w-full max-w-[250px] sm:max-w-[360px] md:max-w-none mx-auto" : undefined}>
-            <SpinWheel segments={segments} target={target} onDone={done} ariaLabel={ui.aria(shown.length)} />
+            <SpinWheel segments={segments} target={target} onDone={done} ariaLabel={ui.aria(shownEntries.length)} />
+            </div>
+          ) : classroomAttendance && summary.allAbsent ? (
+            <div data-all-absent-state className={`${extended ? "order-2 " : ""}aspect-square w-full max-w-[250px] sm:max-w-[360px] md:max-w-none mx-auto rounded-full border-2 border-dashed border-amber-400/50 bg-amber-500/5 flex flex-col items-center justify-center text-center p-6 sm:p-8 gap-3`}>
+              <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{ui.allAbsentTitle}</p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-[220px]">{ui.allAbsentHint}</p>
+              <button
+                type="button"
+                data-restore-full-class-empty
+                disabled={spinning}
+                onClick={restoreClass}
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--neon-cyan)] text-[#08101c] hover:opacity-90 transition-opacity"
+              >
+                {ui.restoreFullClass}
+              </button>
+            </div>
+          ) : classroomAttendance && summary.allPresentPicked ? (
+            <div data-all-picked-state className={`${extended ? "order-2 " : ""}aspect-square w-full max-w-[250px] sm:max-w-[360px] md:max-w-none mx-auto rounded-full border-2 border-dashed border-[var(--neon-cyan)]/40 bg-[var(--neon-cyan)]/5 flex flex-col items-center justify-center text-center p-6 sm:p-8 gap-3`}>
+              <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{ui.allPickedTitle}</p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-[220px]">{ui.allPickedHint}</p>
+              <button
+                type="button"
+                data-restore-full-class-empty
+                disabled={spinning}
+                onClick={restoreClass}
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--neon-cyan)] text-[#08101c] hover:opacity-90 transition-opacity"
+              >
+                {ui.restoreFullClass}
+              </button>
             </div>
           ) : (
             <div className={`${extended ? "order-2 " : ""}aspect-square max-w-[360px] mx-auto rounded-full border-2 border-dashed border-white/15 flex items-center justify-center text-center p-8 text-[var(--text-muted)]`}>{ui.needTwo}</div>
@@ -271,19 +389,68 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
               : winner ? <><p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{ui.winner}</p><p className="text-3xl sm:text-4xl font-extrabold gradient-text break-words" style={{ fontFamily: "var(--font-display)" }} data-wheel-winner>{winner}</p></>
               : <p className="text-[var(--text-muted)]">{ui.pressSpin}</p>}
           </div>
-          <div className={`flex justify-center ${extended ? "order-1 mb-3 md:order-4 md:mb-0" : ""}`}><button type="button" className="btn-generate" disabled={spinning || names.length < 2} onClick={spin}>🎡 {winner ? ui.spinAgain : ui.spin}</button></div>
+          <div className={`flex justify-center ${extended ? "order-1 mb-3 md:order-4 md:mb-0" : ""}`}><button type="button" className="btn-generate" disabled={!canSpin} onClick={spin}>🎡 {winner ? ui.spinAgain : ui.spin}</button></div>
         </div>
         <div>
           <label htmlFor="wheel-names" className="block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">{extended ? ui.namesExtended : ui.names}{names.length}{names.length >= MAX ? `, max ${MAX}` : ""})</label>
           <textarea id="wheel-names" value={text} onChange={(e) => setText(e.target.value)} disabled={spinning} rows={10} spellCheck={false}
             className="w-full bg-[var(--bg-secondary)] border border-white/10 rounded-xl px-3 py-2 text-[var(--text-primary)] text-base leading-relaxed" placeholder={ui.placeholder} />
           <div className="flex flex-wrap gap-2 mt-2">
-            <button type="button" className={btn} disabled={spinning} onClick={() => setText(names.map((n) => [secureInt(1e9), n] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join("\n"))}>{ui.shuffle}</button>
-            <button type="button" className={btn} disabled={spinning} onClick={() => setText([...names].sort((a, b) => a.localeCompare(b, locale === "es" ? "es" : "en")).join("\n"))}>{ui.sort}</button>
+            <button type="button" className={btn} disabled={spinning} onClick={() => { setText(names.map((n) => [secureInt(1e9), n] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join("\n")); if (classroomAttendance) setAttendance(restoreFullClass()); }}>{ui.shuffle}</button>
+            <button type="button" className={btn} disabled={spinning} onClick={() => { setText([...names].sort((a, b) => a.localeCompare(b, locale === "es" ? "es" : "en")).join("\n")); if (classroomAttendance) setAttendance(restoreFullClass()); }}>{ui.sort}</button>
             <button type="button" className={btn} disabled={spinning} onClick={() => replaceRoster(starter)}>{ui.reset}</button>
             <button type="button" className={btn} disabled={spinning} onClick={() => { replaceRoster(""); setWinner(""); }}>{ui.clear}</button>
             <button type="button" className={btn} onClick={share} disabled={names.length === 0}>{flash === "link" ? ui.linkCopied : ui.copyLink}</button>
           </div>
+          {classroomAttendance && names.length > 0 && (
+            <div className="mt-3 rounded-xl border border-white/10 p-3" data-classroom-attendance>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div>
+                  <p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{ui.skipAbsentTitle}</p>
+                  <p className="text-xs text-[var(--text-secondary)]" data-attendance-status>
+                    {ui.attendanceStatus(summary.activeCount, summary.absentCount, summary.pickedCount)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-restore-full-class
+                  disabled={spinning || !summary.hasSessionChanges}
+                  onClick={restoreClass}
+                  className={`${btn} ${summary.hasSessionChanges ? "border-[var(--neon-cyan)]/60 text-[var(--neon-cyan)]" : "opacity-50 cursor-not-allowed"}`}
+                >
+                  {ui.restoreFullClass}
+                </button>
+              </div>
+              <p className="text-xs text-[var(--text-muted)] mb-2">{ui.skipAbsentHint}</p>
+              <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1" role="group" aria-label={ui.skipAbsentTitle}>
+                {names.map((name, idx) => {
+                  const isAbsent = summary.absent.includes(idx);
+                  const isPicked = summary.picked.includes(idx);
+                  return (
+                    <button
+                      key={`${idx}-${name}`}
+                      type="button"
+                      disabled={spinning}
+                      aria-pressed={isAbsent}
+                      data-absent-toggle={name}
+                      data-absent-index={idx}
+                      onClick={() => { setAttendance((prev) => toggleAbsentStudent(prev, idx, names.length)); setTarget(null); }}
+                      className={`px-2.5 py-1 rounded-lg text-xs border transition-colors ${
+                        isAbsent
+                          ? "border-amber-400/60 bg-amber-500/15 text-amber-200 line-through"
+                          : isPicked
+                            ? "border-white/10 bg-white/5 text-[var(--text-muted)]"
+                            : "border-white/15 bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/60"
+                      }`}
+                    >
+                      {name}
+                      {isAbsent ? ` · ${ui.absentTag}` : isPicked ? ` · ${ui.pickedTag}` : ""}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           {extended && (
             <div className="mt-3 rounded-xl border border-white/10 p-3" data-picker-lists>
               <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">{ui.savedLists}</p>
@@ -296,7 +463,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {saved.map((l) => (
                     <li key={l.name} className="inline-flex items-center rounded-lg border border-white/10 text-xs">
-                      <button type="button" className="px-2.5 py-1.5 hover:text-[var(--neon-cyan)]" disabled={spinning} onClick={() => replaceRoster(l.text)}>{l.name} · {parseNames(l.text).length}</button>
+                      <button type="button" className="px-2.5 py-1.5 hover:text-[var(--neon-cyan)]" disabled={spinning} onClick={() => replaceRoster(l.text, l.weights ?? {})}>{l.name} · {parseNames(l.text).length}</button>
                       <button type="button" aria-label={ui.delete(l.name)} className="px-2 py-1.5 text-[var(--text-muted)] hover:text-white" onClick={() => persist(saved.filter((x) => x.name !== l.name))}>×</button>
                     </li>
                   ))}

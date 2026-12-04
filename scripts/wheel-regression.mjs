@@ -5,6 +5,7 @@ import { load } from "./lib/load-typescript.mjs";
 
 const imp = load("src/lib/wheelImport.ts");
 const wgt = load("src/lib/wheelWeights.ts");
+const att = load("src/lib/wheelAttendance.ts");
 const rg = load("src/lib/randomGenerators.ts");
 const tpl = load("src/data/wheelTemplates.ts");
 let passed = 0;
@@ -94,6 +95,66 @@ test("legacy weighted share link parsing remains backwards-compatible", () => {
   assert.deepEqual(parsed, { text: "Amber\nBlue", weights: { Amber: 9 }, useWeights: true, removeWinner: true });
   assert.equal(wgt.effectiveWeight("Amber", parsed.weights, parsed.useWeights), 9);
   assert.equal(wgt.effectiveWeight("Blue", parsed.weights, parsed.useWeights), 1);
+});
+
+test("classroom attendance: skip absent + remove-after-pick synergy + restore original order and weights", () => {
+  const roster = ["Amber", "Blue", "Cedar"];
+  const weightState = wgt.resolveImportedWeights({ Amber: 5, Blue: 3, Cedar: 2 });
+
+  // Pre-class: mark Blue (index 1) absent
+  let state = att.toggleAbsentStudent(att.EMPTY_ATTENDANCE, 1, roster.length);
+  let summary = att.getAttendanceSummary(roster, state);
+  assert.deepEqual(summary.active.map((e) => e.name), ["Amber", "Cedar"]);
+  assert.equal(summary.absentCount, 1);
+  assert.equal(summary.allAbsent, false);
+
+  // Remove-after-pick: pick Amber (index 0), then Cedar (index 2); Blue is never in active pool
+  state = att.markPickedStudent(state, 0, roster.length);
+  summary = att.getAttendanceSummary(roster, state);
+  assert.deepEqual(summary.active.map((e) => e.name), ["Cedar"]);
+  assert.equal(summary.pickedCount, 1);
+  assert.equal(summary.absentCount, 1);
+
+  state = att.markPickedStudent(state, 2, roster.length);
+  summary = att.getAttendanceSummary(roster, state);
+  assert.deepEqual(summary.active, []);
+  assert.equal(summary.allPresentPicked, true);
+  assert.equal(summary.allAbsent, false);
+
+  // Restore full class: original order and original weights remain intact
+  state = att.restoreFullClass();
+  summary = att.getAttendanceSummary(roster, state);
+  assert.deepEqual(summary.active.map((e) => e.name), ["Amber", "Blue", "Cedar"]);
+  assert.equal(summary.hasSessionChanges, false);
+  assert.equal(wgt.effectiveWeight("Amber", weightState.weights, weightState.useWeights), 5);
+  assert.equal(wgt.effectiveWeight("Blue", weightState.weights, weightState.useWeights), 3);
+  assert.equal(wgt.effectiveWeight("Cedar", weightState.weights, weightState.useWeights), 2);
+});
+
+test("classroom attendance: all students absent triggers fallback state and one-click restore", () => {
+  const roster = ["Amber", "Blue", "Cedar"];
+  let state = att.EMPTY_ATTENDANCE;
+  state = att.toggleAbsentStudent(state, 0, roster.length);
+  state = att.toggleAbsentStudent(state, 1, roster.length);
+  state = att.toggleAbsentStudent(state, 2, roster.length);
+
+  let summary = att.getAttendanceSummary(roster, state);
+  assert.equal(summary.allAbsent, true);
+  assert.equal(summary.allPresentPicked, false);
+  assert.equal(summary.activeCount, 0);
+  assert.deepEqual(summary.active, []);
+
+  // One-click restore full class
+  state = att.restoreFullClass();
+  summary = att.getAttendanceSummary(roster, state);
+  assert.equal(summary.allAbsent, false);
+  assert.equal(summary.activeCount, 3);
+  assert.deepEqual(summary.active.map((e) => e.name), ["Amber", "Blue", "Cedar"]);
+});
+
+test("classroom attendance: normalization prunes out-of-range indices and prevents absent+picked overlap", () => {
+  const norm = att.normalizeAttendance({ absent: [1, 1, 99, -1], picked: [1, 2, 50] }, 3);
+  assert.deepEqual(norm, { absent: [1], picked: [2] });
 });
 
 console.log(`wheel-regression: ${passed} tests passed`);
