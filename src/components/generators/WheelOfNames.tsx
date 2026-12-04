@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import SpinWheel from "./SpinWheel";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
-import { fromBase64Url, parseNames, toBase64Url } from "@/lib/randomGenerators";
+import { parseNames } from "@/lib/randomGenerators";
 import { secureInt, weightedIndex } from "@/lib/generators/secure";
+import { buildWheelShareParams, effectiveWeight, parseWheelShareParams, resolveImportedWeights } from "@/lib/wheelWeights";
 
 const SAMPLE = "Alex\nBlake\nCasey\nDana\nEllis\nFinn\nGray\nHarper";
 const SAMPLE_ES = "Ana\nLuis\nCarmen\nDiego\nElena\nMateo\nLucía\nHugo";
@@ -136,14 +137,6 @@ export type WheelOfNamesOptions = {
   quick?: { label: string; text: string }[];
 };
 
-const encodeWeights = (names: string[], weights: Record<string, number>) =>
-  [...new Set(names)].filter((n) => (weights[n] ?? 1) !== 1).map((n) => `${n.replace(/[\t\n]/g, " ")}\t${weights[n]}`).join("\n");
-const decodeWeights = (raw: string) => {
-  const out: Record<string, number> = {};
-  for (const line of raw.split("\n")) { const [n, w] = line.split("\t"); const v = Math.round(Number(w)); if (n && v >= 1 && v <= 100) out[n] = v; }
-  return out;
-};
-
 export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOptions } = {}) {
   const locale: WheelLocale = extended?.locale === "es" ? "es" : "en";
   const ui = WHEEL_UI[locale];
@@ -176,15 +169,14 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   const shown = frozen ?? names;
 
   useEffect(() => {
-    const raw = new URLSearchParams(window.location.search).get("names");
-    const decoded = raw ? fromBase64Url(raw) : null;
-    if (decoded && parseNames(decoded).length >= 2) {
-      void Promise.resolve().then(() => setText(decoded.slice(0, 8000)));
-      const wRaw = new URLSearchParams(window.location.search).get("w");
-      const wDec = wRaw ? fromBase64Url(wRaw) : null;
-      const w = wDec ? decodeWeights(wDec) : {};
-      if (Object.keys(w).length) void Promise.resolve().then(() => { setWeights(w); setUseWeights(true); });
-      if (new URLSearchParams(window.location.search).get("el") === "1") void Promise.resolve().then(() => setRemoveWinner(true));
+    const shared = parseWheelShareParams(window.location.search);
+    if (shared) {
+      void Promise.resolve().then(() => {
+        setText(shared.text);
+        setWeights(shared.weights);
+        setUseWeights(shared.useWeights);
+        if (shared.removeWinner) setRemoveWinner(true);
+      });
     } else if (extended && !preset) {
       try {
         const last = localStorage.getItem(lastKey);
@@ -210,7 +202,13 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     flashMsg("saved");
   };
 
-  const weightOf = (n: string) => (useWeights ? Math.max(1, Math.min(100, Math.round(weights[n] ?? 1))) : 1);
+  const weightOf = (n: string) => effectiveWeight(n, weights, useWeights);
+  const replaceRoster = (nextText: string, importedWeights: Record<string, number> = {}) => {
+    const next = resolveImportedWeights(importedWeights);
+    setText(nextText);
+    setWeights(next.weights);
+    setUseWeights(next.useWeights);
+  };
   const spin = () => {
     if (spinning || names.length < 2) return;
     const index = useWeights ? weightedIndex(names.map(weightOf)) : secureInt(names.length);
@@ -233,12 +231,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   };
   const flashMsg = (m: string) => { setFlash(m); window.setTimeout(() => setFlash(""), 1500); };
   const share = async () => {
-    let url = `${window.location.origin}${window.location.pathname}?names=${toBase64Url(names.join("\n"))}`;
-    if (pro) {
-      const w = useWeights ? encodeWeights(names, weights) : "";
-      if (w) url += `&w=${toBase64Url(w)}`;
-      if (removeWinner) url += "&el=1";
-    }
+    const url = `${window.location.origin}${window.location.pathname}${buildWheelShareParams(names, { pro, useWeights, weights, removeWinner })}`;
     if (await copyText(url)) { flashMsg("link"); track("copy_result", ev); if (extended) track(`${extended.pageId}_share`, { ...ev, share_method: "link" }); }
   };
 
@@ -256,8 +249,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     const { parseWheelFile } = await import("@/lib/wheelImport");
     const res = parseWheelFile(await file.text(), MAX);
     if (res.names.length < 2) { setImportMsg(ui.tooFew); return; }
-    setText(res.names.join("\n"));
-    if (Object.keys(res.weights).length) { setWeights(res.weights); setUseWeights(true); }
+    replaceRoster(res.names.join("\n"), res.weights);
     setImportMsg(ui.imported(res.names.length, file.name.slice(0, 40)));
   };
   const tallyRows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
@@ -288,8 +280,8 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           <div className="flex flex-wrap gap-2 mt-2">
             <button type="button" className={btn} disabled={spinning} onClick={() => setText(names.map((n) => [secureInt(1e9), n] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join("\n"))}>{ui.shuffle}</button>
             <button type="button" className={btn} disabled={spinning} onClick={() => setText([...names].sort((a, b) => a.localeCompare(b, locale === "es" ? "es" : "en")).join("\n"))}>{ui.sort}</button>
-            <button type="button" className={btn} disabled={spinning} onClick={() => setText(starter)}>{ui.reset}</button>
-            <button type="button" className={btn} disabled={spinning} onClick={() => { setText(""); setWinner(""); }}>{ui.clear}</button>
+            <button type="button" className={btn} disabled={spinning} onClick={() => replaceRoster(starter)}>{ui.reset}</button>
+            <button type="button" className={btn} disabled={spinning} onClick={() => { replaceRoster(""); setWinner(""); }}>{ui.clear}</button>
             <button type="button" className={btn} onClick={share} disabled={names.length === 0}>{flash === "link" ? ui.linkCopied : ui.copyLink}</button>
           </div>
           {extended && (
@@ -304,7 +296,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {saved.map((l) => (
                     <li key={l.name} className="inline-flex items-center rounded-lg border border-white/10 text-xs">
-                      <button type="button" className="px-2.5 py-1.5 hover:text-[var(--neon-cyan)]" disabled={spinning} onClick={() => setText(l.text)}>{l.name} · {parseNames(l.text).length}</button>
+                      <button type="button" className="px-2.5 py-1.5 hover:text-[var(--neon-cyan)]" disabled={spinning} onClick={() => replaceRoster(l.text)}>{l.name} · {parseNames(l.text).length}</button>
                       <button type="button" aria-label={ui.delete(l.name)} className="px-2 py-1.5 text-[var(--text-muted)] hover:text-white" onClick={() => persist(saved.filter((x) => x.name !== l.name))}>×</button>
                     </li>
                   ))}
@@ -312,7 +304,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
               )}
               <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mt-3 mb-2">{ui.quick}</p>
               <div className="flex flex-wrap gap-2">
-                {quick.map((q) => <button key={q.label} type="button" className={btn} disabled={spinning} onClick={() => setText(q.text)}>{q.label}</button>)}
+                {quick.map((q) => <button key={q.label} type="button" className={btn} disabled={spinning} onClick={() => replaceRoster(q.text)}>{q.label}</button>)}
               </div>
             </div>
           )}

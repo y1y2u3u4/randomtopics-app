@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { load } from "./lib/load-typescript.mjs";
 
 const imp = load("src/lib/wheelImport.ts");
+const wgt = load("src/lib/wheelWeights.ts");
+const rg = load("src/lib/randomGenerators.ts");
 const tpl = load("src/data/wheelTemplates.ts");
 let passed = 0;
 const test = (name, fn) => { try { fn(); passed++; } catch (e) { console.error(`x ${name}`); throw e; } };
@@ -35,4 +37,63 @@ test("templates: unique slugs, 40-80 word direct answers, 5+ steps, FAQ, preset 
     assert.ok(/^[a-z_]+$/.test(t.pageId));
   }
 });
+test("weighted -> unweighted import resets all weights and produces clean share link", () => {
+  const first = imp.parseWheelFile("Amber,9\nBlue,1");
+  let state = wgt.resolveImportedWeights(first.weights);
+  assert.deepEqual(state, { weights: { Amber: 9, Blue: 1 }, useWeights: true });
+  assert.equal(wgt.effectiveWeight("Amber", state.weights, state.useWeights), 9);
+
+  const second = imp.parseWheelFile("Amber\nCedar");
+  state = wgt.resolveImportedWeights(second.weights);
+  assert.deepEqual(state, { weights: {}, useWeights: false });
+  assert.equal(wgt.effectiveWeight("Amber", state.weights, state.useWeights), 1);
+  assert.equal(wgt.effectiveWeight("Cedar", state.weights, state.useWeights), 1);
+
+  const query = wgt.buildWheelShareParams(second.names, { pro: true, useWeights: state.useWeights, weights: state.weights, removeWinner: false });
+  assert.ok(!query.includes("&w="), `expected no w param in ${query}`);
+  const parsed = wgt.parseWheelShareParams(query);
+  assert.deepEqual(parsed, { text: "Amber\nCedar", weights: {}, useWeights: false, removeWinner: false });
+});
+
+test("unweighted -> weighted import applies new weights and roundtrips via share link", () => {
+  const plain = imp.parseWheelFile("Amber\nCedar");
+  let state = wgt.resolveImportedWeights(plain.weights);
+  assert.deepEqual(state, { weights: {}, useWeights: false });
+
+  const weighted = imp.parseWheelFile("Amber,9\nBlue,1");
+  state = wgt.resolveImportedWeights(weighted.weights);
+  assert.deepEqual(state, { weights: { Amber: 9, Blue: 1 }, useWeights: true });
+  assert.equal(wgt.effectiveWeight("Amber", state.weights, state.useWeights), 9);
+  assert.equal(wgt.effectiveWeight("Blue", state.weights, state.useWeights), 1);
+
+  const query = wgt.buildWheelShareParams(weighted.names, { pro: true, useWeights: state.useWeights, weights: state.weights, removeWinner: true });
+  assert.ok(query.includes("&w="), `expected w param in ${query}`);
+  assert.ok(query.includes("&el=1"), `expected el=1 in ${query}`);
+  const parsed = wgt.parseWheelShareParams(query);
+  assert.deepEqual(parsed, { text: "Amber\nBlue", weights: { Amber: 9 }, useWeights: true, removeWinner: true });
+});
+
+test("weighted -> explicit equal weights (1,1) overwrites old weights and omits w param", () => {
+  const weighted = imp.parseWheelFile("Amber,9\nBlue,1");
+  let state = wgt.resolveImportedWeights(weighted.weights);
+  assert.equal(wgt.effectiveWeight("Amber", state.weights, state.useWeights), 9);
+
+  const equal = imp.parseWheelFile("Amber,1\nCedar,1");
+  state = wgt.resolveImportedWeights(equal.weights);
+  assert.deepEqual(state, { weights: { Amber: 1, Cedar: 1 }, useWeights: true });
+  assert.equal(wgt.effectiveWeight("Amber", state.weights, state.useWeights), 1);
+  assert.equal(wgt.effectiveWeight("Cedar", state.weights, state.useWeights), 1);
+
+  const query = wgt.buildWheelShareParams(equal.names, { pro: true, useWeights: state.useWeights, weights: state.weights, removeWinner: false });
+  assert.ok(!query.includes("&w="), `expected no w param for explicit 1:1 weights in ${query}`);
+});
+
+test("legacy weighted share link parsing remains backwards-compatible", () => {
+  const legacyQuery = `?names=${rg.toBase64Url("Amber\nBlue")}&w=${rg.toBase64Url("Amber\t9")}&el=1`;
+  const parsed = wgt.parseWheelShareParams(legacyQuery);
+  assert.deepEqual(parsed, { text: "Amber\nBlue", weights: { Amber: 9 }, useWeights: true, removeWinner: true });
+  assert.equal(wgt.effectiveWeight("Amber", parsed.weights, parsed.useWeights), 9);
+  assert.equal(wgt.effectiveWeight("Blue", parsed.weights, parsed.useWeights), 1);
+});
+
 console.log(`wheel-regression: ${passed} tests passed`);
