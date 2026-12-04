@@ -43,6 +43,41 @@ const chip = (active: boolean) => `min-h-11 text-xs font-semibold px-3 sm:px-4 p
     : "border-white/10 text-[var(--text-muted)] hover:border-white/20 hover:text-[var(--text-primary)]"
 }`;
 
+const EDITABLE_SELECTOR = 'input, textarea, select, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"]';
+const INTERACTIVE_SELECTOR = `${EDITABLE_SELECTOR}, button, a, summary, [role="button"], [role="link"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"]`;
+
+function toElement(node: EventTarget | null | undefined): Element | null {
+  if (!node || typeof node !== "object") return null;
+  if ("closest" in node && typeof (node as Element).closest === "function") return node as Element;
+  if ("parentElement" in node) {
+    const parent = (node as Node).parentElement;
+    if (parent && typeof parent.closest === "function") return parent;
+  }
+  return null;
+}
+
+export function isEditableTarget(node: EventTarget | null | undefined): boolean {
+  const el = toElement(node);
+  if (!el) return false;
+  if ("isContentEditable" in el && (el as HTMLElement).isContentEditable) return true;
+  return Boolean(el.closest(EDITABLE_SELECTOR));
+}
+
+export function isInteractiveTarget(node: EventTarget | null | undefined): boolean {
+  const el = toElement(node);
+  if (!el) return false;
+  if (isEditableTarget(el)) return true;
+  return Boolean(el.closest(INTERACTIVE_SELECTOR));
+}
+
+export function shouldIgnoreClassroomTimerSpace(
+  e: Pick<KeyboardEvent, "target" | "defaultPrevented" | "metaKey" | "ctrlKey" | "altKey">,
+  activeElement: Element | null = typeof document !== "undefined" ? document.activeElement : null,
+): boolean {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return true;
+  return isInteractiveTarget(e.target) || isInteractiveTarget(activeElement);
+}
+
 /**
  * Classroom timer: big countdown ring, presets and custom length, routines
  * (think–pair–share, discussion, quick write, brain break, clean-up) that run
@@ -155,8 +190,14 @@ export default function ClassroomTimer() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === " ") { e.preventDefault(); if (running) pause(); else start(); }
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const active = document.activeElement;
+      if (isEditableTarget(e.target) || isEditableTarget(active)) return;
+      if (e.key === " " || e.code === "Space") {
+        if (shouldIgnoreClassroomTimerSpace(e, active)) return;
+        e.preventDefault();
+        if (running) pause(); else start();
+      }
       else if (e.key === "r" || e.key === "R") reset();
       else if (e.key === "f" || e.key === "F") { if (big) closeBig(); else void openBig(); }
       else if (e.key === "n" || e.key === "N") newQuestion();
