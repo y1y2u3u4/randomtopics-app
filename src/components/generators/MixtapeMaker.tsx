@@ -5,7 +5,8 @@ import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { wrapLines } from "@/lib/shareImage";
 import {
-  STYLES, EXAMPLES, MAX_TRACKS, MIN_SUGGESTED, LIMITS, styleById, blankMix, cloneMix, normalize, encodeMix, mixFromLocation,
+  STYLES, EXAMPLES, MAX_TRACKS, MIN_SUGGESTED, MAX_SHARE_CODE_LENGTH, LIMITS, styleById, blankMix, cloneMix, normalize,
+  decodeMix, buildShareCode, shareCodeErrorMessage, rawMixCodeFromLocation,
   sides, searchLinks, cassetteSvg, safeMusicUrl, type Mixtape, type Track,
 } from "@/lib/generators/mixtape";
 
@@ -105,24 +106,38 @@ function TrackList({ mix }: { mix: Mixtape }) {
   );
 }
 
-export default function MixtapeMaker() {
+export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGTH }: { maxShareCodeLength?: number } = {}) {
   const [mix, setMix] = useState<Mixtape>(() => cloneMix(EXAMPLES[0].mix));
   const [received, setReceived] = useState<Mixtape | null>(null);
   const [linkRows, setLinkRows] = useState<Record<number, boolean>>({});
   const [note, setNote] = useState("");
+  const [noteTone, setNoteTone] = useState<"info" | "error">("info");
   const [busy, setBusy] = useState(false);
 
-  const flash = (text: string) => { setNote(text); window.setTimeout(() => setNote((x) => (x === text ? "" : x)), 2400); };
+  const flash = (text: string, ms = 2400, tone: "info" | "error" = "info") => {
+    setNote(text);
+    setNoteTone(tone);
+    window.setTimeout(() => setNote((x) => (x === text ? "" : x)), ms);
+  };
 
   useEffect(() => {
     const read = () => {
-      const m = mixFromLocation(window.location.hash, window.location.search);
-      if (m) { setReceived(m); track("tool_use", { tool_type: TOOL, locale: "en", action: "open_shared" }); }
+      const rawCode = rawMixCodeFromLocation(window.location.hash, window.location.search);
+      if (!rawCode) return;
+      const m = decodeMix(rawCode, maxShareCodeLength);
+      if (m) {
+        setReceived(m);
+        track("tool_use", { tool_type: TOOL, locale: "en", action: "open_shared" });
+      } else {
+        setReceived(null);
+        setNote("That mixtape link is too long or invalid to open.");
+        setNoteTone("error");
+      }
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, []);
+  }, [maxShareCodeLength]);
 
   const set = <K extends keyof Mixtape>(k: K, v: Mixtape[K]) => setMix((m) => ({ ...m, [k]: v }));
   const setTrack = (i: number, patch: Partial<Track>) => setMix((m) => ({ ...m, tracks: m.tracks.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
@@ -146,17 +161,18 @@ export default function MixtapeMaker() {
 
   const ready = (m: Mixtape) => normalize(m).tracks.length > 0;
 
-  const shareUrl = (m: Mixtape) => `${window.location.origin}${PATH}#m=${encodeMix(m)}`;
-
   const copyLink = async () => {
-    if (!ready(mix)) { flash("Add at least one song first."); return; }
-    const url = shareUrl(mix);
-    window.history.replaceState(null, "", `${PATH}#m=${encodeMix(mix)}`);
+    const share = buildShareCode(mix, maxShareCodeLength);
+    if (!share.ok) {
+      flash(shareCodeErrorMessage(share), share.reason === "too_long" ? 5000 : 2400, share.reason === "too_long" ? "error" : "info");
+      return;
+    }
+    const url = `${window.location.origin}${PATH}#m=${share.code}`;
+    window.history.replaceState(null, "", `${PATH}#m=${share.code}`);
     setReceived(null);
-    const n = normalize(mix);
     if (await copyText(url)) {
-      flash(n.tracks.length < MIN_SUGGESTED ? `Link copied ✓ (tip: most mixtapes have ${MIN_SUGGESTED}–${MAX_TRACKS} songs)` : "Link copied ✓ — send it to them");
-      track("copy_result", { tool_type: TOOL, locale: "en", result_count: n.tracks.length });
+      flash(share.mix.tracks.length < MIN_SUGGESTED ? `Link copied ✓ (tip: most mixtapes have ${MIN_SUGGESTED}–${MAX_TRACKS} songs)` : "Link copied ✓ — send it to them");
+      track("copy_result", { tool_type: TOOL, locale: "en", result_count: share.mix.tracks.length });
     } else flash("Could not copy — the link is now in your address bar.");
   };
 
@@ -171,7 +187,15 @@ export default function MixtapeMaker() {
     const file = new File([blob], name, { type: "image/png" });
     track("generate_success", { tool_type: TOOL, generator_mode: mode, result_count: n.tracks.length, locale: "en" });
     if (mode === "share" && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: n.title || "A mixtape for you", url: shareUrl(m) }); return; } catch { /* cancelled → download */ }
+      const share = buildShareCode(m, maxShareCodeLength);
+      try {
+        await navigator.share({
+          files: [file],
+          title: n.title || "A mixtape for you",
+          ...(share.ok ? { url: `${window.location.origin}${PATH}#m=${share.code}` } : {}),
+        });
+        return;
+      } catch { /* cancelled → download */ }
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -198,7 +222,7 @@ export default function MixtapeMaker() {
             <button type="button" className={ghost} disabled={busy} onClick={() => exportPng(n, "download")}>Save as PNG</button>
             <button type="button" className={ghost} onClick={() => { setMix(cloneMix(n)); window.history.replaceState(null, "", PATH); setReceived(null); }}>Edit a copy</button>
           </div>
-          {note && <p className="text-center text-xs text-[var(--neon-cyan)]" role="status">{note}</p>}
+          {note && <p className={`text-center text-xs ${noteTone === "error" ? "text-amber-300" : "text-[var(--neon-cyan)]"}`} role={noteTone === "error" ? "alert" : "status"}>{note}</p>}
         </div>
       </section>
     );
@@ -213,7 +237,7 @@ export default function MixtapeMaker() {
           <button type="button" className={ghost} disabled={busy} onClick={() => exportPng(mix, "download")}>Download PNG</button>
           <button type="button" className={`${ghost} sm:hidden`} disabled={busy} onClick={() => exportPng(mix, "share")}>Share</button>
         </div>
-        {note && <p className="text-center text-xs text-[var(--neon-cyan)]" role="status">{note}</p>}
+        {note && <p className={`text-center text-xs ${noteTone === "error" ? "text-amber-300" : "text-[var(--neon-cyan)]"}`} role={noteTone === "error" ? "alert" : "status"}>{note}</p>}
 
         <div className="grid grid-cols-2 gap-2">
           <label className="col-span-2 block text-xs text-[var(--text-muted)]">Mixtape title

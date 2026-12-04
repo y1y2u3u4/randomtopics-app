@@ -7,6 +7,7 @@ export interface TapeStyle { id: string; label: string; shell: string; label2: s
 
 export const MAX_TRACKS = 12;
 export const MIN_SUGGESTED = 6;
+export const MAX_SHARE_CODE_LENGTH = 12000;
 export const LIMITS = { title: 40, to: 24, from: 24, note: 200, song: 60, artist: 40, url: 200 } as const;
 
 export const STYLES: TapeStyle[] = [
@@ -104,15 +105,19 @@ function fromB64Url(s: string): Uint8Array {
   return Uint8Array.from(b, (c) => c.charCodeAt(0));
 }
 
+export type ShareCodeResult =
+  | { ok: true; code: string; mix: Mixtape }
+  | { ok: false; reason: "empty" | "too_long"; codeLength: number; maxLength: number };
+
 export function encodeMix(m: Mixtape): string {
   const n = normalize(m);
   const data = [1, n.style, n.title, n.to, n.from, n.note, n.tracks.map((x) => (x.url ? [x.title, x.artist, x.url] : [x.title, x.artist]))];
   return toB64Url(new TextEncoder().encode(JSON.stringify(data)));
 }
 
-export function decodeMix(code: string): Mixtape | null {
+export function decodeMix(code: string, maxLength = MAX_SHARE_CODE_LENGTH): Mixtape | null {
   try {
-    if (!code || code.length > 6000) return null;
+    if (!code || code.length > maxLength) return null;
     const d = JSON.parse(new TextDecoder().decode(fromB64Url(code)));
     if (!Array.isArray(d) || d[0] !== 1 || !Array.isArray(d[6])) return null;
     const mix = normalize({
@@ -125,11 +130,32 @@ export function decodeMix(code: string): Mixtape | null {
   }
 }
 
-/** Read #m=… (or ?m=… as a fallback) from a location hash/search. */
-export function mixFromLocation(hash: string, search = ""): Mixtape | null {
+/** Validate and build a share code guaranteed to round-trip within the decoder's max length. */
+export function buildShareCode(m: Mixtape, maxLength = MAX_SHARE_CODE_LENGTH): ShareCodeResult {
+  const n = normalize(m);
+  if (!n.tracks.length) return { ok: false, reason: "empty", codeLength: 0, maxLength };
+  const code = encodeMix(n);
+  if (code.length > maxLength || !decodeMix(code, maxLength)) {
+    return { ok: false, reason: "too_long", codeLength: code.length, maxLength };
+  }
+  return { ok: true, code, mix: n };
+}
+
+export function shareCodeErrorMessage(result: Extract<ShareCodeResult, { ok: false }>): string {
+  if (result.reason === "empty") return "Add at least one song first.";
+  return "This mixtape link is too long to share — try shortening a few song titles, notes, or links.";
+}
+
+/** Extract the raw #m=… (or ?m=…) parameter from a location hash/search, if present. */
+export function rawMixCodeFromLocation(hash: string, search = ""): string | null {
   const h = new URLSearchParams(hash.replace(/^#/, "")).get("m");
-  const q = new URLSearchParams(search.replace(/^\?/, "")).get("m");
-  return decodeMix(h ?? q ?? "");
+  if (h !== null) return h;
+  return new URLSearchParams(search.replace(/^\?/, "")).get("m");
+}
+
+/** Read #m=… (or ?m=… as a fallback) from a location hash/search. */
+export function mixFromLocation(hash: string, search = "", maxLength = MAX_SHARE_CODE_LENGTH): Mixtape | null {
+  return decodeMix(rawMixCodeFromLocation(hash, search) ?? "", maxLength);
 }
 
 /** Side A gets the first half (rounded up), Side B the rest. */
