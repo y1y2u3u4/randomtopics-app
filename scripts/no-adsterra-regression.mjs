@@ -47,11 +47,20 @@ function scan(directory) {
 scan("src");
 scan("public");
 inspect("next.config.ts");
-assert.deepEqual(read("public/ads.txt").trim().split(/\r?\n/), [
-  seller,
+const adsTxtLines = read("public/ads.txt").trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+assert.ok(adsTxtLines.length >= 150, `Expected full Mediavine ads.txt (>=150 non-empty lines), got ${adsTxtLines.length}`);
+assert.equal(new Set(adsTxtLines).size, adsTxtLines.length, "ads.txt must not contain duplicate non-empty lines");
+for (const expected of [
+  "ownerdomain=randomtopics.app",
+  "managerdomain=mediavine.com",
+  "mediavine.com, 75ad7c34bf08810337ead14a7e024af7, DIRECT, 1363c924529b3998",
+  "google.com, pub-1601477034266482, DIRECT, f08c47fec0942fa0",
   "google.com, pub-1601477034266482, RESELLER, f08c47fec0942fa0",
-]);
-console.log("PASS: src/, public/ and Next config have no vendor markers. ads.txt retains the exact AdSense and Mediavine seller records.");
+  seller,
+]) {
+  assert.ok(adsTxtLines.includes(expected), `ads.txt missing required entry: ${expected}`);
+}
+console.log("PASS: src/, public/ and Next config have no vendor markers. ads.txt retains the full Mediavine and existing AdSense seller records.");
 
 const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
 const wheel = "src/components/subs/RosterWheel.tsx";
