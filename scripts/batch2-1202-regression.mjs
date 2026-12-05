@@ -53,8 +53,8 @@ const pages = [
       combinations: ym.YO_MAMA_SETUPS.length * ym.YO_MAMA_ENDINGS.length,
     },
     startsWith: "Yo Mama Randomizer",
-    titleMust: ["Free", "Clean", "Funny"],
-    descMust: ["yo mama", "instant copy"],
+    titleMust: ["Free", "Funny", "Remixes"],
+    descMust: ["yo mama", "1-click copy", "no signup"],
   },
   {
     path: "/my-9-albums",
@@ -63,8 +63,8 @@ const pages = [
     descVar: "DESCRIPTION",
     vars: {},
     startsWith: "My 9 Albums",
-    titleMust: ["Top 9 Albums Grid Maker", "3×3", "PNG"],
-    descMust: ["My 9 Albums", "3×3", "PNG", "no watermark"],
+    titleMust: ["My9Albums", "3×3", "Album Grid Maker", "PNG"],
+    descMust: ["My 9 Albums", "My9Albums", "3×3", "PNG", "no watermark"],
   },
   {
     path: "/german-name-generator",
