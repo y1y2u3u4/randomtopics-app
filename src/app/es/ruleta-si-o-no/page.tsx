@@ -6,9 +6,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/es/ruleta-si-o-no";
-const TITLE = "Ruleta Sí o No Online Gratis — Gira Ahora Sin Registro";
+// Old title (rollback, 2026-12-05, 54 chars): "Ruleta Sí o No Online Gratis — Gira Ahora Sin Registro"
+// Old desc  (rollback, 2026-12-05, 138 chars): "Gira la ruleta sí o no online gratis y decide al instante. Modo Sí/No o Tal Vez 100% aleatorio, con contador de resultados y sin registro."
+const TITLE = "Ruleta Sí o No Online Gratis: Gira al Instante Sin Registro";
 const DESCRIPTION =
-  "Gira la ruleta sí o no online gratis y decide al instante. Modo Sí/No o Tal Vez 100% aleatorio, con contador de resultados y sin registro.";
+  "Gira la ruleta sí o no online gratis al instante y decide en 1 clic. Modo Sí/No o Tal Vez 100% al azar, con contador de giros y sin registro.";
 
 const SOCIAL = generatorSocial({ card: "yes-or-no-wheel", title: TITLE, description: DESCRIPTION, alt: "Ruleta sí o no — casillas verdes y rojas" });
 

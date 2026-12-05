@@ -9,9 +9,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-games";
-const TITLE = "My 9 Games — Free 3x3 Video Game Grid Maker (HD PNG)";
+// Old title (rollback, 2026-12-05, 52 chars): "My 9 Games — Free 3x3 Video Game Grid Maker (HD PNG)"
+// Old desc  (rollback, 2026-12-05, 143 chars): "Build your My 9 Games 3x3 video game grid free with no signup. Search any game to auto-fill box art and download a 1080x1080 HD PNG in seconds."
+const TITLE = "My 9 Games — Free 3x3 Top 9 Games Grid Maker & PNG Export";
 const DESCRIPTION =
-  "Build your My 9 Games 3x3 video game grid free with no signup. Search any game to auto-fill box art and download a 1080x1080 HD PNG in seconds.";
+  "Make your My 9 Games (#my9games) 3x3 top 9 games grid free. Search box art, drag to arrange & export a 1080x1080 HD PNG in seconds. No signup.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
