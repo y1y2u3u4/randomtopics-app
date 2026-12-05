@@ -61,10 +61,10 @@ const pages = [
     pageFile: "src/app/cursed-text-generator/page.tsx",
     getMeta: () => cursedMeta,
     absoluteRe: /title:\s*\{\s*absolute:\s*P\.title\s*\}/,
-    startsWith: "Cursed Text & Zalgo Text Generator",
+    startsWith: "Zalgo Text Generator & Cursed Text",
     titleMust: ["Copy & Paste"],
-    descStartsWith: "Free Cursed Text & Zalgo Text Generator",
-    descMust: ["1–10 glitch slider", "Instant copy & paste for Discord, TikTok & Reddit"],
+    descStartsWith: "Instant free online Zalgo & cursed text generator",
+    descMust: ["glitch, creepy & corrupted fonts", "copy & paste for Discord & TikTok"],
   },
   {
     path: "/last-name-generator",

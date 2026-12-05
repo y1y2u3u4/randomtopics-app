@@ -17,9 +17,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-01, 146 chars): "320 temas de conversación gratis para amigos, citas, pareja o WhatsApp. Generador al azar en español + 12 preguntas con repreguntas. Sin registro."
   // Old title (rollback, 2026-12-05, 57 chars): "Temas de Conversación: 320 Preguntas Gratis, Sin Registro"
   // Old desc  (rollback, 2026-12-05, 143 chars): "Generador de temas de conversación gratis con 320 preguntas en español para amigos, citas, pareja o WhatsApp + 12 con repreguntas. Sin registro."
-  title: { absolute: "Temas de Conversación: 320 Preguntas Gratis (16 Categorías)" },
+  // Old title (rollback, 2026-12-05 Wave-4, 59 chars): "Temas de Conversación: 320 Preguntas Gratis (16 Categorías)"
+  // Old desc  (rollback, 2026-12-05 Wave-4, 152 chars): "Generador gratis de temas de conversación al azar: 320 preguntas en 16 categorías para romper el hielo con amigos, pareja, citas o WhatsApp. Sin registro."
+  title: { absolute: "Temas de Conversación — 320 Ideas Gratis (Pareja y Amigos)" },
   description:
-    "Generador gratis de temas de conversación al azar: 320 preguntas en 16 categorías para romper el hielo con amigos, pareja, citas o WhatsApp. Sin registro.",
+    "Genera temas de conversación gratis al instante: 320 ideas para pareja, amigos, rompehielos y preguntas profundas en 16 categorías. Sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -39,9 +41,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación: 320 Preguntas Gratis (16 Categorías)",
+    title: "Temas de Conversación — 320 Ideas Gratis (Pareja y Amigos)",
     description:
-      "Generador gratis de temas de conversación al azar: 320 preguntas en 16 categorías para romper el hielo con amigos, pareja, citas o WhatsApp. Sin registro.",
+      "Genera temas de conversación gratis al instante: 320 ideas para pareja, amigos, rompehielos y preguntas profundas en 16 categorías. Sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",

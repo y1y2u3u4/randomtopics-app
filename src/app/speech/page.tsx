@@ -20,9 +20,11 @@ import DirectAnswer from "@/components/DirectAnswer";
 import FactTable from "@/components/FactTable";
 
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Speech Topic Generator: Persuasive, Informative, Impromptu" },
+  // Old title (rollback, 2026-12-05, 58 chars): "Speech Topic Generator: Persuasive, Informative, Impromptu"
+  // Old desc  (rollback, 2026-12-05, 134 chars): "Free speech topic generator with 296 persuasive, informative & impromptu speech topics, talking points, and a practice timer. No signup."
+  title: { absolute: "Speech Topic Generator — Free Instant Topics & 1-Min Timer" },
   description:
-    "Free speech topic generator with 296 persuasive, informative & impromptu speech topics, talking points, and a practice timer. No signup.",
+    "Free instant speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics with talking points & practice timer. No signup.",
   keywords: [
     "speech topic generator",
     "persuasive speech topics",

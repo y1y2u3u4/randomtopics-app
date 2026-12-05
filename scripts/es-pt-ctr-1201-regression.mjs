@@ -18,7 +18,8 @@ assert.ok(esTitle && esTitle.length <= 59, `/es/conversation: title ${esTitle?.l
 assert.ok(esDesc && esDesc.length <= 155, `/es/conversation: desc ${esDesc?.length}/155: ${esDesc}`);
 assert.ok(esTitle.startsWith("Temas de Conversación"), `/es/conversation: title must start with Temas de Conversación: ${esTitle}`);
 assert.ok(/gratis/i.test(esTitle), `/es/conversation: title should highlight Gratis: ${esTitle}`);
-assert.ok(/16 categor/i.test(esTitle), `/es/conversation: title should highlight 16 Categorías: ${esTitle}`);
+assert.ok(/pareja/i.test(esTitle) && /amigos/i.test(esTitle), `/es/conversation: title should highlight Pareja y Amigos: ${esTitle}`);
+assert.ok(/16 categor/i.test(esDesc), `/es/conversation: desc should highlight 16 categorías: ${esDesc}`);
 assert.ok(/sin registro/i.test(esDesc), `/es/conversation: desc should highlight Sin registro: ${esDesc}`);
 console.log(`PASS /es/conversation: title=${esTitle.length}/59 desc=${esDesc.length}/155`);
 
