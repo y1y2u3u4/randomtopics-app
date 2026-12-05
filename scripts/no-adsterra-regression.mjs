@@ -47,8 +47,11 @@ function scan(directory) {
 scan("src");
 scan("public");
 inspect("next.config.ts");
-assert.deepEqual(read("public/ads.txt").trim().split(/\r?\n/), [seller]);
-console.log("PASS: src/, public/ and Next config have no vendor markers. ads.txt retains the exact AdSense seller record.");
+assert.deepEqual(read("public/ads.txt").trim().split(/\r?\n/), [
+  seller,
+  "google.com, pub-1601477034266482, RESELLER, f08c47fec0942fa0",
+]);
+console.log("PASS: src/, public/ and Next config have no vendor markers. ads.txt retains the exact AdSense and Mediavine seller records.");
 
 const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
 const wheel = "src/components/subs/RosterWheel.tsx";
