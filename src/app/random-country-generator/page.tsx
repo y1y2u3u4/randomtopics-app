@@ -9,9 +9,10 @@ import { COUNTRIES, CONTINENTS } from "@/data/geo/countries";
 const PATH = "/random-country-generator";
 // Old title (rollback, 2026-11-06): "Random Country Generator — Pick a Country with Flag & Capital"
 // Old title (rollback, 2026-11-30, 77 chars): "Random Country Generator: Pick a Random Country from All 195 (Flag & Capital)"
-const TITLE = "Random Country Generator: All 195 Countries & Flags (Free)";
+// Old title (rollback, 2026-12-05, 58 chars): "Random Country Generator: All 195 Countries & Flags (Free)"
+const TITLE = "Random Country Generator — Pick 1–20 with Flags (Free)";
 const DESCRIPTION =
-  "Pick a random country in one click from all 195 countries with flag, capital & continent. Filter by region or size, draw up to 20, no repeats. Free.";
+  "Pick 1 to 20 random countries in 1 click from all 195 UN nations—with flags, capitals & continents. Filter by region or size, no repeats. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator — world flags" });
 
