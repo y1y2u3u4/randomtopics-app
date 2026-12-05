@@ -6,6 +6,7 @@ export const handoffSources = {
   es_article: { path: "/es/topics/public-speaking-topics-for-beginners", locale: "es" },
   debate: { path: "/debate", locale: "en" },
   qotd: { path: "/question-of-the-day", locale: "en" },
+  present: { path: "/presentation-topic-generator", locale: "en" },
   // Any English page whose timer has no coach of its own; `from` keeps the way back.
   timer: { path: "/speech", locale: "en" },
 } as const;

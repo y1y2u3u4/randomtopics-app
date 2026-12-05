@@ -4,8 +4,20 @@ import { useMemo, useState } from "react";
 import type { PurposeGeneratorConfig, PurposePrompt } from "@/data/purposeGenerators";
 import type { Topic } from "@/data/types";
 import GeneratedResultActions from "@/components/GeneratedResultActions";
+import PracticeSelectedTopic from "@/components/PracticeSelectedTopic";
 import { recordRecentTopics } from "@/lib/topicLibrary";
 import { track } from "@/lib/track";
+
+function presentationCategory(category: string): Topic["category"] {
+  switch (category.toLowerCase()) {
+    case "science": return "science";
+    case "work": return "business";
+    case "culture": return "art-culture";
+    case "everyday": return "weird-fun";
+    case "school":
+    default: return "education";
+  }
+}
 
 function unique(values: string[]) {
   return [...new Set(values)];
@@ -41,6 +53,23 @@ export default function PurposeTopicGenerator({ config }: { config: PurposeGener
       depth: normalizedLevel.includes("deep") || normalizedLevel.includes("avanz")
         ? "deep"
         : normalizedLevel.includes("quick") || normalizedLevel.includes("fácil") || normalizedLevel.includes("básic")
+          ? "light"
+          : "medium",
+      talkingPoints: [prompt.angle],
+    };
+  }
+
+  function toPresentationHandoffTopic(prompt: PurposePrompt): Topic {
+    const sourceIndex = config.prompts.findIndex((candidate) => candidate.text === prompt.text);
+    const normalizedLevel = prompt.level.toLowerCase();
+    return {
+      id: `purpose-${config.slug}-${sourceIndex}`,
+      text: prompt.text,
+      category: presentationCategory(prompt.category),
+      modes: ["speech"],
+      depth: normalizedLevel.includes("advanced") || normalizedLevel.includes("deep")
+        ? "deep"
+        : normalizedLevel.includes("easy") || normalizedLevel.includes("quick")
           ? "light"
           : "medium",
       talkingPoints: [prompt.angle],
@@ -146,6 +175,13 @@ export default function PurposeTopicGenerator({ config }: { config: PurposeGener
                 <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-primary)]">{isSpanish ? "Punto de partida:" : "Starting angle:"}</strong> {prompt.angle}
                 </p>
+                {config.slug === "presentation-topic-generator" && (
+                  <PracticeSelectedTopic
+                    topic={toPresentationHandoffTopic(prompt)}
+                    source="present"
+                    label="Rehearse this topic with timer →"
+                  />
+                )}
                 <div className="mt-5">
                   <GeneratedResultActions
                     text={prompt.text}

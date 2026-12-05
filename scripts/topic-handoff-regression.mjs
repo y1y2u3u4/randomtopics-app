@@ -30,6 +30,11 @@ for (const from of ["//evil.example", "https://evil.example", "/a?b=1", "/A", "/
   assert.equal(parseHandoff(timerPack(from), now).from, undefined, String(from));
 assert.equal(handoffReturnPath({ source: "timer", from: "//evil.example" }), "/speech");
 assert.equal(handoffReturnPath({ source: "debate" }), "/debate");
+assert.equal(handoffReturnPath({ source: "present" }), "/presentation-topic-generator");
+const presentTopic = { id: "purpose-presentation-topic-generator-1", text: "Why sleep is a learning tool", category: "science", modes: ["speech"], depth: "light", talkingPoints: ["Use a three-slide structure."] };
+assert.deepEqual(parseHandoff(JSON.stringify({ source: "present", topic: presentTopic, at: now }), now).topic, presentTopic);
+assert.deepEqual(derive("/speech", "timer_first_start", { content_source: "handoff_present" }), ["handoff_present_timer_first_start"]);
+assert.deepEqual(derive("/speech", "timer_complete", { content_source: "handoff_present" }), ["handoff_present_timer_complete"]);
 assert.deepEqual(derive("/speech", "timer_complete", { content_source: "handoff_qotd" }), ["handoff_qotd_timer_complete"]);
 assert.ok(coreUsageRows([["current7", "2026-09-22", "2026-09-28", "/spin-the-wheel", "qa_post_spin_copy", 1, 1]], "current7", "2026-09-22", "2026-09-28").every(row => row[5] === 0));
 console.log("PASS: exact topic payload, malformed/expired handoff rejection, clean draft export, unseen wheel cycle, source-specific success/error, restored-result exclusion, QA event limits and reporting separation.");
