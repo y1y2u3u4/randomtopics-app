@@ -9,8 +9,10 @@ import { generatorSocial } from "@/lib/generatorSocial";
 const PATH = "/random-word-generator";
 // Old title (rollback, 2026-11-06): "Random Word Generator — Nouns, Verbs & Adjectives by Difficulty"
 // Old title (rollback, 2026-11-30, 71 chars): `Random Word Generator: Words at Random, ${WORDS.en.length}+ Nouns, Verbs & Adjectives`
-const TITLE = `Random Word Generator: ${WORDS.en.length}+ Free Words (Nouns, Verbs)`;
-const DESCRIPTION = `Generate 1–50 random words instantly from ${WORDS.en.length}+ English words. Filter by noun, verb, adjective, letter, length or drawable words. Free, no signup.`;
+// Old title (rollback, 2026-12-05, 54 chars): `Random Word Generator: ${WORDS.en.length}+ Free Words (Nouns, Verbs)`
+// Old desc  (rollback, 2026-12-05, 153 chars): `Generate 1–50 random words instantly from ${WORDS.en.length}+ English words. Filter by noun, verb, adjective, letter, length or drawable words. Free, no signup.`
+const TITLE = `Random Word Generator — Free 1–50 Words (${WORDS.en.length}+ & Filters)`;
+const DESCRIPTION = `Get 1–50 random words in 1 click from ${WORDS.en.length}+ real words. Filter by noun, verb, adjective, letter or Pictionary—no repeats, 1-tap copy, free & no signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-word-generator", title: TITLE, description: DESCRIPTION, alt: "Random Word Generator — dictionary with word cards" });
 

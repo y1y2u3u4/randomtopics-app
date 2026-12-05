@@ -53,9 +53,9 @@ test('page metadata and canonical', () => {
   assert.match(p, /canonical: PATH/);
   assert.match(p, /openGraph:/);
 });
-test('PR #284 guardrail: random-word-generator title/meta untouched, only an inlink added', () => {
+test('PR #284 guardrail: random-word-generator keeps Wave-6 CTR title and fake-word inlink', () => {
   const p = read('src/app/random-word-generator/page.tsx');
-  assert.match(p, /const TITLE = `Random Word Generator: \$\{WORDS\.en\.length\}\+ Free Words \(Nouns, Verbs\)`;/);
+  assert.match(p, /const TITLE = `Random Word Generator — Free 1–50 Words \(\$\{WORDS\.en\.length\}\+ & Filters\)`;/);
   assert.match(p, /href: "\/fake-word-generator"/);
 });
 console.log(`${checks} checks passed`);
