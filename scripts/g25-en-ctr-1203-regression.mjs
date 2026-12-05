@@ -42,9 +42,9 @@ const pages = [
     path: "/random-name-generator",
     title: nameTitle,
     description: nameDesc,
-    expectedTitle: "Random Name Generator: Country, Gender & Surnames (Free)",
+    expectedTitle: "Random Name Generator — Free First & Last Names by Country",
     expectedDesc:
-      "Free random name generator: 1–20 realistic first & last names from 24 countries. Filter by gender, origin & surname meanings. Instant, no signup.",
+      "Generate 1–20 realistic first & last names in 1 click (24 countries). Filter by gender, origin or last name only + surname meanings. Free, no signup.",
     sitemapToken: "random-name-generator",
   },
   {

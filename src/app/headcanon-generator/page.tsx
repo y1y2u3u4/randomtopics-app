@@ -8,9 +8,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/headcanon-generator";
-const TITLE = `Headcanon Generator — ${HEADCANONS.length} Headcanons for Any Character`;
+// Old title (rollback, 2026-12-05, 54 chars): `Headcanon Generator — ${HEADCANONS.length} Headcanons for Any Character`
 // Old description (rollback, 2026-12-01, 193 chars): `Free headcanon generator with ${HEADCANONS.length} original headcanons for any character. Type a name or leave it blank. Wholesome, funny, angsty-lite, habits, found family and modern AU. Copy or reroll.`
-const DESCRIPTION = `Free headcanon generator with ${HEADCANONS.length} original character headcanons for OCs, ships & fandoms. Type any name across 6 moods — copy or reroll. No signup.`;
+// Old description (rollback, 2026-12-05, 147 chars): `Free headcanon generator with ${HEADCANONS.length} original character headcanons for OCs, ships & fandoms. Type any name across 6 moods — copy or reroll. No signup.`
+const TITLE = `Character Headcanon Generator — ${HEADCANONS.length} Free Ideas (Any Name)`;
+const DESCRIPTION = `Type any name to roll ${HEADCANONS.length} original character headcanons across 6 moods—wholesome, funny, angsty & more for OCs, ships & fandoms. Free, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "headcanon-generator", title: TITLE, description: DESCRIPTION, alt: "Headcanon Generator — headcanons for any character" });
 

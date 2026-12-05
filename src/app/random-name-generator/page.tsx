@@ -6,8 +6,10 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-name-generator";
-const TITLE = "Random Name Generator: Country, Gender & Surnames (Free)";
-const DESCRIPTION = "Free random name generator: 1–20 realistic first & last names from 24 countries. Filter by gender, origin & surname meanings. Instant, no signup.";
+// Old title (rollback, 2026-12-05, 56 chars): "Random Name Generator: Country, Gender & Surnames (Free)"
+// Old desc  (rollback, 2026-12-05, 146 chars): "Free random name generator: 1–20 realistic first & last names from 24 countries. Filter by gender, origin & surname meanings. Instant, no signup."
+const TITLE = "Random Name Generator — Free First & Last Names by Country";
+const DESCRIPTION = "Generate 1–20 realistic first & last names in 1 click (24 countries). Filter by gender, origin or last name only + surname meanings. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Name Generator — name cards from many countries" });
 
