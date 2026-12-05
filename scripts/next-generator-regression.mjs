@@ -12,6 +12,10 @@ const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 const expected = [
   "/conversation",
   "/debate",
+  "/es/topics/most-likely-to-questions",
+  "/last-name-generator",
+  "/question-of-the-day",
+  "/random-country-generator",
   "/random-marvel-character-generator",
   "/random-superpower-generator",
   "/random-theme-generator",
@@ -29,7 +33,12 @@ for (const [path, cards] of Object.entries(NEXT_GENERATORS)) {
     assert.notEqual(c.href, path, `${path}: links to itself`);
     assert.ok(existsSync(resolve(root, "src/app", c.href.slice(1), "page.tsx")), `${path}: ${c.href} is not a real route`);
   }
-  const page = read(`src/app${path}/page.tsx`);
+  const pagePath = existsSync(resolve(root, `src/app${path}/page.tsx`))
+    ? `src/app${path}/page.tsx`
+    : path.startsWith("/es/topics/")
+      ? "src/app/es/topics/[slug]/page.tsx"
+      : `src/app${path}/page.tsx`;
+  const page = read(pagePath);
   const mounted = page.includes(`<NextGenerator path="${path}" />`) || page.includes("<GeneratorPageShell");
   assert.ok(mounted, `${path}: row not mounted`);
 }
