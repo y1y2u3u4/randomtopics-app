@@ -90,3 +90,14 @@ for (const name of ['idioms_practice_mode_open','idioms_practice_draw','idioms_p
 }
 umami.length=0;track('idioms_practice_other',{});assert.equal(umami.length,0);
 console.log('PASS: idioms_practice_* events reach Umami');
+
+// 2026-12-05: /bracket-maker "12-Team CFP Seeded Bracket" preset events reach Umami without leaking team names.
+for (const name of ['cfp_bracket_select','cfp_bracket_complete','cfp_bracket_share_open','cfp_bracket_copy']) {
+  umami.length=0;track(name,{tool_type:'bracket_maker',entry_point:'mode_tab',share_method:'link',board_key:'2026-12-05/randomtopics/college-football-playoff-seeded-bracket',locale:'en',team_name:'Secret Team'});
+  assert.equal(umami.length,1,name);assert.equal(umami[0][0],name);
+  assert.equal(umami[0][1].tool_type,'bracket_maker');
+  assert.equal(umami[0][1].board_key,'2026-12-05/randomtopics/college-football-playoff-seeded-bracket');
+  assert.equal(umami[0][1].team_name,undefined,'no free text to Umami');
+}
+umami.length=0;track('cfp_bracket_other',{});assert.equal(umami.length,0);
+console.log('PASS: cfp_bracket_* events reach Umami');

@@ -56,7 +56,7 @@ export default function BracketMakerPage() {
       heading={["Bracket", "Maker"]}
       intro="Make a tournament bracket for 2 to 64 teams, players or options. Random seeding, automatic byes, click to advance winners, then print or share it. Free, no sign-up."
       description={DESCRIPTION}
-      updated="2026-12-04"
+      updated="2026-12-05"
       faq={FAQ}
       inShort={
         <>
@@ -93,6 +93,14 @@ export default function BracketMakerPage() {
             Even lists are paired into random Home vs Away ties by draw order (for example, 6 teams make 3 ties with no bye). Odd lists pair all but
             one team and list 1 standalone Bye (for example, 7 teams make 3 ties plus 1 Bye). Copy the round as text or share the link to reopen the
             exact same pairings. This is a generic single-round draw and does not apply league-specific pots, seeding tiers, or home-ground exceptions.
+          </p>
+          <SectionTitle>12-Team CFP Seeded Bracket preset</SectionTitle>
+          <p>
+            Want the official 12-team College Football Playoff format? Select <strong>12-Team CFP Seeded Bracket</strong> above and type your teams
+            in seed order (Seed 1 through Seed 12). Seeds 1–4 receive First-Round Byes while the First Round plays 5 vs 12, 6 vs 11, 7 vs 10 and 8 vs 9.
+            Advancement stays fixed with no reseeding: Quarterfinals pair Seed 1 vs winner(8/9), Seed 4 vs winner(5/12), Seed 2 vs winner(7/10) and
+            Seed 3 vs winner(6/11), feeding the 1/4 side into Semifinal 1 and the 2/3 side into Semifinal 2 across all 11 games. Changing any earlier
+            game automatically clears affected downstream picks, and your custom teams and picks travel in the share link and print view.
           </p>
           <SectionTitle>Bracket sizes</SectionTitle>
           <p>

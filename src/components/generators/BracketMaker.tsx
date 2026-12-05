@@ -8,17 +8,33 @@ import {
   bracketSizeFor,
   buildCupDraw,
   buildSlots,
+  CFP_BRACKET_BOARD_KEY,
+  CFP_TEAM_COUNT,
+  CFP_TOTAL_GAMES,
+  cfpTeamLabel,
+  chooseCfpWinner,
+  countCustomCfpNames,
   CUP_DRAW_BOARD_KEY,
+  defaultCfpSeedLabel,
+  deserializeCfpBracket,
   deserializeCupDraw,
+  emptyCfpNames,
+  emptyCfpPicks,
+  formatCfpBracketText,
   formatCupDrawText,
   resolveBracket,
+  resolveCfpBracket,
   roundCount,
   roundName,
+  serializeCfpBracket,
   serializeCupDraw,
+  type CfpGameId,
+  type CfpMatch,
+  type CfpPicks,
   type CupDrawResult,
 } from "@/lib/bracket";
 
-type MakerMode = "bracket" | "cup-draw";
+type MakerMode = "bracket" | "cup-draw" | "cfp-12";
 interface Shared { t: string; n: string[]; s: number[]; p: number[][] }
 
 const SAMPLES: Record<string, { title: string; names: string[] }> = {
@@ -43,6 +59,9 @@ export default function BracketMaker() {
   const [picks, setPicks] = useState<number[][]>([]);
   const [cupNames, setCupNames] = useState<string[]>([]);
   const [cupDraw, setCupDraw] = useState<CupDrawResult | null>(null);
+  const [cfpTitle, setCfpTitle] = useState("");
+  const [cfpNames, setCfpNames] = useState<string[]>(() => emptyCfpNames());
+  const [cfpPicks, setCfpPicks] = useState<CfpPicks>(() => emptyCfpPicks());
   const [flash, setFlash] = useState("");
 
   const typed = useMemo(() => parseNames(text).slice(0, 64), [text]);
@@ -56,6 +75,24 @@ export default function BracketMaker() {
       if (!raw) return;
       try {
         const parsed = JSON.parse(raw) as unknown;
+        const restoredCfp = deserializeCfpBracket(parsed);
+        if (restoredCfp) {
+          setMode("cfp-12");
+          setCfpTitle(restoredCfp.title);
+          setCfpNames(restoredCfp.names);
+          setCfpPicks(restoredCfp.picks);
+          const restoredResolved = resolveCfpBracket(restoredCfp.picks);
+          track("cfp_bracket_share_open", {
+            tool_type: "bracket_maker",
+            mode: "cfp_12",
+            board_key: CFP_BRACKET_BOARD_KEY,
+            picked_games: restoredResolved.pickedCount,
+            is_complete: restoredResolved.isComplete,
+            custom_team_count: countCustomCfpNames(restoredCfp.names),
+            locale: "en",
+          });
+          return;
+        }
         const restoredCup = deserializeCupDraw(parsed);
         if (restoredCup) {
           setMode("cup-draw");
@@ -88,6 +125,7 @@ export default function BracketMaker() {
   const rounds = useMemo(() => (slots.length ? resolveBracket(slots, picks) : []), [slots, picks]);
   const total = slots.length ? roundCount(slots.length) : 0;
   const champion = rounds.length ? rounds[rounds.length - 1][0].winner : -1;
+  const cfpResolved = useMemo(() => resolveCfpBracket(cfpPicks), [cfpPicks]);
 
   const share = useCallback((n: string[], s: number[], p: number[][], t: string) => {
     const encoded = toBase64Url(JSON.stringify({ t, n, s, p } satisfies Shared));
@@ -100,6 +138,100 @@ export default function BracketMaker() {
     const qs = encoded.length < 6000 ? `?d=${encoded}` : "";
     window.history.replaceState(null, "", `${window.location.pathname}${qs}${window.location.hash}`);
   }, []);
+
+  const shareCfp = useCallback((n: string[], p: CfpPicks, t: string): string => {
+    const encoded = toBase64Url(JSON.stringify(serializeCfpBracket(t, n, p)));
+    const qs = encoded.length < 6000 ? `?d=${encoded}` : "";
+    const nextPath = `${window.location.pathname}${qs}${window.location.hash}`;
+    window.history.replaceState(null, "", nextPath);
+    return `${window.location.origin}${nextPath}`;
+  }, []);
+
+  const selectMode = (nextMode: MakerMode) => {
+    if (nextMode === mode) return;
+    setMode(nextMode);
+    if (nextMode === "cfp-12") {
+      shareCfp(cfpNames, cfpPicks, cfpTitle);
+      track("cfp_bracket_select", {
+        tool_type: "bracket_maker",
+        mode: "cfp_12",
+        entry_point: "mode_tab",
+        board_key: CFP_BRACKET_BOARD_KEY,
+        locale: "en",
+      });
+    } else if (nextMode === "bracket") {
+      if (slots.length) share(names, slots, picks, title);
+      else window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+    } else if (nextMode === "cup-draw") {
+      if (cupDraw) shareCup(cupNames, cupDraw, title);
+      else window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+    }
+  };
+
+  const updateCfpTitle = (nextTitle: string) => {
+    setCfpTitle(nextTitle);
+    shareCfp(cfpNames, cfpPicks, nextTitle);
+  };
+
+  const updateCfpName = (index: number, value: string) => {
+    const nextNames = cfpNames.slice();
+    nextNames[index] = value.slice(0, 60);
+    setCfpNames(nextNames);
+    shareCfp(nextNames, cfpPicks, cfpTitle);
+  };
+
+  const pasteCfpNames = (startIndex: number, raw: string) => {
+    const lines = raw
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, "").trim())
+      .filter(Boolean);
+    if (lines.length < 2) return false;
+    const nextNames = cfpNames.slice();
+    for (let i = 0; i < lines.length && startIndex + i < CFP_TEAM_COUNT; i += 1) {
+      nextNames[startIndex + i] = lines[i].slice(0, 60);
+    }
+    setCfpNames(nextNames);
+    shareCfp(nextNames, cfpPicks, cfpTitle);
+    return true;
+  };
+
+  const chooseCfp = (gameId: CfpGameId, winnerSeed: number) => {
+    const nextPicks = chooseCfpWinner(cfpPicks, gameId, winnerSeed);
+    if (nextPicks === cfpPicks) return;
+    const nextResolved = resolveCfpBracket(nextPicks);
+    setCfpPicks(nextPicks);
+    shareCfp(cfpNames, nextPicks, cfpTitle);
+    if (!cfpResolved.isComplete && nextResolved.isComplete && nextResolved.champion !== null) {
+      track("cfp_bracket_complete", {
+        tool_type: "bracket_maker",
+        mode: "cfp_12",
+        board_key: CFP_BRACKET_BOARD_KEY,
+        picked_games: CFP_TOTAL_GAMES,
+        champion_seed: nextResolved.champion,
+        custom_team_count: countCustomCfpNames(cfpNames),
+        locale: "en",
+      });
+    }
+  };
+
+  const resetCfpPicks = () => {
+    const cleared = emptyCfpPicks();
+    setCfpPicks(cleared);
+    shareCfp(cfpNames, cleared, cfpTitle);
+    track("cfp_bracket_select", {
+      tool_type: "bracket_maker",
+      mode: "cfp_12",
+      entry_point: "reset_picks",
+      board_key: CFP_BRACKET_BOARD_KEY,
+      locale: "en",
+    });
+  };
+
+  const clearCfpNames = () => {
+    const cleared = emptyCfpNames();
+    setCfpNames(cleared);
+    shareCfp(cleared, cfpPicks, cfpTitle);
+  };
 
   const build = (list = typed, t = title, shuffleIt = randomSeed) => {
     if (list.length < 2) return;
@@ -185,16 +317,68 @@ export default function BracketMaker() {
   const cupMatchCount = Math.floor(typed.length / 2);
   const cupHasBye = typed.length >= 2 && typed.length % 2 === 1;
   const cupAsText = () => (cupDraw ? formatCupDrawText(title, cupNames, cupDraw) : "");
+  const cfpAsText = () => formatCfpBracketText(cfpTitle, cfpNames, cfpPicks);
+  const cfpCustomCount = countCustomCfpNames(cfpNames);
+
+  const renderCfpMatch = (match: CfpMatch) => {
+    const slotsPair: [number | null, number | null] = [match.a, match.b];
+    return (
+      <div
+        key={match.id}
+        data-testid={`cfp-game-${match.id}`}
+        className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] overflow-hidden print:border-neutral-400 print:bg-white print:break-inside-avoid"
+      >
+        {slotsPair.map((seed, side) => {
+          const playable = seed !== null && match.a !== null && match.b !== null;
+          const won = seed !== null && match.winner === seed;
+          const lost = seed !== null && match.winner !== null && match.winner !== seed;
+          const teamText = seed !== null ? cfpTeamLabel(cfpNames, seed) : null;
+          const placeholder = side === 0 ? match.aPlaceholder : match.bPlaceholder;
+          return (
+            <button
+              key={side}
+              type="button"
+              disabled={!playable}
+              aria-pressed={won}
+              data-testid={`cfp-slot-${match.id}-${side}`}
+              onClick={() => { if (seed !== null) chooseCfp(match.id, seed); }}
+              className={`flex items-center gap-2 w-full text-left px-3 py-2 text-sm print:px-2 print:py-1.5 print:text-xs ${side === 0 ? "border-b border-white/10 print:border-neutral-300" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold bg-[var(--neon-cyan)]/10 print:bg-neutral-100 print:text-black print:font-bold" : lost ? "text-[var(--text-muted)] line-through print:text-neutral-500" : "text-[var(--text-primary)] print:text-black"} ${playable ? "hover:bg-white/5 cursor-pointer" : "cursor-default"}`}
+              title={seed !== null ? `#${seed} ${teamText}` : placeholder}
+            >
+              {seed !== null ? (
+                <>
+                  <span className={`font-mono text-[11px] px-1.5 py-0.5 rounded shrink-0 ${won ? "bg-[var(--neon-cyan)]/20 text-[var(--neon-cyan)] print:bg-neutral-200 print:text-black" : "bg-white/10 text-[var(--text-secondary)] print:bg-neutral-100 print:text-neutral-700"}`}>
+                    #{seed}
+                  </span>
+                  <span className="truncate flex-1">{teamText}</span>
+                  {side === 0 && match.aIsBye && (
+                    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--neon-yellow)]/15 text-[var(--neon-yellow)] font-semibold shrink-0 print:bg-neutral-100 print:text-neutral-800 print:border print:border-neutral-400">
+                      Bye
+                    </span>
+                  )}
+                  {won && <span className="text-xs shrink-0" aria-hidden="true">✓</span>}
+                </>
+              ) : (
+                <span className="text-xs text-[var(--text-muted)] italic truncate print:text-neutral-500">
+                  {placeholder ?? "TBD"}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    );
+  };
 
   return (
     <section id="tool" className="max-w-6xl mx-auto px-4 sm:px-6 scroll-mt-20">
-      <div className="glass-card p-5 sm:p-8">
+      <div className="glass-card p-5 sm:p-8 print:border-0 print:bg-white print:p-0 print:shadow-none">
         <div className="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-white/10 print:hidden" role="tablist" aria-label="Bracket Maker mode">
           <button
             type="button"
             role="tab"
             aria-selected={mode === "bracket"}
-            onClick={() => setMode("bracket")}
+            onClick={() => selectMode("bracket")}
             className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${mode === "bracket" ? "bg-[var(--neon-cyan)] text-black border-[var(--neon-cyan)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}
           >
             Tournament Bracket
@@ -203,80 +387,273 @@ export default function BracketMaker() {
             type="button"
             role="tab"
             aria-selected={mode === "cup-draw"}
-            onClick={() => setMode("cup-draw")}
+            onClick={() => selectMode("cup-draw")}
             className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${mode === "cup-draw" ? "bg-[var(--neon-cyan)] text-black border-[var(--neon-cyan)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}
           >
             Single-Round Cup Draw
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "cfp-12"}
+            onClick={() => selectMode("cfp-12")}
+            className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${mode === "cfp-12" ? "bg-[var(--neon-cyan)] text-black border-[var(--neon-cyan)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}
+          >
+            12-Team CFP Seeded Bracket
+          </button>
           <span className="text-xs text-[var(--text-muted)] w-full sm:w-auto sm:ml-auto">
             {mode === "cup-draw"
               ? "Draw this round only: random Home vs Away pairs + 1 Bye if odd."
-              : "Full single-elimination tree with automatic byes and clickable winners."}
+              : mode === "cfp-12"
+                ? "Official 12-team CFP format: Seeds 1–4 get byes, 11 games, fixed bracket (no reseeding)."
+                : "Full single-elimination tree with automatic byes and clickable winners."}
           </span>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr] print:block">
           <div className="print:hidden">
-            {mode === "bracket" ? (
-              <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample brackets">
-                <button type="button" className={chip} onClick={() => loadSample("snacks")}>🍿 Best snack</button>
-                <button type="button" className={chip} onClick={() => loadSample("movies")}>🎬 Best movie</button>
-                <button type="button" className={chip} onClick={() => loadSample("players")}>🏓 10 players</button>
+            {mode === "cfp-12" ? (
+              <div>
+                <label htmlFor="cfp-bracket-title" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+                  CFP bracket title
+                </label>
+                <input
+                  id="cfp-bracket-title"
+                  value={cfpTitle}
+                  maxLength={80}
+                  onChange={(e) => updateCfpTitle(e.target.value)}
+                  placeholder="e.g. 12-Team CFP Bracket"
+                  className="mt-2 mb-4 w-full rounded-xl bg-[var(--bg-secondary)] border border-white/10 p-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
+                />
+                <div className="flex items-baseline justify-between gap-2 mb-2">
+                  <p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+                    Teams by seed (1–12)
+                  </p>
+                  <span className="text-[11px] text-[var(--text-muted)]">Seeds 1–4: Bye</span>
+                </div>
+                <div className="space-y-2" data-testid="cfp-seed-inputs">
+                  {Array.from({ length: CFP_TEAM_COUNT }, (_, idx) => {
+                    const seed = idx + 1;
+                    return (
+                      <div key={seed} className="flex items-center gap-2">
+                        <label
+                          htmlFor={`cfp-seed-${seed}`}
+                          className="w-7 text-right font-mono text-xs text-[var(--text-muted)] shrink-0"
+                        >
+                          #{seed}
+                        </label>
+                        <input
+                          id={`cfp-seed-${seed}`}
+                          value={cfpNames[idx]}
+                          maxLength={60}
+                          aria-label={defaultCfpSeedLabel(seed)}
+                          placeholder={defaultCfpSeedLabel(seed)}
+                          onChange={(e) => updateCfpName(idx, e.target.value)}
+                          onPaste={(e) => {
+                            const raw = e.clipboardData.getData("text");
+                            if (raw.includes("\n") && pasteCfpNames(idx, raw)) {
+                              e.preventDefault();
+                            }
+                          }}
+                          className="min-w-0 flex-1 rounded-xl bg-[var(--bg-secondary)] border border-white/10 px-3 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
+                        />
+                        {seed <= 4 && (
+                          <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--neon-yellow)]/15 text-[var(--neon-yellow)] font-semibold shrink-0">
+                            Bye
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mt-2.5">
+                  Enter teams in seed order (or paste 12 lines into Seed 1). Blank slots show Seed 1–12.
+                </p>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <button
+                    type="button"
+                    onClick={resetCfpPicks}
+                    disabled={cfpResolved.pickedCount === 0}
+                    className="flex-1 rounded-xl px-4 py-2.5 text-sm font-medium border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 disabled:opacity-40 transition-colors"
+                  >
+                    Reset picks
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearCfpNames}
+                    disabled={cfpCustomCount === 0}
+                    className="flex-1 rounded-xl px-4 py-2.5 text-sm font-medium border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 disabled:opacity-40 transition-colors"
+                  >
+                    Clear names
+                  </button>
+                </div>
               </div>
             ) : (
-              <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample cup draws">
-                <button type="button" className={chip} onClick={() => loadCupSample("six")}>⚽ 6 teams</button>
-                <button type="button" className={chip} onClick={() => loadCupSample("seven")}>🏆 7 teams (1 bye)</button>
-                <button type="button" className={chip} onClick={() => loadCupSample("ten")}>🏓 10 players</button>
-              </div>
+              <>
+                {mode === "bracket" ? (
+                  <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample brackets">
+                    <button type="button" className={chip} onClick={() => loadSample("snacks")}>🍿 Best snack</button>
+                    <button type="button" className={chip} onClick={() => loadSample("movies")}>🎬 Best movie</button>
+                    <button type="button" className={chip} onClick={() => loadSample("players")}>🏓 10 players</button>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample cup draws">
+                    <button type="button" className={chip} onClick={() => loadCupSample("six")}>⚽ 6 teams</button>
+                    <button type="button" className={chip} onClick={() => loadCupSample("seven")}>🏆 7 teams (1 bye)</button>
+                    <button type="button" className={chip} onClick={() => loadCupSample("ten")}>🏓 10 players</button>
+                  </div>
+                )}
+                <label htmlFor="bracket-title" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+                  {mode === "cup-draw" ? "Cup round title" : "Bracket title"}
+                </label>
+                <input
+                  id="bracket-title"
+                  value={title}
+                  maxLength={80}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder={mode === "cup-draw" ? "e.g. Saturday Cup Round 1" : "e.g. Office Ping Pong Cup"}
+                  className="mt-2 mb-4 w-full rounded-xl bg-[var(--bg-secondary)] border border-white/10 p-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
+                />
+                <label htmlFor="bracket-names" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">Teams, players or options — one per line</label>
+                <textarea
+                  id="bracket-names"
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder={"Lions\nTigers\nBears\nWolves\nEagles\nSharks"}
+                  rows={9}
+                  className="mt-2 w-full rounded-xl bg-[var(--bg-secondary)] border border-white/10 p-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
+                />
+                <p className="text-xs text-[var(--text-muted)] mt-1">
+                  {typed.length} entr{typed.length === 1 ? "y" : "ies"}
+                  {mode === "bracket" && typed.length >= 2 && <> · {size}-slot bracket{byes > 0 && <>, {byes} bye{byes === 1 ? "" : "s"}</>}</>}
+                  {mode === "cup-draw" && typed.length >= 2 && (
+                    <> · {cupMatchCount} match{cupMatchCount === 1 ? "" : "es"}{cupHasBye ? ", 1 bye" : ", no bye"}</>
+                  )}
+                  {typed.length >= 64 && <> · max 64</>}
+                </p>
+                <label className="flex items-center gap-2 mt-3 text-sm text-[var(--text-secondary)]">
+                  <input type="checkbox" checked={randomSeed} onChange={(e) => setRandomSeed(e.target.checked)} />
+                  {mode === "cup-draw" ? "Random draw order (off = keep my order)" : "Random seeding (off = keep my order)"}
+                </label>
+                <button
+                  type="button"
+                  onClick={() => (mode === "cup-draw" ? drawCupRound() : build())}
+                  disabled={typed.length < 2}
+                  className="mt-4 w-full rounded-xl px-5 py-3 font-semibold text-black bg-[var(--neon-cyan)] disabled:opacity-40"
+                >
+                  {mode === "cup-draw"
+                    ? cupDraw ? "Redraw this round" : "Draw this round"
+                    : slots.length ? "Make a new bracket" : "Make bracket"}
+                </button>
+                {typed.length < 2 && <p className="text-xs text-[var(--text-muted)] mt-2">Add at least two entries, or tap a sample above.</p>}
+              </>
             )}
-            <label htmlFor="bracket-title" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
-              {mode === "cup-draw" ? "Cup round title" : "Bracket title"}
-            </label>
-            <input
-              id="bracket-title"
-              value={title}
-              maxLength={80}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={mode === "cup-draw" ? "e.g. Saturday Cup Round 1" : "e.g. Office Ping Pong Cup"}
-              className="mt-2 mb-4 w-full rounded-xl bg-[var(--bg-secondary)] border border-white/10 p-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
-            />
-            <label htmlFor="bracket-names" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">Teams, players or options — one per line</label>
-            <textarea
-              id="bracket-names"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={"Lions\nTigers\nBears\nWolves\nEagles\nSharks"}
-              rows={9}
-              className="mt-2 w-full rounded-xl bg-[var(--bg-secondary)] border border-white/10 p-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--neon-cyan)]/60"
-            />
-            <p className="text-xs text-[var(--text-muted)] mt-1">
-              {typed.length} entr{typed.length === 1 ? "y" : "ies"}
-              {mode === "bracket" && typed.length >= 2 && <> · {size}-slot bracket{byes > 0 && <>, {byes} bye{byes === 1 ? "" : "s"}</>}</>}
-              {mode === "cup-draw" && typed.length >= 2 && (
-                <> · {cupMatchCount} match{cupMatchCount === 1 ? "" : "es"}{cupHasBye ? ", 1 bye" : ", no bye"}</>
-              )}
-              {typed.length >= 64 && <> · max 64</>}
-            </p>
-            <label className="flex items-center gap-2 mt-3 text-sm text-[var(--text-secondary)]">
-              <input type="checkbox" checked={randomSeed} onChange={(e) => setRandomSeed(e.target.checked)} />
-              {mode === "cup-draw" ? "Random draw order (off = keep my order)" : "Random seeding (off = keep my order)"}
-            </label>
-            <button
-              type="button"
-              onClick={() => (mode === "cup-draw" ? drawCupRound() : build())}
-              disabled={typed.length < 2}
-              className="mt-4 w-full rounded-xl px-5 py-3 font-semibold text-black bg-[var(--neon-cyan)] disabled:opacity-40"
-            >
-              {mode === "cup-draw"
-                ? cupDraw ? "Redraw this round" : "Draw this round"
-                : slots.length ? "Make a new bracket" : "Make bracket"}
-            </button>
-            {typed.length < 2 && <p className="text-xs text-[var(--text-muted)] mt-2">Add at least two entries, or tap a sample above.</p>}
           </div>
 
           <div id="bracket-board" className="min-w-0">
-            {mode === "cup-draw" ? (
+            {mode === "cfp-12" ? (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <h2 className="text-lg font-bold text-[var(--text-primary)] print:text-black">
+                      {cfpTitle.trim() || "12-Team CFP Seeded Bracket"}
+                    </h2>
+                    <span
+                      data-testid="cfp-progress"
+                      className={`text-xs px-2.5 py-0.5 rounded-full border ${cfpResolved.isComplete ? "border-[var(--neon-green)]/50 bg-[var(--neon-green)]/10 text-[var(--neon-green)] print:border-neutral-600 print:bg-neutral-100 print:text-black" : "border-white/10 text-[var(--text-muted)] print:border-neutral-400 print:text-neutral-700"}`}
+                    >
+                      {cfpResolved.pickedCount}/{CFP_TOTAL_GAMES} games{cfpResolved.isComplete ? " ✓" : ""}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2 print:hidden">
+                    <button
+                      type="button"
+                      className={ghost}
+                      onClick={async () => {
+                        if (await copyText(cfpAsText())) {
+                          flashFor("cfp-copy");
+                          track("cfp_bracket_copy", {
+                            tool_type: "bracket_maker",
+                            mode: "cfp_12",
+                            share_method: "text",
+                            board_key: CFP_BRACKET_BOARD_KEY,
+                            locale: "en",
+                          });
+                        }
+                      }}
+                    >
+                      {flash === "cfp-copy" ? "Copied ✓" : "Copy as text"}
+                    </button>
+                    <button
+                      type="button"
+                      className={ghost}
+                      onClick={async () => {
+                        const shareUrl = shareCfp(cfpNames, cfpPicks, cfpTitle);
+                        if (await copyText(shareUrl)) {
+                          flashFor("cfp-link");
+                          track("cfp_bracket_copy", {
+                            tool_type: "bracket_maker",
+                            mode: "cfp_12",
+                            share_method: "link",
+                            board_key: CFP_BRACKET_BOARD_KEY,
+                            locale: "en",
+                          });
+                        }
+                      }}
+                    >
+                      {flash === "cfp-link" ? "Link copied ✓" : "Copy share link"}
+                    </button>
+                    <button type="button" className={ghost} onClick={() => window.print()}>Print</button>
+                  </div>
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mb-3 print:text-neutral-700">
+                  Fixed 11-game CFP bracket (no reseeding): Seeds 1–4 get First-Round Byes and face fixed winners in the Quarterfinals.
+                </p>
+                {cfpResolved.champion !== null && (
+                  <p
+                    data-testid="cfp-champion"
+                    className="mb-3 rounded-xl border border-[var(--neon-yellow)]/40 bg-[rgba(255,230,0,0.06)] px-4 py-3 text-[var(--text-primary)] print:border-neutral-500 print:bg-neutral-100 print:text-black"
+                  >
+                    🏆 Champion: <strong>#{cfpResolved.champion} {cfpTeamLabel(cfpNames, cfpResolved.champion)}</strong>
+                  </p>
+                )}
+                <div className="overflow-x-auto pb-2 print:overflow-visible" data-testid="cfp-bracket-board">
+                  <div className="flex gap-4 min-w-max print:grid print:grid-cols-4 print:gap-2 print:min-w-0 print:w-full">
+                    <div className="flex flex-col w-48 print:w-auto">
+                      <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-0.5 print:text-black print:font-semibold">First Round</p>
+                      <p className="text-[11px] text-[var(--text-muted)] mb-2 print:text-neutral-600">4 games · Seeds 1–4 Bye</p>
+                      <div className="flex flex-col justify-around flex-1 gap-3">
+                        {cfpResolved.firstRound.map(renderCfpMatch)}
+                      </div>
+                    </div>
+                    <div className="flex flex-col w-52 print:w-auto">
+                      <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-0.5 print:text-black print:font-semibold">Quarterfinals</p>
+                      <p className="text-[11px] text-[var(--text-muted)] mb-2 print:text-neutral-600">4 games · Fixed matchups</p>
+                      <div className="flex flex-col justify-around flex-1 gap-3">
+                        {cfpResolved.quarterfinals.map(renderCfpMatch)}
+                      </div>
+                    </div>
+                    <div className="flex flex-col w-48 print:w-auto">
+                      <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-0.5 print:text-black print:font-semibold">Semifinals</p>
+                      <p className="text-[11px] text-[var(--text-muted)] mb-2 print:text-neutral-600">2 games · 1/4 vs 2/3</p>
+                      <div className="flex flex-col justify-around flex-1 gap-3">
+                        {cfpResolved.semifinals.map(renderCfpMatch)}
+                      </div>
+                    </div>
+                    <div className="flex flex-col w-48 print:w-auto">
+                      <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-0.5 print:text-black print:font-semibold">Championship</p>
+                      <p className="text-[11px] text-[var(--text-muted)] mb-2 print:text-neutral-600">1 game</p>
+                      <div className="flex flex-col justify-around flex-1 gap-3">
+                        {renderCfpMatch(cfpResolved.championship)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mt-2 print:hidden">
+                  Tap a team to advance it; tap again to undo. Changing any earlier game clears affected later picks automatically. Share link updates live.
+                </p>
+              </>
+            ) : mode === "cup-draw" ? (
               !cupDraw ? (
                 <div className="h-full min-h-[240px] rounded-2xl border border-dashed border-white/10 flex items-center justify-center text-center p-6 text-sm text-[var(--text-muted)]">
                   Your single-round cup draw appears here. Teams are paired into Home vs Away ties for one round, with a standalone Bye if the count is odd.
