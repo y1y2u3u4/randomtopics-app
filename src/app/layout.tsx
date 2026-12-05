@@ -138,6 +138,13 @@ export default function RootLayout({
             }
           `}
         </Script>
+        <script
+          type="text/javascript"
+          async
+          data-noptimize="1"
+          data-cfasync="false"
+          src="//scripts.mediavine.com/tags/51520d4c-eae4-4841-abd8-a6bdbba1f11d.js"
+        />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
         <AdDocumentBoundary enabled={adsEnabled}>
