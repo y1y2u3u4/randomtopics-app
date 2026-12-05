@@ -50,5 +50,5 @@ check(adPaths.every(path=>ads.adPersonalizationAllowed(path)||/college-students/
 check(ads.ADSENSE_RESULT_PATHS.length>0&&new Set(ads.ADSENSE_RESULT_PATHS).size===ads.ADSENSE_RESULT_PATHS.length,'Distinct result-unit paths');
 for(const path of ads.ADSENSE_RESULT_PATHS){check(adPaths.includes(path),'Result unit only on an Auto ads path: '+path);check(!ads.ADSENSE_PUBLIC_PATHS.includes(path),'Result list adds new pages only: '+path);check(ads.adPersonalizationAllowed(path),'Result unit never on child/classroom page: '+path);check(ads.adInlinePageAllowed(path),'Manual unit allowed on result path: '+path)}
 for(const path of ['/charades/kids','/random-food-generator/x','/topics/writing-prompts-for-kids','/speech'])check(!ads.ADSENSE_RESULT_PATHS.includes(path)&&(path!=='/speech'||!ads.adInlinePageAllowed(path)),'Result list stays exact: '+path);
-check(readFileSync('public/ads.txt','utf8').trim()==='google.com, pub-1513206179290827, DIRECT, f08c47fec0942fa0','Authorized publisher unchanged');
+check(readFileSync('public/ads.txt','utf8').trim()==='google.com, pub-1513206179290827, DIRECT, f08c47fec0942fa0\ngoogle.com, pub-1601477034266482, RESELLER, f08c47fec0942fa0','Authorized publishers unchanged');
 console.log(`PASS: ${checks} advertising configuration, privacy and route assertions (no network).`);
