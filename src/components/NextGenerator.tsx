@@ -17,9 +17,10 @@ export default function NextGenerator({ path }: { path: string }) {
   }, []);
   const cards = NEXT_GENERATORS[path];
   if (!shown || !cards) return null;
+  const heading = path.startsWith("/es/") ? "Prueba otro generador" : "Play another generator";
   return (
-    <nav aria-label="Play another generator" data-next-generator className="max-w-3xl mx-auto px-4 sm:px-6 pt-3 print:hidden">
-      <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Play another generator</p>
+    <nav aria-label={heading} data-next-generator className="max-w-3xl mx-auto px-4 sm:px-6 pt-3 print:hidden">
+      <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">{heading}</p>
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {cards.map((c, i) => (
           <a key={c.href} href={c.href}

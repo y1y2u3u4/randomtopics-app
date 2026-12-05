@@ -20,6 +20,7 @@ import ArticleGeneratorEntry from "@/components/ArticleGeneratorEntry";
 import { ES_CONTROVERSIAL_SUPPORT } from "@/data/controversialDiscussion.es";
 import PartyCategoryEntry from "@/components/PartyCategoryEntry";
 import SpanishPartyRound from "@/components/SpanishPartyRound";
+import NextGenerator from "@/components/NextGenerator";
 import SubEntry from "@/components/subs/SubEntry";
 import TryNext from "@/components/TryNext";
 import EsExtraBlocks from "@/components/EsExtraBlocks";
@@ -225,6 +226,7 @@ export default async function ArticlePageEs({ params }: ArticlePageProps) {
             <SpanishPartyRound
               groups={article.sections.map((section) => ({ label: section.heading, items: section.items }))}
             />
+            <NextGenerator path="/es/topics/most-likely-to-questions" />
             <SubEntry product="couples" locale="es" href="/es/pregunta-diaria-pareja" text="¿Jugando en pareja? Recibid una pregunta al día para los dos: cada uno responde y las respuestas se revelan a la vez." cta="Probar la pregunta diaria" />
           </section>
         )}

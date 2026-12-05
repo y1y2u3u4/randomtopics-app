@@ -18,6 +18,7 @@ import QotdReturnPanel from "@/components/QotdReturnPanel";
 import { QOTD_OCCASIONS } from "@/data/qotdOccasions";
 import FactSheet from "@/components/FactSheet";
 import HostPassEntry from "@/components/host/HostPassEntry";
+import NextGenerator from "@/components/NextGenerator";
 
 // ISR: regenerate hourly so the server-rendered "today's question" (UTC) stays
 // current and crawlers always see a real question in the HTML, not a placeholder.
@@ -110,6 +111,7 @@ export default function QuestionOfTheDayPage() {
         </section>
 
         <QuestionOfTheDay initialIdx={initialIdx} initialDateLabel={initialDateLabel} />
+        <NextGenerator path="/question-of-the-day" />
         <HostPassEntry generator="question-of-the-day" />
         <p className="mt-6 px-4 text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed text-center">
           {`A question of the day is one short prompt everyone answers on the same day: a classroom bell-ringer, a stand-up icebreaker, or a family dinner starter. Pick one of ${QOTD_CATEGORIES.length} categories (classroom, work, kids, deep, or funny); everyone on the same category and local date gets the same question, and a new one appears at midnight in your time zone.`}
