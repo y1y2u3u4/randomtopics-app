@@ -9,9 +9,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-albums";
 // Old title (rollback, 2026-12-02): "My 9 Albums Template (My9Albums) — Make Your 3×3 Album Grid Free"
-const TITLE = "My 9 Albums: Top 9 Albums Grid Maker (Free 3×3 PNG Export)";
+// Old title (rollback, 2026-12-05, 58 chars): "My 9 Albums: Top 9 Albums Grid Maker (Free 3×3 PNG Export)"
+// Old desc  (rollback, 2026-12-05, 149 chars): "Make your My 9 Albums 3×3 grid free: search real album covers, tap 9 favorites and export a 1080×1080 or story PNG instantly. No signup, no watermark."
+const TITLE = "My 9 Albums (My9Albums) — Free 3×3 Album Grid Maker (PNG)";
 const DESCRIPTION =
-  "Make your My 9 Albums 3×3 grid free: search real album covers, tap 9 favorites and export a 1080×1080 or story PNG instantly. No signup, no watermark.";
+  "Make your My 9 Albums (My9Albums) 3×3 grid free! Search real album covers, tap 9 picks & export an instant 1080×1080 HD PNG. No signup, no watermark.";
 
 const SOCIAL = generatorSocial({ card: "my-9-albums", title: TITLE, description: DESCRIPTION, alt: "My 9 Albums template — a 3×3 grid of album covers" });
 

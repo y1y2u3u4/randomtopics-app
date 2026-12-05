@@ -25,13 +25,15 @@ import NextGenerator from "@/components/NextGenerator";
 export const revalidate = 3600;
 
 // Title and description carry today's date (UTC, refreshed by the hourly ISR
-// above) so the result shows it is current. Old title for rollback:
-// "Question of the Day: Today's QOTD + 120 Question Ideas" (see docs/ctr-titles-2026-10-21.md).
+// above) so the result shows it is current. Old titles for rollback:
+// (2026-10-21): "Question of the Day: Today's QOTD + 120 Question Ideas" (see docs/ctr-titles-2026-10-21.md).
+// (2026-12-05, 48-49 chars): `Question of the Day – Today's QOTD (${day})`
+// Old desc (rollback, 2026-12-05, 142 chars): `Copy today's free QOTD for your class, team or group chat. Explore 120 question ideas in 5 categories and browse the daily archive. No signup.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day – Today's QOTD (${day})` },
-    description: `Copy today's free QOTD for your class, team or group chat. Explore 120 question ideas in 5 categories and browse the daily archive. No signup.`,
+    title: { absolute: `Question of the Day (${day}) — Free QOTD & 120 Ideas` },
+    description: `Get today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & group chats. Instant copy & daily archive. No signup.`,
     keywords: [
       "question of the day",
       "question of the day ideas",
