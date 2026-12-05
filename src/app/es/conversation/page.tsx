@@ -15,9 +15,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   // Old title (rollback, 2026-12-01, 53 chars): "Temas de Conversación: 320 Temas para Hablar (Gratis)"
   // Old desc  (rollback, 2026-12-01, 146 chars): "320 temas de conversación gratis para amigos, citas, pareja o WhatsApp. Generador al azar en español + 12 preguntas con repreguntas. Sin registro."
-  title: { absolute: "Temas de Conversación: 320 Preguntas Gratis, Sin Registro" },
+  // Old title (rollback, 2026-12-05, 57 chars): "Temas de Conversación: 320 Preguntas Gratis, Sin Registro"
+  // Old desc  (rollback, 2026-12-05, 143 chars): "Generador de temas de conversación gratis con 320 preguntas en español para amigos, citas, pareja o WhatsApp + 12 con repreguntas. Sin registro."
+  title: { absolute: "Temas de Conversación: 320 Preguntas Gratis (16 Categorías)" },
   description:
-    "Generador de temas de conversación gratis con 320 preguntas en español para amigos, citas, pareja o WhatsApp + 12 con repreguntas. Sin registro.",
+    "Generador gratis de temas de conversación al azar: 320 preguntas en 16 categorías para romper el hielo con amigos, pareja, citas o WhatsApp. Sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -37,9 +39,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación: 320 Preguntas Gratis, Sin Registro",
+    title: "Temas de Conversación: 320 Preguntas Gratis (16 Categorías)",
     description:
-      "Generador de temas de conversación gratis con 320 preguntas en español para amigos, citas, pareja o WhatsApp + 12 con repreguntas. Sin registro.",
+      "Generador gratis de temas de conversación al azar: 320 preguntas en 16 categorías para romper el hielo con amigos, pareja, citas o WhatsApp. Sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",

@@ -9,8 +9,10 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/wu-tang-name-generator";
 // Old title (2026-11-29): "Wu Tang Name Generator: Get Your Wu-Tang Clan Name (Free)"
-const TITLE = "Wu Tang Name Generator: Instant Wu-Tang Clan Name (Free)";
-const DESCRIPTION = "Find out your Wu-Tang Clan name in 1 second. Type your name into this free Wu Tang name generator for your fixed Wu alias + share card. No signup.";
+// Old title (rollback, 2026-12-05, 56 chars): "Wu Tang Name Generator: Instant Wu-Tang Clan Name (Free)"
+const TITLE = "Wu Tang Name Generator — Instant, Funny Wu-Tang Clan Name";
+const DESCRIPTION =
+  "Get your classic Wu-Tang Clan name in 1 second! Type your name for a funny kung-fu alias, origin legend & share card—or roll random. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Name Generator — a bold black and gold name card" });
 
