@@ -5,9 +5,9 @@ import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { wrapLines } from "@/lib/shareImage";
 import {
-  STYLES, EXAMPLES, MAX_TRACKS, MIN_SUGGESTED, MAX_SHARE_CODE_LENGTH, LIMITS, styleById, blankMix, cloneMix, normalize,
+  STYLES, EXAMPLES, MAX_TRACKS, MIN_SUGGESTED, MAX_SHARE_CODE_LENGTH, MOBILE_REORDER_BOARD_KEY, LIMITS, styleById, blankMix, cloneMix, normalize,
   decodeMix, buildShareCode, shareCodeErrorMessage, rawMixCodeFromLocation,
-  sides, searchLinks, cassetteSvg, safeMusicUrl, type Mixtape, type Track,
+  sides, moveTrack, searchLinks, cassetteSvg, safeMusicUrl, type Mixtape, type Track,
 } from "@/lib/generators/mixtape";
 
 const TOOL = "mixtape_for_you";
@@ -141,14 +141,49 @@ export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGT
 
   const set = <K extends keyof Mixtape>(k: K, v: Mixtape[K]) => setMix((m) => ({ ...m, [k]: v }));
   const setTrack = (i: number, patch: Partial<Track>) => setMix((m) => ({ ...m, tracks: m.tracks.map((x, j) => (j === i ? { ...x, ...patch } : x)) }));
-  const move = (i: number, d: -1 | 1) => setMix((m) => {
-    const j = i + d;
-    if (j < 0 || j >= m.tracks.length) return m;
-    const tracks = [...m.tracks];
-    [tracks[i], tracks[j]] = [tracks[j], tracks[i]];
-    return { ...m, tracks };
-  });
-  const remove = (i: number) => setMix((m) => ({ ...m, tracks: m.tracks.filter((_, j) => j !== i) }));
+  const move = (i: number, d: -1 | 1) => {
+    const moved = moveTrack(mix.tracks, i, d);
+    if (!moved) return;
+    setMix((m) => {
+      const res = moveTrack(m.tracks, i, d);
+      return res ? { ...m, tracks: res.tracks } : m;
+    });
+    setLinkRows((r) => {
+      const next = { ...r };
+      const fromOpen = !!r[moved.fromIndex];
+      const toOpen = !!r[moved.toIndex];
+      if (toOpen) next[moved.fromIndex] = true;
+      else delete next[moved.fromIndex];
+      if (fromOpen) next[moved.toIndex] = true;
+      else delete next[moved.toIndex];
+      return next;
+    });
+    const isMobile = typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 639px)").matches;
+    track("mixtape_track_reorder", {
+      tool_type: TOOL,
+      locale: "en",
+      ...(isMobile ? { board_key: MOBILE_REORDER_BOARD_KEY } : {}),
+      entry_point: isMobile ? "mobile_controls" : "desktop_controls",
+      content_source: moved.crossedSideBoundary ? "cross_side" : "same_side",
+      reason: moved.direction,
+      from_index: moved.fromIndex + 1,
+      to_index: moved.toIndex + 1,
+      crossed_side: moved.crossedSideBoundary,
+      track_count: mix.tracks.length,
+    });
+  };
+  const remove = (i: number) => {
+    setMix((m) => ({ ...m, tracks: m.tracks.filter((_, j) => j !== i) }));
+    setLinkRows((r) => {
+      const next: Record<number, boolean> = {};
+      for (const [key, val] of Object.entries(r)) {
+        const idx = Number(key);
+        if (!val || idx === i) continue;
+        next[idx > i ? idx - 1 : idx] = true;
+      }
+      return next;
+    });
+  };
   const add = () => setMix((m) => (m.tracks.length >= MAX_TRACKS ? m : { ...m, tracks: [...m.tracks, { title: "", artist: "" }] }));
 
   const applyExample = (id: string) => {
@@ -253,28 +288,71 @@ export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGT
 
         <div>
           <p className="mb-1.5 text-xs font-semibold text-[var(--text-secondary)]">Songs <span className="font-normal text-[var(--text-muted)]">· {normalize(mix).tracks.length}/{MAX_TRACKS} — first half is Side A, the rest Side B</span></p>
-          <ol className="space-y-1.5">
-            {mix.tracks.map((x, i) => (
-              <li key={i} className="space-y-1">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-5 shrink-0 text-right text-xs text-[var(--text-muted)]">{i + 1}</span>
-                  <input aria-label={`Song ${i + 1} title`} className={input} value={x.title} maxLength={LIMITS.song} placeholder="Song" onChange={(e) => setTrack(i, { title: e.target.value })} />
-                  <input aria-label={`Song ${i + 1} artist`} className={input} value={x.artist} maxLength={LIMITS.artist} placeholder="Artist" onChange={(e) => setTrack(i, { artist: e.target.value })} />
-                  <button type="button" title="Add a Spotify / YouTube link" aria-pressed={!!linkRows[i]} onClick={() => setLinkRows((r) => ({ ...r, [i]: !r[i] }))} className={`shrink-0 rounded px-1 text-sm ${linkRows[i] || x.url ? "text-[var(--neon-cyan)]" : "text-[var(--text-muted)]"}`}>🔗</button>
-                  <span className="hidden sm:flex shrink-0">
-                    <button type="button" title="Move up" onClick={() => move(i, -1)} className="px-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]">↑</button>
-                    <button type="button" title="Move down" onClick={() => move(i, 1)} className="px-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]">↓</button>
-                  </span>
-                  <button type="button" title="Remove song" onClick={() => remove(i)} className="shrink-0 px-1 text-[var(--text-muted)] hover:text-red-400">✕</button>
-                </div>
-                {(linkRows[i] || x.url) && (
-                  <div className="pl-6">
-                    <input aria-label={`Song ${i + 1} link`} className={input} value={x.url ?? ""} maxLength={LIMITS.url} placeholder="https://open.spotify.com/track/… or a YouTube link (optional)" onChange={(e) => setTrack(i, { url: e.target.value })} />
-                    {x.url && !safeMusicUrl(x.url) && <p className="mt-0.5 text-[11px] text-amber-300">Only Spotify, YouTube, Apple Music, SoundCloud, Deezer, Tidal and Bandcamp links are kept.</p>}
+          <ol className="space-y-2 sm:space-y-1.5">
+            {mix.tracks.map((x, i) => {
+              const sideACount = Math.ceil(mix.tracks.length / 2);
+              return (
+                <li key={i} className="space-y-1.5 rounded-lg border border-white/10 bg-black/15 p-2 sm:space-y-1 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                  <div className="grid grid-cols-6 items-center gap-1.5 sm:flex sm:items-center sm:gap-1.5">
+                    <span className="col-start-1 col-span-2 row-start-1 flex items-center gap-1.5 text-xs text-[var(--text-muted)] sm:w-5 sm:shrink-0 sm:justify-end">
+                      <span className="font-semibold sm:font-normal">{i + 1}</span>
+                      <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--neon-cyan)]/80 sm:hidden">
+                        {i < sideACount ? "Side A" : "Side B"}
+                      </span>
+                    </span>
+                    <input aria-label={`Song ${i + 1} title`} className={`${input} col-start-1 col-span-3 row-start-2 sm:flex-1`} value={x.title} maxLength={LIMITS.song} placeholder="Song" onChange={(e) => setTrack(i, { title: e.target.value })} />
+                    <input aria-label={`Song ${i + 1} artist`} className={`${input} col-start-4 col-span-3 row-start-2 sm:flex-1`} value={x.artist} maxLength={LIMITS.artist} placeholder="Artist" onChange={(e) => setTrack(i, { artist: e.target.value })} />
+                    <div className="col-start-3 col-span-4 row-start-1 flex items-center justify-self-end gap-1 sm:shrink-0 sm:gap-0.5">
+                      <button
+                        type="button"
+                        title="Add a Spotify / YouTube link"
+                        aria-label={`Add link for song ${i + 1}`}
+                        aria-pressed={!!linkRows[i]}
+                        onClick={() => setLinkRows((r) => ({ ...r, [i]: !r[i] }))}
+                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 text-sm transition-colors sm:h-7 sm:w-7 sm:border-transparent ${linkRows[i] || x.url ? "border-[var(--neon-cyan)]/40 text-[var(--neon-cyan)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"}`}
+                      >
+                        🔗
+                      </button>
+                      <button
+                        type="button"
+                        title="Move up"
+                        aria-label={`Move song ${i + 1} up`}
+                        disabled={i === 0}
+                        onClick={() => move(i, -1)}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 sm:h-7 sm:w-7 sm:border-transparent sm:text-[var(--text-muted)]"
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        title="Move down"
+                        aria-label={`Move song ${i + 1} down`}
+                        disabled={i === mix.tracks.length - 1}
+                        onClick={() => move(i, 1)}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-30 sm:h-7 sm:w-7 sm:border-transparent sm:text-[var(--text-muted)]"
+                      >
+                        ↓
+                      </button>
+                      <button
+                        type="button"
+                        title="Remove song"
+                        aria-label={`Remove song ${i + 1}`}
+                        onClick={() => remove(i)}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/10 text-sm text-[var(--text-muted)] transition-colors hover:border-red-400/50 hover:text-red-400 sm:h-7 sm:w-7 sm:border-transparent"
+                      >
+                        ✕
+                      </button>
+                    </div>
                   </div>
-                )}
-              </li>
-            ))}
+                  {(linkRows[i] || x.url) && (
+                    <div className="sm:pl-6">
+                      <input aria-label={`Song ${i + 1} link`} className={input} value={x.url ?? ""} maxLength={LIMITS.url} placeholder="https://open.spotify.com/track/… or a YouTube link (optional)" onChange={(e) => setTrack(i, { url: e.target.value })} />
+                      {x.url && !safeMusicUrl(x.url) && <p className="mt-0.5 text-[11px] text-amber-300">Only Spotify, YouTube, Apple Music, SoundCloud, Deezer, Tidal and Bandcamp links are kept.</p>}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ol>
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" className={ghost} disabled={mix.tracks.length >= MAX_TRACKS} onClick={add}>+ Add song</button>

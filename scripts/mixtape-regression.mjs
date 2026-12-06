@@ -172,4 +172,67 @@ test("sides split and svg escaping", () => {
   assert.ok(links.youtube.startsWith("https://www.youtube.com/results?search_query=") && links.spotify.startsWith("https://open.spotify.com/search/"));
 });
 
+test("mobile reorder moveTrack boundaries, cross A/B side move, and artist/url integrity", () => {
+  assert.equal(lib.MOBILE_REORDER_BOARD_KEY, "2026-12-06/randomtopics/reorder-mixtape-tracks-on-mobile");
+  const tracks = Array.from({ length: 8 }, (_, i) => ({
+    title: `Song ${i + 1}`,
+    artist: `Artist ${i + 1}`,
+    url: `https://open.spotify.com/track/${String(i + 1).padStart(22, "0")}`,
+  }));
+
+  // Out-of-bounds moves are rejected cleanly
+  assert.equal(lib.moveTrack(tracks, 0, -1), null);
+  assert.equal(lib.moveTrack(tracks, 7, 1), null);
+  assert.equal(lib.moveTrack(tracks, -1, 1), null);
+  assert.equal(lib.moveTrack(tracks, 8, -1), null);
+
+  // Move track #4 (index 3, end of Side A) down to track #5 (index 4, start of Side B)
+  const crossDown = lib.moveTrack(tracks, 3, 1);
+  assert.ok(crossDown);
+  assert.equal(crossDown.direction, "down");
+  assert.equal(crossDown.fromIndex, 3);
+  assert.equal(crossDown.toIndex, 4);
+  assert.equal(crossDown.fromSide, "A");
+  assert.equal(crossDown.toSide, "B");
+  assert.equal(crossDown.crossedSideBoundary, true);
+
+  const [sideA1, sideB1] = lib.sides(crossDown.tracks);
+  assert.equal(sideA1.length, 4);
+  assert.equal(sideB1.length, 4);
+  assert.deepEqual(sideA1[3], tracks[4]);
+  assert.deepEqual(sideB1[0], tracks[3]);
+
+  // Share link roundtrip preserves reordered tracks + artists + play URLs
+  const built = lib.buildShareCode({ style: "sunset", title: "Mobile Order", to: "A", from: "B", note: "", tracks: crossDown.tracks });
+  assert.equal(built.ok, true);
+  const decoded = lib.mixFromLocation(`#m=${built.code}`, "");
+  assert.deepEqual(decoded.tracks, crossDown.tracks);
+
+  // Move track #5 (formerly #4) back up across B -> A boundary
+  const crossUp = lib.moveTrack(crossDown.tracks, 4, -1);
+  assert.ok(crossUp);
+  assert.equal(crossUp.direction, "up");
+  assert.equal(crossUp.fromSide, "B");
+  assert.equal(crossUp.toSide, "A");
+  assert.equal(crossUp.crossedSideBoundary, true);
+  assert.deepEqual(crossUp.tracks, tracks);
+
+  // Same-side move does not flag boundary crossing
+  const sameSide = lib.moveTrack(tracks, 0, 1);
+  assert.ok(sameSide);
+  assert.equal(sameSide.crossedSideBoundary, false);
+  assert.equal(sameSide.fromSide, "A");
+  assert.equal(sameSide.toSide, "A");
+
+  // UI invariants: controls visible on mobile (no hidden sm:flex), disabled boundary props, mobile board telemetry
+  const uiSrc = readFileSync("src/components/generators/MixtapeMaker.tsx", "utf8");
+  assert.ok(!uiSrc.includes("hidden sm:flex"), "reorder buttons must not be hidden on mobile viewports");
+  assert.ok(uiSrc.includes('title="Move up"'), "Move up button must preserve title attribute");
+  assert.ok(uiSrc.includes('title="Move down"'), "Move down button must preserve title attribute");
+  assert.ok(uiSrc.includes("disabled={i === 0}"), "first track Move up must be disabled");
+  assert.ok(uiSrc.includes("disabled={i === mix.tracks.length - 1}"), "last track Move down must be disabled");
+  assert.ok(uiSrc.includes('track("mixtape_track_reorder"'), "mobile reorder telemetry must be tracked");
+  assert.ok(uiSrc.includes("MOBILE_REORDER_BOARD_KEY"), "telemetry must reference MOBILE_REORDER_BOARD_KEY");
+});
+
 console.log(`mixtape regression: ${passed} tests passed`);

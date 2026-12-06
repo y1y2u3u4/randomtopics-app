@@ -82,8 +82,11 @@ const CFP_BRACKET_EVENT = /^cfp_bracket_(select|complete|share_open|copy)$/;
 // 2026-12-05: /presentation-topic-generator -> /speech selected-topic rehearsal handoff events.
 const HANDOFF_PRESENT_EVENT = /^handoff_present_(click|load|timer_first_start|timer_complete|timer_restart)$/;
 
+// 2026-12-06: /mixtape-for-you track reorder events (mobile board key 2026-12-06/randomtopics/reorder-mixtape-tracks-on-mobile).
+const MIXTAPE_REORDER_EVENT = /^mixtape_track_reorder$/;
+
 export function umamiDirectEvent(eventName: string): boolean {
-  return UMAMI_DIRECT_EVENTS.has(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName) || CUP_DRAW_EVENT.test(eventName) || CFP_BRACKET_EVENT.test(eventName) || HANDOFF_PRESENT_EVENT.test(eventName);
+  return UMAMI_DIRECT_EVENTS.has(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName) || CUP_DRAW_EVENT.test(eventName) || CFP_BRACKET_EVENT.test(eventName) || HANDOFF_PRESENT_EVENT.test(eventName) || MIXTAPE_REORDER_EVENT.test(eventName);
 }
 
 /** generate_success count in this browser tab session (drives the Host mode entry). */
@@ -114,11 +117,16 @@ export function track(eventName: string, params?: GtagParams): void {
       if (window.location.pathname.startsWith("/internal")) return;
       let usageQa = false;
       try {
-        const choice = new URLSearchParams(window.location.search || "").get("usage_qa");
-        if (choice === "1") sessionStorage.setItem("rt_usage_qa", "1");
-        if (choice === "0") sessionStorage.removeItem("rt_usage_qa");
-        usageQa = choice === "1" || sessionStorage.getItem("rt_usage_qa") === "1";
-      } catch { usageQa = new URLSearchParams(window.location.search || "").get("usage_qa") === "1"; }
+        const searchParams = new URLSearchParams(window.location.search || "");
+        const choice = searchParams.get("usage_qa");
+        const qaParam = searchParams.get("qa");
+        if (choice === "1" || qaParam === "1") sessionStorage.setItem("rt_usage_qa", "1");
+        else if (choice === "0" || qaParam === "0") sessionStorage.removeItem("rt_usage_qa");
+        usageQa = choice === "1" || qaParam === "1" || sessionStorage.getItem("rt_usage_qa") === "1";
+      } catch {
+        const searchParams = new URLSearchParams(window.location.search || "");
+        usageQa = searchParams.get("usage_qa") === "1" || searchParams.get("qa") === "1";
+      }
       const qa = usageQa || eventName.startsWith("qa_");
       const rawName = eventName.replace(/^qa_/, "");
       if (rawName === "generate_success") {

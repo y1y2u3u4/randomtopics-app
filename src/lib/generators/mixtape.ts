@@ -8,6 +8,7 @@ export interface TapeStyle { id: string; label: string; shell: string; label2: s
 export const MAX_TRACKS = 12;
 export const MIN_SUGGESTED = 6;
 export const MAX_SHARE_CODE_LENGTH = 12000;
+export const MOBILE_REORDER_BOARD_KEY = "2026-12-06/randomtopics/reorder-mixtape-tracks-on-mobile";
 export const LIMITS = { title: 40, to: 24, from: 24, note: 200, song: 60, artist: 40, url: 200 } as const;
 
 export const STYLES: TapeStyle[] = [
@@ -162,6 +163,36 @@ export function mixFromLocation(hash: string, search = "", maxLength = MAX_SHARE
 export function sides(tracks: Track[]): [Track[], Track[]] {
   const a = Math.ceil(tracks.length / 2);
   return [tracks.slice(0, a), tracks.slice(a)];
+}
+
+export interface TrackMoveResult {
+  tracks: Track[];
+  fromIndex: number;
+  toIndex: number;
+  direction: "up" | "down";
+  crossedSideBoundary: boolean;
+  fromSide: "A" | "B";
+  toSide: "A" | "B";
+}
+
+/** Swap a track one slot up or down, preserving title/artist/url and reporting A/B side boundary crossings. */
+export function moveTrack(tracks: readonly Track[], index: number, delta: -1 | 1): TrackMoveResult | null {
+  const target = index + delta;
+  if (index < 0 || index >= tracks.length || target < 0 || target >= tracks.length) return null;
+  const next = [...tracks];
+  [next[index], next[target]] = [next[target], next[index]];
+  const sideACount = Math.ceil(tracks.length / 2);
+  const fromSide: "A" | "B" = index < sideACount ? "A" : "B";
+  const toSide: "A" | "B" = target < sideACount ? "A" : "B";
+  return {
+    tracks: next,
+    fromIndex: index,
+    toIndex: target,
+    direction: delta === -1 ? "up" : "down",
+    crossedSideBoundary: fromSide !== toSide,
+    fromSide,
+    toSide,
+  };
 }
 
 export const searchLinks = (x: Track) => {

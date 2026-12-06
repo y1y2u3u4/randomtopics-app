@@ -101,3 +101,20 @@ for (const name of ['cfp_bracket_select','cfp_bracket_complete','cfp_bracket_sha
 }
 umami.length=0;track('cfp_bracket_other',{});assert.equal(umami.length,0);
 console.log('PASS: cfp_bracket_* events reach Umami');
+
+// 2026-12-06: /mixtape-for-you track reorder event reaches Umami with board_key, excludes ?qa=1 and ?usage_qa=1, and leaks no song text.
+umami.length=0;gtag.length=0;
+track('mixtape_track_reorder',{tool_type:'mixtape_for_you',entry_point:'mobile_controls',content_source:'cross_side',reason:'down',board_key:'2026-12-06/randomtopics/reorder-mixtape-tracks-on-mobile',locale:'en',song_title:'Private Song'});
+assert.equal(umami.length,1);assert.equal(umami[0][0],'mixtape_track_reorder');
+assert.equal(umami[0][1].tool_type,'mixtape_for_you');
+assert.equal(umami[0][1].entry_point,'mobile_controls');
+assert.equal(umami[0][1].content_source,'cross_side');
+assert.equal(umami[0][1].reason,'down');
+assert.equal(umami[0][1].board_key,'2026-12-06/randomtopics/reorder-mixtape-tracks-on-mobile');
+assert.equal(umami[0][1].song_title,undefined,'no free text to Umami');
+window.location.search='?qa=1';umami.length=0;gtag.length=0;
+track('mixtape_track_reorder',{tool_type:'mixtape_for_you',entry_point:'mobile_controls',board_key:'2026-12-06/randomtopics/reorder-mixtape-tracks-on-mobile',locale:'en'});
+assert.equal(umami.length,0,'?qa=1 traffic never reaches Umami');
+assert.deepEqual(gtag,['qa_mixtape_track_reorder']);
+window.location.search='';storage.clear();
+console.log('PASS: mixtape_track_reorder reaches Umami with board_key and excludes ?qa=1');
