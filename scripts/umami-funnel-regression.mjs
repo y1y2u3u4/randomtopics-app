@@ -118,3 +118,23 @@ assert.equal(umami.length,0,'?qa=1 traffic never reaches Umami');
 assert.deepEqual(gtag,['qa_mixtape_track_reorder']);
 window.location.search='';storage.clear();
 console.log('PASS: mixtape_track_reorder reaches Umami with board_key and excludes ?qa=1');
+
+// 2026-12-07: G-RA-06 embed breakout click & landing reach both GA4 and Umami with path/src/locale, excluding ?qa=1 and free text.
+for (const name of ['embed_breakout_click', 'embed_landing']) {
+  umami.length = 0; gtag.length = 0;
+  track(name, { path: '/spin-the-wheel', src: 'iframe', locale: 'en', topic: 'do not leak' });
+  assert.deepEqual(gtag, [name], `${name} reaches GA4`);
+  assert.equal(umami.length, 1, `${name} reaches Umami`);
+  assert.equal(umami[0][0], name);
+  assert.equal(umami[0][1].path, '/spin-the-wheel');
+  assert.equal(umami[0][1].src, 'iframe');
+  assert.equal(umami[0][1].locale, 'en');
+  assert.equal(umami[0][1].topic, undefined, 'no free text to Umami');
+}
+umami.length = 0; track('embed_other', {}); assert.equal(umami.length, 0);
+window.location.search = '?qa=1'; umami.length = 0; gtag.length = 0;
+track('embed_landing', { path: '/', src: 'iframe', locale: 'en' });
+assert.equal(umami.length, 0, '?qa=1 embed_landing never reaches Umami');
+assert.deepEqual(gtag, ['qa_embed_landing']);
+window.location.search = ''; storage.clear();
+console.log('PASS: embed_breakout_click & embed_landing reach GA4 + Umami with path/src/locale');
