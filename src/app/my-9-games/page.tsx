@@ -38,6 +38,7 @@ const FAQ = [
   { question: "Is this a top 9 games maker?", answer: "Yes — a top 9 is the same 3×3 grid. Type “My top 9 games” as the title, put your number one game in the top-left square and rank the rest left to right, then download the PNG." },
   { question: "Does the My 9 Games template work on a phone?", answer: "Yes. Everything runs in your phone browser: search a game, tap its cover into the 3×3 grid, then tap Share image to send the picture straight to Instagram, X, Threads or TikTok, or Download PNG to save it. Nothing to install and no signup." },
   { question: "Is this the my9games site?", answer: "No. my9games.net and my9games.app are separate My 9 Games makers run by other people; this is the free My 9 Games template on Random Topics. It does the same job — search nine games, get a 3×3 image for your #my9games post — and adds a 1080×1920 story size, a share link that keeps your picks, your own photo for any square, and sister grids for albums, movies, anime and books." },
+  { question: "How do I make an “about me” videogames grid?", answer: "Type “About me: videogames” (or “About me — games”) as the title, search the nine video games that say the most about you and tap their covers into the 3×3 grid, then Download PNG or Share image. It is the same My 9 Games grid people pin to their profile as an about-me post." },
   { question: "My 9 Games or My 9 grid — which should I use?", answer: "Use this My 9 Games template when your picks are video games: it searches games and adds the box art for you. Use the My 9 grid maker when you want to fill the squares with your own photos or screenshots — anything at all." },
 ];
 
@@ -60,6 +61,12 @@ export default function MyNineGamesPage() {
         <>
           <SectionTitle>What is My 9 Games?</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "<strong>My 9 Games</strong> is the 3×3 grid of the nine video games that shaped you — the trend that took over X and Threads, where posts are usually tagged #my9games. This template finds the box art for you and turns your picks into one clean image." }} />
+          <SectionTitle>About me videogames: a 3×3 grid that introduces you</SectionTitle>
+          <p>
+            The <strong>about me videogames</strong> template is the same nine-square grid used as a profile intro: instead of a bio, you post the nine video games that
+            tell people who you are — the one you grew up with, your comfort game, the one you have the most hours in. Set the title to &ldquo;About me: videogames&rdquo;, fill
+            the grid and pin the image to your X, Threads or Instagram profile.
+          </p>
           <SectionTitle>9 Games That Shaped Me</SectionTitle>
           <p>
             <strong>9 Games That Shaped Me</strong> is the same 3×3 grid with a sharper question: not your nine favourites, but the nine games that changed how you play, think or who you hang out with. A good grid usually tells a story in order — the first game you owned, the one you played with a sibling or friend, the game that got you through a hard year, the one that made you love a genre, and the game you still return to. Type “9 games that shaped me” as the title above the grid and it is printed on the downloaded image.

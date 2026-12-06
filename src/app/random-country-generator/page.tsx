@@ -50,6 +50,10 @@ const FAQ = [
     answer: "Not until every country in your current filter has been shown, which is like drawing names from a hat. Change the filters or reload the page to start the pool again.",
   },
   {
+    question: "How do I get a list of random countries?",
+    answer: "Set the count to 5, 10 or 20 and press the button: you get that many random countries in one list, each with its flag, capital and continent, and no country appears twice. Filter by continent first if you only want random countries from Europe, Asia or Africa.",
+  },
+  {
     question: "Can I draw multiple random countries at once?",
     answer: "Yes. Choose 1, 5, 10 or 20 countries per click, combine continent and population filters, and copy the whole list or share a link with one tap.",
   },
@@ -87,6 +91,8 @@ export default function RandomCountryGeneratorPage() {
             <li><strong>Continent</strong> — six groupings: Africa, Asia, Europe, North America, South America and Oceania.</li>
             <li><strong>Population band</strong> — from under one million to over one hundred million, to spot the giants and the micro-states.</li>
           </ul>
+          <SectionTitle>Random countries: pick 5, 10 or 20 at once</SectionTitle>
+          <p>Need several random countries instead of one? Choose how many per click and you get a list of random countries with no repeats — handy for a geography quiz round, a travel bucket list, a world-cuisine month or splitting a class into country projects. Copy the list or share a link so everyone sees the same random countries.</p>
           <SectionTitle>Ways to use a random country</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Geography class</strong> — a &lsquo;country of the day&rsquo; warm-up: find it on the map, name two neighbours, say one thing you know.</li>

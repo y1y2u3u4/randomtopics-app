@@ -13,6 +13,9 @@ const cases = [
   { query: 'invent catchphrases galore', file: 'src/app/catchphrase-generator/page.tsx', must: ['<SectionTitle>Invent catchphrases galore</SectionTitle>', 'question: "How do I invent a catchphrase?"'], noPage: 'invent-catchphrases-galore' },
   { query: 'random movie before 2010', file: 'src/app/random-movie-generator/page.tsx', must: ['<SectionTitle>Random movie before 2010</SectionTitle>', 'question: "Can I get a random movie from before 2010?"', 'BEFORE_2010_PICKS'], noPage: 'random-movie-before-2010' },
   { query: 'heads up generator', file: 'src/app/charades/page.tsx', must: ['h2: "Heads Up Generator: Play the Forehead Version"', 'question: "Can I use this as a Heads Up generator?"', 'Reveal word'], noPage: 'heads-up-generator' },
+  { query: 'my9manga', file: 'src/app/my-9-manga/page.tsx', must: ['<SectionTitle>My9Manga template: 3×3 manga grid</SectionTitle>', 'question: "Is this a my9manga template?"', '#my9manga'], noPage: 'my9manga' },
+  { query: 'random countries', file: 'src/app/random-country-generator/page.tsx', must: ['<SectionTitle>Random countries: pick 5, 10 or 20 at once</SectionTitle>', 'question: "How do I get a list of random countries?"'], noPage: 'random-countries' },
+  { query: 'about me videogames', file: 'src/app/my-9-games/page.tsx', must: ['<SectionTitle>About me videogames: a 3×3 grid that introduces you</SectionTitle>', 'question: "How do I make an “about me” videogames grid?"'], noPage: 'about-me-videogames' },
 ];
 for (const c of cases) {
   const src = read(c.file);
