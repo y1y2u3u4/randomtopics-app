@@ -22,6 +22,7 @@ import TryNext, { topicTryNext } from "@/components/TryNext";
 import SpeechTimer from "@/components/SpeechTimer";
 import ArticleGeneratorEntry from "@/components/ArticleGeneratorEntry";
 import TwoTruthsRoundBuilder from "@/components/TwoTruthsRoundBuilder";
+import EnglishPartyRound from "@/components/EnglishPartyRound";
 import QuestionBankPlayer from "@/components/QuestionBankPlayerLazy";
 import QuestionBankSections from "@/components/QuestionBankSections";
 import { getQuestionBank } from "@/data/questionBanks/apply";
@@ -213,7 +214,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         />
 
         {/* Hero */}
-        <div className={`text-center ${isTwoTruths || bank || article.slug === "ethical-dilemma-questions" ? "pt-8 sm:pt-12 pb-8" : "pt-12 sm:pt-20 pb-8 sm:pb-12"} max-w-4xl mx-auto px-4 sm:px-6`}>
+        <div className={`text-center ${isTwoTruths || bank || article.slug === "ethical-dilemma-questions" || article.slug === "most-likely-to-questions" ? "pt-8 sm:pt-12 pb-8" : "pt-12 sm:pt-20 pb-8 sm:pb-12"} max-w-4xl mx-auto px-4 sm:px-6`}>
           <h1
             className="section-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 leading-[1.15] tracking-tight"
           >
@@ -391,6 +392,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               description={`Draw from all ${articleItems.length} topics without repeats, or filter to one section. Copy it for the group chat or read it out loud.`}
               source={article.slug === "psychology-topics-to-talk-about" ? "psychology_topics_article" : "friends_topics_article"}
               actionLabel="Give Me a Topic"
+            />
+          </section>
+        )}
+
+        {article.slug === "most-likely-to-questions" && (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-10" aria-label="Play a round of Most Likely To">
+            <EnglishPartyRound
+              groups={article.sections.map((section) => ({ label: section.heading, items: section.items }))}
             />
           </section>
         )}
