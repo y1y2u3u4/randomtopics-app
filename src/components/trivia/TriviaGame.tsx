@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { track } from "@/lib/track";
 import {
   DEFAULT_TIMER, DIFFICULTIES, MAX_TEAMS, MIN_TEAMS, TIMER_OPTIONS, TRIVIA_BANKS, TRIVIA_CATEGORIES, TRIVIA_CATEGORY_IDS, CATEGORY_TRIVIA,
-  adjustScore, choicesFor, createRng, createScoreboard, drawQuestion, filterTrivia, formatSeconds, leaders, resizeScoreboard,
+  adjustScore, buildPrintableQuizGroups, choicesFor, createRng, createScoreboard, drawQuestion, filterTrivia, formatSeconds, leaders, resizeScoreboard,
   type Difficulty, type SeasonalBank, type Team, type TriviaBank, type TriviaFilters, type TriviaQuestion,
 } from "@/lib/trivia";
+import { TRIVIA_PRINT_EVENT_NAME } from "./TriviaPrintButton";
 
 const TOOL = "trivia_questions";
 
@@ -25,9 +26,25 @@ const select =
   "min-h-10 rounded-lg border border-white/10 bg-transparent px-2.5 py-1.5 text-sm normal-case tracking-normal text-[var(--text-primary)] focus:border-[var(--neon-cyan)]/60";
 
 const DIFF_LABEL: Record<Difficulty, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
-const SEASONAL = { halloween: { label: "Halloween", emoji: "🎃" }, christmas: { label: "Christmas", emoji: "🎄" } } as const;
-const CATEGORY_LABEL = (c: TriviaBank) => (c === "halloween" || c === "christmas" ? SEASONAL[c].label : TRIVIA_CATEGORIES[c].label);
-const CATEGORY_EMOJI = (c: TriviaBank) => (c === "halloween" || c === "christmas" ? SEASONAL[c].emoji : TRIVIA_CATEGORIES[c].emoji);
+const SEASONAL: Record<SeasonalBank, { label: string; emoji: string }> = {
+  halloween: { label: "Halloween", emoji: "🎃" },
+  christmas: { label: "Christmas", emoji: "🎄" },
+  "new-year": { label: "New Year", emoji: "🎆" },
+};
+const isSeasonal = (c: TriviaBank): c is SeasonalBank => c in SEASONAL;
+const CATEGORY_LABEL = (c: TriviaBank) => (isSeasonal(c) ? SEASONAL[c].label : TRIVIA_CATEGORIES[c].label);
+const CATEGORY_EMOJI = (c: TriviaBank) => (isSeasonal(c) ? SEASONAL[c].emoji : TRIVIA_CATEGORIES[c].emoji);
+
+const PRINT_META: Record<"categories" | SeasonalBank, { title: string; url: string }> = {
+  categories: { title: "Trivia Questions", url: "randomtopics.app/trivia-questions" },
+  halloween: { title: "Halloween Trivia", url: "randomtopics.app/trivia-questions/halloween" },
+  christmas: { title: "Christmas Trivia", url: "randomtopics.app/trivia-questions/christmas" },
+  "new-year": { title: "New Year's Eve Trivia", url: "randomtopics.app/trivia-questions/new-year" },
+};
+
+const subscribeNoop = () => () => {};
+const getClientTrue = () => true;
+const getServerFalse = () => false;
 
 interface Props {
   /** A seasonal bank presets the game to that bank and hides the category picker. */
@@ -59,8 +76,33 @@ export default function TriviaGame({ bank = "categories", seed }: Props) {
   const [timer, setTimer] = useState<number>(DEFAULT_TIMER);
   const [left, setLeft] = useState<number>(DEFAULT_TIMER);
   const [running, setRunning] = useState(false);
+  const mounted = useSyncExternalStore(subscribeNoop, getClientTrue, getServerFalse);
 
   const matching = useMemo(() => filterTrivia(pool, filters), [pool, filters]);
+  const printGroups = useMemo(() => buildPrintableQuizGroups(bank, filters), [bank, filters]);
+  const printCount = useMemo(() => printGroups.reduce((sum, g) => sum + g.questions.length, 0), [printGroups]);
+  const printMeta = PRINT_META[bank];
+
+  const handlePrintQuiz = useCallback(() => {
+    track("trivia_print_quiz", {
+      tool_type: TOOL,
+      content_source: bank,
+      difficulty: filters.difficulty,
+      category: filters.category,
+      question_count: printCount,
+      board_key: "2026-12-06/randomtopics/new-years-eve-trivia-and-would-you-rather-printable",
+      locale: "en",
+    });
+    if (typeof window !== "undefined" && typeof window.print === "function") {
+      window.print();
+    }
+  }, [bank, filters.category, filters.difficulty, printCount]);
+
+  useEffect(() => {
+    const onExternalPrint = () => handlePrintQuiz();
+    window.addEventListener(TRIVIA_PRINT_EVENT_NAME, onExternalPrint);
+    return () => window.removeEventListener(TRIVIA_PRINT_EVENT_NAME, onExternalPrint);
+  }, [handlePrintQuiz]);
   const remaining = useMemo(() => {
     const u = new Set(used);
     return matching.filter((q) => !u.has(q.id)).length;
@@ -222,8 +264,8 @@ export default function TriviaGame({ bank = "categories", seed }: Props) {
   );
 
   return (
-    <section className="max-w-3xl mx-auto px-4 sm:px-6" aria-label="Trivia game">
-      <div className="glass-card p-4 sm:p-7">
+    <section className="max-w-3xl mx-auto px-4 sm:px-6" aria-label="Trivia game" data-trivia-print-host="true">
+      <div className="glass-card p-4 sm:p-7" data-trivia-screen-only="true">
         <div className="mb-4 flex flex-wrap items-end gap-2 border-b border-white/5 pb-4">
           {bank === "categories" && (
             <label className="flex flex-col gap-1 text-[11px] uppercase tracking-widest text-[var(--text-muted)]">
@@ -262,6 +304,9 @@ export default function TriviaGame({ bank = "categories", seed }: Props) {
 
         <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/5 pt-4">
           <button type="button" onClick={openHost} className={ghostBtn}>📺 Host mode: timer + scoreboard</button>
+          <button type="button" onClick={handlePrintQuiz} data-trivia-print-button="true" className={ghostBtn}>
+            🖨️ Print Quiz Sheet + Answer Key
+          </button>
           <p className="text-xs text-[var(--text-muted)]">{matching.length} questions match · no repeats this game</p>
         </div>
       </div>
@@ -271,6 +316,7 @@ export default function TriviaGame({ bank = "categories", seed }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label="Trivia host mode"
+        data-trivia-screen-only="true"
       >
         {host && (
           <div className="mx-auto max-w-5xl px-4 py-4 sm:py-6">
@@ -353,6 +399,70 @@ export default function TriviaGame({ bank = "categories", seed }: Props) {
           </div>
         )}
       </div>
+
+      {mounted && (
+        <div className="hidden print:block" data-trivia-print-sheet="true" aria-hidden="true">
+          <div data-trivia-print-questions="true">
+            <div className="trivia-print-header">
+              <p className="trivia-print-title">{printMeta.title} — Quiz Sheet</p>
+              <p className="trivia-print-sub">
+                {printCount} Questions{filters.difficulty !== "all" ? ` · ${DIFF_LABEL[filters.difficulty]} Difficulty` : " · Easy, Medium & Hard"} · Separate Answer Key Included
+              </p>
+              <div className="trivia-print-meta-row">
+                <span>Name / Team: ____________________________</span>
+                <span>Score: ______ / {printCount}</span>
+              </div>
+            </div>
+
+            {printGroups.map((group) => (
+              <div key={`q-${group.id}`} className="trivia-print-group">
+                <p className="trivia-print-group-heading">{group.label}</p>
+                <ol className="trivia-print-list" start={group.startIndex}>
+                  {group.questions.map((q, idx) => (
+                    <li key={q.id} className="trivia-print-item">
+                      <p className="trivia-print-q">
+                        <span className="trivia-print-num">{group.startIndex + idx}.</span>
+                        {q.question}
+                      </p>
+                      <div className="trivia-print-blank" />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+
+          <div data-trivia-print-answers="true">
+            <div className="trivia-print-header">
+              <p className="trivia-print-title">Answer Key — {printMeta.title}</p>
+              <p className="trivia-print-sub">
+                Host Copy (Separate Page) · {printCount} Answers
+              </p>
+            </div>
+
+            {printGroups.map((group) => (
+              <div key={`a-${group.id}`} className="trivia-print-group">
+                <p className="trivia-print-group-heading">{group.label}</p>
+                <ol className="trivia-print-list" start={group.startIndex}>
+                  {group.questions.map((q, idx) => (
+                    <li key={`ans-${q.id}`} className="trivia-print-item">
+                      <p className="trivia-print-answer-row">
+                        <span className="trivia-print-num">{group.startIndex + idx}.</span>
+                        <span className="trivia-print-answer-text">{q.answer}</span>
+                        <span className="trivia-print-explanation"> — {q.explanation}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+
+            <p className="trivia-print-footer">
+              Printed from {printMeta.url} — Free printable trivia quiz sheet &amp; separate answer key.
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

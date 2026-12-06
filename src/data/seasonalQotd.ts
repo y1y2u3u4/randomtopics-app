@@ -600,6 +600,12 @@ CHRISTMAS_QOTD_CONFIG.relatedLinks = [
   { label: "Christmas this or that", href: "/this-or-that/christmas", description: "48 quick Christmas picks for family, class and parties." },
   { label: "Secret Santa generator", href: "/secret-santa-generator", description: "Draw gift-exchange names with exclusions and private links." },
 ];
+NEW_YEAR_QOTD_CONFIG.relatedLinks = [
+  ...NEW_YEAR_QOTD_CONFIG.relatedLinks,
+  { label: "New Year's Eve trivia", href: "/trivia-questions/new-year", description: "120 New Year's Eve questions with multiple choice, host mode and a printable quiz sheet." },
+  { label: "New Year's Eve would you rather", href: "/would-you-rather/new-year", description: "64 midnight, resolution and party dilemmas with a printable deck." },
+  { label: "New Year's resolution generator", href: "/new-years-resolution-generator", description: "Realistic 2027 resolutions with a first step, plus funny meme ideas." },
+];
 
 export const SEASONAL_QOTD_CONFIGS = [NOVEMBER_QOTD_CONFIG, DECEMBER_QOTD_CONFIG, THANKSGIVING_QOTD_CONFIG, CHRISTMAS_QOTD_CONFIG, NEW_YEAR_QOTD_CONFIG, JANUARY_QOTD_CONFIG];
 

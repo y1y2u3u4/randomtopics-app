@@ -475,3 +475,165 @@ footer {
 
 /* The post-result "Play another generator" row replaces the static "Play next" cards. */
 main:has([data-next-generator]) [data-play-next] { display: none; }
+
+/* ── Trivia Printable Quiz Sheet + Separate Answer Key ────────────── */
+@media print {
+  @page {
+    size: auto;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  body:has([data-trivia-print-sheet]),
+  body:has([data-trivia-print-sheet]) > div:has([data-trivia-print-sheet]),
+  body:has([data-trivia-print-sheet]) main {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body:has([data-trivia-print-sheet])::before {
+    display: none !important;
+  }
+
+  /* Hide every sibling outside the ancestor chain leading to [data-trivia-print-sheet] */
+  body:has([data-trivia-print-sheet]) > *:not(:has([data-trivia-print-sheet])),
+  body:has([data-trivia-print-sheet]) > * > *:not(:has([data-trivia-print-sheet])),
+  body:has([data-trivia-print-sheet]) main > *:not(:has([data-trivia-print-sheet])),
+  body:has([data-trivia-print-sheet]) [data-trivia-print-host] > *:not([data-trivia-print-sheet]) {
+    display: none !important;
+  }
+
+  /* Belt-and-suspenders hide for navigation, footer, sidebars, ads and fixed overlays */
+  body:has([data-trivia-print-sheet]) nav:not([data-trivia-print-sheet] *),
+  body:has([data-trivia-print-sheet]) header:not([data-trivia-print-sheet] *),
+  body:has([data-trivia-print-sheet]) footer:not([data-trivia-print-sheet] *),
+  body:has([data-trivia-print-sheet]) aside:not([data-trivia-print-sheet] *),
+  body:has([data-trivia-print-sheet]) iframe,
+  body:has([data-trivia-print-sheet]) .fixed,
+  body:has([data-trivia-print-sheet]) .orb,
+  body:has([data-trivia-print-sheet]) .rt-article-ad,
+  body:has([data-trivia-print-sheet]) [data-ad-placement],
+  body:has([data-trivia-print-sheet]) .adsbygoogle,
+  body:has([data-trivia-print-sheet]) [id*="mediavine"],
+  body:has([data-trivia-print-sheet]) [class*="mediavine"],
+  body:has([data-trivia-print-sheet]) [class*="mv-ad"],
+  body:has([data-trivia-print-sheet]) [data-trivia-screen-only] {
+    display: none !important;
+  }
+
+  body:has([data-trivia-print-sheet]) [data-trivia-print-host] {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  [data-trivia-print-sheet] {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-header {
+    border-bottom: 1.5pt solid #111827;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-title {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 3pt;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-sub {
+    font-size: 9pt;
+    color: #4b5563;
+    margin: 0;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16pt;
+    margin-top: 8pt;
+    font-size: 9.5pt;
+    color: #111827;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-group {
+    margin-bottom: 12pt;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-group-heading {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 0.75pt solid #d1d5db;
+    padding-bottom: 3pt;
+    margin: 0 0 8pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-item {
+    margin-bottom: 7pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-q {
+    margin: 0 0 4pt;
+    color: #111827;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-num {
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-blank {
+    height: 11pt;
+    border-bottom: 0.75pt solid #9ca3af;
+    margin-left: 16pt;
+  }
+
+  [data-trivia-print-answers] {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-answer-row {
+    margin: 0;
+    color: #111827;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-answer-text {
+    font-weight: 700;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-explanation {
+    color: #374151;
+  }
+
+  [data-trivia-print-sheet] .trivia-print-footer {
+    margin-top: 14pt;
+    padding-top: 6pt;
+    border-top: 0.75pt solid #d1d5db;
+    font-size: 8.5pt;
+    color: #6b7280;
+  }
+}

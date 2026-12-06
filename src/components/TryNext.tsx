@@ -94,12 +94,14 @@ const CATEGORY_FAMILIES: TryNextTool[][] = [
     { href: "/would-you-rather/kids", label: "For kids", emoji: "🧒" },
     { href: "/would-you-rather/thanksgiving", label: "Thanksgiving", emoji: "🦃" },
     { href: "/would-you-rather/christmas", label: "Christmas", emoji: "🎄" },
+    { href: "/would-you-rather/new-year", label: "New Year", emoji: "🎆" },
     { href: "/topics/would-you-rather-questions", label: "Question list", emoji: "📋" },
   ],
   [
     { href: "/trivia-questions", label: "All trivia", emoji: "❓" },
     { href: "/trivia-questions/halloween", label: "Halloween", emoji: "🎃" },
     { href: "/trivia-questions/christmas", label: "Christmas", emoji: "🎄" },
+    { href: "/trivia-questions/new-year", label: "New Year", emoji: "🎆" },
   ],
   [
     { href: "/debate", label: "All debate topics", emoji: "⚔️" },
