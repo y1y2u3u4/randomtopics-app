@@ -26,6 +26,14 @@
       "status": "done"
     },
     {
+      "id": "trivia-new-year-hero",
+      "page": "/trivia-questions/new-year",
+      "path": "public/art/trivia/new-year-hero.jpg",
+      "prompt": "Flat vector illustration, 1600x900, 16:9. New Year's Eve trivia night: a midnight clock approaching twelve with golden fireworks and confetti bursts in a deep midnight-blue sky, a fanned stack of trivia question cards with large question marks, a small round countdown timer, and a chunky scoreboard showing four teams with tally numbers. Dark navy background (#0a1026) with warm gold (#ffd166), neon cyan (#00e5ff) and magenta accents, soft glow. No text other than question marks and digits, no logos, no real people.",
+      "alt": "Illustrated New Year's Eve midnight clock, fireworks, confetti and trivia question cards beside a team scoreboard",
+      "status": "pending"
+    },
+    {
       "id": "classroom-this-or-that-kids",
       "page": "/this-or-that/kids",
       "path": "public/art/classroom/this-or-that-kids.jpg",

@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "new-year-001",
+    "question": "In which city does the famous crystal ball drop every New Year's Eve in Times Square?",
+    "answer": "New York City",
+    "distractors": [
+      "Chicago",
+      "Boston",
+      "Los Angeles"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "The Times Square Ball has descended atop One Times Square in Manhattan since 1907."
+  },
+  {
+    "id": "new-year-002",
+    "question": "Which Scottish song is traditionally sung at midnight on New Year's Eve across English-speaking countries?",
+    "answer": "Auld Lang Syne",
+    "distractors": [
+      "Loch Lomond",
+      "Danny Boy",
+      "Greensleeves"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Robert Burns adapted the Scots poem \"Auld Lang Syne\" in 1788, meaning \"for old times' sake.\""
+  },
+  {
+    "id": "new-year-003",
+    "question": "On what date is New Year's Eve celebrated in the Gregorian calendar?",
+    "answer": "December 31",
+    "distractors": [
+      "December 30",
+      "January 1",
+      "December 26"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "December 31 is the final day of the Gregorian year before January 1 begins the next."
+  },
+  {
+    "id": "new-year-004",
+    "question": "Which Roman god of beginnings and doorways gave the month of January its name?",
+    "answer": "Janus",
+    "distractors": [
+      "Jupiter",
+      "Mars",
+      "Saturn"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Janus was depicted with two faces looking backward and forward, fitting the turn of the year."
+  },
+  {
+    "id": "new-year-005",
+    "question": "How many grapes do people in Spain traditionally eat at midnight on New Year's Eve for good luck?",
+    "answer": "12",
+    "distractors": [
+      "7",
+      "10",
+      "24"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "In Spain, eating one grape on each of the 12 midnight clock chimes symbolizes a lucky year ahead."
+  },
+  {
+    "id": "new-year-006",
+    "question": "What sparkling wine from northeastern France is traditionally uncorked for a midnight toast?",
+    "answer": "Champagne",
+    "distractors": [
+      "Bordeaux",
+      "Chianti",
+      "Chardonnay"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Only sparkling wine produced in the Champagne region of France under strict rules can bear the name Champagne."
+  },
+  {
+    "id": "new-year-007",
+    "question": "Which famous Australian landmark is the centerpiece of Sydney's New Year's Eve fireworks?",
+    "answer": "Sydney Harbour Bridge",
+    "distractors": [
+      "Uluru",
+      "Melbourne Cricket Ground",
+      "Great Ocean Road"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Sydney's midnight pyrotechnics launch from the Sydney Harbour Bridge, the Opera House and barges in the harbor."
+  },
+  {
+    "id": "new-year-008",
+    "question": "What are personal promises made at the start of a new year commonly called?",
+    "answer": "New Year's resolutions",
+    "distractors": [
+      "New Year's oaths",
+      "Midnight charters",
+      "January vows"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Resolutions are goals people set on January 1 to build new habits or break old ones."
+  },
+  {
+    "id": "new-year-009",
+    "question": "Which famous London clock tower chimes midnight to welcome the New Year?",
+    "answer": "Elizabeth Tower (Big Ben)",
+    "distractors": [
+      "Tower Bridge",
+      "The Shard",
+      "Buckingham Palace"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "The Great Bell known as Big Ben inside the Elizabeth Tower rings out twelve times at midnight in London."
+  },
+  {
+    "id": "new-year-010",
+    "question": "In the American South, which bean is traditionally eaten on New Year's Day for prosperity?",
+    "answer": "Black-eyed peas",
+    "distractors": [
+      "Kidney beans",
+      "Chickpeas",
+      "Lima beans"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Black-eyed peas, often cooked in Hoppin' John alongside greens, are a classic Southern symbol of good fortune."
+  },
+  {
+    "id": "new-year-011",
+    "question": "Which color do crowds in Brazil traditionally wear on New Year's Eve to invite peace?",
+    "answer": "White",
+    "distractors": [
+      "Black",
+      "Silver",
+      "Purple"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Across Brazil, especially on Rio de Janeiro's Copacabana Beach, revelers dress in white for peace and renewal."
+  },
+  {
+    "id": "new-year-012",
+    "question": "What is the traditional name for New Year's Eve celebrations in Scotland?",
+    "answer": "Hogmanay",
+    "distractors": [
+      "Beltane",
+      "Samhain",
+      "Guy Fawkes Night"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Hogmanay is Scotland's historic New Year's Eve celebration, featuring torchlight parades and first-footing."
+  },
+  {
+    "id": "new-year-013",
+    "question": "Which iconic flower-covered parade takes place in Pasadena, California every New Year's Day?",
+    "answer": "The Tournament of Roses Parade",
+    "distractors": [
+      "The Macy's Parade",
+      "The Mardi Gras Parade",
+      "The Cherry Blossom Parade"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Held since 1890, the Rose Parade features floats covered in flowers, seeds and natural materials."
+  },
+  {
+    "id": "new-year-014",
+    "question": "What small pieces of colored paper are famously showered over Times Square at midnight?",
+    "answer": "Confetti",
+    "distractors": [
+      "Streamers",
+      "Tinsel",
+      "Glitter"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Around 3,000 pounds of confetti, including handwritten New Year's wishes, are dropped over Times Square at midnight."
+  },
+  {
+    "id": "new-year-015",
+    "question": "Which two allegorical figures represent the outgoing year and the incoming year in classic illustrations?",
+    "answer": "Father Time and Baby New Year",
+    "distractors": [
+      "Jack Frost and Spring",
+      "Old Man Winter and Cupid",
+      "Chronos and Santa Claus"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Bearded Father Time passes his hourglass to Baby New Year in editorial cartoons every December."
+  },
+  {
+    "id": "new-year-016",
+    "question": "In Japan, what kind of noodles are traditionally eaten on New Year's Eve to symbolize a long life?",
+    "answer": "Soba noodles",
+    "distractors": [
+      "Ramen noodles",
+      "Pad Thai noodles",
+      "Egg noodles"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Toshikoshi soba (year-crossing buckwheat noodles) represent longevity and cutting away the old year's hardships."
+  },
+  {
+    "id": "new-year-017",
+    "question": "How many seconds long is the famous final countdown to midnight in Times Square?",
+    "answer": "60 seconds",
+    "distractors": [
+      "10 seconds",
+      "30 seconds",
+      "90 seconds"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "The Times Square Ball begins its descent at 11:59 p.m. EST, taking exactly one minute to reach the bottom."
+  },
+  {
+    "id": "new-year-018",
+    "question": "In Italy, which coin-shaped legumes are traditionally eaten on New Year's Eve for wealth?",
+    "answer": "Lentils",
+    "distractors": [
+      "Green peas",
+      "Pinto beans",
+      "Edamame"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Lentils look like tiny coins and swell when cooked, making them a traditional Italian symbol of growing prosperity."
+  },
+  {
+    "id": "new-year-019",
+    "question": "Which Swedish pop group released the classic 1980 song \"Happy New Year\"?",
+    "answer": "ABBA",
+    "distractors": [
+      "Ace of Base",
+      "Roxette",
+      "Europe"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "ABBA recorded \"Happy New Year\" for their 1980 album Super Trouper, and it remains a New Year's staple."
+  },
+  {
+    "id": "new-year-020",
+    "question": "What common leap-year date is added to the calendar every four years to stay aligned with Earth's orbit?",
+    "answer": "February 29",
+    "distractors": [
+      "January 32",
+      "December 32",
+      "March 0"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Adding February 29 roughly every four years compensates for Earth taking about 365.2422 days to orbit the Sun."
+  },
+  {
+    "id": "new-year-021",
+    "question": "In the Philippines, what shape of fruit is traditionally displayed on the table for New Year's Eve?",
+    "answer": "Round",
+    "distractors": [
+      "Star-shaped",
+      "Square",
+      "Triangular"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Round fruits—often twelve of them—resemble coins and symbolize prosperity for each month of the year."
+  },
+  {
+    "id": "new-year-022",
+    "question": "Which famous beach in Rio de Janeiro hosts millions of revelers for New Year's Eve?",
+    "answer": "Copacabana Beach",
+    "distractors": [
+      "Bondi Beach",
+      "Waikiki Beach",
+      "Miami Beach"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Rio's Réveillon celebration on Copacabana Beach draws millions for live concerts and oceanfront fireworks."
+  },
+  {
+    "id": "new-year-023",
+    "question": "What winter event involves participants jumping into freezing lakes or oceans on New Year's Day?",
+    "answer": "Polar Bear Plunge",
+    "distractors": [
+      "Icebreaker Dash",
+      "Arctic Sprint",
+      "Frostbite Swim"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Polar Bear Plunges take place in cities like Vancouver, Coney Island and Scheveningen every January 1."
+  },
+  {
+    "id": "new-year-024",
+    "question": "Which Irish rock band released the hit song \"New Year's Day\" in 1983?",
+    "answer": "U2",
+    "distractors": [
+      "The Cranberries",
+      "Coldplay",
+      "Oasis"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "\"New Year's Day\" was the lead single from U2's 1983 album War and became their first UK top-ten hit."
+  },
+  {
+    "id": "new-year-025",
+    "question": "In Denmark, what household items do friends playfully smash on each other's doorsteps for New Year's luck?",
+    "answer": "Old plates and dishes",
+    "distractors": [
+      "Flower pots",
+      "Glass bottles",
+      "Wooden spoons"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "A bigger pile of broken dishes outside a Danish front door on January 1 is said to show how many loyal friends you have."
+  },
+  {
+    "id": "new-year-026",
+    "question": "What do people in Colombia carry around the block at midnight if they hope to travel more in the coming year?",
+    "answer": "An empty suitcase",
+    "distractors": [
+      "A paper airplane",
+      "A globe",
+      "A train ticket"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Walking or running around the block with an empty suitcase is a popular Latin American custom to invite travel."
+  },
+  {
+    "id": "new-year-027",
+    "question": "Which country invented gunpowder, the key ingredient in modern New Year's Eve fireworks?",
+    "answer": "China",
+    "distractors": [
+      "Italy",
+      "Egypt",
+      "Greece"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Chinese alchemists discovered black powder during the Tang dynasty and created the earliest bamboo firecrackers."
+  },
+  {
+    "id": "new-year-028",
+    "question": "In Greece, what hidden object is baked inside the New Year's cake called Vasilopita?",
+    "answer": "A coin",
+    "distractors": [
+      "An almond",
+      "A ring",
+      "A clove"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Whoever receives the slice of Vasilopita containing the hidden coin (flouri) is said to enjoy good luck all year."
+  },
+  {
+    "id": "new-year-029",
+    "question": "Which leafy green vegetable is traditionally paired with black-eyed peas in the U.S. South on New Year's Day to symbolize paper money?",
+    "answer": "Collard greens",
+    "distractors": [
+      "Iceberg lettuce",
+      "Arugula",
+      "Bok choy"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Stewed collard greens represent folding money, while black-eyed peas symbolize coins and cornbread represents gold."
+  },
+  {
+    "id": "new-year-030",
+    "question": "What is the popular health challenge where participants abstain from alcohol for the entire month of January?",
+    "answer": "Dry January",
+    "distractors": [
+      "Clean January",
+      "Zero Month",
+      "Clear Start"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Alcohol Change UK formally launched the Dry January campaign in 2013, and millions join worldwide each year."
+  },
+  {
+    "id": "new-year-031",
+    "question": "In the 1989 romantic comedy \"When Harry Met Sally...\", during which holiday does Harry confess his love to Sally?",
+    "answer": "New Year's Eve",
+    "distractors": [
+      "Valentine's Day",
+      "Christmas Eve",
+      "Thanksgiving"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Harry runs across Manhattan to a New Year's Eve party to tell Sally he wants the rest of his life to start immediately."
+  },
+  {
+    "id": "new-year-032",
+    "question": "How many days are in a standard non-leap Gregorian year?",
+    "answer": "365",
+    "distractors": [
+      "360",
+      "364",
+      "366"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "A common Gregorian year has 365 days across twelve months, while a leap year has 366."
+  },
+  {
+    "id": "new-year-033",
+    "question": "Which European capital hosts the world-famous New Year's Concert performed by its Philharmonic Orchestra every January 1?",
+    "answer": "Vienna",
+    "distractors": [
+      "Paris",
+      "Prague",
+      "Zurich"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "The Vienna Philharmonic broadcasts its New Year's Concert from the Golden Hall of the Musikverein to over 90 countries."
+  },
+  {
+    "id": "new-year-034",
+    "question": "In Brazil, how many ocean waves do revelers traditionally jump over at midnight while making wishes?",
+    "answer": "7",
+    "distractors": [
+      "3",
+      "5",
+      "12"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Jumping seven waves at the beach honors Yemanja, the sea deity in Afro-Brazilian traditions, with one wish per wave."
+  },
+  {
+    "id": "new-year-035",
+    "question": "What traditional New Year's Day college football game is played right after the Rose Parade in Pasadena?",
+    "answer": "The Rose Bowl",
+    "distractors": [
+      "The Orange Bowl",
+      "The Sugar Bowl",
+      "The Cotton Bowl"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "First played in 1902, the Rose Bowl is nicknamed \"The Granddaddy of Them All\" among college football bowl games."
+  },
+  {
+    "id": "new-year-036",
+    "question": "Which chemical element gives fireworks a bright red color?",
+    "answer": "Strontium",
+    "distractors": [
+      "Copper",
+      "Sodium",
+      "Magnesium"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Strontium salts burn with a vivid crimson flame in pyrotechnic shells."
+  },
+  {
+    "id": "new-year-037",
+    "question": "What is the name of the traditional Japanese New Year holiday celebrated from January 1 to January 3?",
+    "answer": "Shogatsu",
+    "distractors": [
+      "Hanami",
+      "Obon",
+      "Tanabata"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Shogatsu (or Oshogatsu) is Japan's most important annual holiday, marked by temple visits and family meals."
+  },
+  {
+    "id": "new-year-038",
+    "question": "In the United States, what classic noisemaker unrolls when you blow into it at a New Year's Eve party?",
+    "answer": "A party horn (blowout)",
+    "distractors": [
+      "A kazoo",
+      "A cowbell",
+      "A vuvuzela"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Paper party horns or blowouts uncoil with a loud buzz when blown, making them a staple of midnight countdowns."
+  },
+  {
+    "id": "new-year-039",
+    "question": "Which country celebrates Songkran as its traditional New Year with nationwide water festivals in April?",
+    "answer": "Thailand",
+    "distractors": [
+      "Vietnam",
+      "South Korea",
+      "Malaysia"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "Songkran marks the traditional Thai New Year each April, symbolizing cleansing and a fresh start."
+  },
+  {
+    "id": "new-year-040",
+    "question": "What American singer-songwriter closed her 2017 album \"Reputation\" with the piano ballad \"New Year's Day\"?",
+    "answer": "Taylor Swift",
+    "distractors": [
+      "Adele",
+      "Lorde",
+      "Billie Eilish"
+    ],
+    "category": "new-year",
+    "difficulty": "easy",
+    "explanation": "\"New Year's Day\" is the final track on Reputation, focusing on cleaning up bottles after the midnight party."
+  },
+  {
+    "id": "new-year-041",
+    "question": "In what year was the first New Year's Eve ball dropped in Times Square?",
+    "answer": "1907",
+    "distractors": [
+      "1899",
+      "1920",
+      "1935"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "On December 31, 1907, a 700-pound iron-and-wood ball lit by 100 bulbs was lowered to welcome 1908."
+  },
+  {
+    "id": "new-year-042",
+    "question": "How many times do Buddhist temples in Japan ring their bells on New Year's Eve during Joya no Kane?",
+    "answer": "108",
+    "distractors": [
+      "12",
+      "64",
+      "100"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Temples strike the bell 108 times to dispel the 108 earthly desires in Buddhist teaching, with the final ring at midnight."
+  },
+  {
+    "id": "new-year-043",
+    "question": "Which ancient civilization is credited with recording the earliest New Year's resolutions around 4,000 years ago?",
+    "answer": "The Babylonians",
+    "distractors": [
+      "The Vikings",
+      "The Aztecs",
+      "The Spartans"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "During their spring festival Akitu, ancient Babylonians promised their gods to pay debts and return borrowed tools."
+  },
+  {
+    "id": "new-year-044",
+    "question": "Which Pacific island nation is the first country in the world to welcome January 1 each year?",
+    "answer": "Kiribati",
+    "distractors": [
+      "New Zealand",
+      "Fiji",
+      "Japan"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Kiribati's Line Islands (including Kiritimati) sit in UTC+14, the earliest time zone on Earth."
+  },
+  {
+    "id": "new-year-045",
+    "question": "In Scottish Hogmanay custom, what is the tradition called where the first visitor after midnight brings luck?",
+    "answer": "First-footing",
+    "distractors": [
+      "Door-stepping",
+      "Midnight calling",
+      "Threshold walking"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "A \"first-footer\" traditionally arrives just after midnight carrying symbolic gifts such as shortbread, coal or whisky."
+  },
+  {
+    "id": "new-year-046",
+    "question": "What 18-minute British comedy sketch from 1963 is broadcast every New Year's Eve across Germany and Scandinavia?",
+    "answer": "Dinner for One",
+    "distractors": [
+      "Fawlty Towers",
+      "The Two Ronnies",
+      "Mr. Bean's Holiday"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Starring Freddie Frinton and May Warden, \"Dinner for One\" became a beloved German Silvester tradition despite being little known in Britain."
+  },
+  {
+    "id": "new-year-047",
+    "question": "What is the German and Austrian name for New Year's Eve, named after a fourth-century pope?",
+    "answer": "Silvester",
+    "distractors": [
+      "Sankt Nikolaus",
+      "Walpurgisnacht",
+      "Fastnacht"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "December 31 is the feast day of Pope Sylvester I, so German-speaking countries call New Year's Eve Silvester."
+  },
+  {
+    "id": "new-year-048",
+    "question": "Which long-running American television host anchored \"New Year's Rockin' Eve\" from 1972 until his death in 2012?",
+    "answer": "Dick Clark",
+    "distractors": [
+      "Johnny Carson",
+      "Ed Sullivan",
+      "Bob Barker"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Dick Clark created and hosted the broadcast for four decades, and the show still carries his name."
+  },
+  {
+    "id": "new-year-049",
+    "question": "In which two years during World War II was the Times Square Ball not lowered due to wartime dimout rules?",
+    "answer": "1942 and 1943",
+    "distractors": [
+      "1939 and 1940",
+      "1944 and 1945",
+      "1917 and 1918"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Crowds still gathered in Times Square in 1942 and 1943, observing a minute of silence followed by chimes from sound trucks."
+  },
+  {
+    "id": "new-year-050",
+    "question": "Which Roman leader established January 1 as the first day of the civil year in 45 BCE?",
+    "answer": "Julius Caesar",
+    "distractors": [
+      "Augustus",
+      "Nero",
+      "Constantine"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Julius Caesar's Julian calendar reform moved the start of the year permanently to January 1."
+  },
+  {
+    "id": "new-year-051",
+    "question": "What is the traditional Persian and Central Asian New Year celebrated on the March vernal equinox?",
+    "answer": "Nowruz",
+    "distractors": [
+      "Diwali",
+      "Eid al-Fitr",
+      "Tet"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Nowruz means \"New Day\" in Persian and has been celebrated for over 3,000 years at the exact moment of spring's arrival."
+  },
+  {
+    "id": "new-year-052",
+    "question": "Which U.S. city is home to the Mummers Parade, held every New Year's Day since 1901?",
+    "answer": "Philadelphia",
+    "distractors": [
+      "New Orleans",
+      "Baltimore",
+      "Pittsburgh"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Philadelphia's Mummers Parade is one of the oldest folk parades in the United States, featuring string bands and elaborate costumes."
+  },
+  {
+    "id": "new-year-053",
+    "question": "What is the name of the Jewish New Year, marked by blowing the ram's horn called a shofar?",
+    "answer": "Rosh Hashanah",
+    "distractors": [
+      "Yom Kippur",
+      "Passover",
+      "Purim"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Rosh Hashanah translates to \"head of the year\" and begins the High Holy Days in the autumn."
+  },
+  {
+    "id": "new-year-054",
+    "question": "What do people in Denmark traditionally jump off at the stroke of midnight to \"leap\" into the New Year?",
+    "answer": "A chair",
+    "distractors": [
+      "A doorstep",
+      "A haystack",
+      "A dock"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Jumping off a chair at midnight (\"at hoppe ind i det nye år\") is a Danish custom said to ward off bad spirits."
+  },
+  {
+    "id": "new-year-055",
+    "question": "Which metal salt produces bright green sparks in fireworks?",
+    "answer": "Barium",
+    "distractors": [
+      "Lithium",
+      "Calcium",
+      "Potassium"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Barium chloride and other barium compounds emit vibrant emerald-green light when heated in fireworks."
+  },
+  {
+    "id": "new-year-056",
+    "question": "What is the Vietnamese Lunar New Year festival called?",
+    "answer": "Tet",
+    "distractors": [
+      "Chuseok",
+      "Seollal",
+      "Losar"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Tet Nguyen Dan—shortened to Tet—marks the arrival of spring on the Vietnamese lunisolar calendar."
+  },
+  {
+    "id": "new-year-057",
+    "question": "In the 1960 Best Picture winner \"The Apartment\", which classic line closes the film on New Year's Eve?",
+    "answer": "Shut up and deal.",
+    "distractors": [
+      "Here's looking at you, kid.",
+      "Nobody's perfect.",
+      "Play it again."
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Fran Kubelik (Shirley MacLaine) delivers \"Shut up and deal\" to C.C. Baxter (Jack Lemmon) over a midnight game of gin rummy."
+  },
+  {
+    "id": "new-year-058",
+    "question": "Which country celebrates the New Year with deep-fried Dutch doughnut balls called oliebollen?",
+    "answer": "The Netherlands",
+    "distractors": [
+      "Switzerland",
+      "Ireland",
+      "Portugal"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Oliebollen—dusted with powdered sugar and often studded with raisins—are sold at street stalls across the Netherlands every December."
+  },
+  {
+    "id": "new-year-059",
+    "question": "What is the traditional Korean Lunar New Year holiday called?",
+    "answer": "Seollal",
+    "distractors": [
+      "Dano",
+      "Chuseok",
+      "Hangul Day"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "During Seollal, families perform ancestral rites, bow to elders (sebae) and eat sliced rice cake soup (tteokguk)."
+  },
+  {
+    "id": "new-year-060",
+    "question": "In Japan, what multi-tiered lacquered box of symbolic New Year dishes is prepared to eat during the first days of January?",
+    "answer": "Osechi-ryori",
+    "distractors": [
+      "Kaiseki",
+      "Bento-matsu",
+      "Sukiyaki"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Each item in osechi-ryori carries a wish—such as black beans for health and sweet rolled omelette for scholarship."
+  },
+  {
+    "id": "new-year-061",
+    "question": "Which European country is famous for watching the New Year's Eve sky over the Brandenburg Gate?",
+    "answer": "Germany",
+    "distractors": [
+      "Belgium",
+      "Poland",
+      "Austria"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Berlin's Brandenburg Gate hosts one of Europe's largest open-air New Year's Eve concerts and fireworks displays."
+  },
+  {
+    "id": "new-year-062",
+    "question": "What traditional Southern dish combines black-eyed peas, rice and pork for New Year's Day?",
+    "answer": "Hoppin' John",
+    "distractors": [
+      "Jambalaya",
+      "Gumbo",
+      "Brunswick stew"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Hoppin' John originated in the Lowcountry of South Carolina and Georgia and is eaten on January 1 for prosperity."
+  },
+  {
+    "id": "new-year-063",
+    "question": "Which famous ship is capsized by a rogue wave at a New Year's Eve party in the 1972 disaster film?",
+    "answer": "The SS Poseidon",
+    "distractors": [
+      "The RMS Lusitania",
+      "The SS Andrea Doria",
+      "The SS Minnow"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "In The Poseidon Adventure, passengers are singing \"Auld Lang Syne\" in the ballroom when the tidal wave strikes."
+  },
+  {
+    "id": "new-year-064",
+    "question": "What glassmaker has crafted the crystal triangles on the modern Times Square Ball since 1999?",
+    "answer": "Waterford Crystal",
+    "distractors": [
+      "Baccarat",
+      "Swarovski",
+      "Murano"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Waterford Crystal of Ireland produces the thousands of intricate crystal triangles that cover the Times Square Ball."
+  },
+  {
+    "id": "new-year-065",
+    "question": "In Ecuador and parts of Colombia, what life-size effigies are burned at midnight to leave bad memories behind?",
+    "answer": "Año Viejo dolls",
+    "distractors": [
+      "Piñatas",
+      "Scarecrow lanterns",
+      "Straw crowns"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Families build \"Año Viejo\" (Old Year) dummies stuffed with paper and burn them at midnight to symbolize renewal."
+  },
+  {
+    "id": "new-year-066",
+    "question": "Which U.S. state holds the famous \"Peach Drop\" in Atlanta on New Year's Eve?",
+    "answer": "Georgia",
+    "distractors": [
+      "South Carolina",
+      "Alabama",
+      "Tennessee"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Modeled on New York's ball drop, Atlanta's Peach Drop lowered an 800-pound fiberglass peach starting in 1989."
+  },
+  {
+    "id": "new-year-067",
+    "question": "Which bandleader popularized \"Auld Lang Syne\" as America's midnight anthem through decades of radio and TV broadcasts?",
+    "answer": "Guy Lombardo",
+    "distractors": [
+      "Glenn Miller",
+      "Benny Goodman",
+      "Duke Ellington"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Guy Lombardo and his Royal Canadians broadcast \"Auld Lang Syne\" from New York every New Year's Eve from 1929 to 1976."
+  },
+  {
+    "id": "new-year-068",
+    "question": "What does the Scottish phrase \"Auld Lang Syne\" translate to in standard English?",
+    "answer": "Old long since (days gone by)",
+    "distractors": [
+      "Good cheer tonight",
+      "Ring in the bells",
+      "Until we meet again"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Literally \"old long since,\" the phrase idiomatically means \"for old times' sake\" or \"days gone by.\""
+  },
+  {
+    "id": "new-year-069",
+    "question": "In which Japanese tradition do people make their first shrine or temple visit of the year in early January?",
+    "answer": "Hatsumode",
+    "distractors": [
+      "Matsuri",
+      "Koyo",
+      "Setsubun"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Millions visit Shinto shrines and Buddhist temples during Hatsumode to draw fortunes (omikuji) and pray for good luck."
+  },
+  {
+    "id": "new-year-070",
+    "question": "Which Italian sweet bread, studded with raisins and candied citrus, is enjoyed throughout Christmas and New Year's?",
+    "answer": "Panettone",
+    "distractors": [
+      "Focaccia",
+      "Ciabatta",
+      "Brioche"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Originating in Milan, dome-shaped panettone is served across Italy and South America through New Year's Day."
+  },
+  {
+    "id": "new-year-071",
+    "question": "Which metal produces blue light in fireworks—one of the hardest colors for pyrotechnicians to perfect?",
+    "answer": "Copper",
+    "distractors": [
+      "Iron",
+      "Zinc",
+      "Aluminum"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Copper(I) chloride emits blue light only within a narrow temperature window, making pure blue fireworks notoriously tricky."
+  },
+  {
+    "id": "new-year-072",
+    "question": "In what month is the Ethiopian New Year, Enkutatash, celebrated?",
+    "answer": "September",
+    "distractors": [
+      "January",
+      "March",
+      "November"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Enkutatash falls on September 11 (or September 12 in leap years) on the Gregorian calendar, marking the end of the rainy season."
+  },
+  {
+    "id": "new-year-073",
+    "question": "In \"The Godfather Part II\", in which city does Michael Corleone famously confront Fredo at a New Year's Eve party?",
+    "answer": "Havana",
+    "distractors": [
+      "Las Vegas",
+      "Miami",
+      "New York City"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "As midnight strikes on December 31, 1958 in Havana, Michael delivers his famous line: \"I know it was you, Fredo.\""
+  },
+  {
+    "id": "new-year-074",
+    "question": "What traditional Estonian custom says eating 7, 9 or 12 meals on New Year's Day brings abundant strength?",
+    "answer": "Eating lucky-numbered meals",
+    "distractors": [
+      "Fasting until noon",
+      "Sharing one giant loaf",
+      "Cooking outdoors"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Estonian folklore holds that eating 7, 9 or 12 meals—and leaving a little on the plate for visiting spirits—brings abundance."
+  },
+  {
+    "id": "new-year-075",
+    "question": "Which iconic bridge in London frames the city's official Thames fireworks beside the London Eye?",
+    "answer": "Westminster Bridge",
+    "distractors": [
+      "Brooklyn Bridge",
+      "Golden Gate Bridge",
+      "Charles Bridge"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "The London Eye and Westminster Bridge sit directly across the Thames from Big Ben during London's midnight broadcast."
+  },
+  {
+    "id": "new-year-076",
+    "question": "In Switzerland, what sweet treat do people playfully drop onto the floor on New Year's Eve for good luck?",
+    "answer": "A scoop of ice cream",
+    "distractors": [
+      "A chocolate truffle",
+      "A sugar cube",
+      "A piece of meringue"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Dropping a dollop of ice cream or cream onto the floor is a lighthearted Swiss custom symbolizing abundance."
+  },
+  {
+    "id": "new-year-077",
+    "question": "What is the informal nickname fitness app Strava gave to the second Friday in January, when many resolutions fade?",
+    "answer": "Quitter's Day",
+    "distractors": [
+      "Blue Monday",
+      "Slump Friday",
+      "Drop-Off Day"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Strava analyzed millions of workout logs and coined \"Quitter's Day\" for the second Friday in January."
+  },
+  {
+    "id": "new-year-078",
+    "question": "In which 1983 Eddie Murphy and Dan Aykroyd comedy does a climactic train scene take place on New Year's Eve?",
+    "answer": "Trading Places",
+    "distractors": [
+      "Ghostbusters",
+      "Coming to America",
+      "Beverly Hills Cop"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "The heroes disguise themselves at a New Year's Eve party aboard a train to intercept the Duke brothers' crop report."
+  },
+  {
+    "id": "new-year-079",
+    "question": "How many animals make up the traditional Chinese Zodiac cycle that changes each Lunar New Year?",
+    "answer": "12",
+    "distractors": [
+      "8",
+      "10",
+      "16"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "The twelve-year cycle runs from Rat through Pig: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig."
+  },
+  {
+    "id": "new-year-080",
+    "question": "What traditional French name is used for a lavish New Year's Eve midnight dinner?",
+    "answer": "Réveillon",
+    "distractors": [
+      "Aperitif",
+      "Boulangerie",
+      "Soirée Blanche"
+    ],
+    "category": "new-year",
+    "difficulty": "medium",
+    "explanation": "Derived from the French verb réveiller (\"to stay awake\"), Réveillon refers to the festive late-night feast on Christmas Eve and New Year's Eve."
+  },
+  {
+    "id": "new-year-081",
+    "question": "In what year did Pope Gregory XIII introduce the Gregorian calendar, restoring January 1 as New Year's Day across Catholic Europe?",
+    "answer": "1582",
+    "distractors": [
+      "1492",
+      "1648",
+      "1752"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Pope Gregory XIII issued the papal bull Inter gravissimas in 1582 to correct drift in the Julian calendar."
+  },
+  {
+    "id": "new-year-082",
+    "question": "Before Britain and its American colonies adopted the Gregorian calendar in 1752, on what date did the legal New Year begin?",
+    "answer": "March 25",
+    "distractors": [
+      "March 1",
+      "December 25",
+      "April 1"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "England observed Lady Day (March 25) as the legal start of the year until the Calendar (New Style) Act took effect in 1752."
+  },
+  {
+    "id": "new-year-083",
+    "question": "Which uninhabited U.S. territories in the UTC-12 time zone are the very last places on Earth to enter January 1?",
+    "answer": "Baker Island and Howland Island",
+    "distractors": [
+      "Midway Atoll and Wake Island",
+      "Guam and Saipan",
+      "Easter Island and Pitcairn"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Baker and Howland Islands lie in UTC-12, entering the New Year 26 hours after Kiribati's Line Islands."
+  },
+  {
+    "id": "new-year-084",
+    "question": "What is the exact diameter of the modern geodesic Times Square New Year's Eve Ball installed in 2008?",
+    "answer": "12 feet",
+    "distractors": [
+      "6 feet",
+      "18 feet",
+      "24 feet"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "The permanent Times Square Ball measures 12 feet across, weighs 11,875 pounds and carries 2,688 Waterford crystal triangles."
+  },
+  {
+    "id": "new-year-085",
+    "question": "Who built the original 1907 Times Square New Year's Eve Ball?",
+    "answer": "Jacob Starr",
+    "distractors": [
+      "Thomas Edison",
+      "Louis Comfort Tiffany",
+      "Nikola Tesla"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Ukrainian-born metalworker Jacob Starr of Strauss Signs constructed the first 700-pound iron-and-wood ball for Adolph Ochs."
+  },
+  {
+    "id": "new-year-086",
+    "question": "What was the original maritime invention that inspired New York Times publisher Adolph Ochs to drop a ball on New Year's Eve?",
+    "answer": "A harbor time ball",
+    "distractors": [
+      "A lighthouse beacon",
+      "A ship's compass",
+      "A foghorn buoy"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Time balls—like the one installed at Greenwich Observatory in 1833—dropped at noon so ships in port could set their chronometers."
+  },
+  {
+    "id": "new-year-087",
+    "question": "What is the traditional German New Year's Eve fortune-telling custom of pouring molten wax or tin into cold water called?",
+    "answer": "Bleigießen (or Wachsgießen)",
+    "distractors": [
+      "Rauhnächte",
+      "Krampuslauf",
+      "Stollenbacken"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "After EU restrictions on lead in 2018, traditional Bleigießen (lead pouring) shifted to wax (Wachsgießen) or tin."
+  },
+  {
+    "id": "new-year-088",
+    "question": "Which country switched its side of the International Date Line in December 2011, skipping December 30 entirely?",
+    "answer": "Samoa",
+    "distractors": [
+      "Tonga",
+      "Palau",
+      "Vanuatu"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Samoa (along with Tokelau) moved west of the Date Line to align its business week with Australia and New Zealand."
+  },
+  {
+    "id": "new-year-089",
+    "question": "What traditional Scottish Hogmanay drink is made from hot ale, whisky, eggs, nutmeg and sugar?",
+    "answer": "Het Pint",
+    "distractors": [
+      "Wassail",
+      "Atholl Brose",
+      "Syllabub"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "First-footers in 18th- and 19th-century Scotland carried copper kettles of Het Pint to share with neighbors after midnight."
+  },
+  {
+    "id": "new-year-090",
+    "question": "Which country celebrates its traditional New Year, Losar, across Himalayan regions like Tibet and Bhutan?",
+    "answer": "Tibet (and Himalayan regions)",
+    "distractors": [
+      "Mongolia",
+      "Sri Lanka",
+      "Cambodia"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Losar combines the Tibetan words \"lo\" (year) and \"sar\" (new) and lasts fifteen days on the Tibetan lunisolar calendar."
+  },
+  {
+    "id": "new-year-091",
+    "question": "What is the traditional Spanish public square in Madrid where crowds gather to eat twelve grapes at midnight?",
+    "answer": "Puerta del Sol",
+    "distractors": [
+      "Plaza Mayor",
+      "Plaça de Catalunya",
+      "Plaza de España"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Spain's national television broadcasts the twelve chimes from the Real Casa de Correos clock tower in Puerta del Sol."
+  },
+  {
+    "id": "new-year-092",
+    "question": "In what year was the world's first televised New Year's Eve ball drop broadcast in New York?",
+    "answer": "1940",
+    "distractors": [
+      "1928",
+      "1952",
+      "1961"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "NBC's experimental station W2XBS aired the Times Square New Year's Eve celebration to early New York TV sets as 1940 arrived."
+  },
+  {
+    "id": "new-year-093",
+    "question": "Which English scientist documented the addition of sugar to wine for controlled secondary fermentation in 1662, predating Dom Pérignon's work?",
+    "answer": "Christopher Merret",
+    "distractors": [
+      "Robert Boyle",
+      "Isaac Newton",
+      "Robert Hooke"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Christopher Merret presented a paper to the Royal Society in 1662 describing how English bottlers made wines brisk and sparkling."
+  },
+  {
+    "id": "new-year-094",
+    "question": "What is the approximate pressure inside a chilled bottle of Champagne, measured in atmospheres?",
+    "answer": "5 to 6 atmospheres",
+    "distractors": [
+      "1 to 2 atmospheres",
+      "12 to 15 atmospheres",
+      "20 to 25 atmospheres"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Champagne bottles hold roughly 5 to 6 atmospheres (about 70–90 psi) of carbon dioxide—more than twice a typical car tire."
+  },
+  {
+    "id": "new-year-095",
+    "question": "In the Gregorian calendar, which century year is NOT a leap year despite being divisible by 4?",
+    "answer": "2100",
+    "distractors": [
+      "2000",
+      "2400",
+      "1600"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Century years are leap years only if divisible by 400, so 2000 was a leap year while 1900 and 2100 are not."
+  },
+  {
+    "id": "new-year-096",
+    "question": "What name is given to the extra second occasionally inserted at 23:59:60 UTC on December 31 or June 30?",
+    "answer": "A leap second",
+    "distractors": [
+      "A sidereal tick",
+      "An epoch pulse",
+      "A solar beat"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Since 1972, the International Earth Rotation Service has added 27 leap seconds to keep atomic UTC aligned with Earth's slowing spin."
+  },
+  {
+    "id": "new-year-097",
+    "question": "Which Balinese New Year is known as the \"Day of Silence,\" when the entire island shuts down lights, traffic and even its airport for 24 hours?",
+    "answer": "Nyepi",
+    "distractors": [
+      "Galungan",
+      "Wesak",
+      "Thaipusam"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Observed on the Balinese Saka calendar, Nyepi is dedicated to fasting, silence and self-reflection after Ogoh-ogoh parades the night before."
+  },
+  {
+    "id": "new-year-098",
+    "question": "Which country holds the Guinness World Record for the largest single-city New Year's Eve crowd and fireworks coastline along Copacabana?",
+    "answer": "Brazil",
+    "distractors": [
+      "Australia",
+      "United Arab Emirates",
+      "United States"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Rio de Janeiro's Copacabana Réveillon regularly gathers over two million people along its four-kilometer beachfront."
+  },
+  {
+    "id": "new-year-099",
+    "question": "In what year was the first \"New Year's Resolution\" phrase documented in print by a Boston newspaper?",
+    "answer": "1813",
+    "distractors": [
+      "1620",
+      "1776",
+      "1901"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "An 1813 Boston newspaper article mocked people who swore \"New Year resolutions\" on January 1 only to break them by week's end."
+  },
+  {
+    "id": "new-year-100",
+    "question": "Which composer's \"The Blue Danube\" waltz and \"Radetzky March\" are traditional encores at the Vienna New Year's Concert?",
+    "answer": "Johann Strauss II and I",
+    "distractors": [
+      "Wolfgang Amadeus Mozart",
+      "Ludwig van Beethoven",
+      "Franz Schubert"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "The Vienna Philharmonic closes every New Year's Concert with Johann Strauss II's \"The Blue Danube\" and Johann Strauss I's \"Radetzky March.\""
+  },
+  {
+    "id": "new-year-101",
+    "question": "In Japanese New Year decor, what are the paired pine-and-bamboo arrangements placed outside entrances called?",
+    "answer": "Kadomatsu",
+    "distractors": [
+      "Ikebana",
+      "Bonsai",
+      "Koinobori"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Kadomatsu (literally \"gate pine\") welcome ancestral spirits (toshigami) into homes and businesses for the New Year."
+  },
+  {
+    "id": "new-year-102",
+    "question": "What traditional Scottish New Year's Eve festival in Stonehaven features revelers swinging cages of burning embers overhead?",
+    "answer": "The Stonehaven Fireballs",
+    "distractors": [
+      "Up Helly Aa",
+      "Beltane Fire Festival",
+      "Comrie Flambeaux"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "During Stonehaven's Hogmanay ceremony, around 45 locals march down High Street swinging blazing wire cages to burn away evil spirits."
+  },
+  {
+    "id": "new-year-103",
+    "question": "Which U.S. town famously drops a giant lighted pickle on New Year's Eve?",
+    "answer": "Mount Olive, North Carolina",
+    "distractors": [
+      "Hershey, Pennsylvania",
+      "Boise, Idaho",
+      "Key West, Florida"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Home to the Mt. Olive Pickle Company, Mount Olive hosts its glowing Pickle Drop at 7 p.m. Eastern (midnight Greenwich Mean Time)."
+  },
+  {
+    "id": "new-year-104",
+    "question": "What traditional Greek New Year custom involves smashing a pomegranate against the front door after midnight?",
+    "answer": "Pomegranate smashing",
+    "distractors": [
+      "Olive branch burning",
+      "Fig tossing",
+      "Bread breaking"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "The more pomegranate seeds that scatter across the threshold, the more abundance and luck the household is said to receive."
+  },
+  {
+    "id": "new-year-105",
+    "question": "How many time zones cross midnight over the course of a full global New Year's celebration from first to last?",
+    "answer": "38",
+    "distractors": [
+      "24",
+      "12",
+      "30"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Because of half-hour, 45-minute and UTC+13/+14 offsets, the world actually enters the New Year across 38 distinct local midnights over 26 hours."
+  },
+  {
+    "id": "new-year-106",
+    "question": "In ancient Rome, what 445-day year did Julius Caesar decree in 46 BCE to realign the seasons before starting the Julian calendar?",
+    "answer": "The Year of Confusion",
+    "distractors": [
+      "The Long Winter",
+      "The Year of Janus",
+      "The Great Intercalation"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Historians dubbed 46 BCE the \"Year of Confusion\" because Caesar inserted 90 extra days so January 1, 45 BCE would match the solar cycle."
+  },
+  {
+    "id": "new-year-107",
+    "question": "Which Romanian New Year folk tradition involves dancers wearing ornate bear pelts or costumes to chase away winter spirits?",
+    "answer": "The Dance of the Bear (Jocul Ursului)",
+    "distractors": [
+      "Kukeri",
+      "Perchtenlauf",
+      "Busójárás"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "In northeastern Romania, troupes perform Jocul Ursului to drums and flutes between Christmas and New Year's to symbolize death and rebirth."
+  },
+  {
+    "id": "new-year-108",
+    "question": "Which country celebrates \"Old New Year\" on January 14 according to the traditional Julian calendar alongside January 1?",
+    "answer": "Russia (and several Eastern European nations)",
+    "distractors": [
+      "Norway",
+      "Portugal",
+      "Iceland"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Because the Julian calendar lags 13 days behind the Gregorian calendar, Russia, Serbia, Georgia and others mark Old New Year on January 14."
+  },
+  {
+    "id": "new-year-109",
+    "question": "What are the traditional Japanese New Year greeting cards designed to be delivered all at once on January 1 called?",
+    "answer": "Nengajo",
+    "distractors": [
+      "Origami",
+      "Ema",
+      "Haiku"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Japan Post guarantees that properly labeled nengajo mailed by late December are held and delivered together on New Year's morning."
+  },
+  {
+    "id": "new-year-110",
+    "question": "Which 1995 sci-fi thriller directed by Kathryn Bigelow is set during the final two days of 1999 leading up to the Y2K midnight?",
+    "answer": "Strange Days",
+    "distractors": [
+      "The Matrix",
+      "Gattaca",
+      "Twelve Monkeys"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Strange Days follows Lenny Nero through Los Angeles on December 30 and 31, 1999, culminating in a massive street countdown."
+  },
+  {
+    "id": "new-year-111",
+    "question": "In what year was the millennium bug known as Y2K feared to disrupt computer clocks at midnight?",
+    "answer": "2000",
+    "distractors": [
+      "1999",
+      "2001",
+      "2012"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Legacy software stored years as two digits, prompting worldwide code upgrades before midnight on January 1, 2000."
+  },
+  {
+    "id": "new-year-112",
+    "question": "In the 19th-century Irish tradition, what food was banged against the walls and doors of a house on New Year's Eve to ward off hunger?",
+    "answer": "Christmas bread (barmbrack)",
+    "distractors": [
+      "A turnip",
+      "A wheel of cheese",
+      "A cabbage"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Irish folklore described thumping bread against doors and walls on December 31 to banish bad luck and ensure plenty in the new year."
+  },
+  {
+    "id": "new-year-113",
+    "question": "Which Russian New Year's Eve fairy-tale figure, accompanied by his granddaughter Snegurochka, brings gifts on December 31?",
+    "answer": "Ded Moroz (Grandfather Frost)",
+    "distractors": [
+      "Baba Yaga",
+      "Koschei",
+      "Domovoi"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Ded Moroz and Snegurochka (the Snow Maiden) are central to Russian Novy God celebrations on New Year's Eve."
+  },
+  {
+    "id": "new-year-114",
+    "question": "What traditional Japanese soup containing pounded rice cakes (mochi) is eaten on New Year's morning?",
+    "answer": "Ozoni",
+    "distractors": [
+      "Miso-katsu",
+      "Tonkotsu",
+      "Oden"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Ozoni recipes vary dramatically by region—clear broth with rectangular mochi in eastern Japan and miso broth with round mochi in the west."
+  },
+  {
+    "id": "new-year-115",
+    "question": "Which Pennsylvania city rings in the New Year by raising a giant glowing Hershey's Kiss?",
+    "answer": "Hershey",
+    "distractors": [
+      "Lancaster",
+      "Allentown",
+      "Scranton"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Hershey, Pennsylvania has celebrated New Year's Eve since 2005 by raising—rather than dropping—a 300-pound illuminated Hershey's Kiss."
+  },
+  {
+    "id": "new-year-116",
+    "question": "What traditional Chilean New Year's Eve custom in the town of Talca involves families spending midnight in a cemetery?",
+    "answer": "Celebrating with departed loved ones",
+    "distractors": [
+      "Hunting for midnight fireflies",
+      "Lighting bonfires on hilltops",
+      "Ringing church bells at dawn"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "In Talca, the municipal cemetery opens at 11 p.m. with classical music and candlelight so families can welcome the New Year beside departed relatives."
+  },
+  {
+    "id": "new-year-117",
+    "question": "What name is given to the traditional Scottish Hogmanay practice of walking around with glowing fire-lit lanterns or torches in Edinburgh?",
+    "answer": "The Torchlight Procession",
+    "distractors": [
+      "The Lantern March",
+      "The Candle Vigil",
+      "The Hearth Walk"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Thousands of torchbearers wind through Edinburgh's Old Town each December 29–30 to open the city's Hogmanay festival."
+  },
+  {
+    "id": "new-year-118",
+    "question": "Which country celebrates the Sinhala and Tamil New Year (Aluth Avurudda) in mid-April when the Sun moves from Pisces to Aries?",
+    "answer": "Sri Lanka",
+    "distractors": [
+      "Nepal",
+      "Maldives",
+      "Mauritius"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "Aluth Avurudda is marked by boiling milk in an earthenware pot until it overflows as a symbol of prosperity."
+  },
+  {
+    "id": "new-year-119",
+    "question": "In the 1907 Times Square celebration, how many 25-watt incandescent bulbs illuminated the very first New Year's Eve Ball?",
+    "answer": "100",
+    "distractors": [
+      "25",
+      "250",
+      "500"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "The inaugural five-foot ball used 100 bulbs of 25 watts each, compared to over 32,000 LEDs on the modern crystal ball."
+  },
+  {
+    "id": "new-year-120",
+    "question": "Which Roman poet wrote in his \"Fasti\" that Romans exchanged sweet dates, figs and honey on January 1 so the year ahead would be sweet?",
+    "answer": "Ovid",
+    "distractors": [
+      "Virgil",
+      "Horace",
+      "Cicero"
+    ],
+    "category": "new-year",
+    "difficulty": "hard",
+    "explanation": "In Book 1 of the Fasti (8 CE), Ovid records Janus explaining why Romans offered sweet foods and coins (strenae) on the Kalends of January."
+  }
+]

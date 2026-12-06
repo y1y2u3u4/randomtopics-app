@@ -14,6 +14,7 @@ import sports from "@/data/trivia/sports.json";
 import food from "@/data/trivia/food.json";
 import halloween from "@/data/trivia/halloween.json";
 import christmas from "@/data/trivia/christmas.json";
+import newYear from "@/data/trivia/new-year.json";
 import { createRng, shuffle, type Rng } from "@/lib/randomGenerators";
 
 export { createRng };
@@ -22,9 +23,9 @@ export const TRIVIA_CATEGORY_IDS = [
   "general", "kids", "math", "science", "history", "geography", "movies", "music", "sports", "food",
 ] as const;
 export type TriviaCategory = (typeof TRIVIA_CATEGORY_IDS)[number];
-export type TriviaBank = TriviaCategory | "halloween" | "christmas";
+export type TriviaBank = TriviaCategory | "halloween" | "christmas" | "new-year";
 /** Seasonal banks get their own page and stay out of the main pool. */
-export type SeasonalBank = "halloween" | "christmas";
+export type SeasonalBank = "halloween" | "christmas" | "new-year";
 
 export const TRIVIA_CATEGORIES: Record<TriviaCategory, { label: string; emoji: string }> = {
   general: { label: "General knowledge", emoji: "🧠" },
@@ -55,12 +56,17 @@ export interface TriviaQuestion {
 }
 
 export const TRIVIA_BANKS: Record<TriviaBank, TriviaQuestion[]> = {
-  general, kids, math, science, history, geography, movies, music, sports, food, halloween, christmas,
+  general, kids, math, science, history, geography, movies, music, sports, food, halloween, christmas, "new-year": newYear,
 } as Record<TriviaBank, TriviaQuestion[]>;
 
 /** The ten evergreen categories (the main page's pool). */
 export const CATEGORY_TRIVIA: TriviaQuestion[] = TRIVIA_CATEGORY_IDS.flatMap((c) => TRIVIA_BANKS[c]);
-export const ALL_TRIVIA: TriviaQuestion[] = [...CATEGORY_TRIVIA, ...TRIVIA_BANKS.halloween, ...TRIVIA_BANKS.christmas];
+export const ALL_TRIVIA: TriviaQuestion[] = [
+  ...CATEGORY_TRIVIA,
+  ...TRIVIA_BANKS.halloween,
+  ...TRIVIA_BANKS.christmas,
+  ...TRIVIA_BANKS["new-year"],
+];
 
 export interface TriviaFilters {
   category: TriviaBank | "all";
@@ -151,4 +157,59 @@ export function sampleBank(bank: readonly TriviaQuestion[], count: number, seed:
   );
   const order = new Map(DIFFICULTIES.map((d, i) => [d, i]));
   return picks.slice(0, count).sort((a, b) => order.get(a.difficulty)! - order.get(b.difficulty)!);
+}
+
+/* ---------------- printable quiz sheet ---------------- */
+
+export interface PrintableQuizGroup {
+  id: string;
+  label: string;
+  startIndex: number;
+  questions: TriviaQuestion[];
+}
+
+const PRINT_DIFF_LABEL: Record<Difficulty, string> = {
+  easy: "Easy Round",
+  medium: "Medium Round",
+  hard: "Hard Round",
+};
+
+/**
+ * Group questions for the printable Quiz Sheet + Separate Answer Key.
+ * Keeps continuous 1-based numbering across groups so Question #N on the
+ * question pages always matches Answer #N on the separate answer key pages.
+ */
+export function buildPrintableQuizGroups(
+  bank: "categories" | SeasonalBank,
+  filters: TriviaFilters,
+): PrintableQuizGroup[] {
+  let rawGroups: { id: string; label: string; questions: TriviaQuestion[] }[];
+
+  if (bank === "categories" && filters.category === "all" && filters.difficulty === "all") {
+    rawGroups = staticList(10).map((g) => ({
+      id: g.category,
+      label: TRIVIA_CATEGORIES[g.category].label,
+      questions: g.questions,
+    }));
+  } else {
+    const pool = bank === "categories" ? CATEGORY_TRIVIA : TRIVIA_BANKS[bank];
+    const matching = filterTrivia(pool, filters);
+    rawGroups = DIFFICULTIES.map((d) => ({
+      id: d,
+      label: PRINT_DIFF_LABEL[d],
+      questions: matching.filter((q) => q.difficulty === d),
+    })).filter((g) => g.questions.length > 0);
+  }
+
+  let cursor = 1;
+  return rawGroups.map((g) => {
+    const out: PrintableQuizGroup = {
+      id: g.id,
+      label: g.label,
+      startIndex: cursor,
+      questions: g.questions,
+    };
+    cursor += g.questions.length;
+    return out;
+  });
 }

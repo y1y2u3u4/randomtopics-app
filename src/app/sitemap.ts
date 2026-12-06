@@ -162,10 +162,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ path: `/${p}`, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-01" });
   }
 
-  // Trivia question bank + seasonal Halloween page (2026-10-14).
+  // Trivia question bank + seasonal pages.
   for (const p of ["trivia-questions", "trivia-questions/halloween", "trivia-questions/christmas", "charades/christmas", "charades/kids"]) {
     entries.push({ path: `/${p}`, changeFrequency: "weekly", priority: 0.88, lastModified: "2026-10-14" });
   }
+  entries.push({ path: "/trivia-questions/new-year", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-07" });
 
   // Classroom packs landing page (2026-10-14; free tools strip 2026-10-16).
   entries.push({ path: "/classroom-packs", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-10-16" });
@@ -217,10 +218,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ path: `/${p}`, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-10-19" });
   }
 
-  // Holiday this-or-that and would-you-rather decks (2026-11-13). English only.
+  // Holiday this-or-that and would-you-rather decks. English only.
   for (const p of ["this-or-that/thanksgiving", "would-you-rather/thanksgiving", "this-or-that/christmas", "would-you-rather/christmas"]) {
     entries.push({ path: `/${p}`, changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-13" });
   }
+  entries.push({ path: "/would-you-rather/new-year", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-07" });
 
   // Text style tools + username/city generators (2026-10-22).
   for (const p of ["fancy-text-generator", "cursed-text-generator", "glitch-text-generator", "weird-text-generator", "creepy-text-generator", "scary-text-generator", "strikethrough-text-generator", "subscript-generator", "username-generator", "city-name-generator"]) {

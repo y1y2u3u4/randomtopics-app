@@ -70,6 +70,8 @@ export default function ChristmasTriviaPage() {
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/this-or-that/christmas", label: "Christmas this or that" },
         { href: "/would-you-rather/christmas", label: "Christmas would you rather" },
+        { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
+        { href: "/would-you-rather/new-year", label: "New Year's Eve would you rather" },
         { href: "/trivia-questions", label: "All trivia questions" },
         { href: "/random-movie-generator", label: "Random movie generator" },
       ]}

@@ -1,13 +1,16 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { TriviaQuestion } from "@/lib/trivia";
+import TriviaPrintButton from "./TriviaPrintButton";
+
+type HeroVariant = "party" | "halloween" | "christmas" | "new-year";
 
 /**
  * Hero illustration slot. The art is requested in docs/art-requests.json and
  * generated locally; until the jpg lands in public/ an SVG placeholder with the
  * same 16:9 box is shown, so adding the file causes no layout shift.
  */
-export function TriviaHero({ src, alt, variant }: { src: string; alt: string; variant: "party" | "halloween" | "christmas" }) {
+export function TriviaHero({ src, alt, variant }: { src: string; alt: string; variant: HeroVariant }) {
   const hasArt = existsSync(join(process.cwd(), "public", src));
   return (
     <figure className="max-w-3xl mx-auto px-4 sm:px-6 pt-10">
@@ -23,14 +26,14 @@ export function TriviaHero({ src, alt, variant }: { src: string; alt: string; va
   );
 }
 
-function Placeholder({ variant, label }: { variant: "party" | "halloween" | "christmas"; label: string }) {
-  const accent = { party: "#00e5ff", halloween: "#ff8a1f", christmas: "#ff4d5e" }[variant];
-  const second = { party: "#ff4fd8", halloween: "#8bff6a", christmas: "#5dff9a" }[variant];
+function Placeholder({ variant, label }: { variant: HeroVariant; label: string }) {
+  const accent = { party: "#00e5ff", halloween: "#ff8a1f", christmas: "#ff4d5e", "new-year": "#ffd166" }[variant];
+  const second = { party: "#ff4fd8", halloween: "#8bff6a", christmas: "#5dff9a", "new-year": "#00e5ff" }[variant];
   return (
     <svg viewBox="0 0 1600 900" role="img" aria-label={label} className="h-full w-full" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id={`tg-${variant}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={{ party: "#0b0f1a", halloween: "#1a0f24", christmas: "#0f1a14" }[variant]} />
+          <stop offset="0" stopColor={{ party: "#0b0f1a", halloween: "#1a0f24", christmas: "#0f1a14", "new-year": "#0a1026" }[variant]} />
           <stop offset="1" stopColor="#08080f" />
         </linearGradient>
       </defs>
@@ -70,7 +73,10 @@ export function TriviaList({ groups, heading, intro }: {
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10" aria-labelledby="trivia-list">
       <div className="glass-card p-6 sm:p-10">
-        <h2 id="trivia-list" className="section-heading text-2xl sm:text-3xl mb-3 text-[var(--text-primary)]">{heading}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 id="trivia-list" className="section-heading text-2xl sm:text-3xl text-[var(--text-primary)]">{heading}</h2>
+          <TriviaPrintButton />
+        </div>
         <p className="text-sm text-[var(--text-muted)] mb-6">{intro}</p>
         {groups.map((g, gi) => (
           <div key={g.id} id={`trivia-${g.id}`} className="mb-8 last:mb-0">
