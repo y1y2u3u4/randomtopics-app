@@ -28,6 +28,7 @@ const FAQ = [
   { question: "Does it include manhwa and webtoons?", answer: "Yes. The search covers manga, Korean manhwa, Chinese manhua, webtoons and light novels listed on AniList, so Solo Leveling and Tower of God show up next to One Piece." },
   { question: "Why does my manga show its English title?", answer: "The grid uses the official English title when there is one and the romaji title otherwise. Edit the grid title or turn captions off if you prefer." },
   { question: "What size is the image?", answer: "1080×1080 pixels by default. Tick Story size for a 1080×1920 image for Instagram or TikTok stories. There is no watermark." },
+  { question: "Is this a my9manga template?", answer: "Yes. “my9manga”, “my 9 manga” and “my nine manga” are the same 3×3 trend. Search your nine manga, tap the covers into the grid and download the PNG — free, no signup, no watermark." },
   { question: "Is there a My 9 Anime version?", answer: "Yes — My 9 Anime uses the same maker with anime posters, and My 9 Characters lets you pick favorite characters instead of series." },
 ];
 
@@ -50,8 +51,10 @@ export default function MyNineMangaPage() {
         <>
           <SectionTitle>What is My 9 Manga?</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "<strong>My 9 Manga</strong> is a 3×3 grid of the nine manga that shaped your taste, popular on X, TikTok and Reddit. Pick your nine and the template turns the covers into one shareable image." }} />
+          <SectionTitle>My9Manga template: 3×3 manga grid</SectionTitle>
+          <p>People write it as one word — <strong>#my9manga</strong> — when they post the grid on X, TikTok and Threads. This page is a free my9manga template: search nine manga, manhwa or manhua, drop the covers into the 3×3 grid in any order, and download a square or story-size image ready to post with the hashtag.</p>
           <SectionTitle>Ideas for your grid</SectionTitle>
-          <p>9 manga that made me · my favorite manhwa · 9 manga I'd recommend to a beginner · best manga endings · my comfort shoujo · 9 manga that deserve an anime.</p>
+          <p>9 manga that made me · my favorite manhwa · 9 manga I&apos;d recommend to a beginner · best manga endings · my comfort shoujo · 9 manga that deserve an anime.</p>
         </>
       }
     >
