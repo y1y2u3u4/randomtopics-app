@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(p, 'utf8');
 const sitemap = read('src/app/sitemap.ts');
 const cases = [
+  // 2026-12-06 GSC: imp 229 / pos 9.1 on /random-number-generator — serve it there, no new page.
+  { query: 'pick a number between 1 and 100', file: 'src/app/random-number-generator/page.tsx', must: ['<SectionTitle>Pick a number between 1 and 100</SectionTitle>', '<QuickSet tool="numbers" id="1-100">Pick a number 1–100</QuickSet>', 'question: "Pick a number between 1 and 100'], noPage: 'pick-a-number-between-1-and-100' },
   { query: 'interesting topics to research', file: 'src/data/purposeGenerators.ts', must: ['"interesting topics to research"', 'question: "What are some interesting topics to research?"', 'Interesting topics to research, in full'], noPage: 'interesting-topics-to-research' },
   { query: 'random number 0 to 1000', file: 'src/app/random-number-generator/page.tsx', must: ['<SectionTitle>Random number 0 to 1000</SectionTitle>', 'id="0-1000"', 'question: "How do I get a random number from 0 to 1000?"'], noPage: 'random-number-0-to-1000' },
   { query: 'choice maker', file: 'src/app/decision-maker/page.tsx', must: ['<SectionTitle>Choice Maker</SectionTitle>', 'question: "Is this a choice maker?"', '"choice maker"'], noPage: 'choice-maker' },
