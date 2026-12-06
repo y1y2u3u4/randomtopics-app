@@ -87,6 +87,8 @@ export interface GeneratorUIProps {
   resolve: (key: string, filters: FilterState) => GeneratorResult | null;
   /** Bigger cards with images (animals) vs compact name rows. */
   layout?: "cards" | "list" | "tiles" | "words";
+  actionsFirst?: boolean;
+  renderListItem?: (result: GeneratorResult) => React.ReactNode;
   /** Optional extra action rendered next to Copy, e.g. a link to a related tool. */
   footer?: React.ReactNode;
   /** Also send the shared tool_use event when results are generated. */
@@ -233,6 +235,29 @@ export default function GeneratorUI(props: GeneratorUIProps) {
     }`;
 
   const shown = results.length ? results : [];
+  const drawControls = (
+    <div className={props.actionsFirst ? "mb-5 flex flex-wrap items-center justify-center gap-3" : "flex flex-col sm:flex-row items-center justify-center gap-3 mt-6"}>
+      <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        {strings.howMany}
+        <select
+          value={count}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setCount(next);
+            writeUrl(state, next, results);
+          }}
+          className="bg-[var(--bg-secondary)] border border-white/10 rounded-lg px-2 py-1.5 text-[var(--text-primary)]"
+        >
+          {counts.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+      </label>
+      <button type="button" onClick={run} disabled={size === 0} className="btn-generate disabled:opacity-40">
+        <span aria-hidden="true">🎲</span> {results.length ? strings.again : strings.generate}
+      </button>
+    </div>
+  );
 
   return (
     <section id="tool" className="max-w-4xl mx-auto px-4 sm:px-6 scroll-mt-20">
@@ -244,6 +269,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
             ))}
           </div>
         )}
+        {props.actionsFirst && drawControls}
         {filters.map((group) => (
           <div key={group.id} className="mb-4">
             <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">{group.label}</p>
@@ -267,27 +293,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
           </div>
         ))}
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
-          <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-            {strings.howMany}
-            <select
-              value={count}
-              onChange={(e) => {
-                const next = Number(e.target.value);
-                setCount(next);
-                writeUrl(state, next, results);
-              }}
-              className="bg-[var(--bg-secondary)] border border-white/10 rounded-lg px-2 py-1.5 text-[var(--text-primary)]"
-            >
-              {counts.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <button type="button" onClick={run} disabled={size === 0} className="btn-generate disabled:opacity-40">
-            <span aria-hidden="true">🎲</span> {results.length ? strings.again : strings.generate}
-          </button>
-        </div>
+        {!props.actionsFirst && drawControls}
         <p className="text-xs text-[var(--text-muted)] text-center mt-3">
           {size === 0 ? strings.noMatch : strings.poolSize(size)}
         </p>
@@ -348,13 +354,15 @@ export default function GeneratorUI(props: GeneratorUIProps) {
           ) : (
             <ul className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-white/[0.02]">
               {shown.map((r) => (
-                <li key={r.key} className="px-4 sm:px-5 py-3">
-                  <p className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
-                    {r.emoji ? <span aria-hidden="true">{r.emoji} </span> : null}
-                    {r.title}
-                    {r.subtitle && <span className="text-xs font-normal text-[var(--neon-cyan)] ml-2 align-middle">{r.subtitle}</span>}
-                  </p>
-                  {r.detail && <p className="text-sm text-[var(--text-secondary)] mt-0.5 whitespace-pre-line">{r.detail}</p>}
+                <li key={r.key} className={props.renderListItem ? "p-2" : "px-4 sm:px-5 py-3"}>
+                  {props.renderListItem ? props.renderListItem(r) : <>
+                    <p className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                      {r.emoji ? <span aria-hidden="true">{r.emoji} </span> : null}
+                      {r.title}
+                      {r.subtitle && <span className="text-xs font-normal text-[var(--neon-cyan)] ml-2 align-middle">{r.subtitle}</span>}
+                    </p>
+                    {r.detail && <p className="text-sm text-[var(--text-secondary)] mt-0.5 whitespace-pre-line">{r.detail}</p>}
+                  </>}
                 </li>
               ))}
             </ul>

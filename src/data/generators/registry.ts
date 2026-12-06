@@ -134,6 +134,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Names & houses by elf type" },
   },
   {
+    href: "/aesthetic-bio-maker",
+    emoji: "🎀",
+    label: { en: "Aesthetic Bio Maker" },
+    detail: { en: "128 bios, eight vibes and copyable fonts" },
+  },
+  {
+    href: "/cyberpunk-name-generator",
+    emoji: "🌃",
+    label: { en: "Cyberpunk Name Generator" },
+    detail: { en: "Seven archetypes and original backstory hooks" },
+  },
+  {
+    href: "/roblox-font-generator",
+    emoji: "🧱",
+    label: { en: "Roblox Font Generator" },
+    detail: { en: "20 fonts and a username checker" },
+  },
+  {
     href: "/christmas-name-generator",
     emoji: "🎄",
     label: { en: "Christmas Name Generator" },

@@ -122,6 +122,9 @@ const CARDS = [
   { id: "wrapped", slug: "friends-wrapped", title: "Friends Wrapped Ideas", line: "What to put on every slide", chips: ["11 slide categories", "16 awards for your friends", "20 questions for the group chat"],
     paper: ["🎉 <b>112</b> hangouts · <b>18.4K</b> messages", "🛋️ <b>Group Therapist</b> — Priya", "👻 <b>Group Chat Ghost</b> — Sam", "🎧 Song of the year — <b>APT.</b>", "🐸 We are <b>The Meme Economy</b>"], paperTitle: "Apartment 4B · 2026 Wrapped" },
   // 2026-12-04 holiday generators.
+  { id: "bio1204", slug: "aesthetic-bio-maker", title: "Aesthetic Bio Maker", line: "128 bios, eight vibes and copyable fonts", chips: [], paperTitle: "Maker", paper: ["Soft · Coquette · Y2K", "Instagram · TikTok · Discord", "Copy-ready bios & fonts"] },
+  { id: "cyber1204", slug: "cyberpunk-name-generator", title: "Cyberpunk Name Generator", line: "Seven archetypes and original backstory hooks", chips: [], paperTitle: "Generator", paper: ["Mara “GhostWire” Okafor", "NullGate · IvoryLedger", "Aliases with story hooks"] },
+  { id: "roblox1204", slug: "roblox-font-generator", title: "Roblox Font Generator", line: "20 fonts and a username checker", chips: [], paperTitle: "Style previews", paper: ["🄾🄱🄱🅈 🄺🄸🄽🄶", "Ⓣⓨⓒⓞⓞⓝ Ⓟⓡⓞ", "Obby_King99 ✓"] },
   { id: "xmas", slug: "christmas-name-generator", title: "Christmas Name Generator", line: "Funny names, codenames & reindeer", chips: ["4 name styles", "Secret Santa gift-tag names", "Birth-month name chart"],
     paper: ["😂 <b>Figgy Snowpants</b>", "🕵️ <b>Agent Tinsel</b>", "🧁 Twinkle Starbright", "🦌 Pinecone Frostantler", "🎁 Duchess Snowglobe"], paperTitle: "Christmas names" },
   { id: "nyr", slug: "new-years-resolution-generator", title: "New Year's Resolution Generator", line: "Random resolutions with a first step", chips: ["7 areas of life", "First step for January", "Funny meme resolutions"],

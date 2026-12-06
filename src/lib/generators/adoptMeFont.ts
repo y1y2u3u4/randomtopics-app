@@ -46,6 +46,12 @@ function glyphMap(
   return glyphs;
 }
 
+export const EXTRA_FONT_STYLES: readonly FontStyle[] = [
+  { id: "sans", label: "Arcade Sans", vibe: "classic" },
+  { id: "sans-italic", label: "Speed Run Italic", vibe: "classic" },
+  { id: "serif-italic", label: "Quest Italic", vibe: "classic" },
+];
+
 const GLYPH_MAPS = new Map([
   ["preppy", glyphMap("αв¢∂єƒgнιנкℓмησρqяѕтυνωχуz")],
   ["bubble", glyphMap(0x24D0, 0x24B6, "⓪①②③④⑤⑥⑦⑧⑨")],
@@ -64,16 +70,19 @@ const GLYPH_MAPS = new Map([
   })],
   ["gothic", glyphMap(0x1D586, 0x1D56C)],
   ["typewriter", glyphMap(0x1D68A, 0x1D670, 0x1D7F6)],
+  ["sans", glyphMap(0x1D5BA, 0x1D5A0, 0x1D7E2)],
+  ["sans-italic", glyphMap(0x1D622, 0x1D608)],
+  ["serif-italic", glyphMap(0x1D44E, 0x1D434, undefined, { h: "ℎ" })],
   ["wide", glyphMap(0xFF41, 0xFF21, 0xFF10, { "!": "！", "?": "？", ".": "．", ",": "，", " ": "　" })],
   ["squares", glyphMap(0x1F130)],
   ["squares-dark", glyphMap(0x1F170)],
 ]);
 
-export function convert(text: string, styleId: string): string {
+export function convert(text: string, styleId: string, limit = MAX_INPUT_LENGTH): string {
   const glyphs = GLYPH_MAPS.get(styleId);
   if (!glyphs && styleId !== "hearts") return text;
 
-  const characters = Array.from(text).slice(0, MAX_INPUT_LENGTH);
+  const characters = Array.from(text).slice(0, limit);
   if (glyphs) return characters.map((character) => glyphs.get(character) ?? character).join("");
 
   return characters.join("").replace(/[A-Za-z0-9]+/g, (word) => Array.from(word).join("♡"));
@@ -117,4 +126,15 @@ export function readShareParams(search: string): { text: string; decorationId: s
   const text = Array.from(rawText.trim()).slice(0, MAX_INPUT_LENGTH).join("");
   const decoration = DECORATIONS.find(({ id }) => id === params.get("deco"));
   return { text, decorationId: decoration?.id ?? "none" };
+}
+
+const REVERSE_GLYPHS = new Map<string, string>();
+for (const map of GLYPH_MAPS.values()) {
+  for (const [plain, glyph] of map) {
+    if (!REVERSE_GLYPHS.has(glyph) && glyph.codePointAt(0)! > 127) REVERSE_GLYPHS.set(glyph, plain);
+  }
+}
+
+export function toPlainGlyphs(text: string) {
+  return Array.from(text, (glyph) => REVERSE_GLYPHS.get(glyph) ?? glyph).join("");
 }
