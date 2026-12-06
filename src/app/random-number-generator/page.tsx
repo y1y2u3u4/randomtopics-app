@@ -31,6 +31,11 @@ const FAQ = [
       "Press the 1–100 preset, or type 1 in From and 100 in To and press Generate. Each number from 1 to 100 has the same 1-in-100 chance. Change 'How many' to get several numbers at once.",
   },
   {
+    question: "Pick a number between 1 and 100 — which one should I choose?",
+    answer:
+      "Let the generator pick for you: press Pick a number 1–100 and you get one fair whole number, each with a 1-in-100 chance. People asked to pick in their head lean on 37, 73 and 7-endings, so a guessing game is much harder to win when the number comes from here instead.",
+  },
+  {
     question: "Can I get random numbers with no repeats?",
     answer:
       "Yes. 'No repeats' is on by default, so every number in a batch is different, like drawing numbered tickets from a hat. Turn it off if you want each number drawn independently, as with dice or a lottery machine that returns balls.",
@@ -111,6 +116,15 @@ export default function RandomNumberGeneratorPage() {
           <QuickRow>
             <QuickSet tool="numbers" id="1-100">Random 1–100</QuickSet>
             <QuickSet tool="numbers" id="1-10">Random 1–10</QuickSet>
+          </QuickRow>
+          <SectionTitle>Pick a number between 1 and 100</SectionTitle>
+          <p>
+            Need one number for a guessing game, a giveaway or &quot;think of a number&quot;? One tap picks a single number from 1 to 100, every number equally likely. When people
+            pick in their head the answers bunch up — 37, 73, 42 and numbers ending in 7 come up far more than 1, 50 or 100 — so a picked number here is much harder for a
+            friend to guess. Playing higher-or-lower? Keep the number hidden and answer each guess; it never takes more than 7 guesses if you halve the range each time.
+          </p>
+          <QuickRow>
+            <QuickSet tool="numbers" id="1-100">Pick a number 1–100</QuickSet>
           </QuickRow>
           <SectionTitle>Digits, coins and dice</SectionTitle>
           <p>
