@@ -4,15 +4,15 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
-import { DEFAULT_TEXT, HAS_STRENGTH, STYLE_SETS, TEXT_TOOLS, type Variant } from "@/lib/unicodeText";
+import { DEFAULT_TEXT, HAS_STRENGTH, STYLE_SETS, TEXT_TOOLS, smallCapsWarning, type Variant } from "@/lib/unicodeText";
 
 /** Sibling text tools, shown as tabs above the input so people can hop between styles. */
 const MAX_LEN = 200;
 
-export default function UnicodeTextTool({ variant, toolType }: { variant: Variant; toolType: string }) {
+export default function UnicodeTextTool({ variant, toolType, initialText, showSiblings = true }: { variant: Variant; toolType: string; initialText?: string; showSiblings?: boolean }) {
   const styles = STYLE_SETS[variant];
   const hasStrength = HAS_STRENGTH[variant];
-  const [text, setText] = useState(DEFAULT_TEXT[variant]);
+  const [text, setText] = useState(initialText ?? DEFAULT_TEXT[variant]);
   const [strength, setStrength] = useState(5);
   const [copied, setCopied] = useState("");
   const [shared, setShared] = useState(false);
@@ -33,6 +33,8 @@ export default function UnicodeTextTool({ variant, toolType }: { variant: Varian
     () => styles.map((st) => ({ ...st, out: st.transform(text || DEFAULT_TEXT[variant], strength) })),
     [styles, text, strength, variant],
   );
+
+  const warning = variant === "smallcaps" ? smallCapsWarning(text || DEFAULT_TEXT[variant]) : "";
 
   const copy = async (id: string, value: string) => {
     if (!(await copyText(value))) return;
@@ -56,7 +58,7 @@ export default function UnicodeTextTool({ variant, toolType }: { variant: Varian
   return (
     <section className="max-w-4xl mx-auto px-4 sm:px-6">
       <div className="glass-card p-4 sm:p-7">
-        <nav aria-label="Text styles" className="flex flex-wrap gap-1.5 mb-4">
+        {showSiblings && <nav aria-label="Text styles" className="flex flex-wrap gap-1.5 mb-4">
           {TEXT_TOOLS.map((t) => (
             <Link prefetch={false}
               key={t.variant}
@@ -71,7 +73,7 @@ export default function UnicodeTextTool({ variant, toolType }: { variant: Varian
               {t.label}
             </Link>
           ))}
-        </nav>
+        </nav>}
 
         <label htmlFor="unicode-input" className="sr-only">Type your text</label>
         <textarea
@@ -112,12 +114,13 @@ export default function UnicodeTextTool({ variant, toolType }: { variant: Varian
             <button type="button" onClick={() => setText("")} className="px-3 py-1.5 rounded-lg text-xs border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50">
               Clear
             </button>
-            <button type="button" onClick={share} className="px-3 py-1.5 rounded-lg text-xs border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50">
+            {variant !== "pixel" && <button type="button" onClick={share} className="px-3 py-1.5 rounded-lg text-xs border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50">
               {shared ? "Link copied" : "Share link"}
-            </button>
+            </button>}
           </div>
         </div>
 
+        {warning && <p role="status" className="mt-3 text-xs text-[var(--text-secondary)]">{warning}</p>}
         <ul aria-live="polite" className="mt-5 divide-y divide-white/5 rounded-2xl border border-white/10 bg-white/[0.02]" data-unicode-results>
           {outputs.map((o) => (
             <li key={o.id}>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { newSeed } from "@/lib/randomGenerators";
 import { decodeShareKeys, encodeShareKeys } from "@/lib/generators/shareKeys";
+import { mergeLockedResults } from "@/lib/generators/lockedResults";
 import { typingTarget, usePreset } from "./QuickSet";
 
 export interface GeneratorResult {
@@ -89,6 +90,7 @@ export interface GeneratorUIProps {
   layout?: "cards" | "list" | "tiles" | "words";
   /** Optional extra action rendered next to Copy, e.g. a link to a related tool. */
   footer?: React.ReactNode;
+  lockable?: boolean;
   /** Also send the shared tool_use event when results are generated. */
   trackToolUse?: boolean;
   /** Fires {pageId}_use on every draw and {pageId}_share on copy-link, and enables history, keyboard and QuickSet presets. */
@@ -97,8 +99,8 @@ export interface GeneratorUIProps {
   presets?: { id: string; label: string; filters: FilterState; count: number }[];
 }
 
-function readUrlState(filters: FilterGroup[], counts: number[], defaultCount: number) {
-  const params = new URLSearchParams(window.location.search);
+function readUrlState(search: string, filters: FilterGroup[], counts: number[], defaultCount: number) {
+  const params = new URLSearchParams(search);
   const state: FilterState = {};
   for (const g of filters) {
     const allowed = new Set(g.options.map((o) => o.value));
@@ -111,29 +113,30 @@ function readUrlState(filters: FilterGroup[], counts: number[], defaultCount: nu
   return { state, count, keys };
 }
 
+const readSearch = () => window.location.search;
+const emptySearch = () => "";
+function subscribeSearch(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
 export default function GeneratorUI(props: GeneratorUIProps) {
-  const { toolType, locale, strings, filters, counts, defaultCount, poolSize, generate, resolve, layout = "list", trackToolUse = false, pageId, presets } = props;
-  const [state, setState] = useState<FilterState>(() =>
-    Object.fromEntries(filters.map((g) => [g.id, [] as string[]])),
-  );
-  const [count, setCount] = useState(defaultCount);
-  const [results, setResults] = useState<GeneratorResult[]>([]);
-  const [used, setUsed] = useState<string[]>([]);
+  const { toolType, locale, strings, filters, counts, defaultCount, poolSize, generate, resolve, layout = "list", trackToolUse = false, pageId, presets, lockable } = props;
+  const search = useSyncExternalStore(subscribeSearch, readSearch, emptySearch);
+  const restored = useMemo(() => readUrlState(search, filters, counts, defaultCount), [search, filters, counts, defaultCount]);
+  const shared = useMemo(() => restored.keys.map((key) => resolve(key, restored.state)).filter((r): r is GeneratorResult => !!r), [restored, resolve]);
+  const [stateDraft, setState] = useState<FilterState>();
+  const [countDraft, setCount] = useState<number>();
+  const [resultDraft, setResults] = useState<GeneratorResult[]>();
+  const [usedDraft, setUsed] = useState<string[]>();
+  const [lockedKeys, setLockedKeys] = useState<string[]>([]);
   const [flash, setFlash] = useState<"" | "copy" | "share">("");
   const [history, setHistory] = useState<string[]>([]);
-
-  // Restore a shared link (?filters&n&r=key~key) once on mount.
-  useEffect(() => {
-    const restored = readUrlState(filters, counts, defaultCount);
-    setState(restored.state);
-    setCount(restored.count);
-    const shared = restored.keys.map((k) => resolve(k, restored.state)).filter((r): r is GeneratorResult => !!r);
-    if (shared.length) {
-      setResults(shared);
-      setUsed(shared.map((r) => r.key));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const state = stateDraft ?? restored.state;
+  const count = countDraft ?? restored.count;
+  const results = resultDraft ?? shared;
+  const used = useMemo(() => usedDraft ?? shared.map(({ key }) => key), [usedDraft, shared]);
+  const locked = useMemo(() => results.filter(({ key }) => lockedKeys.includes(key)), [results, lockedKeys]);
 
   const size = useMemo(() => poolSize(state), [poolSize, state]);
 
@@ -152,17 +155,18 @@ export default function GeneratorUI(props: GeneratorUIProps) {
   const runWith = useCallback((st: FilterState, n: number, prevUsed: string[], source: string) => {
     if (poolSize(st) === 0) return;
     track("generate_start", { tool_type: toolType, requested_count: n, locale });
-    const out = generate(st, n, prevUsed, newSeed());
-    setResults(out.results);
+    const out = generate(st, n, lockedKeys.length ? [...prevUsed, ...lockedKeys] : prevUsed, newSeed());
+    const nextResults = lockable ? mergeLockedResults(locked, out.results, n) : out.results;
+    setResults(nextResults);
     setUsed(out.used);
-    writeUrl(st, n, out.results);
-    track("generate_success", { tool_type: toolType, result_count: out.results.length, result_source: "editorial_pool", locale });
+    writeUrl(st, n, nextResults);
+    track("generate_success", { tool_type: toolType, result_count: nextResults.length, result_source: "editorial_pool", locale });
     if (trackToolUse) track("tool_use", { tool_type: toolType, action: "generate", locale });
     if (pageId) {
-      track(`${pageId}_use`, { tool_type: toolType, result_count: out.results.length, content_source: source, locale });
+      track(`${pageId}_use`, { tool_type: toolType, result_count: nextResults.length, content_source: source, locale });
       setHistory((h) => [out.results.map((r) => r.title).join(" "), ...h].slice(0, 12));
     }
-  }, [poolSize, toolType, locale, generate, writeUrl, trackToolUse, pageId]);
+  }, [poolSize, toolType, locale, generate, writeUrl, trackToolUse, pageId, locked, lockedKeys, lockable]);
   const run = useCallback(() => runWith(state, count, used, "button"), [runWith, state, count, used]);
 
   const applyPreset = useCallback((id: string, source: string) => {
@@ -196,12 +200,12 @@ export default function GeneratorUI(props: GeneratorUIProps) {
           : [value];
       const next = { ...state, [group.id]: nextValues };
       setState(next);
-      writeUrl(next, count, []);
+      writeUrl(next, count, locked);
       setUsed([]);
-      setResults([]);
+      setResults(locked);
       track("filter_select", { tool_type: toolType, filter_name: group.id, filter_value: value || "all", locale });
     },
-    [state, count, writeUrl, toolType, locale],
+    [state, count, writeUrl, toolType, locale, locked],
   );
 
   // Letters and words are copied bare, one per line, ready to paste into a game.
@@ -236,7 +240,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
 
   return (
     <section id="tool" className="max-w-4xl mx-auto px-4 sm:px-6 scroll-mt-20">
-      <div className="glass-card p-5 sm:p-8">
+      <div className={`glass-card p-5 sm:p-8 ${lockable ? "flex flex-col" : ""}`}>
         {presets && presets.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Quick picks">
             {presets.map((p) => (
@@ -267,7 +271,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
           </div>
         ))}
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+        <div className={`flex flex-wrap items-center justify-center gap-3 ${lockable ? "order-first mb-4" : "mt-6 flex-col sm:flex-row"}`}>
           <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
             {strings.howMany}
             <select
@@ -355,6 +359,11 @@ export default function GeneratorUI(props: GeneratorUIProps) {
                     {r.subtitle && <span className="text-xs font-normal text-[var(--neon-cyan)] ml-2 align-middle">{r.subtitle}</span>}
                   </p>
                   {r.detail && <p className="text-sm text-[var(--text-secondary)] mt-0.5 whitespace-pre-line">{r.detail}</p>}
+                  {lockable && <button type="button" className="mt-2 rounded-lg border border-white/15 px-3 py-1 text-xs"
+                    aria-pressed={lockedKeys.includes(r.key)}
+                    onClick={() => setLockedKeys(lockedKeys.includes(r.key) ? lockedKeys.filter((key) => key !== r.key) : [...lockedKeys, r.key])}>
+                    {lockedKeys.includes(r.key) ? "Unlock" : "Lock"}
+                  </button>}
                 </li>
               ))}
             </ul>

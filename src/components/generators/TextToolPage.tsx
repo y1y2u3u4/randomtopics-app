@@ -9,7 +9,7 @@ import { HAS_STRENGTH, STYLE_SETS, TEXT_TOOLS, type Variant } from "@/lib/unicod
 const yes = <span className="text-[var(--neon-cyan)]">Yes</span>;
 const no = <span className="text-[var(--text-muted)]">No</span>;
 
-export default function TextToolPage({ variant }: { variant: Variant }) {
+export default function TextToolPage({ variant }: { variant: Exclude<Variant, "pixel"> }) {
   const p = TEXT_TOOL_PAGES[variant];
   const count = STYLE_SETS[variant].length;
   const strength = HAS_STRENGTH[variant];
@@ -19,7 +19,7 @@ export default function TextToolPage({ variant }: { variant: Variant }) {
     ...(strength ? ([["Strength slider (1–10)", yes, "Fixed amount, or a separate page per level"]] as [string, React.ReactNode, React.ReactNode][]) : []),
     ["Same text gives the same result (stable output)", yes, no],
     ["Share link opens the page with your text", yes, no],
-    ["Jump to 7 other text styles without retyping", "Yes — tabs above the box", "Separate sites or pages"],
+    [`Jump to ${TEXT_TOOLS.length - 1} other text styles without retyping`, "Yes — tabs above the box", "Separate sites or pages"],
     ["Platform guide (what works where)", yes, no],
     ["Runs in the browser, nothing uploaded", yes, "Usually, rarely stated"],
   ];
@@ -32,7 +32,8 @@ export default function TextToolPage({ variant }: { variant: Variant }) {
       heading={p.heading}
       intro={p.intro}
       description={p.description}
-      updated="2026-10-22"
+      updated={p.updated ?? "2026-10-22"}
+      compactHeroOnMobile={variant === "smallcaps"}
       faq={p.faq}
       hero={p.hero}
       inShort={p.inShort}

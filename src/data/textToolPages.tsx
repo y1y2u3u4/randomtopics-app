@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Variant } from "@/lib/unicodeText";
 
@@ -16,6 +17,7 @@ export interface TextToolPageData {
   intro: string;
   inShort: string;
   card: string;
+  updated?: string;
   hero?: { src: string; alt: string };
   /** Where the output shows up correctly, platform by platform. */
   works: { where: string; result: string }[];
@@ -24,7 +26,40 @@ export interface TextToolPageData {
   faq: { question: string; answer: string }[];
 }
 
-export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
+export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData> = {
+  smallcaps: {
+    variant: "smallcaps",
+    path: "/small-caps-generator",
+    toolType: "small_caps_generator",
+    name: "Small Caps Generator",
+    heading: ["Small Caps", "Generator"],
+    title: "Small Caps Generator: ᴄᴏᴘʏ & ᴘᴀsᴛᴇ Small Caps Text",
+    description: "Convert text to Unicode small caps live. Copy title small caps, all-lower small caps, bold initials, superscript and spaced styles.",
+    keywords: ["small caps generator", "small caps text", "small capital letters", "small caps copy and paste"],
+    intro: "Type once and copy small caps, title small caps or spaced letters.",
+    inShort: "Small caps make lowercase letters look like compact capitals. Unicode versions paste into plain-text fields, while typographic small caps preserve the underlying letters.",
+    card: "small-caps-generator",
+    updated: "2026-12-06",
+    works: [
+      { where: "Instagram and TikTok", result: "Paste short phrases into your bio or captions. Check the preview for mismatched glyphs." },
+      { where: "Discord and X", result: "Paste into chat or a display name. Account handles may restrict Unicode." },
+      { where: "Word and Google Docs", result: "The glyphs paste as characters. Use font formatting when you want plain letters to remain searchable." },
+      { where: "Forms and screen readers", result: "Use plain text for IDs, essential instructions and accessible names." },
+    ],
+    howTo: ["Type or paste a phrase.", "Pick a case style and press Copy on its card.", "Paste and check how your target app displays Q and X."],
+    body: <>
+      <p>Small Caps keeps existing capitals. Title Small Caps makes the first letter of each word full-size. All-Lower Small Caps applies the compact alphabet to every ASCII letter. Q uses ǫ and X uses an ordinary x.</p>
+      <h3 className="mt-4 font-bold">Real small caps in CSS, Word and Google Docs</h3>
+      <p>On a webpage use <code>font-variant: small-caps</code>. In Word for Windows, select your text and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>. In Google Docs, choose Format → Text → Capitalization → Small caps. Use Unicode when the destination only accepts plain text.</p>
+    </>,
+    faq: [
+      { question: "Can I copy small caps into Instagram?", answer: "Yes. Paste a style into your bio or caption and preview it on your device." },
+      { question: "What does Title Small Caps do?", answer: "It uses a regular capital at the start of every word and compact glyphs for the remaining letters." },
+      { question: "Why do Q and X look different?", answer: "The Unicode alphabet uses a borrowed ǫ and a regular x as substitutes, so their size and shape depend on the font." },
+      { question: "Are these the same as small caps in Word?", answer: "Word applies font formatting. The generator uses different Unicode characters that can travel through plain-text fields." },
+      { question: "Will a screen reader read small caps correctly?", answer: "Pronunciation varies by app and glyph. Use plain letters for text that people need to read, find or hear reliably." },
+    ],
+  },
   fancy: {
     variant: "fancy",
     path: "/fancy-text-generator",
@@ -55,6 +90,7 @@ export const TEXT_TOOL_PAGES: Record<Variant, TextToolPageData> = {
     ],
     body: (
       <>
+        <p>For case-aware styles, try the <Link prefetch={false} className="underline" href="/small-caps-generator">small caps generator</Link>.</p>
         <p>
           Apps like Instagram and TikTok do not have a font menu. What they do accept is any Unicode character, and Unicode includes whole
           alphabets that look like styled fonts: the Mathematical Alphanumeric Symbols block alone has bold, italic, script, Fraktur,

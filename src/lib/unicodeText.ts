@@ -3,7 +3,7 @@
 // Instagram bios, Discord, TikTok and games that block custom fonts: the "font"
 // is really a different Unicode character for each letter.
 
-export type Variant = "fancy" | "cursed" | "glitch" | "weird" | "creepy" | "scary" | "strike" | "script";
+export type Variant = "fancy" | "cursed" | "glitch" | "weird" | "creepy" | "scary" | "strike" | "script" | "smallcaps" | "pixel";
 
 export interface TextStyle {
   id: string;
@@ -281,6 +281,34 @@ const SCRIPT: TextStyle[] = [
   s("trademark", "Trademark style", (t) => `${t}™`),
 ];
 
+export function smallCapsWarning(text: string) {
+  return /[qx]/i.test(text) ? "Q/X fallback: ǫ borrows a glyph, and x stays at its normal size. Appearance varies by font." : "";
+}
+
+const titleCaps = (text: string) => text.replace(/[a-z]+(?:['’][a-z]+)*/gi,
+  (word) => word[0].toUpperCase() + m("smallCaps")(word.slice(1)));
+const capsWith = (capital: (text: string) => string) => (text: string) =>
+  text.replace(/[a-z]/gi, (letter) => letter === letter.toUpperCase() ? capital(letter) : m("smallCaps")(letter));
+
+const SMALLCAPS: TextStyle[] = [
+  s("small-caps", "Small Caps", capsWith((letter) => letter)),
+  s("title-small-caps", "Title Small Caps", titleCaps),
+  s("lower-small-caps", "All-Lower Small Caps", m("smallCaps")),
+  s("bold-small-caps", "Bold Initials + Small Caps", capsWith(m("sansBold"))),
+  s("serif-small-caps", "Serif Initials + Small Caps", capsWith(m("bold"))),
+  s("tiny", "Tiny Superscript", m("superscript")),
+  s("spaced-small-caps", "Spaced Small Caps", (text) => spaced(m("smallCaps")(text))),
+];
+
+const PIXEL: TextStyle[] = [
+  s("fullwidth", "Fullwidth", m("fullwidth")),
+  s("squared", "Squared", m("squared")),
+  s("negative-squared", "Negative Squared", m("squaredDark")),
+  s("monospace", "Monospace", m("monospace")),
+  s("block", "Block Frame", (text) => `▓▒░ ${m("fullwidth")(text)} ░▒▓`),
+  s("box", "Box Corners", (text) => `┌─ ${m("monospace")(text)} ─┐`),
+];
+
 export const STYLE_SETS: Record<Variant, TextStyle[]> = {
   fancy: FANCY,
   cursed: CURSED,
@@ -290,11 +318,13 @@ export const STYLE_SETS: Record<Variant, TextStyle[]> = {
   scary: SCARY,
   strike: STRIKE,
   script: SCRIPT,
+  smallcaps: SMALLCAPS,
+  pixel: PIXEL,
 };
 
 /** Variants whose output depends on the strength slider. */
 export const HAS_STRENGTH: Record<Variant, boolean> = {
-  fancy: false, cursed: true, glitch: true, weird: false, creepy: true, scary: true, strike: false, script: false,
+  fancy: false, cursed: true, glitch: true, weird: false, creepy: true, scary: true, strike: false, script: false, smallcaps: false, pixel: false,
 };
 
 export const DEFAULT_TEXT: Record<Variant, string> = {
@@ -306,11 +336,15 @@ export const DEFAULT_TEXT: Record<Variant, string> = {
   scary: "do not look back",
   strike: "this is wrong",
   script: "H2O and x^2 on the 1st",
+  smallcaps: "Quiet Fox Club",
+  pixel: "MOON ARCADE",
 };
 
 /** The text-style pages, in tab order. */
 export const TEXT_TOOLS: { variant: Variant; href: string; label: string }[] = [
   { variant: "fancy", href: "/fancy-text-generator", label: "Fancy" },
+  { variant: "smallcaps", href: "/small-caps-generator", label: "Small caps" },
+  { variant: "pixel", href: "/pixel-font-generator", label: "Pixel" },
   { variant: "cursed", href: "/cursed-text-generator", label: "Cursed" },
   { variant: "glitch", href: "/glitch-text-generator", label: "Glitch" },
   { variant: "weird", href: "/weird-text-generator", label: "Weird" },
