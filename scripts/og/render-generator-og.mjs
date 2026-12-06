@@ -122,6 +122,11 @@ const CARDS = [
   { id: "wrapped", slug: "friends-wrapped", title: "Friends Wrapped Ideas", line: "What to put on every slide", chips: ["11 slide categories", "16 awards for your friends", "20 questions for the group chat"],
     paper: ["🎉 <b>112</b> hangouts · <b>18.4K</b> messages", "🛋️ <b>Group Therapist</b> — Priya", "👻 <b>Group Chat Ghost</b> — Sam", "🎧 Song of the year — <b>APT.</b>", "🐸 We are <b>The Meme Economy</b>"], paperTitle: "Apartment 4B · 2026 Wrapped" },
   // 2026-12-04 holiday generators.
+  { id: "paladin-name-generator", slug: "paladin-name-generator", title: "Paladin Name Generator", line: "Oath, order, motto and lore", chips: ["Devotion · Human", "Guardian · Dwarf", "Oathbreaker · Tiefling"], heading: ["Paladin Name", "Generator"] },
+  { id: "dnd-character-generator", slug: "dnd-character-generator", title: "D&D Character Generator", line: "Level-1 sheets and parties of four", chips: ["4d6 drop lowest", "Standard array", "27-point buy"], heading: ["D&D Character", "Generator"] },
+  { id: "random-string-generator", slug: "random-string-generator", title: "Random String Generator", line: "Browser-generated tokens, UUIDs and passwords", chips: ["Hex", "UUID v4", "API keys"], heading: ["Random String", "Generator"] },
+  { id: "pixel-font-generator", slug: "pixel-font-generator", title: "Pixel Font Generator", line: "Original bitmap PNGs and blocky Unicode text", chips: ["Classic 5×7", "Tiny 3×5", "Transparent PNG"], heading: ["Pixel Font", "Generator"] },
+  { id: "small-caps-generator", slug: "small-caps-generator", title: "Small Caps Generator", line: "Case-aware Unicode small caps", chips: ["Small Caps", "Title Small Caps", "Tiny Superscript"], heading: ["Small Caps", "Generator"] },
   { id: "xmas", slug: "christmas-name-generator", title: "Christmas Name Generator", line: "Funny names, codenames & reindeer", chips: ["4 name styles", "Secret Santa gift-tag names", "Birth-month name chart"],
     paper: ["😂 <b>Figgy Snowpants</b>", "🕵️ <b>Agent Tinsel</b>", "🧁 Twinkle Starbright", "🦌 Pinecone Frostantler", "🎁 Duchess Snowglobe"], paperTitle: "Christmas names" },
   { id: "nyr", slug: "new-years-resolution-generator", title: "New Year's Resolution Generator", line: "Random resolutions with a first step", chips: ["7 areas of life", "First step for January", "Funny meme resolutions"],
@@ -158,6 +163,26 @@ const CARDS = [
 
 const MOSAIC_COLORS = ["#F7C9B6", "#BFE3DA", "#F6E3A6", "#D5CCF2", "#F4B9C8", "#BCD7F2", "#CDE8B9", "#F9D7A8", "#E3D0C2"];
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// Text-only tool cards can be rasterized directly without a browser process.
+function vectorCard(card) {
+  const samples = card.chips.map((sample, i) => {
+    const y = 238 + i * 76;
+    return `<rect x="748" y="${y - 37}" width="352" height="61" rx="11" fill="#e8e2ff"/>
+      <text x="768" y="${y}" font-size="22" font-weight="600">${escape(sample)}</text>`;
+  }).join("");
+  return Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="630" fill="#f3efe6"/>
+    <rect x="710" y="132" width="428" height="366" rx="30" fill="#fffdf8"/>
+    <g font-family="Helvetica, Arial, sans-serif" fill="#1f2433">
+      <text x="64" y="192" font-size="23" font-weight="700" fill="#6653ba">RandomTopics.app</text>
+      <text x="64" y="284" font-size="64" font-weight="800">${escape(card.heading[0])}</text>
+      <text x="64" y="354" font-size="64" font-weight="800">${escape(card.heading[1])}</text>
+      <text x="66" y="422" font-size="24">${escape(card.line)}</text>
+      ${samples}
+    </g>
+  </svg>`);
+}
 
 function cardHtml(card, bgPath) {
   const chips = card.chips.map((c) => card.swatches
@@ -209,6 +234,11 @@ async function screenshot(html, shot) {
 
 for (const card of CARDS) {
   if (only.length && !only.includes(card.id)) continue;
+  if (card.heading) {
+    await sharp(vectorCard(card)).jpeg({ quality: 84, mozjpeg: true }).toFile(join(ogDir, `${card.slug}.jpg`));
+    console.log(`og ${card.slug}.jpg`);
+    continue;
+  }
   const src = join(resolve(srcDir), `rt-og-${card.id}.png`);
   if (!card.mosaic && !card.paper && !existsSync(src)) { console.log(`skip ${card.slug}: no background`); continue; }
   const html = join(work, `${card.slug}.html`);

@@ -148,6 +148,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2026-12-01 date ideas cluster (Tinder Year in Swipe trends).
   // 2026-12-02 Friends Wrapped (December year-in-review season).
   entries.push({ path: "/friends-wrapped", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-02" });
+  entries.push({ path: "/paladin-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
+  entries.push({ path: "/dnd-character-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
+  entries.push({ path: "/random-string-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
+  entries.push({ path: "/pixel-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
+  entries.push({ path: "/small-caps-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
   entries.push({ path: "/christmas-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/new-years-resolution-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/aesthetic-bio-maker", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });

@@ -53,6 +53,11 @@
 - [Double Date Ideas](https://randomtopics.app/double-date-ideas): double date ideas for two couples with a random picker that splits the plan between Couple A and Couple B.
 - [Group Date Ideas](https://randomtopics.app/group-date-ideas): group date ideas for adults and teens (teen mode drops bars and alcohol); the plan is split between everyone in the group.
 - [Cheap Date Ideas](https://randomtopics.app/cheap-date-ideas): cheap date ideas, all under $20 for two and many free, with a random picker and rough cost for each.
+- [Paladin Name Generator](https://randomtopics.app/paladin-name-generator): Oath, order, motto and lore.
+- [D&D Character Generator](https://randomtopics.app/dnd-character-generator): Level-1 sheets and parties of four.
+- [Random String Generator](https://randomtopics.app/random-string-generator): Browser-generated tokens, UUIDs and passwords.
+- [Pixel Font Generator](https://randomtopics.app/pixel-font-generator): Original bitmap PNGs and blocky Unicode text.
+- [Small Caps Generator](https://randomtopics.app/small-caps-generator): Case-aware Unicode small caps.
 - [Christmas Name Generator](https://randomtopics.app/christmas-name-generator): funny and cute Christmas names, Secret Santa codenames for gift tags and reindeer/pet names (4 styles), plus a “your Christmas name” chart by first letter and birth month.
 - [New Year's Resolution Generator](https://randomtopics.app/new-years-resolution-generator): random New Year's resolutions in 7 areas of life (health, money, career, mind, people, home, fun), each realistic one with a first step for January, plus funny meme resolutions.
 - [Aesthetic Bio Maker](https://randomtopics.app/aesthetic-bio-maker): interactive aesthetic bio builder with Unicode fonts, symbols, 6 vibes and live character limits for Instagram (150), TikTok (80), Discord (190) and X (160).

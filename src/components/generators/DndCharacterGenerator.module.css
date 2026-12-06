@@ -1,0 +1,22 @@
+@media print {
+  :global(body):has(.sheet) :global(*):not(:has(.tool), .tool, .tool *) {
+    display: none !important;
+  }
+
+  .tool .controls {
+    display: none !important;
+  }
+
+  .sheet {
+    break-inside: avoid;
+    color: #000;
+    background: #fff;
+    border: 1px solid #aaa;
+  }
+
+  :global(body):has(.sheet),
+  :global(body):has(.sheet) :global(*):has(.tool) {
+    color: #000 !important;
+    background: #fff !important;
+  }
+}

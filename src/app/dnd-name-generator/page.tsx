@@ -69,6 +69,8 @@ export default function DndNameGeneratorPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/paladin-name-generator", label: "Paladin name generator" },
+        { href: "/dnd-character-generator", label: "D&D character generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-character-generator", label: "Random character generator" },
@@ -85,6 +87,7 @@ export default function DndNameGeneratorPage() {
             halflings sound like they own a good pantry. This <strong>D&amp;D name generator</strong> keeps those voices separate, so a dwarf
             never comes out sounding like an elf — and every first name comes with a family, clan or tribe name from the same culture.
           </p>
+          <p>Need a playable sheet? Roll stats, class and a backstory with the <Link prefetch={false} href="/dnd-character-generator" className={linkClass}>D&amp;D character generator</Link>.</p>
           <SectionTitle>Naming styles by race</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Elves</strong> — soft consonants and long vowels, with house names drawn from nature and starlight.</li>

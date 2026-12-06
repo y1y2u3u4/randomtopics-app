@@ -96,6 +96,7 @@ export default function RandomCharacterGeneratorPage() {
       updated="2026-10-10"
       faq={[...FAQ, ...faqForSchema(CHARACTER_BOOST.faq)]}
       related={[
+        { href: "/dnd-character-generator", label: "D&D character generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/writing", label: "Writing prompt generator" },

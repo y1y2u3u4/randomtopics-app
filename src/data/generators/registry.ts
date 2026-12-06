@@ -134,6 +134,36 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Names & houses by elf type" },
   },
   {
+    href: "/paladin-name-generator",
+    emoji: "🛡️",
+    label: { en: "Paladin Name Generator" },
+    detail: { en: "Oath, order, motto and lore" },
+  },
+  {
+    href: "/dnd-character-generator",
+    emoji: "🐉",
+    label: { en: "D&D Character Generator" },
+    detail: { en: "Level-1 sheets and parties of four" },
+  },
+  {
+    href: "/random-string-generator",
+    emoji: "🔑",
+    label: { en: "Random String Generator" },
+    detail: { en: "Browser-generated tokens, UUIDs and passwords" },
+  },
+  {
+    href: "/pixel-font-generator",
+    emoji: "👾",
+    label: { en: "Pixel Font Generator" },
+    detail: { en: "Original bitmap PNGs and blocky Unicode text" },
+  },
+  {
+    href: "/small-caps-generator",
+    emoji: "🔡",
+    label: { en: "Small Caps Generator" },
+    detail: { en: "Case-aware Unicode small caps" },
+  },
+  {
     href: "/christmas-name-generator",
     emoji: "🎄",
     label: { en: "Christmas Name Generator" },
