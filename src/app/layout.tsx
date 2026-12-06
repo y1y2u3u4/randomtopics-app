@@ -10,6 +10,7 @@ import AnalyticsPageView from "@/components/AnalyticsPageView";
 import ClarityReplay from "@/components/ClarityReplay";
 import AnalyticsDiagnostics from "@/components/AnalyticsDiagnostics";
 import ClsBeacon from "@/components/ClsBeacon";
+import EmbedBreakoutBanner from "@/components/EmbedBreakoutBanner";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -215,6 +216,7 @@ export default function RootLayout({
           <div className="orb orb-purple" />
         </div>
         <div className="relative z-[1] flex-1 flex flex-col">
+          <EmbedBreakoutBanner />
           {children}
         </div>
         {adsEnabled && <AdAutoBootstrap />}

@@ -88,8 +88,11 @@ const MIXTAPE_REORDER_EVENT = /^mixtape_track_reorder$/;
 // 2026-12-06: Trivia printable quiz sheet + separate answer key events (G-49).
 const TRIVIA_PRINT_EVENT = /^trivia_print_quiz$/;
 
+// 2026-12-07: iframe embed breakout protection funnel events (G-RA-06).
+const EMBED_BREAKOUT_EVENT = /^embed_(breakout_click|landing)$/;
+
 export function umamiDirectEvent(eventName: string): boolean {
-  return UMAMI_DIRECT_EVENTS.has(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName) || CUP_DRAW_EVENT.test(eventName) || CFP_BRACKET_EVENT.test(eventName) || HANDOFF_PRESENT_EVENT.test(eventName) || MIXTAPE_REORDER_EVENT.test(eventName) || TRIVIA_PRINT_EVENT.test(eventName);
+  return UMAMI_DIRECT_EVENTS.has(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName) || CUP_DRAW_EVENT.test(eventName) || CFP_BRACKET_EVENT.test(eventName) || HANDOFF_PRESENT_EVENT.test(eventName) || MIXTAPE_REORDER_EVENT.test(eventName) || TRIVIA_PRINT_EVENT.test(eventName) || EMBED_BREAKOUT_EVENT.test(eventName);
 }
 
 /** generate_success count in this browser tab session (drives the Host mode entry). */
@@ -99,7 +102,7 @@ export function sessionGenerateCount(): number {
 
 function umamiProps(params: GtagParams): Record<string, string | number | boolean> {
   const out: Record<string, string | number | boolean> = {};
-  for (const key of ["tool_type", "locale", "share_method", "content_source", "reason", "page_path", "plan", "generator", "seconds", "product", "entry_page", "slot", "from", "target_path", "locale_from", "generations", "country", "generator_category", "entry_point", "board_key"]) {
+  for (const key of ["tool_type", "locale", "share_method", "content_source", "reason", "page_path", "path", "src", "plan", "generator", "seconds", "product", "entry_page", "slot", "from", "target_path", "locale_from", "generations", "country", "generator_category", "entry_point", "board_key"]) {
     const value = params[key];
     if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") out[key] = value;
   }
