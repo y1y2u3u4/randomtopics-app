@@ -60,7 +60,7 @@ export default function StudentDebatePageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-debate" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

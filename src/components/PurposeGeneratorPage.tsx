@@ -8,6 +8,7 @@ import FaqSchema from "@/components/FaqSchema";
 import PurposeTopicGenerator from "@/components/PurposeTopicGenerator";
 import type { PurposeGeneratorConfig } from "@/data/purposeGenerators";
 import { SITE_URL } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
 
@@ -20,7 +21,7 @@ export default function PurposeGeneratorPage({ config }: { config: PurposeGenera
     <>
       <FaqSchema items={config.faq} />
       <Navbar />
-      <main className="flex-1" lang={isSpanish ? "es" : "en"}>
+      <main className={`flex-1 ${getMainSemanticClassName(basePath)}`} lang={isSpanish ? "es" : "en"}>
         <Breadcrumb items={[
           { label: isSpanish ? "Inicio" : "Home", href: isSpanish ? "/es" : "/" },
           ...(config.parentLink ? [config.parentLink] : []),

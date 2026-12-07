@@ -86,7 +86,7 @@ export default function CharadesPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-charades" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Generador de mímica" }]} />
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-8 text-center">

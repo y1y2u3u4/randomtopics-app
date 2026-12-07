@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-home">
         <SelectedTopicPractice returnSource="home" />
         <TopicGenerator contentSource="homepage" rollOnGenerate />
         <TryNext path="/" tools={HOME_TRY_NEXT} />

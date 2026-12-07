@@ -67,7 +67,7 @@ export default function PressPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-press" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

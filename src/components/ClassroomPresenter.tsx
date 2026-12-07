@@ -78,8 +78,8 @@ export default function ClassroomPresenter({ pack }: { pack: ClassroomPackId }) 
   }, [go, index, count, toggleFullscreen]);
 
   const info = CLASSROOM_PACKS.find((p) => p.id === pack)!;
-  if (error) return <main className="min-h-screen grid place-items-center p-6 text-center"><p role="alert">{error}</p></main>;
-  if (!deck) return <main className="min-h-screen grid place-items-center p-6 bg-[#fffdf8] text-[#1b1b2f]"><p>Loading {info.short}…</p></main>;
+  if (error) return <main className="min-h-screen grid place-items-center p-6 text-center mv-content mv-content-classroom"><p role="alert">{error}</p></main>;
+  if (!deck) return <main className="min-h-screen grid place-items-center p-6 bg-[#fffdf8] text-[#1b1b2f] mv-content mv-content-classroom"><p>Loading {info.short}…</p></main>;
 
   const slide = deck.slides[index];
   const timing = slide?.timing;
@@ -101,7 +101,7 @@ export default function ClassroomPresenter({ pack }: { pack: ClassroomPackId }) 
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col justify-center px-5 sm:px-16 py-8" onClick={(e) => { if ((e.target as HTMLElement).closest("button,a,select")) return; go(index + 1); }}>
+      <main className="flex-1 flex flex-col justify-center px-5 sm:px-16 py-8 mv-content mv-content-classroom" onClick={(e) => { if ((e.target as HTMLElement).closest("button,a,select")) return; go(index + 1); }}>
         {slide ? (
           <>
             <p className="text-sm sm:text-xl font-bold uppercase tracking-wider" style={{ color: deck.color }}>

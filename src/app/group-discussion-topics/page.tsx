@@ -252,7 +252,7 @@ export default function GroupDiscussionTopicsPage() {
     <>
       <FaqSchema items={[...FAQ_ITEMS, ...faqForSchema(GROUP_DISCUSSION_BOOST.faq)]} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-group-discussion-topics">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

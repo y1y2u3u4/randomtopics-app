@@ -64,7 +64,7 @@ const faqs = [
 ];
 
 export default function FactsPage() {
-  return <><Navbar /><main className="flex-1"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Facts" }]} />
+  return <><Navbar /><main className="flex-1 mv-content mv-content-facts"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Facts" }]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
       <header className="py-6">
         <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>RandomTopics facts</h1>

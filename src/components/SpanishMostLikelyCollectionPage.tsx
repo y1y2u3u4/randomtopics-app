@@ -32,7 +32,7 @@ export default function SpanishMostLikelyCollectionPage({ config }: { config: Sp
     <>
       <FaqSchema items={config.faq} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-topic" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

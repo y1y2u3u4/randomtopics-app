@@ -9,6 +9,7 @@ import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import styles from "./NameGeneratorPage.module.css";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 const pages = {
   band: {
@@ -46,7 +47,7 @@ export function nameGeneratorMetadata(kind: NameKind): Metadata {
 
 export default function NameGeneratorPage({ kind }: { kind: NameKind }) {
   const page = pages[kind], recipes = nameRecipes(kind), path = `/${kind}-name-generator`;
-  return <div className={styles.page}><Navbar /><main className="flex-1">
+  return <div className={styles.page}><Navbar /><main className={`flex-1 ${getMainSemanticClassName(path)}`}>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: page.name }]} />
     <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12 [overflow-wrap:anywhere]">
       <header className="py-4 sm:py-7">

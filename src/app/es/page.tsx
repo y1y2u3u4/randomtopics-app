@@ -79,7 +79,7 @@ export default function HomeEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-home" lang="es">
         <TopicGenerator
           locale="es"
           rollOnGenerate

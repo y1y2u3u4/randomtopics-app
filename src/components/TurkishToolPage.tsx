@@ -6,6 +6,7 @@ import FaqSchema from "@/components/FaqSchema";
 import TurkishTopicPicker from "@/components/TurkishTopicPicker";
 import type { TurkishTopicGroup } from "@/data/turkishTopics";
 import { SITE_URL } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 // Shared shell for the standalone Turkish pages. Turkish is not a site locale
 // (no tr dictionaries), so these pages hide the en/es switcher and link only
@@ -59,7 +60,7 @@ export default function TurkishToolPage({ path, title, lead, groups, mode, butto
         }}
       />
       <Navbar showLocaleSwitcher={false} />
-      <main className="flex-1">
+      <main className={`flex-1 ${getMainSemanticClassName(path)}`}>
         {path === "/tr" ? null : <Breadcrumb items={[{ label: "Rastgele Konu Seçici", href: "/tr" }, { label: title }]} />}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
           <h1 className="section-heading text-3xl sm:text-4xl text-[var(--text-primary)]">{title}</h1>

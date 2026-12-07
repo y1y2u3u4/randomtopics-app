@@ -59,7 +59,7 @@ export default function TwoTruthsAndALiePage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-two-truths-and-a-lie">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Two Truths and a Lie" }]} />
         <PartyIllustration game="two-truths-and-a-lie" />
         <PartyGenerator

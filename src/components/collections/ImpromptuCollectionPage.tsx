@@ -30,7 +30,7 @@ export default function ImpromptuCollectionPage({ c }: { c: ImpromptuCollection 
     <>
       <FaqSchema items={c.faq} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-speech">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Speech Topics", href: "/speech" }, { label: "Impromptu Speech Topics", href: "/impromptu-speech-topics" }, { label: c.h1 }]} />
         <PartyGenerator questions={topics} title={c.h1} subtitle={`${topics.length} topics. Draw one, think for 30 seconds, then start the timer below.`} emoji="🎤" />
 

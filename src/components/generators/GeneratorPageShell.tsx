@@ -12,6 +12,7 @@ import NextGenerator from "@/components/NextGenerator";
 import TryNext from "@/components/TryNext";
 import PublicAdPlacement from "@/components/PublicAdPlacement";
 import { NEXT_GENERATORS } from "@/data/nextGenerator";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 export interface FaqItem { question: string; answer: string }
 
@@ -70,7 +71,7 @@ export default function GeneratorPageShell(props: Props) {
       <FaqSchema items={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <Navbar />
-      <main className="flex-1" {...(locale === "es" ? { lang: "es" } : {})}>
+      <main className={`flex-1 ${getMainSemanticClassName(path)}`} {...(locale === "es" ? { lang: "es" } : {})}>
         <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />
         <section className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-10 sm:pb-6" : heroHideOnShort ? "pt-6 sm:pt-8 pb-4" : "pt-10 pb-6"} text-center`}>
           {hero && (
@@ -95,7 +96,7 @@ export default function GeneratorPageShell(props: Props) {
 
         {afterTool}
 
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 mv-article-body">
           <div className="glass-card p-7 sm:p-10">
             <div className="space-y-4 text-[var(--text-secondary)] text-sm leading-relaxed generator-copy">
               {inShort && (

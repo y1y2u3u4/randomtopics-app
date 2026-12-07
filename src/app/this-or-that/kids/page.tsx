@@ -75,7 +75,7 @@ export default function ThisOrThatKidsPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-this-or-that">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "This or That", href: "/this-or-that" }, { label: "For Kids" }]} />
         <KidsVersionSwitch general="/this-or-that" kids="/this-or-that/kids" active="kids" />
         <ClassroomQuestionGenerator

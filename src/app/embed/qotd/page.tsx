@@ -9,8 +9,10 @@ export const metadata = {
 
 export default function QotdEmbedPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 16, color: "#8b95b0", fontFamily: "system-ui" }}>Loading today&apos;s question…</div>}>
-      <QotdEmbed />
-    </Suspense>
+    <main className="flex-1 mv-content mv-content-embed">
+      <Suspense fallback={<div style={{ padding: 16, color: "#8b95b0", fontFamily: "system-ui" }}>Loading today&apos;s question…</div>}>
+        <QotdEmbed />
+      </Suspense>
+    </main>
   );
 }

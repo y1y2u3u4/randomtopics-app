@@ -64,7 +64,7 @@ export default function QuestionGeneratorPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-question-generator" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

@@ -29,7 +29,7 @@ export default function ThisOrThatCollectionPage({ c }: { c: ThisOrThatCollectio
     <>
       <FaqSchema items={c.faq} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-this-or-that">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "This or That", href: "/this-or-that" }, { label: c.h1 }]} />
         <PartyGenerator questions={questions} title={c.h1} subtitle={`${questions.length} picks, one click per question, no repeats until you've seen them all.`} emoji={c.emoji} />
 

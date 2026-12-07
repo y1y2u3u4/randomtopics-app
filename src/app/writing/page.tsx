@@ -94,7 +94,7 @@ export default function WritingPage() {
     <>
       <FaqSchema items={[...FAQ_ITEMS, ...faqForSchema(WRITING_BOOST.faq)]} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-writing">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

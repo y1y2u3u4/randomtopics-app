@@ -11,6 +11,7 @@ import PublicAdPlacement from "@/components/PublicAdPlacement";
 import type { DeckGroup, DeckItem } from "@/components/DeckGenerator";
 import type { Category } from "@/data/types";
 import { SITE_URL } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 export interface DeckListConfig {
   path: string;
@@ -48,7 +49,7 @@ export default function DeckListPage(c: DeckListConfig) {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className={`flex-1 ${getMainSemanticClassName(c.path)}`}>
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: c.name }]} />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
           <header className="text-center py-4 sm:py-6">

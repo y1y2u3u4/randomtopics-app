@@ -63,7 +63,7 @@ export default function ClassroomTimerPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-classroom-timer">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Classroom Timer" }]} />
         <ClassroomTimer />
         <TryNext path="/classroom-timer" />

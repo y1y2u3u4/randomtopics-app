@@ -9,12 +9,14 @@ export const metadata = {
 
 export default function EmbedPage() {
   return (
-    <Suspense
-      fallback={
-        <div style={{ padding: 16, color: "#8b95b0" }}>Loading...</div>
-      }
-    >
-      <EmbedContent />
-    </Suspense>
+    <main className="flex-1 mv-content mv-content-embed">
+      <Suspense
+        fallback={
+          <div style={{ padding: 16, color: "#8b95b0" }}>Loading...</div>
+        }
+      >
+        <EmbedContent />
+      </Suspense>
+    </main>
   );
 }

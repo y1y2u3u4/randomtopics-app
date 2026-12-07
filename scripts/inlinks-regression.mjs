@@ -1,23 +1,108 @@
-// After `npm run build`: every sitemap URL must be linked from at least MIN other prerendered pages.
-// Pages that Google reports as "Discovered / unknown" are almost always under-linked. Usage: node scripts/inlinks-regression.mjs [min=3]
+// After `npm run build`: every sitemap URL must be linked from at least MIN other pages.
+// Pages that Google reports as "Discovered / unknown" are almost always under-linked.
+// Usage: node scripts/inlinks-regression.mjs [min=3]
+// Supports both prerendered `.next/server/app/*.html` builds and SSR builds
+// (via `SEO_BASE_URL` or an ephemeral local `next start` server).
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
 import { join } from "node:path";
+import { load } from "./lib/load-typescript.mjs";
+
+const { MODES, CATEGORIES } = load("src/data/types.ts");
 
 const MIN = Number(process.argv[2] ?? 3);
 const root = ".next/server/app";
 const norm = (p) => p.replace(/\/+$/, "") || "/";
-const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : []; });
-const inlinks = new Map();
-for (const f of walk(root)) {
-  const self = norm(f.slice(root.length, -5).replace(/\/index$/, ""));
-  if (self.startsWith("/_")) continue;
-  for (const m of readFileSync(f, "utf8").matchAll(/href="(\/[^"#?]*)"/g)) {
+const walk = (d) =>
+  readdirSync(d).flatMap((f) => {
+    const p = join(d, f);
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
+  });
+
+function recordLinks(self, html, inlinks) {
+  for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
     const to = norm(m[1]);
     if (to !== self) (inlinks.get(to) ?? inlinks.set(to, new Set()).get(to)).add(self);
   }
 }
+
+async function getFreePort() {
+  return await new Promise((resolve, reject) => {
+    const srv = createServer();
+    srv.unref();
+    srv.on("error", reject);
+    srv.listen(0, "127.0.0.1", () => {
+      const addr = srv.address();
+      const port = typeof addr === "object" && addr ? addr.port : 3031;
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
+async function runWithServer(baseUrl, urls, inlinks) {
+  const origin = baseUrl.replace(/\/$/, "");
+  const queue = [...urls];
+  const workers = Array.from({ length: 12 }, async () => {
+    while (queue.length > 0) {
+      const urlPath = queue.shift();
+      if (!urlPath) break;
+      const res = await fetch(`${origin}${urlPath}`);
+      if (!res.ok) continue;
+      const html = await res.text();
+      recordLinks(urlPath, html, inlinks);
+    }
+  });
+  await Promise.all(workers);
+}
+
 const xml = readFileSync(join(root, "sitemap.xml.body"), "utf8");
 const urls = [...xml.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => norm(m[1]));
+const modeCategoryUrls = MODES.flatMap((m) =>
+  CATEGORIES.map((c) => `/${m.slug}/${c.id}`),
+);
+const crawlUrls = [...new Set([...urls, ...modeCategoryUrls])];
+const inlinks = new Map();
+
+const htmlFiles = walk(root).filter((f) => !norm(f.slice(root.length, -5).replace(/\/index$/, "")).startsWith("/_"));
+
+if (process.env.SEO_BASE_URL) {
+  await runWithServer(process.env.SEO_BASE_URL, crawlUrls, inlinks);
+} else if (htmlFiles.length > 0) {
+  for (const f of htmlFiles) {
+    const self = norm(f.slice(root.length, -5).replace(/\/index$/, ""));
+    recordLinks(self, readFileSync(f, "utf8"), inlinks);
+  }
+} else {
+  const port = await getFreePort();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  const child = spawn("npx", ["next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
+    stdio: "ignore",
+  });
+  try {
+    let ready = false;
+    for (let i = 0; i < 40; i++) {
+      try {
+        const res = await fetch(`${baseUrl}/sitemap.xml`);
+        if (res.ok) {
+          ready = true;
+          break;
+        }
+      } catch {
+        // Server still booting
+      }
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    if (!ready) throw new Error(`Timed out waiting for local Next server on ${baseUrl}`);
+    await runWithServer(baseUrl, crawlUrls, inlinks);
+  } finally {
+    child.kill("SIGTERM");
+  }
+}
+
 const weak = urls.filter((u) => (inlinks.get(u)?.size ?? 0) < MIN).map((u) => `${inlinks.get(u)?.size ?? 0} ${u}`);
 console.log(`${urls.length} sitemap URLs, min inlinks ${MIN}, weak: ${weak.length}`);
-if (weak.length) { console.log(weak.join("\n")); process.exit(1); }
+if (weak.length) {
+  console.log(weak.join("\n"));
+  process.exit(1);
+}

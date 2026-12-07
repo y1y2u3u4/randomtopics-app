@@ -15,6 +15,7 @@ import {
   SITE_URL,
   isIndexableModeCategoryPath,
 } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 // Mode-specific usage angle — combined with per-category intro and real
 // sample topics below, this differentiates every mode×category combo page.
@@ -115,7 +116,7 @@ export default async function ModeCategoryPage({ params }: ComboPageProps) {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className={`flex-1 ${getMainSemanticClassName(`/${mode}/${category}`)}`}>
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

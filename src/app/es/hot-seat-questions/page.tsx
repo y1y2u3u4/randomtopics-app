@@ -51,7 +51,7 @@ export default function HotSeatPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-hot-seat-questions" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Silla Caliente" }]} />
         <PartyGenerator
           questions={HOT_SEAT_ES}

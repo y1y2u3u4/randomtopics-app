@@ -57,7 +57,7 @@ export default function TruthOrDarePageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-truth-or-dare" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Verdad o Reto" }]} />
         <PartyGenerator
           questions={TRUTH_OR_DARE_ES}

@@ -63,7 +63,7 @@ export default function RiddlesForKidsPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-riddles-for-kids">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Riddles for Kids" }]} />
         <ClassroomQuestionGenerator
           questions={questions}

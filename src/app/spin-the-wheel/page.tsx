@@ -67,7 +67,7 @@ export default function SpinTheWheelPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-spin-the-wheel">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Spin the Wheel" }]} />
         {/* Decorative banner; dropped on short screens so the Spin button stays in the first screen. */}
         <div className="[@media(max-height:900px)]:hidden">

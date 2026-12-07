@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import AdDocumentBoundary from "@/components/AdDocumentBoundary";
 import AdAutoBootstrap from "@/components/AdAutoBootstrap";
 import AdCoverageBeacon from "@/components/AdCoverageBeacon";
+import BodySemanticClassSync from "@/components/BodySemanticClassSync";
 import { adConfiguration } from "@/lib/adsense";
 import { initialHistoryGuardScript } from "@/lib/initialHistoryGuard";
+import { getPageSemanticInfo } from "@/lib/semanticClasses";
 import AnalyticsPageView from "@/components/AnalyticsPageView";
 import ClarityReplay from "@/components/ClarityReplay";
 import AnalyticsDiagnostics from "@/components/AnalyticsDiagnostics";
@@ -84,12 +87,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const adsEnabled = Boolean(adConfiguration(process.env.NEXT_PUBLIC_ADSENSE_ROLLOUT, process.env.NEXT_PUBLIC_ADSENSE_ARTICLE_SLOT));
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get("x-pathname") ?? "/";
+  const semantic = getPageSemanticInfo(pathname);
+  const bodyClassName = `antialiased min-h-screen flex flex-col ${semantic.bodyClasses.join(" ")}`;
   return (
     <html
       lang="en"
@@ -147,7 +154,8 @@ export default function RootLayout({
           src="//scripts.mediavine.com/tags/51520d4c-eae4-4841-abd8-a6bdbba1f11d.js"
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col">
+      <body className={bodyClassName} data-mv-template={semantic.template}>
+        <BodySemanticClassSync initialClasses={semantic.bodyClasses} />
         <AdDocumentBoundary enabled={adsEnabled}>
         <AnalyticsPageView />
         <AnalyticsDiagnostics />

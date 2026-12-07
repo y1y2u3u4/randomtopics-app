@@ -78,7 +78,7 @@ export default function RandomGroupGeneratorPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-random-group-generator">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Random Group Generator" }]} />
         <GroupGenerator />
         <TryNext path="/random-group-generator" />

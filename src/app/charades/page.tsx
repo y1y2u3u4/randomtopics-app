@@ -288,7 +288,7 @@ export default function CharadesPage() {
     <>
       <FaqSchema items={[...FAQ_ITEMS, ...faqForSchema(BOOST_FAQ)]} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-charades">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

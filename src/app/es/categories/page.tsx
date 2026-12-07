@@ -18,7 +18,7 @@ export default function CategoriesPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-topic" lang="es">
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <h1 className="text-3xl sm:text-4xl font-bold text-center mb-4" style={{ fontFamily: "var(--font-display)" }}>
             Explora Temas por <span className="gradient-text">Categoría</span>

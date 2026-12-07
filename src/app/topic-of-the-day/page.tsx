@@ -41,7 +41,7 @@ const currentDay = () => Math.floor(Date.now() / DAY);
 export default function TopicOfTheDayPage() {
   const today = currentDay();
   const week = Array.from({ length: 7 }, (_, i) => today - 1 - i).map(day => ({ day, topic: topics[topicIndexForDay(day, topics.length)] }));
-  return <><Navbar /><main className="flex-1"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Topic of the Day" }]} />
+  return <><Navbar /><main className="flex-1 mv-content mv-content-topic"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Topic of the Day" }]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
       <header className="text-center py-4 sm:py-6">
         <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Topic of the Day</h1>

@@ -58,7 +58,7 @@ export default function MostLikelyToPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-most-likely-to" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Quién Es Más Probable" }]} />
         <PartyGenerator
           questions={MOST_LIKELY_TO_ES}

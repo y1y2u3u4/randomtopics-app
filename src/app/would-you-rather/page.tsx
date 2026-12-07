@@ -68,7 +68,7 @@ export default function WouldYouRatherPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-would-you-rather">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

@@ -17,7 +17,7 @@ export default function HowWeCuratePage() {
   const total = topics.length;
   const deepCount = topics.filter(t => t.depth === "deep").length;
   const withPoints = topics.filter(t => t.talkingPoints.length >= 3).length;
-  return <><Navbar /><main className="flex-1">
+  return <><Navbar /><main className="flex-1 mv-content mv-content-how-we-curate">
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "How We Curate" }]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       <header className="space-y-4"><h1 className="text-4xl sm:text-5xl font-bold">How We <span className="gradient-text">Curate</span></h1>
