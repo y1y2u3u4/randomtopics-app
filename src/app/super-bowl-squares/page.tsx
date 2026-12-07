@@ -81,15 +81,6 @@ export default function SuperBowlSquaresPage() {
           enter the score. No accounts, no app, and the site never handles money.
         </>
       }
-      afterTool={
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 mt-4">
-          <p className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] px-4 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
-            <b className="text-[var(--text-secondary)]">For fun among friends.</b> This tool only keeps the board: it never collects, holds or pays
-            out money, and nothing here is betting advice. Pools played for money may be restricted where you live or at your workplace; check your
-            state law and company rules first. Not affiliated with or endorsed by the NFL or the Super Bowl.
-          </p>
-        </section>
-      }
       related={[
         { href: "/bracket-maker", label: "Bracket maker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
@@ -170,6 +161,11 @@ export default function SuperBowlSquaresPage() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SquaresPool />
+        <p className="mt-4 rounded-xl border border-white/10 bg-[var(--bg-secondary)] px-4 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
+          <b className="text-[var(--text-secondary)]">For fun among friends.</b> This tool only keeps the board: it never collects, holds or pays
+          out money, and nothing here is betting advice. Pools played for money may be restricted where you live or at your workplace; check your
+          state law and company rules first. Not affiliated with or endorsed by the NFL or the Super Bowl.
+        </p>
       </div>
     </GeneratorPageShell>
   );

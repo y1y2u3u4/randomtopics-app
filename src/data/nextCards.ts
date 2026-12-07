@@ -19,6 +19,15 @@ function t(href: string, label?: string, emoji?: string): NextTool {
 // members: pages that belong to the scene (exclusive). picks: what they recommend, in order.
 export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = [
   {
+    // Game-day pool page: football/party picks, not the seasonal (Christmas) party rotation.
+    scene: "party",
+    members: ["/super-bowl-squares"],
+    picks: [
+      t("/trivia-questions", "Trivia Questions", "❓"), t("/bingo-card-generator", "Bingo Card Generator", "🎱"),
+      t("/bracket-maker", "Bracket Maker", "🏆"), t("/random-team-generator"), t("/charades"),
+    ],
+  },
+  {
     scene: "couples",
     members: [
       "/couples-daily-question", "/this-or-that/couples", "/21-questions", "/deep-conversation-question-generator",

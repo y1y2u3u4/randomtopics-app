@@ -265,9 +265,20 @@ export default function SquaresPool() {
             </label>
             <label className="block">
               <span className={labelCls}>Max per person</span>
-              <select className={inputCls} value={settings.maxPerPerson} onChange={(e) => set({ maxPerPerson: Number(e.target.value) })}>
-                {[0, 1, 2, 3, 4, 5, 10, 20].map((n) => <option key={n} value={n}>{n === 0 ? "No limit" : n}</option>)}
-              </select>
+              <span className="relative block">
+                <select
+                  className={`${inputCls} appearance-none pr-10 cursor-pointer`}
+                  value={settings.maxPerPerson}
+                  onChange={(e) => set({ maxPerPerson: Number(e.target.value) })}
+                >
+                  {[0, 1, 2, 3, 4, 5, 10, 20].map((n) => (
+                    <option key={n} value={n} className="bg-[var(--bg-secondary)] text-[var(--text-primary)]">{n === 0 ? "No limit" : `${n} square${n === 1 ? "" : "s"}`}</option>
+                  ))}
+                </select>
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]">
+                  <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </label>
           </div>
           <fieldset className="mt-3">
