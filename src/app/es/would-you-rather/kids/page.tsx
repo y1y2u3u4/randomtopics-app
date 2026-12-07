@@ -59,7 +59,7 @@ export default function WouldYouRatherKidsPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-would-you-rather" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "¿Qué Prefieres?", href: "/es/would-you-rather" }, { label: "Para niños" }]} />
         <KidsVersionSwitch general="/es/would-you-rather" kids={PATH} active="kids" locale="es" />
         <ClassroomQuestionGenerator

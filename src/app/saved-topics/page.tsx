@@ -15,7 +15,7 @@ export default function SavedTopicsPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-saved-topics">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Saved Topics" }]} />
         <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-10 text-center">
           <h1 className="section-heading text-4xl sm:text-5xl font-extrabold mb-4">

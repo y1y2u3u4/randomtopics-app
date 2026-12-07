@@ -310,7 +310,7 @@ function LoginView({ error }: { error?: string }) {
         : null;
 
   return (
-    <main className="mx-auto flex min-h-[80vh] w-full max-w-lg items-center px-5 py-16">
+    <main className="mx-auto flex min-h-[80vh] w-full max-w-lg items-center px-5 py-16 mv-content mv-content-internal">
       <section className="glass-card w-full p-7 sm:p-9">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">Private reporting</p>
         <h1 className="mt-3 text-3xl font-bold text-white">RandomTopics Analytics</h1>
@@ -363,7 +363,7 @@ export default async function AnalyticsPage({
     data = await getAnalyticsDashboardData(params.refresh === "1");
   } catch {
     return (
-      <main className="mx-auto w-full max-w-3xl px-5 py-16">
+      <main className="mx-auto w-full max-w-3xl px-5 py-16 mv-content mv-content-internal">
         <section className="glass-card p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-rose-300">Reporting unavailable</p>
           <h1 className="mt-3 text-3xl font-bold">无法读取 Google 报表</h1>
@@ -400,7 +400,7 @@ export default async function AnalyticsPage({
   const previousPostGenerateShare = eventByName(ga.previousEvents7, "post_generate_share");
 
   return (
-    <main data-clarity-mask="true" className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+    <main data-clarity-mask="true" className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-12 mv-content mv-content-internal">
       <header className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">Private reporting</p>

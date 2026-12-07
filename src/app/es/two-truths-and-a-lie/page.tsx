@@ -57,7 +57,7 @@ export default function TwoTruthsAndALiePageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-two-truths-and-a-lie" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Dos Verdades y una Mentira" }]} />
         <PartyGenerator
           questions={TWO_TRUTHS_AND_A_LIE_ES}

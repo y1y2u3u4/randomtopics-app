@@ -42,7 +42,7 @@ export default function ContactPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 px-4 sm:px-6 py-12" lang="es">
+      <main className="flex-1 px-4 sm:px-6 py-12 mv-content mv-content-contact" lang="es">
         <div className="max-w-3xl mx-auto space-y-10">
           {/* Header */}
           <section className="text-center space-y-4">

@@ -29,7 +29,7 @@ export default function WouldYouRatherCollectionPage({ c }: { c: WouldYouRatherC
     <>
       <FaqSchema items={c.faq} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-would-you-rather">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Would You Rather", href: "/would-you-rather" }, { label: c.h1 }]} />
         <PartyGenerator questions={questions} title={c.h1} subtitle={`${questions.length} dilemmas, one click per question, no repeats until you've seen them all.`} emoji={c.emoji} />
 

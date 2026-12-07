@@ -39,7 +39,7 @@ const faq = [
 ] as const;
 
 export default function Page() {
-  return <><Navbar /><main className="flex-1">
+  return <><Navbar /><main className="flex-1 mv-content mv-content-yo-mama-randomizer">
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Funny topics", href: "/funny" }, { label: "Yo Mama Randomizer" }]} />
     <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
       <header className="py-5 sm:py-7 text-center">

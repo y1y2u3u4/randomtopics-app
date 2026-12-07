@@ -6,6 +6,7 @@ import FaqSchema from "@/components/FaqSchema";
 import LocaleTopicPicker, { type LocaleTopicGroup, type PickerUi } from "@/components/LocaleTopicPicker";
 import TryNext from "@/components/TryNext";
 import { SITE_URL } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 // Shared shell for standalone language pages that are not a full site locale
 // (Portuguese since 2026-10-21; same layout as the Turkish /tr pages). The
@@ -71,7 +72,7 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
         }}
       />
       <Navbar showLocaleSwitcher={showLocaleSwitcher} />
-      <main className="flex-1">
+      <main className={`flex-1 ${getMainSemanticClassName(path)}`}>
         {path === copy.homeHref ? null : <Breadcrumb items={[{ label: copy.homeLabel, href: copy.homeHref }, { label: title }]} />}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
           <h1 className="section-heading text-3xl sm:text-4xl text-[var(--text-primary)]">{title}</h1>

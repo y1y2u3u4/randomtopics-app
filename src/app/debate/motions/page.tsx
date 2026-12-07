@@ -244,7 +244,7 @@ export default function DebateMotionsPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-debate">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

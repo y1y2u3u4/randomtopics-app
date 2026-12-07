@@ -11,6 +11,7 @@ import { getLocalizedTopics } from "@/data/topics.es";
 import { categorySeoContentEs } from "@/data/categorySeoContent.es";
 import { MODE_LABELS, CATEGORY_LABELS } from "@/i18n/dictionaries";
 import { SITE_URL } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -100,7 +101,7 @@ export default async function ModeCategoryPageEs({ params }: ComboPageProps) {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className={`flex-1 ${getMainSemanticClassName(`/es/${mode}/${category}`)}`} lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

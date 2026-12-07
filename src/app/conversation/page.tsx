@@ -104,7 +104,7 @@ export default function ConversationPage() {
     <>
       <FaqSchema items={[...FAQ_ITEMS, ...faqForSchema(CONVERSATION_BOOST.faq)]} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-conversation">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

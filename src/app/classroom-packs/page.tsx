@@ -71,7 +71,7 @@ export default function ClassroomPacksPage() {
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
       <ClassroomLandingView />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-classroom-packs">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Classroom Packs" }]} />
         <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--neon-cyan)] mb-3">For teachers · one-time purchase</p>

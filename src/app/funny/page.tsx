@@ -59,7 +59,7 @@ export default function FunnyPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-funny">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

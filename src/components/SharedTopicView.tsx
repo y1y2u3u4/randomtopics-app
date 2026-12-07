@@ -13,7 +13,7 @@ export default function SharedTopicView({ topic, locale }: { topic: Topic; local
   return (
     <>
       <Navbar locale={locale} showLocaleSwitcher={false} />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-share">
         <Breadcrumb
           items={[
             { label: isEs ? "Inicio" : "Home", href: home },

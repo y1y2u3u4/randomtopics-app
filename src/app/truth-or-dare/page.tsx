@@ -68,7 +68,7 @@ export default function TruthOrDarePage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-truth-or-dare">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Truth or Dare" }]} />
         <PartyIllustration game="truth-or-dare" />
         <PartyGenerator

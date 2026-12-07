@@ -162,7 +162,7 @@ export default function SpeechPage() {
         }}
       />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-speech">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

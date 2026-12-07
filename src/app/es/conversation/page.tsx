@@ -99,7 +99,7 @@ export default function ConversationPageEs() {
     <>
       <FaqSchema items={[...FAQ_ITEMS, ...ES_CONVERSATION_GUIDE.faq.map((f) => ({ question: f.question, answer: stripMarkup(f.answer) }))]} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-conversation" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

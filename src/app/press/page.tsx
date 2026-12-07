@@ -63,7 +63,7 @@ export default function PressPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-press">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

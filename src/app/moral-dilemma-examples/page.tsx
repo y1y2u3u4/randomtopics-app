@@ -41,7 +41,7 @@ const faqs = [
 ];
 
 export default function MoralDilemmaExamplesPage() {
-  return <><Navbar /><main className="flex-1"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Moral Dilemma Examples" }]} />
+  return <><Navbar /><main className="flex-1 mv-content mv-content-moral-dilemma-examples"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Moral Dilemma Examples" }]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
       <header className="text-center py-4 sm:py-6">
         <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Moral Dilemma Examples</h1>

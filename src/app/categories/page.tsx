@@ -31,7 +31,7 @@ export default function CategoriesPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-topic">
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <h1
             className="text-3xl sm:text-4xl font-bold text-center mb-4"

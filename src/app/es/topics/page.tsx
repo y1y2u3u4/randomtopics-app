@@ -18,7 +18,7 @@ export default function TopicsIndexPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-topic" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Temas" }]} />
 
         <div className="text-center pt-12 sm:pt-20 pb-8 sm:pb-12 max-w-4xl mx-auto px-4 sm:px-6">

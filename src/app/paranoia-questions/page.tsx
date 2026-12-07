@@ -65,7 +65,7 @@ export default function ParanoiaPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-paranoia-questions">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

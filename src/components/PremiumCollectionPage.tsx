@@ -10,6 +10,7 @@ import FaqSchema from "@/components/FaqSchema";
 import SpeechTimer from "@/components/SpeechTimer";
 import type { PremiumCollectionConfig } from "@/data/premiumTypes";
 import { SITE_URL } from "@/i18n/config";
+import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 function groupByCategory(config: PremiumCollectionConfig) {
   return config.filters
@@ -51,7 +52,7 @@ export default function PremiumCollectionPage({ config }: { config: PremiumColle
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className={`flex-1 ${getMainSemanticClassName(config.path)}`}>
         <Breadcrumb items={[
           { label: "Home", href: "/" },
           breadcrumbParent,

@@ -43,7 +43,7 @@ export default function IcebreakerPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-icebreaker" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

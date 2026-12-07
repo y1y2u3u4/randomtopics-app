@@ -60,7 +60,7 @@ export default function MostLikelyToPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-most-likely-to">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Most Likely To" }]} />
         <PartyIllustration game="most-likely-to" />
         <PartyGenerator

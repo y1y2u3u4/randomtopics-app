@@ -61,7 +61,7 @@ export default function SpinTheWheelPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-spin-the-wheel" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Ruleta de Temas Aleatorios" }]} />
         <WheelGenerator
           locale="es"

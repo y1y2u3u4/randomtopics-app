@@ -69,7 +69,7 @@ export default function QuestionOfTheDayPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-question-of-the-day" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Pregunta del Día" }]} />
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 text-center">
           <h1 className="section-heading text-3xl sm:text-4xl text-[var(--text-primary)]">Pregunta del Día</h1>

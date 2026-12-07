@@ -58,7 +58,7 @@ export default function ThisOrThatPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-this-or-that" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Esto o Aquello" }]} />
         <KidsVersionSwitch general="/es/this-or-that" kids="/es/this-or-that/kids" active="general" locale="es" />
         <PartyGenerator

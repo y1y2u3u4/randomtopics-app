@@ -69,7 +69,7 @@ export default function ThisOrThatKidsPageEs() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-this-or-that" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Esto o Aquello", href: "/es/this-or-that" }, { label: "Para niños" }]} />
         <KidsVersionSwitch general="/es/this-or-that" kids={PATH} active="kids" locale="es" />
         <ClassroomQuestionGenerator

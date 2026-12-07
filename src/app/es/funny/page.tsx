@@ -34,7 +34,7 @@ export default function FunnyPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-funny" lang="es">
         <Breadcrumb
           items={[
             { label: "Inicio", href: "/es" },

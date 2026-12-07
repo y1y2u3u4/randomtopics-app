@@ -60,7 +60,7 @@ export default function MorningMeetingPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-morning-meeting-questions">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Morning Meeting Questions" }]} />
         <MorningMeeting />
         <TryNext path="/morning-meeting-questions" />

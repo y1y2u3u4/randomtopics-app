@@ -22,7 +22,7 @@ const faqs = [
   ["Are the ideas free, and will they repeat?", "The tool is free and needs no account. It draws without repeats within a round in the same browser tab, including after filter changes and page returns. At exhaustion, broaden the filters or explicitly start a fresh round. A new tab starts separately; blocked browser storage prevents return restoration."],
 ];
 export default function RandomDrawingGeneratorPage() {
-  return <><Navbar /><main className="flex-1"><Breadcrumb items={[{label:"Home",href:"/"},{label:"Random Drawing Generator"}]} />
+  return <><Navbar /><main className="flex-1 mv-content mv-content-random-drawing-generator"><Breadcrumb items={[{label:"Home",href:"/"},{label:"Random Drawing Generator"}]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
       <header className="text-center py-4 sm:py-6"><h1 className="text-3xl sm:text-4xl font-extrabold" style={{fontFamily:"var(--font-display)"}}>Random Drawing Generator</h1><p className="mt-3 text-base text-[var(--text-secondary)]">Not sure what to draw? Start with this idea, or draw another.</p><p className="mt-2 text-xs text-[var(--text-secondary)]">48 ideas · Free · Draw them yourself</p></header>
       <DrawingGenerator />

@@ -34,7 +34,7 @@ const faqs = [
 ];
 
 export default function RandomCategoryGeneratorPage() {
-  return <><Navbar /><main className="flex-1"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Random Category Generator" }]} />
+  return <><Navbar /><main className="flex-1 mv-content mv-content-random-category-generator"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Random Category Generator" }]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
       <header className="text-center py-4 sm:py-6">
         <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Random Category Generator</h1>

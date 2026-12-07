@@ -64,7 +64,7 @@ export default function QuestionGeneratorPage() {
     <>
       <FaqSchema items={[...FAQ_ITEMS, ...faqForSchema(QUESTION_GENERATOR_BOOST.faq)]} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-question-generator">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

@@ -64,7 +64,7 @@ export default function HotSeatPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-hot-seat-questions">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

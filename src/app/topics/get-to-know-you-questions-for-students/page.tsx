@@ -100,7 +100,7 @@ export default function GetToKnowYouStudentsPage() {
     <>
       <FaqSchema items={FAQ_ITEMS} />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-topic">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Topics", href: "/topics" }, { label: "Get to Know You Questions for Students" }]} />
         <ClassroomQuestionGenerator
           questions={STUDENT_GET_TO_KNOW_YOU}

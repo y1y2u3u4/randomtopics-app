@@ -59,7 +59,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 mv-content mv-content-topic">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

@@ -21,7 +21,7 @@ export default function QotdArchivePage() {
   });
   return <>
     <Navbar />
-    <main className="max-w-3xl mx-auto px-4 py-8">
+    <main className="max-w-3xl mx-auto px-4 py-8 mv-content mv-content-question-of-the-day">
       <h1 className="text-3xl font-bold mb-4">Question of the Day Archive</h1>
       <p className="mb-4">Browse the last 30 daily questions, free. Dates use UTC and the default all-categories rotation; your local date and chosen category may show a different question.</p>
       <Link prefetch={false} href="/question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">Open today&apos;s QOTD and all 120 ideas</Link>

@@ -59,7 +59,7 @@ export default function StatsPageEs() {
   return (
     <>
       <Navbar />
-      <main className="flex-1" lang="es">
+      <main className="flex-1 mv-content mv-content-stats" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Estadísticas" }]} />
 
         <div className="text-center pt-12 sm:pt-20 pb-8 max-w-4xl mx-auto px-4 sm:px-6">
