@@ -483,6 +483,27 @@ main:has([data-next-generator]) [data-play-next] { display: none; }
     margin: 14mm 14mm 16mm 14mm;
   }
 
+  /* /super-bowl-squares: print only the board panel ([data-squares-print] is set while printing). */
+  body:has([data-squares-print]) *:not(:has([data-squares-print])):not([data-squares-print]):not([data-squares-print] *),
+  body:has([data-squares-print]) nav,
+  body:has([data-squares-print]) footer,
+  body:has([data-squares-print]) iframe,
+  body:has([data-squares-print]) .adsbygoogle {
+    display: none !important;
+  }
+  body:has([data-squares-print]),
+  body:has([data-squares-print]) main {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  body:has([data-squares-print])::before {
+    display: none !important;
+  }
+  [data-squares-print] {
+    max-width: 180mm;
+    margin: 0 auto;
+  }
+
   body:has([data-trivia-print-sheet]),
   body:has([data-trivia-print-sheet]) > div:has([data-trivia-print-sheet]),
   body:has([data-trivia-print-sheet]) main {

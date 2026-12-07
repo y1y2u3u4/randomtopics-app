@@ -542,6 +542,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Tournament bracket for 2–64 entries" },
   },
   {
+    href: "/super-bowl-squares",
+    emoji: "🏈",
+    label: { en: "Super Bowl Squares" },
+    detail: { en: "Shared 10×10 pool board, random numbers, quarter winners" },
+  },
+  {
     href: "/secret-santa-generator",
     emoji: "🎅",
     label: { en: "Secret Santa Generator" },
