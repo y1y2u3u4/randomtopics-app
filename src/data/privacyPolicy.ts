@@ -1,6 +1,30 @@
-export const privacyPolicy = {
+export type PrivacyTextLink = {
+  readonly label: string;
+  readonly href: string;
+};
+
+export type PrivacyParagraph = string | readonly (string | PrivacyTextLink)[];
+
+export type PrivacySection = {
+  readonly id: string;
+  readonly title: string;
+  readonly paragraphs: readonly PrivacyParagraph[];
+};
+
+export type PrivacyPolicyLocaleCopy = {
+  readonly title: string;
+  readonly updated: string;
+  readonly intro: string;
+  readonly sections: readonly PrivacySection[];
+  readonly resources: string;
+  readonly contact: string;
+  readonly contactText: string;
+  readonly contactLink: string;
+};
+
+export const privacyPolicy: Record<"en" | "es", PrivacyPolicyLocaleCopy> = {
   en: {
-    title: "Privacy Policy", updated: "Last updated: October 17, 2026",
+    title: "Privacy Policy", updated: "Last updated: December 9, 2026",
     intro: "This policy describes how RandomTopics handles information when you browse, use a generator or choose speech practice. Ordinary topic generation does not require an account. Speech practice has separate account and content storage described below.",
     sections: [
       { id: "practice", title: "Speech accounts and saved practice", paragraphs: [
@@ -31,6 +55,24 @@ export const privacyPolicy = {
         "Selected public content pages display Google AdSense advertisements. Google and its partners use advertising cookies and similar identifiers (for example Google’s IDE, __gads, __gpi and NID cookies) to show ads, limit how often you see them, measure their performance and, where your choices allow it, personalize them based on your activity. Personalization depends on where you are: in the European Economic Area, the United Kingdom and Switzerland, Google’s certified consent message asks first, and if you do not agree you receive non-personalized or limited ads. In US states with privacy laws, choosing “Do not sell or share my personal information” in that message, or sending a Global Privacy Control signal from your browser, stops advertising on this site for your visit. Pages made for children or classrooms never show personalized ads (they currently show no ads). Non-personalized ads still use cookies for frequency capping and aggregated reporting. To change your choice, use “Advertising privacy choices” where it appears, turn off personalized ads in Google My Ad Center (myadcenter.google.com), or block or delete cookies in your browser. Learn more at policies.google.com/technologies/partner-sites. This advertising control does not change the separate analytics or optional replay controls.",
         "Optional paid speech features use Stripe when enabled. Stripe processes payment details; our application receives identifiers and payment or subscription status rather than your full card details. A helpfulness response or expression of interest in a paid feature is not a purchase."
       ] },
+      { id: "mediavine", title: "Mediavine Programmatic Advertising", paragraphs: [
+        "This website works with Mediavine to manage third-party interest-based and programmatic advertising appearing on the site. Mediavine serves content and advertisements when you visit RandomTopics, which may use first-party and third-party cookies, pixels, web beacons, tags, and similar technologies to serve, personalize, cap, and measure advertisements. These technologies may collect non-directly identifying technical and browsing information, including your IP address, operating system type and version, device type, web browser type, website language, referring URLs, approximate geolocation, and browsing or ad-interaction behavior across websites.",
+        [
+          "Mediavine and its advertising partners (Mediavine Partners) may also combine this technical and cookie-based data with information independently collected from other sources, such as advertising IDs or pixels, to create audience segments and deliver interest-based advertising across devices, browsers, and apps. For specific data collection practices and a full list of Mediavine Partners, please visit ",
+          { label: "Mediavine Ad Partners (https://www.mediavine.com/ad-partners/)", href: "https://www.mediavine.com/ad-partners/" },
+          "."
+        ],
+        [
+          "You can manage or block cookies in your browser settings, though rejecting cookies does not remove advertisements from this site—you will still see non-personalized ads. To learn more about interest-based advertising or to opt out of tailored ads from participating companies, use the industry opt-out tools provided by the ",
+          { label: "Network Advertising Initiative (NAI)", href: "https://optout.networkadvertising.org/" },
+          ", the ",
+          { label: "Digital Advertising Alliance (DAA)", href: "https://optout.aboutads.info/" },
+          ", and the ",
+          { label: "European Interactive Digital Advertising Alliance (EDAA)", href: "https://www.youronlinechoices.eu/" },
+          ". On mobile devices, you can also use your operating system's advertising privacy controls to limit ad tracking."
+        ],
+        "If you are located in the European Economic Area (EEA), the United Kingdom, or Switzerland, you have rights under the GDPR and UK GDPR regarding personal data processed for programmatic advertising, including the right to grant or withdraw consent, access, correct, delete, restrict, or object to processing, and adjust your choices through the site's consent controls. If you are a California resident (or resident of another US state with applicable privacy laws), you have rights under the CCPA and CPRA to know what personal information is collected or shared, request access to or deletion of your data, and opt out of the sale or sharing of personal information for cross-context behavioral advertising—including through the site's privacy choices link or by sending a Global Privacy Control (GPC) browser signal—without discrimination."
+      ] },
       { id: "choices", title: "Your choices and questions", paragraphs: [
         "You can browse and generate topics without using the microphone, a speech account or paid features. You can clear browser storage, use the history deletion controls and change the optional replay choice. Clearing browser storage does not itself delete a server-side practice record or cancel a subscription.",
         "Depending on your location, you may have rights relating to access, correction, deletion or objection to the processing of personal information. Contact us with the request and enough information to identify the relevant account or record; do not email passwords or full payment details. This page does not promise a particular provider retention period or certify that all processing is anonymous."
@@ -42,7 +84,7 @@ export const privacyPolicy = {
     resources: "Service privacy information", contact: "Contact and updates", contactText: "For privacy questions or data requests, contact us at the address below. Changes to this policy appear here with an updated date.", contactLink: "Contact page"
   },
   es: {
-    title: "Política de privacidad", updated: "Última actualización: 17 de octubre de 2026",
+    title: "Política de privacidad", updated: "Última actualización: 9 de diciembre de 2026",
     intro: "Esta política explica cómo RandomTopics trata la información cuando navegas, utilizas un generador o eliges practicar un discurso. Generar temas no requiere una cuenta. La práctica oral utiliza cuentas y almacenamiento de contenido, como se describe a continuación.",
     sections: [
       { id: "practice", title: "Cuentas y prácticas guardadas", paragraphs: [
@@ -73,6 +115,24 @@ export const privacyPolicy = {
         "Algunas páginas de contenido público muestran anuncios de Google AdSense. Google y sus socios usan cookies publicitarias e identificadores similares (por ejemplo, las cookies IDE, __gads, __gpi y NID de Google) para mostrar anuncios, limitar cuántas veces los ves, medir su rendimiento y, cuando tus opciones lo permiten, personalizarlos según tu actividad. La personalización depende de dónde estés: en el Espacio Económico Europeo, el Reino Unido y Suiza, el mensaje de consentimiento certificado de Google te pregunta primero y, si no aceptas, recibes anuncios no personalizados o limitados. En los estados de EE. UU. con leyes de privacidad, elegir “No vender ni compartir mi información personal” en ese mensaje, o enviar la señal Global Privacy Control desde tu navegador, detiene la publicidad en este sitio durante tu visita. Las páginas dirigidas a niños o a clase nunca muestran anuncios personalizados (por ahora no muestran anuncios). Los anuncios no personalizados también usan cookies para limitar la frecuencia y elaborar informes agregados. Para cambiar tu elección, usa “Opciones de privacidad publicitaria” donde aparezca, desactiva los anuncios personalizados en Mi centro de anuncios de Google (myadcenter.google.com) o bloquea o elimina las cookies en tu navegador. Más información en policies.google.com/technologies/partner-sites. Este control publicitario no cambia los controles separados de estadísticas o reproducción opcional.",
         "Las funciones de pago opcionales de práctica oral usan Stripe cuando están habilitadas. Stripe procesa los datos del pago; nuestra aplicación recibe identificadores y estados del pago o suscripción, no todos los datos de tu tarjeta. Una valoración de utilidad o una respuesta de interés en una función de pago no constituye una compra."
       ] },
+      { id: "mediavine", title: "Publicidad programática de Mediavine", paragraphs: [
+        "Este sitio web colabora con Mediavine para gestionar la publicidad programática y basada en intereses de terceros que aparece en el sitio. Mediavine muestra contenido y anuncios cuando visitas RandomTopics, y puede utilizar cookies propias y de terceros, píxeles, balizas web, etiquetas y tecnologías similares para mostrar, personalizar, limitar la frecuencia y medir los anuncios. Estas tecnologías pueden recopilar información técnica y de navegación que no te identifica directamente, como tu dirección IP, el tipo y la versión del sistema operativo, el tipo de dispositivo, el tipo de navegador, el idioma del sitio, las URL de referencia, la geolocalización aproximada y la actividad de navegación o interacción con anuncios en distintos sitios web.",
+        [
+          "Mediavine y sus socios publicitarios (Mediavine Partners) también pueden combinar estos datos técnicos y de cookies con información recopilada de forma independiente de otras fuentes, como identificadores publicitarios o píxeles, para crear segmentos de audiencia y ofrecer publicidad basada en intereses en distintos dispositivos, navegadores y aplicaciones. Para consultar las prácticas específicas de recopilación de datos y la lista completa de socios publicitarios de Mediavine, visita ",
+          { label: "Socios publicitarios de Mediavine (https://www.mediavine.com/ad-partners/)", href: "https://www.mediavine.com/ad-partners/" },
+          "."
+        ],
+        [
+          "Puedes gestionar o bloquear las cookies desde la configuración de tu navegador, aunque rechazar las cookies no elimina los anuncios de este sitio: seguirás viendo anuncios no personalizados. Para obtener más información sobre la publicidad basada en intereses o darte de baja de los anuncios personalizados de las empresas participantes, puedes utilizar las herramientas de exclusión de ",
+          { label: "Network Advertising Initiative (NAI)", href: "https://optout.networkadvertising.org/" },
+          ", ",
+          { label: "Digital Advertising Alliance (DAA)", href: "https://optout.aboutads.info/" },
+          " y ",
+          { label: "European Interactive Digital Advertising Alliance (EDAA)", href: "https://www.youronlinechoices.eu/" },
+          ". En dispositivos móviles, también puedes utilizar los controles de privacidad publicitaria de tu sistema operativo para limitar el seguimiento."
+        ],
+        "Si te encuentras en el Espacio Económico Europeo (EEE), el Reino Unido o Suiza, cuentas con derechos en virtud del RGPD (GDPR) y del UK GDPR respecto a los datos personales tratados para publicidad programática, incluidos el derecho a otorgar o retirar tu consentimiento, acceder, rectificar, suprimir, limitar u oponerte al tratamiento y ajustar tus preferencias mediante los controles de consentimiento del sitio. Si resides en California (o en otro estado de EE. UU. con leyes de privacidad aplicables), cuentas con derechos en virtud de la CCPA y la CPRA para conocer qué información personal se recopila o comparte, solicitar el acceso o la eliminación de tus datos y oponerte a la venta o cesión de información personal para publicidad conductual entre contextos —incluso mediante el enlace de opciones de privacidad del sitio o enviando una señal Global Privacy Control (GPC) desde tu navegador— sin discriminación."
+      ] },
       { id: "choices", title: "Tus opciones y consultas", paragraphs: [
         "Puedes navegar y generar temas sin utilizar el micrófono, una cuenta de práctica oral ni funciones de pago. Puedes borrar el almacenamiento del navegador, eliminar prácticas del historial y cambiar el permiso de reproducción. Borrar el almacenamiento no elimina por sí solo una práctica del servidor ni cancela una suscripción.",
         "Según dónde te encuentres, puedes tener derechos de acceso, corrección, eliminación u oposición al tratamiento de datos personales. Contáctanos con tu solicitud y la información necesaria para identificar la cuenta o registro; no envíes contraseñas ni datos completos de pago por correo. Esta página no garantiza un plazo concreto de conservación por parte de los proveedores ni que todo tratamiento sea anónimo."
@@ -83,4 +143,4 @@ export const privacyPolicy = {
     ],
     resources: "Información de privacidad de los servicios", contact: "Contacto y actualizaciones", contactText: "Para consultas de privacidad o solicitudes sobre tus datos, utiliza la dirección indicada abajo. Los cambios en esta política se publican aquí con una fecha actualizada.", contactLink: "Página de contacto"
   }
-} as const;
+};
