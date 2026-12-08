@@ -45,6 +45,7 @@ export default function CouplesDailyQuestionPage() {
       faq={FAQ}
       inShort="Couples Daily Question gives you and your partner the same question each day. You both answer privately, and the answers show only after you have both answered. You also get a shared history and a streak. The first 3 days are free with no signup; after that it costs $4.99 a month or $29.99 a year, and one plan covers both of you."
       related={[
+        { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/topics/conversation-starters-for-couples", label: "Conversation starters for couples" },
         { href: "/this-or-that/couples", label: "This or that for couples" },
         { href: "/question-of-the-day", label: "Question of the day" },
@@ -78,7 +79,8 @@ export default function CouplesDailyQuestionPage() {
             When one person answers out loud first, the other tends to agree or soften their own answer. Writing yours before you see theirs
             keeps it honest, and the reveal gives you something real to talk about over dinner or before bed. For a longer list to talk through
             in person, see our <Link prefetch={false} href="/topics/conversation-starters-for-couples" className={linkClass}>conversation starters for couples</Link>;
-            for something lighter, try <Link prefetch={false} href="/this-or-that/couples" className={linkClass}>this or that for couples</Link>. The Spanish version
+            for something lighter, try <Link prefetch={false} href="/this-or-that/couples" className={linkClass}>this or that for couples</Link>, or plan your next outing with the{" "}
+            <Link prefetch={false} href="/date-ideas-generator" className={linkClass}>date ideas generator</Link>. The Spanish version
             is <Link prefetch={false} href={ES_PATH} className={linkClass}>Pregunta diaria para parejas</Link>.
           </p>
         </>

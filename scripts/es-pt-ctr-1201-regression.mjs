@@ -14,14 +14,15 @@ const sitemap = read("src/app/sitemap.ts");
 const esConv = read("src/app/es/conversation/page.tsx");
 const esTitle = esConv.match(/title: \{ absolute: "([^"]+)" \}/)?.[1];
 const esDesc = esConv.match(/description:\s*\n\s*"([^"]+)"/)?.[1];
-assert.ok(esTitle && esTitle.length <= 59, `/es/conversation: title ${esTitle?.length}/59: ${esTitle}`);
-assert.ok(esDesc && esDesc.length <= 155, `/es/conversation: desc ${esDesc?.length}/155: ${esDesc}`);
+assert.ok(esTitle && esTitle.length <= 58, `/es/conversation: title ${esTitle?.length}/58: ${esTitle}`);
+assert.ok(esDesc && esDesc.length <= 150, `/es/conversation: desc ${esDesc?.length}/150: ${esDesc}`);
 assert.ok(esTitle.startsWith("Temas de Conversación"), `/es/conversation: title must start with Temas de Conversación: ${esTitle}`);
 assert.ok(/gratis/i.test(esTitle), `/es/conversation: title should highlight Gratis: ${esTitle}`);
-assert.ok(/pareja/i.test(esTitle) && /amigos/i.test(esTitle), `/es/conversation: title should highlight Pareja y Amigos: ${esTitle}`);
+assert.ok(/preguntas/i.test(esTitle), `/es/conversation: title should highlight Preguntas: ${esTitle}`);
+assert.ok(/pareja/i.test(esDesc) && /amigos/i.test(esDesc), `/es/conversation: desc should highlight pareja & amigos: ${esDesc}`);
 assert.ok(/16 categor/i.test(esDesc), `/es/conversation: desc should highlight 16 categorías: ${esDesc}`);
 assert.ok(/sin registro/i.test(esDesc), `/es/conversation: desc should highlight Sin registro: ${esDesc}`);
-console.log(`PASS /es/conversation: title=${esTitle.length}/59 desc=${esDesc.length}/155`);
+console.log(`PASS /es/conversation: title=${esTitle.length}/58 desc=${esDesc.length}/150`);
 
 // 2. /pt/gerador-de-nomes-japoneses metadata checks
 const { PT_B } = load("src/data/localePages/batch1/pt-b.ts");

@@ -56,6 +56,7 @@ export default function DecisionMakerPage() {
       inShort="This decision maker picks for you in three ways: spin a wheel of your options, draw lots from a cup without repeats, or flip a yes-or-no coin for a single question. You can make some options twice or three times as likely, load a starter list, decide the daily question and share the answer as a card or link. It is free, needs no account and runs entirely in your browser."
       related={[
         { href: "/spin-the-wheel", label: "Spin the wheel (topics)" },
+        { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/random-name-picker", label: "Random name picker" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/number-randomizer", label: "Number randomizer" },
@@ -110,7 +111,8 @@ export default function DecisionMakerPage() {
           <SectionTitle>Choose between two things (Decide between 2 options)</SectionTitle>
           <p>
             Need to <strong>choose between two things</strong> without overthinking? This loads Stay in or Go out into the wheel for a fair
-            50/50 spin — edit the labels to your own two choices (such as Pizza vs. Tacos or Movie A vs. Movie B) and spin again.
+            50/50 spin — edit the labels to your own two choices (such as Pizza vs. Tacos or Movie A vs. Movie B) and spin again. Planning an outing instead? Filter real plans by budget with the{" "}
+            <Link prefetch={false} href="/date-ideas-generator" className={linkClass}>date ideas generator</Link>.
           </p>
           <QuickRow>
             <QuickSet tool="decision" id="two">Decide between 2</QuickSet>

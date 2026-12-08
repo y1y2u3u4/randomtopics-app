@@ -19,9 +19,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-05, 143 chars): "Generador de temas de conversación gratis con 320 preguntas en español para amigos, citas, pareja o WhatsApp + 12 con repreguntas. Sin registro."
   // Old title (rollback, 2026-12-05 Wave-4, 59 chars): "Temas de Conversación: 320 Preguntas Gratis (16 Categorías)"
   // Old desc  (rollback, 2026-12-05 Wave-4, 152 chars): "Generador gratis de temas de conversación al azar: 320 preguntas en 16 categorías para romper el hielo con amigos, pareja, citas o WhatsApp. Sin registro."
-  title: { absolute: "Temas de Conversación — 320 Ideas Gratis (Pareja y Amigos)" },
+  // Old title (rollback, 2026-12-08, 58 chars): "Temas de Conversación — 320 Ideas Gratis (Pareja y Amigos)"
+  // Old desc  (rollback, 2026-12-08, 145 chars): "Genera temas de conversación gratis al instante: 320 ideas para pareja, amigos, rompehielos y preguntas profundas en 16 categorías. Sin registro."
+  title: { absolute: "Temas de Conversación Gratis: 320 Preguntas para Hablar" },
   description:
-    "Genera temas de conversación gratis al instante: 320 ideas para pareja, amigos, rompehielos y preguntas profundas en 16 categorías. Sin registro.",
+    "Generador gratis con 320 temas de conversación y preguntas para pareja, amigos, citas o WhatsApp en 16 categorías. Copia al instante, sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -41,9 +43,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación — 320 Ideas Gratis (Pareja y Amigos)",
+    title: "Temas de Conversación Gratis: 320 Preguntas para Hablar",
     description:
-      "Genera temas de conversación gratis al instante: 320 ideas para pareja, amigos, rompehielos y preguntas profundas en 16 categorías. Sin registro.",
+      "Generador gratis con 320 temas de conversación y preguntas para pareja, amigos, citas o WhatsApp en 16 categorías. Copia al instante, sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",

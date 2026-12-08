@@ -90,7 +90,11 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
     ],
     body: (
       <>
-        <p>For case-aware styles, try the <Link prefetch={false} className="underline" href="/small-caps-generator">small caps generator</Link>.</p>
+        <p>
+          For case-aware styles, try the <Link prefetch={false} className="underline" href="/small-caps-generator">small caps generator</Link>;
+          for preppy pet names, cute frames and bubble-letter PNGs, try the{" "}
+          <Link prefetch={false} className="underline" href="/adopt-me-font-generator">Adopt Me font generator</Link>.
+        </p>
         <p>
           Apps like Instagram and TikTok do not have a font menu. What they do accept is any Unicode character, and Unicode includes whole
           alphabets that look like styled fonts: the Mathematical Alphanumeric Symbols block alone has bold, italic, script, Fraktur,

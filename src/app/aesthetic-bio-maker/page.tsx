@@ -73,6 +73,7 @@ export default function AestheticBioMakerPage() {
       related={[
         { href: "/aesthetic-username-generator", label: "Aesthetic username generator" },
         { href: "/roblox-font-generator", label: "Roblox font generator" },
+        { href: "/adopt-me-font-generator", label: "Adopt Me font generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/username-generator", label: "Username generator" },
       ]}
@@ -137,8 +138,9 @@ export default function AestheticBioMakerPage() {
             Need a matching handle first? Try the{" "}
             <Link prefetch={false} href="/aesthetic-username-generator" className={linkClass}>aesthetic username generator</Link>. Want more
             styled Unicode text for display names? Use the{" "}
-            <Link prefetch={false} href="/fancy-text-generator" className={linkClass}>fancy text generator</Link> or{" "}
-            <Link prefetch={false} href="/roblox-font-generator" className={linkClass}>Roblox font generator</Link>.
+            <Link prefetch={false} href="/fancy-text-generator" className={linkClass}>fancy text generator</Link>,{" "}
+            <Link prefetch={false} href="/roblox-font-generator" className={linkClass}>Roblox font generator</Link>, or{" "}
+            <Link prefetch={false} href="/adopt-me-font-generator" className={linkClass}>Adopt Me font generator</Link> for preppy frames and bubble PNGs.
           </p>
         </>
       }

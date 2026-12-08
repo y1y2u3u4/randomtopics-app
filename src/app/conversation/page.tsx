@@ -64,6 +64,7 @@ const CONVERSATION_COLLECTIONS = [
   { title: "Philosophical Conversation Topics", detail: "Deep talk on meaning, truth and what makes a good life", href: "/conversation/philosophy" },
   { title: "Two Truths and a Lie Ideas", detail: "Turn introductions into a guessing game with examples", href: "/topics/two-truths-and-a-lie-ideas" },
   { title: "First-Date Conversation Topics", detail: "Low-pressure ways to keep a date flowing", href: "/topics/first-date-conversation-topics" },
+  { title: "Date Ideas Generator", detail: "Random date ideas filtered by budget, place and vibe", href: "/date-ideas-generator" },
 ] as const;
 
 const FAQ_ITEMS = [
@@ -200,7 +201,8 @@ export default function ConversationPage() {
                 with a surprise day off. Avoid overly personal or controversial subjects early on — focus
                 on topics that reveal personality and values without feeling like an interrogation. Looking
                 for more date-specific ideas? Check out our guide
-                to <Link prefetch={false} href="/topics/conversation-starters-for-couples" className="text-[var(--neon-cyan)] hover:underline">conversation starters for couples</Link>.
+                to <Link prefetch={false} href="/topics/conversation-starters-for-couples" className="text-[var(--neon-cyan)] hover:underline">conversation starters for couples</Link>, or plan the outing itself with our{" "}
+                <Link prefetch={false} href="/date-ideas-generator" className="text-[var(--neon-cyan)] hover:underline">date ideas generator</Link>.
               </p>
 
               <h4 className="text-base font-semibold text-[var(--neon-pink)] pt-2">At Work</h4>
