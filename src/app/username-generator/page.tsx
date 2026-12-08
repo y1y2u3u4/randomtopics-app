@@ -93,6 +93,7 @@ export default function UsernameGeneratorPage() {
       inShort="Pick a style (gaming, cute, cool or Instagram), set the length, numbers and format, then tap Generate. Every username shows its length and which platforms' rules it fits, so you only try names that will be accepted."
       related={[
         { href: "/fancy-text-generator", label: "Fancy text generator" },
+        { href: "/adopt-me-font-generator", label: "Adopt Me font generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/glitch-text-generator", label: "Glitch text generator" },
         { href: "/city-name-generator", label: "City name generator" },
@@ -146,7 +147,8 @@ export default function UsernameGeneratorPage() {
           </ul>
           <p>
             Want your name to stand out in a bio or a Discord nickname? Paste it into the{" "}
-            <Link prefetch={false} href="/fancy-text-generator" className={linkClass}>fancy text generator</Link> for 30+ font styles, or the{" "}
+            <Link prefetch={false} href="/fancy-text-generator" className={linkClass}>fancy text generator</Link> for 30+ font styles, the{" "}
+            <Link prefetch={false} href="/adopt-me-font-generator" className={linkClass}>Adopt Me font generator</Link> for preppy bubble text and cute frames, or the{" "}
             <Link prefetch={false} href="/glitch-text-generator" className={linkClass}>glitch text generator</Link> for a corrupted look. For characters in a
             story, the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> is a better fit.
           </p>

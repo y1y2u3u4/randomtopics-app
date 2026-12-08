@@ -122,6 +122,8 @@ export default function Home() {
                 { emoji: "🎨", label: "Drawing Ideas", detail: "Subject + sketch tip", href: "/random-drawing-generator" },
                 { emoji: "📦", label: "Random Objects", detail: "Everyday physical things", href: "/random-object-generator" },
                 { emoji: "😄", label: "Yo Mama Randomizer", detail: "Clean text jokes + remixes", href: "/yo-mama-randomizer" },
+                { emoji: "🐾", label: "Adopt Me Font Generator", detail: "Preppy & bubble fonts + PNG", href: "/adopt-me-font-generator" },
+                { emoji: "💘", label: "Date Ideas Generator", detail: "Random date plans by budget", href: "/date-ideas-generator" },
               ] },
             ].map((group) => (
               <div key={group.heading}>

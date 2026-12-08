@@ -10,9 +10,11 @@ const PATH = "/random-country-generator";
 // Old title (rollback, 2026-11-06): "Random Country Generator — Pick a Country with Flag & Capital"
 // Old title (rollback, 2026-11-30, 77 chars): "Random Country Generator: Pick a Random Country from All 195 (Flag & Capital)"
 // Old title (rollback, 2026-12-05, 58 chars): "Random Country Generator: All 195 Countries & Flags (Free)"
-const TITLE = "Random Country Generator — Pick 1–20 with Flags (Free)";
+// Old title (rollback, 2026-12-08, 54 chars): "Random Country Generator — Pick 1–20 with Flags (Free)"
+// Old desc  (rollback, 2026-12-08, 154 chars): "Pick 1 to 20 random countries in 1 click from all 195 UN nations—with flags, capitals & continents. Filter by region or size, no repeats. Free, no signup."
+const TITLE = "Random Country Generator: 195 Countries, Flags & Capitals";
 const DESCRIPTION =
-  "Pick 1 to 20 random countries in 1 click from all 195 UN nations—with flags, capitals & continents. Filter by region or size, no repeats. Free, no signup.";
+  "Pick 1–20 random countries from all 195 UN nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator — world flags" });
 
