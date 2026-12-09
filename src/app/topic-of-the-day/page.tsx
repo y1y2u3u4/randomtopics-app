@@ -7,7 +7,6 @@ import FaqSchema from "@/components/FaqSchema";
 import FactSheet from "@/components/FactSheet";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import TopicOfTheDay from "@/components/TopicOfTheDay";
 import { DAY, topicIndexForDay } from "@/lib/topicOfTheDay";
 import { topics } from "@/data/topics";
@@ -50,7 +49,6 @@ export default function TopicOfTheDayPage() {
       </header>
       <TopicOfTheDay topics={topics} initialDay={today} />
       <TryNext path={path} />
-      <PublicAdPlacement path={path} placement="result" />
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">What the topic of the day is</h2>
         <p className="mt-3 text-[var(--text-muted)]">The topic of the day is one conversation topic chosen for each calendar date from {topics.length} editor-written topics, shown with talking points. Everyone on the same date gets the same topic, so a classroom, team stand-up or family dinner can talk about it together. It changes at midnight your time, and you can look back at earlier days.</p>
@@ -78,7 +76,6 @@ export default function TopicOfTheDayPage() {
           <p className="font-semibold mt-1">{topic.text}</p>
         </li>)}</ol>
       </section>
-      <div className="mt-8"><PublicAdPlacement path={path} placement="mid" /></div>
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">Topic of the day FAQ</h2>
         {faqs.map(f => <div key={f.question} className="mt-5"><h3 className="font-bold">{f.question}</h3><p className="mt-2 text-[var(--text-muted)]">{f.answer}</p></div>)}

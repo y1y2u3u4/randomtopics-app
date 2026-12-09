@@ -10,7 +10,6 @@ import heroSizes from "@/data/generators/heroImages.json";
 import KeepPlaying from "@/components/KeepPlaying";
 import NextGenerator from "@/components/NextGenerator";
 import TryNext from "@/components/TryNext";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import { NEXT_GENERATORS } from "@/data/nextGenerator";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
@@ -92,7 +91,6 @@ export default function GeneratorPageShell(props: Props) {
 
         <TryNext path={path} />
 
-        <PublicAdPlacement path={path} placement="result" />
 
         {afterTool}
 

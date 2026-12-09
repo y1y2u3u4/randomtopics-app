@@ -1,5 +1,4 @@
 import NextGenerator from "@/components/NextGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import ClassroomPackCard from "@/components/ClassroomPackCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -148,7 +147,6 @@ export default function DebatePage() {
           </div>
         </section>
 
-        <PublicAdPlacement path="/debate" />
 
         {/* SEO Content */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">

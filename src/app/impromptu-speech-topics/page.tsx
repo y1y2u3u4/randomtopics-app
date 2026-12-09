@@ -1,4 +1,3 @@
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -117,7 +116,6 @@ export default function ImpromptuSpeechPage() {
           </p>
         </section>
 
-        <PublicAdPlacement path="/impromptu-speech-topics" />
 
         {/* SEO Content */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
