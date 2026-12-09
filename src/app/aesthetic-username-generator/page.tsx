@@ -89,6 +89,7 @@ export default function AestheticUsernameGeneratorPage() {
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/oc-name-generator", label: "OC name generator" },
+        { href: "/roll-a-username-codes", label: "Roll a Username codes" },
       ]}
       content={
         <>
