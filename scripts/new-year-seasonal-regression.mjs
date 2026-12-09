@@ -62,7 +62,7 @@ assert.ok(triviaGameSrc.includes('track("trivia_print_quiz"'), "print click must
 const globalsCss = read("src/app/globals.css");
 assert.ok(globalsCss.includes("@media print"), "globals.css must include @media print rules");
 assert.ok(globalsCss.includes("break-before: page") && globalsCss.includes("page-break-before: always"), "answer key must force separate page break");
-assert.ok(globalsCss.includes("mediavine") && globalsCss.includes(".rt-article-ad") && globalsCss.includes("footer"), "@media print must hide nav, footer & ad containers");
+assert.ok(globalsCss.includes("mediavine") && globalsCss.includes("mv-ad") && globalsCss.includes("footer"), "@media print must hide nav, footer & ad containers");
 
 const trackMod = load("src/lib/track.ts");
 assert.equal(trackMod.umamiDirectEvent("trivia_print_quiz"), true, "trivia_print_quiz must reach Umami (filtered on ?qa=1 by track.ts)");
