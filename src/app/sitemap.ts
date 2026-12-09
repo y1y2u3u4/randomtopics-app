@@ -158,6 +158,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/aesthetic-bio-maker", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/cyberpunk-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/roblox-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
+  entries.push({ path: "/roll-a-username-codes", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-12-09" });
   for (const p of ["date-ideas-generator", "double-date-ideas", "group-date-ideas", "cheap-date-ideas", "date-night-generator"]) {
     entries.push({ path: `/${p}`, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-01" });
   }

@@ -273,6 +273,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/aesthetic-bio-maker",
   "/cyberpunk-name-generator",
   "/roblox-font-generator",
+  "/roll-a-username-codes",
   "/asa-citation-generator",
   "/acs-citation-generator",
   "/chicago-citation-generator",

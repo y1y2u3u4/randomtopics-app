@@ -150,7 +150,8 @@ export default function UsernameGeneratorPage() {
             <Link prefetch={false} href="/fancy-text-generator" className={linkClass}>fancy text generator</Link> for 30+ font styles, the{" "}
             <Link prefetch={false} href="/adopt-me-font-generator" className={linkClass}>Adopt Me font generator</Link> for preppy bubble text and cute frames, or the{" "}
             <Link prefetch={false} href="/glitch-text-generator" className={linkClass}>glitch text generator</Link> for a corrupted look. For characters in a
-            story, the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> is a better fit.
+            story, the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> is a better fit. Playing Roll a Username on Roblox? See the current{" "}
+            <Link prefetch={false} href="/roll-a-username-codes" className={linkClass}>Roll a Username codes</Link>.
           </p>
           <SectionTitle>How this username generator compares</SectionTitle>
           <div className="overflow-x-auto">

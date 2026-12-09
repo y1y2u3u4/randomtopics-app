@@ -8,7 +8,7 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-place-generator";
-const TITLE = "Random Place Generator: 208 Real & Fantasy Places (Free)";
+const TITLE = "Random Place & Location Generator: 208 Real & Fantasy";
 const DESCRIPTION =
   "Pick from 208 random places—everyday settings, real landmarks, cities & fantasy worlds—filtered by type and mood for writing or games. Free.";
 
@@ -72,8 +72,8 @@ export default function RandomPlacePage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Random Place Generator"
-      heading={["Random Place", "Generator"]}
+      name="Random Place & Location Generator"
+      heading={["Random Place &", "Location Generator"]}
       intro={`Get a random place with a one-line description from a list of ${PLACES.length}: everyday settings, real landmarks, natural wonders and fantasy locations. Filter by type and mood, 10 per click, free and no sign-up.`}
       description={DESCRIPTION}
       updated="2026-11-25"
