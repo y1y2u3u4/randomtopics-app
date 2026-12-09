@@ -52,7 +52,7 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Random Place Generator: 208 Real & Fantasy Places (Free)",
+    expectedTitle: "Random Place & Location Generator: 208 Real & Fantasy",
     expectedDesc:
       "Pick from 208 random places—everyday settings, real landmarks, cities & fantasy worlds—filtered by type and mood for writing or games. Free.",
     inSitemap: "random-place-generator",
