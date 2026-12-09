@@ -9,7 +9,24 @@ export type PrivacySection = {
   readonly id: string;
   readonly title: string;
   readonly paragraphs: readonly PrivacyParagraph[];
+  readonly verbatimHtml?: string;
 };
+
+/**
+ * Mediavine official Programmatic Advertising disclosure (Ver 1.1).
+ * Must remain character-for-character verbatim as provided by Mediavine Launch Specialist.
+ */
+export const MEDIAVINE_PRIVACY_VER_1_1_HTML = [
+  '<h3>Mediavine Programmatic Advertising (Ver 1.1)</h3>',
+  '<p>The Website works with Mediavine to manage third-party interest-based advertising appearing on the Website. Mediavine serves content and advertisements when you visit the Website, which may use first and third-party cookies. A cookie is a small text file which is sent to your computer or mobile device (referred to in this policy as a “device”) by the web server so that a website can remember some information about your browsing activity on the Website.</p>',
+  '<p>First party cookies are created by the website that you are visiting. A third-party cookie is frequently used in behavioral advertising and analytics and is created by a domain other than the website you are visiting. Third-party cookies, tags, pixels, beacons and other similar technologies (collectively, “Tags”) may be placed on the Website to monitor interaction with advertising content and to target and optimize advertising. Each internet browser has functionality so that you can block both first and third-party cookies and clear your browser’s cache. The "help" feature of the menu bar on most browsers will tell you how to stop accepting new cookies, how to receive notification of new cookies, how to disable existing cookies and how to clear your browser’s cache. For more information about cookies and how to disable them, you can consult the information at <a href="https://www.allaboutcookies.org/manage-cookies/" target="_blank" rel="noreferrer noopener nofollow">All About Cookies</a>.</p>',
+  '<p>Without cookies you may not be able to take full advantage of the Website content and features. Please note that rejecting cookies does not mean that you will no longer see ads when you visit our Site. In the event you opt-out, you will still see non-personalized advertisements on the Website.</p>',
+  '<p>The Website collects the following data using a cookie when serving personalized ads:</p>',
+  '<ul><li>IP Address</li><li>Operating System type</li><li>Operating System version</li><li>Device Type</li><li>Language of the website</li><li>Web browser type</li><li>Email (in hashed form)</li></ul>',
+  '<p>Mediavine Partners (companies listed below with whom Mediavine shares data) may also use this data to link to other end user information the partner has independently collected to deliver targeted advertisements. Mediavine Partners may also separately collect data about end users from other sources, such as advertising IDs or pixels, and link that data to data collected from Mediavine publishers in order to provide interest-based advertising across your online experience, including devices, browsers and apps. This data includes usage data, cookie information, device information, information about interactions between users and advertisements and websites, geolocation data, traffic data, and information about a visitor’s referral source to a particular website. Mediavine Partners may also create unique IDs to create audience segments, which are used to provide targeted advertising.</p>',
+  '<p>If you would like more information about this practice and to know your choices to opt-in or opt-out of this data collection, please visit <a href="https://thenai.org/opt-out/" target="_blank" rel="noreferrer noopener nofollow">National Advertising Initiative opt out page</a>. You may also visit <a href="http://optout.aboutads.info/#/" target="_blank" rel="noreferrer noopener nofollow">Digital Advertising Alliance website</a> and <a href="http://optout.networkadvertising.org/#" target="_blank" rel="noreferrer noopener nofollow">Network Advertising Initiative website</a> to learn more information about interest-based advertising. You may download the AppChoices app at <a href="https://youradchoices.com/appchoices" target="_blank" rel="noreferrer noopener nofollow">Digital Advertising Alliance’s AppChoices app</a> to opt out in connection with mobile apps, or use the platform controls on your mobile device to opt out.</p>',
+  '<p>For specific information about Mediavine Partners, the data each collects and their data collection and privacy policies, please visit <a href="https://www.mediavine.com/ad-partners/" target="_blank" rel="noreferrer noopener nofollow">Mediavine Partners</a>.</p>',
+].join("\n");
 
 export type PrivacyPolicyLocaleCopy = {
   readonly title: string;
@@ -55,24 +72,12 @@ export const privacyPolicy: Record<"en" | "es", PrivacyPolicyLocaleCopy> = {
         "Selected public content pages display Google AdSense advertisements. Google and its partners use advertising cookies and similar identifiers (for example Google’s IDE, __gads, __gpi and NID cookies) to show ads, limit how often you see them, measure their performance and, where your choices allow it, personalize them based on your activity. Personalization depends on where you are: in the European Economic Area, the United Kingdom and Switzerland, Google’s certified consent message asks first, and if you do not agree you receive non-personalized or limited ads. In US states with privacy laws, choosing “Do not sell or share my personal information” in that message, or sending a Global Privacy Control signal from your browser, stops advertising on this site for your visit. Pages made for children or classrooms never show personalized ads (they currently show no ads). Non-personalized ads still use cookies for frequency capping and aggregated reporting. To change your choice, use “Advertising privacy choices” where it appears, turn off personalized ads in Google My Ad Center (myadcenter.google.com), or block or delete cookies in your browser. Learn more at policies.google.com/technologies/partner-sites. This advertising control does not change the separate analytics or optional replay controls.",
         "Optional paid speech features use Stripe when enabled. Stripe processes payment details; our application receives identifiers and payment or subscription status rather than your full card details. A helpfulness response or expression of interest in a paid feature is not a purchase."
       ] },
-      { id: "mediavine", title: "Mediavine Programmatic Advertising", paragraphs: [
-        "This website works with Mediavine to manage third-party interest-based and programmatic advertising appearing on the site. Mediavine serves content and advertisements when you visit RandomTopics, which may use first-party and third-party cookies, pixels, web beacons, tags, and similar technologies to serve, personalize, cap, and measure advertisements. These technologies may collect non-directly identifying technical and browsing information, including your IP address, operating system type and version, device type, web browser type, website language, referring URLs, approximate geolocation, and browsing or ad-interaction behavior across websites.",
-        [
-          "Mediavine and its advertising partners (Mediavine Partners) may also combine this technical and cookie-based data with information independently collected from other sources, such as advertising IDs or pixels, to create audience segments and deliver interest-based advertising across devices, browsers, and apps. For specific data collection practices and a full list of Mediavine Partners, please visit ",
-          { label: "Mediavine Ad Partners (https://www.mediavine.com/ad-partners/)", href: "https://www.mediavine.com/ad-partners/" },
-          "."
-        ],
-        [
-          "You can manage or block cookies in your browser settings, though rejecting cookies does not remove advertisements from this site—you will still see non-personalized ads. To learn more about interest-based advertising or to opt out of tailored ads from participating companies, use the industry opt-out tools provided by the ",
-          { label: "Network Advertising Initiative (NAI)", href: "https://optout.networkadvertising.org/" },
-          ", the ",
-          { label: "Digital Advertising Alliance (DAA)", href: "https://optout.aboutads.info/" },
-          ", and the ",
-          { label: "European Interactive Digital Advertising Alliance (EDAA)", href: "https://www.youronlinechoices.eu/" },
-          ". On mobile devices, you can also use your operating system's advertising privacy controls to limit ad tracking."
-        ],
-        "If you are located in the European Economic Area (EEA), the United Kingdom, or Switzerland, you have rights under the GDPR and UK GDPR regarding personal data processed for programmatic advertising, including the right to grant or withdraw consent, access, correct, delete, restrict, or object to processing, and adjust your choices through the site's consent controls. If you are a California resident (or resident of another US state with applicable privacy laws), you have rights under the CCPA and CPRA to know what personal information is collected or shared, request access to or deletion of your data, and opt out of the sale or sharing of personal information for cross-context behavioral advertising—including through the site's privacy choices link or by sending a Global Privacy Control (GPC) browser signal—without discrimination."
-      ] },
+      {
+        id: "mediavine",
+        title: "Mediavine Programmatic Advertising (Ver 1.1)",
+        paragraphs: [],
+        verbatimHtml: MEDIAVINE_PRIVACY_VER_1_1_HTML,
+      },
       { id: "choices", title: "Your choices and questions", paragraphs: [
         "You can browse and generate topics without using the microphone, a speech account or paid features. You can clear browser storage, use the history deletion controls and change the optional replay choice. Clearing browser storage does not itself delete a server-side practice record or cancel a subscription.",
         "Depending on your location, you may have rights relating to access, correction, deletion or objection to the processing of personal information. Contact us with the request and enough information to identify the relevant account or record; do not email passwords or full payment details. This page does not promise a particular provider retention period or certify that all processing is anonymous."
