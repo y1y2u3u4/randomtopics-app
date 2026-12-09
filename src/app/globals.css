@@ -418,13 +418,6 @@ footer {
   .topic-card { padding: 20px 24px; border-radius: var(--radius-lg); }
 }
 
-/* One fixed public-content placement. Keep the reserved space when unfilled or
-   blocked so content never jumps; no slot/space is rendered while rollout is off. */
-.rt-article-ad { width: 100%; height: 456px; padding: 24px 0; margin: 0 auto 40px; }
-/* Below a tool: keep clear space from its Next/Copy buttons (no accidental clicks). */
-.rt-article-ad[data-ad-placement="public-result"], .rt-article-ad[data-ad-placement="public-list"] { margin-top: 64px; }
-@media (max-width: 319px) { .rt-article-ad { display: none; } }
-
 /* Homepage draw: decoy topics scroll past for ~360ms, then the real topic settles.
    Pure CSS so it costs no JS on the main thread; the reel is aria-hidden and the
    real title keeps its layout from the first frame (no layout shift). */
@@ -488,7 +481,8 @@ main:has([data-next-generator]) [data-play-next] { display: none; }
   body:has([data-squares-print]) nav,
   body:has([data-squares-print]) footer,
   body:has([data-squares-print]) iframe,
-  body:has([data-squares-print]) .adsbygoogle {
+  body:has([data-squares-print]) [id*="mediavine"],
+  body:has([data-squares-print]) [class*="mediavine"] {
     display: none !important;
   }
   body:has([data-squares-print]),
@@ -536,9 +530,6 @@ main:has([data-next-generator]) [data-play-next] { display: none; }
   body:has([data-trivia-print-sheet]) iframe,
   body:has([data-trivia-print-sheet]) .fixed,
   body:has([data-trivia-print-sheet]) .orb,
-  body:has([data-trivia-print-sheet]) .rt-article-ad,
-  body:has([data-trivia-print-sheet]) [data-ad-placement],
-  body:has([data-trivia-print-sheet]) .adsbygoogle,
   body:has([data-trivia-print-sheet]) [id*="mediavine"],
   body:has([data-trivia-print-sheet]) [class*="mediavine"],
   body:has([data-trivia-print-sheet]) [class*="mv-ad"],

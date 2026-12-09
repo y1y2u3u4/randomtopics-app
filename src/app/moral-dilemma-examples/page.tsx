@@ -8,7 +8,6 @@ import FactSheet from "@/components/FactSheet";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
 import DeckGenerator from "@/components/DeckGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import { DILEMMA_GROUPS, DILEMMA_ITEMS, MORAL_DILEMMAS } from "@/data/decks/dilemmas";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
@@ -50,7 +49,6 @@ export default function MoralDilemmaExamplesPage() {
       </header>
       <DeckGenerator storageKey="rt-moral-dilemma-v1" items={DILEMMA_ITEMS} groups={DILEMMA_GROUPS} noun="Moral dilemma" toolType="moral_dilemma" saveCategory="philosophy" printHeading="Moral dilemmas" counts={[1, 3]} />
       <TryNext path={path} />
-      <PublicAdPlacement path={path} placement="result" />
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">What is a moral dilemma?</h2>
         <p className="mt-3 text-[var(--text-muted)]">A moral dilemma is a choice between two actions where each one breaks something you believe is right, so every option has a moral cost. The trolley problem sets saving five lives against killing one; lying to protect a friend sets honesty against loyalty. Below are {MORAL_DILEMMAS.length} examples, from {classic} classic thought experiments to everyday cases.</p>
@@ -83,7 +81,6 @@ export default function MoralDilemmaExamplesPage() {
           </li>)}</ol>
         </div>)}
       </section>
-      <div className="mt-8"><PublicAdPlacement path={path} placement="mid" /></div>
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">Four ways to think about any moral dilemma</h2>
         <div className="overflow-x-auto mt-4"><table className="w-full text-sm text-left">

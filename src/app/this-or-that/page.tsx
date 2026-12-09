@@ -1,5 +1,4 @@
 import NextGenerator from "@/components/NextGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -172,7 +171,6 @@ export default function ThisOrThatPage() {
             </p>
           </div>
         </section>
-        <PublicAdPlacement path="/this-or-that" placement="list" />
         <QuestionBank
           heading="All 38 This or That Questions"
           intro="The complete deck of quick either/or prompts &mdash; scan it, steal from it, or copy the whole list for your next session."

@@ -8,7 +8,6 @@ import FactSheet from "@/components/FactSheet";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
 import DeckGenerator from "@/components/DeckGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import { CATEGORY_GROUPS, CATEGORY_ITEMS } from "@/data/decks/categories";
 import { SITE_URL } from "@/i18n/config";
 
@@ -43,7 +42,6 @@ export default function RandomCategoryGeneratorPage() {
       </header>
       <DeckGenerator storageKey="rt-random-category-v1" items={CATEGORY_ITEMS} groups={CATEGORY_GROUPS} noun="Category" toolType="random_category" saveCategory="weird-fun" printHeading="Random categories" letterRoll counts={[1, 5, 10]} />
       <TryNext path={path} />
-      <PublicAdPlacement path={path} placement="result" />
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">What a random category generator does</h2>
         <p className="mt-3 text-[var(--text-muted)]">A random category generator gives you a prompt like &ldquo;Things at the beach&rdquo; and, if you want, a starting letter. Players then name something that fits before time runs out. This one has {CATEGORY_ITEMS.length} family-friendly categories in {CATEGORY_GROUPS.length} groups, never repeats until the list is used up, and skips hard letters by default.</p>
@@ -83,7 +81,6 @@ export default function RandomCategoryGeneratorPage() {
           </details>;
         })}</div>
       </section>
-      <div className="mt-8"><PublicAdPlacement path={path} placement="mid" /></div>
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">Random category questions</h2>
         {faqs.map(f => <div key={f.question} className="mt-5"><h3 className="font-bold">{f.question}</h3><p className="mt-2 text-[var(--text-muted)]">{f.answer}</p></div>)}

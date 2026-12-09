@@ -9,7 +9,6 @@ import KeepPlaying from "@/components/KeepPlaying";
 import NextListLink from "@/components/NextListLink";
 import TryNext from "@/components/TryNext";
 import DeckGenerator from "@/components/DeckGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import { PHILOSOPHY_GROUPS, PHILOSOPHY_ITEMS } from "@/data/decks/philosophical";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
@@ -95,7 +94,6 @@ export default function PhilosophicalQuestionsPage() {
           </details>;
         })}</div>
       </section>
-      <div className="mt-8"><PublicAdPlacement path={path} placement="list" /></div>
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">Philosophical question FAQ</h2>
         {faqs.map(f => <div key={f.question} className="mt-5"><h3 className="font-bold">{f.question}</h3><p className="mt-2 text-[var(--text-muted)]">{f.answer}</p></div>)}

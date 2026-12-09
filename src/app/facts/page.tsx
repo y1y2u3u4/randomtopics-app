@@ -39,7 +39,7 @@ const sections: { h: string; rows: [string, string][] }[] = [
     ["Writers", "Story, essay, journal and writing-topic generators."],
   ] },
   { h: "Price", rows: [
-    ["Generators and question banks", "Free. No account, no signup. Selected content pages show Google ads; pages made for children or classrooms show none."],
+    ["Generators and question banks", "Free. No account, no signup. Selected content pages show ads; pages made for children or classrooms show none."],
     ["Classroom packs (optional)", `One-time purchase: ${CLASSROOM_PRICES.single.label} per pack or ${CLASSROOM_PRICES.all.label} for all packs (PPTX + PDF and an ad-free presenter mode).`],
     ["AI speech feedback (optional)", "First two attempts free. Then 5 feedback rounds for $2.99 or 20 for $6.99 one-time, or a $12/month subscription."],
   ] },
@@ -47,7 +47,7 @@ const sections: { h: string; rows: [string, string][] }[] = [
     ["Generators", "Run in your browser. Saved topics, filters and rounds stay in local or session storage on your device."],
     ["Accounts", "Only used for speech practice, which starts with a guest account. Saved practice can be deleted from its history controls."],
     ["Recordings", "Sent for transcription only when you submit; the app does not keep the raw audio as a saved recording."],
-    ["Ads and analytics", "Google AdSense on selected public pages and Google Analytics, with consent choices where the law requires them. Details are in the privacy policy."],
+    ["Ads and analytics", "Programmatic advertising (Mediavine) on selected public pages and Google Analytics, with consent choices where the law requires them. Details are in the privacy policy."],
   ] },
   { h: "How it differs from other topic generators", rows: [
     ["Curated, not generated", "Every topic and question is written and checked by editors, so results are classroom-safe and consistent."],

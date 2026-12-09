@@ -1,4 +1,3 @@
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -144,7 +143,6 @@ export default function TruthOrDarePage() {
             </div>
           </div>
         </section>
-        <PublicAdPlacement path="/truth-or-dare" placement="list" />
         <QuestionBank
           heading="All 38 Truth Prompts and Dares"
           intro="The full deck &mdash; every truth and dare in rotation, all clean enough for family game night."

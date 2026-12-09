@@ -1,4 +1,3 @@
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import TryNext from "@/components/TryNext";
 import SubEntryFor from "@/components/subs/SubEntryFor";
 import Link from "next/link";
@@ -170,7 +169,6 @@ export default function PremiumCollectionPage({ config }: { config: PremiumColle
           </div>
         </section>
 
-        <PublicAdPlacement path={config.path} />
 
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
           <div className="glass-card p-7 sm:p-9">

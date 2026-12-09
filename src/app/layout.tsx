@@ -3,10 +3,7 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import AdDocumentBoundary from "@/components/AdDocumentBoundary";
-import AdAutoBootstrap from "@/components/AdAutoBootstrap";
-import AdCoverageBeacon from "@/components/AdCoverageBeacon";
 import BodySemanticClassSync from "@/components/BodySemanticClassSync";
-import { adConfiguration } from "@/lib/adsense";
 import { initialHistoryGuardScript } from "@/lib/initialHistoryGuard";
 import { getPageSemanticInfo } from "@/lib/semanticClasses";
 import AnalyticsPageView from "@/components/AnalyticsPageView";
@@ -82,9 +79,6 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
-  other: {
-    "google-adsense-account": "ca-pub-1513206179290827",
-  },
 };
 
 export default async function RootLayout({
@@ -92,7 +86,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const adsEnabled = Boolean(adConfiguration(process.env.NEXT_PUBLIC_ADSENSE_ROLLOUT, process.env.NEXT_PUBLIC_ADSENSE_ARTICLE_SLOT));
   const requestHeaders = await headers();
   const pathname = requestHeaders.get("x-pathname") ?? "/";
   const semantic = getPageSemanticInfo(pathname);
@@ -156,7 +149,7 @@ export default async function RootLayout({
       </head>
       <body className={bodyClassName} data-mv-template={semantic.template}>
         <BodySemanticClassSync initialClasses={semantic.bodyClasses} />
-        <AdDocumentBoundary enabled={adsEnabled}>
+        <AdDocumentBoundary>
         <AnalyticsPageView />
         <AnalyticsDiagnostics />
         <ClsBeacon />
@@ -227,8 +220,6 @@ export default async function RootLayout({
           <EmbedBreakoutBanner />
           {children}
         </div>
-        {adsEnabled && <AdAutoBootstrap />}
-        {adsEnabled && <AdCoverageBeacon />}
         </AdDocumentBoundary>
       </body>
     </html>

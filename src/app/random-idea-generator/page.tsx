@@ -8,7 +8,6 @@ import FactSheet from "@/components/FactSheet";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
 import DeckGenerator from "@/components/DeckGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import { IDEA_GROUPS, IDEA_ITEMS } from "@/data/decks/ideas";
 import { SITE_URL } from "@/i18n/config";
 
@@ -42,7 +41,6 @@ export default function RandomIdeaGeneratorPage() {
       </header>
       <DeckGenerator storageKey="rt-random-idea-v1" items={IDEA_ITEMS} groups={IDEA_GROUPS} noun="Idea" toolType="random_idea" saveCategory="weird-fun" printHeading="Random ideas" dailyLabel="Idea of the day" dailySalt={53} />
       <TryNext path={path} />
-      <PublicAdPlacement path={path} placement="result" />
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">What a random idea generator is for</h2>
         <p className="mt-3 text-[var(--text-muted)]">A random idea generator removes the hardest part of free time: choosing. Press the button and you get one specific idea, such as building a blanket fort or a birdhouse, plus a first step you can take right away. There are {IDEA_ITEMS.length} ideas across things to do, creative projects, drawing, writing, building, cooking and plans with friends.</p>
@@ -71,7 +69,6 @@ export default function RandomIdeaGeneratorPage() {
           </details>;
         })}</div>
       </section>
-      <div className="mt-8"><PublicAdPlacement path={path} placement="mid" /></div>
       <section className="glass-card p-5 sm:p-8 mt-8">
         <h2 className="text-2xl font-bold">Random idea questions</h2>
         {faqs.map(f => <div key={f.question} className="mt-5"><h3 className="font-bold">{f.question}</h3><p className="mt-2 text-[var(--text-muted)]">{f.answer}</p></div>)}

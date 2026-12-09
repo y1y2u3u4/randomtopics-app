@@ -1,5 +1,4 @@
 import NextGenerator from "@/components/NextGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import DirectAnswer from "@/components/DirectAnswer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -155,7 +154,6 @@ export default function ConversationPage() {
           </div>
         </section>
 
-        <PublicAdPlacement path="/conversation" />
 
         {/* SEO Content */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">

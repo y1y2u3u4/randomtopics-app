@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import CharadesGenerator from "@/components/CharadesGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 import FaqSchema from "@/components/FaqSchema";
@@ -348,7 +347,6 @@ export default function CharadesPage() {
           </div>
         </section>
 
-        <PublicAdPlacement path="/charades" placement="result" />
 
         {/* Why this one */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-4">
@@ -389,7 +387,6 @@ export default function CharadesPage() {
           </div>
         </section>
 
-        <PublicAdPlacement path="/charades" placement="mid" />
 
         <FactSheet
           heading="Charades generator at a glance"

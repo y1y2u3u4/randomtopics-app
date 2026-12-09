@@ -24,18 +24,13 @@ for (const p of ['/speech', '/speech/practice', '/es/speech', '/speech/account',
 }
 for (const p of adPaths.filter((x) => ads.adListPageAllowed(x))) check(ads.adPersonalizationAllowed(p), 'list ad never on child page ' + p);
 
-// 2. The entitlement gate is still the one inside ArticleAdvertisement; PublicAdPlacement adds no second path.
-const article = src('src/components/ArticleAdvertisement.tsx');
-check(article.includes('observeSpeechAdEntitlement'), 'ArticleAdvertisement keeps the paid / ad-free gate');
-const pub = src('src/components/PublicAdPlacement.tsx');
-check(pub.includes('ArticleAdvertisement') && pub.includes('adInlinePageAllowed') && !pub.includes('adsbygoogle'), 'PublicAdPlacement only wraps ArticleAdvertisement');
-check(/list/.test(article) && article.includes('rt-article-ad'), 'list placement uses the reserved-height box');
+// 2. AdSense manual slot components and placeholder CSS are removed for Mediavine launch.
 const css = src('src/app/globals.css');
-check(/\.rt-article-ad\s*\{[^}]*\bheight:\s*\d+px/.test(css), 'ad box reserves height (no CLS)');
+check(!css.includes('.rt-article-ad') && !css.includes('.adsbygoogle'), 'no AdSense slot placeholder CSS remains');
 for (const f of ['src/app/speech', 'src/app/classroom-timer']) {
   let hit = false;
-  try { hit = /placement="list"/.test(src(f + '/page.tsx')); } catch { /* page may not exist */ }
-  check(!hit, 'no list placement in ' + f);
+  try { hit = /PublicAdPlacement|adsbygoogle/.test(src(f + '/page.tsx')); } catch { /* page may not exist */ }
+  check(!hit, 'no AdSense placement in ' + f);
 }
 
 // 3. Placement rule: after the middle, >= 8 items, never after the last section.

@@ -1,4 +1,3 @@
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import DirectAnswer from "@/components/DirectAnswer";
 import ClassroomPackCard from "@/components/ClassroomPackCard";
 import Navbar from "@/components/Navbar";
@@ -185,7 +184,6 @@ export default function QuestionOfTheDayPage() {
           </p>
         </section>
 
-        <PublicAdPlacement path="/question-of-the-day" />
 
         <nav id="question-ideas" aria-label="Browse question ideas by category" className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-24">
           <h2 className="text-xl font-bold">Browse all {QOTD_QUESTIONS.length} question-of-the-day ideas</h2>

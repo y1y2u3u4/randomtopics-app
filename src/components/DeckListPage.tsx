@@ -7,7 +7,6 @@ import FactSheet from "@/components/FactSheet";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
 import DeckGenerator from "@/components/DeckGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import type { DeckGroup, DeckItem } from "@/components/DeckGenerator";
 import type { Category } from "@/data/types";
 import { SITE_URL } from "@/i18n/config";
@@ -59,7 +58,6 @@ export default function DeckListPage(c: DeckListConfig) {
           </header>
           <DeckGenerator storageKey={c.storageKey} items={c.items} groups={c.groups} noun={c.noun} toolType={c.toolType} saveCategory={c.saveCategory} printHeading={c.printHeading} dailyLabel={c.dailyLabel} dailySalt={c.dailySalt} />
           <TryNext path={c.path} />
-          <PublicAdPlacement path={c.path} placement="result" />
           <section className="glass-card p-5 sm:p-8 mt-8">
             <h2 className="text-2xl font-bold">{c.aboutHeading}</h2>
             <p className="mt-3 text-[var(--text-muted)]">{c.about}</p>
@@ -88,7 +86,6 @@ export default function DeckListPage(c: DeckListConfig) {
               </details>;
             })}</div>
           </section>
-          <div className="mt-8"><PublicAdPlacement path={c.path} placement="mid" /></div>
           <section className="glass-card p-5 sm:p-8 mt-8">
             <h2 className="text-2xl font-bold">{c.name} FAQ</h2>
             {c.faqs.map((f) => <div key={f.question} className="mt-5"><h3 className="font-bold">{f.question}</h3><p className="mt-2 text-[var(--text-muted)]">{f.answer}</p></div>)}

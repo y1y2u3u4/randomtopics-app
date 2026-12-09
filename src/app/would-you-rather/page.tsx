@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import PartyGenerator from "@/components/PartyGenerator";
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import QuestionBank from "@/components/QuestionBank";
 import PartyGameLinks from "@/components/PartyGameLinks";
 import { PartyIllustration } from "@/components/CategoryIllustration";
@@ -166,7 +165,6 @@ export default function WouldYouRatherPage() {
             </div>
           </div>
         </section>
-        <PublicAdPlacement path="/would-you-rather" placement="list" />
         <QuestionBank
           heading="All 60 Would You Rather Questions"
           intro="The full curated deck, numbered for easy reference. Mix of everyday dilemmas and impossible hypotheticals, all clean and party-safe."

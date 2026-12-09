@@ -1,4 +1,3 @@
-import PublicAdPlacement from "@/components/PublicAdPlacement";
 import DirectAnswer from "@/components/DirectAnswer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -149,7 +148,6 @@ export default function WritingPage() {
           </div>
         </section>
 
-        <PublicAdPlacement path="/writing" />
 
         {/* SEO Content */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
