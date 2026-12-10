@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
 
 const { privacyPolicy, MEDIAVINE_PRIVACY_VER_1_1_HTML } = load("src/data/privacyPolicy.ts");
@@ -112,9 +112,25 @@ assert.ok(
 const homeSource = readFileSync("src/app/page.tsx", "utf8");
 assert.ok(homeSource.includes("<Footer />"), "Homepage / must render Footer with direct /privacy link");
 
-// Mediavine wrapper & ads.txt guard
-const adsTxtLines = readFileSync("public/ads.txt", "utf8").trimEnd().split("\n").length;
-assert.equal(adsTxtLines, 154, "public/ads.txt must keep all 154 lines intact");
+// Mediavine wrapper, /ads.txt 301 redirect & global upgrade-insecure-requests guard
+assert.ok(!existsSync("public/ads.txt"), "public/ads.txt must be removed so /ads.txt 301 redirect takes effect");
+const nextConfig = load("next.config.ts").default;
+const redirects = await nextConfig.redirects();
+const adsTxtRedirect = redirects.find((rule) => rule.source === "/ads.txt");
+assert.ok(adsTxtRedirect, "next.config.ts must redirect /ads.txt to Mediavine");
+assert.equal(adsTxtRedirect.statusCode, 301, "/ads.txt redirect must be HTTP 301");
+assert.equal(
+  adsTxtRedirect.destination,
+  "https://adstxt.mediavine.com/sites/51520d4c-eae4-4841-abd8-a6bdbba1f11d/ads.txt",
+  "/ads.txt redirect destination must match Mediavine managed URL",
+);
+const headers = await nextConfig.headers();
+const hasUpgradeCsp = headers.some(
+  (rule) =>
+    rule.source === "/:path*" &&
+    rule.headers.some((h) => h.key.toLowerCase() === "content-security-policy" && h.value.includes("upgrade-insecure-requests")),
+);
+assert.ok(hasUpgradeCsp, "next.config.ts must include global Content-Security-Policy: upgrade-insecure-requests");
 
 const layoutSource = readFileSync("src/app/layout.tsx", "utf8");
 assert.ok(
@@ -124,5 +140,5 @@ assert.ok(
 
 const sha256 = createHash("sha256").update(html, "utf8").digest("hex").slice(0, 12);
 console.log(
-  `PASS: Mediavine Ver 1.1 verbatim disclosure (sha256:${sha256}, 7 list items, 6 exact links), homepage /privacy link, ES disclosure, semantic classes, wrapper and 154-line ads.txt verified.`,
+  `PASS: Mediavine Ver 1.1 verbatim disclosure (sha256:${sha256}, 7 list items, 6 exact links), homepage /privacy link, ES disclosure, semantic classes, wrapper, /ads.txt 301 redirect and global CSP verified.`,
 );

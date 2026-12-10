@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { load } from './lib/load-typescript.mjs';
 const ads=load('src/lib/adsense.ts'), {advertisingConsent}=load('src/lib/adConsent.ts');
 let checks=0;const check=(v,m)=>{assert.ok(v,m);checks++};
@@ -50,7 +50,8 @@ check(adPaths.every(path=>ads.adPersonalizationAllowed(path)||/college-students/
 check(ads.ADSENSE_RESULT_PATHS.length>0&&new Set(ads.ADSENSE_RESULT_PATHS).size===ads.ADSENSE_RESULT_PATHS.length,'Distinct result-unit paths');
 for(const path of ads.ADSENSE_RESULT_PATHS){check(adPaths.includes(path),'Result unit only on an Auto ads path: '+path);check(!ads.ADSENSE_PUBLIC_PATHS.includes(path),'Result list adds new pages only: '+path);check(ads.adPersonalizationAllowed(path),'Result unit never on child/classroom page: '+path);check(ads.adInlinePageAllowed(path),'Manual unit allowed on result path: '+path)}
 for(const path of ['/charades/kids','/random-food-generator/x','/topics/writing-prompts-for-kids','/speech'])check(!ads.ADSENSE_RESULT_PATHS.includes(path)&&(path!=='/speech'||!ads.adInlinePageAllowed(path)),'Result list stays exact: '+path);
-const adsTxtLines=readFileSync('public/ads.txt','utf8').trim().split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
-check(adsTxtLines.length>=150&&new Set(adsTxtLines).size===adsTxtLines.length,'Full deduplicated Mediavine + AdSense ads.txt');
-for(const required of ['ownerdomain=randomtopics.app','managerdomain=mediavine.com','mediavine.com, 75ad7c34bf08810337ead14a7e024af7, DIRECT, 1363c924529b3998','google.com, pub-1601477034266482, DIRECT, f08c47fec0942fa0','google.com, pub-1601477034266482, RESELLER, f08c47fec0942fa0','google.com, pub-1513206179290827, DIRECT, f08c47fec0942fa0'])check(adsTxtLines.includes(required),'Authorized publisher entry present: '+required);
+check(!existsSync('public/ads.txt'),'Static public/ads.txt removed so Mediavine 301 redirect takes effect');
+const nextRedirects=await load('next.config.ts').default.redirects();
+const adsTxtRule=nextRedirects.find(r=>r.source==='/ads.txt');
+check(adsTxtRule&&adsTxtRule.statusCode===301&&adsTxtRule.destination==='https://adstxt.mediavine.com/sites/51520d4c-eae4-4841-abd8-a6bdbba1f11d/ads.txt','/ads.txt 301 redirect targets Mediavine managed ads.txt');
 console.log(`PASS: ${checks} advertising configuration, privacy and route assertions (no network).`);

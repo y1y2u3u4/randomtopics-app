@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Force All Ads Secure (Mediavine launch requirement): upgrades any
+        // http:// subresource request to https:// without restricting
+        // Mediavine/Grow, GA4, Umami, fonts or static assets.
+        source: "/:path*",
+        headers: [{ key: "Content-Security-Policy", value: "upgrade-insecure-requests" }],
+      },
+      {
         source: "/:path*\\.(webmanifest|png|jpg|jpeg|webp|gif|svg|ico|woff|woff2|ttf|otf)",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
@@ -94,6 +101,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Mediavine managed ads.txt (HTTP 301 permanent redirect; public/ads.txt removed
+      // so no static file shadows this redirect).
+      {
+        source: "/ads.txt",
+        destination: "https://adstxt.mediavine.com/sites/51520d4c-eae4-4841-abd8-a6bdbba1f11d/ads.txt",
+        statusCode: 301,
+      },
       // Canonicalize www host to apex domain (G-05): recover split low-RPM
       // traffic and consolidate SEO signals while preserving path and query.
       {

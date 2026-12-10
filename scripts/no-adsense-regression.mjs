@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { load } from "./lib/load-typescript.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const forbiddenRuntime =
@@ -55,10 +56,25 @@ for (const required of [
   assert.ok(layout.includes(required), `Required layout integration missing: ${required}`);
 }
 
-// Guard untouched 154-line ads.txt
-const adsTxtLines = readFileSync(join(root, "public/ads.txt"), "utf8").trimEnd().split("\n").length;
-assert.equal(adsTxtLines, 154, `public/ads.txt must retain exact 154 lines, got ${adsTxtLines}`);
+// Guard Mediavine managed ads.txt 301 redirect (no static public/ads.txt shadowing it)
+// and global Force All Ads Secure CSP header.
+const MEDIAVINE_ADS_TXT = "https://adstxt.mediavine.com/sites/51520d4c-eae4-4841-abd8-a6bdbba1f11d/ads.txt";
+assert.ok(!existsSync(join(root, "public/ads.txt")), "public/ads.txt must be removed so /ads.txt 301 redirect is not shadowed");
+const nextConfig = load("next.config.ts").default;
+const redirects = await nextConfig.redirects();
+const adsTxtRedirect = redirects.find((rule) => rule.source === "/ads.txt");
+assert.ok(adsTxtRedirect, "next.config.ts must define a redirect for /ads.txt");
+assert.equal(adsTxtRedirect.destination, MEDIAVINE_ADS_TXT, "/ads.txt redirect must target Mediavine managed ads.txt");
+assert.equal(adsTxtRedirect.statusCode, 301, "/ads.txt redirect must return HTTP 301");
+
+const headerRules = await nextConfig.headers();
+const globalCsp = headerRules.find(
+  (rule) =>
+    rule.source === "/:path*" &&
+    rule.headers.some((h) => h.key.toLowerCase() === "content-security-policy" && h.value.includes("upgrade-insecure-requests")),
+);
+assert.ok(globalCsp, "next.config.ts must set global Content-Security-Policy: upgrade-insecure-requests");
 
 console.log(
-  `PASS: 0 AdSense scripts/slots/placeholders across ${scanned} src files; Mediavine wrapper, semantic classes, 154-line ads.txt, GA4, Umami, ClsBeacon and EmbedBreakoutBanner intact.`,
+  `PASS: 0 AdSense scripts/slots/placeholders across ${scanned} src files; Mediavine wrapper, semantic classes, /ads.txt 301 redirect, global CSP upgrade-insecure-requests, GA4, Umami, ClsBeacon and EmbedBreakoutBanner intact.`,
 );
