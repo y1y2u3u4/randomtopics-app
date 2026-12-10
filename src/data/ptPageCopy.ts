@@ -1,4 +1,4 @@
-import type { LocalePageCopy } from "@/components/LocaleToolPage";
+import type { LocalePageCopy } from "@/data/localePages/types";
 
 // Shared Brazilian Portuguese chrome for the standalone /pt pages (2026-10-21).
 export function ptCopy(englishLabel: string, buttonLabel: string, listHeading = "Lista completa"): LocalePageCopy {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MODES, CATEGORIES } from "@/data/types";
 import { generatorsFor } from "@/data/generators/registry";
-import { allLocaleSiblings } from "@/lib/localePages";
+import { allLocaleSiblings } from "@/lib/localePageRegistry";
 import { Locale, localeBase, localizePath, defaultLocale } from "@/i18n/config";
 import { getDict, MODE_LABELS, CATEGORY_LABELS } from "@/i18n/dictionaries";
 

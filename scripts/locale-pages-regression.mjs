@@ -76,8 +76,8 @@ for (const [loc, { pages, map, expected: exp, minItems, short, partialMap }] of 
     assert.ok(exists, `${loc}: ${en} -> ${local} has no page`);
   }
   // Hand-written internal links (hub cards, try-next chips) must point at real pages.
-  const linkFiles = { pt: ["src/data/ptPageCopy.ts"], fr: ["src/data/frPageCopy.ts"], tr: ["src/components/TurkishToolPage.tsx"], de: ["src/data/dePageCopy.ts"], ja: ["src/data/jaPageCopy.ts"], es: [] }[loc];
-  if (loc !== "es") linkFiles.push("src/lib/localePages.tsx");
+  const linkFiles = { pt: ["src/data/ptPageCopy.ts"], fr: ["src/data/frPageCopy.ts"], tr: ["src/data/trPageCopy.ts", "src/components/TurkishToolPage.tsx"], de: ["src/data/dePageCopy.ts"], ja: ["src/data/jaPageCopy.ts"], es: [] }[loc];
+  if (loc !== "es") linkFiles.push("src/lib/localePages.tsx", "src/lib/localePageRegistry.ts");
   for (const f of linkFiles) {
     for (const m of readFileSync(resolve(root, f), "utf8").matchAll(new RegExp(`"(/${loc}(?:/[a-z0-9-]+)?)"`, "g"))) {
       const href = m[1];

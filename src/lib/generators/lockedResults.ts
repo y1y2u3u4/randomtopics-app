@@ -1,4 +1,4 @@
-import type { GeneratorResult } from "@/components/generators/GeneratorUI";
+import type { GeneratorResult } from "@/lib/generators/types";
 
 export function mergeLockedResults(locked: GeneratorResult[], fresh: GeneratorResult[], count: number) {
   const keys = new Set(locked.map(({ key }) => key));

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { answerCard } from "@/lib/speech/answerCard";
 import { observeVisibleContent } from "@/lib/speech/visibleAction";
 import { trackSpeech } from "@/lib/speech/telemetry";
-import type { SpeechResult } from "./SpeechFeedbackResult";
+import type { SpeechResult } from "@/lib/speech/types";
 
 export default function SpeechAnswerCard({ result, repeated, visible, contentSource }: {
   result: SpeechResult; repeated: boolean; visible: boolean; contentSource: string;

@@ -3,7 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import FaqSchema from "@/components/FaqSchema";
-import LocaleTopicPicker, { type LocaleTopicGroup, type PickerUi } from "@/components/LocaleTopicPicker";
+import LocaleTopicPicker, { type LocaleTopicGroup } from "@/components/LocaleTopicPicker";
+import type { LocalePageCopy } from "@/data/localePages/types";
 import TryNext from "@/components/TryNext";
 import { SITE_URL } from "@/i18n/config";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
@@ -15,20 +16,7 @@ import { getMainSemanticClassName } from "@/lib/semanticClasses";
 type Faq = { question: string; answer: string };
 type SiblingPage = { href: string; label: string; detail: string };
 
-export type LocalePageCopy = {
-  lang: string;
-  currency: string;
-  homeHref: string;
-  homeLabel: string;
-  meta: string;
-  siblingsHeading: string;
-  howToHeading: string;
-  listHeading: string;
-  faqHeading: string;
-  englishNote: string;
-  englishLabel: string;
-  ui: PickerUi;
-};
+export type { LocalePageCopy };
 
 type Props = {
   path: string;

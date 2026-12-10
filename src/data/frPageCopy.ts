@@ -1,4 +1,4 @@
-import type { LocalePageCopy } from "@/components/LocaleToolPage";
+import type { LocalePageCopy } from "@/data/localePages/types";
 
 // Shared French chrome for the standalone /fr pages (2026-10-27).
 export function frCopy(englishLabel: string, buttonLabel: string, listHeading = "Liste complète"): LocalePageCopy {

@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { SpeechFeedback } from "@/lib/speech/schema";
 import { focusLabels } from "@/lib/speech/practiceLabels";
 import { nextRound, retryLabels } from "@/lib/speech/nextRound";
 import { observeVisibleAction, observeVisibleContent } from "@/lib/speech/visibleAction";
@@ -9,19 +8,12 @@ import { trackSpeech } from "@/lib/speech/telemetry";
 import { SPEECH_REASON_EVENTS, type SpeechReason } from "@/lib/speech/events";
 import SpeechPlanTeaser from "./SpeechPlanTeaser";
 import SpeechRoundSteps from "./SpeechRoundSteps";
-import { purposeLabels, speechPurpose, type SpeechPurpose } from "@/lib/speech/purpose";
-import type { SpeechAllowance } from "@/lib/speech/returnTrial";
+import { purposeLabels, speechPurpose } from "@/lib/speech/purpose";
+import type { SpeechResult } from "@/lib/speech/types";
 import SpeechAnswerCard from "./SpeechAnswerCard";
 import SpeechReturnTrial from "./SpeechReturnTrial";
 
-export type SpeechResult = {
-  id: string; transcript: string; feedback: SpeechFeedback; duration: number;
-  topic?: string;
-  allowance?: SpeechAllowance;
-  allowanceKind?: string;
-  correctionsRemaining?: number;
-  purpose?: SpeechPurpose;
-};
+export type { SpeechResult };
 const button = "min-h-11 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--neon-cyan)]";
 export default function SpeechFeedbackResult({ result, repeated, visible, contentSource, onRetry, onCorrect, fromTimer = false, fromWarmup = false }: {
   result: SpeechResult; repeated: boolean; visible: boolean; contentSource: string;

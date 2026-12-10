@@ -1,4 +1,19 @@
-import type { LocaleTopicGroup } from "@/components/LocaleTopicPicker";
+import type { LocaleTopicGroup, PickerUi } from "@/components/LocaleTopicPicker";
+
+export type LocalePageCopy = {
+  lang: string;
+  currency: string;
+  homeHref: string;
+  homeLabel: string;
+  meta: string;
+  siblingsHeading: string;
+  howToHeading: string;
+  listHeading: string;
+  faqHeading: string;
+  englishNote: string;
+  englishLabel: string;
+  ui: PickerUi;
+};
 
 // One standalone es/pt/fr/tr landing page rendered by LocaleToolPage (2026-10-21 batch).
 export type LocalePageConfig = {

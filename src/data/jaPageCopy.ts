@@ -1,4 +1,4 @@
-import type { LocalePageCopy } from "@/components/LocaleToolPage";
+import type { LocalePageCopy } from "@/data/localePages/types";
 
 // Shared Japanese chrome for the standalone /ja pages (2026-11-06 pilot).
 export function jaCopy(englishLabel: string, buttonLabel: string, listHeading = "お題の全リスト"): LocalePageCopy {

@@ -5,6 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import FaqSchema from "@/components/FaqSchema";
 import TurkishTopicPicker from "@/components/TurkishTopicPicker";
 import type { TurkishTopicGroup } from "@/data/turkishTopics";
+import { TR_PAGES } from "@/data/trPageCopy";
 import { SITE_URL } from "@/i18n/config";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
@@ -12,17 +13,7 @@ import { getMainSemanticClassName } from "@/lib/semanticClasses";
 // (no tr dictionaries), so these pages hide the en/es switcher and link only
 // to each other plus the English home.
 
-export const TR_PAGES = [
-  { href: "/tr", label: "Rastgele Konu Seçici", detail: "Her konuda rastgele konu" },
-  { href: "/tr/rastgele-konu-carki", label: "Rastgele Konu Çarkı", detail: "Çarkı çevir, konu çıksın" },
-  { href: "/tr/rastgele-arastirma-konulari", label: "Rastgele Araştırma Konuları", detail: "Ödev ve proje fikirleri" },
-  { href: "/tr/1-dakika-konusma-konulari", label: "1 Dakika Konuşma Konuları", detail: "60 saniyelik sayaçla" },
-  { href: "/tr/munazara-konulari", label: "Münazara Konuları", detail: "Sınıf ve kulüp için tartışma" },
-  { href: "/tr/sohbet-konulari", label: "Sohbet Konuları", detail: "Konuşmayı başlatan sorular" },
-  { href: "/tr/gunun-sorusu", label: "Günün Sorusu", detail: "Her gün yeni bir soru" },
-  { href: "/tr/komik-sorular", label: "Komik Sorular", detail: "Arkadaş ortamı için" },
-  { href: "/tr/bugun-ne-yesem", label: "Bugün Ne Yesem?", detail: "Karar veremeyenlere yemek önerisi" },
-];
+export { TR_PAGES };
 
 type Faq = { question: string; answer: string };
 

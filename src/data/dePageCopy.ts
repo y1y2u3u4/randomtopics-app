@@ -1,4 +1,4 @@
-import type { LocalePageCopy } from "@/components/LocaleToolPage";
+import type { LocalePageCopy } from "@/data/localePages/types";
 
 // Shared German chrome for the standalone /de pages (2026-11-06 pilot).
 export function deCopy(englishLabel: string, buttonLabel: string, listHeading = "Die komplette Liste"): LocalePageCopy {
