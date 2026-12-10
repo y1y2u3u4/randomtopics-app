@@ -63,7 +63,7 @@ const pages = [
     descVar: "DESCRIPTION",
     vars: {},
     startsWith: "My 9 Albums",
-    titleMust: ["My9Albums", "3×3", "Album Grid Maker", "PNG"],
+    titleMust: ["Free", "3×3", "Album Grid Maker", "No Signup"],
     descMust: ["My 9 Albums", "My9Albums", "3×3", "PNG", "no watermark"],
   },
   {

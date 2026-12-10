@@ -62,6 +62,7 @@ export default function GroupDateIdeasPage() {
         { href: "/double-date-ideas", label: "Double date ideas" },
         { href: "/most-likely-to", label: "Most Likely To questions" },
         { href: "/trivia-questions", label: "Trivia questions" },
+        { href: "/friends-wrapped", label: "Friends Wrapped ideas" },
       ]}
       inShort={
         <>
@@ -87,8 +88,9 @@ export default function GroupDateIdeasPage() {
           <p>
             Groups bond fastest over a bit of competition. Bring{" "}
             <Link prefetch={false} href="/trivia-questions" className={linkClass}>trivia questions</Link> to a potluck,{" "}
-            <Link prefetch={false} href="/most-likely-to" className={linkClass}>Most Likely To</Link> to a campfire, or{" "}
-            <Link prefetch={false} href="/charades" className={linkClass}>charades</Link> to a cabin weekend.
+            <Link prefetch={false} href="/most-likely-to" className={linkClass}>Most Likely To</Link> to a campfire,{" "}
+            <Link prefetch={false} href="/charades" className={linkClass}>charades</Link> to a cabin weekend, or recap your favorite hangouts with{" "}
+            <Link prefetch={false} href="/friends-wrapped" className={linkClass}>Friends Wrapped ideas</Link>.
           </p>
 
           <IdeaTable ideas={IDEAS} title={`All ${IDEAS.length} group date ideas`} />

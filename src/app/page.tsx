@@ -51,6 +51,23 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <div className="glass-card mt-3 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-[var(--neon-pink)]/25">
+            <div>
+              <p className="text-sm font-bold text-[var(--text-primary)]">
+                🎉 Year-End Recap: Friends Wrapped Ideas
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                Slide categories, funny friend awards, group chat prompts &amp; example story cards for your 2026 friend group recap.
+              </p>
+            </div>
+            <Link
+              prefetch={false}
+              href="/friends-wrapped"
+              className="text-sm font-semibold text-[var(--neon-cyan)] whitespace-nowrap hover:underline"
+            >
+              Friends Wrapped Ideas →
+            </Link>
+          </div>
         </section>
 
         {/* High-intent handoffs: help dedicated subject and research pages own their
@@ -113,6 +130,7 @@ export default function Home() {
                 { emoji: "💿", label: "My 9 Maker", detail: "3×3 favorites grid", href: "/my-9-albums" },
                 { emoji: "🏆", label: "Bracket Maker", detail: "Tournament brackets, 4–64", href: "/bracket-maker" },
                 { emoji: "🎁", label: "Secret Santa Generator", detail: "Private links, exclusions", href: "/secret-santa-generator" },
+                { emoji: "🎉", label: "Friends Wrapped Ideas", detail: "Year-end awards, slides & prompts", href: "/friends-wrapped" },
               ] },
               { heading: "More ideas", tools: [
                 { emoji: "🧠", label: "Random Topics to Learn", detail: "Subject + difficulty", href: "/random-learning-topic-generator" },

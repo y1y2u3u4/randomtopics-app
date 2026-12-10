@@ -90,6 +90,7 @@ export default function SecretSantaGeneratorPage() {
         { href: "/random-name-picker", label: "Random name picker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/random-team-generator", label: "Random team generator" },
+        { href: "/friends-wrapped", label: "Friends Wrapped ideas" },
       ]}
       content={
         <>
@@ -124,7 +125,8 @@ export default function SecretSantaGeneratorPage() {
               <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>, host a team quiz with{" "}
               <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link>, run quick{" "}
               <Link prefetch={false} href="/this-or-that/christmas" className={linkClass}>Christmas this or that</Link> or{" "}
-              <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link> rounds, or pick who opens first with the{" "}
+              <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link> rounds, turn your year together into a recap with{" "}
+              <Link prefetch={false} href="/friends-wrapped" className={linkClass}>Friends Wrapped ideas</Link>, or pick who opens first with the{" "}
               <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link>.
             </li>
           </ul>

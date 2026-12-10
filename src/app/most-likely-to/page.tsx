@@ -116,7 +116,10 @@ export default function MostLikelyToPage() {
               <p><strong className="text-[var(--text-primary)]">Point on three.</strong> Read the prompt, count to three, everyone points at once. The player with the most fingers aimed at them owes the group an explanation &mdash; or a rebuttal.</p>
               <p><strong className="text-[var(--text-primary)]">Vote and defend.</strong> The accused gets 30 seconds to argue why they are NOT the most likely &mdash; then the group votes again. Watching someone argue against their own reputation is the whole game.</p>
               <p><strong className="text-[var(--text-primary)]">Anonymous ballots.</strong> For shy groups or workplaces: everyone writes a name on a slip, votes are tallied out loud. Same fun, no direct finger-pointing.</p>
-              <p><strong className="text-[var(--text-primary)]">Superlatives ceremony.</strong> End-of-year classrooms and team offsites: run 10 prompts as an awards show, with a winner crowned per category. Pairs well with paper certificates and zero budget.</p>
+              <p><strong className="text-[var(--text-primary)]">Superlatives ceremony.</strong> End-of-year classrooms and team offsites: run 10 prompts as an awards show, with a winner crowned per category. Pairs well with paper certificates, zero budget, or our{" "}
+                <Link prefetch={false} href="/friends-wrapped" className="text-[var(--neon-cyan)] hover:underline">Friends Wrapped ideas</Link>{" "}
+                for slide categories and funny friend awards.
+              </p>
               <p className="text-xs text-[var(--text-muted)]">Facilitator tip: this game runs on affection, not roasting. If a prompt could genuinely sting someone in your group, skip it &mdash; there are 37 others.</p>
             </div>
           </div>

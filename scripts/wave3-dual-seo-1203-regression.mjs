@@ -69,8 +69,8 @@ const pages = [
     path: "/cursed-text-generator",
     title: cursedTitle,
     description: cursedDesc,
-    titleMust: ["Zalgo Text Generator & Cursed Text", "Copy & Paste"],
-    descMust: ["copy & paste", "No signup"],
+    titleMust: ["Zalgo Text Generator", "Cursed", "Copy & Paste"],
+    descMust: ["copy & paste", "no signup"],
     sitemapToken: "cursed-text-generator",
   },
   {

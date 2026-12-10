@@ -11,7 +11,9 @@ import { load } from "./lib/load-typescript.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
 const sitemap = read("src/app/sitemap.ts");
-const charadesCount = load("src/data/charades.ts").CHARADES_WORDS.length;
+const charadesData = load("src/data/charades.ts");
+const charadesCount = charadesData.CHARADES_WORDS.length;
+const charadesCats = charadesData.CHARADES_CATEGORIES.length;
 
 const charadesSrc = read("src/app/charades/page.tsx");
 assert.match(charadesSrc, /title:\s*\{\s*absolute:\s*`[^`]+`\s*\}/, "/charades: must use title.absolute");
@@ -20,7 +22,8 @@ const charadesTitle = charadesSrc
   ?.replace("${CHARADES_WORDS.length}", String(charadesCount));
 const charadesDesc = charadesSrc
   .match(/description:\s*\n?\s*`([^`]+)`/)?.[1]
-  ?.replace("${CHARADES_WORDS.length}", String(charadesCount));
+  ?.replace("${CHARADES_WORDS.length}", String(charadesCount))
+  ?.replace("${CHARADES_CATEGORIES.length}", String(charadesCats));
 
 const topicsSlugSrc = read("src/app/topics/[slug]/page.tsx");
 assert.match(topicsSlugSrc, /title:\s*\{\s*absolute:\s*seoTitle\(article\.metaTitle\)\s*\}/, "/topics/[slug]: must use title.absolute");
@@ -52,8 +55,8 @@ const pages = [
     path: "/charades",
     title: charadesTitle,
     description: charadesDesc,
-    expectedTitle: `Charades Generator: ${charadesCount} Words to Act Out + Timer (Free)`,
-    expectedDesc: `Get ${charadesCount} actable charades words in one tap. Filter by difficulty and category with a built-in hide-the-word round timer. Free, no signup.`,
+    expectedTitle: `Charades Generator — Free 1-Click Words (${charadesCount} + Timer)`,
+    expectedDesc: `Play instantly with our free Charades Generator: ${charadesCount} actable words across ${charadesCats} categories with a built-in round timer. One click, no signup—try now!`,
     sitemapToken: "charades",
   },
   {

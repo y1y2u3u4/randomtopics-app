@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
+import Link from "next/link";
+import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import NineGridMaker from "@/components/generators/NineGridMaker";
 import NineGridTabs from "@/components/generators/NineGridTabs";
 import NineGridExamples from "@/components/generators/NineGridExamples";
@@ -11,9 +12,11 @@ const PATH = "/my-9-albums";
 // Old title (rollback, 2026-12-02): "My 9 Albums Template (My9Albums) — Make Your 3×3 Album Grid Free"
 // Old title (rollback, 2026-12-05, 58 chars): "My 9 Albums: Top 9 Albums Grid Maker (Free 3×3 PNG Export)"
 // Old desc  (rollback, 2026-12-05, 149 chars): "Make your My 9 Albums 3×3 grid free: search real album covers, tap 9 favorites and export a 1080×1080 or story PNG instantly. No signup, no watermark."
-const TITLE = "My 9 Albums (My9Albums) — Free 3×3 Album Grid Maker (PNG)";
+// Old title (rollback, 2026-12-06, 57 chars): "My 9 Albums (My9Albums) — Free 3×3 Album Grid Maker (PNG)"
+// Old desc  (rollback, 2026-12-06, 149 chars): "Make your My 9 Albums (My9Albums) 3×3 grid free! Search real album covers, tap 9 picks & export an instant 1080×1080 HD PNG. No signup, no watermark."
+const TITLE = "My 9 Albums: Free 1-Click 3×3 Album Grid Maker (No Signup)";
 const DESCRIPTION =
-  "Make your My 9 Albums (My9Albums) 3×3 grid free! Search real album covers, tap 9 picks & export an instant 1080×1080 HD PNG. No signup, no watermark.";
+  "Build your My 9 Albums (My9Albums) 3×3 grid now! Search real covers, tap 9 picks & export a free HD PNG in 1 click—instant, no signup, no watermark.";
 
 const SOCIAL = generatorSocial({ card: "my-9-albums", title: TITLE, description: DESCRIPTION, alt: "My 9 Albums template — a 3×3 grid of album covers" });
 
@@ -44,12 +47,12 @@ export default function MyNineAlbumsPage() {
       compactHeroOnMobile
       path={PATH}
       name="My 9 Albums"
-      heading={["My 9 Albums:", "3×3 Grid Maker"]}
+      heading={["My 9 Albums", "Free 3×3 Grid Maker"]}
       intro="Build your Top 9 Albums 3×3 grid in seconds: search real album covers, tap 9 picks, reorder effortlessly, and export a 1080×1080 or story PNG in one click — free, no signup, no watermark."
       description={DESCRIPTION}
       updated="2026-12-02"
       faq={FAQ}
-      related={[{ href: "/my-9-songs", label: "My 9 Songs" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-games", label: "My 9 Games" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
+      related={[{ href: "/my-9-songs", label: "My 9 Songs" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-games", label: "My 9 Games" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/friends-wrapped", label: "Friends Wrapped ideas" }]}
       inShort="Search any album, tap nine covers into the 3×3 top 9 albums grid, reorder by tapping two squares, and download a 1080×1080 PNG or 1080×1920 story image in one click. Free, no account, no watermark — real album art loads straight from Deezer's and Apple's catalogs in your browser."
       afterTool={<NineGridExamples kind="albums" path={PATH} examples={EXAMPLES.albums} />}
       content={
@@ -64,6 +67,11 @@ export default function MyNineAlbumsPage() {
           </ol>
           <SectionTitle>Ideas for your grid</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "Nine albums that made me · top 9 albums of all time · nine albums I'd take to a desert island · my 9 albums of the year · my 9 albums from high school · nine perfect albums with no skips · 9 albums to introduce someone to a genre." }} />
+          <p>
+            Doing a full year-in-review with your group chat? Pair your album chart with{" "}
+            <Link prefetch={false} href="/friends-wrapped" className={linkClass}>Friends Wrapped ideas</Link>{" "}
+            for slide categories, funny friend awards, and group chat recap prompts.
+          </p>
         </>
       }
     >
