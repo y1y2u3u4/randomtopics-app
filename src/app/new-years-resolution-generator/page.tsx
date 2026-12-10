@@ -79,6 +79,7 @@ export default function ResolutionGeneratorPage() {
         { href: "/christmas-name-generator", label: "Christmas name generator" },
         { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
         { href: "/most-likely-to", label: "Most likely to questions" },
+        { href: "/friends-wrapped", label: "Friends Wrapped ideas" },
       ]}
       inShort={
         <>
@@ -116,7 +117,8 @@ export default function ResolutionGeneratorPage() {
             Generate one each at a New Year&apos;s Eve party and read them out at midnight, or send a funny one to the group chat. For more party
             games, host a round of <Link prefetch={false} href="/trivia-questions/new-year" className={linkClass}>New Year&apos;s Eve trivia</Link>,
             debate <Link prefetch={false} href="/would-you-rather/new-year" className={linkClass}>New Year&apos;s Eve would you rather</Link>{" "}
-            dilemmas, try <Link prefetch={false} href="/most-likely-to" className={linkClass}>most likely to questions</Link> or the{" "}
+            dilemmas, try <Link prefetch={false} href="/most-likely-to" className={linkClass}>most likely to questions</Link>, plan a year-in-review with{" "}
+            <Link prefetch={false} href="/friends-wrapped" className={linkClass}>Friends Wrapped ideas</Link>, or browse the{" "}
             <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link> list, and pick a festive
             nickname with the <Link prefetch={false} href="/christmas-name-generator" className={linkClass}>Christmas name generator</Link>.
           </p>

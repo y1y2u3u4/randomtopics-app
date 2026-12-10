@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
+import Link from "next/link";
+import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import NineGridMaker from "@/components/generators/NineGridMaker";
 import NineGridTabs from "@/components/generators/NineGridTabs";
 import NineGridExamples from "@/components/generators/NineGridExamples";
@@ -43,7 +44,7 @@ export default function MyNineSongsPage() {
       description={DESCRIPTION}
       updated="2026-11-03"
       faq={FAQ}
-      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
+      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/friends-wrapped", label: "Friends Wrapped ideas" }]}
       inShort="Search any song, tap nine tracks into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image with song titles as captions. Cover art comes from the iTunes catalog; upload your own picture for anything missing."
       afterTool={<NineGridExamples kind="songs" path={PATH} examples={EXAMPLES.songs} />}
       content={
@@ -51,7 +52,12 @@ export default function MyNineSongsPage() {
           <SectionTitle>What is My 9 Songs?</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "<strong>My 9 Songs</strong> (also called my 9 tracks) is a 3×3 grid of the nine songs you could not live without, shown as their cover art with song-title captions." }} />
           <SectionTitle>Ideas for your grid</SectionTitle>
-          <p>9 songs that made me · my summer playlist in 9 tracks · 9 songs I'd play at my wedding · my all-time karaoke picks · 9 songs from my childhood · this year's top 9.</p>
+          <p>9 songs that made me · my summer playlist in 9 tracks · 9 songs I&apos;d play at my wedding · my all-time karaoke picks · 9 songs from my childhood · this year&apos;s top 9.</p>
+          <p>
+            Putting together a December group recap? Check out our{" "}
+            <Link prefetch={false} href="/friends-wrapped" className={linkClass}>Friends Wrapped ideas</Link>{" "}
+            for song-of-the-year slides, funny friend awards, and group chat questions.
+          </p>
         </>
       }
     >

@@ -7,10 +7,12 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/number-randomizer";
-const TITLE = "Number Randomizer: Pick 1–10, 1–100 or Any Range (Free)";
+// Old title (rollback, 2026-12-03 G-11, 55 chars): "Number Randomizer: Pick 1–10, 1–100 or Any Range (Free)"
+// Old desc  (rollback, 2026-12-03 G-11, 138 chars): "Pick a random number in one click: 1 or 2, 1–10, 1–100, dice, or any custom range with no repeats. Free online number randomizer, no signup."
+const TITLE = "Pick a Number — Free 1-Click Number Randomizer (No Signup)";
 // Meta, Open Graph, and Twitter only. WebApplication JSON-LD keeps the previous description.
 const META_DESCRIPTION =
-  "Pick a random number in one click: 1 or 2, 1–10, 1–100, dice, or any custom range with no repeats. Free online number randomizer, no signup.";
+  "Pick a number instantly in one click! Free online number randomizer for 1–10, 1–100, dice, or any custom range with no repeats. Try now—no signup.";
 const SCHEMA_DESCRIPTION =
   "Free number randomizer: pick one or up to 1,000 random numbers in any range, with or without repeats, sorted or not. Presets for 1–10, 1–100, 1–1000 and dice. Raffles, classroom picks, games. No signup.";
 
@@ -43,7 +45,7 @@ export default function NumberRandomizerPage() {
       locale="en"
       path={PATH}
       name="Number Randomizer"
-      heading={["Number", "Randomizer"]}
+      heading={["Pick a Number", "Randomizer"]}
       intro="Random numbers in any range — one or a thousand, with or without repeats. Presets for 1–10, 1–100 and dice."
       description={SCHEMA_DESCRIPTION}
       updated="2026-10-28"

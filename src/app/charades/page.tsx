@@ -24,9 +24,11 @@ export const metadata: Metadata = withSocial({
   // Old title/meta (rollback, 2026-11-06): "Charades Generator: Random Charades Words to Act Out + Timer (528, Free)" /
   // "Free charades generator: tap for a random charades word to act out. 528 words for kids, adults and parties, sorted by category and easy to hard, with a hide-the-word round timer and printable cards. No signup."
   // Old title (2026-11-23, 71 chars, hard-coded 528 while the bank had 621): "Charades Generator: 528 Random Charades Words to Act Out + Timer (Free)"
-  title: { absolute: `Charades Generator: ${CHARADES_WORDS.length} Words to Act Out + Timer (Free)` },
+  // Old title (rollback, 2026-12-03 G-17, 55 chars): `Charades Generator: ${CHARADES_WORDS.length} Words to Act Out + Timer (Free)`
+  // Old desc  (rollback, 2026-12-03 G-17, 145 chars): `Get ${CHARADES_WORDS.length} actable charades words in one tap. Filter by difficulty and category with a built-in hide-the-word round timer. Free, no signup.`
+  title: { absolute: `Charades Generator — Free 1-Click Words (${CHARADES_WORDS.length} + Timer)` },
   description:
-    `Get ${CHARADES_WORDS.length} actable charades words in one tap. Filter by difficulty and category with a built-in hide-the-word round timer. Free, no signup.`,
+    `Play instantly with our free Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories with a built-in round timer. One click, no signup—try now!`,
   keywords: [
     "charades generator",
     "charades word generator",
@@ -301,7 +303,7 @@ export default function CharadesPage() {
             className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Charades <span className="gradient-text">Generator</span>
+            Free Charades <span className="gradient-text">Generator</span>
           </h1>
           <p className="text-[var(--text-muted)] max-w-xl mx-auto">
             Free charades generator: {CHARADES_WORDS.length} charades words and ideas across {CHARADES_CATEGORIES.length} categories. Tap for a random charades word, let the actor read it, then start the timer and hide the answer. Easy to hard, kids to adults. No signup.
