@@ -10,18 +10,22 @@ const read = (p) => readFileSync(resolve(root, p), "utf8");
 const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 
 const expected = [
+  "/bingo-card-generator",
   "/conversation",
   "/debate",
   "/es/topics/most-likely-to-questions",
   "/last-name-generator",
   "/question-of-the-day",
+  "/random-color-generator",
   "/random-country-generator",
   "/random-marvel-character-generator",
   "/random-superpower-generator",
   "/random-theme-generator",
+  "/random-word-generator",
   "/speech",
   "/spin-the-wheel",
   "/this-or-that",
+  "/yes-or-no-wheel",
 ];
 assert.deepEqual(Object.keys(NEXT_GENERATORS).sort(), expected);
 const shell = read("src/components/generators/GeneratorPageShell.tsx");
@@ -50,6 +54,11 @@ assert.ok(component.includes('["rt:generate", NEXT_GENERATOR_RESULT_EVENT]'), "r
 // Tools that do not report generate_success (the wheels and Marvel daily guess) signal the row themselves.
 assert.ok(read("src/components/WheelGenerator.tsx").includes("if (picked) window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT));"), "wheel never reveals the row");
 assert.ok(read("src/components/generators/MarvelCharacterGenerator.tsx").includes("window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT))"), "marvel wheel/daily never reveals the row");
+// Wave-4 pages all report generate_success (which dispatches rt:generate via src/lib/track.ts).
+assert.ok(read("src/components/generators/GeneratorUI.tsx").includes('track("generate_success"'), "GeneratorUI (WordGenerator) never reveals the row");
+assert.ok(read("src/components/generators/YesNoWheel.tsx").includes('track("generate_success"'), "YesNoWheel never reveals the row");
+assert.ok(read("src/components/generators/BingoCardGenerator.tsx").includes('track("generate_success"'), "BingoCardGenerator never reveals the row");
+assert.ok(read("src/components/generators/ColorGenerator.tsx").includes('track("generate_success"'), "ColorGenerator never reveals the row");
 assert.ok(/<a key=\{c\.href\} href=\{c\.href\}/.test(component) && !component.includes("next/link"), "must be a full page load, not client navigation");
 for (const banned of ["adsbygoogle", "setInterval", "setTimeout", "location.reload", "location.replace", "googletag", "window.open"]) {
   assert.ok(!component.includes(banned), `ad refresh / popup code not allowed: ${banned}`);

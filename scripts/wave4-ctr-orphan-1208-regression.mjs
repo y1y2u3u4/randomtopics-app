@@ -8,9 +8,9 @@
 // 2) Contextual internal links added on high-authority related pages for the 2 orphan pages:
 //    - /adopt-me-font-generator
 //    - /date-ideas-generator
-// 3) Guardrails: /ads.txt stays 154 lines Mediavine complete, observation-window pages untouched.
+// 3) Guardrails: /ads.txt 301 redirects to Mediavine managed ads.txt, observation-window pages untouched.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
@@ -117,8 +117,15 @@ for (const file of [
 }
 console.log("PASS contextual inlinks verified for /adopt-me-font-generator and /date-ideas-generator");
 
-// 3. Guardrail: public/ads.txt stays complete 154-line Mediavine list.
-const adsLines = read("public/ads.txt").trimEnd().split(/\r?\n/);
-assert.equal(adsLines.length, 154, `public/ads.txt must stay 154 lines, got ${adsLines.length}`);
-assert.ok(adsLines[0].includes("Mediavine"), "public/ads.txt must remain Mediavine ads.txt");
-console.log("PASS public/ads.txt guardrail (154 lines Mediavine intact)");
+// 3. Guardrail: /ads.txt redirects (301) to Mediavine managed ads.txt (no shadowing public/ads.txt).
+assert.ok(!existsSync("public/ads.txt"), "public/ads.txt must stay removed so /ads.txt 301 redirect works");
+const redirects = await load("next.config.ts").default.redirects();
+const adsTxtRule = redirects.find((r) => r.source === "/ads.txt");
+assert.ok(adsTxtRule, "next.config.ts missing /ads.txt redirect");
+assert.equal(adsTxtRule.statusCode, 301, `/ads.txt redirect must be 301, got ${adsTxtRule.statusCode}`);
+assert.equal(
+  adsTxtRule.destination,
+  "https://adstxt.mediavine.com/sites/51520d4c-eae4-4841-abd8-a6bdbba1f11d/ads.txt",
+  "/ads.txt redirect must target Mediavine managed URL",
+);
+console.log("PASS /ads.txt guardrail (HTTP 301 -> Mediavine managed ads.txt)");

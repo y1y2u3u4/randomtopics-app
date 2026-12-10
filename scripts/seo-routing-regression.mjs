@@ -144,7 +144,12 @@ for (const path of [
   "/es/generador-de-temas-para-estudiar",
 ]) assert.ok(urls.has(SITE_URL + path), "sitemap omits custom Spanish route " + path);
 
+const MEDIAVINE_ADS_TXT = "https://adstxt.mediavine.com/sites/51520d4c-eae4-4841-abd8-a6bdbba1f11d/ads.txt";
 const redirects = await read("next.config.ts").default.redirects();
+const adsTxtRule = redirects.find((candidate) => candidate.source === "/ads.txt");
+assert.ok(adsTxtRule, "Mediavine /ads.txt redirect missing");
+assert.equal(adsTxtRule.destination, MEDIAVINE_ADS_TXT, "Mediavine /ads.txt destination mismatch");
+assert.equal(adsTxtRule.statusCode, 301, "Mediavine /ads.txt redirect must use HTTP 301");
 for (const [source, destination] of [
   ["/article/:slug", "/topics/:slug"],
   ["/topic-generator", "/"],
@@ -209,7 +214,18 @@ if (process.env.SEO_BASE_URL) {
   assert.ok([301, 308].includes(legacyMissing.status));
   assert.equal(new URL(legacyMissing.headers.get("location"), base).pathname,
     "/topics/nonexistent-seo-regression-slug");
+  const adsTxtResponse = await get("/ads.txt");
+  assert.equal(adsTxtResponse.status, 301, "HTTP /ads.txt must return 301");
+  assert.equal(adsTxtResponse.headers.get("location"), MEDIAVINE_ADS_TXT, "HTTP /ads.txt Location mismatch");
+  const homeResponse = await get("/");
+  assert.equal(homeResponse.status, 200, "HTTP homepage");
+  assert.ok(
+    (homeResponse.headers.get("content-security-policy") ?? "").includes("upgrade-insecure-requests"),
+    "HTTP homepage missing Content-Security-Policy: upgrade-insecure-requests",
+  );
+  await homeResponse.text();
   console.log("HTTP routing regression passed: " + sitemap.length +
     " sitemap URLs return 200; 5 permanent redirects preserve queries and end at 200; " +
+    "/ads.txt returns 301 to Mediavine; global CSP upgrade-insecure-requests active; " +
     "nonexistent pages remain 404. Test server only, no production/GSC assertion.");
 }

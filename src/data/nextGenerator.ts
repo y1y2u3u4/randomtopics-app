@@ -22,11 +22,20 @@ const RANDOM_NAME = card("/random-name-generator", "Random Names", "🪪");
 const RANDOM_CITY = card("/random-city-generator", "Random Cities", "🏙️");
 const RANDOM_STATE = card("/random-state-generator", "Random States", "🗺️");
 const WRITING = card("/writing", "Writing Prompts", "✍️");
+const RANDOM_LETTER = card("/random-letter-generator", "Random Letters", "🔤");
+const CHARADES = card("/charades", "Charades Words", "🎭");
+const MAGIC_8_BALL = card("/magic-8-ball", "Magic 8 Ball", "🎱");
+const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
+const TRIVIA = card("/trivia-questions", "Trivia Questions", "❓");
+const WHEEL_OF_NAMES = card("/wheel-of-names", "Wheel of Names", "🎡");
+const RANDOM_DRAWING = card("/random-drawing-generator", "Random Drawing", "✏️");
+const RANDOM_THEME = card("/random-theme-generator", "Random Themes", "🎨");
+const RANDOM_WORD = card("/random-word-generator", "Random Words", "🔠");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
 
-/** Top 3 generators launched 2026-11-29 (+9.3% PV/sess); expanded 2026-12-02 to 5 more high-traffic tools; Wave-3 2026-12-05 adds 4 pages. */
+/** Top 3 generators launched 2026-11-29 (+9.3% PV/sess); expanded 2026-12-02 to 5 more high-traffic tools; Wave-3 2026-12-05 adds 4 pages; Wave-4 2026-12-10 adds 4 pages. */
 export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/this-or-that": [QOTD, WYR, CONVERSATION],
   "/spin-the-wheel": [THIS_OR_THAT, QOTD, DEBATE],
@@ -40,4 +49,8 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-country-generator": [RANDOM_CITY, RANDOM_STATE, QOTD],
   "/last-name-generator": [CHARACTER_NAME, RANDOM_NAME, WRITING],
   "/es/topics/most-likely-to-questions": [ES_WYR, ES_TRUTH_OR_DARE, ES_THIS_OR_THAT],
+  "/random-word-generator": [RANDOM_LETTER, CHARADES, WRITING],
+  "/yes-or-no-wheel": [MAGIC_8_BALL, DECISION_MAKER, THIS_OR_THAT],
+  "/bingo-card-generator": [TRIVIA, CHARADES, WHEEL_OF_NAMES],
+  "/random-color-generator": [RANDOM_DRAWING, RANDOM_THEME, RANDOM_WORD],
 };
