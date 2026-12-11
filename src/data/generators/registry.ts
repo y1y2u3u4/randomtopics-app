@@ -433,6 +433,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Kanji, kana, romaji & meaning" },
   },
   {
+    href: "/chinese-name-generator",
+    emoji: "🏮",
+    label: { en: "Chinese Name Generator" },
+    detail: { en: "Hanzi, tone-marked Pinyin & meaning" },
+  },
+  {
+    href: "/korean-name-generator",
+    emoji: "🇰🇷",
+    label: { en: "Korean Name Generator" },
+    detail: { en: "Hangul, romanization & meaning" },
+  },
+  {
     href: "/japanese-name-converter",
     emoji: "🈁",
     label: { en: "Japanese Name Converter" },

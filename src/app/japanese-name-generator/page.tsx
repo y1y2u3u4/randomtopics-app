@@ -66,6 +66,11 @@ const FAQ = [
     answer:
       "Absolutely. Pair a name's meaning with your character's personality — Sora (sky) for a dreamer, Ren (lotus) for someone calm — and use the character name generator or random character generator for the rest of the cast.",
   },
+  {
+    question: "Can I hear how the name is pronounced?",
+    answer:
+      "Yes. Click the Listen button under any generated Japanese name to hear its hiragana reading spoken aloud in Japanese (ja-JP) using your browser's speech synthesis. You can also download a 1080×1350 PNG share card with the kanji, hiragana, romaji and meanings.",
+  },
 ];
 
 const SAMPLE_COUNT = 6;
@@ -121,6 +126,8 @@ export default function JapaneseNameGeneratorPage() {
       afterTool={ANSWER}
       related={[
         { href: "/japanese-name-converter", label: "Japanese name converter (your name in katakana)" },
+        { href: "/chinese-name-generator", label: "Chinese name generator" },
+        { href: "/korean-name-generator", label: "Korean name generator" },
         { href: "/western-baby-name-generator", label: "Western baby name generator" },
         { href: "/last-name-generator", label: "Last name generator" },
         { href: "/fake-name-generator", label: "Fake name generator" },

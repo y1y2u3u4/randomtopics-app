@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import SubEntryFor from "@/components/subs/SubEntryFor";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -16,7 +18,7 @@ import { getMainSemanticClassName } from "@/lib/semanticClasses";
 export interface FaqItem { question: string; answer: string }
 
 interface Props {
-  locale: "en" | "es";
+  locale: "en" | "es" | "id";
   path: string;
   name: string;
   /** H1 in two parts so the second can carry the gradient. */
@@ -44,12 +46,20 @@ interface Props {
 const UI = {
   en: { home: "Home", generators: "Random generators", more: "More random generators", faq: "Frequently asked questions", updated: "Updated", related: "Related tools", short: "In short" },
   es: { home: "Inicio", generators: "Generadores aleatorios", more: "Más generadores aleatorios", faq: "Preguntas frecuentes", updated: "Actualizado", related: "Herramientas relacionadas", short: "En resumen" },
+  id: { home: "Beranda", generators: "Generator acak", more: "Generator lainnya", faq: "Pertanyaan yang sering diajukan", updated: "Diperbarui", related: "Alat terkait", short: "Singkatnya" },
 };
+
+function heroFileExists(src: string): boolean {
+  if (!src.startsWith("/")) return true;
+  return existsSync(join(process.cwd(), "public", src));
+}
 
 export default function GeneratorPageShell(props: Props) {
   const { locale, path, name, heading, intro, description, updated, faq, children, content, related = [], hero, heroHideOnShort, compactHeroOnMobile, inShort, afterTool } = props;
   const ui = UI[locale];
-  const others = generatorsFor(locale, { crossLinks: true }).filter((g) => g.href !== path);
+  const shellLocale = locale === "es" ? "es" : "en";
+  const others = locale === "id" ? [] : generatorsFor(shellLocale, { crossLinks: true }).filter((g) => g.href !== path);
+  const showHero = Boolean(hero && heroFileExists(hero.src));
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -63,17 +73,18 @@ export default function GeneratorPageShell(props: Props) {
     dateModified: updated,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
-  const date = new Date(`${updated}T00:00:00Z`).toLocaleDateString(locale === "es" ? "es-ES" : "en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const dateLocale = locale === "es" ? "es-ES" : locale === "id" ? "id-ID" : "en-US";
+  const date = new Date(`${updated}T00:00:00Z`).toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
   return (
     <>
       <FaqSchema items={faq} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Navbar />
-      <main className={`flex-1 ${getMainSemanticClassName(path)}`} {...(locale === "es" ? { lang: "es" } : {})}>
+      <Navbar locale={shellLocale} showLocaleSwitcher={locale !== "id"} />
+      <main className={`flex-1 ${getMainSemanticClassName(path)}`} {...(locale !== "en" ? { lang: locale } : {})}>
         <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />
         <section className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-10 sm:pb-6" : heroHideOnShort ? "pt-6 sm:pt-8 pb-4" : "pt-10 pb-6"} text-center`}>
-          {hero && (
+          {showHero && hero && (
             // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
             <img src={hero.src} alt={hero.alt} decoding="async"
               {...(hero.width && hero.height ? { width: hero.width, height: hero.height } : (heroSizes as Record<string, { width: number; height: number }>)[hero.src])}
@@ -146,7 +157,7 @@ export default function GeneratorPageShell(props: Props) {
           </section>
         )}
       </main>
-      <Footer locale={locale} />
+      <Footer locale={shellLocale} />
     </>
   );
 }

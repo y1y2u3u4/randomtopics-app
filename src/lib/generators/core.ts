@@ -1,6 +1,23 @@
 import { createRng, drawUnique, filterBy, type Rng } from "@/lib/randomGenerators";
 import type { FilterState, GeneratorResult } from "@/components/generators/GeneratorUI";
 
+export { createRng };
+
+/** Deterministic FNV-1a 32-bit string hash for seeded name generation. */
+export function hashString(input: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** Seeded PRNG (FNV-1a hash + mulberry32): same string → same sequence. */
+export function seededRng(key: string): Rng {
+  return createRng(hashString(key));
+}
+
 export interface ListGenerator {
   poolSize: (filters: FilterState) => number;
   generate: (filters: FilterState, count: number, used: string[], seed: number) => { results: GeneratorResult[]; used: string[] };

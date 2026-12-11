@@ -15,6 +15,12 @@ const LOCALE_HOMES: { href: string; lang: string; label: string }[] = [
   { href: "/ja", lang: "ja", label: "日本語" },
 ];
 
+const ID_NAME_LINKS: { href: string; label: string }[] = [
+  { href: "/id/generator-nama-china", label: "Nama China" },
+  { href: "/id/generator-nama-jepang", label: "Nama Jepang" },
+  { href: "/id/generator-nama-korea", label: "Nama Korea" },
+];
+
 export default function Footer({ locale = defaultLocale }: { locale?: Locale }) {
   const base = localeBase(locale);
   const t = getDict(locale);
@@ -165,6 +171,9 @@ export default function Footer({ locale = defaultLocale }: { locale?: Locale }) 
             ))}
             {allLocaleSiblings("ja").filter((l) => l.href !== "/ja").map((l) => (
               <Link key={l.href} prefetch={false} href={l.href} hrefLang="ja" className={linkClass}>{l.label}</Link>
+            ))}
+            {ID_NAME_LINKS.map((l) => (
+              <Link key={l.href} prefetch={false} href={l.href} hrefLang="id" className={linkClass}>{l.label}</Link>
             ))}
           </p>
         )}

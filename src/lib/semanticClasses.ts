@@ -2,6 +2,7 @@ import {
   CUSTOM_SPANISH_ALTERNATES,
   FRENCH_ALTERNATES,
   GERMAN_ALTERNATES,
+  INDONESIAN_ALTERNATES,
   JAPANESE_ALTERNATES,
   PORTUGUESE_ALTERNATES,
   TURKISH_ALTERNATES,
@@ -41,7 +42,7 @@ export interface PageSemanticInfo {
   mainClasses: string[];
 }
 
-const SUPPORTED_NON_EN_LOCALES = new Set(["es", "pt", "fr", "de", "ja", "tr"]);
+const SUPPORTED_NON_EN_LOCALES = new Set(["es", "pt", "fr", "de", "ja", "tr", "id"]);
 const TOPIC_MODES = new Set(["conversation", "writing", "debate", "speech", "icebreaker"]);
 
 const SPEECH_TOOL_SLUGS = new Set([
@@ -90,6 +91,7 @@ const LOCALIZED_TO_ENGLISH: ReadonlyMap<string, string> = (() => {
     FRENCH_ALTERNATES,
     GERMAN_ALTERNATES,
     JAPANESE_ALTERNATES,
+    INDONESIAN_ALTERNATES,
   ];
   for (const table of tables) {
     for (const [enPath, localizedPath] of Object.entries(table)) {

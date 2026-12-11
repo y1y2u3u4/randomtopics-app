@@ -68,9 +68,23 @@ export const GENERATOR_STRINGS_ES: GeneratorStrings = {
   noMatch: "Ningún resultado coincide con estos filtros — quita alguno.",
 };
 
+export const GENERATOR_STRINGS_ID: GeneratorStrings = {
+  generate: "Buat nama",
+  again: "Acak lagi",
+  copy: "Salin hasil",
+  copied: "Tersalin ✓",
+  share: "Salin tautan",
+  shared: "Tautan tersalin ✓",
+  all: "Semua",
+  howMany: "Jumlah",
+  empty: "Pilih filter (atau biarkan Semua) lalu tekan Buat nama.",
+  poolSize: (n) => `${n.toLocaleString("id-ID")} kemungkinan hasil · tanpa duplikat hingga semua tampil`,
+  noMatch: "Tidak ada hasil yang cocok dengan filter ini — hapus salah satu.",
+};
+
 export interface GeneratorUIProps {
   toolType: string;
-  locale: "en" | "es";
+  locale: "en" | "es" | "id";
   strings: GeneratorStrings;
   filters: FilterGroup[];
   counts: number[];
@@ -83,6 +97,8 @@ export interface GeneratorUIProps {
   layout?: "cards" | "list" | "tiles" | "words";
   /** Optional extra action rendered next to Copy, e.g. a link to a related tool. */
   footer?: React.ReactNode;
+  /** Optional per-item action buttons rendered under each list result. */
+  renderItemActions?: (result: GeneratorResult) => React.ReactNode;
   lockable?: boolean;
   /** Also send the shared tool_use event when results are generated. */
   trackToolUse?: boolean;
@@ -114,7 +130,7 @@ function subscribeSearch(callback: () => void) {
 }
 
 export default function GeneratorUI(props: GeneratorUIProps) {
-  const { toolType, locale, strings, filters, counts, defaultCount, poolSize, generate, resolve, layout = "list", trackToolUse = false, pageId, presets, lockable } = props;
+  const { toolType, locale, strings, filters, counts, defaultCount, poolSize, generate, resolve, layout = "list", trackToolUse = false, pageId, presets, lockable, renderItemActions } = props;
   const search = useSyncExternalStore(subscribeSearch, readSearch, emptySearch);
   const restored = useMemo(() => readUrlState(search, filters, counts, defaultCount), [search, filters, counts, defaultCount]);
   const shared = useMemo(() => restored.keys.map((key) => resolve(key, restored.state)).filter((r): r is GeneratorResult => !!r), [restored, resolve]);
@@ -352,6 +368,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
                     {r.subtitle && <span className="text-xs font-normal text-[var(--neon-cyan)] ml-2 align-middle">{r.subtitle}</span>}
                   </p>
                   {r.detail && <p className="text-sm text-[var(--text-secondary)] mt-0.5 whitespace-pre-line">{r.detail}</p>}
+                  {renderItemActions && <div className="mt-2 flex flex-wrap items-center gap-2">{renderItemActions(r)}</div>}
                   {lockable && <button type="button" className="mt-2 rounded-lg border border-white/15 px-3 py-1 text-xs"
                     aria-pressed={lockedKeys.includes(r.key)}
                     onClick={() => setLockedKeys(lockedKeys.includes(r.key) ? lockedKeys.filter((key) => key !== r.key) : [...lockedKeys, r.key])}>

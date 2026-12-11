@@ -77,6 +77,8 @@ export default function CharacterNameGeneratorPage() {
         { href: "/last-name-generator", label: "Last name generator" },
         { href: "/fake-name-generator", label: "Fake name generator" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },
+        { href: "/chinese-name-generator", label: "Chinese name generator" },
+        { href: "/korean-name-generator", label: "Korean name generator" },
       ]}
       content={
         <>

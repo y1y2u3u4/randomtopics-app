@@ -119,6 +119,8 @@ export default function LastNameGeneratorPage() {
       related={[
         { href: "/random-name-generator", label: "Random full name generator (first + last)" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },
+        { href: "/chinese-name-generator", label: "Chinese name generator" },
+        { href: "/korean-name-generator", label: "Korean name generator" },
         { href: "/german-name-generator", label: "German name generator" },
         { href: "/english-name-generator", label: "English name generator" },
         { href: "/western-baby-name-generator", label: "Western baby name generator" },
