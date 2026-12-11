@@ -14,9 +14,11 @@ import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 
 const PATH = "/last-name-generator";
-const TITLE = "Last Name Generator: Random Surnames by Origin & Meaning";
+// Old title (rollback, 2026-12-11, 56 chars): "Last Name Generator: Random Surnames by Origin & Meaning"
+// Old desc  (rollback, 2026-12-11, 151 chars): "Random last name & surname generator: filter by origin/culture for real surnames with meanings, up to 20 per click, free no signup for stories & games."
+const TITLE = "Last Name Generator: 485+ Free Surnames (Origin & Meaning)";
 const DESCRIPTION =
-  "Random last name & surname generator: filter by origin/culture for real surnames with meanings, up to 20 per click, free no signup for stories & games.";
+  "Free instant last name & surname generator: roll 485+ real surnames from 22 origins with meanings, up to 20 per click for stories & games. No signup.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — surnames by origin with meanings" });
 
@@ -108,10 +110,10 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Last Name", "Generator"]}
-      intro={`Random last names, instantly: ${LAST_NAMES.length}+ real surnames from ${Object.keys(ORIGIN_LABELS).length} cultures, each with its meaning and origin. Filter by country, generate up to 20 at a time. Free, no sign-up.`}
+      heading={["Free Last Name", "Generator"]}
+      intro={`Roll ${LAST_NAMES.length}+ real surnames from ${Object.keys(ORIGIN_LABELS).length} origins with meanings — up to 20 per click. Free, instant, no signup.`}
       description={DESCRIPTION}
-      updated="2026-10-10"
+      updated="2026-12-11"
       faq={[...FAQ, ...faqForSchema(LASTNAME_BOOST.faq)]}
       afterTool={ANSWER}
       related={[

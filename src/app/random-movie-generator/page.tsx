@@ -13,8 +13,10 @@ import {
 const PATH = "/random-movie-generator";
 const STATS = movieStats();
 const COUNT = `${Math.floor(STATS.total / 50) * 50}+`;
-const TITLE = "Random Movie Generator: Filter by Genre, Mood & Streaming";
-const DESCRIPTION = `Can't decide what to watch? Pick a random movie from ${COUNT} films—filter by genre, mood, decade & streaming originals, plus 3 similar picks. Free.`;
+// Old title (rollback, 2026-12-11, 57 chars): "Random Movie Generator: Filter by Genre, Mood & Streaming"
+// Old desc  (rollback, 2026-12-11, 149 chars): `Can't decide what to watch? Pick a random movie from ${COUNT} films—filter by genre, mood, decade & streaming originals, plus 3 similar picks. Free.`
+const TITLE = `Random Movie Generator: ${COUNT} Free Picks by Genre (2026)`;
+const DESCRIPTION = `Can't decide what to watch? Spin ${COUNT} free movies instantly—filter by genre, decade, runtime & streaming originals, plus 3 similar picks. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-movie-generator", title: TITLE, description: DESCRIPTION, alt: "Random Movie Generator — a random film pick with genre, runtime and similar movies" });
 
@@ -94,9 +96,9 @@ export default function RandomMovieGeneratorPage() {
       path={PATH}
       name="Random Movie Generator"
       heading={["Random Movie", "Generator"]}
-      intro={`What movie should you watch? Spin the movie roulette: ${COUNT} hand-picked films from the 1950s to today, filtered by genre, decade, reception and runtime.`}
+      intro={`Pick a random movie from ${COUNT} hand-checked films (1950s–today) by genre, decade, runtime & streaming originals — instant, free, no signup.`}
       description={DESCRIPTION}
-      updated="2026-11-23"
+      updated="2026-12-11"
       faq={FAQ}
       related={[
         { href: "/my-9-movies", label: "My 9 movies grid" },

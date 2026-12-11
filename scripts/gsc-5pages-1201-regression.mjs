@@ -54,7 +54,7 @@ const ctrPages = [
     path: "/headcanon-generator",
     file: "src/app/headcanon-generator/page.tsx",
     vars: { "HEADCANONS.length": headcanons.length },
-    startsWith: "Character Headcanon Generator",
+    startsWith: "Headcanon Generator",
   },
 ];
 

@@ -9,10 +9,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/headcanon-generator";
 // Old title (rollback, 2026-12-05, 54 chars): `Headcanon Generator — ${HEADCANONS.length} Headcanons for Any Character`
-// Old description (rollback, 2026-12-01, 193 chars): `Free headcanon generator with ${HEADCANONS.length} original headcanons for any character. Type a name or leave it blank. Wholesome, funny, angsty-lite, habits, found family and modern AU. Copy or reroll.`
+// Old title (rollback, 2026-12-11, 57 chars): `Character Headcanon Generator — ${HEADCANONS.length} Free Ideas (Any Name)`
 // Old description (rollback, 2026-12-05, 147 chars): `Free headcanon generator with ${HEADCANONS.length} original character headcanons for OCs, ships & fandoms. Type any name across 6 moods — copy or reroll. No signup.`
-const TITLE = `Character Headcanon Generator — ${HEADCANONS.length} Free Ideas (Any Name)`;
-const DESCRIPTION = `Type any name to roll ${HEADCANONS.length} original character headcanons across 6 moods—wholesome, funny, angsty & more for OCs, ships & fandoms. Free, no signup.`;
+// Old description (rollback, 2026-12-11, 151 chars): `Type any name to roll ${HEADCANONS.length} original character headcanons across 6 moods—wholesome, funny, angsty & more for OCs, ships & fandoms. Free, no signup.`
+const TITLE = `Headcanon Generator: ${HEADCANONS.length} Free Character Ideas (Instant)`;
+const DESCRIPTION = `Free instant headcanon generator with ${HEADCANONS.length} original character ideas across 6 moods for OCs, ships & fandoms. Type any name, copy 1–10. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "headcanon-generator", title: TITLE, description: DESCRIPTION, alt: "Headcanon Generator — headcanons for any character" });
 
@@ -55,10 +56,10 @@ export default function HeadcanonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Headcanon Generator"
-      heading={["Headcanon", "Generator"]}
-      intro={`${HEADCANONS.length} original headcanons for any character — type a name or leave it blank.`}
+      heading={["Free Headcanon", "Generator"]}
+      intro={`Roll ${HEADCANONS.length} free character headcanons across 6 moods — type any name for instant OC, ship & fandom ideas. No signup.`}
       description={DESCRIPTION}
-      updated="2026-12-01"
+      updated="2026-12-11"
       faq={FAQ}
       inShort={
         <>
