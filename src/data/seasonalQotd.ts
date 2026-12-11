@@ -519,16 +519,18 @@ export const THANKSGIVING_QOTD_CONFIG = config({
 export const CHRISTMAS_QOTD_CONFIG = config({
   slug: "christmas",
   title: "Christmas Question of the Day",
-  metaTitle: "Christmas Question of the Day: 40 Free QOTD Ideas (2026)",
-  metaDescription: "Today's free Christmas question of the day plus 40 holiday QOTD ideas for kids, class, family and work. Filter by age & time, copy or print. No signup.",
-  eyebrow: "Today's Christmas question · 25-day December countdown",
-  subtitle: "Start December mornings with today's free Christmas question of the day — 40 traditions, gift-giving, winter fun and imagination prompts for kids, classrooms, families and work.",
+  // Old metaTitle (rollback, 2026-12-11, 56 chars): "Christmas Question of the Day: 40 Free QOTD Ideas (2026)"
+  // Old metaDescription (rollback, 2026-12-11, 151 chars): "Today's free Christmas question of the day plus 40 holiday QOTD ideas for kids, class, family and work. Filter by age & time, copy or print. No signup."
+  metaTitle: "Christmas Question of the Day: 40 Free Instant Ideas 2026",
+  metaDescription: "Today's instant Christmas question of the day + 40 free 2026 ideas for kids, class, family & work. Filter by age or time, copy or print. No signup.",
+  eyebrow: "Today's Christmas QOTD · 40 Free 2026 Prompts",
+  subtitle: "Today's free Christmas question of the day plus 40 instant prompts for kids, classrooms, families & work — filter, copy or print. No signup.",
   intro: "Christmas questions are a simple way to fill the December countdown with conversation instead of another worksheet or meeting slide. These 40 original questions cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults or work. Everyone sees the same daily question; copy it in one click for Slack, Teams or the whiteboard, or build a 5-day countdown plan with no sign-up.",
   categories: ["Traditions", "Gifts & Giving", "Winter Fun", "Imagination"],
   items: CHRISTMAS_QUESTIONS,
   season: "Christmas",
   toolTitle: "Today's Christmas Question",
-  updated: "2026-11-30",
+  updated: "2026-12-11",
   faq: [
     { question: "What is a good Christmas question of the day?", answer: "Good Christmas questions are quick and inclusive: favourite traditions, the best gift you ever gave, what you would do at the North Pole. Mix light questions with one story question per week." },
     { question: "Are these Christmas questions good for students?", answer: "Yes. Filter by Kids or Classroom for school-safe questions that do not ask about gifts received or family budgets." },

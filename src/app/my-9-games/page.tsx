@@ -10,10 +10,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-games";
 // Old title (rollback, 2026-12-05, 52 chars): "My 9 Games — Free 3x3 Video Game Grid Maker (HD PNG)"
-// Old desc  (rollback, 2026-12-05, 143 chars): "Build your My 9 Games 3x3 video game grid free with no signup. Search any game to auto-fill box art and download a 1080x1080 HD PNG in seconds."
-const TITLE = "My 9 Games — Free 3x3 Top 9 Games Grid Maker & PNG Export";
+// Old title (rollback, 2026-12-11, 57 chars): "My 9 Games — Free 3x3 Top 9 Games Grid Maker & PNG Export"
+// Old desc  (rollback, 2026-12-11, 142 chars): "Make your My 9 Games (#my9games) 3x3 top 9 games grid free. Search box art, drag to arrange & export a 1080x1080 HD PNG in seconds. No signup."
+const TITLE = "My 9 Games: Free 3x3 Grid Maker — Instant HD PNG (2026)";
 const DESCRIPTION =
-  "Make your My 9 Games (#my9games) 3x3 top 9 games grid free. Search box art, drag to arrange & export a 1080x1080 HD PNG in seconds. No signup.";
+  "Make your My 9 Games (#my9games) 3x3 top 9 games grid free. Auto-search box art, drag to rank & export instant 1080x1080 HD PNG or Story. No signup.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
@@ -50,9 +51,9 @@ export default function MyNineGamesPage() {
       path={PATH}
       name="My 9 Games"
       heading={["My 9 Games Template:", "9 Games That Shaped Me"]}
-      intro="Pick the 9 games that made you — console, PC and retro — and download a square or story-size grid. No signup, no watermark."
+      intro="Search 9 video games, auto-fill box art into a 3×3 grid & download a 1080×1080 HD PNG or Story image instantly. Free, no signup, no watermark."
       description={DESCRIPTION}
-      updated="2026-11-26"
+      updated="2026-12-11"
       faq={FAQ}
       related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
       inShort="Search any video game, tap nine covers into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Box art comes from each game's Wikipedia article — Nintendo, PlayStation, Xbox, PC and retro — and you can upload your own picture for anything missing."

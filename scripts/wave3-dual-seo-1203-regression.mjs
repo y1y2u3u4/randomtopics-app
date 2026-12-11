@@ -54,7 +54,7 @@ const pages = [
     title: lastNameTitle,
     description: lastNameDesc,
     titleMust: ["Last Name Generator", "Surnames", "Origin & Meaning"],
-    descMust: ["surname generator", "free no signup"],
+    descMust: ["surname generator", "No signup"],
     sitemapToken: "last-name-generator",
   },
   {
@@ -77,7 +77,7 @@ const pages = [
     path: "/my-9-games",
     title: my9Title,
     description: my9Desc,
-    titleMust: ["My 9 Games", "3x3 Top 9 Games Grid Maker", "PNG Export"],
+    titleMust: ["My 9 Games", "3x3 Grid Maker", "HD PNG"],
     descMust: ["My 9 Games (#my9games) 3x3 top 9 games grid", "No signup"],
     sitemapToken: "my-9-games",
   },
