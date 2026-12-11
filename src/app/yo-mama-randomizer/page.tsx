@@ -21,9 +21,11 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-05, 155 chars): `Free yo mama randomizer & joke generator: tap for ${YO_MAMA_JOKES.length} clean, funny yo mama jokes or ${combinations} absurd remixes with instant copy. No repeats, no sign-up.`
 // Old title (rollback, 2026-12-08, 56 chars): `Yo Mama Randomizer — ${YO_MAMA_JOKES.length} Funny Jokes & ${combinations} Remixes (Free)`
 // Old desc  (rollback, 2026-12-08, 159 chars): `Spin this free yo mama randomizer for instant, clean & funny yo mama jokes! Roll ${YO_MAMA_JOKES.length} one-liners or remix ${combinations} absurd pairs—1-click copy, no signup.`
+// Old title (rollback, 2026-12-12, 55 chars): `Yo Mama Randomizer (Free): ${YO_MAMA_JOKES.length} Funny Jokes + ${combinations} Remixes`
+// Old desc  (rollback, 2026-12-12, 141 chars): `Spin our free yo mama randomizer for instant funny jokes! Roll ${YO_MAMA_JOKES.length} clean one-liners or ${combinations} absurd remixes in 6 themes—1-click copy, no signup.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
-const title = `Yo Mama Randomizer (Free): ${YO_MAMA_JOKES.length} Funny Jokes + ${combinations} Remixes`;
-const description = `Spin our free yo mama randomizer for instant funny jokes! Roll ${YO_MAMA_JOKES.length} clean one-liners or ${combinations} absurd remixes in 6 themes—1-click copy, no signup.`;
+const title = `Yo Mama Randomizer: Instant Funny Jokes (${YO_MAMA_JOKES.length} + ${combinations} Remixes)`;
+const description = `Free yo mama randomizer & joke generator: roll ${YO_MAMA_JOKES.length} instant clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, 1-click copy, no signup.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -45,9 +47,9 @@ export default function Page() {
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Funny topics", href: "/funny" }, { label: "Yo Mama Randomizer" }]} />
     <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
       <header className="py-5 sm:py-7 text-center">
-        <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · Free · No sign-up</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · Instant · Free · No sign-up</p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer</h1>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">Get a random clean, funny yo mama joke in one tap — {YO_MAMA_JOKES.length} original one-liners and {combinations} absurd remixes with instant copy. Free, no sign-up.</p>
+        <p className="mt-3 text-base text-[var(--text-secondary)]">Roll a clean, funny yo mama joke in one tap from {YO_MAMA_JOKES.length} original one-liners or {combinations} absurd remixes across 6 themes. No repeats and 1-click copy — free, no sign-up.</p>
         <a href="#joke-collection" className="mt-2 inline-flex min-h-11 items-center text-xs text-[var(--neon-cyan)] underline underline-offset-4">Browse all {YO_MAMA_JOKES.length} clean jokes and the remix parts ↓</a>
       </header>
       <YoMamaRandomizer />
@@ -84,7 +86,7 @@ export default function Page() {
       </section>
 
       <section className="glass-card mt-8 p-5 sm:p-7"><h2 className="text-xl font-bold">Keep it playful</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">A good round needs people who want to join in. Keep the joke about the imaginary scene, skip personal insecurities, and let anyone pass. For a classroom, workplace or unfamiliar group, a <Link prefetch={false} href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] underline">funny question of the day</Link> may be a better opener.</p>
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-02">December 2, 2026</time>. <Link prefetch={false} href="/how-we-curate" className="underline">How we curate</Link></p>
+        <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-12">December 12, 2026</time>. <Link prefetch={false} href="/how-we-curate" className="underline">How we curate</Link></p>
       </section>
       <section className="mt-8"><h2 className="text-xl font-bold">Questions about the randomizer</h2><div className="mt-4 space-y-4">{faq.map(([question, answer]) => <div key={question} className="glass-card p-5"><h3 className="font-semibold">{question}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{answer}</p></div>)}</div></section>
       <section className="mt-8"><h2 className="font-bold">Keep the conversation going</h2><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--neon-cyan)]">

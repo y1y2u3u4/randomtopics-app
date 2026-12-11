@@ -53,7 +53,7 @@ const pages = [
       combinations: ym.YO_MAMA_SETUPS.length * ym.YO_MAMA_ENDINGS.length,
     },
     startsWith: "Yo Mama Randomizer",
-    titleMust: ["Free", "Funny", "Remixes"],
+    titleMust: ["Instant", "Funny", "Remixes"],
     descMust: ["yo mama", "1-click copy", "no signup"],
   },
   {

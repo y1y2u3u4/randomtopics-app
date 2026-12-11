@@ -12,9 +12,11 @@ const PATH = "/wu-tang-name-generator";
 // Old title (rollback, 2026-12-05, 56 chars): "Wu Tang Name Generator: Instant Wu-Tang Clan Name (Free)"
 // Old title (rollback, 2026-12-08, 57 chars): "Wu Tang Name Generator — Instant, Funny Wu-Tang Clan Name"
 // Old desc  (rollback, 2026-12-08, 149 chars): "Get your classic Wu-Tang Clan name in 1 second! Type your name for a funny kung-fu alias, origin legend & share card—or roll random. Free, no signup."
-const TITLE = "Wu Tang Name Generator: Free Wu-Tang Clan Name (1-Click)";
+// Old title (rollback, 2026-12-12, 56 chars): "Wu Tang Name Generator: Free Wu-Tang Clan Name (1-Click)"
+// Old desc  (rollback, 2026-12-12, 141 chars): "Enter your name for an instant Wu-Tang Clan style alias, kung-fu origin legend & shareable PNG card—or roll random Wu names. Free, no signup."
+const TITLE = "Wu Tang Name Generator: 25,500 Wu-Tang Clan Names (Free)";
 const DESCRIPTION =
-  "Enter your name for an instant Wu-Tang Clan style alias, kung-fu origin legend & shareable PNG card—or roll random Wu names. Free, no signup.";
+  "What's your Wu-Tang name? Type a name for an instant funny alias from 25,500 combos, kung-fu origin & PNG card—or roll random. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Name Generator — a bold black and gold name card" });
 
@@ -80,9 +82,9 @@ export default function WuTangNameGeneratorPage() {
       path={PATH}
       name="Wu-Tang Name Generator"
       heading={["Wu-Tang Name", "Generator"]}
-      intro="Type your name into this free Wu Tang name generator to get your Wu-Tang Clan style name in one tap — same name, same result — or roll a random Wu name and save a share card."
+      intro="Type your name for an instant Wu-Tang style alias from 25,500 combos — same name, same result — or roll random names and download a share card. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-11-30"
+      updated="2026-12-12"
       faq={FAQ}
       related={[
         { href: "/character-name-generator", label: "Character name generator" },
@@ -91,8 +93,8 @@ export default function WuTangNameGeneratorPage() {
       ]}
       inShort={
         <>
-          This Wu-Tang name generator turns your name into a two-word Wu-style alias — a fierce first word plus a kung-fu-film character —
-          with a made-up origin story. The same name always returns the same Wu name, and you can download it as a share card.
+          Type any name into this free Wu-Tang name generator to get a fixed two-word alias from {COMBOS} kung-fu combinations plus a custom origin legend.
+          The same name always returns the same Wu name, or you can roll random aliases and download a shareable PNG card with no signup.
         </>
       }
       content={
