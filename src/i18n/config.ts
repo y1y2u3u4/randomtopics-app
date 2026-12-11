@@ -239,6 +239,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/put-a-finger-down",
   "/random-food-generator",
   "/japanese-name-generator",
+  "/chinese-name-generator",
+  "/korean-name-generator",
   "/japanese-name-converter",
   "/random-color-generator",
   "/fantasy-map-maker",
@@ -357,8 +359,36 @@ export function isEsOnly(rootPath: string): boolean {
   return ES_ONLY_PATHS.has(rootPath);
 }
 
+const STANDALONE_LOCALE_PREFIX_RE = /^\/(?:id|pt|tr|fr|de|ja)(?:\/|$)/;
+
+function englishCounterpartForStandalone(pathname: string): string | null {
+  const maps = [
+    INDONESIAN_ALTERNATES,
+    PORTUGUESE_ALTERNATES,
+    TURKISH_ALTERNATES,
+    FRENCH_ALTERNATES,
+    GERMAN_ALTERNATES,
+    JAPANESE_ALTERNATES,
+  ];
+  for (const map of maps) {
+    const entry = Object.entries(map).find(([, value]) => value === pathname);
+    if (entry) return entry[0];
+  }
+  return null;
+}
+
 /** Resolve a real locale counterpart, including non-mirrored Spanish slugs. */
 export function localeCounterpartPath(pathname: string, target: Locale): string | null {
+  if (STANDALONE_LOCALE_PREFIX_RE.test(pathname)) {
+    const enPath = englishCounterpartForStandalone(pathname);
+    if (!enPath) return null;
+    if (target === "en") return enPath;
+    const custom = spanishCounterpartPath(enPath);
+    if (custom) return custom;
+    if (isEnOnly(enPath)) return null;
+    return localizePath(enPath, "es");
+  }
+
   const rootPath = stripLocale(pathname);
 
   if (target === "es") {
@@ -551,6 +581,16 @@ export const JAPANESE_ALTERNATES: Readonly<Record<string, string>> = {
   "/charades": "/ja/gesture-game-odai",
 };
 
+/**
+ * Standalone Indonesian pages (2026-12-12). Indonesian is not a site locale
+ * (no dictionaries); only EN pages with a real id counterpart list an id alternate.
+ */
+export const INDONESIAN_ALTERNATES: Readonly<Record<string, string>> = {
+  "/chinese-name-generator": "/id/generator-nama-china",
+  "/japanese-name-generator": "/id/generator-nama-jepang",
+  "/korean-name-generator": "/id/generator-nama-korea",
+};
+
 function withStandaloneLocales(path: string, languages: Record<string, string>): Record<string, string> {
   const { "x-default": xDefault, ...rest } = languages;
   const out: Record<string, string> = { ...rest };
@@ -559,6 +599,7 @@ function withStandaloneLocales(path: string, languages: Record<string, string>):
   if (FRENCH_ALTERNATES[path]) out.fr = `${SITE_URL}${FRENCH_ALTERNATES[path]}`;
   if (GERMAN_ALTERNATES[path]) out.de = `${SITE_URL}${GERMAN_ALTERNATES[path]}`;
   if (JAPANESE_ALTERNATES[path]) out.ja = `${SITE_URL}${JAPANESE_ALTERNATES[path]}`;
+  if (INDONESIAN_ALTERNATES[path]) out.id = `${SITE_URL}${INDONESIAN_ALTERNATES[path]}`;
   out["x-default"] = xDefault;
   return out;
 }

@@ -86,5 +86,13 @@
   "/generators/hero/super-bowl-squares.webp": {
     "width": 430,
     "height": 400
+  },
+  "/generators/hero/chinese.webp": {
+    "width": 351,
+    "height": 400
+  },
+  "/generators/hero/korean.webp": {
+    "width": 351,
+    "height": 400
   }
 }

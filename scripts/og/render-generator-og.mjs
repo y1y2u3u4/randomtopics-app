@@ -107,6 +107,11 @@ const CARDS = [
     paper: ["🦊 🍜 🚀", "🎸 🌵 🧁", "🐙 🏔️ 🎈"], paperTitle: "Emoji" },
   { id: "adoptme", slug: "adopt-me-font-generator", title: "Adopt Me Font Generator", line: "Preppy & bubble fonts to copy — plus a bubble PNG", chips: ["17 copy & paste styles", "Cute frames ʚ ɞ", "Transparent PNG"],
     paper: ["ʚ α∂σρт мє ɞ", "Ⓢⓗⓐⓓⓞⓦ Ⓓⓡⓐⓖⓞⓝ", "₊˚⊹♡ ꜰʀᴏꜱᴛ ꜰᴜʀʏ ♡⊹˚₊", "𝓜𝓮𝓰𝓪 𝓝𝓮𝓸𝓷", "🐾 𝒸𝓊𝓉𝒾ℯ 𝓅𝒾ℯ 🐾"], paperTitle: "Copy & paste" },
+  // 2026-12-12 Chinese / Korean name generators (paper cards, no background art).
+  { id: "names", slug: "chinese-name-generator", title: "Chinese Name Generator", line: "Your name in Chinese, with pinyin & meaning", chips: ["Same name, same result", "Hear it read aloud", "Tan → 陈 surname table"],
+    paper: ["<b>陈丽娜</b> · Chén Lìnà", "林嘉文 · Lín Jiāwén", "王思雅 · Wáng Sīyǎ", "黄博远 · Huáng Bóyuǎn"], paperTitle: "Chinese names" },
+  { id: "names", slug: "korean-name-generator", title: "Korean Name Generator", line: "Hangul, romanization & meanings", chips: ["Type your name", "Filter by meaning", "Hear it read aloud"],
+    paper: ["<b>김민준</b> · Kim Min-jun", "이서연 · Lee Seo-yeon", "박지우 · Park Ji-woo", "최하은 · Choi Ha-eun"], paperTitle: "Korean names" },
   // 2026-12-01 date ideas cluster (paper cards, no background art).
   { id: "dates", slug: "date-ideas-generator", title: "Date Ideas Generator", line: "111 date ideas by budget, with a plan to send", chips: ["Free to splurge", "Couple · double · group", "Date idea of the day"],
     paper: ["<b>Golden-hour walk</b> — Free · Outdoors", "<b>Blind taste test</b> — Under $20 · At home", "<b>Pottery class</b> — $90+ · Indoors", "<b>Mini golf</b> — About $25 · Outdoors", "<b>Stargazing picnic</b> — Free · Outdoors"], paperTitle: "Admit two" },

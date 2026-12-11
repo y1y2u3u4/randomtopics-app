@@ -13,6 +13,7 @@ import {
   FRENCH_ALTERNATES,
   GERMAN_ALTERNATES,
   JAPANESE_ALTERNATES,
+  INDONESIAN_ALTERNATES,
   hreflangAlternates,
 } from "@/i18n/config";
 import { ES_PAGES } from "@/data/localePages/es";
@@ -159,6 +160,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/cyberpunk-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/roblox-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/roll-a-username-codes", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-12-09" });
+  entries.push({ path: "/chinese-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-12" });
+  entries.push({ path: "/korean-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-12" });
   for (const p of ["date-ideas-generator", "double-date-ideas", "group-date-ideas", "cheap-date-ideas", "date-night-generator"]) {
     entries.push({ path: `/${p}`, changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-01" });
   }
@@ -473,6 +476,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [FRENCH_ALTERNATES, "2026-10-27", 0.8],
     [GERMAN_ALTERNATES, "2026-11-06", 0.8],
     [JAPANESE_ALTERNATES, "2026-11-06", 0.8],
+    [INDONESIAN_ALTERNATES, "2026-12-12", 0.8],
   ];
   for (const [map, lastModified, priority] of standalone) {
     for (const [enPath, localPath] of Object.entries(map)) {

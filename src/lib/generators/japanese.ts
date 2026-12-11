@@ -7,7 +7,17 @@ interface Family { romaji: string; kana: string; kanji: string; meaning: string 
 
 export const JP_GIVEN = data.given as Given[];
 export const JP_FAMILY = data.family as Family[];
+const givenBy = new Map(JP_GIVEN.map((g) => [`${g.romaji}-${g.gender}`, g]));
 const familyBy = new Map(JP_FAMILY.map((f) => [f.romaji, f]));
+
+/** Resolve structured Japanese given + family entries from a GeneratorResult key. */
+export function lookupJapaneseParts(key: string): { given: Given; family: Family } | null {
+  const cut = key.indexOf("|");
+  if (cut < 0) return null;
+  const given = givenBy.get(key.slice(0, cut));
+  const family = familyBy.get(key.slice(cut + 1));
+  return given && family ? { given, family } : null;
+}
 
 export const japaneseFilters: FilterGroup[] = [
   {
@@ -26,6 +36,27 @@ export const japaneseFilters: FilterGroup[] = [
     options: [
       { value: "western", label: "Given + family (Haruto Tanaka)" },
       { value: "japanese", label: "Family + given (Tanaka Haruto)" },
+    ],
+  },
+];
+
+export const japaneseFiltersId: FilterGroup[] = [
+  {
+    id: "gender",
+    label: "Jenis kelamin",
+    multi: true,
+    options: [
+      { value: "male", label: "Laki-laki" },
+      { value: "female", label: "Perempuan" },
+      { value: "neutral", label: "Netral" },
+    ],
+  },
+  {
+    id: "order",
+    label: "Urutan nama",
+    options: [
+      { value: "western", label: "Nama depan + marga (Haruto Tanaka)" },
+      { value: "japanese", label: "Marga + nama depan (Tanaka Haruto)" },
     ],
   },
 ];
