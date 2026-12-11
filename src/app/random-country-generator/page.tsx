@@ -12,9 +12,11 @@ const PATH = "/random-country-generator";
 // Old title (rollback, 2026-12-05, 58 chars): "Random Country Generator: All 195 Countries & Flags (Free)"
 // Old title (rollback, 2026-12-08, 54 chars): "Random Country Generator — Pick 1–20 with Flags (Free)"
 // Old desc  (rollback, 2026-12-08, 154 chars): "Pick 1 to 20 random countries in 1 click from all 195 UN nations—with flags, capitals & continents. Filter by region or size, no repeats. Free, no signup."
-const TITLE = "Random Country Generator: 195 Countries, Flags & Capitals";
+// Old title (rollback, 2026-12-12, 57 chars): "Random Country Generator: 195 Countries, Flags & Capitals"
+// Old desc  (rollback, 2026-12-12, 145 chars): "Pick 1–20 random countries from all 195 UN nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup."
+const TITLE = "Random Country Generator: Free 1-Click Picker (195 Flags)";
 const DESCRIPTION =
-  "Pick 1–20 random countries from all 195 UN nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup.";
+  "Pick 1–20 random countries instantly from 195 nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator — world flags" });
 
@@ -72,11 +74,11 @@ export default function RandomCountryGeneratorPage() {
       path={PATH}
       name="Random Country Generator"
       heading={["Random Country", "Generator"]}
-      intro="Pick a random country from all 195 in one click — with its flag, capital, continent and population band. Filter by region or size, draw up to 20 at once. Free, no sign-up."
+      intro="Pick 1 to 20 random countries instantly from all 195 nations with flags, capitals & continents — filter by region or size, no repeats. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-11-30"
+      updated="2026-12-12"
       faq={FAQ}
-      inShort="Press Generate to get a random real country with its flag, capital and continent. Choose a continent or a population band to narrow the draw, ask for 1, 5, 10 or 20 at once, and copy the list or share a link. The pool covers all 193 UN member states plus Vatican City and Palestine."
+      inShort="Click Generate to pick 1, 5, 10, or 20 random real countries instantly from all 195 UN nations, complete with flag, capital, and continent. Filter by continent or population band with no repeats, then copy the list or share a link — free and no signup."
       related={[
         { href: "/random-city-generator", label: "Random city generator" },
         { href: "/random-state-generator", label: "Random state generator" },

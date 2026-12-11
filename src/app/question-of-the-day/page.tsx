@@ -30,11 +30,13 @@ export const revalidate = 3600;
 // Old desc (rollback, 2026-12-05, 142 chars): `Copy today's free QOTD for your class, team or group chat. Explore 120 question ideas in 5 categories and browse the daily archive. No signup.`
 // (2026-12-08, 57-58 chars): `Question of the Day (${day}) — Free QOTD & 120 Ideas`
 // Old desc (rollback, 2026-12-08, 151 chars): `Get today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & group chats. Instant copy & daily archive. No signup.`
+// (2026-12-12, 57-58 chars): `Question of the Day (${day}): Daily Pick + 120 Ideas`
+// Old desc (rollback, 2026-12-12, 146 chars): `Copy today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & chats. Instant copy & daily archive. No signup.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day (${day}): Daily Pick + 120 Ideas` },
-    description: `Copy today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & chats. Instant copy & daily archive. No signup.`,
+    title: { absolute: `Question of the Day: Free QOTD + 120 Ideas (${day})` },
+    description: `Get today's free Question of the Day (QOTD) in 1 click—or spin 120 curated ideas for class, work, kids & chats. Updated daily, free, no signup.`,
     keywords: [
       "question of the day",
       "question of the day ideas",
@@ -109,7 +111,7 @@ export default function QuestionOfTheDayPage() {
             Question <span className="gradient-text">of the Day</span>
           </h1>
           <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-            Today’s question is ready below. Copy it for your group chat, or choose another from 120 question ideas. Free, with no signup.
+            Today’s free QOTD is ready below — copy it in one click for class, Slack, or group chat, or spin 120 curated question ideas with no signup.
           </p>
         </section>
 
@@ -121,7 +123,7 @@ export default function QuestionOfTheDayPage() {
         </p>
         <div className="pt-6">
           <DirectAnswer question="What is today's question of the day?">
-            {`Today's question of the day is shown at the top of this page. Everyone using the same category on the same local date sees the same question, and it changes at midnight in your time zone. Choose from ${QOTD_CATEGORIES.length} categories (classroom, work, kids, deep, funny) or draw from all ${QOTD_QUESTIONS.length} question ideas. Free, no signup.`}
+            {`Today's free question of the day (QOTD) is ready at the top of this page and refreshes automatically at midnight in your time zone. Filter ${QOTD_QUESTIONS.length} curated ideas across ${QOTD_CATEGORIES.length} categories (classroom, work, kids, deep, funny) and copy in one click with no signup.`}
           </DirectAnswer>
         </div>
         <TryNext path="/question-of-the-day" />
@@ -220,7 +222,7 @@ export default function QuestionOfTheDayPage() {
 
         <FactSheet
           heading="Question of the Day at a glance"
-          updated="2026-10-18"
+          updated="2026-12-12"
           rows={[
             ["What it is", `A free daily question for classrooms, teams and families: ${QOTD_QUESTIONS.length} editor-written questions, one shown per day, plus a quick vote.`],
             ["Categories", QOTD_CATEGORIES.map((c) => `${c.label} (${QOTD_QUESTIONS.filter((q) => q.c === c.id).length})`).join(", ")],
