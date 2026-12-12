@@ -73,6 +73,7 @@ export default function RandomLetterGeneratorPage() {
       faq={FAQ}
       inShort="Tap Generate or press Space to draw one random letter from A to Z. Quick buttons give a random vowel, a random consonant, a Scattergories-friendly letter without hard letters, or a shuffled alphabet. No letter repeats until the whole set is used, the last draws stay in a history, and the result link can be shared. Free, no signup."
       related={[
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/spin-the-wheel", label: "Spin the wheel" },
         { href: "/random-word-generator", label: "Random word generator" },
         { href: "/random-number-generator", label: "Random number generator" },
@@ -139,9 +140,11 @@ export default function RandomLetterGeneratorPage() {
             </tbody>
           </table>
           <p>
-            Need a category to go with your letter? <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>Spin the wheel</Link> for a topic, or get a
-            word with the <Link prefetch={false} href="/random-word-generator" className={linkClass}>random word generator</Link>. For digits instead of letters, use the{" "}
-            <Link prefetch={false} href="/random-number-generator" className={linkClass}>random number generator</Link>.
+            Need a full 12-category card, 20-sided die and timer for game night? Open the{" "}
+            <Link prefetch={false} href="/scattergories-list-generator" className={linkClass}>Scattergories list generator</Link>. You can also{" "}
+            <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>spin the wheel</Link> for a topic, get a
+            word with the <Link prefetch={false} href="/random-word-generator" className={linkClass}>random word generator</Link>, or use the{" "}
+            <Link prefetch={false} href="/random-number-generator" className={linkClass}>random number generator</Link> for digits.
           </p>
         </>
       }

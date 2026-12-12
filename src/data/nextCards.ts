@@ -66,14 +66,14 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
   {
     scene: "party",
     members: [
-      "/truth-or-dare", "/never-have-i-ever", "/most-likely-to", "/friends-wrapped", "/would-you-rather", "/this-or-that", "/charades", "/pictionary-word-generator",
+      "/truth-or-dare", "/never-have-i-ever", "/most-likely-to", "/friends-wrapped", "/would-you-rather", "/this-or-that", "/charades", "/scattergories-list-generator", "/pictionary-word-generator",
       "/pictionary-words", "/pictionary-phrase-generator", "/two-truths-and-a-lie", "/hot-seat-questions", "/paranoia-questions", "/put-a-finger-down",
       "/yo-mama-randomizer", "/magic-8-ball", "/topics/truth-or-dare-questions", "/topics/never-have-i-ever-questions", "/topics/most-likely-to-questions",
       "/topics/would-you-rather-questions", "/topics/this-or-that-questions",
     ],
     picks: [
       t("/truth-or-dare"), t("/never-have-i-ever"), t("/most-likely-to"), t("/would-you-rather"), t("/this-or-that"), t("/charades"),
-      t("/two-truths-and-a-lie"), t("/pictionary-word-generator"), t("/hot-seat-questions"), t("/paranoia-questions"), t("/put-a-finger-down"),
+      t("/two-truths-and-a-lie"), t("/scattergories-list-generator"), t("/pictionary-word-generator"), t("/hot-seat-questions"), t("/paranoia-questions"), t("/put-a-finger-down"),
     ],
   },
 ];
@@ -113,6 +113,7 @@ export const NEXT_STEPS: Record<string, NextStep> = {
   "/roblox-font-generator": { next: t("/adopt-me-font-generator", "Try Adopt Me bubble PNG fonts next", "🐾"), collection: t("/aesthetic-bio-maker", "Build an aesthetic bio", "✨") },
   "/secret-santa-generator": { next: t("/charades/christmas", "Play Christmas charades next", "🎅"), collection: t("/question-of-the-day/christmas", "Christmas question of the day", "🎄") },
   "/pictionary-word-generator": { next: t("/charades", "Act it out: Charades", "🎭"), collection: t("/pictionary-words", "240 Pictionary words to print", "🖍️") },
+  "/scattergories-list-generator": { next: t("/charades", "Play Charades next", "🎭"), collection: t("/random-category-generator", "All 150+ random categories", "🔤") },
   "/this-or-that": { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/topics/this-or-that-questions", "Full This or That question list", "📋") },
   "/would-you-rather": { next: t("/this-or-that", "Play This or That next", "⚖️"), collection: t("/topics/would-you-rather-questions", "Full Would You Rather list", "📋") },
   "/truth-or-dare": { next: t("/never-have-i-ever", "Play Never Have I Ever next", "🙊"), collection: t("/topics/truth-or-dare-questions", "Full Truth or Dare list", "📋") },

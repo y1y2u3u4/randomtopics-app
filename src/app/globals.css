@@ -648,4 +648,63 @@ main:has([data-next-generator]) [data-play-next] { display: none; }
     font-size: 8.5pt;
     color: #6b7280;
   }
+
+  /* Scattergories 3-round printable sheet */
+  [data-scattergories-print-sheet] {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 0;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-header {
+    border-bottom: 1.5pt solid #111827;
+    padding-bottom: 6pt;
+    margin-bottom: 10pt;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-header h1 {
+    font-size: 16pt;
+    font-weight: 800;
+    margin: 0 0 3pt;
+    color: #111827;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-header p {
+    font-size: 9.5pt;
+    margin: 0;
+    color: #374151;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-table th,
+  [data-scattergories-print-sheet] .sg-print-table td {
+    border: 0.75pt solid #9ca3af;
+    padding: 6pt 7pt;
+    text-align: left;
+    color: #111827;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-table th {
+    background: #f3f4f6 !important;
+    font-weight: 700;
+    font-size: 9pt;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-num {
+    text-align: center !important;
+    font-weight: 700;
+  }
+
+  [data-scattergories-print-sheet] .sg-print-total-label {
+    font-weight: 700;
+    text-align: right !important;
+    background: #f9fafb !important;
+  }
 }

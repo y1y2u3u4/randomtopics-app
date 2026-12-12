@@ -27,6 +27,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-team-generator", label: "Random Team Generator", emoji: "👥", blurb: "Split names into fair teams", groups: ["classroom", "party"] },
   { href: "/random-word-generator", label: "Random Word Generator", emoji: "🔠", blurb: "Words for games and writing", groups: ["classroom", "creative"] },
   { href: "/random-letter-generator", label: "Random Letter Generator", emoji: "🔤", blurb: "A–Z for Scattergories", groups: ["classroom", "party"] },
+  { href: "/scattergories-list-generator", label: "Scattergories List Generator", emoji: "🎲", blurb: "Category cards, 20-sided die & timer", groups: ["party", "classroom"] },
   { href: "/pictionary-words", label: "Pictionary Words", emoji: "🖍️", blurb: "240 words to print or copy", groups: ["party", "classroom"] },
   { href: "/pictionary-phrase-generator", label: "Pictionary Phrases", emoji: "🖌️", blurb: "2–4 word phrases and idioms", groups: ["party"] },
   { href: "/21-questions", label: "21 Questions", emoji: "🔍", blurb: "Friends, couples, kids + guessing", groups: ["party", "classroom"] },
