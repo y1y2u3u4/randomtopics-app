@@ -87,7 +87,7 @@ export default function RandomCategoryGeneratorPage() {
       </section>
       <section className="mt-8">
         <h2 className="font-bold">More party and word games</h2>
-        <p className="mt-3 text-[var(--text-muted)]">Browse conversation <Link prefetch={false} href="/categories" className="text-[var(--neon-cyan)] underline">topic categories</Link>, act it out with the <Link prefetch={false} href="/charades" className="text-[var(--neon-cyan)] underline">charades generator</Link>, or try <Link prefetch={false} href="/would-you-rather" className="text-[var(--neon-cyan)] underline">Would You Rather</Link> and <Link prefetch={false} href="/random-idea-generator" className="text-[var(--neon-cyan)] underline">random ideas</Link> for a bored afternoon.</p>
+        <p className="mt-3 text-[var(--text-muted)]">Want a full game card with a 20-sided letter die, countdown timer and printable 3-round sheets? Try the <Link prefetch={false} href="/scattergories-list-generator" className="text-[var(--neon-cyan)] underline">Scattergories list generator</Link>. You can also browse conversation <Link prefetch={false} href="/categories" className="text-[var(--neon-cyan)] underline">topic categories</Link>, act it out with the <Link prefetch={false} href="/charades" className="text-[var(--neon-cyan)] underline">charades generator</Link>, or try <Link prefetch={false} href="/would-you-rather" className="text-[var(--neon-cyan)] underline">Would You Rather</Link> and <Link prefetch={false} href="/random-idea-generator" className="text-[var(--neon-cyan)] underline">random ideas</Link> for a bored afternoon.</p>
       </section>
     </div>
     <FaqSchema items={faqs} />

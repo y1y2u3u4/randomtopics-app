@@ -22,6 +22,7 @@ const expected = [
   "/random-superpower-generator",
   "/random-theme-generator",
   "/random-word-generator",
+  "/scattergories-list-generator",
   "/speech",
   "/spin-the-wheel",
   "/this-or-that",

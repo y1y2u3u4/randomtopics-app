@@ -560,6 +560,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Shared 10×10 pool board, random numbers, quarter winners" },
   },
   {
+    href: "/scattergories-list-generator",
+    emoji: "🎲",
+    label: { en: "Scattergories List Generator" },
+    detail: { en: "Themed category lists, 20-sided letter die, timer & print sheets" },
+  },
+  {
     href: "/secret-santa-generator",
     emoji: "🎅",
     label: { en: "Secret Santa Generator" },

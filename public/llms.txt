@@ -34,6 +34,7 @@
 - [Random Question Generator](https://randomtopics.app/question-generator): 500+ questions in 16 categories, one or a batch per click.
 - [Icebreaker Questions](https://randomtopics.app/icebreaker): 91 icebreakers for meetings, classes and first days.
 - [Charades](https://randomtopics.app/charades): 528 charades words with a round timer and printable cards.
+- [Scattergories List Generator](https://randomtopics.app/scattergories-list-generator): 264 curated categories in 7 themed decks (Classic Party, Christmas & New Year, Family & Kids, Pop Culture & Movies, Food & Travel, Game Night Adults, Work & Icebreaker), a no-repeat 20-sided letter die (skipping Q, U, V, X, Y, Z, with All-26 toggle), adjustable 1–3 minute buzzer timer, optional in-browser answer sheet, 3-round printable sheets and shareable round links.
 
 ## Pages added 2026-10-18
 

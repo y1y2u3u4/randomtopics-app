@@ -52,5 +52,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-word-generator": [RANDOM_LETTER, CHARADES, WRITING],
   "/yes-or-no-wheel": [MAGIC_8_BALL, DECISION_MAKER, THIS_OR_THAT],
   "/bingo-card-generator": [TRIVIA, CHARADES, WHEEL_OF_NAMES],
+  "/scattergories-list-generator": [CHARADES, TRIVIA, RANDOM_LETTER],
   "/random-color-generator": [RANDOM_DRAWING, RANDOM_THEME, RANDOM_WORD],
 };
