@@ -38,6 +38,7 @@ const expected = [
   "/scattergories-list-generator",
   "/speech",
   "/spin-the-wheel",
+  "/team-name-generator",
   "/this-or-that",
   "/town-name-generator",
   "/village-name-generator",

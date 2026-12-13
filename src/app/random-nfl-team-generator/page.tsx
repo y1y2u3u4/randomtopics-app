@@ -99,6 +99,7 @@ export default function RandomNflTeamGeneratorPage() {
         { href: "/super-bowl-squares", label: "Super Bowl squares" },
         { href: "/bracket-maker", label: "Tournament bracket maker" },
         { href: "/random-team-generator", label: "Random team generator" },
+        { href: "/team-name-generator", label: "Team name generator" },
         { href: "/wheel-of-names", label: "Wheel of Names" },
         { href: "/", label: "Random Topic Generator" },
       ]}

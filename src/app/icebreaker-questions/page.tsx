@@ -142,6 +142,7 @@ export default function IcebreakerQuestionsPage() {
         { href: "/truth-or-dare", label: "Truth or Dare" },
         { href: "/question-of-the-day-for-work", label: "Question of the day for work" },
         { href: "/this-or-that/work", label: "This or That for work" },
+        { href: "/team-name-generator", label: "Team Name Generator" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={
