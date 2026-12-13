@@ -112,6 +112,8 @@ export default function CompoundInterestCalculatorPage() {
         </>
       }
       related={[
+        { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
+        { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
@@ -210,6 +212,20 @@ export default function CompoundInterestCalculatorPage() {
             extra-payment interest savings, and full schedules on our{" "}
             <Link prefetch={false} href="/loan-calculator" className={linkClass}>
               Loan &amp; Amortization Calculator
+            </Link>
+            , budget full monthly US home payments with property tax, insurance,
+            HOA, and auto PMI on the{" "}
+            <Link
+              prefetch={false}
+              href="/mortgage-calculator"
+              className={linkClass}
+            >
+              US Mortgage (PITI) Calculator
+            </Link>
+            , convert hourly pay or annual salaries across all 7 pay cycles on
+            our{" "}
+            <Link prefetch={false} href="/salary-calculator" className={linkClass}>
+              Salary Calculator
             </Link>
             , solve discounts, markups, and percent changes on the{" "}
             <Link

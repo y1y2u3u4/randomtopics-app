@@ -111,6 +111,8 @@ export default function LoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
+        { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
         {
           href: "/compound-interest-calculator",
           label: "Compound Interest Calculator",
@@ -215,6 +217,20 @@ export default function LoanCalculatorPage() {
               className={linkClass}
             >
               Compound Interest Calculator
+            </Link>
+            , estimate full US homeownership costs including property taxes,
+            homeowners insurance, HOA, and PMI on our{" "}
+            <Link
+              prefetch={false}
+              href="/mortgage-calculator"
+              className={linkClass}
+            >
+              US Mortgage (PITI) Calculator
+            </Link>
+            , convert hourly wages or annual salaries across all 7 pay periods
+            on the{" "}
+            <Link prefetch={false} href="/salary-calculator" className={linkClass}>
+              Salary Calculator
             </Link>
             , calculate percentage changes, discounts, and sales tax with the{" "}
             <Link

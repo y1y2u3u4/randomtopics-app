@@ -298,6 +298,15 @@ export default function PercentageCalculatorPage() {
             <Link prefetch={false} href="/loan-calculator" className={linkClass}>
               Loan Calculator
             </Link>
+            , calculate full US monthly PITI home payments and PMI on our{" "}
+            <Link prefetch={false} href="/mortgage-calculator" className={linkClass}>
+              Mortgage Calculator
+            </Link>
+            , convert hourly wages and annual salaries across 7 pay periods on
+            the{" "}
+            <Link prefetch={false} href="/salary-calculator" className={linkClass}>
+              Salary Calculator
+            </Link>
             , arrange classroom or event tables with the{" "}
             <Link
               prefetch={false}
