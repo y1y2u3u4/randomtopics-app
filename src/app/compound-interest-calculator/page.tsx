@@ -112,6 +112,8 @@ export default function CompoundInterestCalculatorPage() {
         </>
       }
       related={[
+        { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
+        { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
         { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
@@ -267,6 +269,14 @@ export default function CompoundInterestCalculatorPage() {
             , solve and simplify fractions step by step on the{" "}
             <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
               Fraction Calculator
+            </Link>
+            , compare 3-scenario index fund DCA returns on our{" "}
+            <Link prefetch={false} href="/investment-calculator" className={linkClass}>
+              Investment Calculator
+            </Link>
+            , estimate net take-home pay per paycheck after federal tax, FICA, and 401(k) deductions on the{" "}
+            <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
+              US Paycheck Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

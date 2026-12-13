@@ -110,6 +110,8 @@ export default function SalaryCalculatorPage() {
         </>
       }
       related={[
+        { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
+        { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
@@ -285,6 +287,14 @@ export default function SalaryCalculatorPage() {
             , see how fast extra payments clear card balances on the{" "}
             <Link prefetch={false} href="/credit-card-payoff-calculator" className={linkClass}>
               Credit Card Payoff Calculator
+            </Link>
+            , estimate net take-home pay after federal brackets, FICA, and 401(k) deductions on our{" "}
+            <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
+              US Paycheck Calculator
+            </Link>
+            , model index fund DCA compounding across 3 return scenarios on the{" "}
+            <Link prefetch={false} href="/investment-calculator" className={linkClass}>
+              Investment Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

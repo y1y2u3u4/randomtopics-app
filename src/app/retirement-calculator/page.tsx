@@ -117,6 +117,8 @@ export default function RetirementCalculatorPage() {
         </>
       }
       related={[
+        { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
+        { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
@@ -250,6 +252,14 @@ export default function RetirementCalculatorPage() {
             , allocate your monthly take-home pay on the{" "}
             <Link prefetch={false} href="/budget-calculator" className={linkClass}>
               50/30/20 Budget Calculator
+            </Link>
+            , compare 3-scenario index fund returns on our{" "}
+            <Link prefetch={false} href="/investment-calculator" className={linkClass}>
+              Investment Calculator
+            </Link>
+            , estimate net take-home pay after federal tax and 401(k) deductions on the{" "}
+            <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
+              US Paycheck Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

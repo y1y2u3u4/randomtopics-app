@@ -113,6 +113,8 @@ export default function SavingsCalculatorPage() {
         </>
       }
       related={[
+        { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
+        { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
@@ -266,6 +268,14 @@ export default function SavingsCalculatorPage() {
             , organize your monthly income into Needs, Wants, and Savings on the{" "}
             <Link prefetch={false} href="/budget-calculator" className={linkClass}>
               50/30/20 Budget Calculator
+            </Link>
+            , project index fund growth across 3 return scenarios on our{" "}
+            <Link prefetch={false} href="/investment-calculator" className={linkClass}>
+              Investment Calculator
+            </Link>
+            , estimate net take-home pay after taxes and 401(k) deductions on the{" "}
+            <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
+              US Paycheck Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

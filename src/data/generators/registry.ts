@@ -1221,6 +1221,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "50/30/20 Budget Calculator" },
     detail: { en: "Monthly, biweekly & annual take-home budget split, 70/20/10 & actuals tracker" },
   },
+  {
+    href: "/investment-calculator",
+    emoji: "📈",
+    label: { en: "Investment Calculator" },
+    detail: { en: "Index fund DCA compounding, 3 return scenarios (-2%/Base/+2%), SVG chart & CSV" },
+  },
+  {
+    href: "/paycheck-calculator",
+    emoji: "💵",
+    label: { en: "US Paycheck Calculator" },
+    detail: { en: "Take-home net pay estimator with 2025/2026 federal brackets, FICA, 401(k) & state tax" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
