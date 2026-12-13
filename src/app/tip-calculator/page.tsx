@@ -269,6 +269,14 @@ export default function TipCalculatorPage() {
             <Link prefetch={false} href="/loan-calculator" className={linkClass}>
               Loan Calculator
             </Link>
+            , estimate monthly US home PITI payments and PMI on the{" "}
+            <Link prefetch={false} href="/mortgage-calculator" className={linkClass}>
+              Mortgage Calculator
+            </Link>
+            , convert hourly pay to annual salary across 7 periods on our{" "}
+            <Link prefetch={false} href="/salary-calculator" className={linkClass}>
+              Salary Calculator
+            </Link>
             , settle who pays for dessert with a{" "}
             <Link prefetch={false} href="/coin-flip" className={linkClass}>
               3D Coin Flip

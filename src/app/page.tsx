@@ -152,6 +152,8 @@ export default function Home() {
                 { emoji: "🔢", label: "Character Counter", detail: "Live words, chars & 6 social/SEO platform limits", href: "/character-counter" },
                 { emoji: "📈", label: "Compound Interest Calculator", detail: "Monthly growth, Rule of 72, SVG chart & CSV", href: "/compound-interest-calculator" },
                 { emoji: "🏦", label: "Loan Calculator", detail: "Monthly payment, extra payoff & amortization CSV", href: "/loan-calculator" },
+                { emoji: "🏠", label: "Mortgage Calculator", detail: "US PITI monthly payment, auto PMI & CSV", href: "/mortgage-calculator" },
+                { emoji: "💼", label: "Salary Calculator", detail: "Hourly ↔ annual (2,080 hrs), PTO & 1.5× OT", href: "/salary-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },

@@ -1125,6 +1125,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Loan Calculator" },
     detail: { en: "Monthly payment, extra-payment interest savings, Yearly/Monthly amortization & CSV" },
   },
+  {
+    href: "/mortgage-calculator",
+    emoji: "🏠",
+    label: { en: "Mortgage Calculator" },
+    detail: { en: "US PITI monthly payment, auto PMI under 20% down, SVG breakdown & amortization CSV" },
+  },
+  {
+    href: "/salary-calculator",
+    emoji: "💼",
+    label: { en: "Salary Calculator" },
+    detail: { en: "7-period hourly ↔ annual converter (2,080 hrs), PTO adjusted & 1.5× overtime" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
