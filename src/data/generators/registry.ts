@@ -1059,6 +1059,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Online Stopwatch" },
     detail: { en: "Millisecond .00/.000 stopwatch with split laps, fastest/slowest stats & CSV" },
   },
+  {
+    href: "/percentage-calculator",
+    emoji: "📊",
+    label: { en: "Percentage Calculator" },
+    detail: { en: "5-in-1 % of number, % change, discount/tax/tip & reverse % with formula steps" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

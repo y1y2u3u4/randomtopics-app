@@ -120,6 +120,7 @@ export default function StopwatchPage() {
       }
       related={[
         { href: "/countdown-timer", label: "Online Countdown Timer" },
+        { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/classroom-timer", label: "Classroom Timer (Routines)" },
         { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/dice-roller", label: "Dice Roller" },
@@ -260,6 +261,10 @@ export default function StopwatchPage() {
             , practice timed talks on{" "}
             <Link prefetch={false} href="/speech" className={linkClass}>
               Speech Practice
+            </Link>
+            , compute lap improvement % on our{" "}
+            <Link prefetch={false} href="/percentage-calculator" className={linkClass}>
+              Percentage Calculator
             </Link>
             , or explore every free utility on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

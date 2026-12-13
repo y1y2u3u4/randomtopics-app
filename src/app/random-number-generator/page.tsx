@@ -92,6 +92,7 @@ export default function RandomNumberGeneratorPage() {
       inShort="Enter a minimum and maximum, choose how many numbers you want and press Generate. With No repeats on, each number appears once; turn it off for dice-style rolls. Presets cover 1–10, 1–100, 0–9, a coin flip and a million-number range, and results can be sorted, copied and shared as a link."
       related={[
         { href: "/number-randomizer", label: "Number randomizer" },
+        { href: "/percentage-calculator", label: "Percentage calculator" },
         { href: "/spin-the-wheel", label: "Spin the wheel" },
         { href: "/dice-roller", label: "Dice roller" },
         { href: "/flip-a-coin", label: "Flip a coin" },
@@ -170,6 +171,7 @@ export default function RandomNumberGeneratorPage() {
           </p>
           <p>
             Looking for the original page with the same engine? It lives at <Link prefetch={false} href="/number-randomizer" className={linkClass}>number randomizer</Link>.
+            Need quick discount, tax, or percentage change math alongside random numbers? Try our <Link prefetch={false} href="/percentage-calculator" className={linkClass}>percentage calculator</Link>.
             To choose between people instead of numbers, use the <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link> or{" "}
             <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>spin the wheel</Link>.
           </p>

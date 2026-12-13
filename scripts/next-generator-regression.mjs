@@ -26,6 +26,7 @@ const expected = [
   "/instagram-font-generator",
   "/last-name-generator",
   "/my-9-manga",
+  "/percentage-calculator",
   "/question-of-the-day",
   "/random-aesthetic-generator",
   "/random-bible-verse-generator",

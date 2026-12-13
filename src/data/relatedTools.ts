@@ -43,6 +43,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/coin-flip", label: "3D Coin Flip", emoji: "🪙", blurb: "Fair 50/50 3D coin flipper with Best of 3/5/7, Multi-Flip 10–100 & custom decision labels", groups: ["party", "classroom"] },
   { href: "/countdown-timer", label: "Online Countdown Timer", emoji: "⏱️", blurb: "Zero-drift fullscreen countdown clock with 8 presets, 4 multi-timers, 4 alarms & event date mode", groups: ["classroom", "speaking", "party"] },
   { href: "/stopwatch", label: "Online Stopwatch", emoji: "⏲️", blurb: "Zero-drift millisecond stopwatch (.00/.000) with split laps, fastest/slowest stats & CSV export", groups: ["classroom", "speaking", "party"] },
+  { href: "/percentage-calculator", label: "Percentage Calculator", emoji: "📊", blurb: "5-in-1 live percentage calculator: X% of Y, % change, discount/tax/tip & reverse % with formula steps", groups: ["classroom", "text"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },
