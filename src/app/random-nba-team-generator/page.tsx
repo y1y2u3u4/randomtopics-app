@@ -94,6 +94,7 @@ export default function RandomNbaTeamGeneratorPage() {
         </>
       }
       related={[
+        { href: "/random-nfl-team-generator", label: "Random NFL team generator" },
         { href: "/random-mlb-team-generator", label: "Random MLB team generator" },
         { href: "/random-nba-player-generator", label: "Random NBA player generator" },
         { href: "/random-team-generator", label: "Random team generator" },
