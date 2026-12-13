@@ -221,6 +221,14 @@ export default function CaseConverterPage() {
             <Link prefetch={false} href="/tip-calculator" className={linkClass}>
               Tip Calculator
             </Link>
+            , check live character counts and 6 social/SEO platform limits with the{" "}
+            <Link prefetch={false} href="/character-counter" className={linkClass}>
+              Character Counter
+            </Link>
+            , compute US Imperial or Metric BMI on our{" "}
+            <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
+              BMI Calculator
+            </Link>
             , run discount and percent-change math on the{" "}
             <Link
               prefetch={false}

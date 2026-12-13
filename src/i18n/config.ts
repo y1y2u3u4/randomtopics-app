@@ -220,6 +220,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/age-calculator",
   "/tip-calculator",
   "/case-converter",
+  "/bmi-calculator",
+  "/character-counter",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",

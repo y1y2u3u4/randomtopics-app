@@ -1101,6 +1101,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Case Converter" },
     detail: { en: "8 instant text & code cases: Sentence, AP Title, UPPER, lower, camel, snake & kebab" },
   },
+  {
+    href: "/bmi-calculator",
+    emoji: "⚖️",
+    label: { en: "BMI Calculator" },
+    detail: { en: "US Imperial & Metric BMI, WHO category gauge, healthy weight range, BMI Prime & Ponderal" },
+  },
+  {
+    href: "/character-counter",
+    emoji: "🔢",
+    label: { en: "Character Counter" },
+    detail: { en: "Live character, word, sentence & reading time counts + 6 social & SEO limit bars" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

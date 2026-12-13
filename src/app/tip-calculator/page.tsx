@@ -253,6 +253,14 @@ export default function TipCalculatorPage() {
             <Link prefetch={false} href="/case-converter" className={linkClass}>
               Case Converter
             </Link>
+            , calculate adult Body Mass Index and healthy weight ranges on the{" "}
+            <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
+              BMI Calculator
+            </Link>
+            , check live character counts and social/SEO limits on our{" "}
+            <Link prefetch={false} href="/character-counter" className={linkClass}>
+              Character Counter
+            </Link>
             , settle who pays for dessert with a{" "}
             <Link prefetch={false} href="/coin-flip" className={linkClass}>
               3D Coin Flip
