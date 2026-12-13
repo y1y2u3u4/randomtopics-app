@@ -70,6 +70,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/fraction-calculator", label: "Fraction Calculator", emoji: "➗", blurb: "Fraction & mixed number calculator (+, −, ×, ÷) with GCD simplification, decimals, percentages & step-by-step solver", groups: ["classroom", "dates"] },
   { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator", emoji: "💳", blurb: "Credit card payoff time & target-month payment calculator with +$50/+$100 extra savings, SVG bar & CSV schedule", groups: ["classroom", "dates"] },
   { href: "/budget-calculator", label: "50/30/20 Budget Calculator", emoji: "📊", blurb: "Monthly, biweekly & annual 50/30/20 budget planner with 70/20/10, 60/20/20, custom sliders & actual expense tracker", groups: ["classroom", "dates"] },
+  { href: "/investment-calculator", label: "Investment Calculator", emoji: "📈", blurb: "US index fund & DCA compound return calculator with 3 scenarios (-2%/Base/+2%), ROI %, SVG chart & CSV", groups: ["classroom", "dates"] },
+  { href: "/paycheck-calculator", label: "US Paycheck Calculator", emoji: "💵", blurb: "US paycheck & net take-home pay estimator with 2025/2026 federal tax brackets, FICA, 401(k)/FSA & state tax", groups: ["classroom", "dates"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

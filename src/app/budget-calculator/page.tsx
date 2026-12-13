@@ -113,6 +113,8 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
+        { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
+        { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
@@ -235,6 +237,14 @@ export default function BudgetCalculatorPage() {
             , model fixed personal or home loan amortization on the{" "}
             <Link prefetch={false} href="/loan-calculator" className={linkClass}>
               Loan &amp; Amortization Calculator
+            </Link>
+            , estimate your real per-paycheck take-home pay after federal brackets and FICA on our{" "}
+            <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
+              US Paycheck Calculator
+            </Link>
+            , project long-term index fund growth across 3 return scenarios on the{" "}
+            <Link prefetch={false} href="/investment-calculator" className={linkClass}>
+              Investment Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
