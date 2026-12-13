@@ -566,6 +566,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Themed category lists, 20-sided letter die, timer & print sheets" },
   },
   {
+    href: "/family-feud-game-maker",
+    emoji: "🛎️",
+    label: { en: "Family Feud Game Maker" },
+    detail: { en: "Survey board, custom questions, 3 strikes & Team A/B scores" },
+  },
+  {
+    href: "/random-nba-team-generator",
+    emoji: "🏀",
+    label: { en: "Random NBA Team Generator" },
+    detail: { en: "All 30 NBA teams, East/West & division filters, 2K matchups" },
+  },
+  {
+    href: "/random-mlb-team-generator",
+    emoji: "⚾",
+    label: { en: "Random MLB Team Generator" },
+    detail: { en: "All 30 MLB clubs, AL/NL & division filters, The Show matchups" },
+  },
+  {
     href: "/secret-santa-generator",
     emoji: "🎅",
     label: { en: "Secret Santa Generator" },

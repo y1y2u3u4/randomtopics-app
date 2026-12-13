@@ -104,6 +104,8 @@ export default function RandomNbaPlayerGeneratorPage() {
       faq={FAQ}
       inShort={`This random basketball player generator draws from ${N} NBA players: ${ACTIVE} active in 2025-26 and ${N - ACTIVE} retired legends back to the 1940s. Filter by team, position or decade, lock any card, then reroll only the rest. A daily random starting five gives you a lineup to share.`}
       related={[
+        { href: "/random-nba-team-generator", label: "Random NBA team generator" },
+        { href: "/random-mlb-team-generator", label: "Random MLB team generator" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/random-name-picker", label: "Random name picker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
