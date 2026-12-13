@@ -112,6 +112,8 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
+        { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
         { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
@@ -255,6 +257,14 @@ export default function MortgageCalculatorPage() {
             , compute US forward and reverse sales tax on the{" "}
             <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
               Sales Tax Calculator
+            </Link>
+            , estimate monthly car payments with trade-in tax credits on our{" "}
+            <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
+              US Auto Loan Calculator
+            </Link>
+            , grow your down-payment fund with APY compounding on the{" "}
+            <Link prefetch={false} href="/savings-calculator" className={linkClass}>
+              High-Yield Savings Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

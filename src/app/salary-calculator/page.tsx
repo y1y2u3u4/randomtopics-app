@@ -110,6 +110,8 @@ export default function SalaryCalculatorPage() {
         </>
       }
       related={[
+        { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
+        { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
         { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -265,6 +267,14 @@ export default function SalaryCalculatorPage() {
             , calculate college 4.0 and cumulative GPA on the{" "}
             <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
               GPA Calculator
+            </Link>
+            , budget monthly car payments and trade-in tax savings on our{" "}
+            <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
+              US Auto Loan Calculator
+            </Link>
+            , project high-yield emergency fund growth on the{" "}
+            <Link prefetch={false} href="/savings-calculator" className={linkClass}>
+              High-Yield Savings Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

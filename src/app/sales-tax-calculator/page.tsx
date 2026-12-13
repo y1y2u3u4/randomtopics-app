@@ -113,6 +113,8 @@ export default function SalesTaxCalculatorPage() {
         </>
       }
       related={[
+        { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
+        { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
@@ -234,6 +236,14 @@ export default function SalesTaxCalculatorPage() {
             and{" "}
             <Link prefetch={false} href="/mortgage-calculator" className={linkClass}>
               US Mortgage Calculator
+            </Link>
+            , estimate car loan payments with trade-in sales tax credit on our{" "}
+            <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
+              US Auto Loan Calculator
+            </Link>
+            , project high-yield savings growth on the{" "}
+            <Link prefetch={false} href="/savings-calculator" className={linkClass}>
+              High-Yield Savings Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
