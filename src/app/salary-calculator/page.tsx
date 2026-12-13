@@ -110,6 +110,8 @@ export default function SalaryCalculatorPage() {
         </>
       }
       related={[
+        { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
+        { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
         {
@@ -245,6 +247,14 @@ export default function SalaryCalculatorPage() {
             , split group dinners on the{" "}
             <Link prefetch={false} href="/tip-calculator" className={linkClass}>
               Tip Calculator
+            </Link>
+            , calculate holiday sale prices and stackable coupons on our{" "}
+            <Link prefetch={false} href="/discount-calculator" className={linkClass}>
+              Discount Calculator
+            </Link>
+            , estimate US checkout tax or reverse pre-tax receipts on the{" "}
+            <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
+              Sales Tax Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

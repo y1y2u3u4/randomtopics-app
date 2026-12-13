@@ -121,6 +121,8 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
+        { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
         { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
@@ -279,6 +281,14 @@ export default function PercentageCalculatorPage() {
             , split a restaurant check with pre-tax tipping on the{" "}
             <Link prefetch={false} href="/tip-calculator" className={linkClass}>
               Tip Calculator
+            </Link>
+            , compute stackable sale coupons and holiday discounts on our{" "}
+            <Link prefetch={false} href="/discount-calculator" className={linkClass}>
+              Discount Calculator
+            </Link>
+            , add or reverse-calculate US state sales tax with the{" "}
+            <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
+              Sales Tax Calculator
             </Link>
             , convert headlines or code variables in the{" "}
             <Link prefetch={false} href="/case-converter" className={linkClass}>

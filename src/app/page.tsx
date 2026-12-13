@@ -156,6 +156,8 @@ export default function Home() {
                 { emoji: "💼", label: "Salary Calculator", detail: "Hourly ↔ annual (2,080 hrs), PTO & 1.5× OT", href: "/salary-calculator" },
                 { emoji: "🗓️", label: "Date Calculator", detail: "Days, business days & add/subtract dates", href: "/date-calculator" },
                 { emoji: "🔥", label: "Calorie & TDEE Calculator", detail: "Mifflin-St Jeor BMR, TDEE & daily macros", href: "/calorie-calculator" },
+                { emoji: "🏷️", label: "Discount Calculator", detail: "Sale price, stackable % off & sales tax", href: "/discount-calculator" },
+                { emoji: "🧾", label: "Sales Tax Calculator", detail: "US add sales tax & reverse pre-tax price", href: "/sales-tax-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },
