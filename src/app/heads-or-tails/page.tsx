@@ -65,6 +65,7 @@ export default function HeadsOrTailsPage() {
       faq={FAQ}
       inShort="Press Flip to get heads or tails from a fair 50/50 coin. Call your side first, play best of 3, 5 or 7, and see heads and tails percentages, streaks and the last 30 flips. Free, with nothing to download."
       related={[
+        { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/decision-maker", label: "Decision maker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },

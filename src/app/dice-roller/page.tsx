@@ -61,6 +61,7 @@ export default function DiceRollerPage() {
       faq={FAQ}
       inShort="Pick the number of dice (1 to 10), the sides (d4, d6, d8, d10, d12, d20 or d100) and an optional modifier, then press Roll. Each die is shown on its own with the total under it. Rolls come from a secure random source, so every face is equally likely."
       related={[
+        { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/flip-a-coin", label: "Flip a coin" },
         { href: "/random-number-generator", label: "Random number generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
@@ -89,7 +90,7 @@ export default function DiceRollerPage() {
           </ul>
           <p>
             Need a single number in a custom range, or a lottery-style draw? Use the <Link prefetch={false} href="/random-number-generator" className={linkClass}>random number generator</Link>.
-            For heads or tails, <Link prefetch={false} href="/flip-a-coin" className={linkClass}>flip a coin</Link>. Running a campaign? Name your characters with the{" "}
+            For heads or tails, try our <Link prefetch={false} href="/coin-flip" className={linkClass}>3D coin flip</Link> or <Link prefetch={false} href="/flip-a-coin" className={linkClass}>flip a coin</Link>. Running a campaign? Name your characters with the{" "}
             <Link prefetch={false} href="/fantasy-name-generator" className={linkClass}>fantasy name generator</Link>.
           </p>
         </>

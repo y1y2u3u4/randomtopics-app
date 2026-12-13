@@ -35,6 +35,8 @@ const USERNAME_GEN = card("/username-generator", "Username Generator", "🎮");
 const RANDOM_NUMBER = card("/random-number-generator", "Random Number Generator", "🔢");
 const RANDOM_NFL_TEAM = card("/random-nfl-team-generator", "Random NFL Team", "🏈");
 const MAGIC_8_BALL = card("/magic-8-ball", "Magic 8 Ball", "🎱");
+const DICE_ROLLER = card("/dice-roller", "Dice Roller", "🎲");
+const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
 const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
 const TRIVIA = card("/trivia-questions", "Trivia Questions", "❓");
 const WHEEL_OF_NAMES = card("/wheel-of-names", "Wheel of Names", "🎡");
@@ -106,5 +108,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-quote-generator": [RANDOM_BIBLE_VERSE, QOTD, ICEBREAKER_QUESTIONS],
   "/random-paragraph-generator": [RANDOM_QUOTE, RANDOM_SENTENCE, WRITING],
   "/random-password-generator": [RANDOM_STRING, USERNAME_GEN, RANDOM_NUMBER],
+  "/coin-flip": [DICE_ROLLER, DECISION_MAKER, YES_OR_NO_WHEEL],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

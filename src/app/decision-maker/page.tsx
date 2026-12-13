@@ -55,6 +55,7 @@ export default function DecisionMakerPage() {
       heroHideOnShort
       inShort="This decision maker picks for you in three ways: spin a wheel of your options, draw lots from a cup without repeats, or flip a yes-or-no coin for a single question. You can make some options twice or three times as likely, load a starter list, decide the daily question and share the answer as a card or link. It is free, needs no account and runs entirely in your browser."
       related={[
+        { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/heads-or-tails", label: "Heads or tails coin flip" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },

@@ -13,6 +13,7 @@ const expected = [
   "/bingo-card-generator",
   "/charades-generator",
   "/christmas-name-generator",
+  "/coin-flip",
   "/conversation",
   "/debate",
   "/decision-maker",

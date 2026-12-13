@@ -210,6 +210,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/random-quote-generator",
   "/random-paragraph-generator",
   "/random-password-generator",
+  "/coin-flip",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",
