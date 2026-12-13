@@ -49,6 +49,9 @@ const COMPOUND_INTEREST_CALC = card("/compound-interest-calculator", "Compound I
 const LOAN_CALC = card("/loan-calculator", "Loan Calculator", "🏦");
 const MORTGAGE_CALC = card("/mortgage-calculator", "Mortgage Calculator", "🏠");
 const SALARY_CALC = card("/salary-calculator", "Salary Calculator", "💼");
+const BMI_CALC = card("/bmi-calculator", "BMI Calculator", "⚖️");
+const DATE_CALC = card("/date-calculator", "Date Calculator", "🗓️");
+const CALORIE_CALC = card("/calorie-calculator", "Calorie & TDEE Calculator", "🔥");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -130,14 +133,16 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/imposter-game": [WAVELENGTH_GAME, CHARADES_GEN, FAMILY_FEUD],
   "/wavelength-game": [IMPOSTER_GAME, FAMILY_FEUD, ICEBREAKER_QUESTIONS],
   "/seating-chart-generator": [RANDOM_GROUP, WHEEL_OF_NAMES, COUNTDOWN_TIMER],
-  "/age-calculator": [PERCENTAGE_CALC, COUNTDOWN_TIMER, RANDOM_DATE],
+  "/age-calculator": [DATE_CALC, COUNTDOWN_TIMER, PERCENTAGE_CALC],
   "/tip-calculator": [PERCENTAGE_CALC, AGE_CALC, COIN_FLIP],
   "/case-converter": [RANDOM_PARAGRAPH, FREAKY_FONT, RANDOM_WORD],
-  "/bmi-calculator": [AGE_CALC, PERCENTAGE_CALC, TIP_CALC],
+  "/bmi-calculator": [CALORIE_CALC, AGE_CALC, TIP_CALC],
   "/character-counter": [CASE_CONVERTER, RANDOM_PARAGRAPH, FREAKY_FONT],
   "/compound-interest-calculator": [MORTGAGE_CALC, SALARY_CALC, LOAN_CALC],
   "/loan-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, SALARY_CALC],
   "/mortgage-calculator": [LOAN_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
   "/salary-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
+  "/date-calculator": [AGE_CALC, COUNTDOWN_TIMER, PERCENTAGE_CALC],
+  "/calorie-calculator": [BMI_CALC, AGE_CALC, PERCENTAGE_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };
