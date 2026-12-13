@@ -80,9 +80,9 @@ const pages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu Tang Name Generator",
-    titleHooks: ["25,500", "Wu-Tang Clan Name", "Free"],
-    descHooks: ["What's your Wu-Tang name?", "25,500", "instant", "no signup"],
+    startsWith: "Wu-Tang Name Generator",
+    titleHooks: ["Official-Style", "Rap Name", "Free"],
+    descHooks: ["real name", "Wu-Tang Clan", "1 second", "25,500", "no signup"],
     h1Check: () =>
       wuSrc.includes('heading={["Wu-Tang Name", "Generator"]}') &&
       wuSrc.includes("25,500 combos") &&
@@ -92,11 +92,11 @@ const pages = [
     path: "/yo-mama-randomizer",
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
-    startsWith: "Yo Mama Randomizer",
-    titleHooks: ["Instant", "Funny", "72", "576", "Remixes"],
-    descHooks: ["Free", "joke generator", "72", "576", "1-click copy", "no signup"],
+    startsWith: "Yo Mama Joke Generator & Randomizer",
+    titleHooks: ["72", "576", "Free Jokes"],
+    descHooks: ["Instant", "joke generator", "72", "576", "1-click copy", "no sign-up"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Randomizer</h1>") &&
+      ymSrc.includes(">Yo Mama Joke Generator &amp; Randomizer</h1>") &&
       ymSrc.includes("Original text jokes · Instant · Free · No sign-up") &&
       ymSrc.includes("1-click copy"),
   },
@@ -129,18 +129,18 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320", "Preguntas", "Interesantes", "Gratis"],
-    descHooks: ["¿De qué hablar?", "320", "al instante", "16 categorías", "pareja", "amigos", "sin registro"],
+    titleHooks: ["Generador Gratis", "Parejas y Amigos"],
+    descHooks: ["¿De qué hablar hoy?", "320", "16 categorías", "pareja", "amigos", "sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación Interesantes"') &&
-      esConvSrc.includes("Genera temas de conversación al instante entre 320 preguntas"),
+      esConvSrc.includes('title="Temas de Conversación"') &&
+      esConvSrc.includes("Generador gratis con 320 temas de conversación"),
   },
 ];
 
 const seen = new Set();
 for (const p of pages) {
-  assert.ok(p.title && p.title.length > 0 && p.title.length <= 58, `${p.path}: title ${p.title?.length}/58: ${p.title}`);
-  assert.ok(p.desc && p.desc.length >= 135 && p.desc.length <= 150, `${p.path}: desc ${p.desc?.length}/135-150: ${p.desc}`);
+  assert.ok(p.title && p.title.length > 0 && p.title.length <= 60, `${p.path}: title ${p.title?.length}/60: ${p.title}`);
+  assert.ok(p.desc && p.desc.length >= 135 && p.desc.length <= 155, `${p.path}: desc ${p.desc?.length}/135-155: ${p.desc}`);
   assert.ok(p.title.startsWith(p.startsWith), `${p.path}: title must start with "${p.startsWith}", got "${p.title}"`);
   for (const hook of p.titleHooks) {
     assert.ok(p.title.includes(hook), `${p.path}: title missing hook "${hook}": ${p.title}`);

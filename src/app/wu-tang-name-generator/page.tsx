@@ -14,9 +14,11 @@ const PATH = "/wu-tang-name-generator";
 // Old desc  (rollback, 2026-12-08, 149 chars): "Get your classic Wu-Tang Clan name in 1 second! Type your name for a funny kung-fu alias, origin legend & share card—or roll random. Free, no signup."
 // Old title (rollback, 2026-12-12, 56 chars): "Wu Tang Name Generator: Free Wu-Tang Clan Name (1-Click)"
 // Old desc  (rollback, 2026-12-12, 141 chars): "Enter your name for an instant Wu-Tang Clan style alias, kung-fu origin legend & shareable PNG card—or roll random Wu names. Free, no signup."
-const TITLE = "Wu Tang Name Generator: 25,500 Wu-Tang Clan Names (Free)";
+// Old title (rollback, 2026-12-14, 56 chars): "Wu Tang Name Generator: 25,500 Wu-Tang Clan Names (Free)"
+// Old desc  (rollback, 2026-12-14, 142 chars): "What's your Wu-Tang name? Type a name for an instant funny alias from 25,500 combos, kung-fu origin & PNG card—or roll random. Free, no signup."
+const TITLE = "Wu-Tang Name Generator: Official-Style Rap Name (Free)";
 const DESCRIPTION =
-  "What's your Wu-Tang name? Type a name for an instant funny alias from 25,500 combos, kung-fu origin & PNG card—or roll random. Free, no signup.";
+  "Enter your real name to get a classic Wu-Tang Clan rap name in 1 second! 25,500 instant kung-fu aliases, origin legend & share card. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Name Generator — a bold black and gold name card" });
 
@@ -82,9 +84,9 @@ export default function WuTangNameGeneratorPage() {
       path={PATH}
       name="Wu-Tang Name Generator"
       heading={["Wu-Tang Name", "Generator"]}
-      intro="Type your name for an instant Wu-Tang style alias from 25,500 combos — same name, same result — or roll random names and download a share card. Free, no signup."
+      intro="Enter your real name for an instant classic Wu-Tang rap name in 1 second (25,500 combos, same name = same alias) + shareable PNG card. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-12-12"
+      updated="2026-12-14"
       faq={FAQ}
       related={[
         { href: "/character-name-generator", label: "Character name generator" },
