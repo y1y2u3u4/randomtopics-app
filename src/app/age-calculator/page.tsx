@@ -110,6 +110,8 @@ export default function AgeCalculatorPage() {
       }
       related={[
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
+        { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
+        { href: "/case-converter", label: "Case Converter" },
         { href: "/countdown-timer", label: "Online Countdown Timer" },
         { href: "/stopwatch", label: "Online Stopwatch" },
         { href: "/seating-chart-generator", label: "Seating Chart Generator" },
@@ -210,6 +212,14 @@ export default function AgeCalculatorPage() {
             , measure race or workout splits on the{" "}
             <Link prefetch={false} href="/stopwatch" className={linkClass}>
               Online Stopwatch
+            </Link>
+            , split a birthday dinner check pre-tax with our{" "}
+            <Link prefetch={false} href="/tip-calculator" className={linkClass}>
+              Tip Calculator
+            </Link>
+            , format titles or code names with the{" "}
+            <Link prefetch={false} href="/case-converter" className={linkClass}>
+              Case Converter
             </Link>
             , organize birthday party or wedding tables with the{" "}
             <Link

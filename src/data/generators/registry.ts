@@ -1089,6 +1089,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Exact Age Calculator" },
     detail: { en: "Exact years, months & days, next birthday countdown, zodiac & 10,000-day milestones" },
   },
+  {
+    href: "/tip-calculator",
+    emoji: "💵",
+    label: { en: "Tip Calculator" },
+    detail: { en: "Pre-tax US tip calculator, 1–20 person bill split, round up & Venmo copy" },
+  },
+  {
+    href: "/case-converter",
+    emoji: "🔤",
+    label: { en: "Case Converter" },
+    detail: { en: "8 instant text & code cases: Sentence, AP Title, UPPER, lower, camel, snake & kebab" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
