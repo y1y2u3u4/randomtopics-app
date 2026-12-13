@@ -219,6 +219,14 @@ export default function BmiCalculatorPage() {
             <Link prefetch={false} href="/case-converter" className={linkClass}>
               Case Converter
             </Link>
+            , model investment growth with the{" "}
+            <Link prefetch={false} href="/compound-interest-calculator" className={linkClass}>
+              Compound Interest Calculator
+            </Link>
+            , estimate monthly loan payments and amortization schedules on our{" "}
+            <Link prefetch={false} href="/loan-calculator" className={linkClass}>
+              Loan Calculator
+            </Link>
             , time workouts with our{" "}
             <Link prefetch={false} href="/stopwatch" className={linkClass}>
               Online Stopwatch

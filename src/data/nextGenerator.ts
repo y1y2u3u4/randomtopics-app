@@ -45,6 +45,8 @@ const PERCENTAGE_CALC = card("/percentage-calculator", "Percentage Calculator", 
 const AGE_CALC = card("/age-calculator", "Exact Age Calculator", "🎂");
 const TIP_CALC = card("/tip-calculator", "Tip Calculator", "💵");
 const CASE_CONVERTER = card("/case-converter", "Case Converter", "🔤");
+const COMPOUND_INTEREST_CALC = card("/compound-interest-calculator", "Compound Interest Calculator", "📈");
+const LOAN_CALC = card("/loan-calculator", "Loan Calculator", "🏦");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -131,5 +133,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/case-converter": [RANDOM_PARAGRAPH, FREAKY_FONT, RANDOM_WORD],
   "/bmi-calculator": [AGE_CALC, PERCENTAGE_CALC, TIP_CALC],
   "/character-counter": [CASE_CONVERTER, RANDOM_PARAGRAPH, FREAKY_FONT],
+  "/compound-interest-calculator": [LOAN_CALC, PERCENTAGE_CALC, TIP_CALC],
+  "/loan-calculator": [COMPOUND_INTEREST_CALC, PERCENTAGE_CALC, AGE_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

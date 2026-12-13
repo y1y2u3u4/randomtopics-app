@@ -290,6 +290,14 @@ export default function PercentageCalculatorPage() {
             <Link prefetch={false} href="/character-counter" className={linkClass}>
               Character Counter
             </Link>
+            , project long-term investment growth on our{" "}
+            <Link prefetch={false} href="/compound-interest-calculator" className={linkClass}>
+              Compound Interest Calculator
+            </Link>
+            , estimate monthly loan payments and extra-payoff savings on the{" "}
+            <Link prefetch={false} href="/loan-calculator" className={linkClass}>
+              Loan Calculator
+            </Link>
             , arrange classroom or event tables with the{" "}
             <Link
               prefetch={false}
