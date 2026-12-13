@@ -90,6 +90,8 @@ export default function CityNameGeneratorPage() {
       hero={{ src: "/generators/hero/city-name-generator.webp", alt: "Hand-drawn fantasy map dotted with little towns and roads" }}
       inShort="Pick one or more styles and a size, then tap Generate. Every city name comes with its size, a matching population and a one-line hook, so you can drop it straight onto a map or into a story."
       related={[
+        { href: "/town-name-generator", label: "Town name generator" },
+        { href: "/village-name-generator", label: "Village name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },

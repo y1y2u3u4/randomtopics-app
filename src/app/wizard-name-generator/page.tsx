@@ -81,6 +81,7 @@ export default function WizardNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/witch-name-generator", label: "Witch name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },

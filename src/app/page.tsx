@@ -122,6 +122,9 @@ export default function Home() {
                 { emoji: "🏰", label: "Country Names", detail: "Fictional worldbuilding", href: "/country-name-generator" },
                 { emoji: "🏪", label: "Business Names", detail: "By industry + style", href: "/business-name-generator" },
                 { emoji: "🗺️", label: "Random US State", detail: "50 states + capitals", href: "/random-state-generator" },
+                { emoji: "🏘️", label: "Town Name Generator", detail: "Fantasy, cozy, medieval & coastal", href: "/town-name-generator" },
+                { emoji: "🏡", label: "Village Name Generator", detail: "Rustic, alpine & haunted hamlets", href: "/village-name-generator" },
+                { emoji: "🧙‍♀️", label: "Witch Name Generator", detail: "Gothic, herbal & celestial covens", href: "/witch-name-generator" },
               ] },
               { heading: "Party games", tools: [
                 { emoji: "🎭", label: "Charades Generator", detail: "600+ words + round timer", href: "/charades" },
@@ -140,6 +143,8 @@ export default function Home() {
                 { emoji: "📦", label: "Random Objects", detail: "Everyday physical things", href: "/random-object-generator" },
                 { emoji: "😄", label: "Yo Mama Randomizer", detail: "Clean text jokes + remixes", href: "/yo-mama-randomizer" },
                 { emoji: "🐾", label: "Adopt Me Font Generator", detail: "Preppy & bubble fonts + PNG", href: "/adopt-me-font-generator" },
+                { emoji: "𝓕", label: "Freaky Font Generator", detail: "24+ viral cursive & gothic fonts", href: "/freaky-font-generator" },
+                { emoji: "✨", label: "Instagram Font Generator", detail: "24+ copy-paste IG bio fonts", href: "/instagram-font-generator" },
                 { emoji: "💘", label: "Date Ideas Generator", detail: "Random date plans by budget", href: "/date-ideas-generator" },
               ] },
             ].map((group) => (

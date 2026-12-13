@@ -81,6 +81,8 @@ export default function RobloxFontGeneratorPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/freaky-font-generator", label: "Freaky font generator" },
+        { href: "/instagram-font-generator", label: "Instagram font generator" },
         { href: "/adopt-me-font-generator", label: "Adopt Me font generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/aesthetic-username-generator", label: "Aesthetic username generator" },
