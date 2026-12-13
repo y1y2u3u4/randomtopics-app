@@ -241,6 +241,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/pace-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/auto-loan-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/savings-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
+  entries.push({ path: "/retirement-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
+  entries.push({ path: "/fraction-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });

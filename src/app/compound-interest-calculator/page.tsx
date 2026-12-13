@@ -112,6 +112,8 @@ export default function CompoundInterestCalculatorPage() {
         </>
       }
       related={[
+        { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
+        { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
@@ -257,6 +259,14 @@ export default function CompoundInterestCalculatorPage() {
             , estimate US car payments with trade-in tax credits on the{" "}
             <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
               US Auto Loan Calculator
+            </Link>
+            , forecast inflation-adjusted 401(k) retirement savings and 4% rule monthly income on our{" "}
+            <Link prefetch={false} href="/retirement-calculator" className={linkClass}>
+              US Retirement Calculator
+            </Link>
+            , solve and simplify fractions step by step on the{" "}
+            <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
+              Fraction Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

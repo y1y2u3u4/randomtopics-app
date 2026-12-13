@@ -116,6 +116,8 @@ export default function AutoLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
+        { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
@@ -243,6 +245,14 @@ export default function AutoLoanCalculatorPage() {
             , verify US state base tax rates on the{" "}
             <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
               Sales Tax Calculator
+            </Link>
+            , project long-term 401(k) savings and 4% rule retirement income on our{" "}
+            <Link prefetch={false} href="/retirement-calculator" className={linkClass}>
+              US Retirement Calculator
+            </Link>
+            , calculate and simplify fractions step by step on the{" "}
+            <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
+              Fraction Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

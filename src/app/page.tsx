@@ -164,6 +164,8 @@ export default function Home() {
                 { emoji: "🏃", label: "Running Pace Calculator", detail: "min/mi, min/km, 5K–Marathon race splits", href: "/pace-calculator" },
                 { emoji: "🚗", label: "Auto Loan Calculator", detail: "Car payment, trade-in tax credit & 48/60/72m", href: "/auto-loan-calculator" },
                 { emoji: "💰", label: "Savings Calculator", detail: "High-yield APY growth, monthly deposits & CSV", href: "/savings-calculator" },
+                { emoji: "🏖️", label: "Retirement Calculator", detail: "401(k) nest egg, inflation & 4% rule income", href: "/retirement-calculator" },
+                { emoji: "➗", label: "Fraction Calculator", detail: "Mixed numbers, +, −, ×, ÷ & GCD step-by-step", href: "/fraction-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },
