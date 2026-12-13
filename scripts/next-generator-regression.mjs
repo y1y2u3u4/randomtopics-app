@@ -25,6 +25,7 @@ const expected = [
   "/last-name-generator",
   "/my-9-manga",
   "/question-of-the-day",
+  "/random-bible-verse-generator",
   "/random-color-generator",
   "/random-country-generator",
   "/random-date-generator",

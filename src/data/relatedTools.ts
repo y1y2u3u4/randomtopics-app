@@ -35,6 +35,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/charades-generator", label: "Charades Generator", emoji: "🎭", blurb: "270+ Christmas, movie & party words with timer", groups: ["party", "classroom"] },
   { href: "/icebreaker-questions", label: "Icebreaker Questions Generator", emoji: "🧊", blurb: "252+ work, Zoom, Christmas party & classroom prompts", groups: ["party", "classroom", "speaking"] },
   { href: "/team-name-generator", label: "Team Name Generator", emoji: "🏅", blurb: "252+ work, trivia, sports, gaming & holiday team names + keyword blender", groups: ["names", "party", "classroom"] },
+  { href: "/random-bible-verse-generator", label: "Random Bible Verse Generator", emoji: "📖", blurb: "196 public-domain KJV verses across 7 topics + daily Verse of the Day", groups: ["creative", "classroom"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

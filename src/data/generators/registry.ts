@@ -1011,6 +1011,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Team Name Generator" },
     detail: { en: "252+ work, trivia, sports, gaming & party names + keyword blender" },
   },
+  {
+    href: "/random-bible-verse-generator",
+    emoji: "📖",
+    label: { en: "Random Bible Verse Generator" },
+    detail: { en: "196 public-domain KJV verses across 7 topics + Verse of the Day" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
