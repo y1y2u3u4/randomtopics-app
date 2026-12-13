@@ -26,9 +26,11 @@ export const metadata: Metadata = withSocial({
   // Old title (2026-11-23, 71 chars, hard-coded 528 while the bank had 621): "Charades Generator: 528 Random Charades Words to Act Out + Timer (Free)"
   // Old title (rollback, 2026-12-03 G-17, 55 chars): `Charades Generator: ${CHARADES_WORDS.length} Words to Act Out + Timer (Free)`
   // Old desc  (rollback, 2026-12-03 G-17, 145 chars): `Get ${CHARADES_WORDS.length} actable charades words in one tap. Filter by difficulty and category with a built-in hide-the-word round timer. Free, no signup.`
-  title: { absolute: `Charades Generator — Free 1-Click Words (${CHARADES_WORDS.length} + Timer)` },
+  // Old title (rollback, 2026-12-10 Wave-5, 53 chars): `Charades Generator — Free 1-Click Words (${CHARADES_WORDS.length} + Timer)`
+  // Old desc  (rollback, 2026-12-10 Wave-5, 146 chars): `Play instantly with our free Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories with a built-in round timer. One click, no signup—try now!`
+  title: { absolute: `Charades Generator — Free Instant ${CHARADES_WORDS.length} Words & Timer` },
   description:
-    `Play instantly with our free Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories with a built-in round timer. One click, no signup—try now!`,
+    `Free instant Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (easy–hard), hide-word timer & team scores. Tap to play free, no signup.`,
   keywords: [
     "charades generator",
     "charades word generator",
