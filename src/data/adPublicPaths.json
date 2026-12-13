@@ -375,6 +375,7 @@
  "/random-number-generator",
  "/random-object-generator",
  "/random-paragraph-generator",
+ "/random-password-generator",
  "/random-person-generator",
  "/random-place-generator",
  "/random-pokemon-generator",

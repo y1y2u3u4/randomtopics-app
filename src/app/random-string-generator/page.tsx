@@ -41,6 +41,7 @@ export default function RandomStringGeneratorPage() {
       compactHeroOnMobile
       faq={FAQ}
       related={[
+        { href: "/random-password-generator", label: "Random password generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/random-word-generator", label: "Random word generator" },
         { href: "/random-number-generator", label: "Random number generator" },

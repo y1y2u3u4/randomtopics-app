@@ -156,6 +156,10 @@ export default function RandomParagraphGeneratorPage() {
           href: "/random-word-generator",
           label: "Random Word Generator",
         },
+        {
+          href: "/random-password-generator",
+          label: "Random Password Generator",
+        },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={

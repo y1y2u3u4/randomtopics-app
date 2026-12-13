@@ -136,6 +136,10 @@ export default function RandomQuoteGeneratorPage() {
           label: "Random Paragraph Generator",
         },
         {
+          href: "/random-password-generator",
+          label: "Random Password Generator",
+        },
+        {
           href: "/random-aesthetic-generator",
           label: "Random Aesthetic Generator",
         },
