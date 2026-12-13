@@ -112,6 +112,8 @@ export default function TipCalculatorPage() {
         </>
       }
       related={[
+        { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
+        { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/case-converter", label: "Case Converter" },
@@ -244,6 +246,14 @@ export default function TipCalculatorPage() {
               className={linkClass}
             >
               Percentage Calculator
+            </Link>
+            , stack holiday coupons and % off markdowns on the{" "}
+            <Link prefetch={false} href="/discount-calculator" className={linkClass}>
+              Discount Calculator
+            </Link>
+            , add or reverse-calculate US sales tax from receipts with our{" "}
+            <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
+              Sales Tax Calculator
             </Link>
             , compute exact years, months, days, and birthday milestones on the{" "}
             <Link prefetch={false} href="/age-calculator" className={linkClass}>

@@ -52,6 +52,8 @@ const SALARY_CALC = card("/salary-calculator", "Salary Calculator", "💼");
 const BMI_CALC = card("/bmi-calculator", "BMI Calculator", "⚖️");
 const DATE_CALC = card("/date-calculator", "Date Calculator", "🗓️");
 const CALORIE_CALC = card("/calorie-calculator", "Calorie & TDEE Calculator", "🔥");
+const DISCOUNT_CALC = card("/discount-calculator", "Discount Calculator", "🏷️");
+const SALES_TAX_CALC = card("/sales-tax-calculator", "Sales Tax Calculator", "🧾");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -144,5 +146,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/salary-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
   "/date-calculator": [AGE_CALC, COUNTDOWN_TIMER, PERCENTAGE_CALC],
   "/calorie-calculator": [BMI_CALC, AGE_CALC, PERCENTAGE_CALC],
+  "/discount-calculator": [SALES_TAX_CALC, PERCENTAGE_CALC, TIP_CALC],
+  "/sales-tax-calculator": [DISCOUNT_CALC, PERCENTAGE_CALC, TIP_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

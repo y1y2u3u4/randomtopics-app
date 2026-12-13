@@ -112,6 +112,8 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
+        { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
         {
           href: "/salary-calculator",
@@ -245,6 +247,14 @@ export default function MortgageCalculatorPage() {
               className={linkClass}
             >
               Percentage Calculator
+            </Link>
+            , calculate shopping markdowns and stackable coupons on our{" "}
+            <Link prefetch={false} href="/discount-calculator" className={linkClass}>
+              Discount Calculator
+            </Link>
+            , compute US forward and reverse sales tax on the{" "}
+            <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
+              Sales Tax Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

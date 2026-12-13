@@ -1149,6 +1149,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Calorie & TDEE Calculator" },
     detail: { en: "Mifflin-St Jeor BMR & TDEE, Imperial/Metric, 4 calorie goals & 3 macro gram splits" },
   },
+  {
+    href: "/discount-calculator",
+    emoji: "🏷️",
+    label: { en: "Discount Calculator" },
+    detail: { en: "Sale price, stackable extra % coupons (30% + 20% = 44% off), optional tax & 10%–50% chart" },
+  },
+  {
+    href: "/sales-tax-calculator",
+    emoji: "🧾",
+    label: { en: "Sales Tax Calculator" },
+    detail: { en: "US forward sales tax & reverse pre-tax price calculator with popular state base rates" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

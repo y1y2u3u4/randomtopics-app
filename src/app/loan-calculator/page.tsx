@@ -111,6 +111,8 @@ export default function LoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
+        { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
         { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
         {
@@ -243,6 +245,14 @@ export default function LoanCalculatorPage() {
             , split restaurant tabs pre-tax with our{" "}
             <Link prefetch={false} href="/tip-calculator" className={linkClass}>
               Tip Calculator
+            </Link>
+            , stack % off and extra clearance coupons on our{" "}
+            <Link prefetch={false} href="/discount-calculator" className={linkClass}>
+              Discount Calculator
+            </Link>
+            , add or reverse US state sales tax with the{" "}
+            <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
+              Sales Tax Calculator
             </Link>
             , calculate exact age and payoff year milestones on the{" "}
             <Link prefetch={false} href="/age-calculator" className={linkClass}>

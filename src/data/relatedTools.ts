@@ -58,6 +58,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/salary-calculator", label: "Salary Calculator", emoji: "💼", blurb: "Convert hourly, daily, weekly, bi-weekly, semi-monthly, monthly & annual pay (2,080 hrs), PTO adjusted & 1.5× OT", groups: ["classroom", "dates"] },
   { href: "/date-calculator", label: "Date Calculator", emoji: "🗓️", blurb: "Count days, Mon–Fri business days, weekends & Y/M/D between two dates or add/subtract workdays & months", groups: ["classroom", "dates"] },
   { href: "/calorie-calculator", label: "Calorie & TDEE Calculator", emoji: "🔥", blurb: "Mifflin-St Jeor BMR & TDEE in US Imperial/Metric, 4 weight-goal calorie cards & 3 macro gram splits", groups: ["classroom", "dates"] },
+  { href: "/discount-calculator", label: "Discount Calculator", emoji: "🏷️", blurb: "Sale price, stackable extra % off coupons (30% + 20% = 44% off), optional sales tax & 10%–50% cheat sheet", groups: ["classroom", "dates"] },
+  { href: "/sales-tax-calculator", label: "Sales Tax Calculator", emoji: "🧾", blurb: "Forward US sales tax & reverse pre-tax price calculator with CA/TX/NY/FL/WA/IL & 0% state base rate chips", groups: ["classroom", "dates"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },
