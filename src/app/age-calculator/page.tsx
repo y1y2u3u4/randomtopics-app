@@ -109,6 +109,8 @@ export default function AgeCalculatorPage() {
         </>
       }
       related={[
+        { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
+        { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
         { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
@@ -230,6 +232,14 @@ export default function AgeCalculatorPage() {
             , count exact days and Mon–Fri business days between dates on our{" "}
             <Link prefetch={false} href="/date-calculator" className={linkClass}>
               Date Calculator
+            </Link>
+            , calculate work shift hours and decimal timesheets on our{" "}
+            <Link prefetch={false} href="/time-duration-calculator" className={linkClass}>
+              Time Duration Calculator
+            </Link>
+            , compute college 4.0 and weighted high school grades on the{" "}
+            <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
+              GPA Calculator
             </Link>
             , estimate daily TDEE calories and macros on the{" "}
             <Link prefetch={false} href="/calorie-calculator" className={linkClass}>

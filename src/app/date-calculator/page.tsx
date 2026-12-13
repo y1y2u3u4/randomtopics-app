@@ -109,6 +109,8 @@ export default function DateCalculatorPage() {
         </>
       }
       related={[
+        { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
+        { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/countdown-timer", label: "Online Countdown Timer" },
         { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
@@ -221,6 +223,14 @@ export default function DateCalculatorPage() {
             , time intervals to the millisecond on the{" "}
             <Link prefetch={false} href="/stopwatch" className={linkClass}>
               Online Stopwatch
+            </Link>
+            , compute overnight shift hours and payroll decimal hours on our{" "}
+            <Link prefetch={false} href="/time-duration-calculator" className={linkClass}>
+              Time Duration Calculator
+            </Link>
+            , track 4.0 college and weighted high school grades with the{" "}
+            <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
+              GPA Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

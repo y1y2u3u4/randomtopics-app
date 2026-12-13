@@ -158,6 +158,8 @@ export default function Home() {
                 { emoji: "🔥", label: "Calorie & TDEE Calculator", detail: "Mifflin-St Jeor BMR, TDEE & daily macros", href: "/calorie-calculator" },
                 { emoji: "🏷️", label: "Discount Calculator", detail: "Sale price, stackable % off & sales tax", href: "/discount-calculator" },
                 { emoji: "🧾", label: "Sales Tax Calculator", detail: "US add sales tax & reverse pre-tax price", href: "/sales-tax-calculator" },
+                { emoji: "🕒", label: "Time Duration Calculator", detail: "Work hours, overnight shifts & decimal hrs", href: "/time-duration-calculator" },
+                { emoji: "🎓", label: "GPA Calculator", detail: "College 4.0, weighted AP/Honors & cumulative", href: "/gpa-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },

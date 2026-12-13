@@ -110,6 +110,8 @@ export default function SalaryCalculatorPage() {
         </>
       }
       related={[
+        { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
+        { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
         { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
@@ -255,6 +257,14 @@ export default function SalaryCalculatorPage() {
             , estimate US checkout tax or reverse pre-tax receipts on the{" "}
             <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
               Sales Tax Calculator
+            </Link>
+            , track exact shift duration, break deductions, and decimal hours on our{" "}
+            <Link prefetch={false} href="/time-duration-calculator" className={linkClass}>
+              Time Duration Calculator
+            </Link>
+            , calculate college 4.0 and cumulative GPA on the{" "}
+            <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
+              GPA Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
