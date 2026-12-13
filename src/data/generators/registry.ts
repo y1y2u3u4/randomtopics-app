@@ -1023,6 +1023,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Aesthetic Generator" },
     detail: { en: "66 aesthetics, 5-color HEX palettes, outfit, room & OC prompts" },
   },
+  {
+    href: "/random-quote-generator",
+    emoji: "💬",
+    label: { en: "Random Quote Generator" },
+    detail: { en: "216+ famous quotes across 6 categories + daily Quote of the Day" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

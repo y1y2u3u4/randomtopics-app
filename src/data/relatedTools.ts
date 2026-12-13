@@ -37,6 +37,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/team-name-generator", label: "Team Name Generator", emoji: "🏅", blurb: "252+ work, trivia, sports, gaming & holiday team names + keyword blender", groups: ["names", "party", "classroom"] },
   { href: "/random-bible-verse-generator", label: "Random Bible Verse Generator", emoji: "📖", blurb: "196 public-domain KJV verses across 7 topics + daily Verse of the Day", groups: ["creative", "classroom"] },
   { href: "/random-aesthetic-generator", label: "Random Aesthetic Generator", emoji: "🎨", blurb: "66 aesthetics across 6 categories with 5-color HEX palettes, outfit, room & OC prompts", groups: ["creative", "text"] },
+  { href: "/random-quote-generator", label: "Random Quote Generator", emoji: "💬", blurb: "216+ curated famous quotes across 6 categories + daily Quote of the Day", groups: ["creative", "classroom", "speaking"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },
