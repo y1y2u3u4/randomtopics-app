@@ -110,6 +110,7 @@ export default function InstagramFontGeneratorPage() {
       }
       related={[
         { href: "/freaky-font-generator", label: "Freaky font generator" },
+        { href: "/random-aesthetic-generator", label: "Random aesthetic generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/small-caps-generator", label: "Small caps generator" },
@@ -170,8 +171,12 @@ export default function InstagramFontGeneratorPage() {
             . Building a complete multi-line bio layout? Open the{" "}
             <Link prefetch={false} href="/aesthetic-bio-maker" className={linkClass}>
               aesthetic bio maker
-            </Link>{" "}
-            or{" "}
+            </Link>
+            , roll a color palette with the{" "}
+            <Link prefetch={false} href="/random-aesthetic-generator" className={linkClass}>
+              random aesthetic generator
+            </Link>
+            , or try the{" "}
             <Link prefetch={false} href="/aesthetic-username-generator" className={linkClass}>
               aesthetic username generator
             </Link>
