@@ -216,6 +216,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/percentage-calculator",
   "/imposter-game",
   "/wavelength-game",
+  "/seating-chart-generator",
+  "/age-calculator",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",

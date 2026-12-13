@@ -144,6 +144,8 @@ export default function Home() {
                 { emoji: "⏱️", label: "Online Countdown Timer", detail: "Fullscreen, 4 multi-timers & event dates", href: "/countdown-timer" },
                 { emoji: "⏲️", label: "Online Stopwatch", detail: "Millisecond .00/.000 laps, splits & CSV", href: "/stopwatch" },
                 { emoji: "📊", label: "Percentage Calculator", detail: "5-in-1 % change, discount, tax & reverse %", href: "/percentage-calculator" },
+                { emoji: "🪑", label: "Seating Chart Generator", detail: "Classroom, wedding round & banquet tables", href: "/seating-chart-generator" },
+                { emoji: "🎂", label: "Exact Age Calculator", detail: "Years/months/days, birthday countdown & 10k days", href: "/age-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },

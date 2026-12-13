@@ -1077,6 +1077,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Wavelength Spectrum Game" },
     detail: { en: "Psychic semicircle dial, 108 opposite pairs & 2-team or Co-op scoring" },
   },
+  {
+    href: "/seating-chart-generator",
+    emoji: "🪑",
+    label: { en: "Seating Chart Generator" },
+    detail: { en: "Classroom grids, wedding round & banquet tables with keep-apart rules, swap, PDF & CSV" },
+  },
+  {
+    href: "/age-calculator",
+    emoji: "🎂",
+    label: { en: "Exact Age Calculator" },
+    detail: { en: "Exact years, months & days, next birthday countdown, zodiac & 10,000-day milestones" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

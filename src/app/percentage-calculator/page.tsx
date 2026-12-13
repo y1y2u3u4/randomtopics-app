@@ -121,6 +121,8 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/age-calculator", label: "Exact Age Calculator" },
+        { href: "/seating-chart-generator", label: "Seating Chart Generator" },
         { href: "/countdown-timer", label: "Online Countdown Timer" },
         { href: "/stopwatch", label: "Online Stopwatch" },
         { href: "/random-number-generator", label: "Random Number Generator" },
@@ -265,6 +267,18 @@ export default function PercentageCalculatorPage() {
               className={linkClass}
             >
               Random Number Generator
+            </Link>
+            , compute exact dates and milestones on the{" "}
+            <Link prefetch={false} href="/age-calculator" className={linkClass}>
+              Exact Age Calculator
+            </Link>
+            , arrange classroom or event tables with the{" "}
+            <Link
+              prefetch={false}
+              href="/seating-chart-generator"
+              className={linkClass}
+            >
+              Seating Chart Generator
             </Link>
             , settle ties with a{" "}
             <Link prefetch={false} href="/coin-flip" className={linkClass}>

@@ -46,6 +46,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/countdown-timer", label: "Online Countdown Timer", emoji: "⏱️", blurb: "Zero-drift fullscreen countdown clock with 8 presets, 4 multi-timers, 4 alarms & event date mode", groups: ["classroom", "speaking", "party"] },
   { href: "/stopwatch", label: "Online Stopwatch", emoji: "⏲️", blurb: "Zero-drift millisecond stopwatch (.00/.000) with split laps, fastest/slowest stats & CSV export", groups: ["classroom", "speaking", "party"] },
   { href: "/percentage-calculator", label: "Percentage Calculator", emoji: "📊", blurb: "5-in-1 live percentage calculator: X% of Y, % change, discount/tax/tip & reverse % with formula steps", groups: ["classroom", "text"] },
+  { href: "/seating-chart-generator", label: "Seating Chart Generator", emoji: "🪑", blurb: "Classroom grids, wedding round & banquet tables with keep-apart rules, swap seats, PDF & CSV", groups: ["classroom", "party"] },
+  { href: "/age-calculator", label: "Exact Age Calculator", emoji: "🎂", blurb: "Chronological years, months & days, birthday countdown, zodiac & 10,000-day milestones", groups: ["classroom", "dates"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

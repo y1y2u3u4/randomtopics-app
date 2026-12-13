@@ -10,6 +10,7 @@ const read = (p) => readFileSync(resolve(root, p), "utf8");
 const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 
 const expected = [
+  "/age-calculator",
   "/bingo-card-generator",
   "/charades-generator",
   "/christmas-name-generator",
@@ -45,6 +46,7 @@ const expected = [
   "/random-theme-generator",
   "/random-word-generator",
   "/scattergories-list-generator",
+  "/seating-chart-generator",
   "/speech",
   "/spin-the-wheel",
   "/stopwatch",
