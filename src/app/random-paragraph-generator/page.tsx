@@ -137,6 +137,14 @@ export default function RandomParagraphGeneratorPage() {
       }
       related={[
         {
+          href: "/case-converter",
+          label: "Case Converter (Title, UPPER, camel & snake)",
+        },
+        {
+          href: "/tip-calculator",
+          label: "Tip & Bill Split Calculator",
+        },
+        {
           href: "/random-quote-generator",
           label: "Random Quote Generator",
         },
@@ -328,6 +336,14 @@ export default function RandomParagraphGeneratorPage() {
               className={linkClass}
             >
               Icebreaker Questions
+            </Link>
+            , clean up capitalization or code casing in our{" "}
+            <Link prefetch={false} href="/case-converter" className={linkClass}>
+              Case Converter
+            </Link>
+            , split group meal checks with the{" "}
+            <Link prefetch={false} href="/tip-calculator" className={linkClass}>
+              Tip Calculator
             </Link>
             , or browse every free generator on the{" "}
             <Link prefetch={false} href="/" className={linkClass}>

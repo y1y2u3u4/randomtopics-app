@@ -121,7 +121,9 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
+        { href: "/case-converter", label: "Case Converter" },
         { href: "/seating-chart-generator", label: "Seating Chart Generator" },
         { href: "/countdown-timer", label: "Online Countdown Timer" },
         { href: "/stopwatch", label: "Online Stopwatch" },
@@ -271,6 +273,14 @@ export default function PercentageCalculatorPage() {
             , compute exact dates and milestones on the{" "}
             <Link prefetch={false} href="/age-calculator" className={linkClass}>
               Exact Age Calculator
+            </Link>
+            , split a restaurant check with pre-tax tipping on the{" "}
+            <Link prefetch={false} href="/tip-calculator" className={linkClass}>
+              Tip Calculator
+            </Link>
+            , convert headlines or code variables in the{" "}
+            <Link prefetch={false} href="/case-converter" className={linkClass}>
+              Case Converter
             </Link>
             , arrange classroom or event tables with the{" "}
             <Link

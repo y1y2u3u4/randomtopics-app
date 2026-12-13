@@ -218,6 +218,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/wavelength-game",
   "/seating-chart-generator",
   "/age-calculator",
+  "/tip-calculator",
+  "/case-converter",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",
