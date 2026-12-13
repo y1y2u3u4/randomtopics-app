@@ -541,11 +541,11 @@ const P5: LocalePageConfig = {
   path: "/fr/idees-d-ecriture",
   enPath: "/writing",
   englishLabel: "Writing Prompt Generator",
-  metaTitle: "Idées d'écriture : {n} sujets d'écriture créative à tirer au sort",
+  metaTitle: "Sur quoi écrire aujourd'hui ? {n} idées d'écriture à tirer au sort",
   description:
-    "{n} idées d'écriture créative : débuts d'histoire, personnages, lieux, dialogues et sujets de rédaction. Tire un prompt au hasard et écris, gratuit.",
+    "Sur quoi devrais-je écrire aujourd'hui ? Tire une idée parmi {n} : débuts d'histoire, personnages, lieux, dialogues, rédaction. Gratuit.",
   title: "Idées d'écriture",
-  lead: "{n} idées d'écriture pour débloquer ta plume : débuts d'histoire, personnages, lieux, dialogues et sujets de rédaction scolaire. Tire un prompt et écris pendant dix minutes sans t'arrêter.",
+  lead: "Tu te demandes sur quoi écrire aujourd'hui ? Tire une idée au hasard parmi {n} : débuts d'histoire, personnages, lieux, dialogues et sujets de rédaction scolaire. Tire un prompt et écris pendant dix minutes sans t'arrêter.",
   buttonLabel: "Tirer un prompt",
   mode: "card",
   sibling: { label: "Idées d'écriture", detail: "Prompts pour écrire", emoji: "✍️" },
@@ -648,6 +648,11 @@ const P5: LocalePageConfig = {
     "Pour un sujet de rédaction, fais d'abord un plan en trois lignes (début, milieu, fin) avant d'écrire.",
   ],
   faq: [
+    {
+      question: "Sur quoi devrais-je écrire aujourd'hui ?",
+      answer:
+        "Clique sur « Tirer un prompt » : le générateur te donne un sujet au hasard (début d'histoire, personnage, lieu, dialogue ou sujet de rédaction). Écris dix minutes sans t'arrêter sur ce sujet ; si rien ne vient, tire-en un autre ou choisis une catégorie précise.",
+    },
     {
       question: "Comment trouver des idées d'écriture quand on est bloqué ?",
       answer:
