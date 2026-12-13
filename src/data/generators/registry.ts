@@ -584,6 +584,36 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "All 30 MLB clubs, AL/NL & division filters, The Show matchups" },
   },
   {
+    href: "/town-name-generator",
+    emoji: "🏘️",
+    label: { en: "Town Name Generator" },
+    detail: { en: "Fantasy, medieval, cozy, coastal, gothic & modern towns" },
+  },
+  {
+    href: "/village-name-generator",
+    emoji: "🏡",
+    label: { en: "Village Name Generator" },
+    detail: { en: "Rustic, fantasy, alpine & haunted village names + landmarks" },
+  },
+  {
+    href: "/witch-name-generator",
+    emoji: "🧙‍♀️",
+    label: { en: "Witch Name Generator" },
+    detail: { en: "Gothic, green, celestial & folklore covens + familiars" },
+  },
+  {
+    href: "/freaky-font-generator",
+    emoji: "𝓕",
+    label: { en: "Freaky Font Generator" },
+    detail: { en: "24+ copy-paste freaky cursive, gothic & fraktur Unicode fonts" },
+  },
+  {
+    href: "/instagram-font-generator",
+    emoji: "✨",
+    label: { en: "Instagram Font Generator" },
+    detail: { en: "24+ aesthetic Unicode fonts for IG bios, usernames & captions" },
+  },
+  {
     href: "/secret-santa-generator",
     emoji: "🎅",
     label: { en: "Secret Santa Generator" },

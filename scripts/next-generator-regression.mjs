@@ -17,7 +17,9 @@ const expected = [
   "/decision-maker",
   "/es/topics/most-likely-to-questions",
   "/family-feud-game-maker",
+  "/freaky-font-generator",
   "/heads-or-tails",
+  "/instagram-font-generator",
   "/last-name-generator",
   "/my-9-manga",
   "/question-of-the-day",
@@ -34,6 +36,9 @@ const expected = [
   "/speech",
   "/spin-the-wheel",
   "/this-or-that",
+  "/town-name-generator",
+  "/village-name-generator",
+  "/witch-name-generator",
   "/yes-or-no-wheel",
 ];
 assert.deepEqual(Object.keys(NEXT_GENERATORS).sort(), expected);

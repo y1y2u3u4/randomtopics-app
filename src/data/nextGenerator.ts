@@ -40,6 +40,15 @@ const RANDOM_NBA_TEAM = card("/random-nba-team-generator", "Random NBA Team", "�
 const RANDOM_MLB_TEAM = card("/random-mlb-team-generator", "Random MLB Team", "⚾");
 const RANDOM_NBA_PLAYER = card("/random-nba-player-generator", "Random NBA Player", "⛹️");
 const RANDOM_TEAM = card("/random-team-generator", "Random Team Maker", "👥");
+const TOWN_NAME = card("/town-name-generator", "Town Name Generator", "🏘️");
+const VILLAGE_NAME = card("/village-name-generator", "Village Name Generator", "🏡");
+const WITCH_NAME = card("/witch-name-generator", "Witch Name Generator", "🧙‍♀️");
+const CITY_NAME = card("/city-name-generator", "City Name Generator", "🏙️");
+const WIZARD_NAME = card("/wizard-name-generator", "Wizard Name Generator", "🧙");
+const FREAKY_FONT = card("/freaky-font-generator", "Freaky Font Generator", "𝓕");
+const INSTAGRAM_FONT = card("/instagram-font-generator", "Instagram Font Generator", "✨");
+const FANCY_TEXT = card("/fancy-text-generator", "Fancy Text Generator", "✍️");
+const ROBLOX_FONT = card("/roblox-font-generator", "Roblox Font Generator", "🎮");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -71,4 +80,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/family-feud-game-maker": [SCATTERGORIES, QOTD, WHEEL_OF_NAMES],
   "/random-nba-team-generator": [RANDOM_MLB_TEAM, RANDOM_NBA_PLAYER, WHEEL_OF_NAMES],
   "/random-mlb-team-generator": [RANDOM_NBA_TEAM, RANDOM_TEAM, WHEEL_OF_NAMES],
+  "/town-name-generator": [VILLAGE_NAME, CITY_NAME, WITCH_NAME],
+  "/village-name-generator": [TOWN_NAME, CITY_NAME, WITCH_NAME],
+  "/witch-name-generator": [WIZARD_NAME, VILLAGE_NAME, TOWN_NAME],
+  "/freaky-font-generator": [INSTAGRAM_FONT, FANCY_TEXT, ROBLOX_FONT],
+  "/instagram-font-generator": [FREAKY_FONT, FANCY_TEXT, ROBLOX_FONT],
 };
