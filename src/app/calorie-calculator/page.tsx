@@ -114,6 +114,8 @@ export default function CalorieCalculatorPage() {
       }
       related={[
         { href: "/bmi-calculator", label: "Adult BMI Calculator" },
+        { href: "/pace-calculator", label: "Running Pace & Race Split Calculator" },
+        { href: "/unit-converter", label: "All-in-One Unit Converter" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
@@ -259,6 +261,14 @@ export default function CalorieCalculatorPage() {
             and{" "}
             <Link prefetch={false} href="/stopwatch" className={linkClass}>
               Online Stopwatch
+            </Link>
+            , plan marathon or 5K splits with our{" "}
+            <Link prefetch={false} href="/pace-calculator" className={linkClass}>
+              Running Pace Calculator
+            </Link>
+            , convert lbs/kg, cm/in, and cups/mL on the{" "}
+            <Link prefetch={false} href="/unit-converter" className={linkClass}>
+              All-in-One Unit Converter
             </Link>
             , or explore all free utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

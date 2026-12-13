@@ -1173,6 +1173,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "GPA Calculator" },
     detail: { en: "College 4.0 & weighted High School Honors/AP semester + cumulative GPA with delta" },
   },
+  {
+    href: "/unit-converter",
+    emoji: "📏",
+    label: { en: "Unit Converter" },
+    detail: { en: "All-in-one Length, Weight, Temp (°F/°C/K), Volume, Area & Speed bidirectional converter" },
+  },
+  {
+    href: "/pace-calculator",
+    emoji: "🏃",
+    label: { en: "Running Pace Calculator" },
+    detail: { en: "3-way pace (min/mi & min/km), finish time, distance & 5K–Marathon race split tables" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

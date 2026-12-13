@@ -110,6 +110,8 @@ export default function BmiCalculatorPage() {
       }
       related={[
         { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
+        { href: "/pace-calculator", label: "Running Pace & Race Split Calculator" },
+        { href: "/unit-converter", label: "All-in-One Unit Converter" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
@@ -240,6 +242,14 @@ export default function BmiCalculatorPage() {
             , time workouts with our{" "}
             <Link prefetch={false} href="/stopwatch" className={linkClass}>
               Online Stopwatch
+            </Link>
+            , dial in 5K–Marathon splits on the{" "}
+            <Link prefetch={false} href="/pace-calculator" className={linkClass}>
+              Running Pace Calculator
+            </Link>
+            , switch feet/cm and lbs/kg with our{" "}
+            <Link prefetch={false} href="/unit-converter" className={linkClass}>
+              All-in-One Unit Converter
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -160,6 +160,8 @@ export default function Home() {
                 { emoji: "🧾", label: "Sales Tax Calculator", detail: "US add sales tax & reverse pre-tax price", href: "/sales-tax-calculator" },
                 { emoji: "🕒", label: "Time Duration Calculator", detail: "Work hours, overnight shifts & decimal hrs", href: "/time-duration-calculator" },
                 { emoji: "🎓", label: "GPA Calculator", detail: "College 4.0, weighted AP/Honors & cumulative", href: "/gpa-calculator" },
+                { emoji: "📏", label: "Unit Converter", detail: "Length, Weight, °F/°C/K, Volume, Area & Speed", href: "/unit-converter" },
+                { emoji: "🏃", label: "Running Pace Calculator", detail: "min/mi, min/km, 5K–Marathon race splits", href: "/pace-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },
