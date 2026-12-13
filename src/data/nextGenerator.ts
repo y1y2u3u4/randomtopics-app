@@ -62,6 +62,8 @@ const AUTO_LOAN_CALC = card("/auto-loan-calculator", "Auto Loan Calculator", "�
 const SAVINGS_CALC = card("/savings-calculator", "Savings Calculator", "💰");
 const RETIREMENT_CALC = card("/retirement-calculator", "Retirement Calculator", "🏖️");
 const FRACTION_CALC = card("/fraction-calculator", "Fraction Calculator", "➗");
+const CREDIT_CARD_PAYOFF_CALC = card("/credit-card-payoff-calculator", "Credit Card Payoff Calculator", "💳");
+const BUDGET_CALC = card("/budget-calculator", "50/30/20 Budget Calculator", "📊");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -162,7 +164,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/pace-calculator": [UNIT_CONVERTER, STOPWATCH, CALORIE_CALC],
   "/auto-loan-calculator": [LOAN_CALC, SAVINGS_CALC, MORTGAGE_CALC],
   "/savings-calculator": [COMPOUND_INTEREST_CALC, RETIREMENT_CALC, AUTO_LOAN_CALC],
-  "/retirement-calculator": [COMPOUND_INTEREST_CALC, SAVINGS_CALC, MORTGAGE_CALC],
+  "/retirement-calculator": [COMPOUND_INTEREST_CALC, SAVINGS_CALC, BUDGET_CALC],
   "/fraction-calculator": [PERCENTAGE_CALC, GPA_CALC, UNIT_CONVERTER],
+  "/credit-card-payoff-calculator": [BUDGET_CALC, LOAN_CALC, SAVINGS_CALC],
+  "/budget-calculator": [CREDIT_CARD_PAYOFF_CALC, SAVINGS_CALC, SALARY_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

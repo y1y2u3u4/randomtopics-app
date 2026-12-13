@@ -117,6 +117,8 @@ export default function RetirementCalculatorPage() {
         </>
       }
       related={[
+        { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
+        { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/compound-interest-calculator", label: "Compound Interest Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
@@ -240,6 +242,14 @@ export default function RetirementCalculatorPage() {
             , track academic transcripts on the{" "}
             <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
               GPA Calculator
+            </Link>
+            , eliminate high-APR debt faster with our{" "}
+            <Link prefetch={false} href="/credit-card-payoff-calculator" className={linkClass}>
+              Credit Card Payoff Calculator
+            </Link>
+            , allocate your monthly take-home pay on the{" "}
+            <Link prefetch={false} href="/budget-calculator" className={linkClass}>
+              50/30/20 Budget Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

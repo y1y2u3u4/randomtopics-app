@@ -116,6 +116,8 @@ export default function AutoLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
+        { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
         { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
@@ -253,6 +255,14 @@ export default function AutoLoanCalculatorPage() {
             , calculate and simplify fractions step by step on the{" "}
             <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
               Fraction Calculator
+            </Link>
+            , compare high-APR payoff timelines and +$50/+$100 savings on our{" "}
+            <Link prefetch={false} href="/credit-card-payoff-calculator" className={linkClass}>
+              Credit Card Payoff Calculator
+            </Link>
+            , map monthly income into Needs, Wants, and Savings on the{" "}
+            <Link prefetch={false} href="/budget-calculator" className={linkClass}>
+              50/30/20 Budget Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

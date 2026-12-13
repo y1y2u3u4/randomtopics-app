@@ -166,6 +166,8 @@ export default function Home() {
                 { emoji: "💰", label: "Savings Calculator", detail: "High-yield APY growth, monthly deposits & CSV", href: "/savings-calculator" },
                 { emoji: "🏖️", label: "Retirement Calculator", detail: "401(k) nest egg, inflation & 4% rule income", href: "/retirement-calculator" },
                 { emoji: "➗", label: "Fraction Calculator", detail: "Mixed numbers, +, −, ×, ÷ & GCD step-by-step", href: "/fraction-calculator" },
+                { emoji: "💳", label: "Credit Card Payoff Calculator", detail: "Payoff months, target payment, +$50/+$100 savings & CSV", href: "/credit-card-payoff-calculator" },
+                { emoji: "📊", label: "50/30/20 Budget Calculator", detail: "Monthly/biweekly income split, 70/20/10 & actuals tracker", href: "/budget-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },
