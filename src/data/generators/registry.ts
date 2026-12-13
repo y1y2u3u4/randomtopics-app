@@ -1029,6 +1029,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Quote Generator" },
     detail: { en: "216+ famous quotes across 6 categories + daily Quote of the Day" },
   },
+  {
+    href: "/random-paragraph-generator",
+    emoji: "📄",
+    label: { en: "Random Paragraph Generator" },
+    detail: { en: "210+ original English paragraphs across 6 topics + HTML <p> copy" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

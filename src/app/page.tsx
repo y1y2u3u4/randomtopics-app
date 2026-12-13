@@ -111,6 +111,7 @@ export default function Home() {
             {[
               { heading: "Writing & speaking", tools: [
                 { emoji: "✍️", label: "Writing Topic Generator", detail: "Essay, journal, fiction", href: "/writing-topic-generator" },
+                { emoji: "📄", label: "Random Paragraph Generator", detail: "210+ original paragraphs + HTML <p>", href: "/random-paragraph-generator" },
                 { emoji: "🎤", label: "Speech Practice", detail: "Topics + a practice timer", href: "/speech" },
                 { emoji: "🔎", label: "Random Research Topic Generator", detail: "96 research questions + scope notes", href: "/research-topic-generator" },
                 { emoji: "📊", label: "Present It", detail: "Audience + slide angle", href: "/presentation-topic-generator" },

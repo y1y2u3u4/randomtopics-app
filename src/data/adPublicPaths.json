@@ -374,6 +374,7 @@
  "/random-noun-generator",
  "/random-number-generator",
  "/random-object-generator",
+ "/random-paragraph-generator",
  "/random-person-generator",
  "/random-place-generator",
  "/random-pokemon-generator",

@@ -143,6 +143,7 @@ export default function IcebreakerQuestionsPage() {
         { href: "/question-of-the-day-for-work", label: "Question of the day for work" },
         { href: "/this-or-that/work", label: "This or That for work" },
         { href: "/team-name-generator", label: "Team Name Generator" },
+        { href: "/random-paragraph-generator", label: "Random Paragraph Generator" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={
@@ -232,6 +233,10 @@ export default function IcebreakerQuestionsPage() {
             or{" "}
             <Link prefetch={false} href="/truth-or-dare" className={linkClass}>
               Truth or Dare
+            </Link>
+            , try a quick writing warmup with our{" "}
+            <Link prefetch={false} href="/random-paragraph-generator" className={linkClass}>
+              Random Paragraph Generator
             </Link>
             , or explore all tools from the{" "}
             <Link prefetch={false} href="/" className={linkClass}>
