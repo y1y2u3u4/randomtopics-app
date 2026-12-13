@@ -110,6 +110,7 @@ export default function CharadesGeneratorPage() {
         { href: "/family-feud-game-maker", label: "Family Feud game maker" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/charades/christmas", label: "Christmas charades" },
+        { href: "/icebreaker-questions", label: "Icebreaker questions generator" },
         { href: "/charades", label: "Classic charades deck" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/", label: "Random Topic Generator" },

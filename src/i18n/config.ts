@@ -203,6 +203,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/random-mlb-team-generator",
   "/random-nfl-team-generator",
   "/charades-generator",
+  "/icebreaker-questions",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",
