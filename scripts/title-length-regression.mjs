@@ -43,7 +43,7 @@ console.log('article titles ok:', n);
   const chTitle = meta.match(/absolute: `([^`]+)`/)?.[1]?.replace('${CHARADES_WORDS.length}', String(n));
   assert.ok(chTitle && chTitle.length <= 65 && chTitle.startsWith('Charades Generator'), `charades title: ${chTitle}`);
   const ym = readFileSync('src/app/yo-mama-randomizer/page.tsx', 'utf8').match(/^const title = `([^`]+)`/m)?.[1]?.replace('${YO_MAMA_JOKES.length}', String(jokes))?.replace('${combinations}', String(combos));
-  assert.ok(ym && ym.length <= 65 && ym.startsWith('Yo Mama Randomizer'), `yo-mama title: ${ym}`);
+  assert.ok(ym && ym.length <= 60 && ym.startsWith('Yo Mama Joke Generator & Randomizer'), `yo-mama title: ${ym}`);
   const gd = readFileSync('src/app/group-discussion-topics/page.tsx', 'utf8').match(/absolute: "([^"]+)"/)?.[1];
   assert.ok(gd && gd.length <= 60 && gd.includes('Group Discussion Topics'), `GD title: ${gd}`);
   for (const f of ['src/app/page.tsx', 'src/data/relatedTools.ts', 'src/app/es/charades/page.tsx']) {

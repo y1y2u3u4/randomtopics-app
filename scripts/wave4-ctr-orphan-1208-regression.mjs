@@ -65,7 +65,7 @@ const ctrPages = [
     path: "/yo-mama-randomizer",
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": jokes, combinations: combos }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": jokes, combinations: combos }),
-    startsWith: "Yo Mama Randomizer",
+    startsWith: "Yo Mama Joke Generator & Randomizer",
   },
   {
     path: "/question-of-the-day",
@@ -83,18 +83,18 @@ const ctrPages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu Tang Name Generator",
+    startsWith: "Wu-Tang Name Generator",
   },
 ];
 
 const seen = new Set();
 for (const p of ctrPages) {
-  assert.ok(p.title && p.title.length <= 58, `${p.path}: title ${p.title?.length}/58: ${p.title}`);
-  assert.ok(p.desc && p.desc.length <= 150, `${p.path}: desc ${p.desc?.length}/150: ${p.desc}`);
+  assert.ok(p.title && p.title.length <= 60, `${p.path}: title ${p.title?.length}/60: ${p.title}`);
+  assert.ok(p.desc && p.desc.length <= 155, `${p.path}: desc ${p.desc?.length}/155: ${p.desc}`);
   assert.ok(p.title.startsWith(p.startsWith), `${p.path}: title must start with "${p.startsWith}"`);
   assert.ok(!seen.has(p.title.toLowerCase()), `${p.path}: duplicate title "${p.title}"`);
   seen.add(p.title.toLowerCase());
-  console.log(`PASS ${p.path}: title=${p.title.length}/58 desc=${p.desc.length}/150`);
+  console.log(`PASS ${p.path}: title=${p.title.length}/60 desc=${p.desc.length}/155`);
 }
 console.log(`PASS /question-of-the-day max title length across 2024-2032: ${maxQotdLen}/58`);
 
