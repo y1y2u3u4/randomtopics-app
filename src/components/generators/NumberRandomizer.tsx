@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { createRng, newSeed } from "@/lib/randomGenerators";
-import { drawNumbers, MAX_NUMBERS } from "@/lib/generators/picker";
+import {
+  drawNumbers,
+  formatExcludedIntervals,
+  formatNumberDrawCsv,
+  MAX_NUMBERS,
+  parseExcludedNumbers,
+  summarizeNumberPool,
+} from "@/lib/generators/picker";
 import { typingTarget, usePreset } from "./QuickSet";
 
 interface Preset { id: string; label: string; min: number; max: number; n?: number; unique?: boolean; sorted?: boolean }
@@ -35,6 +42,20 @@ const SECTION_PRESETS: Preset[] = [
 ];
 const ALL_PRESETS = [...PRESETS, ...GENERATOR_PRESETS.filter((g) => !PRESETS.some((p) => p.id === g.id)), ...SECTION_PRESETS];
 const fmt = (n: number) => n.toLocaleString("en-US");
+const parseStrictInt = (v: string) => (/^-?\d+$/.test(v) ? Number(v) : NaN);
+
+function downloadCsv(csv: string, filename: string) {
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 /** `variant="generator"` powers /random-number-generator: same engine, more presets, its own analytics name. */
 export default function NumberRandomizer({ variant = "randomizer" }: { variant?: "randomizer" | "generator" }) {
@@ -44,6 +65,7 @@ export default function NumberRandomizer({ variant = "randomizer" }: { variant?:
   const [min, setMin] = useState("1");
   const [max, setMax] = useState("100");
   const [count, setCount] = useState("1");
+  const [excludeInput, setExcludeInput] = useState("");
   const [unique, setUnique] = useState(true);
   const [sorted, setSorted] = useState(false);
   const [across, setAcross] = useState(false);
@@ -55,7 +77,13 @@ export default function NumberRandomizer({ variant = "randomizer" }: { variant?:
   // Numbers already shown for the current range when "Don't repeat across clicks" is on.
   const seen = useRef<{ key: string; set: Set<number> }>({ key: "", set: new Set() });
 
-  // Restore a shared setup or result (?min=1&max=100&n=5&u=0&r=7,12) after hydration.
+  const parsedExclusions = useMemo(() => parseExcludedNumbers(excludeInput), [excludeInput]);
+  const poolSummary = useMemo(
+    () => summarizeNumberPool(parseStrictInt(min), parseStrictInt(max), parsedExclusions.intervals),
+    [min, max, parsedExclusions.intervals],
+  );
+
+  // Restore a shared setup or result (?min=1&max=100&n=5&u=0&ex=4,10-25&r=7,12) after hydration.
   useEffect(() => {
     const restore = () => {
       const q = new URLSearchParams(window.location.search);
@@ -64,29 +92,52 @@ export default function NumberRandomizer({ variant = "randomizer" }: { variant?:
       if (num("max")) setMax(num("max") as string);
       if (num("n")) setCount(num("n") as string);
       if (q.get("u") === "0") setUnique(false);
+      const ex = q.get("ex");
+      if (ex) setExcludeInput(ex.slice(0, 500));
       const r = (q.get("r") ?? "").split(",").filter((x) => /^-?\d{1,10}$/.test(x)).slice(0, 50).map(Number);
       if (r.length) { setResult(r); setHistory([r.map(fmt).join(", ")]); }
     };
     void Promise.resolve().then(restore);
   }, []);
 
-  type Run = { min: string; max: string; n: string; unique: boolean; sorted: boolean };
+  type Run = { min: string; max: string; n: string; unique: boolean; sorted: boolean; exclude?: string };
   const generate = (o: Partial<Run> = {}, source = "button") => {
     const lo = o.min ?? min, hi = o.max ?? max, n = o.n ?? count, uq = o.unique ?? unique, so = o.sorted ?? sorted;
-    const a = Number(lo), b = Number(hi), want = Number(n);
+    const a = parseStrictInt(lo), b = parseStrictInt(hi), want = parseStrictInt(n);
+    const activeExcl = o.exclude !== undefined ? parseExcludedNumbers(o.exclude) : parsedExclusions;
+    const summary = summarizeNumberPool(a, b, activeExcl.intervals);
     let draw: { numbers: number[]; error?: string };
     setNote("");
-    if (across && Number.isInteger(a) && Number.isInteger(b) && Math.abs(b - a) < 20000) {
-      // Draw from numbers not yet shown for this range; start over once they run out.
-      const lowest = Math.min(a, b), size = Math.abs(b - a) + 1, key = `${lowest}:${size}`;
-      if (seen.current.key !== key) seen.current = { key, set: new Set() };
-      let pool = Array.from({ length: size }, (_, i) => lowest + i).filter((x) => !seen.current.set.has(x));
-      if (pool.length < want) { seen.current.set.clear(); pool = Array.from({ length: size }, (_, i) => lowest + i); setNote("Every number in this range has been shown, so the pool was refilled."); }
-      const idx = drawNumbers(0, pool.length - 1, want, true, createRng(newSeed()));
-      draw = idx.error ? idx : { numbers: idx.numbers.map((i) => pool[i]) };
-      draw.numbers.forEach((x) => seen.current.set.add(x));
+    if (across && summary.valid && summary.remainingCount <= 20000 && Number.isInteger(want) && want >= 1 && want <= MAX_NUMBERS) {
+      if (summary.remainingCount === 0) {
+        draw = { numbers: [], error: "No valid numbers left in this range. Clear or adjust your excluded numbers." };
+      } else if (want > summary.remainingCount) {
+        draw = drawNumbers(a, b, want, true, createRng(newSeed()), activeExcl.intervals);
+      } else {
+        // Draw from valid numbers not yet shown for this range; start over once they run out.
+        const exclSig = formatExcludedIntervals(activeExcl.intervals);
+        const key = `${summary.min}:${summary.max}:${exclSig}`;
+        if (seen.current.key !== key) seen.current = { key, set: new Set() };
+        const validPool: number[] = [];
+        for (const [s, e] of summary.validIntervals) {
+          for (let x = s; x <= e; x++) validPool.push(x);
+        }
+        let pool = validPool.filter((x) => !seen.current.set.has(x));
+        if (pool.length < want) {
+          seen.current.set.clear();
+          pool = validPool;
+          setNote(
+            summary.excludedInRange > 0
+              ? "Every remaining valid number has been shown, so the pool was refilled."
+              : "Every number in this range has been shown, so the pool was refilled.",
+          );
+        }
+        const idx = drawNumbers(0, pool.length - 1, want, true, createRng(newSeed()));
+        draw = idx.error ? idx : { numbers: idx.numbers.map((i) => pool[i]) };
+        draw.numbers.forEach((x) => seen.current.set.add(x));
+      }
     } else {
-      draw = drawNumbers(a, b, want, uq, createRng(newSeed()));
+      draw = drawNumbers(a, b, want, uq, createRng(newSeed()), activeExcl.intervals);
     }
     if (draw.error) { setError(draw.error); setResult([]); return; }
     setError("");
@@ -95,9 +146,19 @@ export default function NumberRandomizer({ variant = "randomizer" }: { variant?:
     setHistory((h) => [numbers.map(fmt).join(", "), ...h].slice(0, 12));
     const params = new URLSearchParams({ min: lo, max: hi, n });
     if (!uq) params.set("u", "0");
+    if (activeExcl.intervals.length > 0) {
+      const compact = formatExcludedIntervals(activeExcl.intervals);
+      if (compact.length <= 200) params.set("ex", compact);
+    }
     if (numbers.length <= 50) params.set("r", numbers.join(","));
     window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
-    track("generate_success", { ...ev, result_count: numbers.length, unique: uq, range: Math.abs(Number(hi) - Number(lo)) + 1 });
+    track("generate_success", {
+      ...ev,
+      result_count: numbers.length,
+      unique: uq,
+      range: Math.abs(b - a) + 1,
+      excluded_count: summary.valid ? summary.excludedInRange : 0,
+    });
     track(`${pageId}_use`, { ...ev, result_count: numbers.length, content_source: source });
   };
 
@@ -138,8 +199,68 @@ export default function NumberRandomizer({ variant = "randomizer" }: { variant?:
           <label><span className={label}>How many</span><input inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value.replace(/\D/g, "").slice(0, 4))} className={field} /></label>
         </div>
 
+        <div className="mt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1 min-h-5">
+            <label htmlFor="exclude-numbers-input" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+              Exclude unsold / void numbers
+            </label>
+            <div className="flex items-center gap-2 text-xs tabular-nums">
+              <span
+                data-remaining-tickets
+                className={
+                  poolSummary.valid && poolSummary.remainingCount === 0
+                    ? "text-[var(--neon-pink)] font-semibold"
+                    : "text-[var(--neon-cyan)]"
+                }
+              >
+                {poolSummary.valid
+                  ? poolSummary.excludedInRange > 0
+                    ? `${fmt(poolSummary.remainingCount)} of ${fmt(poolSummary.totalCount)} valid (${fmt(poolSummary.excludedInRange)} excluded)`
+                    : `${fmt(poolSummary.remainingCount)} valid in range`
+                  : "Enter whole numbers"}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setExcludeInput("");
+                  seen.current = { key: "", set: new Set() };
+                  setError("");
+                  setNote("");
+                }}
+                disabled={!excludeInput}
+                data-clear-exclusions
+                className="px-2 py-0.5 rounded-md border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="exclude-numbers-input"
+            rows={2}
+            value={excludeInput}
+            onChange={(e) => {
+              setExcludeInput(e.target.value);
+              seen.current = { key: "", set: new Set() };
+            }}
+            placeholder="Optional: e.g. 4, 10-25, 42 (commas, spaces, or new lines)"
+            className={`${field} text-sm resize-none leading-snug`}
+          />
+          <p className="text-xs min-h-4 mt-1 text-[var(--text-muted)]" data-exclusion-hint>
+            {parsedExclusions.invalidTokens.length > 0 ? (
+              <span className="text-[var(--neon-pink)]">
+                Ignored invalid {parsedExclusions.invalidTokens.length === 1 ? "entry" : "entries"}:{" "}
+                {parsedExclusions.invalidTokens.slice(0, 5).join(", ")}
+                {parsedExclusions.invalidTokens.length > 5 ? "…" : ""}
+              </span>
+            ) : (
+              "Excluded single numbers and ranges like 10-25 are skipped on every draw."
+            )}
+          </p>
+        </div>
+
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 mt-4 text-center min-h-32 sm:min-h-36 flex items-center justify-center" aria-live="polite">
-          {error ? <p className="text-[var(--neon-pink)] text-sm">{error}</p>
+          {error ? <p className="text-[var(--neon-pink)] text-sm" data-number-error>{error}</p>
             : result.length === 1 ? <p className="text-7xl sm:text-8xl font-extrabold tabular-nums break-all" style={{ fontFamily: "var(--font-display)" }} data-number-result>{fmt(result[0])}</p>
             : result.length ? <ul className="flex flex-wrap justify-center gap-2" data-number-result>{result.map((n, i) => <li key={i} className="px-3 py-1.5 rounded-lg bg-white/[0.06] text-2xl font-bold tabular-nums">{fmt(n)}</li>)}</ul>
             : <p className="text-[var(--text-muted)]">Pick a preset or press Generate 🎲</p>}
@@ -147,6 +268,7 @@ export default function NumberRandomizer({ variant = "randomizer" }: { variant?:
         <div className="flex flex-wrap justify-center gap-3 mt-4">
           <button type="button" onClick={() => generate()} className="btn-generate">🎲 {result.length ? "Generate again" : "Generate"}</button>
           {result.length > 0 && <button type="button" className={ghost} onClick={async () => { if (await copyText(result.join(", "))) { flashFor("copy"); track("copy_result", ev); } }}>{flash === "copy" ? "Copied ✓" : "Copy"}</button>}
+          {result.length > 0 && <button type="button" className={ghost} data-export-csv onClick={() => { downloadCsv(formatNumberDrawCsv(result), `random-numbers-${result.length}.csv`); flashFor("export"); track("export_result", { ...ev, format: "csv", result_count: result.length }); }}>{flash === "export" ? "Exported ✓" : "Export CSV"}</button>}
           {result.length > 0 && <button type="button" className={ghost} onClick={async () => { if (await copyText(window.location.href)) { flashFor("link"); track(`${pageId}_share`, { ...ev, share_method: "link" }); } }}>{flash === "link" ? "Link copied ✓" : "Copy result link"}</button>}
         </div>
         {note && <p className="text-xs text-center text-[var(--neon-cyan)] mt-2" role="status">{note}</p>}

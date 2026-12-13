@@ -37,6 +37,7 @@ const FAQ = [
   { question: "Can I pick a random number between 1 and 3 or 1 and 10?", answer: "Yes. Tap 1–3 or 1–10, or type your own From and To. The range is inclusive, so 1–3 can return 1, 2 or 3 with a one-in-three chance each." },
   { question: "How do I get lottery-style numbers?", answer: "Tap Lottery 6/49. It draws 6 different numbers from 1 to 49 and sorts them. Change From, To and How many for other games. It is a fair random pick, not a prediction: every combination is equally likely." },
   { question: "What does Never repeat across clicks do?", answer: "With it on, a number that was already shown in this range will not appear again until every number in the range has been used, then the pool refills. Use it to call students or tickets one by one without repeats." },
+  { question: "Can I exclude unsold or void raffle ticket numbers?", answer: "Yes. Enter individual numbers or ranges such as 4, 10-25, 42 (separated by commas, spaces, or new lines) in the Exclude unsold / void numbers box. The tool shows how many valid tickets remain in real time, skips every excluded number on every draw, and lets you clear exclusions or export results to CSV in one click." },
 ];
 
 export default function NumberRandomizerPage() {
@@ -63,7 +64,7 @@ export default function NumberRandomizerPage() {
         <>
           <SectionTitle>Ideas</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
-            <li><strong>Raffles</strong> — number the tickets, set the range and draw winners with no repeats.</li>
+            <li><strong>Raffles</strong> — number the tickets, set the range, exclude any unsold or void ticket numbers (e.g. 10-25, 42), and draw winners with no repeats.</li>
             <li><strong>Classroom</strong> — call on student number 1–30, choose a question number from a worksheet, or pick a page to read.</li>
             <li><strong>Games</strong> — the Dice preset rolls 1–6; turn No repeats off and ask for 2 numbers to roll two dice.</li>
             <li><strong>Math practice</strong> — generate numbers to add, multiply or sort, then check with Sort results.</li>
