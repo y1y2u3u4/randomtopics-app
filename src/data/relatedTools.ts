@@ -39,6 +39,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-aesthetic-generator", label: "Random Aesthetic Generator", emoji: "🎨", blurb: "66 aesthetics across 6 categories with 5-color HEX palettes, outfit, room & OC prompts", groups: ["creative", "text"] },
   { href: "/random-quote-generator", label: "Random Quote Generator", emoji: "💬", blurb: "216+ curated famous quotes across 6 categories + daily Quote of the Day", groups: ["creative", "classroom", "speaking"] },
   { href: "/random-paragraph-generator", label: "Random Paragraph Generator", emoji: "📄", blurb: "210+ original English paragraphs across 6 categories with HTML <p> copy", groups: ["creative", "text", "classroom"] },
+  { href: "/random-password-generator", label: "Random Password Generator", emoji: "🔐", blurb: "100% local Web Crypto passwords & passphrases with live entropy & batch copy", groups: ["text", "creative"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

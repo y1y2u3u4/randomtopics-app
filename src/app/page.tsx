@@ -138,6 +138,7 @@ export default function Home() {
               ] },
               { heading: "More ideas", tools: [
                 { emoji: "🧠", label: "Random Topics to Learn", detail: "Subject + difficulty", href: "/random-learning-topic-generator" },
+                { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },
                 { emoji: "🎨", label: "Drawing Ideas", detail: "Subject + sketch tip", href: "/random-drawing-generator" },

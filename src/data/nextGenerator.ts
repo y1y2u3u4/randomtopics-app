@@ -30,6 +30,9 @@ const CHRISTMAS_NAME = card("/christmas-name-generator", "Christmas Name Generat
 const RANDOM_BIBLE_VERSE = card("/random-bible-verse-generator", "Random Bible Verse", "📖");
 const RANDOM_QUOTE = card("/random-quote-generator", "Random Quote Generator", "💬");
 const RANDOM_SENTENCE = card("/random-sentence-generator", "Random Sentences", "✍️");
+const RANDOM_STRING = card("/random-string-generator", "Random String Generator", "🔑");
+const USERNAME_GEN = card("/username-generator", "Username Generator", "🎮");
+const RANDOM_NUMBER = card("/random-number-generator", "Random Number Generator", "🔢");
 const RANDOM_NFL_TEAM = card("/random-nfl-team-generator", "Random NFL Team", "🏈");
 const MAGIC_8_BALL = card("/magic-8-ball", "Magic 8 Ball", "🎱");
 const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
@@ -102,5 +105,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-aesthetic-generator": [INSTAGRAM_FONT, FREAKY_FONT, WITCH_NAME],
   "/random-quote-generator": [RANDOM_BIBLE_VERSE, QOTD, ICEBREAKER_QUESTIONS],
   "/random-paragraph-generator": [RANDOM_QUOTE, RANDOM_SENTENCE, WRITING],
+  "/random-password-generator": [RANDOM_STRING, USERNAME_GEN, RANDOM_NUMBER],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

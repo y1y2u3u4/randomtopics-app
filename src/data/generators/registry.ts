@@ -1035,6 +1035,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Paragraph Generator" },
     detail: { en: "210+ original English paragraphs across 6 topics + HTML <p> copy" },
   },
+  {
+    href: "/random-password-generator",
+    emoji: "🔐",
+    label: { en: "Random Password Generator" },
+    detail: { en: "100% local Web Crypto passwords & passphrases with live entropy" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
