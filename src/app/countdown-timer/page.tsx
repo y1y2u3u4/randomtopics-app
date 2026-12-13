@@ -116,6 +116,7 @@ export default function CountdownTimerPage() {
       }
       related={[
         { href: "/stopwatch", label: "Online Stopwatch (Laps & CSV)" },
+        { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/classroom-timer", label: "Classroom Timer (Routines)" },
         { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/dice-roller", label: "Dice Roller" },
@@ -213,6 +214,10 @@ export default function CountdownTimerPage() {
             , or measure elapsed splits to the millisecond with our{" "}
             <Link prefetch={false} href="/stopwatch" className={linkClass}>
               Online Stopwatch
+            </Link>
+            , or run quick discount, tax, and percent-change math with our{" "}
+            <Link prefetch={false} href="/percentage-calculator" className={linkClass}>
+              Percentage Calculator
             </Link>
             . Need a quick tie-breaker or turn picker while your timer runs?
             Toss a{" "}

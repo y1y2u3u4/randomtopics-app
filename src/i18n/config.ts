@@ -213,6 +213,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/coin-flip",
   "/countdown-timer",
   "/stopwatch",
+  "/percentage-calculator",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",
