@@ -206,6 +206,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/family-feud-game-maker", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/random-nba-team-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/random-mlb-team-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
+  entries.push({ path: "/random-nfl-team-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
+  entries.push({ path: "/charades-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });

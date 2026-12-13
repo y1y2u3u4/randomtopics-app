@@ -100,6 +100,7 @@ export default function FamilyFeudGameMakerPage() {
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/wheel-of-names", label: "Wheel of Names" },
         { href: "/trivia-questions", label: "Trivia questions" },
+        { href: "/charades-generator", label: "Charades party generator" },
         { href: "/charades", label: "Charades generator" },
         { href: "/pictionary-word-generator", label: "Pictionary word generator" },
         { href: "/random-team-generator", label: "Random team generator" },

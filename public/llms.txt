@@ -38,6 +38,8 @@
 - [Family Feud Game Maker](https://randomtopics.app/family-feud-game-maker): 24 built-in survey rounds in 4 party decks plus a custom question and point editor, flip-to-reveal answer board, 3 strikes (X) buzzer with sound effects, 1×/2×/3× multipliers, and live Team A vs. Team B scoreboard.
 - [Random NBA Team Generator](https://randomtopics.app/random-nba-team-generator): all 30 active NBA franchises with Eastern/Western Conference and 6 division filters, 1–8 team draws, NBA 2K 1v1 matchup mode, fantasy draft order, no-repeat draw history, and one-click copy.
 - [Random MLB Team Generator](https://randomtopics.app/random-mlb-team-generator): all 30 active MLB clubs with American League (AL) and National League (NL) and 6 division filters, 1–8 team draws, MLB The Show Away @ Home matchup mode, fantasy draft order, no-repeat draw history, and one-click copy.
+- [Random NFL Team Generator](https://randomtopics.app/random-nfl-team-generator): all 32 active NFL franchises with AFC/NFC conference and 8 division filters, 1–8 team draws, Madden 1v1 matchup mode, playoff/fantasy draft order, no-repeat draw history, and one-click copy.
+- [Charades Generator](https://randomtopics.app/charades-generator): 270 curated non-duplicate charades words across 6 categories (Christmas & Holiday, Movies, Actions, Animals, Easy for Kids, Hard for Adults) with Easy/Medium/Hard difficulty filtering, 60s/90s countdown timer, Got It & Skip buttons, live Team A/B scoreboard, and drawn-word history.
 
 ## Pages added 2026-10-18
 

@@ -114,6 +114,7 @@ export default function ScattergoriesListGeneratorPage() {
         { href: "/random-category-generator", label: "Random category generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/random-word-generator", label: "Random word generator" },
+        { href: "/charades-generator", label: "Charades party generator" },
         { href: "/charades", label: "Charades generator" },
         { href: "/pictionary-word-generator", label: "Pictionary word generator" },
         { href: "/trivia-questions", label: "Trivia questions" },

@@ -584,6 +584,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "All 30 MLB clubs, AL/NL & division filters, The Show matchups" },
   },
   {
+    href: "/random-nfl-team-generator",
+    emoji: "🏈",
+    label: { en: "Random NFL Team Generator" },
+    detail: { en: "All 32 NFL teams, AFC/NFC & 8 divisions, Madden 1v1 matchups" },
+  },
+  {
+    href: "/charades-generator",
+    emoji: "🎭",
+    label: { en: "Charades Generator" },
+    detail: { en: "270+ Christmas, movie & party words, 60s/90s timer & Team A/B scores" },
+  },
+  {
     href: "/town-name-generator",
     emoji: "🏘️",
     label: { en: "Town Name Generator" },

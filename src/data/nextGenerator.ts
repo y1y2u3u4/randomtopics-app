@@ -38,6 +38,9 @@ const RANDOM_COUNTRY = card("/random-country-generator", "Random Countries", "�
 const RANDOM_DATE = card("/random-date-generator", "Random Dates", "📅");
 const RANDOM_NBA_TEAM = card("/random-nba-team-generator", "Random NBA Team", "🏀");
 const RANDOM_MLB_TEAM = card("/random-mlb-team-generator", "Random MLB Team", "⚾");
+const SUPER_BOWL_SQUARES = card("/super-bowl-squares", "Super Bowl Squares", "🏈");
+const PICTIONARY_WORD = card("/pictionary-word-generator", "Pictionary Words", "✏️");
+const FAMILY_FEUD = card("/family-feud-game-maker", "Family Feud Maker", "🛎️");
 const RANDOM_NBA_PLAYER = card("/random-nba-player-generator", "Random NBA Player", "⛹️");
 const RANDOM_TEAM = card("/random-team-generator", "Random Team Maker", "👥");
 const TOWN_NAME = card("/town-name-generator", "Town Name Generator", "🏘️");
@@ -85,4 +88,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/witch-name-generator": [WIZARD_NAME, VILLAGE_NAME, TOWN_NAME],
   "/freaky-font-generator": [INSTAGRAM_FONT, FANCY_TEXT, ROBLOX_FONT],
   "/instagram-font-generator": [FREAKY_FONT, FANCY_TEXT, ROBLOX_FONT],
+  "/charades-generator": [PICTIONARY_WORD, FAMILY_FEUD, SCATTERGORIES],
+  "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

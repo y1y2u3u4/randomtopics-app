@@ -80,6 +80,7 @@ export default function PictionaryWordGeneratorPage() {
         { href: "/pictionary-words", label: "Pictionary word list" },
         { href: "/pictionary-phrase-generator", label: "Pictionary phrase generator" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+        { href: "/charades-generator", label: "Charades party generator" },
         { href: "/charades", label: "Charades generator" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/21-questions", label: "21 Questions game" },
