@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
+import { NEXT_GENERATOR_RESULT_EVENT } from "@/data/nextGenerator";
 import {
   KINDS, SLOT_COUNT, coverCrop, decodeShare, encodeShare, gridLayout, lookupItems, placeItem, searchItems, swapSlots,
   type GridItem, type GridKind, type Slots,
@@ -147,6 +148,7 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
     setSelected(null);
     setAdded(`Added “${item.title}” to square ${placed.index + 1} · ${placed.slots.filter(Boolean).length}/9`);
     track("generator_pick", { tool_type: cfg.toolType, slot: placed.index + 1, locale: "en" });
+    window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT));
   };
 
   const tapSlot = (i: number) => {

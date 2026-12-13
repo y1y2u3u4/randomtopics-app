@@ -6,9 +6,9 @@ import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/random-date-generator";
-const TITLE = "Random Date Generator: 1–100 Dates, Any Range (Free)";
+const TITLE = "Random Date Generator: Free Instant Picker (1–100 Dates)";
 const DESCRIPTION =
-  "Free random date generator: pick 1–100 random dates between any two days, exclude weekends & choose ISO, US or EU format. Copy list or download CSV.";
+  "Free instant random date generator: pick 1–100 dates in any range, exclude weekends, choose ISO/US/EU format & export CSV. No signup required.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -62,7 +62,7 @@ export default function RandomDateGeneratorPage() {
       heading={["Random Date", "Generator"]}
       intro="Pick random dates between any two days. Exclude weekends, choose ISO, US or EU format, and copy or download up to 100 dates at once."
       description={DESCRIPTION}
-      updated="2026-10-19"
+      updated="2026-12-13"
       faq={FAQ}
       inShort={
         <>
@@ -71,6 +71,11 @@ export default function RandomDateGeneratorPage() {
         </>
       }
       related={[
+        { href: "/random-country-generator", label: "Random country generator" },
+        { href: "/decision-maker", label: "Decision maker" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/number-randomizer", label: "Number randomizer" },
         { href: "/random-zip-code-generator", label: "Random ZIP code generator" },
         { href: "/random-team-generator", label: "Random team generator" },

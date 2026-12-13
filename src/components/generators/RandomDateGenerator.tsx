@@ -10,6 +10,13 @@ import {
 } from "@/lib/generators/randomDates";
 
 const COUNTS = [1, 5, 10, 25, 50, 100];
+const RANGE_PRESETS = [
+  { label: "This year (2026)", from: "2026-01-01", to: "2026-12-31" },
+  { label: "Next 30 days", from: "2026-12-13", to: "2027-01-12" },
+  { label: "Q1 2027", from: "2027-01-01", to: "2027-03-31" },
+  { label: "1990–2026", from: "1990-01-01", to: "2026-12-31" },
+];
+type DrawEntry = { id: number; range: string; preview: string; total: number };
 const FORMATS: { id: DateFormat; label: string }[] = [
   { id: "iso", label: "ISO 2026-10-19" },
   { id: "us", label: "US 10/19/2026" },
@@ -36,6 +43,7 @@ export default function RandomDateGenerator() {
   const [unique, setUnique] = useState(true);
   const [sorted, setSorted] = useState(false);
   const [days, setDays] = useState<number[]>([]);
+  const [history, setHistory] = useState<DrawEntry[]>([]);
   const [flash, setFlash] = useState("");
 
   const a = parseIso(start);
@@ -43,11 +51,29 @@ export default function RandomDateGenerator() {
   const error = a === null || b === null ? "Enter both dates." : b < a ? "The end date is before the start date." : "";
   const eligible = error ? 0 : countEligible(a!, b!, weekdaysOnly);
 
+  const runDraw = (fromStr: string, toStr: string) => {
+    const da = parseIso(fromStr);
+    const db = parseIso(toStr);
+    if (da === null || db === null || db < da) return;
+    if (!countEligible(da, db, weekdaysOnly)) return;
+    const out = pickDates(da, db, count, { excludeWeekends: weekdaysOnly, unique, sort: sorted }, createRng(newSeed()));
+    setDays(out);
+    if (out.length > 0) {
+      const preview = out.slice(0, 3).map((d) => formatDay(d, format)).join(", ") + (out.length > 3 ? ` +${out.length - 3}` : "");
+      setHistory((h) => [{ id: Date.now() + Math.random(), range: `${fromStr} → ${toStr}`, preview, total: out.length }, ...h].slice(0, 5));
+    }
+    track("generate_success", { ...ev, result_count: out.length, weekdays_only: weekdaysOnly, range_days: db - da + 1 });
+  };
+
   const generate = () => {
     if (error || !eligible) return;
-    const out = pickDates(a!, b!, count, { excludeWeekends: weekdaysOnly, unique, sort: sorted }, createRng(newSeed()));
-    setDays(out);
-    track("generate_success", { ...ev, result_count: out.length, weekdays_only: weekdaysOnly, range_days: b! - a! + 1 });
+    runDraw(start, end);
+  };
+
+  const applyPreset = (fromStr: string, toStr: string) => {
+    setStart(fromStr);
+    setEnd(toStr);
+    runDraw(fromStr, toStr);
   };
   const copy = async (what: string, text: string) => {
     if (!(await copyText(text))) return;
@@ -116,10 +142,39 @@ export default function RandomDateGenerator() {
         </div>
 
         {days.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-5">
-            <button type="button" className={ghost} onClick={() => copy("dates", shown.join("\n"))}>{flash === "dates" ? "Copied ✓" : "Copy dates"}</button>
-            <button type="button" className={ghost} data-date-csv onClick={() => { download("random-dates.csv", datesCsv(days)); track("download_result", { ...ev, format: "csv" }); }}>Download CSV</button>
-          </div>
+          <>
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-5">
+              <button type="button" className={ghost} onClick={generate}>Roll again</button>
+              <button type="button" className={ghost} onClick={() => copy("dates", shown.join("\n"))}>{flash === "dates" ? "Copied ✓" : "Copy dates"}</button>
+              <button type="button" className={ghost} data-date-csv onClick={() => { download("random-dates.csv", datesCsv(days)); track("download_result", { ...ev, format: "csv" }); }}>Download CSV</button>
+            </div>
+            <div className="mt-5 pt-4 border-t border-white/10">
+              <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] text-center mb-2">Try another range</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {RANGE_PRESETS.map((p) => (
+                  <button key={p.label} type="button" onClick={() => applyPreset(p.from, p.to)} className="px-3 py-1.5 rounded-lg text-xs border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors">
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {history.length > 1 && (
+              <div className="mt-4 pt-3 border-t border-white/10" data-date-history>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">Recent draws ({history.length})</p>
+                  <button type="button" onClick={() => setHistory([])} className="text-xs text-[var(--text-muted)] hover:text-[var(--neon-cyan)] underline">Clear</button>
+                </div>
+                <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
+                  {history.map((h) => (
+                    <li key={h.id} className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.02] px-3 py-1.5">
+                      <span className="truncate font-medium text-[var(--text-primary)]">{h.preview}</span>
+                      <span className="shrink-0 text-[var(--text-muted)] tabular-nums">{h.range}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

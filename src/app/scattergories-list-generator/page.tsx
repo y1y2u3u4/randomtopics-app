@@ -109,6 +109,8 @@ export default function ScattergoriesListGeneratorPage() {
       related={[
         { href: "/christmas-name-generator", label: "Christmas name generator" },
         { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/decision-maker", label: "Decision maker" },
+        { href: "/heads-or-tails", label: "Heads or tails coin flip" },
         { href: "/random-category-generator", label: "Random category generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/random-word-generator", label: "Random word generator" },

@@ -14,9 +14,11 @@ const PATH = "/random-country-generator";
 // Old desc  (rollback, 2026-12-08, 154 chars): "Pick 1 to 20 random countries in 1 click from all 195 UN nations—with flags, capitals & continents. Filter by region or size, no repeats. Free, no signup."
 // Old title (rollback, 2026-12-12, 57 chars): "Random Country Generator: 195 Countries, Flags & Capitals"
 // Old desc  (rollback, 2026-12-12, 145 chars): "Pick 1–20 random countries from all 195 UN nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup."
-const TITLE = "Random Country Generator: Free 1-Click Picker (195 Flags)";
+// Old title (rollback, 2026-12-12, 57 chars): "Random Country Generator: Free 1-Click Picker (195 Flags)"
+// Old desc  (rollback, 2026-12-12, 146 chars): "Pick 1–20 random countries instantly from 195 nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup."
+const TITLE = "Random Country Generator: Instant Free 195 Countries/Flags";
 const DESCRIPTION =
-  "Pick 1–20 random countries instantly from 195 nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup.";
+  "Free random country generator: pick 1–20 countries instantly from 195 nations with flags & capitals. Filter by continent, no repeats, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator — world flags" });
 
@@ -76,15 +78,18 @@ export default function RandomCountryGeneratorPage() {
       heading={["Random Country", "Generator"]}
       intro="Pick 1 to 20 random countries instantly from all 195 nations with flags, capitals & continents — filter by region or size, no repeats. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-12-12"
+      updated="2026-12-13"
       faq={FAQ}
       inShort="Click Generate to pick 1, 5, 10, or 20 random real countries instantly from all 195 UN nations, complete with flag, capital, and continent. Filter by continent or population band with no repeats, then copy the list or share a link — free and no signup."
       related={[
         { href: "/random-city-generator", label: "Random city generator" },
         { href: "/random-state-generator", label: "Random state generator" },
+        { href: "/random-date-generator", label: "Random date generator" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/country-name-generator", label: "Fictional country names" },
         { href: "/random-food-generator", label: "Random food generator" },
-        { href: "/wheel-of-names", label: "Wheel of names" },
       ]}
       content={
         <>
