@@ -1113,6 +1113,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Character Counter" },
     detail: { en: "Live character, word, sentence & reading time counts + 6 social & SEO limit bars" },
   },
+  {
+    href: "/compound-interest-calculator",
+    emoji: "📈",
+    label: { en: "Compound Interest Calculator" },
+    detail: { en: "Monthly contributions, Daily/Monthly/Annual compounding, Rule of 72, SVG chart & CSV" },
+  },
+  {
+    href: "/loan-calculator",
+    emoji: "🏦",
+    label: { en: "Loan Calculator" },
+    detail: { en: "Monthly payment, extra-payment interest savings, Yearly/Monthly amortization & CSV" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

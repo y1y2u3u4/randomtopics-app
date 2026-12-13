@@ -229,6 +229,14 @@ export default function AgeCalculatorPage() {
             <Link prefetch={false} href="/character-counter" className={linkClass}>
               Character Counter
             </Link>
+            , plan retirement or college savings with our{" "}
+            <Link prefetch={false} href="/compound-interest-calculator" className={linkClass}>
+              Compound Interest Calculator
+            </Link>
+            , calculate monthly loan payments and early payoff savings on the{" "}
+            <Link prefetch={false} href="/loan-calculator" className={linkClass}>
+              Loan Calculator
+            </Link>
             , organize birthday party or wedding tables with the{" "}
             <Link
               prefetch={false}

@@ -150,6 +150,8 @@ export default function Home() {
                 { emoji: "🔤", label: "Case Converter", detail: "Sentence, AP Title, UPPER, camel & snake_case", href: "/case-converter" },
                 { emoji: "⚖️", label: "BMI Calculator", detail: "US Imperial & Metric WHO BMI, gauge & healthy weight", href: "/bmi-calculator" },
                 { emoji: "🔢", label: "Character Counter", detail: "Live words, chars & 6 social/SEO platform limits", href: "/character-counter" },
+                { emoji: "📈", label: "Compound Interest Calculator", detail: "Monthly growth, Rule of 72, SVG chart & CSV", href: "/compound-interest-calculator" },
+                { emoji: "🏦", label: "Loan Calculator", detail: "Monthly payment, extra payoff & amortization CSV", href: "/loan-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },

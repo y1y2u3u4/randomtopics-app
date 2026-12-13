@@ -261,6 +261,14 @@ export default function TipCalculatorPage() {
             <Link prefetch={false} href="/character-counter" className={linkClass}>
               Character Counter
             </Link>
+            , forecast savings and investment compounding on the{" "}
+            <Link prefetch={false} href="/compound-interest-calculator" className={linkClass}>
+              Compound Interest Calculator
+            </Link>
+            , calculate monthly loan payments and amortization schedules on our{" "}
+            <Link prefetch={false} href="/loan-calculator" className={linkClass}>
+              Loan Calculator
+            </Link>
             , settle who pays for dessert with a{" "}
             <Link prefetch={false} href="/coin-flip" className={linkClass}>
               3D Coin Flip
