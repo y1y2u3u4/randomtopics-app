@@ -41,6 +41,8 @@ const DICE_ROLLER = card("/dice-roller", "Dice Roller", "🎲");
 const COIN_FLIP = card("/coin-flip", "3D Coin Flip", "🪙");
 const COUNTDOWN_TIMER = card("/countdown-timer", "Online Countdown Timer", "⏱️");
 const STOPWATCH = card("/stopwatch", "Online Stopwatch", "⏲️");
+const PERCENTAGE_CALC = card("/percentage-calculator", "Percentage Calculator", "📊");
+const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
 const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
 const TRIVIA = card("/trivia-questions", "Trivia Questions", "❓");
@@ -119,5 +121,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/percentage-calculator": [COUNTDOWN_TIMER, STOPWATCH, RANDOM_NUMBER],
   "/imposter-game": [WAVELENGTH_GAME, CHARADES_GEN, FAMILY_FEUD],
   "/wavelength-game": [IMPOSTER_GAME, FAMILY_FEUD, ICEBREAKER_QUESTIONS],
+  "/seating-chart-generator": [RANDOM_GROUP, WHEEL_OF_NAMES, COUNTDOWN_TIMER],
+  "/age-calculator": [PERCENTAGE_CALC, COUNTDOWN_TIMER, RANDOM_DATE],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

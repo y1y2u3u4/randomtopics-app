@@ -707,4 +707,76 @@ main:has([data-next-generator]) [data-play-next] { display: none; }
     text-align: right !important;
     background: #f9fafb !important;
   }
+
+  /* /seating-chart-generator: clean printable seating chart (Classroom / Round / Banquet) */
+  body:has([data-seating-print]),
+  body:has([data-seating-print]) main {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body:has([data-seating-print])::before {
+    display: none !important;
+  }
+
+  body:has([data-seating-print]) > *:not(:has([data-seating-print])),
+  body:has([data-seating-print]) main > *:not(:has([data-seating-print])),
+  body:has([data-seating-print]) [data-seating-controls],
+  body:has([data-seating-print]) nav,
+  body:has([data-seating-print]) footer,
+  body:has([data-seating-print]) aside,
+  body:has([data-seating-print]) iframe,
+  body:has([data-seating-print]) .orb,
+  body:has([data-seating-print]) [id*="mediavine"],
+  body:has([data-seating-print]) [class*="mediavine"],
+  body:has([data-seating-print]) [class*="mv-ad"] {
+    display: none !important;
+  }
+
+  [data-seating-print] {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  [data-seating-print] .seating-print-header {
+    border-bottom: 1.5pt solid #111827 !important;
+  }
+
+  [data-seating-print] .seating-print-title,
+  [data-seating-print] .seating-print-sub,
+  [data-seating-print] .seating-print-brand,
+  [data-seating-print] p,
+  [data-seating-print] span {
+    color: #111827 !important;
+  }
+
+  [data-seating-print] .seating-front-board,
+  [data-seating-print] .seating-banquet-surface {
+    background: #f3f4f6 !important;
+    border: 1.25pt solid #111827 !important;
+  }
+
+  [data-seating-print] .seating-table-card {
+    background: #ffffff !important;
+    border: 1pt solid #6b7280 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-seating-print] .seating-round-circle {
+    background: #f9fafb !important;
+    border: 1.5pt solid #111827 !important;
+    box-shadow: none !important;
+  }
+
+  [data-seating-print] .seating-seat-card {
+    background: #ffffff !important;
+    border: 0.75pt solid #4b5563 !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+  }
 }

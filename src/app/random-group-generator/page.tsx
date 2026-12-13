@@ -124,6 +124,7 @@ export default function RandomGroupGeneratorPage() {
               the <Link prefetch={false} href="/classroom-timer" className="text-[var(--neon-cyan)] hover:underline">classroom timer</Link>. Picking teams for a game or sport?
               The <Link prefetch={false} href="/random-team-generator" className="text-[var(--neon-cyan)] hover:underline">random team generator</Link> balances by skill.
               Need one name, not groups? Use the <Link prefetch={false} href="/random-name-picker" className="text-[var(--neon-cyan)] hover:underline">random name picker</Link>.
+              Assigning individual classroom desks or reception tables with keep-apart rules? Try our <Link prefetch={false} href="/seating-chart-generator" className="text-[var(--neon-cyan)] hover:underline">seating chart generator</Link>.
               Can&apos;t decide which activity to run? <Link prefetch={false} href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">Spin the wheel</Link> or use the <Link prefetch={false} href="/decision-maker" className="text-[var(--neon-cyan)] hover:underline">decision maker</Link>.
             </p>
           </div>

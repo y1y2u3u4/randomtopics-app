@@ -117,6 +117,8 @@ export default function CountdownTimerPage() {
       related={[
         { href: "/stopwatch", label: "Online Stopwatch (Laps & CSV)" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
+        { href: "/age-calculator", label: "Exact Age Calculator" },
+        { href: "/seating-chart-generator", label: "Seating Chart Generator" },
         { href: "/classroom-timer", label: "Classroom Timer (Routines)" },
         { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/dice-roller", label: "Dice Roller" },
@@ -218,6 +220,14 @@ export default function CountdownTimerPage() {
             , or run quick discount, tax, and percent-change math with our{" "}
             <Link prefetch={false} href="/percentage-calculator" className={linkClass}>
               Percentage Calculator
+            </Link>
+            , calculate exact birthdays and 10,000-day anniversaries with our{" "}
+            <Link prefetch={false} href="/age-calculator" className={linkClass}>
+              Exact Age Calculator
+            </Link>
+            , or arrange classroom and wedding tables using our{" "}
+            <Link prefetch={false} href="/seating-chart-generator" className={linkClass}>
+              Seating Chart Generator
             </Link>
             . Need a quick tie-breaker or turn picker while your timer runs?
             Toss a{" "}
