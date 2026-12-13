@@ -128,6 +128,8 @@ export default function Home() {
                 { emoji: "🧙‍♀️", label: "Witch Name Generator", detail: "Gothic, herbal & celestial covens", href: "/witch-name-generator" },
               ] },
               { heading: "Party games", tools: [
+                { emoji: "🕵️", label: "Imposter Word Game", detail: "Pass-and-play deduction, 3–12 players", href: "/imposter-game" },
+                { emoji: "📡", label: "Wavelength Spectrum Game", detail: "Interactive dial, 108 prompts & team scores", href: "/wavelength-game" },
                 { emoji: "🎭", label: "Charades Generator", detail: "600+ words + round timer", href: "/charades" },
                 { emoji: "🤥", label: "Two Truths and a Lie", detail: "Ideas to bluff with", href: "/topics/two-truths-and-a-lie-ideas" },
                 { emoji: "👉", label: "Most Likely To", detail: "Group voting questions", href: "/most-likely-to" },

@@ -33,6 +33,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-mlb-team-generator", label: "Random MLB Team Generator", emoji: "⚾", blurb: "All 30 MLB clubs & The Show matchups", groups: ["party"] },
   { href: "/random-nfl-team-generator", label: "Random NFL Team Generator", emoji: "🏈", blurb: "All 32 NFL teams & Madden 1v1 matchups", groups: ["party"] },
   { href: "/charades-generator", label: "Charades Generator", emoji: "🎭", blurb: "270+ Christmas, movie & party words with timer", groups: ["party", "classroom"] },
+  { href: "/imposter-game", label: "Imposter Word Game", emoji: "🕵️", blurb: "Pass-and-play word deduction for 3–12 players with 192 words & timer", groups: ["party", "classroom"] },
+  { href: "/wavelength-game", label: "Wavelength Spectrum Game", emoji: "📡", blurb: "Interactive spectrum dial with 108 opposite pairs, 2-team & Co-op scoring", groups: ["party", "classroom"] },
   { href: "/icebreaker-questions", label: "Icebreaker Questions Generator", emoji: "🧊", blurb: "252+ work, Zoom, Christmas party & classroom prompts", groups: ["party", "classroom", "speaking"] },
   { href: "/team-name-generator", label: "Team Name Generator", emoji: "🏅", blurb: "252+ work, trivia, sports, gaming & holiday team names + keyword blender", groups: ["names", "party", "classroom"] },
   { href: "/random-bible-verse-generator", label: "Random Bible Verse Generator", emoji: "📖", blurb: "196 public-domain KJV verses across 7 topics + daily Verse of the Day", groups: ["creative", "classroom"] },
