@@ -63,7 +63,7 @@ const pages = [
     absoluteRe: /title:\s*\{\s*absolute:\s*P\.title\s*\}/,
     startsWith: "Zalgo Text Generator",
     titleMust: ["Cursed", "Copy & Paste"],
-    descStartsWith: "Generate Zalgo text & cursed glitch fonts instantly!",
+    descStartsWith: "Free instant Zalgo text & cursed glitch generator:",
     descMust: ["copy & paste for Discord, TikTok & Reddit", "no signup"],
   },
   {

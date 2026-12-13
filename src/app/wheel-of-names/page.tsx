@@ -7,9 +7,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/wheel-of-names";
-const TITLE = "Wheel of Names — Free Spinning Wheel to Pick a Name";
+// Old title (rollback, 2026-12-13, 52 chars): "Wheel of Names — Free Spinning Wheel to Pick a Name"
+// Old desc  (rollback, 2026-12-13, 206 chars): "Type or paste your names, spin the wheel and get a random winner. Edit the wheel any time, remove winners after each spin, shuffle, sort and share a link. Free, no signup, and your list stays in your browser."
+const TITLE = "Wheel of Names — Free Instant Random Name Picker Wheel";
 const DESCRIPTION =
-  "Type or paste your names, spin the wheel and get a random winner. Edit the wheel any time, remove winners after each spin, shuffle, sort and share a link. Free, no signup, and your list stays in your browser.";
+  "Free instant Wheel of Names spinner: paste up to 200 names, click Spin for a fair random winner, remove winners & share a link. Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Wheel of Names — a colorful spinning wheel with names" });
 
@@ -69,9 +71,9 @@ export default function WheelOfNamesPage() {
       path={PATH}
       name="Wheel of Names"
       heading={["Wheel of", "Names"]}
-      intro="Type your names, spin the wheel and let it pick. Edit the list any time, drop winners after each spin, and share the wheel with a link."
+      intro="Paste up to 200 names, click Spin for a fair random winner, remove winners after each spin & share a link. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-10-28"
+      updated="2026-12-13"
       faq={FAQ}
       afterTool={<WheelFamilyLinks path={PATH} />}
       inShort="Put one name per line in the box, press Spin and the wheel lands on a random winner. Turn on 'Remove the winner after each spin' to avoid repeats, shuffle or sort the list, and copy a link that reopens the same wheel. It is free, needs no signup and keeps your names in your browser."
