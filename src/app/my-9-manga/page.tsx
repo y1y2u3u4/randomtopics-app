@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-manga";
-const TITLE = "My 9 Manga Template — Make a 3×3 Grid of Your 9 Favorite Manga";
+const TITLE = "My 9 Manga: Free Instant 3x3 Grid Maker (HD PNG, 2026)";
 const DESCRIPTION =
-  "Free My 9 Manga template: search any manga, manhwa or manhua, pick your 9 favorites and download a 1080×1080 3×3 cover grid or story image. Covers from AniList, no signup, no watermark.";
+  "Free My 9 Manga (#my9manga) 3x3 template: search manga, manhwa or manhua covers, rank your 9 & export HD PNG with no watermark. Instant, no signup.";
 
 const SOCIAL = generatorSocial({ card: "my-9-manga", title: TITLE, description: DESCRIPTION, alt: "My 9 Manga template — a 3×3 grid" });
 
@@ -39,7 +39,7 @@ export default function MyNineMangaPage() {
       compactHeroOnMobile
       path={PATH}
       name="My 9 Manga"
-      heading={["My 9", "Manga"]}
+      heading={["My 9 Manga Template:", "9 Manga That Shaped Me"]}
       intro="Pick the 9 manga that made you and download a square or story-size cover grid. Manhwa and manhua included. No signup, no watermark."
       description={DESCRIPTION}
       updated="2026-11-03"
