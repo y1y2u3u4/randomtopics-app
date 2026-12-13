@@ -15,6 +15,7 @@ const expected = [
   "/christmas-name-generator",
   "/coin-flip",
   "/conversation",
+  "/countdown-timer",
   "/debate",
   "/decision-maker",
   "/es/topics/most-likely-to-questions",

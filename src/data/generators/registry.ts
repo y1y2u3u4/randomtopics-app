@@ -1047,6 +1047,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "3D Coin Flip" },
     detail: { en: "Fair 50/50 3D coin flipper, Best of 3/5/7, 100x batch & custom labels" },
   },
+  {
+    href: "/countdown-timer",
+    emoji: "⏱️",
+    label: { en: "Online Countdown Timer" },
+    detail: { en: "Zero-drift fullscreen timer, 4 multi-timers, 4 alarms & event date mode" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

@@ -136,6 +136,7 @@ export default function CoinFlipPage() {
         </>
       }
       related={[
+        { href: "/countdown-timer", label: "Online Countdown Timer" },
         { href: "/dice-roller", label: "Dice Roller" },
         { href: "/flip-a-coin", label: "Flip a Coin (1–10 Coins)" },
         { href: "/heads-or-tails", label: "Heads or Tails" },
@@ -272,6 +273,10 @@ export default function CoinFlipPage() {
             , or{" "}
             <Link prefetch={false} href="/wheel-of-names" className={linkClass}>
               Wheel of Names
+            </Link>
+            , time rounds with our{" "}
+            <Link prefetch={false} href="/countdown-timer" className={linkClass}>
+              Online Countdown Timer
             </Link>
             , or browse every free randomizer on the{" "}
             <Link prefetch={false} href="/" className={linkClass}>
