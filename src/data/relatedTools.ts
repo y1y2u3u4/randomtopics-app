@@ -50,6 +50,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/age-calculator", label: "Exact Age Calculator", emoji: "🎂", blurb: "Chronological years, months & days, birthday countdown, zodiac & 10,000-day milestones", groups: ["classroom", "dates"] },
   { href: "/tip-calculator", label: "Tip Calculator", emoji: "💵", blurb: "US pre-tax tip calculator, 1–20 person even bill split, round up per person & Venmo copy", groups: ["classroom", "party", "text"] },
   { href: "/case-converter", label: "Case Converter", emoji: "🔤", blurb: "8 instant case formats (Sentence, AP Title, UPPER, lower, camelCase, snake_case, kebab-case) + live stats", groups: ["text", "creative", "classroom"] },
+  { href: "/bmi-calculator", label: "BMI Calculator", emoji: "⚖️", blurb: "US Imperial & Metric adult BMI calculator with WHO category gauge, healthy weight range & BMI Prime", groups: ["classroom", "dates"] },
+  { href: "/character-counter", label: "Character Counter", emoji: "🔢", blurb: "Live characters (with/without spaces), words, sentences, reading time & 6 social/SEO platform limits", groups: ["text", "creative", "classroom"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

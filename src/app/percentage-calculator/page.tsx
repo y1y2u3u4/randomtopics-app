@@ -282,6 +282,14 @@ export default function PercentageCalculatorPage() {
             <Link prefetch={false} href="/case-converter" className={linkClass}>
               Case Converter
             </Link>
+            , calculate Imperial or Metric Body Mass Index on the{" "}
+            <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
+              BMI Calculator
+            </Link>
+            , track live word counts and social/SEO limits with the{" "}
+            <Link prefetch={false} href="/character-counter" className={linkClass}>
+              Character Counter
+            </Link>
             , arrange classroom or event tables with the{" "}
             <Link
               prefetch={false}

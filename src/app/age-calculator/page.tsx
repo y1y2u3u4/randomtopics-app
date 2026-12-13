@@ -221,6 +221,14 @@ export default function AgeCalculatorPage() {
             <Link prefetch={false} href="/case-converter" className={linkClass}>
               Case Converter
             </Link>
+            , check adult Body Mass Index and healthy weight ranges on our{" "}
+            <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
+              BMI Calculator
+            </Link>
+            , count characters and social/SEO limits with the{" "}
+            <Link prefetch={false} href="/character-counter" className={linkClass}>
+              Character Counter
+            </Link>
             , organize birthday party or wedding tables with the{" "}
             <Link
               prefetch={false}
