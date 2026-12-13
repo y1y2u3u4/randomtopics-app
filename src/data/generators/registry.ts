@@ -1197,6 +1197,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Savings Calculator" },
     detail: { en: "High-yield APY savings growth with monthly deposits, compounding, SVG chart & CSV" },
   },
+  {
+    href: "/retirement-calculator",
+    emoji: "🏖️",
+    label: { en: "Retirement Calculator" },
+    detail: { en: "US 401(k) nest egg, inflation-adjusted today's $, 4% rule income, SVG chart & CSV" },
+  },
+  {
+    href: "/fraction-calculator",
+    emoji: "➗",
+    label: { en: "Fraction Calculator" },
+    detail: { en: "Add, subtract, multiply & divide fractions & mixed numbers with GCD steps" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

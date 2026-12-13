@@ -113,6 +113,8 @@ export default function SavingsCalculatorPage() {
         </>
       }
       related={[
+        { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
+        { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/compound-interest-calculator", label: "Compound Interest Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
@@ -246,6 +248,14 @@ export default function SavingsCalculatorPage() {
             , calculate checkout and reverse US sales tax on the{" "}
             <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
               Sales Tax Calculator
+            </Link>
+            , project your 401(k) nest egg and 4% rule monthly income on our{" "}
+            <Link prefetch={false} href="/retirement-calculator" className={linkClass}>
+              US Retirement Calculator
+            </Link>
+            , simplify everyday ratios and mixed numbers with our{" "}
+            <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
+              Fraction Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

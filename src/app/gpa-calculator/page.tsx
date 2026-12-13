@@ -111,6 +111,8 @@ export default function GpaCalculatorPage() {
         </>
       }
       related={[
+        { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
+        { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
@@ -224,6 +226,14 @@ export default function GpaCalculatorPage() {
             , plan internship hourly-to-annual earnings on our{" "}
             <Link prefetch={false} href="/salary-calculator" className={linkClass}>
               Salary Calculator
+            </Link>
+            , solve homework fractions and mixed numbers with GCD step-by-step work on the{" "}
+            <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
+              Fraction Calculator
+            </Link>
+            , forecast post-graduation 401(k) savings and 4% rule income on our{" "}
+            <Link prefetch={false} href="/retirement-calculator" className={linkClass}>
+              US Retirement Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

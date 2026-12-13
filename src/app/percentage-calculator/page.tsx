@@ -121,6 +121,8 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
+        { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
         { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/unit-converter", label: "All-in-One Unit Converter" },
@@ -333,6 +335,14 @@ export default function PercentageCalculatorPage() {
             , project long-term investment growth on our{" "}
             <Link prefetch={false} href="/compound-interest-calculator" className={linkClass}>
               Compound Interest Calculator
+            </Link>
+            , plan your 401(k) nest egg and 4% rule monthly retirement income on the{" "}
+            <Link prefetch={false} href="/retirement-calculator" className={linkClass}>
+              US Retirement Calculator
+            </Link>
+            , add, subtract, multiply, divide, and simplify fractions step by step on our{" "}
+            <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
+              Fraction Calculator
             </Link>
             , estimate monthly loan payments and extra-payoff savings on the{" "}
             <Link prefetch={false} href="/loan-calculator" className={linkClass}>
