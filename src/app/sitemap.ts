@@ -211,6 +211,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/icebreaker-questions", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/team-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/random-bible-verse-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
+  entries.push({ path: "/random-aesthetic-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });

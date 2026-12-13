@@ -1017,6 +1017,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Bible Verse Generator" },
     detail: { en: "196 public-domain KJV verses across 7 topics + Verse of the Day" },
   },
+  {
+    href: "/random-aesthetic-generator",
+    emoji: "🎨",
+    label: { en: "Random Aesthetic Generator" },
+    detail: { en: "66 aesthetics, 5-color HEX palettes, outfit, room & OC prompts" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

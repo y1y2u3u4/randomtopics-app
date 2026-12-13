@@ -110,6 +110,7 @@ export default function FreakyFontGeneratorPage() {
       }
       related={[
         { href: "/instagram-font-generator", label: "Instagram font generator" },
+        { href: "/random-aesthetic-generator", label: "Random aesthetic generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/cursed-text-generator", label: "Cursed text generator" },
         { href: "/glitch-text-generator", label: "Glitch text generator" },
@@ -166,8 +167,12 @@ export default function FreakyFontGeneratorPage() {
             Styling your Instagram profile? Open the{" "}
             <Link prefetch={false} href="/instagram-font-generator" className={linkClass}>
               Instagram font generator
-            </Link>{" "}
-            or{" "}
+            </Link>
+            , roll a matching vibe with the{" "}
+            <Link prefetch={false} href="/random-aesthetic-generator" className={linkClass}>
+              random aesthetic generator
+            </Link>
+            , or try the{" "}
             <Link prefetch={false} href="/aesthetic-bio-maker" className={linkClass}>
               aesthetic bio maker
             </Link>

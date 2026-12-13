@@ -96,5 +96,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/icebreaker-questions": [QOTD, WYR, CHARADES_GEN],
   "/team-name-generator": [ICEBREAKER_QUESTIONS, FAMILY_FEUD, RANDOM_NFL_TEAM],
   "/random-bible-verse-generator": [QOTD, ICEBREAKER_QUESTIONS, CHRISTMAS_NAME],
+  "/random-aesthetic-generator": [INSTAGRAM_FONT, FREAKY_FONT, WITCH_NAME],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };
