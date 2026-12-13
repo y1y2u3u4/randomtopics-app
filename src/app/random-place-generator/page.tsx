@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import RandomPlaceGenerator from "@/components/generators/RandomPlaceGenerator";
+import RandomWorldLocation from "@/components/generators/RandomWorldLocation";
+import { LAND_BOXES } from "@/lib/generators/randomWorldLocation";
 import { PLACES, placeGenerator } from "@/lib/generators/randomPlace";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
@@ -17,7 +19,7 @@ const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE,
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["random place generator", "random location generator", "random setting generator", "writing prompt place", "random place to draw", "random landmark generator", "random fantasy location generator", "where in the world generator"],
+  keywords: ["random place generator", "random location generator", "random setting generator", "writing prompt place", "random place to draw", "random landmark generator", "random fantasy location generator", "where in the world generator", "random place in the world", "random location in the world", "random coordinates generator", "give me a random location"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -34,6 +36,11 @@ const FAQ = [
     question: "Is this a random location generator too?",
     answer:
       "Yes. A random location generator and a random place generator do the same job: each click gives you a location with a one-line description. Pick Landmarks and cities or Natural wonders for real locations around the world, Everyday for ordinary settings, or Fantasy for invented ones.",
+  },
+  {
+    question: "Can it pick a random location in the world with coordinates?",
+    answer:
+      `Yes. Use the Random location in the world tool on this page: it picks random latitude and longitude inside one of ${LAND_BOXES.length} land regions on six continents, shows the country, and links to Google Maps and Street View. Points stay on land, though a few may fall in a lake or a remote area without Street View coverage.`,
   },
   {
     question: "What is a random place generator?",
@@ -76,7 +83,7 @@ export default function RandomPlacePage() {
       heading={["Random Place &", "Location Generator"]}
       intro={`Get a random place with a one-line description from a list of ${PLACES.length}: everyday settings, real landmarks, natural wonders and fantasy locations. Filter by type and mood, 10 per click, free and no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-11-25"
+      updated="2026-12-14"
       faq={FAQ}
       inShort={
         <>
@@ -106,6 +113,13 @@ export default function RandomPlacePage() {
             for a game. Need a random city with a made-up name instead? Use the{" "}
             <Link prefetch={false} href="/random-city-generator" className={linkClass}>random city generator</Link>.
           </p>
+          <SectionTitle>Random location in the world</SectionTitle>
+          <p>
+            Want a real spot on the map instead of a setting? Pick a random location in the world: the tool drops a pin at random coordinates
+            inside one of {LAND_BOXES.length} land regions across six continents, then opens it in Google Maps or Street View. Use it for
+            GeoGuessr-style guessing games, travel daydreams or a story set somewhere you have never been.
+          </p>
+          <RandomWorldLocation />
           <SectionTitle>Four types of place</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Everyday places:</strong> laundromats, diners, night buses. Great for realistic fiction and drawing.</li>
