@@ -111,6 +111,8 @@ export default function LoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
+        { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -271,6 +273,14 @@ export default function LoanCalculatorPage() {
             , check adult Body Mass Index on our{" "}
             <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
               BMI Calculator
+            </Link>
+            , compare high-APR payoff timelines and +$50/+$100 savings on our{" "}
+            <Link prefetch={false} href="/credit-card-payoff-calculator" className={linkClass}>
+              Credit Card Payoff Calculator
+            </Link>
+            , map monthly take-home cash flow on the{" "}
+            <Link prefetch={false} href="/budget-calculator" className={linkClass}>
+              50/30/20 Budget Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -113,6 +113,8 @@ export default function SavingsCalculatorPage() {
         </>
       }
       related={[
+        { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
+        { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
         { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
@@ -256,6 +258,14 @@ export default function SavingsCalculatorPage() {
             , simplify everyday ratios and mixed numbers with our{" "}
             <Link prefetch={false} href="/fraction-calculator" className={linkClass}>
               Fraction Calculator
+            </Link>
+            , calculate how fast extra payments clear revolving debt on our{" "}
+            <Link prefetch={false} href="/credit-card-payoff-calculator" className={linkClass}>
+              Credit Card Payoff Calculator
+            </Link>
+            , organize your monthly income into Needs, Wants, and Savings on the{" "}
+            <Link prefetch={false} href="/budget-calculator" className={linkClass}>
+              50/30/20 Budget Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

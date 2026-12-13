@@ -110,6 +110,8 @@ export default function SalaryCalculatorPage() {
         </>
       }
       related={[
+        { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
+        { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
@@ -275,6 +277,14 @@ export default function SalaryCalculatorPage() {
             , project high-yield emergency fund growth on the{" "}
             <Link prefetch={false} href="/savings-calculator" className={linkClass}>
               High-Yield Savings Calculator
+            </Link>
+            , turn your monthly or biweekly paycheck into a 50/30/20 plan on our{" "}
+            <Link prefetch={false} href="/budget-calculator" className={linkClass}>
+              Monthly Budget Calculator
+            </Link>
+            , see how fast extra payments clear card balances on the{" "}
+            <Link prefetch={false} href="/credit-card-payoff-calculator" className={linkClass}>
+              Credit Card Payoff Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

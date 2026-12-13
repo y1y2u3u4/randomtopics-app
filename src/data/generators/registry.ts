@@ -1209,6 +1209,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Fraction Calculator" },
     detail: { en: "Add, subtract, multiply & divide fractions & mixed numbers with GCD steps" },
   },
+  {
+    href: "/credit-card-payoff-calculator",
+    emoji: "💳",
+    label: { en: "Credit Card Payoff Calculator" },
+    detail: { en: "Payoff months, target-month payment solver, +$50/+$100 savings & CSV" },
+  },
+  {
+    href: "/budget-calculator",
+    emoji: "📊",
+    label: { en: "50/30/20 Budget Calculator" },
+    detail: { en: "Monthly, biweekly & annual take-home budget split, 70/20/10 & actuals tracker" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
