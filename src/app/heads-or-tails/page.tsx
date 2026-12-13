@@ -6,9 +6,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/heads-or-tails";
-const TITLE = "Heads or Tails — Free Online Coin Flip with Series Score";
+const TITLE = "Heads or Tails — Free Instant 50/50 Coin Flip (No Login)";
 const DESCRIPTION =
-  "Heads or tails? Flip the coin online, call your side, play best of 3, 5 or 7 and track your streaks and totals. A fair 50/50 coin flip that works on any phone. Free, no signup.";
+  "Heads or tails? Flip a fair 50/50 coin online in 1 click—call your side, play best of 3, 5 or 7 & track live streaks. Free, instant, no signup.";
 
 const SOCIAL = generatorSocial({ card: "heads-or-tails", title: TITLE, description: DESCRIPTION, alt: "Heads or Tails — a gold coin showing heads" });
 
@@ -61,15 +61,18 @@ export default function HeadsOrTailsPage() {
       heading={["Heads or", "Tails"]}
       intro="Heads or tails? Flip the coin, keep score in a best-of series and watch your streaks."
       description={DESCRIPTION}
-      updated="2026-10-28"
+      updated="2026-12-13"
       faq={FAQ}
       inShort="Press Flip to get heads or tails from a fair 50/50 coin. Call your side first, play best of 3, 5 or 7, and see heads and tails percentages, streaks and the last 30 flips. Free, with nothing to download."
       related={[
+        { href: "/decision-maker", label: "Decision maker" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/flip-a-coin", label: "Flip a coin (1 to 10 coins)" },
         { href: "/toss-a-coin", label: "Toss a coin" },
         { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
         { href: "/dice-roller", label: "Dice roller" },
-        { href: "/decision-maker", label: "Decision maker" },
       ]}
       content={
         <>

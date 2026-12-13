@@ -45,8 +45,8 @@ const wave9Pages = [
     title: mangaTitle,
     desc: mangaDesc,
     startsWith: "My 9 Manga",
-    titleHooks: ["Free Instant", "3x3 Grid Maker", "HD PNG", "2026"],
-    descHooks: ["Free My 9 Manga (#my9manga)", "3x3 template", "HD PNG", "no watermark", "no signup"],
+    titleHooks: ["Template", "#my9manga", "Free", "3x3 Maker", "HD PNG"],
+    descHooks: ["Free My 9 Manga (#my9manga)", "3x3 template", "HD PNG", "no watermark", "no login"],
     h1Check: () => mangaSrc.includes('heading={["My 9 Manga Template:", "9 Manga That Shaped Me"]}'),
   },
   {

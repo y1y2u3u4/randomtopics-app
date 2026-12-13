@@ -32,6 +32,10 @@ const RANDOM_DRAWING = card("/random-drawing-generator", "Random Drawing", "✏�
 const RANDOM_THEME = card("/random-theme-generator", "Random Themes", "🎨");
 const RANDOM_WORD = card("/random-word-generator", "Random Words", "🔠");
 const SCATTERGORIES = card("/scattergories-list-generator", "Scattergories Lists", "🎲");
+const HEADS_OR_TAILS = card("/heads-or-tails", "Heads or Tails", "🪙");
+const MY_9_ANIME = card("/my-9-anime", "My 9 Anime", "🎬");
+const RANDOM_COUNTRY = card("/random-country-generator", "Random Countries", "🌍");
+const RANDOM_DATE = card("/random-date-generator", "Random Dates", "📅");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -47,7 +51,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-superpower-generator": [MARVEL, CHARACTER, CHARACTER_NAME],
   "/random-theme-generator": [WRITING, CHARACTER, THIS_OR_THAT],
   "/question-of-the-day": [THIS_OR_THAT, DEBATE, CONVERSATION],
-  "/random-country-generator": [RANDOM_CITY, RANDOM_STATE, QOTD],
+  "/random-country-generator": [RANDOM_CITY, RANDOM_DATE, QOTD],
   "/last-name-generator": [CHARACTER_NAME, RANDOM_NAME, WRITING],
   "/es/topics/most-likely-to-questions": [ES_WYR, ES_TRUTH_OR_DARE, ES_THIS_OR_THAT],
   "/random-word-generator": [RANDOM_LETTER, CHARADES, WRITING],
@@ -56,4 +60,8 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/scattergories-list-generator": [CHARADES, TRIVIA, RANDOM_LETTER],
   "/christmas-name-generator": [SCATTERGORIES, QOTD, WHEEL_OF_NAMES],
   "/random-color-generator": [RANDOM_DRAWING, RANDOM_THEME, RANDOM_WORD],
+  "/heads-or-tails": [DECISION_MAKER, WHEEL_OF_NAMES, SCATTERGORIES],
+  "/my-9-manga": [MY_9_ANIME, WHEEL_OF_NAMES, QOTD],
+  "/decision-maker": [HEADS_OR_TAILS, WHEEL_OF_NAMES, SCATTERGORIES],
+  "/random-date-generator": [RANDOM_COUNTRY, DECISION_MAKER, WHEEL_OF_NAMES],
 };

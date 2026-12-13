@@ -117,7 +117,7 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["Free", "1-Click", "Picker", "195 Flags"],
+    titleHooks: ["Instant", "Free", "195", "Flags"],
     descHooks: ["1–20", "instantly", "195", "flags & capitals", "no signup"],
     h1Check: () =>
       countrySrc.includes('heading={["Random Country", "Generator"]}') &&

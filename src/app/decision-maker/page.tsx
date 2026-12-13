@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/decision-maker";
-const TITLE = "Decision Maker: Free Decision Wheel & Yes or No Picker";
+const TITLE = "Decision Maker: Free Instant Wheel, Lots & Yes/No Picker";
 const DESCRIPTION =
-  "Can't decide? Enter custom choices to spin the free decision wheel, draw lots with no repeats, or flip a yes or no coin. Weight favorites. No signup.";
+  "Can't decide? Enter custom options to spin a free instant decision wheel, draw lots with no repeats, or flip a yes/no coin. Weighted odds, no login.";
 
 const SOCIAL = generatorSocial({ card: "decision-maker", title: TITLE, description: DESCRIPTION, alt: "Decision maker — a decision wheel, a cup of drawing lots and a yes-or-no coin" });
 
@@ -49,12 +49,16 @@ export default function DecisionMakerPage() {
       heading={["Decision", "Maker"]}
       intro="Can't decide? Type your options and let the wheel, a cup of lots or a yes-or-no coin choose — weighted if you like, free and no signup."
       description={DESCRIPTION}
-      updated="2026-11-30"
+      updated="2026-12-13"
       faq={FAQ}
       hero={{ src: "/generators/hero/decide.webp", alt: "A spinning decision wheel, a cup of drawing lots and a tossed coin" }}
       heroHideOnShort
       inShort="This decision maker picks for you in three ways: spin a wheel of your options, draw lots from a cup without repeats, or flip a yes-or-no coin for a single question. You can make some options twice or three times as likely, load a starter list, decide the daily question and share the answer as a card or link. It is free, needs no account and runs entirely in your browser."
       related={[
+        { href: "/heads-or-tails", label: "Heads or tails coin flip" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/spin-the-wheel", label: "Spin the wheel (topics)" },
         { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/random-name-picker", label: "Random name picker" },

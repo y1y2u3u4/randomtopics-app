@@ -32,9 +32,9 @@ const pages = [
   {
     path: "/decision-maker",
     pageFile: "src/app/decision-maker/page.tsx",
-    expectedTitle: "Decision Maker: Free Decision Wheel & Yes or No Picker",
+    expectedTitle: "Decision Maker: Free Instant Wheel, Lots & Yes/No Picker",
     expectedDesc:
-      "Can't decide? Enter custom choices to spin the free decision wheel, draw lots with no repeats, or flip a yes or no coin. Weight favorites. No signup.",
+      "Can't decide? Enter custom options to spin a free instant decision wheel, draw lots with no repeats, or flip a yes/no coin. Weighted odds, no login.",
     inSitemap: "decision-maker",
   },
   {

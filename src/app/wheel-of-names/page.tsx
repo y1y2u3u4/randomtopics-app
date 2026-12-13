@@ -83,6 +83,8 @@ export default function WheelOfNamesPage() {
         { href: "/spin-the-wheel", label: "Spin the wheel (topics)" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/decision-maker", label: "Decision maker" },
+        { href: "/heads-or-tails", label: "Heads or tails coin flip" },
+        { href: "/random-date-generator", label: "Random date generator" },
         { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
       ]}
       content={

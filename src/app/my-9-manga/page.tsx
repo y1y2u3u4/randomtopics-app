@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/my-9-manga";
-const TITLE = "My 9 Manga: Free Instant 3x3 Grid Maker (HD PNG, 2026)";
+const TITLE = "My 9 Manga Template (#my9manga): Free 3x3 Maker (HD PNG)";
 const DESCRIPTION =
-  "Free My 9 Manga (#my9manga) 3x3 template: search manga, manhwa or manhua covers, rank your 9 & export HD PNG with no watermark. Instant, no signup.";
+  "Free My 9 Manga (#my9manga) 3x3 template: search manga, manhwa & manhua covers, rank your 9 & export HD PNG with no watermark. Instant, no login.";
 
 const SOCIAL = generatorSocial({ card: "my-9-manga", title: TITLE, description: DESCRIPTION, alt: "My 9 Manga template — a 3×3 grid" });
 
@@ -42,9 +42,18 @@ export default function MyNineMangaPage() {
       heading={["My 9 Manga Template:", "9 Manga That Shaped Me"]}
       intro="Pick the 9 manga that made you and download a square or story-size cover grid. Manhwa and manhua included. No signup, no watermark."
       description={DESCRIPTION}
-      updated="2026-11-03"
+      updated="2026-12-13"
       faq={FAQ}
-      related={[{ href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-games", label: "My 9 Games" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
+      related={[
+        { href: "/my-9-anime", label: "My 9 Anime" },
+        { href: "/my-9-characters", label: "My 9 Characters" },
+        { href: "/my-9-books", label: "My 9 Books" },
+        { href: "/my-9-games", label: "My 9 Games" },
+        { href: "/my-9-grid", label: "My 9 grid from your own pictures" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+      ]}
       inShort="Search any manga, manhwa or manhua, tap nine covers into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Covers come from AniList's database; adult titles are filtered out."
       afterTool={<NineGridExamples kind="manga" path={PATH} examples={EXAMPLES.manga} />}
       content={
