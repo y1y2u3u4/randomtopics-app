@@ -64,6 +64,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/gpa-calculator", label: "GPA Calculator", emoji: "🎓", blurb: "College 4.0 & weighted High School Honors/AP semester GPA, cumulative GPA delta & honors benchmarks", groups: ["classroom", "dates"] },
   { href: "/unit-converter", label: "Unit Converter", emoji: "📏", blurb: "6-category Length, Weight, Temperature (°F/°C/K), Volume, Area & Speed converter with Swap & quick US/metric chips", groups: ["classroom", "dates"] },
   { href: "/pace-calculator", label: "Running Pace Calculator", emoji: "🏃", blurb: "3-way running pace (min/mi & min/km), finish time & distance solver with 5K–Marathon split tables", groups: ["classroom", "dates"] },
+  { href: "/auto-loan-calculator", label: "Auto Loan Calculator", emoji: "🚗", blurb: "US car payment calculator with down payment, trade-in sales tax credit, 48/60/72-mo comparison & amortization CSV", groups: ["classroom", "dates"] },
+  { href: "/savings-calculator", label: "Savings Calculator", emoji: "💰", blurb: "High-yield APY savings & goal growth calculator with monthly deposits, compounding, SVG stacked chart & CSV", groups: ["classroom", "dates"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

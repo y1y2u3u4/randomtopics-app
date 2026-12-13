@@ -112,6 +112,8 @@ export default function CompoundInterestCalculatorPage() {
         </>
       }
       related={[
+        { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
+        { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
         { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
@@ -247,6 +249,14 @@ export default function CompoundInterestCalculatorPage() {
             , check adult Body Mass Index on our{" "}
             <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
               BMI Calculator
+            </Link>
+            , model emergency funds and house down-payment goals on our{" "}
+            <Link prefetch={false} href="/savings-calculator" className={linkClass}>
+              High-Yield Savings Calculator
+            </Link>
+            , estimate US car payments with trade-in tax credits on the{" "}
+            <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
+              US Auto Loan Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

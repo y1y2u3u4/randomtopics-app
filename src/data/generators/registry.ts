@@ -1185,6 +1185,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Running Pace Calculator" },
     detail: { en: "3-way pace (min/mi & min/km), finish time, distance & 5K–Marathon race split tables" },
   },
+  {
+    href: "/auto-loan-calculator",
+    emoji: "🚗",
+    label: { en: "Auto Loan Calculator" },
+    detail: { en: "US car payment, trade-in sales tax credit, 48/60/72-mo comparison & amortization CSV" },
+  },
+  {
+    href: "/savings-calculator",
+    emoji: "💰",
+    label: { en: "Savings Calculator" },
+    detail: { en: "High-yield APY savings growth with monthly deposits, compounding, SVG chart & CSV" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

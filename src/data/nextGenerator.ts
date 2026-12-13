@@ -58,6 +58,8 @@ const TIME_DURATION_CALC = card("/time-duration-calculator", "Time Duration Calc
 const GPA_CALC = card("/gpa-calculator", "GPA Calculator", "🎓");
 const UNIT_CONVERTER = card("/unit-converter", "Unit Converter", "📏");
 const PACE_CALC = card("/pace-calculator", "Running Pace Calculator", "🏃");
+const AUTO_LOAN_CALC = card("/auto-loan-calculator", "Auto Loan Calculator", "🚗");
+const SAVINGS_CALC = card("/savings-calculator", "Savings Calculator", "💰");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -156,5 +158,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/gpa-calculator": [PERCENTAGE_CALC, TIME_DURATION_CALC, DATE_CALC],
   "/unit-converter": [PACE_CALC, PERCENTAGE_CALC, BMI_CALC],
   "/pace-calculator": [UNIT_CONVERTER, STOPWATCH, CALORIE_CALC],
+  "/auto-loan-calculator": [LOAN_CALC, SAVINGS_CALC, MORTGAGE_CALC],
+  "/savings-calculator": [COMPOUND_INTEREST_CALC, AUTO_LOAN_CALC, MORTGAGE_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

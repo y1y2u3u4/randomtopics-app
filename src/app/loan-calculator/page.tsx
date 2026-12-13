@@ -111,6 +111,8 @@ export default function LoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
+        { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
         { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
@@ -253,6 +255,14 @@ export default function LoanCalculatorPage() {
             , add or reverse US state sales tax with the{" "}
             <Link prefetch={false} href="/sales-tax-calculator" className={linkClass}>
               Sales Tax Calculator
+            </Link>
+            , model car payments with trade-in sales tax credit on our{" "}
+            <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
+              US Auto Loan Calculator
+            </Link>
+            , project high-yield APY goals on the{" "}
+            <Link prefetch={false} href="/savings-calculator" className={linkClass}>
+              Savings Calculator
             </Link>
             , calculate exact age and payoff year milestones on the{" "}
             <Link prefetch={false} href="/age-calculator" className={linkClass}>
