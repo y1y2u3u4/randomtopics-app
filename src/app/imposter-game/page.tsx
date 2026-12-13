@@ -14,10 +14,10 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/imposter-game";
-const UPDATED = "2026-12-13";
-const TITLE = "Imposter Game Online — Free Pass-and-Play Word Party";
+const UPDATED = "2026-12-14";
+const TITLE = "Imposter Game Online — Pass-and-Play & Zoom Word Party";
 const DESCRIPTION =
-  "Free pass-and-play Imposter word game for 3–12 players. 192 words in 6 packs, privacy reveal screen, discussion timer & voting. No signup.";
+  "Free Imposter word game for 3–12 players on 1 phone or Zoom. 192 words in 6 packs, privacy screen, Zoom DM copy, timer & voting.";
 
 const SOCIAL = generatorSocial({
   card: "random-word-generator",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    question: "How do you play the Imposter word game on one phone?",
+    question: "How do you play the Imposter word game on one phone or Zoom?",
     answer:
-      "Pick 3 to 12 players, choose 1 or 2 Imposters, select a word pack, and tap Deal Roles. Pass the phone around so each player taps Reveal Role in private, then taps Hide & Pass Phone before handing it over. Every Civilian sees the same secret word while the Imposter bluffs without knowing it. Give one subtle clue each, run the discussion timer, and vote out who you think is faking it!",
+      "Pick 3 to 12 players, choose 1 or 2 Imposters, select a word pack, and choose Pass & Play (1 Phone) or Zoom / Remote Host DMs. In Pass & Play, hand the phone around so each player reveals their role behind an anti-peek curtain. In Zoom mode, tap Copy Private DM next to each player to paste their secret role into Zoom Private Chat or Discord DM without spoiling the host—then run the discussion timer and vote!",
   },
   {
     question: "How many players and imposters are supported?",
@@ -90,20 +90,21 @@ export default function ImposterGamePage() {
       path={PATH}
       name="Imposter Game"
       heading={["Imposter", "Word Game"]}
-      intro={`Pass-and-play social deduction for 3–12 players on one phone. Deal secret roles from ${IMPOSTER_WORDS.length} original words across ${IMPOSTER_CATEGORIES.length} party packs, guard every reveal with a privacy curtain, run the discussion timer, and vote out the Imposter.`}
+      intro={`Pass-and-play or Zoom social deduction for 3–12 players. Deal secret roles from ${IMPOSTER_WORDS.length} original words across ${IMPOSTER_CATEGORIES.length} party packs, guard every reveal with a privacy curtain or spoiler-free Zoom DM copy, run the discussion timer, and vote out the Imposter.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          Play a full <strong>pass-and-play Imposter word game</strong> for{" "}
-          <strong>3–12 players</strong> on one phone with zero setup or downloads. Choose{" "}
+          Play a full <strong>pass-and-play or Zoom Imposter word game</strong> for{" "}
+          <strong>3–12 players</strong> with zero setup or downloads. Choose{" "}
           <strong>1 or 2 Imposters</strong>, toggle <strong>Category Hint ON/OFF</strong>, and deal
           from <strong>{IMPOSTER_WORDS.length} original, zero-duplicate words</strong> across 6
-          packs (including <em>Holiday &amp; Christmas</em>). Each player views their role behind an
-          anti-peek privacy screen, debates on a built-in <strong>1/2/3/5-minute timer</strong>, and
-          taps to vote out the suspect for instant Crew vs. Imposter scoring.
+          packs (including <em>Holiday &amp; Christmas</em>). Pass one phone behind an anti-peek
+          privacy screen or switch to <strong>Zoom / Remote Host DMs</strong> to copy spoiler-free
+          private role cards into Zoom or Discord chat, debate on a{" "}
+          <strong>1/2/3/5-minute timer</strong>, and vote out the suspect.
         </>
       }
       related={[

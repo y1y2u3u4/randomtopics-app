@@ -5,10 +5,12 @@ import {
   BULLSEYE_TOLERANCE,
   CLOSE_TOLERANCE,
   GRAZING_TOLERANCE,
+  MAX_CUSTOM_POLE_LENGTH,
   TARGET_SCORE_OPTIONS,
   WAVELENGTH_CATEGORIES,
   WAVELENGTH_SPECTRUMS,
   clampDialValue,
+  createCustomSpectrumPair,
   describeDialWedge,
   dialValueToAngleDeg,
   drawSpectrumPair,
@@ -100,8 +102,17 @@ export default function WavelengthGameApp() {
   const [clue, setClue] = useState<string>("");
   const [guess, setGuess] = useState<number>(50);
   const [lastResult, setLastResult] = useState<WavelengthScoreResult | null>(null);
+  const [revealAnimKey, setRevealAnimKey] = useState<number>(0);
   const [history, setHistory] = useState<RoundLogEntry[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+
+  // Custom opposite pair builder state
+  const [showCustomBuilder, setShowCustomBuilder] = useState<boolean>(false);
+  const [customLeft, setCustomLeft] = useState<string>("");
+  const [customRight, setCustomRight] = useState<string>("");
+  const [customError, setCustomError] = useState<string | null>(null);
+  const [customPairs, setCustomPairs] = useState<SpectrumPair[]>([]);
+  const customSeqRef = useRef<number>(1);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const draggingRef = useRef<boolean>(false);
@@ -161,6 +172,39 @@ export default function WavelengthGameApp() {
     drawFreshCard(category, usedIds);
   }, [category, drawFreshCard, usedIds]);
 
+  const applyCustomSpectrum = useCallback(
+    (customPair: SpectrumPair) => {
+      setPair(customPair);
+      setTarget(generateTargetValue());
+      setClue("");
+      setGuess(50);
+      setPeeking(false);
+      setLastResult(null);
+      setPhase("psychic");
+      setShowCustomBuilder(false);
+      setCustomError(null);
+      showNotice(`Custom spectrum loaded: ${customPair.left} ↔ ${customPair.right}`);
+    },
+    [showNotice],
+  );
+
+  const handleSubmitCustomPair = useCallback(
+    (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      const created = createCustomSpectrumPair(customLeft, customRight, customSeqRef.current);
+      if (!created) {
+        setCustomError("Enter two different opposite labels (at least 2 characters each).");
+        return;
+      }
+      customSeqRef.current += 1;
+      setCustomPairs((prev) => [created, ...prev].slice(0, 8));
+      setCustomLeft("");
+      setCustomRight("");
+      applyCustomSpectrum(created);
+    },
+    [applyCustomSpectrum, customLeft, customRight],
+  );
+
   const handleResetMatch = useCallback(
     (nextMode: WavelengthMode = mode) => {
       setMode(nextMode);
@@ -188,6 +232,7 @@ export default function WavelengthGameApp() {
   const handleLockGuess = useCallback(() => {
     const scored = scoreWavelengthGuess(guess, target);
     setLastResult(scored);
+    setRevealAnimKey((k) => k + 1);
     setPhase("reveal");
     playScoreChime(scored.points, muted);
 
@@ -335,6 +380,11 @@ export default function WavelengthGameApp() {
   const needleTip = useMemo(
     () => polarToCartesian(CX, CY, OUTER_R + 6, dialValueToAngleDeg(guess)),
     [guess],
+  );
+
+  const targetMarkerPos = useMemo(
+    () => polarToCartesian(CX, CY, OUTER_R + 1, dialValueToAngleDeg(target)),
+    [target],
   );
 
   const ticks = useMemo(() => {
@@ -486,11 +536,21 @@ export default function WavelengthGameApp() {
                 )}
               </div>
               <p
-                className="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tabular-nums"
+                className="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tabular-nums flex items-baseline gap-2"
                 data-testid="wavelength-red-score"
               >
-                {redScore}{" "}
-                <span className="text-xs font-medium text-[var(--text-muted)]">/ {targetScore}</span>
+                <span>
+                  {redScore}{" "}
+                  <span className="text-xs font-medium text-[var(--text-muted)]">/ {targetScore}</span>
+                </span>
+                {phase === "reveal" && activeTeam === "red" && lastResult && lastResult.points > 0 && (
+                  <span
+                    key={`red-delta-${revealAnimKey}`}
+                    className="wl-score-burst rounded-full bg-amber-400/20 border border-amber-300/50 px-2 py-0.5 text-xs font-extrabold text-amber-200"
+                  >
+                    +{lastResult.points}
+                  </span>
+                )}
               </p>
             </div>
 
@@ -512,11 +572,21 @@ export default function WavelengthGameApp() {
                 )}
               </div>
               <p
-                className="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tabular-nums"
+                className="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tabular-nums flex items-baseline gap-2"
                 data-testid="wavelength-blue-score"
               >
-                {blueScore}{" "}
-                <span className="text-xs font-medium text-[var(--text-muted)]">/ {targetScore}</span>
+                <span>
+                  {blueScore}{" "}
+                  <span className="text-xs font-medium text-[var(--text-muted)]">/ {targetScore}</span>
+                </span>
+                {phase === "reveal" && activeTeam === "blue" && lastResult && lastResult.points > 0 && (
+                  <span
+                    key={`blue-delta-${revealAnimKey}`}
+                    className="wl-score-burst rounded-full bg-amber-400/20 border border-amber-300/50 px-2 py-0.5 text-xs font-extrabold text-amber-200"
+                  >
+                    +{lastResult.points}
+                  </span>
+                )}
               </p>
             </div>
           </div>
@@ -528,10 +598,18 @@ export default function WavelengthGameApp() {
             <div className="rounded-xl border border-[var(--neon-cyan)]/40 bg-[var(--bg-secondary)] p-3.5 text-center">
               <p className="text-xs text-[var(--text-muted)]">Co-op Score</p>
               <p
-                className="text-3xl font-extrabold text-[var(--neon-cyan)] tabular-nums"
+                className="text-3xl font-extrabold text-[var(--neon-cyan)] tabular-nums inline-flex items-baseline justify-center gap-2"
                 data-testid="wavelength-coop-score"
               >
-                {coopScore}
+                <span>{coopScore}</span>
+                {phase === "reveal" && lastResult && lastResult.points > 0 && (
+                  <span
+                    key={`coop-delta-${revealAnimKey}`}
+                    className="wl-score-burst rounded-full bg-amber-400/20 border border-amber-300/50 px-2 py-0.5 text-xs font-extrabold text-amber-200"
+                  >
+                    +{lastResult.points}
+                  </span>
+                )}
               </p>
             </div>
             <div className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] p-3.5 text-center">
@@ -562,7 +640,7 @@ export default function WavelengthGameApp() {
               type="button"
               onClick={() => handleCategoryChange(cat.id)}
               className={`rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                category === cat.id
+                category === cat.id && pair.category !== "custom"
                   ? "border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/15 text-[var(--neon-cyan)]"
                   : "border-white/10 bg-white/5 text-[var(--text-secondary)] hover:border-white/25"
               }`}
@@ -570,7 +648,125 @@ export default function WavelengthGameApp() {
               {cat.emoji} {cat.label}
             </button>
           ))}
+          <button
+            type="button"
+            data-testid="wavelength-custom-toggle-btn"
+            aria-expanded={showCustomBuilder}
+            onClick={() => {
+              setShowCustomBuilder((open) => !open);
+              setCustomError(null);
+            }}
+            className={`rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+              showCustomBuilder || pair.category === "custom"
+                ? "border-[var(--neon-pink)] bg-[var(--neon-pink)]/15 text-[var(--neon-pink)]"
+                : "border-white/15 bg-white/5 text-[var(--text-secondary)] hover:border-white/30"
+            }`}
+          >
+            ✏️ Custom Pair{customPairs.length > 0 ? ` (${customPairs.length})` : ""}
+          </button>
         </div>
+
+        {/* Inline Custom Spectrum Pair Drawer */}
+        {showCustomBuilder && (
+          <form
+            onSubmit={handleSubmitCustomPair}
+            data-testid="wavelength-custom-form"
+            className="rounded-xl border border-[var(--neon-pink)]/35 bg-[var(--bg-secondary)] p-4 space-y-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">
+                ✏️ Create Custom Opposite Spectrum
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowCustomBuilder(false)}
+                className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="wl-custom-left"
+                  className="block text-xs font-semibold text-sky-300 mb-1"
+                >
+                  Left Pole (0)
+                </label>
+                <input
+                  id="wl-custom-left"
+                  type="text"
+                  value={customLeft}
+                  maxLength={MAX_CUSTOM_POLE_LENGTH}
+                  onChange={(e) => {
+                    setCustomLeft(e.target.value);
+                    if (customError) setCustomError(null);
+                  }}
+                  placeholder="e.g. Worst White Elephant Gift"
+                  data-testid="wavelength-custom-left-input"
+                  className="w-full rounded-lg border border-sky-400/30 bg-black/25 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-sky-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="wl-custom-right"
+                  className="block text-xs font-semibold text-amber-300 mb-1"
+                >
+                  Right Pole (100)
+                </label>
+                <input
+                  id="wl-custom-right"
+                  type="text"
+                  value={customRight}
+                  maxLength={MAX_CUSTOM_POLE_LENGTH}
+                  onChange={(e) => {
+                    setCustomRight(e.target.value);
+                    if (customError) setCustomError(null);
+                  }}
+                  placeholder="e.g. Everyone Fights Over It"
+                  data-testid="wavelength-custom-right-input"
+                  className="w-full rounded-lg border border-amber-400/30 bg-black/25 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+            </div>
+            {customError && (
+              <p className="text-xs font-medium text-rose-300" role="alert">
+                {customError}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-[var(--text-muted)]">
+                Starts a fresh Psychic round with a random hidden target.
+              </span>
+              <button
+                type="submit"
+                data-testid="wavelength-custom-apply-btn"
+                className="rounded-lg bg-gradient-to-r from-[var(--neon-pink)] to-amber-400 px-4 py-2 text-xs sm:text-sm font-extrabold text-slate-950 hover:brightness-110 transition cursor-pointer"
+              >
+                ✨ Use Custom Spectrum
+              </button>
+            </div>
+            {customPairs.length > 0 && (
+              <div className="pt-2 border-t border-white/10 space-y-1.5">
+                <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+                  Your Custom Pairs (click to load):
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {customPairs.map((cp) => (
+                    <button
+                      key={cp.id}
+                      type="button"
+                      onClick={() => applyCustomSpectrum(cp)}
+                      className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:border-[var(--neon-pink)]/50 hover:text-[var(--text-primary)] transition cursor-pointer"
+                    >
+                      {cp.left} ↔ {cp.right}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </form>
+        )}
 
         {notice && (
           <div
@@ -650,9 +846,28 @@ export default function WavelengthGameApp() {
               data-testid="wavelength-target-zones"
               data-visible={targetVisible ? "true" : "false"}
             >
-              <path d={grazingPath} fill="#38bdf8" />
-              <path d={closePath} fill="#fb923c" />
-              <path d={bullseyePath} fill="#facc15" />
+              <path
+                d={grazingPath}
+                fill="#38bdf8"
+                stroke={
+                  phase === "reveal" && lastResult?.band === "grazing" ? "#ffffff" : "none"
+                }
+                strokeWidth={phase === "reveal" && lastResult?.band === "grazing" ? 2.5 : 0}
+              />
+              <path
+                d={closePath}
+                fill="#fb923c"
+                stroke={phase === "reveal" && lastResult?.band === "close" ? "#ffffff" : "none"}
+                strokeWidth={phase === "reveal" && lastResult?.band === "close" ? 2.5 : 0}
+              />
+              <path
+                d={bullseyePath}
+                fill="#facc15"
+                stroke={
+                  phase === "reveal" && lastResult?.band === "bullseye" ? "#ffffff" : "none"
+                }
+                strokeWidth={phase === "reveal" && lastResult?.band === "bullseye" ? 3 : 0}
+              />
 
               {zoneLabels.map((lbl, idx) => (
                 <text
@@ -668,6 +883,18 @@ export default function WavelengthGameApp() {
                   {lbl.text}
                 </text>
               ))}
+
+              {/* Target center marker diamond on outer rim during reveal */}
+              {phase === "reveal" && (
+                <circle
+                  cx={targetMarkerPos.x}
+                  cy={targetMarkerPos.y}
+                  r="5.5"
+                  fill="#facc15"
+                  stroke="#0f172a"
+                  strokeWidth="2"
+                />
+              )}
             </g>
 
             {/* Privacy Shutter Overlay when Target is Hidden */}
@@ -769,22 +996,31 @@ export default function WavelengthGameApp() {
           </svg>
 
           {/* Left ↔ Right Spectrum Opposites Card */}
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-4" data-testid="wavelength-spectrum-card">
-            <div className="rounded-xl border border-sky-400/35 bg-sky-500/10 px-3 py-3 text-left">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-sky-300">
-                ← Left Pole (0)
-              </p>
-              <p className="mt-0.5 text-sm sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
-                {pair.left}
-              </p>
-            </div>
-            <div className="rounded-xl border border-amber-400/35 bg-amber-500/10 px-3 py-3 text-right">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-amber-300">
-                Right Pole (100) →
-              </p>
-              <p className="mt-0.5 text-sm sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
-                {pair.right}
-              </p>
+          <div className="space-y-2" data-testid="wavelength-spectrum-card">
+            {pair.category === "custom" && (
+              <div className="text-center">
+                <span className="inline-block rounded-full border border-[var(--neon-pink)]/45 bg-[var(--neon-pink)]/15 px-3 py-0.5 text-[11px] font-bold text-[var(--neon-pink)]">
+                  ✏️ Custom Spectrum Pair
+                </span>
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <div className="rounded-xl border border-sky-400/35 bg-sky-500/10 px-3 py-3 text-left">
+                <p className="text-[10px] uppercase tracking-wider font-bold text-sky-300">
+                  ← Left Pole (0)
+                </p>
+                <p className="mt-0.5 text-sm sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
+                  {pair.left}
+                </p>
+              </div>
+              <div className="rounded-xl border border-amber-400/35 bg-amber-500/10 px-3 py-3 text-right">
+                <p className="text-[10px] uppercase tracking-wider font-bold text-amber-300">
+                  Right Pole (100) →
+                </p>
+                <p className="mt-0.5 text-sm sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
+                  {pair.right}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -892,18 +1128,40 @@ export default function WavelengthGameApp() {
 
         {/* PHASE 3 CONTROLS: REVEAL & SCORE */}
         {phase === "reveal" && lastResult && (
-          <div className="space-y-4 text-center" data-testid="wavelength-reveal-panel">
+          <div
+            key={`reveal-panel-${revealAnimKey}`}
+            className="space-y-4 text-center wl-reveal-pop"
+            data-testid="wavelength-reveal-panel"
+          >
             <div
-              className={`rounded-2xl border p-5 space-y-2 ${
+              className={`rounded-2xl border p-5 space-y-2.5 ${
                 lastResult.points === 4
-                  ? "border-amber-400/60 bg-amber-400/15"
+                  ? "border-amber-400/70 bg-amber-400/15 wl-bullseye-pulse"
                   : lastResult.points === 3
-                    ? "border-orange-400/50 bg-orange-400/12"
+                    ? "border-orange-400/60 bg-orange-400/12 wl-bullseye-pulse"
                     : lastResult.points === 2
-                      ? "border-sky-400/50 bg-sky-400/12"
+                      ? "border-sky-400/55 bg-sky-400/12"
                       : "border-white/15 bg-[var(--bg-secondary)]"
               }`}
             >
+              <div className="flex justify-center">
+                <span
+                  key={`score-burst-${revealAnimKey}`}
+                  data-testid="wavelength-score-burst"
+                  className={`wl-score-burst inline-flex items-center gap-1.5 rounded-full border px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider tabular-nums ${
+                    lastResult.points === 4
+                      ? "border-amber-300/70 bg-amber-400/25 text-amber-100"
+                      : lastResult.points === 3
+                        ? "border-orange-300/70 bg-orange-400/25 text-orange-100"
+                        : lastResult.points === 2
+                          ? "border-sky-300/70 bg-sky-400/25 text-sky-100"
+                          : "border-white/20 bg-white/10 text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {lastResult.points > 0 ? `+${lastResult.points} PTS` : "0 PTS"} ·{" "}
+                  {lastResult.label}
+                </span>
+              </div>
               <p
                 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]"
                 style={{ fontFamily: "var(--font-display)" }}

@@ -6,6 +6,8 @@ export type ImposterCategoryId =
   | "holiday-christmas"
   | "jobs-hobbies";
 
+export type ImposterPlayMode = "pass" | "zoom";
+
 export interface ImposterCategoryMeta {
   id: ImposterCategoryId;
   label: string;
@@ -488,4 +490,60 @@ export function formatCountdown(totalSeconds: number): string {
   const mins = Math.floor(safe / 60);
   const secs = safe % 60;
   return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
+/**
+ * Format a spoiler-safe private DM card for one player so a Zoom/Discord host can
+ * paste it directly into Zoom Private Chat without exposing roles on screen.
+ */
+export function formatZoomPlayerMessage(
+  round: ImposterRoundState,
+  playerIndex: number,
+): string {
+  const safeIdx = Math.max(0, Math.min(round.players.length - 1, playerIndex));
+  const player = round.players[safeIdx];
+  const header = `🕵️ Imposter Game · Round #${round.roundNumber} (${player.name})`;
+
+  if (player.isImposter) {
+    const hintLine = round.hintEnabled
+      ? `Category Hint: ${round.categoryEmoji} ${round.categoryLabel}`
+      : "Hard Mode: No category hint!";
+    return [
+      header,
+      "Role: 🕵️ YOU ARE THE IMPOSTER!",
+      hintLine,
+      "You do NOT know the secret word. Listen carefully on the call and give a believable 1-word clue!",
+    ].join("\n");
+  }
+
+  return [
+    header,
+    "Role: ✅ CIVILIAN",
+    `Secret Word: ${round.secretWord.word}`,
+    `Category: ${round.categoryEmoji} ${round.categoryLabel}`,
+    "Keep it secret! Give a subtle 1-word clue so teammates trust you without giving the word away.",
+  ].join("\n");
+}
+
+/**
+ * Format a spoiler-free public chat message for Zoom "Everyone" chat with clue speaking order.
+ */
+export function formatZoomRoomAnnouncement(round: ImposterRoundState): string {
+  const order = Array.from({ length: round.players.length }, (_, offset) => {
+    const p = round.players[(round.startingPlayerIndex + offset) % round.players.length];
+    return `${offset + 1}. ${p.name}`;
+  }).join(" → ");
+
+  const impLabel =
+    round.imposterIndices.length === 1 ? "1 Imposter" : `${round.imposterIndices.length} Imposters`;
+  const packLine = round.hintEnabled
+    ? `Pack: ${round.categoryEmoji} ${round.categoryLabel} (Hint ON)`
+    : "Hard Mode (Category Hint OFF)";
+
+  return [
+    `🕵️ Imposter Game — Round #${round.roundNumber} has started!`,
+    `${round.players.length} Players · ${impLabel} · ${packLine} · Timer: ${formatCountdown(round.discussionSeconds)}`,
+    `Speaking Order: ${order}`,
+    "Check your private DM for your secret role, then drop your 1-word clue in order!",
+  ].join("\n");
 }
