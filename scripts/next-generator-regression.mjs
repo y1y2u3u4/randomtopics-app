@@ -34,6 +34,7 @@ const expected = [
   "/random-mlb-team-generator",
   "/random-nba-team-generator",
   "/random-nfl-team-generator",
+  "/random-quote-generator",
   "/random-superpower-generator",
   "/random-theme-generator",
   "/random-word-generator",

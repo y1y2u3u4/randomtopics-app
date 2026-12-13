@@ -117,6 +117,7 @@ export default function RandomBibleVerseGeneratorPage() {
       }
       related={[
         { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/random-quote-generator", label: "Random Quote Generator" },
         { href: "/icebreaker-questions", label: "Icebreaker Questions" },
         { href: "/christmas-name-generator", label: "Christmas Name Generator" },
         { href: "/journal-prompts", label: "Journal Prompt Generator" },
@@ -205,11 +206,15 @@ export default function RandomBibleVerseGeneratorPage() {
 
           <SectionTitle>More daily reflection &amp; holiday tools</SectionTitle>
           <p>
-            Looking for a daily group prompt to pair with scripture? Try today&apos;s{" "}
+            Looking for a daily group prompt or timeless wisdom to pair with scripture? Try today&apos;s{" "}
             <Link prefetch={false} href="/question-of-the-day" className={linkClass}>
               Question of the Day
-            </Link>{" "}
-            or warm up your church small group with{" "}
+            </Link>
+            , draw classic inspiration with our{" "}
+            <Link prefetch={false} href="/random-quote-generator" className={linkClass}>
+              Random Quote Generator
+            </Link>
+            , or warm up your church small group with{" "}
             <Link prefetch={false} href="/icebreaker-questions" className={linkClass}>
               Icebreaker Questions
             </Link>
