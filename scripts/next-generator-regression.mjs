@@ -23,6 +23,7 @@ const expected = [
   "/freaky-font-generator",
   "/heads-or-tails",
   "/icebreaker-questions",
+  "/imposter-game",
   "/instagram-font-generator",
   "/last-name-generator",
   "/my-9-manga",
@@ -51,6 +52,7 @@ const expected = [
   "/this-or-that",
   "/town-name-generator",
   "/village-name-generator",
+  "/wavelength-game",
   "/witch-name-generator",
   "/yes-or-no-wheel",
 ];

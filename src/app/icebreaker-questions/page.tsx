@@ -136,6 +136,8 @@ export default function IcebreakerQuestionsPage() {
         </>
       }
       related={[
+        { href: "/imposter-game", label: "Imposter word game" },
+        { href: "/wavelength-game", label: "Wavelength spectrum game" },
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/would-you-rather", label: "Would You Rather" },
         { href: "/charades-generator", label: "Charades generator" },
@@ -241,6 +243,14 @@ export default function IcebreakerQuestionsPage() {
             , or explore all tools from the{" "}
             <Link prefetch={false} href="/" className={linkClass}>
               Random Topic Generator
+            </Link>
+            . Ready for full pass-and-play party rounds? Play{" "}
+            <Link prefetch={false} href="/imposter-game" className={linkClass}>
+              Imposter Word Game
+            </Link>{" "}
+            or{" "}
+            <Link prefetch={false} href="/wavelength-game" className={linkClass}>
+              Wavelength Spectrum Game
             </Link>
             .
           </p>

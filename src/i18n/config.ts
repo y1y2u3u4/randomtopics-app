@@ -214,6 +214,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/countdown-timer",
   "/stopwatch",
   "/percentage-calculator",
+  "/imposter-game",
+  "/wavelength-game",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",

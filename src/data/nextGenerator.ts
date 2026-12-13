@@ -25,6 +25,8 @@ const WRITING = card("/writing", "Writing Prompts", "✍️");
 const RANDOM_LETTER = card("/random-letter-generator", "Random Letters", "🔤");
 const CHARADES = card("/charades", "Charades Words", "🎭");
 const CHARADES_GEN = card("/charades-generator", "Charades Generator", "🎭");
+const IMPOSTER_GAME = card("/imposter-game", "Imposter Word Game", "🕵️");
+const WAVELENGTH_GAME = card("/wavelength-game", "Wavelength Spectrum Game", "📡");
 const ICEBREAKER_QUESTIONS = card("/icebreaker-questions", "Icebreaker Questions", "🧊");
 const CHRISTMAS_NAME = card("/christmas-name-generator", "Christmas Name Generator", "🎄");
 const RANDOM_BIBLE_VERSE = card("/random-bible-verse-generator", "Random Bible Verse", "📖");
@@ -115,5 +117,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/countdown-timer": [COIN_FLIP, DICE_ROLLER, WHEEL_OF_NAMES],
   "/stopwatch": [COUNTDOWN_TIMER, COIN_FLIP, DICE_ROLLER],
   "/percentage-calculator": [COUNTDOWN_TIMER, STOPWATCH, RANDOM_NUMBER],
+  "/imposter-game": [WAVELENGTH_GAME, CHARADES_GEN, FAMILY_FEUD],
+  "/wavelength-game": [IMPOSTER_GAME, FAMILY_FEUD, ICEBREAKER_QUESTIONS],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };

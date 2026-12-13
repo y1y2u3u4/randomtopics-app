@@ -1065,6 +1065,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Percentage Calculator" },
     detail: { en: "5-in-1 % of number, % change, discount/tax/tip & reverse % with formula steps" },
   },
+  {
+    href: "/imposter-game",
+    emoji: "🕵️",
+    label: { en: "Imposter Word Game" },
+    detail: { en: "Pass-and-play social deduction for 3–12 players, 192 words & timer" },
+  },
+  {
+    href: "/wavelength-game",
+    emoji: "📡",
+    label: { en: "Wavelength Spectrum Game" },
+    detail: { en: "Psychic semicircle dial, 108 opposite pairs & 2-team or Co-op scoring" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

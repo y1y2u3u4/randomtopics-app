@@ -96,6 +96,8 @@ export default function FamilyFeudGameMakerPage() {
         </>
       }
       related={[
+        { href: "/imposter-game", label: "Imposter word game" },
+        { href: "/wavelength-game", label: "Wavelength spectrum game" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/wheel-of-names", label: "Wheel of Names" },
@@ -209,6 +211,14 @@ export default function FamilyFeudGameMakerPage() {
             and{" "}
             <Link prefetch={false} href="/charades" className={linkClass}>
               Charades
+            </Link>
+            , or pass one phone around for{" "}
+            <Link prefetch={false} href="/imposter-game" className={linkClass}>
+              Imposter Word Game
+            </Link>{" "}
+            and{" "}
+            <Link prefetch={false} href="/wavelength-game" className={linkClass}>
+              Wavelength Spectrum Game
             </Link>
             .
           </p>

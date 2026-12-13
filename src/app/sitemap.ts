@@ -219,6 +219,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/countdown-timer", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
   entries.push({ path: "/stopwatch", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
   entries.push({ path: "/percentage-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
+  entries.push({ path: "/imposter-game", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
+  entries.push({ path: "/wavelength-game", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });

@@ -106,6 +106,8 @@ export default function CharadesGeneratorPage() {
         </>
       }
       related={[
+        { href: "/imposter-game", label: "Imposter word game" },
+        { href: "/wavelength-game", label: "Wavelength spectrum game" },
         { href: "/pictionary-word-generator", label: "Pictionary word generator" },
         { href: "/family-feud-game-maker", label: "Family Feud game maker" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
@@ -197,6 +199,14 @@ export default function CharadesGeneratorPage() {
             , or roll a 20-sided letter die in the{" "}
             <Link prefetch={false} href="/scattergories-list-generator" className={linkClass}>
               Scattergories list generator
+            </Link>
+            . Want multi-round pass-and-play games on one phone? Try our{" "}
+            <Link prefetch={false} href="/imposter-game" className={linkClass}>
+              Imposter word game
+            </Link>{" "}
+            or{" "}
+            <Link prefetch={false} href="/wavelength-game" className={linkClass}>
+              Wavelength spectrum game
             </Link>
             .
           </p>
