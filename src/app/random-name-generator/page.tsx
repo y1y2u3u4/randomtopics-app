@@ -46,6 +46,10 @@ const FAQ = [
     answer: "That is the order used in those languages, and the generator follows it. The country flag and label on each result tell you which naming convention applies.",
   },
   {
+    question: "Can I generate and download 10,000 unique random full names at once?",
+    answer: "Yes. Use the Bulk Export panel right below the generator to create up to 10,000 guaranteed-unique random full names in one click and download them as a CSV (with first name, last name, gender and origin columns) or plain TXT file. Everything runs locally in your browser with zero repeats.",
+  },
+  {
     question: "What is a random name generator useful for?",
     answer: "Naming characters in stories and games, filling test data and slide mock-ups, picking a name for a baby-name shortlist, creating practice students for worksheets, and giving each guest a character at a party.",
   },
@@ -83,7 +87,7 @@ export default function RandomNameGeneratorPage() {
             <li><strong>Gender</strong> — female, male, or both.</li>
             <li><strong>Origin</strong> — choose any of 24 countries and regions, from American and British to Nigerian, Indian, Korean and Brazilian. Pick several to blend them.</li>
             <li><strong>Show</strong> — full name, first name only or last name only.</li>
-            <li><strong>How many</strong> — 1, 5, 10 or 20 at a time; the pool stays no-repeat until every name has been seen.</li>
+            <li><strong>How many</strong> — 1, 5, 10 or 20 at a time in the interactive list, or up to <strong>10,000 unique full names</strong> in one click via the Bulk Export (CSV / TXT) panel below.</li>
           </ul>
           <SectionTitle>Ideas for using the names</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">

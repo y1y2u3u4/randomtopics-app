@@ -21,9 +21,9 @@ const pages = [
   {
     path: "/paranoia-questions",
     file: "src/app/paranoia-questions/page.tsx",
-    expectedTitle: "Paranoia Questions Generator: 60+ Clean Party Prompts",
+    expectedTitle: "Paranoia Questions Generator — Free Instant 60+ Prompts",
     expectedDesc:
-      "Get 60+ clean, funny paranoia questions for the whisper party game. Pick a name out loud, flip a coin to reveal—one-click prompts, free, no signup.",
+      "Free instant Paranoia Questions Generator: 60+ clean, funny whisper party game prompts. Answer a name, flip a coin to reveal. One click, no signup.",
     inSitemap: "paranoia-questions",
   },
   {

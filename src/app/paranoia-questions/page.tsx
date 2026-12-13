@@ -13,9 +13,9 @@ import { PARANOIA_QUESTIONS } from "@/data/paranoia";
 import { hreflangAlternates } from "@/i18n/config";
 import TryNext from "@/components/TryNext";
 
-const TITLE = "Paranoia Questions Generator: 60+ Clean Party Prompts";
+const TITLE = "Paranoia Questions Generator — Free Instant 60+ Prompts";
 const DESCRIPTION =
-  "Get 60+ clean, funny paranoia questions for the whisper party game. Pick a name out loud, flip a coin to reveal—one-click prompts, free, no signup.";
+  "Free instant Paranoia Questions Generator: 60+ clean, funny whisper party game prompts. Answer a name, flip a coin to reveal. One click, no signup.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -75,7 +75,7 @@ export default function ParanoiaPage() {
 
         <PartyGenerator
           questions={PARANOIA_QUESTIONS}
-          title="Paranoia Questions"
+          title="Paranoia Questions Generator"
           subtitle="The whisper game: whisper the question, answer with a name out loud, flip a coin to reveal. One click per question — all clean, no repeats."
           emoji="🤫"
         />
