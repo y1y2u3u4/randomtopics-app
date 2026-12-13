@@ -110,8 +110,9 @@ export default function ClassroomTimerPage() {
               Need something to talk about while the timer runs? Try a <Link prefetch={false} href="/morning-meeting-questions" className="text-[var(--neon-cyan)] hover:underline">morning meeting question</Link>,
               a <Link prefetch={false} href="/riddles-for-kids" className="text-[var(--neon-cyan)] hover:underline">riddle for kids</Link> or
               a <Link prefetch={false} href="/would-you-rather/kids" className="text-[var(--neon-cyan)] hover:underline">would you rather question</Link>. To call on students,
-              use the <Link prefetch={false} href="/random-name-picker" className="text-[var(--neon-cyan)] hover:underline">random name picker</Link>, or run up to 4 parallel timers and event date countdowns with our{" "}
-              <Link prefetch={false} href="/countdown-timer" className="text-[var(--neon-cyan)] hover:underline">online countdown timer</Link>.
+              use the <Link prefetch={false} href="/random-name-picker" className="text-[var(--neon-cyan)] hover:underline">random name picker</Link>, run up to 4 parallel timers and event date countdowns with our{" "}
+              <Link prefetch={false} href="/countdown-timer" className="text-[var(--neon-cyan)] hover:underline">online countdown timer</Link>, or track millisecond lap splits with our{" "}
+              <Link prefetch={false} href="/stopwatch" className="text-[var(--neon-cyan)] hover:underline">online stopwatch</Link>.
             </p>
           </div>
         </section>
