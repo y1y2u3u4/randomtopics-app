@@ -121,6 +121,8 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
+        { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
         { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
@@ -305,6 +307,14 @@ export default function PercentageCalculatorPage() {
             , count calendar and business days between dates with the{" "}
             <Link prefetch={false} href="/date-calculator" className={linkClass}>
               Date Calculator
+            </Link>
+            , compute overnight shift hours and decimal work hours with the{" "}
+            <Link prefetch={false} href="/time-duration-calculator" className={linkClass}>
+              Time Duration Calculator
+            </Link>
+            , calculate semester and cumulative 4.0 grades on our{" "}
+            <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
+              GPA Calculator
             </Link>
             , track live word counts and social/SEO limits with the{" "}
             <Link prefetch={false} href="/character-counter" className={linkClass}>

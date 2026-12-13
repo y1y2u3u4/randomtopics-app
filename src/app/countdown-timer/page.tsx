@@ -115,6 +115,8 @@ export default function CountdownTimerPage() {
         </>
       }
       related={[
+        { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
+        { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
         { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
         { href: "/stopwatch", label: "Online Stopwatch (Laps & CSV)" },
@@ -230,6 +232,14 @@ export default function CountdownTimerPage() {
             , count exact calendar and Mon–Fri business days between dates on the{" "}
             <Link prefetch={false} href="/date-calculator" className={linkClass}>
               Date Calculator
+            </Link>
+            , measure work shift hours, overnight shifts, and decimal hours on our{" "}
+            <Link prefetch={false} href="/time-duration-calculator" className={linkClass}>
+              Time Duration Calculator
+            </Link>
+            , calculate semester and cumulative 4.0 GPA for finals week on the{" "}
+            <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
+              GPA Calculator
             </Link>
             , estimate daily TDEE calories and macros on our{" "}
             <Link prefetch={false} href="/calorie-calculator" className={linkClass}>

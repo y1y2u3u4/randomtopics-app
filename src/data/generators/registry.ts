@@ -1161,6 +1161,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Sales Tax Calculator" },
     detail: { en: "US forward sales tax & reverse pre-tax price calculator with popular state base rates" },
   },
+  {
+    href: "/time-duration-calculator",
+    emoji: "🕒",
+    label: { en: "Time Duration Calculator" },
+    detail: { en: "Work hours, overnight shifts (+1 day), break deductions, decimal hours & add/subtract time" },
+  },
+  {
+    href: "/gpa-calculator",
+    emoji: "🎓",
+    label: { en: "GPA Calculator" },
+    detail: { en: "College 4.0 & weighted High School Honors/AP semester + cumulative GPA with delta" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
