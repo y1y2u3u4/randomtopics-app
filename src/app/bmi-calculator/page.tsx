@@ -109,6 +109,8 @@ export default function BmiCalculatorPage() {
         </>
       }
       related={[
+        { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
+        { href: "/date-calculator", label: "Date & Business Days Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
@@ -194,6 +196,14 @@ export default function BmiCalculatorPage() {
             Track exact years, months, days, and 10,000-day milestones on our{" "}
             <Link prefetch={false} href="/age-calculator" className={linkClass}>
               Exact Age Calculator
+            </Link>
+            , estimate daily BMR, TDEE, weight-goal calories, and macros with our{" "}
+            <Link prefetch={false} href="/calorie-calculator" className={linkClass}>
+              Calorie Calculator
+            </Link>
+            , count days and Mon–Fri business days between dates on the{" "}
+            <Link prefetch={false} href="/date-calculator" className={linkClass}>
+              Date Calculator
             </Link>
             , run quick percentage change or discount math with the{" "}
             <Link

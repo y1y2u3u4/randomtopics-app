@@ -1137,6 +1137,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Salary Calculator" },
     detail: { en: "7-period hourly ↔ annual converter (2,080 hrs), PTO adjusted & 1.5× overtime" },
   },
+  {
+    href: "/date-calculator",
+    emoji: "🗓️",
+    label: { en: "Date Calculator" },
+    detail: { en: "Days & Mon–Fri business days between dates, or add/subtract workdays, weeks & years" },
+  },
+  {
+    href: "/calorie-calculator",
+    emoji: "🔥",
+    label: { en: "Calorie & TDEE Calculator" },
+    detail: { en: "Mifflin-St Jeor BMR & TDEE, Imperial/Metric, 4 calorie goals & 3 macro gram splits" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

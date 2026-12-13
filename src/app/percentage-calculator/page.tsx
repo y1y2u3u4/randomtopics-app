@@ -121,6 +121,8 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/date-calculator", label: "Date & Business Days Calculator" },
+        { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/case-converter", label: "Case Converter" },
@@ -285,6 +287,14 @@ export default function PercentageCalculatorPage() {
             , calculate Imperial or Metric Body Mass Index on the{" "}
             <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
               BMI Calculator
+            </Link>
+            , estimate daily BMR, TDEE, and macronutrients on our{" "}
+            <Link prefetch={false} href="/calorie-calculator" className={linkClass}>
+              Calorie Calculator
+            </Link>
+            , count calendar and business days between dates with the{" "}
+            <Link prefetch={false} href="/date-calculator" className={linkClass}>
+              Date Calculator
             </Link>
             , track live word counts and social/SEO limits with the{" "}
             <Link prefetch={false} href="/character-counter" className={linkClass}>

@@ -109,6 +109,8 @@ export default function AgeCalculatorPage() {
         </>
       }
       related={[
+        { href: "/date-calculator", label: "Date & Business Days Calculator" },
+        { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
         { href: "/case-converter", label: "Case Converter" },
@@ -224,6 +226,14 @@ export default function AgeCalculatorPage() {
             , check adult Body Mass Index and healthy weight ranges on our{" "}
             <Link prefetch={false} href="/bmi-calculator" className={linkClass}>
               BMI Calculator
+            </Link>
+            , count exact days and Mon–Fri business days between dates on our{" "}
+            <Link prefetch={false} href="/date-calculator" className={linkClass}>
+              Date Calculator
+            </Link>
+            , estimate daily TDEE calories and macros on the{" "}
+            <Link prefetch={false} href="/calorie-calculator" className={linkClass}>
+              Calorie Calculator
             </Link>
             , count characters and social/SEO limits with the{" "}
             <Link prefetch={false} href="/character-counter" className={linkClass}>

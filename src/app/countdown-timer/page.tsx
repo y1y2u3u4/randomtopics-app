@@ -115,6 +115,8 @@ export default function CountdownTimerPage() {
         </>
       }
       related={[
+        { href: "/date-calculator", label: "Date & Business Days Calculator" },
+        { href: "/calorie-calculator", label: "Calorie & TDEE Calculator" },
         { href: "/stopwatch", label: "Online Stopwatch (Laps & CSV)" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
@@ -224,6 +226,14 @@ export default function CountdownTimerPage() {
             , calculate exact birthdays and 10,000-day anniversaries with our{" "}
             <Link prefetch={false} href="/age-calculator" className={linkClass}>
               Exact Age Calculator
+            </Link>
+            , count exact calendar and Mon–Fri business days between dates on the{" "}
+            <Link prefetch={false} href="/date-calculator" className={linkClass}>
+              Date Calculator
+            </Link>
+            , estimate daily TDEE calories and macros on our{" "}
+            <Link prefetch={false} href="/calorie-calculator" className={linkClass}>
+              Calorie Calculator
             </Link>
             , or arrange classroom and wedding tables using our{" "}
             <Link prefetch={false} href="/seating-chart-generator" className={linkClass}>
