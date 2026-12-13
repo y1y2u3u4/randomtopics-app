@@ -123,6 +123,8 @@ export default function PercentageCalculatorPage() {
       related={[
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
         { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
+        { href: "/unit-converter", label: "All-in-One Unit Converter" },
+        { href: "/pace-calculator", label: "Running Pace & Race Split Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
         { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/date-calculator", label: "Date & Business Days Calculator" },
@@ -315,6 +317,14 @@ export default function PercentageCalculatorPage() {
             , calculate semester and cumulative 4.0 grades on our{" "}
             <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
               GPA Calculator
+            </Link>
+            , convert length, weight, temperature, volume, area, and speed with our{" "}
+            <Link prefetch={false} href="/unit-converter" className={linkClass}>
+              All-in-One Unit Converter
+            </Link>
+            , calculate 5K–Marathon running paces and splits on the{" "}
+            <Link prefetch={false} href="/pace-calculator" className={linkClass}>
+              Running Pace Calculator
             </Link>
             , track live word counts and social/SEO limits with the{" "}
             <Link prefetch={false} href="/character-counter" className={linkClass}>

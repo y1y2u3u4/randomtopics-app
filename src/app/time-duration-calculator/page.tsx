@@ -117,6 +117,8 @@ export default function TimeDurationCalculatorPage() {
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/stopwatch", label: "Online Stopwatch" },
+        { href: "/pace-calculator", label: "Running Pace & Race Split Calculator" },
+        { href: "/unit-converter", label: "All-in-One Unit Converter" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={
@@ -214,6 +216,14 @@ export default function TimeDurationCalculatorPage() {
             , plan semester grades on our{" "}
             <Link prefetch={false} href="/gpa-calculator" className={linkClass}>
               GPA Calculator
+            </Link>
+            , compute 5K–Marathon race splits on the{" "}
+            <Link prefetch={false} href="/pace-calculator" className={linkClass}>
+              Running Pace Calculator
+            </Link>
+            , convert length, weight, temperature, and speed with our{" "}
+            <Link prefetch={false} href="/unit-converter" className={linkClass}>
+              All-in-One Unit Converter
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -120,6 +120,8 @@ export default function StopwatchPage() {
       }
       related={[
         { href: "/countdown-timer", label: "Online Countdown Timer" },
+        { href: "/pace-calculator", label: "Running Pace & Race Split Calculator" },
+        { href: "/unit-converter", label: "All-in-One Unit Converter" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/classroom-timer", label: "Classroom Timer (Routines)" },
         { href: "/coin-flip", label: "3D Coin Flip" },
@@ -265,6 +267,14 @@ export default function StopwatchPage() {
             , compute lap improvement % on our{" "}
             <Link prefetch={false} href="/percentage-calculator" className={linkClass}>
               Percentage Calculator
+            </Link>
+            , convert finish times into mile and km splits on the{" "}
+            <Link prefetch={false} href="/pace-calculator" className={linkClass}>
+              Running Pace Calculator
+            </Link>
+            , switch miles, km, mph, and °F/°C with our{" "}
+            <Link prefetch={false} href="/unit-converter" className={linkClass}>
+              All-in-One Unit Converter
             </Link>
             , or explore every free utility on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -232,6 +232,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/sales-tax-calculator",
   "/time-duration-calculator",
   "/gpa-calculator",
+  "/unit-converter",
+  "/pace-calculator",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",
