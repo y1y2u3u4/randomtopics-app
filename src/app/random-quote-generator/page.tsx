@@ -132,6 +132,10 @@ export default function RandomQuoteGeneratorPage() {
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/icebreaker-questions", label: "Icebreaker Questions" },
         {
+          href: "/random-paragraph-generator",
+          label: "Random Paragraph Generator",
+        },
+        {
           href: "/random-aesthetic-generator",
           label: "Random Aesthetic Generator",
         },
@@ -275,8 +279,16 @@ export default function RandomQuoteGeneratorPage() {
             >
               Icebreaker Questions
             </Link>
-            . Building a moodboard or creative caption? Pair a line from{" "}
-            <em>Creativity &amp; Art</em> with our{" "}
+            . Building a moodboard, writing warmup, or creative caption? Pair a
+            line from <em>Creativity &amp; Art</em> with our{" "}
+            <Link
+              prefetch={false}
+              href="/random-paragraph-generator"
+              className={linkClass}
+            >
+              Random Paragraph Generator
+            </Link>{" "}
+            or{" "}
             <Link
               prefetch={false}
               href="/random-aesthetic-generator"

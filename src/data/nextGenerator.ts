@@ -28,6 +28,8 @@ const CHARADES_GEN = card("/charades-generator", "Charades Generator", "🎭");
 const ICEBREAKER_QUESTIONS = card("/icebreaker-questions", "Icebreaker Questions", "🧊");
 const CHRISTMAS_NAME = card("/christmas-name-generator", "Christmas Name Generator", "🎄");
 const RANDOM_BIBLE_VERSE = card("/random-bible-verse-generator", "Random Bible Verse", "📖");
+const RANDOM_QUOTE = card("/random-quote-generator", "Random Quote Generator", "💬");
+const RANDOM_SENTENCE = card("/random-sentence-generator", "Random Sentences", "✍️");
 const RANDOM_NFL_TEAM = card("/random-nfl-team-generator", "Random NFL Team", "🏈");
 const MAGIC_8_BALL = card("/magic-8-ball", "Magic 8 Ball", "🎱");
 const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
@@ -99,5 +101,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-bible-verse-generator": [QOTD, ICEBREAKER_QUESTIONS, CHRISTMAS_NAME],
   "/random-aesthetic-generator": [INSTAGRAM_FONT, FREAKY_FONT, WITCH_NAME],
   "/random-quote-generator": [RANDOM_BIBLE_VERSE, QOTD, ICEBREAKER_QUESTIONS],
+  "/random-paragraph-generator": [RANDOM_QUOTE, RANDOM_SENTENCE, WRITING],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };
