@@ -1005,6 +1005,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Icebreaker Questions Generator" },
     detail: { en: "252+ work, Zoom, Christmas party & classroom openers" },
   },
+  {
+    href: "/team-name-generator",
+    emoji: "🏅",
+    label: { en: "Team Name Generator" },
+    detail: { en: "252+ work, trivia, sports, gaming & party names + keyword blender" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
