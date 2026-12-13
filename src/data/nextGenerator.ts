@@ -31,6 +31,7 @@ const WHEEL_OF_NAMES = card("/wheel-of-names", "Wheel of Names", "🎡");
 const RANDOM_DRAWING = card("/random-drawing-generator", "Random Drawing", "✏️");
 const RANDOM_THEME = card("/random-theme-generator", "Random Themes", "🎨");
 const RANDOM_WORD = card("/random-word-generator", "Random Words", "🔠");
+const SCATTERGORIES = card("/scattergories-list-generator", "Scattergories Lists", "🎲");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -53,5 +54,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/yes-or-no-wheel": [MAGIC_8_BALL, DECISION_MAKER, THIS_OR_THAT],
   "/bingo-card-generator": [TRIVIA, CHARADES, WHEEL_OF_NAMES],
   "/scattergories-list-generator": [CHARADES, TRIVIA, RANDOM_LETTER],
+  "/christmas-name-generator": [SCATTERGORIES, QOTD, WHEEL_OF_NAMES],
   "/random-color-generator": [RANDOM_DRAWING, RANDOM_THEME, RANDOM_WORD],
 };

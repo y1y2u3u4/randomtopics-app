@@ -8,8 +8,10 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-marvel-character-generator";
 const TOTAL = MARVEL_CHARACTERS.length;
-const TITLE = "Random Marvel Character Generator — Heroes, Villains & Wheel";
-const DESCRIPTION = `Free random Marvel character generator: ${TOTAL} heroes, villains and anti-heroes with real names, debut year, powers and teams. Filter by team, era or power, spin the wheel, or guess the daily character. No signup.`;
+// Old title (rollback, 2026-12-13, 60 chars): "Random Marvel Character Generator — Heroes, Villains & Wheel"
+// Old desc (rollback, 2026-12-13, 219 chars): `Free random Marvel character generator: ${TOTAL} heroes, villains and anti-heroes with real names, debut year, powers and teams. Filter by team, era or power, spin the wheel, or guess the daily character. No signup.`
+const TITLE = `Random Marvel Character Generator: Free ${TOTAL} Heroes & Wheel`;
+const DESCRIPTION = `Free instant random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, teams, wheel spinner & daily guess. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-marvel-character-generator", title: TITLE, description: DESCRIPTION, alt: "Random Marvel Character Generator — comic books, a prize wheel and dice" });
 
@@ -68,7 +70,7 @@ export default function RandomMarvelCharacterGeneratorPage() {
       description={DESCRIPTION}
       hero={{ src: "/generators/hero/marvel.webp", alt: "Comic books, a small prize wheel, dice and an original caped toy hero" }}
       heroHideOnShort
-      updated="2026-10-27"
+      updated="2026-12-13"
       faq={FAQ}
       inShort={
         <p>
@@ -78,8 +80,12 @@ export default function RandomMarvelCharacterGeneratorPage() {
         </p>
       }
       related={[
+        { href: "/random-superpower-generator", label: "Random superpower generator" },
+        { href: "/random-pokemon-generator", label: "Random Pokemon generator" },
         { href: "/random-character-generator", label: "Random character generator" },
         { href: "/character-name-generator", label: "Character name generator" },
+        { href: "/dnd-character-generator", label: "D&D character generator" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/spin-the-wheel", label: "Spin the wheel" },
         { href: "/headcanon-generator", label: "Headcanon generator" },
       ]}
@@ -109,8 +115,14 @@ export default function RandomMarvelCharacterGeneratorPage() {
             <li><strong>Party round</strong> — spin the wheel and the person it lands on has to act the character out, charades style.</li>
           </ol>
           <p>
-            Want an original character instead? The <Link prefetch={false} href="/random-character-generator" className={linkClass}>random character generator</Link>{" "}
-            builds one from scratch, and the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> names them.
+            Want more random character &amp; wheel tools? Roll a custom ability with the{" "}
+            <Link prefetch={false} href="/random-superpower-generator" className={linkClass}>random superpower generator</Link>, pick a creature from the{" "}
+            <Link prefetch={false} href="/random-pokemon-generator" className={linkClass}>random Pokemon generator</Link>, build an original hero in the{" "}
+            <Link prefetch={false} href="/random-character-generator" className={linkClass}>random character generator</Link> or{" "}
+            <Link prefetch={false} href="/dnd-character-generator" className={linkClass}>D&amp;D character generator</Link>, name them with the{" "}
+            <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link>, or load your picks into our{" "}
+            <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link> and{" "}
+            <Link prefetch={false} href="/random-movie-generator" className={linkClass}>random movie generator</Link>.
           </p>
           <p className="text-sm text-[var(--text-muted)]">
             Facts follow the main Marvel Comics continuity; film and game versions can differ. Unofficial fan tool — not affiliated with, endorsed or

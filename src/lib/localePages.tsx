@@ -20,7 +20,7 @@ import {
   type PageLocale,
 } from "@/lib/localePageRegistry";
 
-export { allLocaleSiblings, batch1Slugs, localeOfPath, localePageList, type PageLocale };
+export { allLocaleSiblings, batch1Slugs, localeOfPath, localePageList, tryNextFor, type PageLocale };
 
 // Data-driven standalone es/pt/fr/tr landing pages (2026-10-21 batch, extended
 // 2026-10-28 with pt/fr/tr batch 1). Each page file is a two-liner (or the

@@ -8,9 +8,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/christmas-name-generator";
-const TITLE = "Christmas Name Generator: Funny Names & Secret Santa Codenames";
+// Old title (rollback, 2026-12-13, 62 chars): "Christmas Name Generator: Funny Names & Secret Santa Codenames"
+// Old desc (rollback, 2026-12-13, 171 chars): "Free Christmas name generator: funny and cute Christmas names, Secret Santa codenames for gift tags and reindeer names — plus a “your Christmas name” chart by birth month."
+const TITLE = "Christmas Name Generator: Free Funny & Secret Santa Names";
 const DESCRIPTION =
-  "Free Christmas name generator: funny and cute Christmas names, Secret Santa codenames for gift tags and reindeer names — plus a “your Christmas name” chart by birth month.";
+  "Free instant Christmas name generator: funny, cute, reindeer & Secret Santa codenames plus a birth-month chart for party tags & chats. No signup.";
 const SOCIAL = generatorSocial({ card: "christmas-name-generator", title: TITLE, description: DESCRIPTION, alt: "Christmas Name Generator — funny names, Secret Santa codenames and reindeer names" });
 
 export const metadata: Metadata = {
@@ -63,10 +65,12 @@ export default function ChristmasNameGeneratorPage() {
       heading={["Christmas Name", "Generator"]}
       intro={`${COMBOS.toLocaleString("en-US")} funny, cute, Secret Santa and reindeer names — pick a style and generate.`}
       description={DESCRIPTION}
-      updated="2026-12-04"
+      updated="2026-12-13"
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },
@@ -119,7 +123,11 @@ export default function ChristmasNameGeneratorPage() {
             <li><strong>Kids</strong> — give each child an elf name for letters from the North Pole.</li>
           </ul>
           <p>
-            More for the holidays: <Link prefetch={false} href="/elf-name-generator" className={linkClass}>fantasy elf names</Link>,{" "}
+            More for the holidays: play a festive round with our{" "}
+            <Link prefetch={false} href="/scattergories-list-generator" className={linkClass}>Scattergories list generator</Link>{" "}
+            (includes a Christmas deck) or warm up the room with today&apos;s{" "}
+            <Link prefetch={false} href="/question-of-the-day" className={linkClass}>Question of the Day</Link>, plus{" "}
+            <Link prefetch={false} href="/elf-name-generator" className={linkClass}>fantasy elf names</Link>,{" "}
             <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>,{" "}
             <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> and the{" "}
             <Link prefetch={false} href="/new-years-resolution-generator" className={linkClass}>New Year&apos;s resolution generator</Link>.

@@ -7,7 +7,7 @@ export function jaCopy(englishLabel: string, buttonLabel: string, listHeading = 
     currency: "JPY",
     homeHref: "/ja",
     homeLabel: "ホーム",
-    meta: "無料・登録不要・{n}件・2026年11月更新",
+    meta: "無料・登録不要・{n}件・2026年12月更新",
     siblingsHeading: "ほかの日本語ツール",
     howToHeading: "使い方",
     listHeading,

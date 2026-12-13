@@ -11,6 +11,7 @@ const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 
 const expected = [
   "/bingo-card-generator",
+  "/christmas-name-generator",
   "/conversation",
   "/debate",
   "/es/topics/most-likely-to-questions",

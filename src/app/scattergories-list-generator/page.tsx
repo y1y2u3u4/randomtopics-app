@@ -107,6 +107,8 @@ export default function ScattergoriesListGeneratorPage() {
         </>
       }
       related={[
+        { href: "/christmas-name-generator", label: "Christmas name generator" },
+        { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/random-category-generator", label: "Random category generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/random-word-generator", label: "Random word generator" },
@@ -235,10 +237,14 @@ export default function ScattergoriesListGeneratorPage() {
             , or warm up a crowd with{" "}
             <Link prefetch={false} href="/random-word-generator" className={linkClass}>
               random words
-            </Link>{" "}
-            and{" "}
+            </Link>
+            ,{" "}
             <Link prefetch={false} href="/would-you-rather" className={linkClass}>
               Would You Rather
+            </Link>
+            , or hand out festive holiday nicknames with our{" "}
+            <Link prefetch={false} href="/christmas-name-generator" className={linkClass}>
+              Christmas name generator
             </Link>
             .
           </p>
