@@ -71,6 +71,7 @@ export default function ChristmasNameGeneratorPage() {
       related={[
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/random-bible-verse-generator", label: "Random Bible Verse Generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },
@@ -129,7 +130,8 @@ export default function ChristmasNameGeneratorPage() {
             <Link prefetch={false} href="/question-of-the-day" className={linkClass}>Question of the Day</Link>, plus{" "}
             <Link prefetch={false} href="/elf-name-generator" className={linkClass}>fantasy elf names</Link>,{" "}
             <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>,{" "}
-            <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> and the{" "}
+            <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link>,{" "}
+            <Link prefetch={false} href="/random-bible-verse-generator" className={linkClass}>Christmas &amp; Nativity Bible verses</Link> and the{" "}
             <Link prefetch={false} href="/new-years-resolution-generator" className={linkClass}>New Year&apos;s resolution generator</Link>.
           </p>
 
