@@ -322,16 +322,16 @@ export const seoArticlesEsPart5: SeoArticle[] = [
   {
     slug: "this-or-that-questions",
     title: "180 preguntas de Esto o Aquello (divertidas, difíciles y para parejas o niños)",
-    metaTitle: "180 preguntas de Esto o Aquello — divertidas, difíciles y para todos | RandomTopics",
+    metaTitle: "180 preguntas de Esto o Aquello y Sí o No sin debatir | RandomTopics",
     metaDescription:
-      "180 preguntas de Esto o Aquello para niños, adolescentes, parejas y amigos: divertidas, graciosas y sorprendentemente difíciles. Lista gratis y generador aleatorio. Sin registro.",
-    heroTitle: "180 preguntas de Esto o Aquello para cualquier grupo",
+      "180 preguntas de Esto o Aquello y 60 de sí o no sin debatir para amigos, parejas y niños: divertidas, difíciles y atrevidas. Lista gratis, sin registro.",
+    heroTitle: "180 preguntas de Esto o Aquello y Sí o No sin debatir",
     heroSubtitle:
       "Elecciones rápidas de una u otra opción para rompehielos, viajes por carretera, parejas y clases: fáciles de empezar y sorprendentemente difíciles de responder.",
     intro:
       "Esto o Aquello es el rompehielos más rápido que existe: dos opciones, ninguna respuesta incorrecta y conversación al instante. Funciona como juego de calentamiento, como matatiempos de viaje, como actividad de clase o como forma de descubrir cómo piensa de verdad tu pareja. La clave es una buena lista: una mezcla de favoritos fáciles y dilemas imposibles. Aquí tienes 180 preguntas de Esto o Aquello ordenadas por grupo y dificultad. Lánzalas al estilo rápido o usa nuestro generador para que no paren.",
     publishDate: "2026-07-06",
-    lastModified: "2026-07-06",
+    lastModified: "2026-12-14",
     sections: [
       {
         heading: "Preguntas divertidas de Esto o Aquello",

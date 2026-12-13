@@ -69,6 +69,7 @@ export default function RuletaSiONoPage() {
           <p>
             Para opciones con tus propias palabras, abre la <Link prefetch={false} href="/es/ruleta-de-nombres" className={linkClass}>ruleta de nombres</Link>.
             Para una letra al azar, la <Link prefetch={false} href="/es/ruleta-de-letras" className={linkClass}>ruleta de letras</Link>.
+            ¿Sin ruleta? Prueben con estas <Link prefetch={false} href="/es/topics/this-or-that-questions#si-o-no-sin-debatir-preguntas" className={linkClass}>preguntas de sí o no sin debatir</Link>.
           </p>
         </>
       }
