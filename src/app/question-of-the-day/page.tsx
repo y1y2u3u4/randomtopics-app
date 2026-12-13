@@ -266,7 +266,10 @@ export default function QuestionOfTheDayPage() {
                 <Link prefetch={false} href="/topics/ethical-dilemma-questions" className="text-[var(--neon-cyan)] hover:underline">ethical dilemma questions</Link>{" "}
                 or the{" "}
                 <Link prefetch={false} href="/debate" className="text-[var(--neon-cyan)] hover:underline">debate topic generator</Link>. For journaling instead of discussion, use the{" "}
-                <Link prefetch={false} href="/journal-prompts" className="text-[var(--neon-cyan)] hover:underline">journal prompt generator</Link>.
+                <Link prefetch={false} href="/journal-prompts" className="text-[var(--neon-cyan)] hover:underline">journal prompt generator</Link>. Hosting a holiday party? Try our{" "}
+                <Link prefetch={false} href="/christmas-name-generator" className="text-[var(--neon-cyan)] hover:underline">Christmas name generator</Link>{" "}
+                or{" "}
+                <Link prefetch={false} href="/scattergories-list-generator" className="text-[var(--neon-cyan)] hover:underline">Scattergories list generator</Link>.
               </p>
 
               <h3

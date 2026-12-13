@@ -81,6 +81,8 @@ const TRY_NEXT_CORE: Record<PageLocale, { href: string; label: string; emoji: st
     { href: "/ja/kyukyoku-no-nitaku", label: "究極の二択", emoji: "🤔" },
     { href: "/ja/gesture-game-odai", label: "ジェスチャーゲームのお題", emoji: "🎭" },
     { href: "/ja", label: "ランダムお題", emoji: "🎲" },
+    { href: "/japanese-name-generator", label: "日本の名前ジェネレーター", emoji: "🌸" },
+    { href: "/japanese-name-converter", label: "カタカナ・漢字名前変換", emoji: "🈁" },
   ],
 };
 

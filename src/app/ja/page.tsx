@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LocaleToolPage from "@/components/LocaleToolPage";
 import { JA_GENERAL } from "@/data/japaneseTopics";
 import { jaCopy } from "@/data/jaPageCopy";
-import { allLocaleSiblings } from "@/lib/localePages";
+import { allLocaleSiblings, tryNextFor } from "@/lib/localePages";
 import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 
 const path = "/ja";
@@ -28,6 +28,7 @@ export default function JaHomePage() {
       buttonLabel="お題を出す"
       copy={jaCopy("Random Topic Generator", "お題を出す")}
       siblings={allLocaleSiblings("ja")}
+      tryNext={tryNextFor("ja", path)}
       howTo={[
         "カテゴリ（雑談・ディスカッション・考える・創作・日常）を選ぶか、「すべて」のままにします。",
         "「お題を出す」を押すと、カードにお題が表示されます。",
