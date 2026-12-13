@@ -35,6 +35,9 @@
 - [Icebreaker Questions](https://randomtopics.app/icebreaker): 91 icebreakers for meetings, classes and first days.
 - [Charades](https://randomtopics.app/charades): 528 charades words with a round timer and printable cards.
 - [Scattergories List Generator](https://randomtopics.app/scattergories-list-generator): 264 curated categories in 7 themed decks (Classic Party, Christmas & New Year, Family & Kids, Pop Culture & Movies, Food & Travel, Game Night Adults, Work & Icebreaker), a no-repeat 20-sided letter die (skipping Q, U, V, X, Y, Z, with All-26 toggle), adjustable 1–3 minute buzzer timer, optional in-browser answer sheet, 3-round printable sheets and shareable round links.
+- [Family Feud Game Maker](https://randomtopics.app/family-feud-game-maker): 24 built-in survey rounds in 4 party decks plus a custom question and point editor, flip-to-reveal answer board, 3 strikes (X) buzzer with sound effects, 1×/2×/3× multipliers, and live Team A vs. Team B scoreboard.
+- [Random NBA Team Generator](https://randomtopics.app/random-nba-team-generator): all 30 active NBA franchises with Eastern/Western Conference and 6 division filters, 1–8 team draws, NBA 2K 1v1 matchup mode, fantasy draft order, no-repeat draw history, and one-click copy.
+- [Random MLB Team Generator](https://randomtopics.app/random-mlb-team-generator): all 30 active MLB clubs with American League (AL) and National League (NL) and 6 division filters, 1–8 team draws, MLB The Show Away @ Home matchup mode, fantasy draft order, no-repeat draw history, and one-click copy.
 
 ## Pages added 2026-10-18
 

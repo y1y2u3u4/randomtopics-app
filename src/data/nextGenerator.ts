@@ -36,6 +36,10 @@ const HEADS_OR_TAILS = card("/heads-or-tails", "Heads or Tails", "🪙");
 const MY_9_ANIME = card("/my-9-anime", "My 9 Anime", "🎬");
 const RANDOM_COUNTRY = card("/random-country-generator", "Random Countries", "🌍");
 const RANDOM_DATE = card("/random-date-generator", "Random Dates", "📅");
+const RANDOM_NBA_TEAM = card("/random-nba-team-generator", "Random NBA Team", "🏀");
+const RANDOM_MLB_TEAM = card("/random-mlb-team-generator", "Random MLB Team", "⚾");
+const RANDOM_NBA_PLAYER = card("/random-nba-player-generator", "Random NBA Player", "⛹️");
+const RANDOM_TEAM = card("/random-team-generator", "Random Team Maker", "👥");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -64,4 +68,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/my-9-manga": [MY_9_ANIME, WHEEL_OF_NAMES, QOTD],
   "/decision-maker": [HEADS_OR_TAILS, WHEEL_OF_NAMES, SCATTERGORIES],
   "/random-date-generator": [RANDOM_COUNTRY, DECISION_MAKER, WHEEL_OF_NAMES],
+  "/family-feud-game-maker": [SCATTERGORIES, QOTD, WHEEL_OF_NAMES],
+  "/random-nba-team-generator": [RANDOM_MLB_TEAM, RANDOM_NBA_PLAYER, WHEEL_OF_NAMES],
+  "/random-mlb-team-generator": [RANDOM_NBA_TEAM, RANDOM_TEAM, WHEEL_OF_NAMES],
 };
