@@ -115,6 +115,7 @@ export default function CountdownTimerPage() {
         </>
       }
       related={[
+        { href: "/stopwatch", label: "Online Stopwatch (Laps & CSV)" },
         { href: "/classroom-timer", label: "Classroom Timer (Routines)" },
         { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/dice-roller", label: "Dice Roller" },
@@ -208,6 +209,10 @@ export default function CountdownTimerPage() {
             breaks? Try our dedicated{" "}
             <Link prefetch={false} href="/classroom-timer" className={linkClass}>
               Classroom Timer
+            </Link>
+            , or measure elapsed splits to the millisecond with our{" "}
+            <Link prefetch={false} href="/stopwatch" className={linkClass}>
+              Online Stopwatch
             </Link>
             . Need a quick tie-breaker or turn picker while your timer runs?
             Toss a{" "}

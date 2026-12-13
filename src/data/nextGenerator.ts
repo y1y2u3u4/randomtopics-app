@@ -37,6 +37,7 @@ const RANDOM_NFL_TEAM = card("/random-nfl-team-generator", "Random NFL Team", "�
 const MAGIC_8_BALL = card("/magic-8-ball", "Magic 8 Ball", "🎱");
 const DICE_ROLLER = card("/dice-roller", "Dice Roller", "🎲");
 const COIN_FLIP = card("/coin-flip", "3D Coin Flip", "🪙");
+const COUNTDOWN_TIMER = card("/countdown-timer", "Online Countdown Timer", "⏱️");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
 const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
 const TRIVIA = card("/trivia-questions", "Trivia Questions", "❓");
@@ -111,5 +112,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-password-generator": [RANDOM_STRING, USERNAME_GEN, RANDOM_NUMBER],
   "/coin-flip": [DICE_ROLLER, DECISION_MAKER, YES_OR_NO_WHEEL],
   "/countdown-timer": [COIN_FLIP, DICE_ROLLER, WHEEL_OF_NAMES],
+  "/stopwatch": [COUNTDOWN_TIMER, COIN_FLIP, DICE_ROLLER],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
 };
