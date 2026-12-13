@@ -14,5 +14,17 @@
       "schedule": "5 * * * *"
     }
   ],
+  "redirects": [
+    {
+      "source": "/icebreakers",
+      "destination": "/icebreaker-questions",
+      "statusCode": 301
+    },
+    {
+      "source": "/icebreakers/",
+      "destination": "/icebreaker-questions",
+      "statusCode": 301
+    }
+  ],
   "ignoreCommand": "bash scripts/vercel-ignore-build.sh"
 }

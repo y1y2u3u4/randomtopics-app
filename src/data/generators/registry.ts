@@ -999,6 +999,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "All 1025 species by generation and type, plus random teams of six" },
     crossLinkOnly: true,
   },
+  {
+    href: "/icebreaker-questions",
+    emoji: "🧊",
+    label: { en: "Icebreaker Questions Generator" },
+    detail: { en: "252+ work, Zoom, Christmas party & classroom openers" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

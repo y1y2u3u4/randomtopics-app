@@ -145,6 +145,12 @@ const nextConfig: NextConfig = {
         destination: "/my-9-albums",
         permanent: true,
       },
+      // Single-hop 301 from /icebreakers (preserving query/UTM) to /icebreaker-questions
+      {
+        source: "/icebreakers",
+        destination: "/icebreaker-questions",
+        statusCode: 301,
+      },
     ];
   },
 };

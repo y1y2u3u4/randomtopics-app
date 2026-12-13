@@ -20,6 +20,7 @@ const expected = [
   "/family-feud-game-maker",
   "/freaky-font-generator",
   "/heads-or-tails",
+  "/icebreaker-questions",
   "/instagram-font-generator",
   "/last-name-generator",
   "/my-9-manga",
