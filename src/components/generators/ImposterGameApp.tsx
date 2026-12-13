@@ -12,9 +12,12 @@ import {
   dealImposterRound,
   evaluateImposterVote,
   formatCountdown,
+  formatZoomPlayerMessage,
+  formatZoomRoomAnnouncement,
   maxImpostersForPlayers,
   type ImposterCategoryId,
   type ImposterOutcome,
+  type ImposterPlayMode,
   type ImposterRoundState,
 } from "@/lib/generators/imposterGame";
 import { NEXT_GENERATOR_RESULT_EVENT } from "@/data/nextGenerator";
@@ -63,8 +66,36 @@ function playTone(freq: number, durationSec: number, muted: boolean): void {
   }
 }
 
+async function copyTextSafe(text: string): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall back to execCommand below.
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export default function ImposterGameApp() {
   const [phase, setPhase] = useState<GamePhase>("setup");
+  const [playMode, setPlayMode] = useState<ImposterPlayMode>("pass");
   const [playerCount, setPlayerCount] = useState<number>(5);
   const [playerNames, setPlayerNames] = useState<string[]>([...DEFAULT_NAMES]);
   const [imposterCount, setImposterCount] = useState<1 | 2>(1);
@@ -77,9 +108,12 @@ export default function ImposterGameApp() {
   const [roundNumber, setRoundNumber] = useState<number>(0);
   const [round, setRound] = useState<ImposterRoundState | null>(null);
 
-  // Pass-and-play state
+  // Pass-and-play & Zoom remote dispatch state
   const [currentPassIndex, setCurrentPassIndex] = useState<number>(0);
   const [cardRevealed, setCardRevealed] = useState<boolean>(false);
+  const [sentZoomIndices, setSentZoomIndices] = useState<number[]>([]);
+  const [hostPeekIndex, setHostPeekIndex] = useState<number | null>(null);
+  const [roomCopied, setRoomCopied] = useState<boolean>(false);
 
   // Discussion timer state
   const [secondsLeft, setSecondsLeft] = useState<number>(120);
@@ -142,6 +176,9 @@ export default function ImposterGameApp() {
     setRound(dealt);
     setCurrentPassIndex(0);
     setCardRevealed(false);
+    setSentZoomIndices([]);
+    setHostPeekIndex(null);
+    setRoomCopied(false);
     setSecondsLeft(discussionSeconds);
     setTimerRunning(false);
     setSelectedSuspect(null);
@@ -156,6 +193,7 @@ export default function ImposterGameApp() {
     track("generate_success", {
       generator: "imposter-game",
       generator_category: category,
+      play_mode: playMode,
       players: dealt.players.length,
       imposters: dealt.imposterIndices.length,
       hint_enabled: hintEnabled,
@@ -165,6 +203,7 @@ export default function ImposterGameApp() {
     discussionSeconds,
     hintEnabled,
     imposterCount,
+    playMode,
     playerCount,
     playerNames,
     roundNumber,
@@ -206,6 +245,36 @@ export default function ImposterGameApp() {
       setPhase("discuss");
     }
   }, [currentPassIndex, muted, round]);
+
+  const handleCopyZoomPlayerDM = useCallback(
+    async (playerIndex: number) => {
+      if (!round) return;
+      const msg = formatZoomPlayerMessage(round, playerIndex);
+      await copyTextSafe(msg);
+      playTone(523.25, 0.07, muted);
+      setSentZoomIndices((prev) => (prev.includes(playerIndex) ? prev : [...prev, playerIndex]));
+      const playerName = round.players[playerIndex]?.name ?? `Player ${playerIndex + 1}`;
+      showNotice(`Copied private DM for ${playerName} — paste into Zoom/Discord private chat!`);
+    },
+    [muted, round, showNotice],
+  );
+
+  const handleCopyZoomRoomAnnouncement = useCallback(async () => {
+    if (!round) return;
+    const msg = formatZoomRoomAnnouncement(round);
+    await copyTextSafe(msg);
+    playTone(587.33, 0.07, muted);
+    setRoomCopied(true);
+    showNotice("Copied spoiler-free round announcement & speaking order for group chat!");
+  }, [muted, round, showNotice]);
+
+  const handleStartDiscussionFromZoom = useCallback(() => {
+    if (!round) return;
+    setHostPeekIndex(null);
+    setSecondsLeft(round.discussionSeconds);
+    setTimerRunning(true);
+    setPhase("discuss");
+  }, [round]);
 
   const handleConfirmVote = useCallback(() => {
     if (!round || selectedSuspect === null) return;
@@ -264,7 +333,9 @@ export default function ImposterGameApp() {
               {phase === "setup" && "Step 1 · Game Setup"}
               {phase === "pass" &&
                 round &&
-                `Step 2 · Pass Phone (${currentPassIndex + 1}/${round.players.length})`}
+                (playMode === "zoom"
+                  ? `Step 2 · Zoom DM Dispatch (${sentZoomIndices.length}/${round.players.length})`
+                  : `Step 2 · Pass Phone (${currentPassIndex + 1}/${round.players.length})`)}
               {phase === "discuss" && "Step 3 · Clue Discussion"}
               {phase === "vote" && "Step 4 · Group Vote"}
               {phase === "reveal" && "Step 5 · Imposter Reveal"}
@@ -312,6 +383,46 @@ export default function ImposterGameApp() {
         {/* PHASE 1: SETUP */}
         {phase === "setup" && (
           <div className="space-y-6" data-testid="imposter-setup-view">
+            {/* Play Mode Switcher: Pass & Play vs Zoom / Remote Host */}
+            <div className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] p-3.5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  How Are You Playing?
+                </span>
+                <span className="text-xs text-[var(--text-muted)]">
+                  {playMode === "pass"
+                    ? "One device passed around the room"
+                    : "Copy spoiler-free private DMs for Zoom / Discord"}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  data-testid="imposter-mode-pass"
+                  onClick={() => setPlayMode("pass")}
+                  className={`rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    playMode === "pass"
+                      ? "border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/15 text-[var(--neon-cyan)]"
+                      : "border-white/10 bg-white/5 text-[var(--text-secondary)] hover:border-white/25"
+                  }`}
+                >
+                  📱 Pass &amp; Play (1 Phone)
+                </button>
+                <button
+                  type="button"
+                  data-testid="imposter-mode-zoom"
+                  onClick={() => setPlayMode("zoom")}
+                  className={`rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    playMode === "zoom"
+                      ? "border-[var(--neon-pink)] bg-[var(--neon-pink)]/15 text-[var(--neon-pink)]"
+                      : "border-white/10 bg-white/5 text-[var(--text-secondary)] hover:border-white/25"
+                  }`}
+                >
+                  💻 Zoom / Remote Host DMs
+                </button>
+              </div>
+            </div>
+
             {/* Players & Imposters row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] p-4 space-y-3">
@@ -528,8 +639,165 @@ export default function ImposterGameApp() {
           </div>
         )}
 
+        {/* PHASE 2: PASS & PLAY PRIVACY REVEAL OR ZOOM DM DISPATCH */}
+        {phase === "pass" && round && playMode === "zoom" && (
+          <div className="space-y-5" data-testid="imposter-zoom-dispatch">
+            <div className="rounded-2xl border border-[var(--neon-pink)]/35 bg-[var(--bg-secondary)] p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-xs uppercase tracking-widest font-bold text-[var(--neon-pink)]">
+                    💻 Zoom / Remote Host Dispatch
+                  </p>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
+                    Tap <strong>Copy Private DM</strong> to paste each player&apos;s secret role
+                    into Zoom Private Chat or Discord DM. Roles stay hidden so the host can play too!
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-[var(--neon-cyan)] tabular-nums">
+                  Sent {sentZoomIndices.length} / {round.players.length}
+                </span>
+              </div>
+
+              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-pink)] transition-all duration-300"
+                  style={{
+                    width: `${(sentZoomIndices.length / Math.max(1, round.players.length)) * 100}%`,
+                  }}
+                />
+              </div>
+
+              <button
+                type="button"
+                data-testid="imposter-zoom-copy-room"
+                onClick={handleCopyZoomRoomAnnouncement}
+                className="w-full rounded-xl border border-[var(--neon-cyan)]/40 bg-[var(--neon-cyan)]/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--neon-cyan)] hover:bg-[var(--neon-cyan)]/20 transition cursor-pointer"
+              >
+                {roomCopied
+                  ? "✅ Copied Zoom Group Chat Announcement & Speaking Order"
+                  : "📢 Copy Spoiler-Free Announcement & Speaking Order for Zoom Chat"}
+              </button>
+            </div>
+
+            {/* Optional single-player private peek for a playing host */}
+            {hostPeekIndex !== null && round.players[hostPeekIndex] && (
+              <div
+                data-testid="imposter-zoom-self-card"
+                className={`rounded-2xl border p-5 text-center space-y-3 ${
+                  round.players[hostPeekIndex].isImposter
+                    ? "border-[var(--neon-pink)]/60 bg-gradient-to-b from-[rgba(255,46,151,0.16)] to-[var(--bg-secondary)]"
+                    : "border-[var(--neon-cyan)]/50 bg-gradient-to-b from-[rgba(0,229,255,0.12)] to-[var(--bg-secondary)]"
+                }`}
+              >
+                <p className="text-xs uppercase tracking-widest font-bold text-[var(--text-muted)]">
+                  Private Peek · {round.players[hostPeekIndex].name}
+                </p>
+                {round.players[hostPeekIndex].isImposter ? (
+                  <>
+                    <p className="text-2xl font-extrabold text-[var(--neon-pink)]">
+                      🕵️ You Are The Imposter!
+                    </p>
+                    <p className="text-xs sm:text-sm text-amber-200 font-semibold">
+                      {round.hintEnabled
+                        ? `Category Hint: ${round.categoryEmoji} ${round.categoryLabel}`
+                        : "Hard Mode: No category hint!"}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-xs font-bold uppercase text-[var(--neon-cyan)]">
+                      ✅ Civilian · Secret Word
+                    </p>
+                    <p className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+                      {round.secretWord.word}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {round.categoryEmoji} {round.categoryLabel}
+                    </p>
+                  </>
+                )}
+                <button
+                  type="button"
+                  data-testid="imposter-zoom-hide-peek"
+                  onClick={() => setHostPeekIndex(null)}
+                  className="rounded-lg bg-white px-5 py-2 text-xs sm:text-sm font-extrabold text-slate-950 hover:bg-slate-100 transition cursor-pointer"
+                >
+                  🔒 Hide My Card
+                </button>
+              </div>
+            )}
+
+            {/* Player DM Checklist Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {round.players.map((p) => {
+                const sent = sentZoomIndices.includes(p.index);
+                return (
+                  <div
+                    key={p.index}
+                    className={`rounded-xl border p-3.5 flex items-center justify-between gap-2 transition ${
+                      sent
+                        ? "border-emerald-400/45 bg-emerald-500/10"
+                        : "border-white/10 bg-[var(--bg-secondary)]"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[var(--text-primary)] truncate">
+                        {p.name}
+                      </p>
+                      <p
+                        className={`text-[11px] font-semibold ${
+                          sent ? "text-emerald-300" : "text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {sent ? "✓ Private DM copied" : "Role hidden · ready to copy"}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        data-testid={`imposter-zoom-copy-${p.index}`}
+                        onClick={() => handleCopyZoomPlayerDM(p.index)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                          sent
+                            ? "border-emerald-400/50 bg-emerald-400/20 text-emerald-200"
+                            : "border-[var(--neon-cyan)]/50 bg-[var(--neon-cyan)]/15 text-[var(--neon-cyan)] hover:bg-[var(--neon-cyan)]/25"
+                        }`}
+                      >
+                        {sent ? "✓ Copied" : "📋 Copy DM"}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`imposter-zoom-peek-${p.index}`}
+                        onClick={() => {
+                          setHostPeekIndex(p.index);
+                          setSentZoomIndices((prev) =>
+                            prev.includes(p.index) ? prev : [...prev, p.index],
+                          );
+                        }}
+                        title="Peek only your own card if you are hosting and playing"
+                        className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-white/30 transition cursor-pointer"
+                      >
+                        👁️ Me
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              data-testid="imposter-zoom-start-discuss-btn"
+              onClick={handleStartDiscussionFromZoom}
+              className="w-full rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-pink)] px-6 py-4 text-base font-extrabold text-slate-950 shadow-lg hover:brightness-110 transition cursor-pointer"
+            >
+              🎙️ All Roles Sent — Start Discussion Timer
+            </button>
+          </div>
+        )}
+
         {/* PHASE 2: PASS & PLAY PRIVACY REVEAL */}
-        {phase === "pass" && round && activePassPlayer && (
+        {phase === "pass" && round && playMode === "pass" && activePassPlayer && (
           <div className="space-y-5 text-center" data-testid="imposter-pass-view">
             {/* Progress bar */}
             <div className="space-y-1.5">

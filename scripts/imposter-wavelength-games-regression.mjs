@@ -97,8 +97,56 @@ assert.equal(impWin.winner, "imposter");
 }
 assert.equal(imp.formatCountdown(125), "2:05");
 assert.equal(imp.formatCountdown(0), "0:00");
+
+// Zoom / Remote Host DM formatters (Item #1433)
+{
+  const civDm = imp.formatZoomPlayerMessage(dealt.round, civIdx);
+  assert.ok(civDm.includes("CIVILIAN"), "Civilian Zoom DM must state CIVILIAN");
+  assert.ok(
+    civDm.includes(dealt.round.secretWord.word),
+    "Civilian Zoom DM must include the secret word",
+  );
+
+  const impDm = imp.formatZoomPlayerMessage(dealt.round, impIdx);
+  assert.ok(impDm.includes("YOU ARE THE IMPOSTER"), "Imposter Zoom DM must state Imposter role");
+  assert.ok(
+    !impDm.includes(dealt.round.secretWord.word),
+    "Imposter Zoom DM must NEVER leak the secret word",
+  );
+  assert.ok(
+    impDm.includes(dealt.round.categoryLabel),
+    "Imposter Zoom DM with hintEnabled=true must include category hint",
+  );
+
+  const hardDealt = imp.dealImposterRound(
+    {
+      roundNumber: 2,
+      playerNames: ["A", "B", "C", "D"],
+      playerCount: 4,
+      imposterCount: 1,
+      category: "food-drinks",
+      hintEnabled: false,
+      discussionSeconds: 120,
+      usedWordIds: [],
+    },
+    () => 0.1,
+  );
+  const hardImpDm = imp.formatZoomPlayerMessage(hardDealt.round, hardDealt.round.imposterIndices[0]);
+  assert.ok(hardImpDm.includes("No category hint"), "Hard mode Imposter DM must hide category hint");
+  assert.ok(
+    !hardImpDm.includes(hardDealt.round.secretWord.word),
+    "Hard mode Imposter DM must never leak secret word",
+  );
+
+  const roomMsg = imp.formatZoomRoomAnnouncement(dealt.round);
+  assert.ok(roomMsg.includes("Speaking Order:"), "Zoom room announcement must include speaking order");
+  assert.ok(
+    !roomMsg.includes(dealt.round.secretWord.word),
+    "Zoom room announcement must NEVER leak the secret word",
+  );
+}
 console.log(
-  `PASS imposter-game logic: ${imp.IMPOSTER_WORDS.length} unique words across ${imp.IMPOSTER_CATEGORIES.length} packs`,
+  `PASS imposter-game logic + Zoom DM helpers: ${imp.IMPOSTER_WORDS.length} unique words across ${imp.IMPOSTER_CATEGORIES.length} packs`,
 );
 
 // 2. Wavelength Game data & pure logic checks
@@ -163,8 +211,20 @@ assert.ok(wedge.startsWith("M ") && wedge.endsWith("Z"), "Wedge path must be clo
   const wrap = wl.drawSpectrumPair("holiday", used, () => 0);
   assert.equal(wrap.reshuffled, true, "Spectrum deck should reshuffle cleanly once exhausted");
 }
+// Custom spectrum pair validation & creation (Item #1433)
+{
+  assert.equal(wl.createCustomSpectrumPair("", "Hot", 1), null, "Empty left pole must fail");
+  assert.equal(wl.createCustomSpectrumPair("A", "Hot", 1), null, "1-char pole must fail");
+  assert.equal(wl.createCustomSpectrumPair("Cold", "cold", 1), null, "Identical poles must fail");
+  const custom = wl.createCustomSpectrumPair("  Worst Gift  ", "Best   Gift ", 3);
+  assert.ok(custom, "Valid custom pair must be created");
+  assert.equal(custom.id, "custom-3");
+  assert.equal(custom.left, "Worst Gift");
+  assert.equal(custom.right, "Best Gift");
+  assert.equal(custom.category, "custom");
+}
 console.log(
-  `PASS wavelength-game logic: ${wl.WAVELENGTH_SPECTRUMS.length} unique spectrum pairs across ${wl.WAVELENGTH_CATEGORIES.length} packs`,
+  `PASS wavelength-game logic + custom pairs: ${wl.WAVELENGTH_SPECTRUMS.length} unique spectrum pairs across ${wl.WAVELENGTH_CATEGORIES.length} packs`,
 );
 
 // 3. Page SEO / GEO / Compliance / Cross-link checks
@@ -213,6 +273,22 @@ for (const pg of PAGES) {
     assert.ok(!compSrc.toLowerCase().includes(banned), `${pg.route}: banned code ${banned}`);
   }
 }
+
+// Verify Item #1433 UI polish hooks & reveal animations
+const impCompSrc = read("src/components/generators/ImposterGameApp.tsx");
+assert.ok(impCompSrc.includes('data-testid="imposter-mode-zoom"'), "Missing Zoom mode switcher");
+assert.ok(impCompSrc.includes('data-testid="imposter-zoom-dispatch"'), "Missing Zoom DM dispatch board");
+assert.ok(impCompSrc.includes('data-testid="imposter-zoom-copy-room"'), "Missing Zoom room announcement copy");
+
+const wlCompSrc = read("src/components/generators/WavelengthGameApp.tsx");
+assert.ok(wlCompSrc.includes('data-testid="wavelength-custom-toggle-btn"'), "Missing custom pair toggle");
+assert.ok(wlCompSrc.includes('data-testid="wavelength-custom-form"'), "Missing custom pair form");
+assert.ok(wlCompSrc.includes('data-testid="wavelength-score-burst"'), "Missing animated score burst badge");
+assert.ok(wlCompSrc.includes("wl-reveal-pop"), "Missing reveal pop animation class");
+
+const cssSrc = read("src/app/globals.css");
+assert.ok(cssSrc.includes("@keyframes wl-reveal-pop"), "Missing wl-reveal-pop keyframes");
+assert.ok(cssSrc.includes("@keyframes wl-score-burst"), "Missing wl-score-burst keyframes");
 
 // 4. Site-wide registration & bidirectional SSR links
 const sitemapSrc = read("src/app/sitemap.ts");

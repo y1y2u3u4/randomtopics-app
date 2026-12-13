@@ -14,10 +14,10 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/wavelength-game";
-const UPDATED = "2026-12-13";
+const UPDATED = "2026-12-14";
 const TITLE = "Wavelength Game Online — Free Spectrum Party Dial";
 const DESCRIPTION =
-  "Free Wavelength spectrum party game with interactive dial, 108 original prompts, 2-team & Co-op scoring, Psychic peek screen & auto points.";
+  "Free Wavelength spectrum game with draggable dial, 108 pairs + custom prompts, Psychic peek, animated reveal scoring & 2-team board.";
 
 const SOCIAL = generatorSocial({
   card: "random-word-generator",
@@ -68,8 +68,8 @@ const FAQ = [
       "Yes! In 2 Teams mode, Team Red and Team Blue customize their names, alternate turns, and race to a target score of 6, 10 (default), 15, or 20 points. Switch to Co-op High Score anytime for one shared squad chasing the highest possible point total together.",
   },
   {
-    question: "How many original spectrum prompts are included?",
-    answer: `The game ships with ${WAVELENGTH_SPECTRUMS.length} original, zero-duplicate opposite pairs across ${WAVELENGTH_CATEGORIES.length} packs: Everyday, Fun & Spicy, and Holiday & Winter—covering Christmas gifts, hot takes, and classic opposites with zero repeats per deck.`,
+    question: "How many original spectrum prompts are included—and can we add custom pairs?",
+    answer: `The game ships with ${WAVELENGTH_SPECTRUMS.length} original, zero-duplicate opposite pairs across ${WAVELENGTH_CATEGORIES.length} packs: Everyday, Fun & Spicy, and Holiday & Winter. You can also tap Custom Pair anytime to enter your own left-and-right opposite poles for inside jokes, office parties, or themed game nights.`,
   },
   {
     question: "Can we play this on one phone or screen-shared on Zoom/TV?",
@@ -90,7 +90,7 @@ export default function WavelengthGamePage() {
       path={PATH}
       name="Wavelength Game"
       heading={["Wavelength", "Spectrum Game"]}
-      intro={`Interactive mind-reading spectrum party game with ${WAVELENGTH_SPECTRUMS.length} original opposite pairs across Everyday, Fun & Spicy, and Holiday packs. Peek privately as the Psychic, drag the semicircle dial to guess, and auto-score 2-team or Co-op matches.`}
+      intro={`Interactive mind-reading spectrum party game with ${WAVELENGTH_SPECTRUMS.length} original opposite pairs plus custom spectrum prompts. Peek privately as the Psychic, drag the semicircle dial to guess, and unlock animated reveal scoring for 2-team or Co-op matches.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
@@ -98,13 +98,13 @@ export default function WavelengthGamePage() {
       inShort={
         <>
           Play a free <strong>Wavelength-style spectrum party game</strong> right in your browser
-          with an interactive <strong>semicircle SVG dial</strong> and{" "}
-          <strong>{WAVELENGTH_SPECTRUMS.length} original, zero-duplicate opposite pairs</strong>{" "}
-          across <em>Everyday</em>, <em>Fun &amp; Spicy</em>, and <em>Holiday &amp; Winter</em>{" "}
-          packs. Switch between <strong>2 Teams (Red vs. Blue)</strong> with custom names &amp;
-          target scores (default 10 pts) or <strong>Co-op High Score</strong>. The Psychic peeks
-          behind a privacy shutter, teammates drag the dial needle from 0–100, and the reveal
-          automatically awards <strong>4 pts Bullseye / 3 pts Close / 2 pts Grazing / 0 pts Miss</strong>.
+          with an interactive <strong>semicircle SVG dial</strong>,{" "}
+          <strong>{WAVELENGTH_SPECTRUMS.length} original opposite pairs</strong> (<em>Everyday</em>,{" "}
+          <em>Fun &amp; Spicy</em>, and <em>Holiday &amp; Winter</em>), plus an inline{" "}
+          <strong>Custom Pair builder</strong> for your own opposite scales. Switch between{" "}
+          <strong>2 Teams (Red vs. Blue)</strong> or <strong>Co-op High Score</strong>, peek behind
+          a privacy shutter, drag the dial needle from 0–100, and watch the animated reveal award{" "}
+          <strong>4 pts Bullseye / 3 pts Close / 2 pts Grazing / 0 pts Miss</strong>.
         </>
       }
       related={[

@@ -1,4 +1,5 @@
 export type WavelengthCategoryId = "everyday" | "fun-spicy" | "holiday";
+export type SpectrumCategoryOrCustom = WavelengthCategoryId | "custom";
 
 export type WavelengthMode = "teams" | "coop";
 
@@ -13,7 +14,7 @@ export interface SpectrumPair {
   id: string;
   left: string;
   right: string;
-  category: WavelengthCategoryId;
+  category: SpectrumCategoryOrCustom;
 }
 
 export type WavelengthScoreBand = "bullseye" | "close" | "grazing" | "miss";
@@ -242,6 +243,25 @@ export function scoreWavelengthGuess(guess: number, target: number): WavelengthS
     return { points: 2, band: "grazing", label: "Grazing!", distance };
   }
   return { points: 0, band: "miss", label: "Miss", distance };
+}
+
+export const MAX_CUSTOM_POLE_LENGTH = 36;
+
+export function createCustomSpectrumPair(
+  leftRaw: string,
+  rightRaw: string,
+  sequence = 1,
+): SpectrumPair | null {
+  const left = leftRaw.trim().replace(/\s+/g, " ").slice(0, MAX_CUSTOM_POLE_LENGTH);
+  const right = rightRaw.trim().replace(/\s+/g, " ").slice(0, MAX_CUSTOM_POLE_LENGTH);
+  if (left.length < 2 || right.length < 2) return null;
+  if (left.toLowerCase() === right.toLowerCase()) return null;
+  return {
+    id: `custom-${Math.max(1, Math.floor(sequence))}`,
+    left,
+    right,
+    category: "custom",
+  };
 }
 
 export function drawSpectrumPair(
