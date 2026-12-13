@@ -1041,6 +1041,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Password Generator" },
     detail: { en: "100% local Web Crypto passwords & passphrases with live entropy" },
   },
+  {
+    href: "/coin-flip",
+    emoji: "🪙",
+    label: { en: "3D Coin Flip" },
+    detail: { en: "Fair 50/50 3D coin flipper, Best of 3/5/7, 100x batch & custom labels" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

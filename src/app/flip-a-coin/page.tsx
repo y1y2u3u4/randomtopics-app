@@ -63,6 +63,7 @@ export default function FlipACoinPage() {
       faq={FAQ}
       inShort="Press the button to flip a fair coin and see heads or tails. Choose 1, 2, 3, 5 or 10 coins, then watch the running totals, current streak and longest streak. Each flip is a secure 50/50 random choice, free to use with no download or signup."
       related={[
+        { href: "/coin-flip", label: "3D Coin Flip & Decision Maker" },
         { href: "/dice-roller", label: "Dice roller" },
         { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
         { href: "/decision-maker", label: "Decision maker" },
@@ -90,7 +91,7 @@ export default function FlipACoinPage() {
             Probability lessons start with coins: flip 10 times, record heads, then flip 100 and watch the share of heads settle near 50%. The stats panel shows the percentage after every flip, so
             students can see the law of large numbers in a few minutes. Short runs wander far from half, and that is exactly the point.
           </p>
-          <p>Prefer a yes/no answer to a question? Try the <Link prefetch={false} href="/yes-or-no-wheel" className={linkClass}>yes or no wheel</Link>, or let the <Link prefetch={false} href="/decision-maker" className={linkClass}>decision maker</Link> weigh several options.</p>
+          <p>Want a 3D metallic coin with Best of 3/5/7, 100-coin batch flips and custom two-choice labels? Try our <Link prefetch={false} href="/coin-flip" className={linkClass}>3D coin flip</Link>. Prefer a yes/no answer to a question? Try the <Link prefetch={false} href="/yes-or-no-wheel" className={linkClass}>yes or no wheel</Link>, or let the <Link prefetch={false} href="/decision-maker" className={linkClass}>decision maker</Link> weigh several options.</p>
         </>
       }
     >
