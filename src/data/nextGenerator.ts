@@ -91,6 +91,9 @@ const BREAK_EVEN_CALC = card("/break-even-calculator", "Break-Even Calculator", 
 const EMERGENCY_FUND_CALC = card("/emergency-fund-calculator", "Emergency Fund Calculator", "🛟");
 const ROI_CALC = card("/roi-calculator", "ROI Calculator", "📊");
 const CAGR_CALC = card("/cagr-calculator", "CAGR Calculator", "🚀");
+const FREELANCE_RATE_CALC = card("/freelance-rate-calculator", "Freelance Rate Calculator", "💼");
+const SELF_EMPLOYMENT_TAX_CALC = card("/self-employment-tax-calculator", "Self-Employment Tax Calculator", "🧾");
+const HOURLY_TO_SALARY_CALC = card("/hourly-to-salary-calculator", "Hourly to Salary Calculator", "⏰");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -201,9 +204,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/credit-card-payoff-calculator": [DEBT_SNOWBALL_CALC, BUDGET_CALC, LOAN_CALC],
   "/budget-calculator": [NET_WORTH_CALC, CREDIT_CARD_PAYOFF_CALC, FOUR_OH_ONE_K_CALC],
   "/investment-calculator": [ROI_CALC, CAGR_CALC, ROTH_IRA_CALC],
-  "/paycheck-calculator": [SALARY_TO_HOURLY_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
+  "/paycheck-calculator": [HOURLY_TO_SALARY_CALC, SELF_EMPLOYMENT_TAX_CALC, STUDENT_LOAN_CALC],
   "/student-loan-calculator": [PAYCHECK_CALC, BUDGET_CALC, SALARY_TO_HOURLY_CALC],
-  "/salary-to-hourly-calculator": [PAYCHECK_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
+  "/salary-to-hourly-calculator": [HOURLY_TO_SALARY_CALC, PAYCHECK_CALC, FREELANCE_RATE_CALC],
   "/rent-vs-buy-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, HELOC_CALC],
   "/cd-calculator": [SAVINGS_CALC, INFLATION_CALC, INVESTMENT_CALC],
   "/inflation-calculator": [FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC, RETIREMENT_CALC],
@@ -222,6 +225,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/emergency-fund-calculator": [SAVINGS_CALC, BUDGET_CALC, INVESTMENT_CALC],
   "/roi-calculator": [CAGR_CALC, INVESTMENT_CALC, PROFIT_MARGIN_CALC],
   "/cagr-calculator": [ROI_CALC, INVESTMENT_CALC, SAVINGS_CALC],
+  "/freelance-rate-calculator": [SELF_EMPLOYMENT_TAX_CALC, HOURLY_TO_SALARY_CALC, PROFIT_MARGIN_CALC],
+  "/self-employment-tax-calculator": [FREELANCE_RATE_CALC, PAYCHECK_CALC, CAPITAL_GAINS_CALC],
+  "/hourly-to-salary-calculator": [SALARY_TO_HOURLY_CALC, PAYCHECK_CALC, FREELANCE_RATE_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],

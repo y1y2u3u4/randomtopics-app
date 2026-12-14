@@ -111,6 +111,9 @@ export default function CapitalGainsTaxCalculatorPage() {
         </>
       }
       related={[
+        { href: "/self-employment-tax-calculator", label: "2026 US 1099 Self-Employment Tax Calculator" },
+        { href: "/freelance-rate-calculator", label: "Freelance Hourly & Project Rate Calculator" },
+        { href: "/hourly-to-salary-calculator", label: "Hourly to Salary Calculator" },
         { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
         { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
         { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
@@ -228,6 +231,18 @@ export default function CapitalGainsTaxCalculatorPage() {
             , calculate single-card payoff months on our{" "}
             <a href="/credit-card-payoff-calculator" className={linkClass}>
               Credit Card Payoff Calculator
+            </a>
+            , estimate 2026 US 1099 Schedule SE and quarterly taxes on the{" "}
+            <a href="/self-employment-tax-calculator" className={linkClass}>
+              Self-Employment Tax Calculator
+            </a>
+            , reverse-calculate minimum freelance hourly and project rates on our{" "}
+            <a href="/freelance-rate-calculator" className={linkClass}>
+              Freelance Rate Calculator
+            </a>
+            , convert hourly wages plus 1.5× overtime into annual pay on the{" "}
+            <a href="/hourly-to-salary-calculator" className={linkClass}>
+              Hourly to Salary Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

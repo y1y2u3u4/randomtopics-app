@@ -113,6 +113,9 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
+        { href: "/freelance-rate-calculator", label: "Freelance Hourly & Project Rate Calculator" },
+        { href: "/self-employment-tax-calculator", label: "2026 US 1099 Self-Employment Tax Calculator" },
+        { href: "/hourly-to-salary-calculator", label: "Hourly to Salary Calculator" },
         { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
         { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
         { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
@@ -300,6 +303,18 @@ export default function BudgetCalculatorPage() {
             , calculate multi-year compound annual growth rates and forecasts on our{" "}
             <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
               CAGR Calculator
+            </Link>
+            , reverse-calculate freelance hourly, day, and project rates on the{" "}
+            <Link prefetch={false} href="/freelance-rate-calculator" className={linkClass}>
+              Freelance Rate Calculator
+            </Link>
+            , estimate 2026 US 1099 self-employment and quarterly taxes on our{" "}
+            <Link prefetch={false} href="/self-employment-tax-calculator" className={linkClass}>
+              Self-Employment Tax Calculator
+            </Link>
+            , convert an hourly wage plus 1.5× overtime into annual pay on the{" "}
+            <Link prefetch={false} href="/hourly-to-salary-calculator" className={linkClass}>
+              Hourly to Salary Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

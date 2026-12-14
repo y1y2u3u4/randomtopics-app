@@ -113,6 +113,9 @@ export default function SalaryToHourlyCalculatorPage() {
         </>
       }
       related={[
+        { href: "/hourly-to-salary-calculator", label: "Hourly to Salary Calculator (with 1.5× OT)" },
+        { href: "/freelance-rate-calculator", label: "Freelance Hourly & Project Rate Calculator" },
+        { href: "/self-employment-tax-calculator", label: "2026 US 1099 Self-Employment Tax Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
@@ -239,6 +242,18 @@ export default function SalaryToHourlyCalculatorPage() {
             , plan high-APR card payoff on the{" "}
             <a href="/credit-card-payoff-calculator" className={linkClass}>
               Credit Card Payoff Calculator
+            </a>
+            , convert an hourly wage plus 1.5× overtime into annual pay on our{" "}
+            <a href="/hourly-to-salary-calculator" className={linkClass}>
+              Hourly to Salary Calculator
+            </a>
+            , reverse-calculate your 1099 consulting billable rate on the{" "}
+            <a href="/freelance-rate-calculator" className={linkClass}>
+              Freelance Rate Calculator
+            </a>
+            , estimate 2026 Schedule SE and quarterly 1040-ES taxes on our{" "}
+            <a href="/self-employment-tax-calculator" className={linkClass}>
+              Self-Employment Tax Calculator
             </a>
             , or browse all free browser utilities on{" "}
             <a href="/" className={linkClass}>

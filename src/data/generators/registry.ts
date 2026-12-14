@@ -1367,6 +1367,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Dual-mode compound annual growth rate, future forecast & yearly table" },
   },
   {
+    href: "/freelance-rate-calculator",
+    emoji: "💼",
+    label: { en: "Freelance Rate Calculator" },
+    detail: { en: "Reverse hourly, 8h day, weekly & project rates from net income, taxes & billable hrs" },
+  },
+  {
+    href: "/self-employment-tax-calculator",
+    emoji: "🧾",
+    label: { en: "Self-Employment Tax Calculator" },
+    detail: { en: "2026 US 1099 Schedule SE: 92.35% base, SS cap, Medicare, 50% deduction & quarterly tax" },
+  },
+  {
+    href: "/hourly-to-salary-calculator",
+    emoji: "⏰",
+    label: { en: "Hourly to Salary Calculator" },
+    detail: { en: "Hourly wage + 1.5× overtime to annual, monthly, biweekly, weekly & after-tax pay" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },
