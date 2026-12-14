@@ -113,6 +113,9 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
+        { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
+        { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
+        { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
         { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
         { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
         { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
@@ -270,6 +273,18 @@ export default function BudgetCalculatorPage() {
             , track assets, liabilities, and debt-to-asset ratio on our{" "}
             <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
               Personal Net Worth Calculator
+            </Link>
+            , price products with exact gross margin and target price ladders on our{" "}
+            <Link prefetch={false} href="/profit-margin-calculator" className={linkClass}>
+              Profit Margin Calculator
+            </Link>
+            , convert wholesale markup % to gross margin on the{" "}
+            <Link prefetch={false} href="/markup-calculator" className={linkClass}>
+              Markup Calculator
+            </Link>
+            , model monthly fixed vs. variable costs to find break-even sales on our{" "}
+            <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
+              Break-Even Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

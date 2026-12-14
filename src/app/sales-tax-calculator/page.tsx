@@ -113,6 +113,9 @@ export default function SalesTaxCalculatorPage() {
         </>
       }
       related={[
+        { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
+        { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
+        { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -244,6 +247,18 @@ export default function SalesTaxCalculatorPage() {
             , project high-yield savings growth on the{" "}
             <Link prefetch={false} href="/savings-calculator" className={linkClass}>
               High-Yield Savings Calculator
+            </Link>
+            , check gross profit margin and reverse target pricing on our{" "}
+            <Link prefetch={false} href="/profit-margin-calculator" className={linkClass}>
+              Profit Margin Calculator
+            </Link>
+            , convert wholesale cost and markup % into retail prices on the{" "}
+            <Link prefetch={false} href="/markup-calculator" className={linkClass}>
+              Markup Calculator
+            </Link>
+            , calculate monthly break-even units and target profit volume on our{" "}
+            <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
+              Break-Even Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -85,6 +85,9 @@ const NET_WORTH_CALC = card("/net-worth-calculator", "Net Worth Calculator", "�
 const DEBT_SNOWBALL_CALC = card("/debt-snowball-calculator", "Debt Snowball Calculator", "❄️");
 const CAPITAL_GAINS_CALC = card("/capital-gains-tax-calculator", "Capital Gains Tax Calculator", "🧾");
 const FIRE_CALC = card("/fire-calculator", "FIRE Calculator", "🔥");
+const PROFIT_MARGIN_CALC = card("/profit-margin-calculator", "Profit Margin Calculator", "💹");
+const MARKUP_CALC = card("/markup-calculator", "Markup Calculator", "🏷️");
+const BREAK_EVEN_CALC = card("/break-even-calculator", "Break-Even Calculator", "⚖️");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -182,8 +185,8 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/salary-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
   "/date-calculator": [AGE_CALC, COUNTDOWN_TIMER, PERCENTAGE_CALC],
   "/calorie-calculator": [BMI_CALC, AGE_CALC, PERCENTAGE_CALC],
-  "/discount-calculator": [SALES_TAX_CALC, PERCENTAGE_CALC, TIP_CALC],
-  "/sales-tax-calculator": [DISCOUNT_CALC, PERCENTAGE_CALC, TIP_CALC],
+  "/discount-calculator": [PROFIT_MARGIN_CALC, SALES_TAX_CALC, MARKUP_CALC],
+  "/sales-tax-calculator": [DISCOUNT_CALC, PROFIT_MARGIN_CALC, MARKUP_CALC],
   "/time-duration-calculator": [DATE_CALC, SALARY_CALC, GPA_CALC],
   "/gpa-calculator": [PERCENTAGE_CALC, FRACTION_CALC, TIME_DURATION_CALC],
   "/unit-converter": [PACE_CALC, PERCENTAGE_CALC, BMI_CALC],
@@ -210,6 +213,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/debt-snowball-calculator": [CREDIT_CARD_PAYOFF_CALC, NET_WORTH_CALC, FIRE_CALC],
   "/capital-gains-tax-calculator": [ROTH_IRA_CALC, FIRE_CALC, FOUR_OH_ONE_K_CALC],
   "/fire-calculator": [RETIREMENT_CALC, FOUR_OH_ONE_K_CALC, CAPITAL_GAINS_CALC],
+  "/profit-margin-calculator": [MARKUP_CALC, BREAK_EVEN_CALC, DISCOUNT_CALC],
+  "/markup-calculator": [PROFIT_MARGIN_CALC, BREAK_EVEN_CALC, DISCOUNT_CALC],
+  "/break-even-calculator": [PROFIT_MARGIN_CALC, MARKUP_CALC, BUDGET_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],
