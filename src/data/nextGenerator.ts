@@ -79,6 +79,9 @@ const INFLATION_CALC = card("/inflation-calculator", "US Inflation Calculator", 
 const HELOC_CALC = card("/heloc-calculator", "HELOC Calculator", "🏦");
 const DOWN_PAYMENT_CALC = card("/down-payment-calculator", "Down Payment Calculator", "🔑");
 const APR_CALC = card("/apr-calculator", "True APR Calculator", "📐");
+const FOUR_OH_ONE_K_CALC = card("/401k-calculator", "401(k) Calculator", "💼");
+const ROTH_IRA_CALC = card("/roth-ira-calculator", "Roth IRA Calculator", "🛡️");
+const NET_WORTH_CALC = card("/net-worth-calculator", "Net Worth Calculator", "⚖️");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -183,21 +186,24 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/unit-converter": [PACE_CALC, PERCENTAGE_CALC, BMI_CALC],
   "/pace-calculator": [UNIT_CONVERTER, STOPWATCH, CALORIE_CALC],
   "/auto-loan-calculator": [APR_CALC, LOAN_CALC, MORTGAGE_CALC],
-  "/savings-calculator": [CD_CALC, INFLATION_CALC, AUTO_LOAN_CALC],
-  "/retirement-calculator": [INFLATION_CALC, INVESTMENT_CALC, SAVINGS_CALC],
+  "/savings-calculator": [CD_CALC, NET_WORTH_CALC, INFLATION_CALC],
+  "/retirement-calculator": [FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC, NET_WORTH_CALC],
   "/fraction-calculator": [PERCENTAGE_CALC, GPA_CALC, UNIT_CONVERTER],
   "/credit-card-payoff-calculator": [BUDGET_CALC, LOAN_CALC, SAVINGS_CALC],
-  "/budget-calculator": [PAYCHECK_CALC, CREDIT_CARD_PAYOFF_CALC, INVESTMENT_CALC],
-  "/investment-calculator": [RETIREMENT_CALC, COMPOUND_INTEREST_CALC, PAYCHECK_CALC],
+  "/budget-calculator": [NET_WORTH_CALC, CREDIT_CARD_PAYOFF_CALC, FOUR_OH_ONE_K_CALC],
+  "/investment-calculator": [ROTH_IRA_CALC, FOUR_OH_ONE_K_CALC, RETIREMENT_CALC],
   "/paycheck-calculator": [SALARY_TO_HOURLY_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
   "/student-loan-calculator": [PAYCHECK_CALC, BUDGET_CALC, SALARY_TO_HOURLY_CALC],
   "/salary-to-hourly-calculator": [PAYCHECK_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
   "/rent-vs-buy-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, HELOC_CALC],
   "/cd-calculator": [SAVINGS_CALC, INFLATION_CALC, INVESTMENT_CALC],
-  "/inflation-calculator": [CD_CALC, RETIREMENT_CALC, RENT_VS_BUY_CALC],
+  "/inflation-calculator": [FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC, RETIREMENT_CALC],
   "/heloc-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, APR_CALC],
   "/down-payment-calculator": [MORTGAGE_CALC, RENT_VS_BUY_CALC, APR_CALC],
   "/apr-calculator": [MORTGAGE_CALC, HELOC_CALC, AUTO_LOAN_CALC],
+  "/401k-calculator": [ROTH_IRA_CALC, RETIREMENT_CALC, NET_WORTH_CALC],
+  "/roth-ira-calculator": [FOUR_OH_ONE_K_CALC, INVESTMENT_CALC, NET_WORTH_CALC],
+  "/net-worth-calculator": [FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC, BUDGET_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],

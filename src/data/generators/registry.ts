@@ -1295,6 +1295,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Exact Newton-Raphson APR % vs nominal rate with origination fees & points" },
   },
   {
+    href: "/401k-calculator",
+    emoji: "💼",
+    label: { en: "401(k) Calculator" },
+    detail: { en: "US 401(k) growth with employer match, IRS limits & personal vs growth SVG curve" },
+  },
+  {
+    href: "/roth-ira-calculator",
+    emoji: "🛡️",
+    label: { en: "Roth IRA Calculator" },
+    detail: { en: "Tax-free Roth IRA balance vs regular taxable account & marginal tax savings" },
+  },
+  {
+    href: "/net-worth-calculator",
+    emoji: "⚖️",
+    label: { en: "Net Worth Calculator" },
+    detail: { en: "US assets vs liabilities, debt-to-asset ratio, allocation bars & CSV export" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

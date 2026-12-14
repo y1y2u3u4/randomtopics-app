@@ -108,6 +108,9 @@ export default function InflationCalculatorPage() {
         </>
       }
       related={[
+        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
+        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
+        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
         { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Calculator" },
@@ -232,6 +235,18 @@ export default function InflationCalculatorPage() {
             , plan debt payoff schedules on our{" "}
             <a href="/student-loan-calculator" className={linkClass}>
               US Student Loan Calculator
+            </a>
+            , project workplace 401(k) growth with employer match on our{" "}
+            <a href="/401k-calculator" className={linkClass}>
+              US 401(k) Calculator
+            </a>
+            , compare tax-free Roth IRA returns against a taxable account on the{" "}
+            <a href="/roth-ira-calculator" className={linkClass}>
+              US Roth IRA Calculator
+            </a>
+            , track total household assets and liabilities on our{" "}
+            <a href="/net-worth-calculator" className={linkClass}>
+              Personal Net Worth Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>
