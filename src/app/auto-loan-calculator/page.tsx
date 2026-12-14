@@ -116,6 +116,8 @@ export default function AutoLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
+        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
@@ -263,6 +265,14 @@ export default function AutoLoanCalculatorPage() {
             , map monthly income into Needs, Wants, and Savings on the{" "}
             <Link prefetch={false} href="/budget-calculator" className={linkClass}>
               50/30/20 Budget Calculator
+            </Link>
+            , model student loan payoff and extra-payment interest savings on our{" "}
+            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
+              US Student Loan Calculator
+            </Link>
+            , convert annual salary and hourly pay across 7 pay periods with the{" "}
+            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
+              Salary to Hourly Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

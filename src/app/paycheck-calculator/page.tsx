@@ -117,6 +117,8 @@ export default function PaycheckCalculatorPage() {
         </>
       }
       related={[
+        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
+        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
@@ -243,6 +245,14 @@ export default function PaycheckCalculatorPage() {
               className={linkClass}
             >
               Compound Interest Calculator
+            </Link>
+            , reverse-convert annual salary and hourly wages with our{" "}
+            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
+              Salary to Hourly Calculator
+            </Link>
+            , model extra monthly student debt payoff savings on the{" "}
+            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
+              US Student Loan Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -1247,6 +1247,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Take-home net pay estimator with 2025/2026 federal brackets, FICA, 401(k) & state tax" },
   },
   {
+    href: "/student-loan-calculator",
+    emoji: "🎓",
+    label: { en: "Student Loan Calculator" },
+    detail: { en: "US monthly payment, extra payoff interest savings, balance SVG chart & CSV" },
+  },
+  {
+    href: "/salary-to-hourly-calculator",
+    emoji: "⏱️",
+    label: { en: "Salary to Hourly Calculator" },
+    detail: { en: "Bidirectional annual ↔ hourly converter across 7 pay periods, unpaid weeks & 1.5× OT" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

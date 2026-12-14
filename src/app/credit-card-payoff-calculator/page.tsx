@@ -111,6 +111,8 @@ export default function CreditCardPayoffCalculatorPage() {
         </>
       }
       related={[
+        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
+        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/loan-calculator", label: "Loan & Amortization Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
@@ -226,6 +228,14 @@ export default function CreditCardPayoffCalculatorPage() {
             , compare car loan payments and trade-in tax credits on our{" "}
             <Link prefetch={false} href="/auto-loan-calculator" className={linkClass}>
               US Auto Loan Calculator
+            </Link>
+            , plan extra monthly payoff savings for education debt on the{" "}
+            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
+              US Student Loan Calculator
+            </Link>
+            , convert annual salary to hourly pay across 7 pay periods on our{" "}
+            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
+              Salary to Hourly Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -112,6 +112,8 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
+        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -265,6 +267,14 @@ export default function MortgageCalculatorPage() {
             , grow your down-payment fund with APY compounding on the{" "}
             <Link prefetch={false} href="/savings-calculator" className={linkClass}>
               High-Yield Savings Calculator
+            </Link>
+            , factor education debt payoff into your monthly DTI on our{" "}
+            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
+              US Student Loan Calculator
+            </Link>
+            , convert annual salary and hourly wages across 7 pay periods on the{" "}
+            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
+              Salary to Hourly Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

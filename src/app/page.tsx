@@ -178,6 +178,8 @@ export default function Home() {
                 { emoji: "📊", label: "50/30/20 Budget Calculator", detail: "Monthly/biweekly income split, 70/20/10 & actuals tracker", href: "/budget-calculator" },
                 { emoji: "📈", label: "Investment Calculator", detail: "Index fund DCA returns, 3 scenarios (-2%/Base/+2%) & CSV", href: "/investment-calculator" },
                 { emoji: "💵", label: "US Paycheck Calculator", detail: "Net take-home pay after 2025/2026 federal tax, FICA & 401(k)", href: "/paycheck-calculator" },
+                { emoji: "🎓", label: "Student Loan Calculator", detail: "Monthly payment, extra payoff savings, SVG chart & CSV", href: "/student-loan-calculator" },
+                { emoji: "⏱️", label: "Salary to Hourly Calculator", detail: "Bidirectional annual ↔ hourly across 7 pay periods & 1.5× OT", href: "/salary-to-hourly-calculator" },
                 { emoji: "🔐", label: "Random Password Generator", detail: "Local Web Crypto + passphrases", href: "/random-password-generator" },
                 { emoji: "💡", label: "Random Concept", detail: "Story, art, game, product ideas", href: "/random-concept-generator" },
                 { emoji: "📜", label: "Random Historical Event", detail: "Year, region + why it matters", href: "/random-historical-event-generator" },
