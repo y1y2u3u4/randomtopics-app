@@ -110,6 +110,9 @@ export default function ProfitMarginCalculatorPage() {
         </>
       }
       related={[
+        { href: "/freelance-rate-calculator", label: "Freelance Hourly & Project Rate Calculator" },
+        { href: "/self-employment-tax-calculator", label: "2026 US 1099 Self-Employment Tax Calculator" },
+        { href: "/hourly-to-salary-calculator", label: "Hourly to Salary Calculator" },
         { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
         { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
         { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
@@ -242,6 +245,18 @@ export default function ProfitMarginCalculatorPage() {
             , size your household or founder cash runway on our{" "}
             <a href="/emergency-fund-calculator" className={linkClass}>
               Emergency Fund Calculator
+            </a>
+            , reverse-calculate independent consulting hourly and project rates on the{" "}
+            <a href="/freelance-rate-calculator" className={linkClass}>
+              Freelance Rate Calculator
+            </a>
+            , estimate 2026 US 1099 Schedule SE and quarterly taxes on our{" "}
+            <a href="/self-employment-tax-calculator" className={linkClass}>
+              Self-Employment Tax Calculator
+            </a>
+            , convert hourly contractor wages into annual pay on the{" "}
+            <a href="/hourly-to-salary-calculator" className={linkClass}>
+              Hourly to Salary Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

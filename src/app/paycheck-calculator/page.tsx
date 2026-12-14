@@ -117,6 +117,9 @@ export default function PaycheckCalculatorPage() {
         </>
       }
       related={[
+        { href: "/hourly-to-salary-calculator", label: "Hourly to Salary Calculator (with 1.5× OT)" },
+        { href: "/self-employment-tax-calculator", label: "2026 US 1099 Self-Employment Tax Calculator" },
+        { href: "/freelance-rate-calculator", label: "Freelance Hourly & Project Rate Calculator" },
         { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/salary-calculator", label: "Salary & Hourly Paycheck Calculator" },
@@ -253,6 +256,18 @@ export default function PaycheckCalculatorPage() {
             , model extra monthly student debt payoff savings on the{" "}
             <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
               US Student Loan Calculator
+            </Link>
+            , convert an hourly wage plus 1.5× overtime into annual pay on our{" "}
+            <Link prefetch={false} href="/hourly-to-salary-calculator" className={linkClass}>
+              Hourly to Salary Calculator
+            </Link>
+            , estimate 2026 US 1099 Schedule SE and quarterly taxes on the{" "}
+            <Link prefetch={false} href="/self-employment-tax-calculator" className={linkClass}>
+              Self-Employment Tax Calculator
+            </Link>
+            , reverse-calculate consulting hourly and project rates on our{" "}
+            <Link prefetch={false} href="/freelance-rate-calculator" className={linkClass}>
+              Freelance Rate Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
