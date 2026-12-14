@@ -1,19 +1,50 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { DRAWING_CATEGORIES, DRAWING_PROMPTS, DEFAULT_DRAWING_PROMPT, type DrawingPrompt } from "@/data/drawingPrompts";
 import { drawingPool, pickDrawings } from "@/lib/drawing";
 import DrawingReference from "@/components/DrawingReference";
 import { track } from "@/lib/track";
 const KEY = "rt_drawing_round_v1";
+function readRound() {
+  const initial = {
+    category: "all", difficulty: "all", count: 1, detailed: true,
+    results: [DEFAULT_DRAWING_PROMPT], seen: [DEFAULT_DRAWING_PROMPT.id],
+  };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    if (!saved) return initial;
+    const ids = new Set(DRAWING_PROMPTS.map(p => p.id));
+    const seen = Array.isArray(saved.seen) ? [...new Set(saved.seen.filter((id: unknown) => typeof id === "string" && ids.has(id)))] as string[] : [];
+    const results = Array.isArray(saved.results) ? [...new Set(saved.results.slice(0, 5))].flatMap((id: unknown) => DRAWING_PROMPTS.filter(p => p.id === id)) : [];
+    // Migrate a previously empty untouched round without fabricating a generation event.
+    if (!seen.length && !results.length) {
+      const selected = drawingPool(saved.category || "all", saved.difficulty || "all");
+      const starter = selected.find(p => p.difficulty === "easy") ?? selected[0];
+      if (starter) { seen.push(starter.id); results.push(starter); }
+    }
+    if (["all", ...DRAWING_CATEGORIES].includes(saved.category)) initial.category = saved.category;
+    if (["all", "easy", "challenge"].includes(saved.difficulty)) initial.difficulty = saved.difficulty;
+    if ([1, 3, 5].includes(saved.count)) initial.count = saved.count;
+    if (typeof saved.detailed === "boolean") initial.detailed = saved.detailed;
+    return { ...initial, seen, results };
+  } catch { return initial; }
+}
+
 export default function DrawingGenerator() {
-  const [category, setCategory] = useState("all");
-  const [difficulty, setDifficulty] = useState("all");
-  const [count, setCount] = useState(1);
-  const [detailed, setDetailed] = useState(true);
-  const [results, setResults] = useState<DrawingPrompt[]>([DEFAULT_DRAWING_PROMPT]);
-  const [seen, setSeen] = useState<string[]>([DEFAULT_DRAWING_PROMPT.id]);
-  const seenRef = useRef<string[]>([DEFAULT_DRAWING_PROMPT.id]);
-  const [ready, setReady] = useState(false);
+  const saved = useBrowserSnapshot(readRound);
+  return <DrawingRound key={saved ? "restored" : "initial"} saved={saved} />;
+}
+
+function DrawingRound({ saved }: { saved?: ReturnType<typeof readRound> }) {
+  const ready = Boolean(saved);
+  const [category, setCategory] = useState(saved?.category ?? "all");
+  const [difficulty, setDifficulty] = useState(saved?.difficulty ?? "all");
+  const [count, setCount] = useState(saved?.count ?? 1);
+  const [detailed, setDetailed] = useState(saved?.detailed ?? true);
+  const [results, setResults] = useState<DrawingPrompt[]>(saved?.results ?? [DEFAULT_DRAWING_PROMPT]);
+  const [seen, setSeen] = useState<string[]>(saved?.seen ?? [DEFAULT_DRAWING_PROMPT.id]);
+  const seenRef = useRef(seen);
   const [notice, setNotice] = useState("");
   const copying = useRef(false);
   const drawRef = useRef<HTMLButtonElement>(null);
@@ -21,29 +52,6 @@ export default function DrawingGenerator() {
   useEffect(() => {
     if (restoreDrawFocus.current) { drawRef.current?.focus({preventScroll: true}); restoreDrawFocus.current = false; }
   }, [results]);
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
-      if (saved) {
-        const ids = new Set(DRAWING_PROMPTS.map(p => p.id));
-        const restored = Array.isArray(saved.seen) ? [...new Set(saved.seen.filter((id: unknown) => typeof id === "string" && ids.has(id)))] as string[] : [];
-        seenRef.current = restored; setSeen(restored);
-        if (["all", ...DRAWING_CATEGORIES].includes(saved.category)) setCategory(saved.category);
-        if (["all", "easy", "challenge"].includes(saved.difficulty)) setDifficulty(saved.difficulty);
-        if ([1, 3, 5].includes(saved.count)) setCount(saved.count);
-        if (typeof saved.detailed === "boolean") setDetailed(saved.detailed);
-        const restoredResults = Array.isArray(saved.results) ? [...new Set(saved.results.slice(0, 5))].flatMap((id: unknown) => DRAWING_PROMPTS.filter(p => p.id === id)) : [];
-        setResults(restoredResults);
-        // Migrate a previously empty untouched round without fabricating a generation event.
-        if (!restored.length && !restoredResults.length) {
-          const selected = drawingPool(saved.category || "all", saved.difficulty || "all");
-          const starter = selected.find(p => p.difficulty === "easy") ?? selected[0];
-          if (starter) { seenRef.current = [starter.id]; setSeen([starter.id]); setResults([starter]); }
-        }
-      }
-    } catch { /* Blocked or invalid storage: the tool still works. */ }
-    setReady(true);
-  }, []);
   useEffect(() => {
     if (!ready) return;
     try { sessionStorage.setItem(KEY, JSON.stringify({category, difficulty, count, detailed, seen, results: results.map(p => p.id)})); } catch { /* Optional tab-local restoration. */ }

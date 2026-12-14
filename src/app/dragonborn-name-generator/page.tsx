@@ -3,7 +3,7 @@ import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import DragonbornNameGenerator from "@/components/generators/DragonbornNameGenerator";
 import CompareTable, { no, yes } from "@/components/generators/CompareTable";
-import { CHILDHOOD_NAMES, DRAGONBORN_CLANS, DRAGONBORN_NAMES, dragonbornGenerator } from "@/lib/generators/dragonborn";
+import { DRAGONBORN_CLANS, DRAGONBORN_NAMES, dragonbornGenerator } from "@/lib/generators/dragonborn";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";

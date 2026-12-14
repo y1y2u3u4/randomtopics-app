@@ -3,8 +3,8 @@
 // Usage: node scripts/inlinks-regression.mjs [min=3]
 // Supports both prerendered `.next/server/app/*.html` builds and SSR builds
 // (via `SEO_BASE_URL` or an ephemeral local `next start` server).
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { spawn } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { load } from "./lib/load-typescript.mjs";
@@ -56,7 +56,11 @@ async function runWithServer(baseUrl, urls, inlinks) {
   await Promise.all(workers);
 }
 
-const xml = readFileSync(join(root, "sitemap.xml.body"), "utf8");
+const sitemap = join(root, "sitemap.xml.body");
+if (!existsSync(sitemap) || !existsSync(".next/BUILD_ID")) {
+  execFileSync("npm", ["run", "build"], { stdio: "inherit" });
+}
+const xml = readFileSync(sitemap, "utf8");
 const urls = [...xml.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => norm(m[1]));
 const modeCategoryUrls = MODES.flatMap((m) =>
   CATEGORIES.map((c) => `/${m.slug}/${c.id}`),

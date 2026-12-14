@@ -193,7 +193,6 @@ export default function NbaPlayerGenerator() {
   // A new filter starts a fresh no-repeat cycle.
   useEffect(() => {
     if (firstFilter.current) { firstFilter.current = false; return; }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the no-repeat cycle when filters change
     setUsed([]);
   }, [filters]);
 

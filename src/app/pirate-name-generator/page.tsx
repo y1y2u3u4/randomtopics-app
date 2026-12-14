@@ -89,7 +89,7 @@ export default function PirateNameGeneratorPage() {
           <SectionTitle>Fearsome or funny</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Fearsome</strong> — villains, rival captains and gritty campaigns: Dead-Eye, Bloodtide, Ravenscar.</li>
-            <li><strong>Funny</strong> — comedy crews and children's parties: Pudding, Hiccup, Soggybottom.</li>
+            <li><strong>Funny</strong> — comedy crews and children&apos;s parties: Pudding, Hiccup, Soggybottom.</li>
           </ul>
           <p>
             Pick the tone once and every part follows it, so you never get a ruthless captain with a custard surname unless that is what

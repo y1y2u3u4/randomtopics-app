@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { MAX_NAME_LENGTH, convertName, morae, toRomaji } from "@/lib/generators/japaneseConverter";
@@ -10,17 +11,17 @@ const EV = { tool_type: "japanese_name_converter", locale: "en" };
 const SAMPLES = ["Emily Johnson", "Michael", "Olivia Smith", "Liam", "Sophia Brown", "Daniel"];
 
 export default function JapaneseNameConverter() {
-  const [name, setName] = useState("");
+  const shared = useBrowserSnapshot(() => new URLSearchParams(location.search).get("name"));
+  const [editedName, setName] = useState<string>();
+  const name = editedName ?? shared?.slice(0, MAX_NAME_LENGTH) ?? "";
   const [order, setOrder] = useState<Order>("western");
   const [flash, setFlash] = useState("");
-  const [canSpeak, setCanSpeak] = useState(false);
+  const canSpeak = useBrowserSnapshot(() => "speechSynthesis" in window);
 
   // Shared links carry ?name=…; read it once on the client so the page stays static.
   useEffect(() => {
-    const shared = new URLSearchParams(location.search).get("name");
-    if (shared) { setName(shared.slice(0, MAX_NAME_LENGTH)); track("japanese_name_converter_use", { ...EV, content_source: "shared_link" }); }
-    setCanSpeak(typeof window !== "undefined" && "speechSynthesis" in window);
-  }, []);
+    if (shared) track("japanese_name_converter_use", { ...EV, content_source: "shared_link" });
+  }, [shared]);
 
   const res = convertName(name, order);
   const resultKey = res?.katakana ?? "";

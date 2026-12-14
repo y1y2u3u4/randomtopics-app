@@ -53,5 +53,5 @@ try{
 }finally{globalThis.fetch=original.fetch;console.error=original.error;console.info=original.info;}
 const report={generatedAt:new Date().toISOString(),synthetic:true,storage:'fixture; no production rows, GA events, emails or payments',passed:results.every(r=>r.passed),results};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({passed:report.passed,results:results.map(({feedback,...r})=>r)}));
+console.log(JSON.stringify({passed:report.passed,results:results.map(r=>({...r,feedback:undefined}))}));
 assert.equal(report.passed,true,'Live evidence recovery failed; inspect the safe diagnostics');

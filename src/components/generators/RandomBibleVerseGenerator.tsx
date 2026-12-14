@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import {
   BIBLE_VERSES,
   BIBLE_VERSE_CATEGORIES,
@@ -64,48 +65,34 @@ export default function RandomBibleVerseGenerator({
       : 0;
   const initialVerse = BIBLE_VERSES[safeInitialIdx];
 
-  const [dailyVerse, setDailyVerse] = useState<BibleVerse>(initialVerse);
-  const [dateLabel, setDateLabel] = useState<string>(initialDateLabel);
+  const localDate = useBrowserSnapshot(() => new Date());
+  const dailyVerse = localDate ? BIBLE_VERSES[verseOfTheDayIndexForDate(localDate)] : initialVerse;
+  const dateLabel = localDate?.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }) ?? initialDateLabel;
   const [category, setCategory] = useState<BibleVerseCategoryId | "all">("all");
   const [batchSize, setBatchSize] = useState<BatchSize>(1);
   const [drawn, setDrawn] = useState<BibleVerse[]>([initialVerse]);
   const [usedIds, setUsedIds] = useState<string[]>([initialVerse.id]);
   const [history, setHistory] = useState<BibleVerse[]>([initialVerse]);
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const storedFavorites = useBrowserSnapshot(() => {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]");
+      if (Array.isArray(parsed)) return parsed.filter((id): id is string => typeof id === "string" && Boolean(VERSE_MAP[id]));
+    } catch {
+      // Storage may be blocked.
+    }
+    return [];
+  });
+  const [editedFavorites, setFavoriteIds] = useState<string[]>();
+  const favoriteIds = useMemo(() => editedFavorites ?? storedFavorites ?? [], [editedFavorites, storedFavorites]);
   const [activeTab, setActiveTab] = useState<ActiveTab>("history");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
-
-  // Sync Verse of the Day to visitor's local timezone after mount + load saved favorites.
-  useEffect(() => {
-    const now = new Date();
-    const localIdx = verseOfTheDayIndexForDate(now);
-    const localLabel = now.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    });
-    setDailyVerse(BIBLE_VERSES[localIdx]);
-    setDateLabel(localLabel);
-
-    try {
-      const raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        setFavoriteIds(
-          parsed.filter(
-            (id): id is string =>
-              typeof id === "string" && Boolean(VERSE_MAP[id]),
-          ),
-        );
-      }
-    } catch {
-      // Ignore storage errors in restricted browsers.
-    }
-  }, []);
 
   const persistFavorites = useCallback((next: string[]) => {
     try {
@@ -231,13 +218,11 @@ export default function RandomBibleVerseGenerator({
   };
 
   const handleToggleFavorite = (id: string) => {
-    setFavoriteIds((prev) => {
-      const exists = prev.includes(id);
-      const next = exists ? prev.filter((x) => x !== id) : [id, ...prev];
-      persistFavorites(next);
-      showFeedback(exists ? "Removed from favorites." : "Saved to favorites!");
-      return next;
-    });
+    const exists = favoriteIds.includes(id);
+    const next = exists ? favoriteIds.filter((x) => x !== id) : [id, ...favoriteIds];
+    persistFavorites(next);
+    showFeedback(exists ? "Removed from favorites." : "Saved to favorites!");
+    setFavoriteIds(next);
   };
 
   const handleResetDeck = () => {

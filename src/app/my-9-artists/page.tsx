@@ -51,7 +51,7 @@ export default function MyNineArtistsPage() {
           <SectionTitle>What is My 9 Artists?</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "<strong>My 9 Artists</strong> (or my 9 favorite artists) is a 3×3 grid of the musicians who define your taste, shared on X, TikTok and Instagram as a quick music-taste card." }} />
           <SectionTitle>Ideas for your grid</SectionTitle>
-          <p>my 9 favorite artists · 9 bands that made me · my rap top 9 · artists I've seen live · 9 artists I'd save from a fire · my most-played artists this year.</p>
+          <p>my 9 favorite artists · 9 bands that made me · my rap top 9 · artists I&apos;ve seen live · 9 artists I&apos;d save from a fire · my most-played artists this year.</p>
         </>
       }
     >

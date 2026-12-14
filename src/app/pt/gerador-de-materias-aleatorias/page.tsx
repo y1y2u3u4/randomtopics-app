@@ -5,7 +5,6 @@ import { PT_SIBLINGS, ptCopy } from "@/data/ptPageCopy";
 import { hreflangAlternates } from "@/i18n/config";
 
 const path = "/pt/gerador-de-materias-aleatorias";
-const COUNT = PT_SUBJECTS.reduce((n, g) => n + g.topics.length, 0);
 
 export const metadata: Metadata = {
   title: { absolute: `Gerador de Matérias Aleatórias: Sorteie entre 16 Matérias (2026)` },

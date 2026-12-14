@@ -1,3 +1,4 @@
+import { utcDay } from "@/lib/utcDay";
 import NextGenerator from "@/components/NextGenerator";
 import DirectAnswer from "@/components/DirectAnswer";
 import Navbar from "@/components/Navbar";
@@ -98,7 +99,7 @@ export default function ConversationPage() {
   // Server-side daily pick (UTC) so the first screen always shows a real
   // starter in the HTML, before anyone touches the generator.
   const pool = topics.filter((t) => t.modes.includes("conversation") && t.depth !== "deep");
-  const today = pool[Math.floor(Date.now() / 86_400_000) % pool.length];
+  const today = pool[utcDay() % pool.length];
   const todayLabel = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
   return (
     <>

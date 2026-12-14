@@ -25,6 +25,18 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
+function CopyButton({ big, copy, copied }: { big?: boolean; copy: () => void; copied: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className={`rounded-lg font-bold transition-colors ${big ? "px-5 py-2.5 text-sm" : "px-3 py-1.5 text-xs"} bg-[var(--neon-cyan)] text-[#0a0a12] hover:brightness-110`}
+    >
+      {copied ? "✓ Copied" : "Copy prompt"}
+    </button>
+  );
+}
+
 export default function AiPromptGenerator() {
   const [mode, setMode] = useState<Mode>("image");
   const def = byMode.get(mode)!;
@@ -78,16 +90,6 @@ export default function AiPromptGenerator() {
     track("copy_result", { tool_type: TOOL, locale: "en", mode, target });
   };
 
-  const CopyButton = ({ big }: { big?: boolean }) => (
-    <button
-      type="button"
-      onClick={copy}
-      className={`rounded-lg font-bold transition-colors ${big ? "px-5 py-2.5 text-sm" : "px-3 py-1.5 text-xs"} bg-[var(--neon-cyan)] text-[#0a0a12] hover:brightness-110`}
-    >
-      {copied ? "✓ Copied" : "Copy prompt"}
-    </button>
-  );
-
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-6">
       <div className="glass-card p-4 sm:p-7 space-y-4">
@@ -138,7 +140,7 @@ export default function AiPromptGenerator() {
                 </button>
               ))}
             </div>
-            <CopyButton />
+            <CopyButton copy={copy} copied={copied} />
           </div>
           <pre aria-live="polite" className="whitespace-pre-wrap break-words text-sm leading-relaxed text-[var(--text-primary)]" style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" }}>
             {prompt}
@@ -172,7 +174,7 @@ export default function AiPromptGenerator() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-          <CopyButton big />
+          <CopyButton copy={copy} copied={copied} big />
           <button
             type="button"
             onClick={surprise}

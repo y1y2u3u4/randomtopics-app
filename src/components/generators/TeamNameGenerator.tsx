@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import {
   TEAM_NAME_CATEGORIES,
   TEAM_NAMES,
@@ -65,25 +66,22 @@ export default function TeamNameGenerator() {
     TEAM_NAMES.slice(0, 5).map((t) => t.name.toLowerCase()),
   );
   const [history, setHistory] = useState<TeamNameEntry[]>(() => TEAM_NAMES.slice(0, 5));
-  const [favorites, setFavorites] = useState<TeamNameEntry[]>([]);
+  const storedFavorites = useBrowserSnapshot(() => {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]");
+      if (Array.isArray(parsed)) return parsed.filter(isValidEntry).slice(0, 100);
+    } catch {
+      // Storage may be blocked.
+    }
+    return [];
+  });
+  const [editedFavorites, setFavorites] = useState<TeamNameEntry[]>();
+  const favorites = useMemo(() => editedFavorites ?? storedFavorites ?? [], [editedFavorites, storedFavorites]);
   const [activeTab, setActiveTab] = useState<ActiveTab>("history");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        setFavorites(parsed.filter(isValidEntry).slice(0, 100));
-      }
-    } catch {
-      // Ignore storage errors in restricted browsers.
-    }
-  }, []);
 
   const persistFavorites = useCallback((next: TeamNameEntry[]) => {
     try {
@@ -231,13 +229,11 @@ export default function TeamNameGenerator() {
 
   const handleToggleFavorite = (item: TeamNameEntry) => {
     const key = item.name.toLowerCase();
-    setFavorites((prev) => {
-      const exists = prev.some((f) => f.name.toLowerCase() === key);
-      const next = exists ? prev.filter((f) => f.name.toLowerCase() !== key) : [item, ...prev].slice(0, 100);
-      persistFavorites(next);
-      showFeedback(exists ? "Removed from favorites." : `Saved "${item.name}" to favorites!`);
-      return next;
-    });
+    const exists = favorites.some((f) => f.name.toLowerCase() === key);
+    const next = exists ? favorites.filter((f) => f.name.toLowerCase() !== key) : [item, ...favorites].slice(0, 100);
+    persistFavorites(next);
+    showFeedback(exists ? "Removed from favorites." : `Saved "${item.name}" to favorites!`);
+    setFavorites(next);
   };
 
   const handleResetDeck = () => {

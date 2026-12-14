@@ -20,7 +20,6 @@ const CHARACTER = card("/random-character-generator", "Random Character", "🎭"
 const CHARACTER_NAME = card("/character-name-generator", "Character Names", "✒️");
 const RANDOM_NAME = card("/random-name-generator", "Random Names", "🪪");
 const RANDOM_CITY = card("/random-city-generator", "Random Cities", "🏙️");
-const RANDOM_STATE = card("/random-state-generator", "Random States", "🗺️");
 const WRITING = card("/writing", "Writing Prompts", "✍️");
 const RANDOM_LETTER = card("/random-letter-generator", "Random Letters", "🔤");
 const CHARADES = card("/charades", "Charades Words", "🎭");

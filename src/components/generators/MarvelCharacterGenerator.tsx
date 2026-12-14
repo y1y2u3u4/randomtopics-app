@@ -236,9 +236,7 @@ function WheelMode({ pool }: { pool: MarvelCharacter[] }) {
     setWinner(null);
   }, [pool, size]);
   const first = useRef(true);
-  /* eslint-disable react-hooks/set-state-in-effect -- refill the wheel when filters change */
   useEffect(() => { if (first.current) { first.current = false; return; } reload(); }, [pool, reload]);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   const spin = () => {
     if (spinning || slots.length < 2) return;

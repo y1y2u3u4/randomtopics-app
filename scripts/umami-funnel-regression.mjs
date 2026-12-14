@@ -7,7 +7,7 @@ globalThis.sessionStorage=store;
 globalThis.document={title:'Fixture',documentElement:{lang:'en'}};
 globalThis.CustomEvent=class{constructor(type,options){this.type=type;this.detail=options.detail}};
 globalThis.window={location:{hostname:'randomtopics.app',origin:'https://randomtopics.app',pathname:'/',search:''},sessionStorage:store,localStorage:store,dispatchEvent(){},setTimeout:(fn)=>fn(),
-  gtag:(c,e,p)=>gtag.push(e),umami:{track:(e,p)=>umami.push([e,p])}};
+  gtag:(c,e)=>gtag.push(e),umami:{track:(e,p)=>umami.push([e,p])}};
 const {track}=load('src/lib/track.ts',{'./coreUsage':{coreUsageEvents:()=>[]}});
 const cases=[['generate_success','generate'],['copy_result','copy'],['share_result','share'],['share_click','share'],['qotd_share_card','share']];
 for(const [legacy,canonical] of cases){

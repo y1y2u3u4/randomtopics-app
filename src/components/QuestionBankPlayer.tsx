@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { track } from "@/lib/track";
 import { copyText } from "@/lib/clipboard";
 
@@ -44,35 +45,44 @@ function readItems(kind: Kind): Item[] {
   return out;
 }
 
-export default function QuestionBankPlayer({ kind, cats, initial }: { kind: Kind; cats: Cat[]; initial?: { a: string; b: string } }) {
+type PlayerProps = { kind: Kind; cats: Cat[]; initial?: { a: string; b: string } };
+
+export default function QuestionBankPlayer(props: PlayerProps) {
+  return <BankSession key={props.kind} {...props} />;
+}
+
+function BankSession(props: PlayerProps) {
+  const { kind } = props;
+  const bank = useBrowserSnapshot(() => {
+    const items = readItems(kind);
+    const match = /#q=(\d+)/.exec(window.location.hash);
+    const index = match ? Number(match[1]) : -1;
+    return {
+      items, index: items[index] ? index : null,
+      votes: kind === "wyr" ? readStore<Record<string, [number, number]>>(CFG[kind].votes, {}) : {},
+      players: kind === "tod" ? readStore<string[]>("rt_tod_bank_players_v1", []) : [],
+    };
+  });
+  return <Player key={bank ? "loaded" : "initial"} {...props} bank={bank} />;
+}
+
+type Bank = { items: Item[]; index: number | null; votes: Record<string, [number, number]>; players: string[] };
+
+function Player({ kind, cats, initial, bank }: PlayerProps & { bank?: Bank }) {
   const cfg = CFG[kind];
-  const [items, setItems] = useState<Item[]>([]);
+  const [items] = useState<Item[]>(bank?.items ?? []);
   const [cat, setCat] = useState("all");
-  const [cur, setCur] = useState<number | null>(null); // index into items
-  const seen = useRef<Set<number>>(new Set());
+  const [cur, setCur] = useState<number | null>(bank?.index ?? null); // index into items
+  const seen = useRef<Set<number>>(new Set(cur === null ? [] : [cur]));
   const [msg, setMsg] = useState("");
   const [present, setPresent] = useState(false);
   // WYR
-  const [votes, setVotes] = useState<Record<string, [number, number]>>({});
+  const [votes, setVotes] = useState<Record<string, [number, number]>>(bank?.votes ?? {});
   // ToD
-  const [players, setPlayers] = useState<string[]>([]);
+  const [players, setPlayers] = useState<string[]>(bank?.players ?? []);
   const [turn, setTurn] = useState(0);
   const [name, setName] = useState("");
-  const [pick, setPick] = useState<"truth" | "dare" | null>(null);
-
-  useEffect(() => {
-    const list = readItems(kind);
-    setItems(list);
-    if (kind === "wyr") setVotes(readStore(cfg.votes, {}));
-    else setPlayers(readStore<string[]>("rt_tod_bank_players_v1", []));
-    const m = /#q=(\d+)/.exec(window.location.hash);
-    if (m && list[Number(m[1])]) {
-      const n = Number(m[1]);
-      setCur(n);
-      seen.current.add(n);
-      if (kind === "tod") setPick(list[n].type ?? "truth");
-    }
-  }, [kind, cfg.votes]);
+  const [pick, setPick] = useState<"truth" | "dare" | null>(kind === "tod" && cur !== null ? items[cur].type ?? "truth" : null);
 
   const flash = (t: string) => { setMsg(t); window.setTimeout(() => setMsg(""), 1800); };
 

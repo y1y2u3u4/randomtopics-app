@@ -51,7 +51,7 @@ export default function MyNineShowsPage() {
           <SectionTitle>What is My 9 Shows?</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "<strong>My 9 Shows</strong> is a 3×3 grid of the nine TV series that define your taste — a staple of TikTok, X and Threads. Choose your nine and the template lines the posters up into one shareable image." }} />
           <SectionTitle>Ideas for your grid</SectionTitle>
-          <p>9 shows that made me · my comfort sitcoms · 9 shows I'd rewatch forever · my favorite K-dramas · shows I grew up with · 9 shows to understand me · best finales I've seen.</p>
+          <p>9 shows that made me · my comfort sitcoms · 9 shows I&apos;d rewatch forever · my favorite K-dramas · shows I grew up with · 9 shows to understand me · best finales I&apos;ve seen.</p>
         </>
       }
     >

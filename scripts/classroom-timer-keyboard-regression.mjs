@@ -37,7 +37,8 @@ function makeEl(tag, attrs = {}, parent = null) {
       });
     },
     closest(selector) {
-      let cur = this;
+      if (this.matches(selector)) return this;
+      let cur = this.parentElement;
       while (cur) {
         if (cur.matches(selector)) return cur;
         cur = cur.parentElement;
