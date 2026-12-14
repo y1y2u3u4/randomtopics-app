@@ -123,6 +123,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/japanese-name-converter", label: "Japanese Name Converter", emoji: "🈁", blurb: "Your English name in katakana & kanji", groups: ["names"] },
   { href: "/gnome-name-generator", label: "Gnome Name Generator", emoji: "⚙️", blurb: "Names, nicknames, clans", groups: ["names"] },
   { href: "/warrior-cat-name-generator", label: "Warrior Cat Name Generator", emoji: "🐈", blurb: "Prefixes, suffixes, ranks", groups: ["names"] },
+  { href: "/covey-name-generator", label: "Covey Name Generator", emoji: "🎻", blurb: "Ballad names and colors", groups: ["names"] },
   { href: "/elf-name-generator", label: "Elf Name Generator", emoji: "🧝", blurb: "Names & houses by elf type", groups: ["names"] },
   { href: "/paladin-name-generator", label: "Paladin Name Generator", emoji: "🛡️", blurb: "Oath, order, motto and lore", groups: ["names"] },
   { href: "/dnd-character-generator", label: "D&D Character Generator", emoji: "🐉", blurb: "Level-1 sheets and parties of four", groups: ["names"] },

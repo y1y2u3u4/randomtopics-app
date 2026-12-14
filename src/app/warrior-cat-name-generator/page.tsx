@@ -74,6 +74,7 @@ export default function WarriorCatNameGeneratorPage() {
       updated="2026-10-22"
       faq={FAQ}
       related={[
+        { href: "/covey-name-generator", label: "Covey name generator" },
         { href: "/dragon-name-generator", label: "Dragon name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/gnome-name-generator", label: "Gnome name generator" },

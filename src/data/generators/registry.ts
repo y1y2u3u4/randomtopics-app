@@ -128,6 +128,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Prefixes, suffixes & ranks" },
   },
   {
+    href: "/covey-name-generator",
+    emoji: "🎻",
+    label: { en: "Covey Name Generator" },
+    detail: { en: "Ballad names & colors" },
+  },
+  {
     href: "/elf-name-generator",
     emoji: "🧝",
     label: { en: "Elf Name Generator" },

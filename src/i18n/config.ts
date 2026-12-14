@@ -263,6 +263,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/ship-tier-list",
   "/gnome-name-generator",
   "/warrior-cat-name-generator",
+  "/covey-name-generator",
   "/elf-name-generator",
   "/orc-name-generator",
   "/dragonborn-name-generator",
