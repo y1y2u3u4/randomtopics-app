@@ -205,6 +205,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/charades/christmas", label: "Christmas Charades", emoji: "🎅", blurb: "Holiday words to act out", groups: ["party", "classroom"] },
   { href: "/new-years-resolution-generator", label: "New Year's Resolution Generator", emoji: "🎆", blurb: "Random resolutions + funny ones", groups: ["party", "classroom"] },
   { href: "/wu-tang-name-generator", label: "Wu-Tang Name Generator", emoji: "🥋", blurb: "Your Wu-Tang name", groups: ["names", "party"] },
+  { href: "/free-fire-name-generator", label: "Free Fire Name Generator", emoji: "🔥", blurb: "Stylish nicknames with a lobby preview", groups: ["names", "text"] },
   { href: "/adopt-me-font-generator", label: "Adopt Me Font Generator", emoji: "🐾", blurb: "Preppy & bubble fonts to copy", groups: ["names", "party"] },
   { href: "/roblox-font-generator", label: "Roblox Font Generator", emoji: "🎮", blurb: "Cool & preppy Roblox Unicode fonts", groups: ["names", "party"] },
   { href: "/aesthetic-bio-maker", label: "Aesthetic Bio Maker", emoji: "✨", blurb: "Copy-paste IG, TikTok & Discord bios", groups: ["names", "creative"] },
