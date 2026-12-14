@@ -65,7 +65,7 @@ const ctrPages = [
     path: "/yo-mama-randomizer",
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": jokes, combinations: combos }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": jokes, combinations: combos }),
-    startsWith: "Yo Mama Joke Generator & Randomizer",
+    startsWith: "Yo Mama Joke Randomizer",
   },
   {
     path: "/question-of-the-day",
@@ -83,7 +83,7 @@ const ctrPages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator",
+    startsWith: "Wu-Tang Clan Name Generator",
   },
 ];
 

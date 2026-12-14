@@ -16,6 +16,16 @@ export default function RandomCountryGenerator() {
       generate={countryGenerator.generate}
       resolve={countryGenerator.resolve}
       layout="list"
+      renderItemActions={(r) => (
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.title)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1 text-xs text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)]/50 transition-colors"
+        >
+          🗺️ View on Map ↗
+        </a>
+      )}
     />
   );
 }

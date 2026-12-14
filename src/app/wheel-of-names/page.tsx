@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import WheelOfNames from "@/components/generators/WheelOfNames";
 import WheelFamilyLinks from "@/components/wheel/WheelFamilyLinks";
@@ -11,16 +11,18 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-13, 206 chars): "Type or paste your names, spin the wheel and get a random winner. Edit the wheel any time, remove winners after each spin, shuffle, sort and share a link. Free, no signup, and your list stays in your browser."
 // Old title (rollback, 2026-12-14, 54 chars): "Wheel of Names — Free Instant Random Name Picker Wheel"
 // Old desc  (rollback, 2026-12-14, 145 chars): "Free instant Wheel of Names spinner: paste up to 200 names, click Spin for a fair random winner, remove winners & share a link. Free, no signup."
-const TITLE = "Wheel of Names — Free Random Name Picker Spinner Wheel";
+// Old title (rollback, 2026-12-14 #1458, 54 chars): "Wheel of Names — Free Random Name Picker Spinner Wheel"
+// Old desc  (rollback, 2026-12-14 #1458, 141 chars): "Spin our free Wheel of Names spinner with custom lists (up to 200 names) in 1 click! Remove winners, save & share links—no popups, no signup."
+const TITLE = "Free Wheel of Names Spinner — Instant Random Picker (2026)";
 const DESCRIPTION =
-  "Spin our free Wheel of Names spinner with custom lists (up to 200 names) in 1 click! Remove winners, save & share links—no popups, no signup.";
+  "Free instant Wheel of Names spinner (2026): paste up to 200 names, spin 1-click for a fair winner, remove winners & share. No popups, no signup.";
 
-const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Wheel of Names — a colorful spinning wheel with names" });
+const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Free Wheel of Names Spinner — a colorful spinning wheel with names" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["wheel of names", "name wheel", "random name wheel", "spin the wheel names", "name picker wheel", "random name picker wheel", "wheel of names free"],
+  keywords: ["wheel of names", "free wheel of names spinner", "wheel of names spinner", "name wheel", "random name wheel", "spin the wheel names", "name picker wheel", "random name picker wheel", "wheel of names free"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    question: "How do I use the wheel of names?",
+    question: "How do I use this free wheel of names spinner?",
     answer:
-      "Type your names into the box (one per line, or separated by commas), check that they appear on the wheel, then press Spin. The winner is shown under the wheel and added to the list of past winners. You can edit the list at any time and the wheel redraws instantly.",
+      "Type or paste your names into the box (one per line, or separated by commas), check that they appear on the wheel, then press Spin. The winner is shown under the wheel and added to the list of past winners. You can edit the list at any time and the wheel redraws instantly — free, no popups, no signup.",
   },
   {
     question: "Is the wheel of names really random?",
@@ -72,13 +74,13 @@ export default function WheelOfNamesPage() {
       locale="en"
       path={PATH}
       name="Wheel of Names"
-      heading={["Wheel of", "Names"]}
-      intro="Paste a custom list (up to 200 names), spin in 1 click for a fair random winner, remove winners & share a link. Free, no popups, no signup."
+      heading={["Free Wheel of Names", "Spinner"]}
+      intro="Free instant Wheel of Names spinner: paste a custom list (up to 200 names), spin in 1 click for a fair random winner, remove winners & share a link. No popups, no signup."
       description={DESCRIPTION}
       updated="2026-12-14"
       faq={FAQ}
       afterTool={<WheelFamilyLinks path={PATH} />}
-      inShort="Put one name per line in the box, press Spin and the wheel lands on a random winner. Turn on 'Remove the winner after each spin' to avoid repeats, shuffle or sort the list, and copy a link that reopens the same wheel. It is free, needs no signup and keeps your names in your browser."
+      inShort="Put one name per line in this free Wheel of Names spinner, press Spin, and the wheel lands on an instant fair winner. Turn on 'Remove the winner after each spin' to avoid repeats, shuffle or sort the list, and copy a link that reopens the same wheel. Free, no popups, no signup, and your names stay in your browser."
       related={[
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/random-name-picker", label: "Random name picker" },
@@ -111,9 +113,9 @@ export default function WheelOfNamesPage() {
             so remove repeats yourself if you don&apos;t want them. Lists copied from a spreadsheet column or a numbered list work too: numbering and bullet characters are stripped.
           </p>
           <p>
-            Need a topic or a question instead of a person? Use the <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>spin the wheel</Link> topic wheel,
-            draw several names at once with the <Link prefetch={false} href="/random-name-picker" className={linkClass}>random name picker</Link>,
-            or run a private holiday gift draw with exclusions using the <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link>.
+            Need a topic or a question instead of a person? Use the <a href="/spin-the-wheel" className={linkClass}>spin the wheel</a> topic wheel,
+            draw several names at once with the <a href="/random-name-picker" className={linkClass}>random name picker</a>,
+            or run a private holiday gift draw with exclusions using the <a href="/secret-santa-generator" className={linkClass}>Secret Santa generator</a>.
           </p>
         </>
       }
