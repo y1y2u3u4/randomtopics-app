@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
-import WheelGenerator from "@/components/WheelGenerator";
+import SpanishTopicWheel from "@/components/wheel/SpanishTopicWheel";
 import FaqSchema from "@/components/FaqSchema";
 import Link from "next/link";
 import { hreflangAlternates, SITE_URL } from "@/i18n/config";
@@ -62,8 +62,7 @@ export default function SpinTheWheelPageEs() {
       <Navbar />
       <main className="flex-1 mv-content mv-content-spin-the-wheel" lang="es">
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Ruleta de Temas Aleatorios" }]} />
-        <WheelGenerator
-          locale="es"
+        <SpanishTopicWheel
           title="Ruleta de Temas Aleatorios"
           subtitle="Gira entre 16 categorías y recibe uno de más de 500 temas al azar para conversar, escribir, debatir o practicar en clase."
         />
