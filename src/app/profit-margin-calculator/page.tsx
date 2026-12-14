@@ -110,6 +110,9 @@ export default function ProfitMarginCalculatorPage() {
         </>
       }
       related={[
+        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
+        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
+        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
         { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
         { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -227,6 +230,18 @@ export default function ProfitMarginCalculatorPage() {
             , project reinvested business profits on the{" "}
             <a href="/investment-calculator" className={linkClass}>
               Investment Return Calculator
+            </a>
+            , measure total and annualized campaign or deal returns on our{" "}
+            <a href="/roi-calculator" className={linkClass}>
+              ROI Calculator
+            </a>
+            , compute multi-year revenue compound annual growth rates on the{" "}
+            <a href="/cagr-calculator" className={linkClass}>
+              CAGR Calculator
+            </a>
+            , size your household or founder cash runway on our{" "}
+            <a href="/emergency-fund-calculator" className={linkClass}>
+              Emergency Fund Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

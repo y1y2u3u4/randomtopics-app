@@ -1349,6 +1349,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Contribution margin, break-even units & revenue, target profit & SVG chart" },
   },
   {
+    href: "/emergency-fund-calculator",
+    emoji: "🛟",
+    label: { en: "Emergency Fund Calculator" },
+    detail: { en: "3/6/9/12-month essential expense goals, months to target & HYSA runway" },
+  },
+  {
+    href: "/roi-calculator",
+    emoji: "📊",
+    label: { en: "ROI Calculator" },
+    detail: { en: "Total ROI %, net gain & annualized ROI across stocks, real estate & ads" },
+  },
+  {
+    href: "/cagr-calculator",
+    emoji: "🚀",
+    label: { en: "CAGR Calculator" },
+    detail: { en: "Dual-mode compound annual growth rate, future forecast & yearly table" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

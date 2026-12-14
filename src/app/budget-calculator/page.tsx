@@ -113,6 +113,9 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
+        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
+        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
+        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
         { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
         { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
         { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
@@ -285,6 +288,18 @@ export default function BudgetCalculatorPage() {
             , model monthly fixed vs. variable costs to find break-even sales on our{" "}
             <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
               Break-Even Calculator
+            </Link>
+            , size your 3-to-12-month essential cash reserve on our{" "}
+            <Link prefetch={false} href="/emergency-fund-calculator" className={linkClass}>
+              Emergency Fund Calculator
+            </Link>
+            , measure total and annualized investment returns on the{" "}
+            <Link prefetch={false} href="/roi-calculator" className={linkClass}>
+              ROI Calculator
+            </Link>
+            , calculate multi-year compound annual growth rates and forecasts on our{" "}
+            <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
+              CAGR Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
