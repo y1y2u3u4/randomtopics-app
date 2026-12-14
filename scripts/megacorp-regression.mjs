@@ -74,11 +74,11 @@ test("page is registered for crawl, ads, cross-links and llms.txt", () => {
   }
 });
 
-test("/random-object-generator carries tightened title and 'gimme a random object' in H1 and FAQ", () => {
+test("/random-object-generator carries tightened title and 'gimme a random object' in intro and FAQ", () => {
   const src = fs.readFileSync("src/components/RandomPickerPage.tsx", "utf8");
   const line = src.split("\n").find((l) => l.includes('slug:"random-object-generator"'));
-  assert.match(line, /title:"Random Object Generator: Free Instant 72 Everyday Things"/);
-  assert.match(line, /h1:"[^"]*Gimme a Random Object"/);
+  assert.match(line, /title:"Random Object Generator — Free Instant Thing Picker"/);
+  assert.match(line, /intro:"[^"]*Gimme a random object/i);
   assert.match(line, /\["Can you gimme a random object right now\?"/);
   assert.match(src, /"h1" in c \? c\.h1 : c\.name/);
 });
