@@ -112,6 +112,9 @@ export default function RentVsBuyCalculatorPage() {
       }
       related={[
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
+        { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
+        { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
+        { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
         { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
         { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
@@ -237,6 +240,18 @@ export default function RentVsBuyCalculatorPage() {
             , factor education debt into your monthly DTI on our{" "}
             <a href="/student-loan-calculator" className={linkClass}>
               US Student Loan Calculator
+            </a>
+            , budget cash needed at closing across 3%–20% down on the{" "}
+            <a href="/down-payment-calculator" className={linkClass}>
+              Down Payment Calculator
+            </a>
+            , estimate home equity lines on our{" "}
+            <a href="/heloc-calculator" className={linkClass}>
+              US HELOC Calculator
+            </a>
+            , compare true lender APR after points and fees on the{" "}
+            <a href="/apr-calculator" className={linkClass}>
+              True APR Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

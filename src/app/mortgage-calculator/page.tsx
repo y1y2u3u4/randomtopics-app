@@ -112,6 +112,9 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
+        { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
+        { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
         { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
         { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
@@ -290,6 +293,18 @@ export default function MortgageCalculatorPage() {
             , measure long-term dollar purchasing power on our{" "}
             <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
               US Inflation Calculator
+            </Link>
+            , estimate home equity borrowing power with our{" "}
+            <Link prefetch={false} href="/heloc-calculator" className={linkClass}>
+              US HELOC Calculator
+            </Link>
+            , calculate cash to close and PMI across 3%–20% down on the{" "}
+            <Link prefetch={false} href="/down-payment-calculator" className={linkClass}>
+              Down Payment Calculator
+            </Link>
+            , compare true lender APR after points and origination fees on our{" "}
+            <Link prefetch={false} href="/apr-calculator" className={linkClass}>
+              True APR Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
