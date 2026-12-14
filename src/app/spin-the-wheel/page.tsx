@@ -14,6 +14,7 @@ import { CATEGORIES } from "@/data/types";
 import { topics } from "@/data/topics";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import RosterWheel from "@/components/subs/RosterWheel";
 import LazyCustomWheel from "@/components/wheel/LazyCustomWheel";
 import WheelFamilyLinks from "@/components/wheel/WheelFamilyLinks";
@@ -68,37 +69,40 @@ export default function SpinTheWheelPage() {
       <Navbar />
       <main className="flex-1 mv-content mv-content-spin-the-wheel">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Spin the Wheel" }]} />
-        {/* Decorative banner; dropped on short screens so the Spin button stays in the first screen. */}
-        <div className="[@media(max-height:900px)]:hidden">
-          <PartyIllustration game="spin-the-wheel" />
-        </div>
-        <WheelGenerator
-          title="Spin the Wheel"
-          subtitle="Spin the random topic wheel across 16 categories — one click, one topic, endless combinations."
-          directAnswer={`Spin the wheel to land on a random topic from ${CATEGORIES.length} categories, from science and technology to food, travel, history, and the weird. Each result is a full prompt with talking points, not just a word, drawn from ${topics.length} curated topics, so you can start a conversation, a debate, a class warm-up, or a writing exercise right away. Free, with no signup.`}
-        />
-        <NextGenerator path="/spin-the-wheel" />
-        <TryNext path="/spin-the-wheel" />
-        <RosterWheel />
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1">
+            {/* Decorative banner; dropped on short screens so the Spin button stays in the first screen. */}
+            <div className="[@media(max-height:900px)]:hidden">
+              <PartyIllustration game="spin-the-wheel" />
+            </div>
+            <WheelGenerator
+              title="Spin the Wheel"
+              subtitle="Spin the random topic wheel across 16 categories — one click, one topic, endless combinations."
+              directAnswer={`Spin the wheel to land on a random topic from ${CATEGORIES.length} categories, from science and technology to food, travel, history, and the weird. Each result is a full prompt with talking points, not just a word, drawn from ${topics.length} curated topics, so you can start a conversation, a debate, a class warm-up, or a writing exercise right away. Free, with no signup.`}
+            />
+            <NextGenerator path="/spin-the-wheel" />
+            <TryNext path="/spin-the-wheel" />
+            <RosterWheel />
 
-        <FactTable
-          heading="Spin the wheel or use the topic generator?"
-          columns={["", "Spin the wheel", "Random topic generator"]}
-          rows={[
-            ["How you pick", "One spin, one topic, chosen by chance", "Filter by mode, category, and depth"],
-            ["Topics per click", "One", "Several at once"],
-            ["Best for", "Groups, parties, classrooms on a screen", "Planning a lesson, debate, or speech practice"],
-            ["Start here", "The wheel above", <Link prefetch={false} key="g" href="/" className="text-[var(--neon-cyan)] hover:underline">Random topic generator</Link>],
-          ]}
-        />
+            <article aria-label="Spin the Wheel guide and FAQ" className="mv-article-body entry-content">
+              <FactTable
+                heading="Spin the wheel or use the topic generator?"
+                columns={["", "Spin the wheel", "Random topic generator"]}
+                rows={[
+                  ["How you pick", "One spin, one topic, chosen by chance", "Filter by mode, category, and depth"],
+                  ["Topics per click", "One", "Several at once"],
+                  ["Best for", "Groups, parties, classrooms on a screen", "Planning a lesson, debate, or speech practice"],
+                  ["Start here", "The wheel above", <Link prefetch={false} key="g" href="/" className="text-[var(--neon-cyan)] hover:underline">Random topic generator</Link>],
+                ]}
+              />
 
-        {/* SEO Content */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
-          <div className="glass-card p-8 sm:p-10">
-            <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
-              A Random Topic Wheel That Actually Gives You Something to Say
-            </h2>
-            <div className="space-y-4 text-[var(--text-secondary)] text-sm leading-relaxed">
+              {/* SEO Content */}
+              <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+                <div className="glass-card p-8 sm:p-10">
+                  <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
+                    A Random Topic Wheel That Actually Gives You Something to Say
+                  </h2>
+                  <div className="space-y-5 text-[var(--text-secondary)] text-[15px] leading-7">
               <p>
                 Most <strong>spin-the-wheel</strong> tools stop at a word or a name. This one lands on a
                 full <strong>random topic</strong> — a real prompt with built-in talking points — so the moment
@@ -194,8 +198,8 @@ export default function SpinTheWheelPage() {
               </h3>
 
               {FAQ_ITEMS.map((item) => (
-                <div key={item.question}>
-                  <h4 className="text-base font-semibold text-[var(--text-primary)] pt-2">{item.question}</h4>
+                <div key={item.question} className="space-y-2 pt-2">
+                  <h4 className="text-base font-semibold text-[var(--text-primary)]">{item.question}</h4>
                   <p>{item.answer}</p>
                 </div>
               ))}
@@ -218,15 +222,16 @@ export default function SpinTheWheelPage() {
               {CATEGORIES.map((cat) => {
                 const sample = topics.find((t) => t.category === cat.id && t.depth !== "light") ?? topics.find((t) => t.category === cat.id);
                 return (
-                  <Link prefetch={false} key={cat.id} href={`/categories/${cat.id}`} className="rounded-xl border border-[rgba(255,255,255,0.06)] p-4 hover:border-[var(--neon-cyan)]/30 transition-all">
+                  <a key={cat.id} href={`/categories/${cat.id}`} className="rounded-xl border border-[rgba(255,255,255,0.06)] p-4 hover:border-[var(--neon-cyan)]/30 transition-all">
                     <p className="text-xs font-bold text-[var(--text-primary)] mb-1">{cat.emoji} {cat.label}</p>
                     {sample && <p className="text-[var(--text-secondary)] text-xs leading-relaxed">{sample.text}</p>}
-                  </Link>
+                  </a>
                 );
               })}
             </div>
           </div>
         </section>
+            </article>
         {/* Make your own wheel: loaded only when scrolled near, so first load is unchanged. */}
         <section id="custom-wheel" className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
           <div className="text-center max-w-2xl mx-auto mb-6">
@@ -242,6 +247,9 @@ export default function SpinTheWheelPage() {
           <WheelFamilyLinks heading="Wheel templates: pick one and spin" />
         </section>
         <KeepPlaying path="/spin-the-wheel" />
+          </div>
+          <ToolSidebar path="/spin-the-wheel" />
+        </div>
       </main>
       <Footer />
     </>

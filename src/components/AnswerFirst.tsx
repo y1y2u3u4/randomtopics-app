@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { FREE_RULE, POPULAR_GENERATORS } from "@/data/popularGenerators";
 
 /**
@@ -53,9 +52,9 @@ export default function AnswerFirst({
           <ul className="flex flex-wrap gap-2">
             {others.map((g) => (
               <li key={g.href}>
-                <Link prefetch={false} href={g.href} className="inline-block rounded-full border border-[var(--neon-cyan)]/25 px-3 py-1 text-xs hover:text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)]/60">
+                <a href={g.href} className="inline-block rounded-full border border-[var(--neon-cyan)]/25 px-3 py-1 text-xs hover:text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)]/60">
                   <span aria-hidden="true">{g.emoji} </span>{g.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

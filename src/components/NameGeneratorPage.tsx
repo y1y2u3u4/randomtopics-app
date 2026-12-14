@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -9,6 +8,7 @@ import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import styles from "./NameGeneratorPage.module.css";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
 const pages = {
@@ -47,56 +47,75 @@ export function nameGeneratorMetadata(kind: NameKind): Metadata {
 
 export default function NameGeneratorPage({ kind }: { kind: NameKind }) {
   const page = pages[kind], recipes = nameRecipes(kind), path = `/${kind}-name-generator`;
+  const keepCreatingLinks = kind === "dragon"
+    ? [
+      { href: "/writing-topic-generator", label: "Find a writing theme or story starting point" },
+      { href: "/country-name-generator", label: "Name a fictional country for your world" },
+      { href: "/random-drawing-generator", label: "Choose a subject to sketch" },
+      { href: "/band-name-generator", label: "Naming a music project instead? Try Band Names" },
+    ]
+    : [
+      { href: "/writing-topic-generator", label: "Find a writing theme or story starting point" },
+      { href: "/dragon-name-generator", label: "Naming a fantasy character instead? Try Dragon Names" },
+    ];
   return <div className={styles.page}><Navbar /><main className={`flex-1 ${getMainSemanticClassName(path)}`}>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: page.name }]} />
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12 [overflow-wrap:anywhere]">
-      <header className="py-4 sm:py-7">
-        <p className="text-xs text-[var(--text-secondary)]">{page.category}</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>{page.name}</h1>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">{page.intro}</p>
-        <p className="mt-2 text-xs text-[var(--text-secondary)]">Free · No account · {recipes.length} starting names</p>
-      </header>
-      <NameGenerator key={kind} kind={kind} />
-      <TryNext path={path} />
-      <section className="glass-card mt-8 p-5 sm:p-7">
-        <h2 className="text-xl font-bold">{kind === "band" ? "Choose a name you can say on stage" : "Give the name a place in your story"}</h2>
-        <ol className="mt-3 list-decimal pl-5 space-y-3 text-sm sm:text-base">{page.steps.map(step => <li key={step}>{step}</li>)}</ol>
-        <p className="mt-4 text-sm text-[var(--text-secondary)]">The starting example counts in the round. A smaller final batch is labelled; repeats begin only when you explicitly start a fresh round. Returning in this tab restores your results for up to 24 hours when storage is available.</p>
-      </section>
-      <section className="mt-8" aria-label="Name collection">
-        <h2 className="text-2xl font-bold">Browse all {recipes.length} {kind === "band" ? "starting band names" : "dragon name ideas"}</h2>
-        <p className="mt-3 text-sm text-[var(--text-secondary)]">{kind === "band"
-          ? "These complete names are the starting collection. Each has one local seed-word recipe; seed variants are not counted as extra starting names. Style labels suggest a sound, and you can choose whichever fits your music."
-          : "Each name has a suggested pronunciation and one optional title. Titles and elements describe invented settings, not real etymology. Changing a title does not create another unique dragon."}</p>
-        <div className="mt-4 space-y-4">{NAME_STYLES[kind].map(style => <details key={style.id} className="glass-card p-4">
-          <summary className="min-h-11 cursor-pointer font-semibold">{style.label} · {recipes.filter(recipe => recipe.style === style.id).length} names</summary>
-          <p className="mt-3 text-sm text-[var(--text-secondary)]">{style.note}</p>
-          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">{recipes.filter(recipe => recipe.style === style.id).map(recipe => <li key={recipe.id} data-name-example={recipe.id} className="border-t border-white/10 pt-3 text-sm">
-            <strong>{recipe.name}</strong>{recipe.pronunciation ? <><span className="block mt-1">{recipe.pronunciation}</span><span className="block mt-1 text-[var(--text-secondary)]">{recipe.title}</span></> : <span className="block mt-1 text-[var(--text-secondary)]">{recipe.length} {recipe.length === "1" ? "word" : "words"}</span>}
-          </li>)}</ul>
-        </details>)}</div>
-      </section>
-      <section className="glass-card mt-8 p-5 sm:p-7">
-        <h2 className="text-xl font-bold">How this collection was made</h2>
-        <p className="mt-3 text-sm text-[var(--text-secondary)]">{kind === "band"
-          ? "We wrote 36 starting names for each of three music styles, with twelve examples at each word count. The seed rules preserve the requested word count. The tool removes matching duplicates and filters unwanted text before drawing from the remaining pool."
-          : "We wrote 36 names for each of four invented elemental styles: 18 short and 18 long names, with a pronunciation guide and a different title for each. A title is a story prompt, not a translated meaning."} The generator uses this finite collection, not a model or a competitor name database. Similarity to existing names is still possible.</p>
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection created <time dateTime="2026-10-07">October 7, 2026</time>.</p>
-      </section>
-      <section className="mt-8"><h2 className="text-2xl font-bold">Questions about {kind === "band" ? "band" : "dragon"} names</h2>
-        {page.faqs.map(([question, answer]) => <div key={question} className="mt-5"><h3 className="font-bold">{question}</h3><p className="mt-2 text-sm text-[var(--text-secondary)]">{answer}</p></div>)}
-      </section>
-      <nav aria-label="Related creative tools" className="mt-8 border-t border-white/10 pt-5">
-        <h2 className="font-bold">Keep creating</h2>
-        <div className="mt-3 flex flex-col gap-3 text-sm text-[var(--neon-cyan)]">
-          <Link prefetch={false} className="min-h-11 py-2 underline" href="/writing-topic-generator">Find a writing theme or story starting point</Link>
-          {kind === "dragon" ? <><Link prefetch={false} className="min-h-11 py-2 underline" href="/country-name-generator">Name a fictional country for your world</Link><Link prefetch={false} className="min-h-11 py-2 underline" href="/random-drawing-generator">Choose a subject to sketch</Link><Link prefetch={false} className="min-h-11 py-2 underline" href="/band-name-generator">Naming a music project instead? Try Band Names</Link></>
-            : <Link prefetch={false} className="min-h-11 py-2 underline" href="/dragon-name-generator">Naming a fantasy character instead? Try Dragon Names</Link>}
+    <div className={TOOL_DESKTOP_SHELL_CLASS}>
+      <div className="min-w-0 flex-1">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12 [overflow-wrap:anywhere]">
+          <header className="py-4 sm:py-7">
+            <p className="text-xs text-[var(--text-secondary)]">{page.category}</p>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>{page.name}</h1>
+            <p className="mt-3 text-base text-[var(--text-secondary)]">{page.intro}</p>
+            <p className="mt-2 text-xs text-[var(--text-secondary)]">Free · No account · {recipes.length} starting names</p>
+          </header>
+          <NameGenerator key={kind} kind={kind} />
+          <TryNext path={path} />
+          <article aria-label={`${page.name} guide and FAQ`} className="mt-8 space-y-8 mv-article-body entry-content leading-7">
+            <section className="glass-card p-5 sm:p-7">
+              <h2 className="text-xl font-bold">{kind === "band" ? "Choose a name you can say on stage" : "Give the name a place in your story"}</h2>
+              <ol className="mt-3 list-decimal pl-5 space-y-3 text-sm sm:text-base">{page.steps.map(step => <li key={step}>{step}</li>)}</ol>
+              <p className="mt-4 text-sm text-[var(--text-secondary)]">The starting example counts in the round. A smaller final batch is labelled; repeats begin only when you explicitly start a fresh round. Returning in this tab restores your results for up to 24 hours when storage is available.</p>
+            </section>
+            <section aria-label="Name collection">
+              <h2 className="text-2xl font-bold">Browse all {recipes.length} {kind === "band" ? "starting band names" : "dragon name ideas"}</h2>
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">{kind === "band"
+                ? "These complete names are the starting collection. Each has one local seed-word recipe; seed variants are not counted as extra starting names. Style labels suggest a sound, and you can choose whichever fits your music."
+                : "Each name has a suggested pronunciation and one optional title. Titles and elements describe invented settings, not real etymology. Changing a title does not create another unique dragon."}</p>
+              <div className="mt-4 space-y-4">{NAME_STYLES[kind].map(style => <details key={style.id} className="glass-card p-4">
+                <summary className="min-h-11 cursor-pointer font-semibold">{style.label} · {recipes.filter(recipe => recipe.style === style.id).length} names</summary>
+                <p className="mt-3 text-sm text-[var(--text-secondary)]">{style.note}</p>
+                <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">{recipes.filter(recipe => recipe.style === style.id).map(recipe => <li key={recipe.id} data-name-example={recipe.id} className="border-t border-white/10 pt-3 text-sm">
+                  <strong>{recipe.name}</strong>{recipe.pronunciation ? <><span className="block mt-1">{recipe.pronunciation}</span><span className="block mt-1 text-[var(--text-secondary)]">{recipe.title}</span></> : <span className="block mt-1 text-[var(--text-secondary)]">{recipe.length} {recipe.length === "1" ? "word" : "words"}</span>}
+                </li>)}</ul>
+              </details>)}</div>
+            </section>
+            <section className="glass-card p-5 sm:p-7">
+              <h2 className="text-xl font-bold">How this collection was made</h2>
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">{kind === "band"
+                ? "We wrote 36 starting names for each of three music styles, with twelve examples at each word count. The seed rules preserve the requested word count. The tool removes matching duplicates and filters unwanted text before drawing from the remaining pool."
+                : "We wrote 36 names for each of four invented elemental styles: 18 short and 18 long names, with a pronunciation guide and a different title for each. A title is a story prompt, not a translated meaning."} The generator uses this finite collection, not a model or a competitor name database. Similarity to existing names is still possible.</p>
+              <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection created <time dateTime="2026-10-07">October 7, 2026</time>.</p>
+            </section>
+            <section><h2 className="text-2xl font-bold">Questions about {kind === "band" ? "band" : "dragon"} names</h2>
+              {page.faqs.map(([question, answer]) => <div key={question} className="mt-5"><h3 className="font-bold">{question}</h3><p className="mt-2 text-sm text-[var(--text-secondary)]">{answer}</p></div>)}
+            </section>
+          </article>
+          <nav aria-label="Related creative tools" className="mt-8 border-t border-white/10 pt-5">
+            <h2 className="font-bold">Keep creating</h2>
+            <div className="mt-3 flex flex-col gap-3 text-sm text-[var(--neon-cyan)]">
+              {keepCreatingLinks.map((item) => (
+                <a key={item.href} className="min-h-11 py-2 underline" href={item.href}>{item.label}</a>
+              ))}
+            </div>
+          </nav>
         </div>
-      </nav>
+        <KeepPlaying path={path} />
+      </div>
+      <ToolSidebar path={path} />
     </div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication",
       name: page.name, url: SITE_URL + path, description: page.description, applicationCategory: "EntertainmentApplication", operatingSystem: "Any",
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, featureList: ["Style and length filters", "No-repeat rounds", "Copy", "Local shortlist", "Share"] }) }} />
-  <KeepPlaying path={path} /></main><Footer /></div>;
+  </main><Footer /></div>;
 }

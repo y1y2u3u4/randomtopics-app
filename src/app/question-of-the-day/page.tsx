@@ -18,6 +18,7 @@ import { QOTD_OCCASIONS } from "@/data/qotdOccasions";
 import FactSheet from "@/components/FactSheet";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import NextGenerator from "@/components/NextGenerator";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 
 // ISR: regenerate hourly so the server-rendered "today's question" (UTC) stays
 // current and crawlers always see a real question in the HTML, not a placeholder.
@@ -102,22 +103,24 @@ export default function QuestionOfTheDayPage() {
           ]}
         />
 
-        {/* Hero */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
-          <h1
-            className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Question <span className="gradient-text">of the Day</span>
-          </h1>
-          <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-            Today’s free QOTD is ready below — copy it in one click for class, Slack, or group chat, or spin 120 curated question ideas with no signup.
-          </p>
-        </section>
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1">
+            {/* Hero */}
+            <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
+              <h1
+                className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Question <span className="gradient-text">of the Day</span>
+              </h1>
+              <p className="text-[var(--text-muted)] max-w-xl mx-auto">
+                Today’s free QOTD is ready below — copy it in one click for class, Slack, or group chat, or spin 120 curated question ideas with no signup.
+              </p>
+            </section>
 
-        <QuestionOfTheDay initialIdx={initialIdx} initialDateLabel={initialDateLabel} />
-        <NextGenerator path="/question-of-the-day" />
-        <HostPassEntry generator="question-of-the-day" />
+            <QuestionOfTheDay initialIdx={initialIdx} initialDateLabel={initialDateLabel} />
+            <NextGenerator path="/question-of-the-day" />
+            <HostPassEntry generator="question-of-the-day" />
         <p className="mt-6 px-4 text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed text-center">
           {`A question of the day is one short prompt everyone answers on the same day: a classroom bell-ringer, a stand-up icebreaker, or a family dinner starter. Pick one of ${QOTD_CATEGORIES.length} categories (classroom, work, kids, deep, or funny); everyone on the same category and local date gets the same question, and a new one appears at midnight in your time zone.`}
         </p>
@@ -196,6 +199,7 @@ export default function QuestionOfTheDayPage() {
         </section>
 
 
+        <article aria-label="Question of the Day ideas, guide and FAQ" className="mv-article-body entry-content">
         <nav id="question-ideas" aria-label="Browse question ideas by category" className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-24">
           <h2 className="text-xl font-bold">Browse all {QOTD_QUESTIONS.length} question-of-the-day ideas</h2>
           <p className="mt-2 text-sm text-[var(--text-muted)]">Jump to a category to read its questions. The filters above choose your next random draw.</p>
@@ -343,7 +347,11 @@ export default function QuestionOfTheDayPage() {
             </p>
           </div>
         </section>
+        </article>
         <KeepPlaying path="/question-of-the-day" />
+          </div>
+          <ToolSidebar path="/question-of-the-day" />
+        </div>
       </main>
       <Footer />
     </>

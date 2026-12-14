@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import SubEntryFor from "@/components/subs/SubEntryFor";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -12,6 +11,7 @@ import heroSizes from "@/data/generators/heroImages.json";
 import KeepPlaying from "@/components/KeepPlaying";
 import NextGenerator from "@/components/NextGenerator";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import { NEXT_GENERATORS } from "@/data/nextGenerator";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
@@ -83,79 +83,84 @@ export default function GeneratorPageShell(props: Props) {
       <Navbar locale={shellLocale} showLocaleSwitcher={locale !== "id"} />
       <main className={`flex-1 ${getMainSemanticClassName(path)}`} {...(locale !== "en" ? { lang: locale } : {})}>
         <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />
-        <section className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-10 sm:pb-6" : heroHideOnShort ? "pt-6 sm:pt-8 pb-4" : "pt-10 pb-6"} text-center`}>
-          {showHero && hero && (
-            // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
-            <img src={hero.src} alt={hero.alt} decoding="async"
-              {...(hero.width && hero.height ? { width: hero.width, height: hero.height } : (heroSizes as Record<string, { width: number; height: number }>)[hero.src])}
-              className={`${hero.className ?? "mx-auto mb-6 h-28 sm:h-40 w-auto rounded-2xl"}${heroHideOnShort ? " [@media(max-height:900px)]:hidden" : ""}`} />
-          )}
-          <h1 className={`section-heading ${compactHeroOnMobile ? "text-3xl mb-2 sm:mb-4" : "text-4xl mb-4"} sm:text-6xl font-extrabold`} style={{ fontFamily: "var(--font-display)" }}>
-            {heading[0]} <span className="gradient-text">{heading[1]}</span>
-          </h1>
-          <p className={`text-[var(--text-muted)] max-w-xl mx-auto${compactHeroOnMobile ? " text-sm sm:text-base" : ""}`}>{intro}</p>
-        </section>
-
-        {children}
-        {NEXT_GENERATORS[path] && <NextGenerator path={path} />}
-        <SubEntryFor path={path} />
-
-        <TryNext path={path} />
-
-
-        {afterTool}
-
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 mv-article-body">
-          <div className="glass-card p-7 sm:p-10">
-            <div className="space-y-4 text-[var(--text-secondary)] text-sm leading-relaxed generator-copy">
-              {inShort && (
-                <div className="rounded-xl border border-[var(--neon-cyan)]/30 bg-[rgba(0,229,255,0.05)] p-4">
-                  <p className="text-xs uppercase tracking-widest text-[var(--neon-cyan)] mb-1">{ui.short}</p>
-                  <p className="text-[var(--text-primary)]">{inShort}</p>
-                </div>
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1">
+            <section className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-10 sm:pb-6" : heroHideOnShort ? "pt-6 sm:pt-8 pb-4" : "pt-10 pb-6"} text-center`}>
+              {showHero && hero && (
+                // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
+                <img src={hero.src} alt={hero.alt} decoding="async"
+                  {...(hero.width && hero.height ? { width: hero.width, height: hero.height } : (heroSizes as Record<string, { width: number; height: number }>)[hero.src])}
+                  className={`${hero.className ?? "mx-auto mb-6 h-28 sm:h-40 w-auto rounded-2xl"}${heroHideOnShort ? " [@media(max-height:900px)]:hidden" : ""}`} />
               )}
-              {content}
-              <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-4" style={{ fontFamily: "var(--font-display)" }}>{ui.faq}</h2>
-              {faq.map((item) => (
-                <div key={item.question}>
-                  <h3 className="text-base font-semibold text-[var(--text-primary)] pt-2">{item.question}</h3>
-                  <p>{item.answer}</p>
-                </div>
-              ))}
-              {related.length > 0 && (
-                <p className="pt-4">
-                  <strong className="text-[var(--text-primary)]">{ui.related}:</strong>{" "}
-                  {related.map((r, i) => (
-                    <span key={r.href}>
-                      {i > 0 && " · "}
-                      <Link prefetch={false} href={r.href} className="text-[var(--neon-cyan)] hover:underline">{r.label}</Link>
-                    </span>
+              <h1 className={`section-heading ${compactHeroOnMobile ? "text-3xl mb-2 sm:mb-4" : "text-4xl mb-4"} sm:text-6xl font-extrabold`} style={{ fontFamily: "var(--font-display)" }}>
+                {heading[0]} <span className="gradient-text">{heading[1]}</span>
+              </h1>
+              <p className={`text-[var(--text-muted)] max-w-xl mx-auto${compactHeroOnMobile ? " text-sm sm:text-base" : ""}`}>{intro}</p>
+            </section>
+
+            {children}
+            {NEXT_GENERATORS[path] && <NextGenerator path={path} />}
+            <SubEntryFor path={path} />
+
+            <TryNext path={path} />
+
+
+            {afterTool}
+
+            <article aria-label={`${name} guide and FAQ`} className="max-w-3xl mx-auto px-4 sm:px-6 py-12 mv-article-body entry-content">
+              <div className="glass-card p-7 sm:p-10">
+                <div className="space-y-5 text-[var(--text-secondary)] text-[15px] leading-7 generator-copy">
+                  {inShort && (
+                    <div className="rounded-xl border border-[var(--neon-cyan)]/30 bg-[rgba(0,229,255,0.05)] p-4">
+                      <p className="text-xs uppercase tracking-widest text-[var(--neon-cyan)] mb-1">{ui.short}</p>
+                      <p className="text-[var(--text-primary)]">{inShort}</p>
+                    </div>
+                  )}
+                  {content}
+                  <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-5" style={{ fontFamily: "var(--font-display)" }}>{ui.faq}</h2>
+                  {faq.map((item) => (
+                    <div key={item.question} className="space-y-2 pt-2">
+                      <h3 className="text-base font-semibold text-[var(--text-primary)]">{item.question}</h3>
+                      <p>{item.answer}</p>
+                    </div>
                   ))}
-                </p>
-              )}
-              <p className="text-xs text-[var(--text-muted)] pt-2">
-                {ui.updated}: <time dateTime={updated}>{date}</time>
-              </p>
-            </div>
+                  {related.length > 0 && (
+                    <p className="pt-4">
+                      <strong className="text-[var(--text-primary)]">{ui.related}:</strong>{" "}
+                      {related.map((r, i) => (
+                        <span key={r.href}>
+                          {i > 0 && " · "}
+                          <a href={r.href} className="text-[var(--neon-cyan)] hover:underline">{r.label}</a>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  <p className="text-xs text-[var(--text-muted)] pt-2">
+                    {ui.updated}: <time dateTime={updated}>{date}</time>
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <KeepPlaying path={path} />
+
+            {others.length > 0 && (
+              <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+                <h2 className="text-sm font-bold text-[var(--text-primary)] mb-3">{ui.more}</h2>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {others.map((g) => (
+                    <a key={g.href} href={g.href} className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group">
+                      <span className="text-2xl" aria-hidden="true">{g.emoji}</span>
+                      <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">{g.label}</p>
+                      <p className="text-xs text-[var(--text-muted)] mt-1">{g.detail}</p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
-        </section>
-
-        <KeepPlaying path={path} />
-
-        {others.length > 0 && (
-          <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
-            <h2 className="text-sm font-bold text-[var(--text-primary)] mb-3">{ui.more}</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {others.map((g) => (
-                <Link prefetch={false} key={g.href} href={g.href} className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group">
-                  <span className="text-2xl" aria-hidden="true">{g.emoji}</span>
-                  <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">{g.label}</p>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">{g.detail}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+          <ToolSidebar path={path} locale={locale} />
+        </div>
       </main>
       <Footer locale={shellLocale} />
     </>
@@ -164,7 +169,7 @@ export default function GeneratorPageShell(props: Props) {
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-3" style={{ fontFamily: "var(--font-display)" }}>
+    <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-5" style={{ fontFamily: "var(--font-display)" }}>
       {children}
     </h2>
   );
