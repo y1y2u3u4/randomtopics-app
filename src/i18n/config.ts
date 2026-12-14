@@ -243,6 +243,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/budget-calculator",
   "/investment-calculator",
   "/paycheck-calculator",
+  "/student-loan-calculator",
+  "/salary-to-hourly-calculator",
   "/random-nhl-team-generator",
   "/random-album-generator",
   "/random-adjective-generator",

@@ -113,6 +113,8 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
+        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
+        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -245,6 +247,14 @@ export default function BudgetCalculatorPage() {
             , project long-term index fund growth across 3 return scenarios on the{" "}
             <Link prefetch={false} href="/investment-calculator" className={linkClass}>
               Investment Calculator
+            </Link>
+            , plan extra monthly education debt payoff on our{" "}
+            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
+              US Student Loan Calculator
+            </Link>
+            , convert annual salary to hourly pay across 7 periods on the{" "}
+            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
+              Salary to Hourly Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

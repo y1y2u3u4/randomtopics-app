@@ -72,6 +72,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/budget-calculator", label: "50/30/20 Budget Calculator", emoji: "📊", blurb: "Monthly, biweekly & annual 50/30/20 budget planner with 70/20/10, 60/20/20, custom sliders & actual expense tracker", groups: ["classroom", "dates"] },
   { href: "/investment-calculator", label: "Investment Calculator", emoji: "📈", blurb: "US index fund & DCA compound return calculator with 3 scenarios (-2%/Base/+2%), ROI %, SVG chart & CSV", groups: ["classroom", "dates"] },
   { href: "/paycheck-calculator", label: "US Paycheck Calculator", emoji: "💵", blurb: "US paycheck & net take-home pay estimator with 2025/2026 federal tax brackets, FICA, 401(k)/FSA & state tax", groups: ["classroom", "dates"] },
+  { href: "/student-loan-calculator", label: "Student Loan Calculator", emoji: "🎓", blurb: "US student loan monthly payment, 5–30 yr terms, extra-payment savings, SVG balance chart & amortization CSV", groups: ["classroom", "dates"] },
+  { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator", emoji: "⏱️", blurb: "Bidirectional annual ↔ hourly wage converter across 7 pay periods, custom hours/weeks & 1.5x overtime", groups: ["classroom", "dates"] },
   { href: "/town-name-generator", label: "Town Name Generator", emoji: "🏘️", blurb: "Fantasy, medieval, cozy & modern town names", groups: ["names", "creative"] },
   { href: "/village-name-generator", label: "Village Name Generator", emoji: "🏡", blurb: "Rustic, fantasy, alpine & haunted villages", groups: ["names", "creative"] },
   { href: "/witch-name-generator", label: "Witch Name Generator", emoji: "🧙‍♀️", blurb: "Gothic, green, celestial & folklore covens", groups: ["names", "creative"] },

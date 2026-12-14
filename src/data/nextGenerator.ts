@@ -72,6 +72,8 @@ const CREDIT_CARD_PAYOFF_CALC = card("/credit-card-payoff-calculator", "Credit C
 const BUDGET_CALC = card("/budget-calculator", "50/30/20 Budget Calculator", "📊");
 const INVESTMENT_CALC = card("/investment-calculator", "Investment Calculator", "📈");
 const PAYCHECK_CALC = card("/paycheck-calculator", "US Paycheck Calculator", "💵");
+const STUDENT_LOAN_CALC = card("/student-loan-calculator", "Student Loan Calculator", "🎓");
+const SALARY_TO_HOURLY_CALC = card("/salary-to-hourly-calculator", "Salary to Hourly Calculator", "⏱️");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -182,7 +184,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/credit-card-payoff-calculator": [BUDGET_CALC, LOAN_CALC, SAVINGS_CALC],
   "/budget-calculator": [PAYCHECK_CALC, CREDIT_CARD_PAYOFF_CALC, INVESTMENT_CALC],
   "/investment-calculator": [RETIREMENT_CALC, COMPOUND_INTEREST_CALC, PAYCHECK_CALC],
-  "/paycheck-calculator": [SALARY_CALC, BUDGET_CALC, INVESTMENT_CALC],
+  "/paycheck-calculator": [SALARY_TO_HOURLY_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
+  "/student-loan-calculator": [PAYCHECK_CALC, BUDGET_CALC, SALARY_TO_HOURLY_CALC],
+  "/salary-to-hourly-calculator": [PAYCHECK_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],

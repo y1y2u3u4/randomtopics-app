@@ -249,6 +249,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/budget-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/investment-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/paycheck-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
+  entries.push({ path: "/student-loan-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
+  entries.push({ path: "/salary-to-hourly-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/random-nhl-team-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/random-album-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/random-adjective-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
