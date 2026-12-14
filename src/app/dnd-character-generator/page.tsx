@@ -47,6 +47,7 @@ export default function DndCharacterGeneratorPage() {
       compactHeroOnMobile
       faq={FAQ}
       related={[
+        { href: "/dnd-loot-generator", label: "D&D loot generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/point-buy-calculator-5e", label: "Point buy calculator 5e" },
         { href: "/paladin-name-generator", label: "Paladin name generator" },

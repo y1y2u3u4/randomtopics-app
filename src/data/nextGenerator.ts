@@ -102,9 +102,14 @@ const FREAKY_FONT = card("/freaky-font-generator", "Freaky Font Generator", "�
 const INSTAGRAM_FONT = card("/instagram-font-generator", "Instagram Font Generator", "✨");
 const FANCY_TEXT = card("/fancy-text-generator", "Fancy Text Generator", "✍️");
 const ROBLOX_FONT = card("/roblox-font-generator", "Roblox Font Generator", "🎮");
+const DND_CHARACTER = card("/dnd-character-generator", "D&D Character Generator", "🐉");
+const DND_NAME = card("/dnd-name-generator", "D&D Name Generator", "⚔️");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
+const ES_LAST_NAME = card("/es/generador-de-apellidos", "Generador de Apellidos", "🏷️");
+const ES_RANDOM_TEAM = card("/es/generador-de-equipos-aleatorios", "Generador de Equipos", "👥");
+const ES_WHEEL_OF_NAMES = card("/es/ruleta-de-nombres", "Ruleta de Nombres", "🎡");
 
 /** Top 3 generators launched 2026-11-29 (+9.3% PV/sess); expanded 2026-12-02 to 5 more high-traffic tools; Wave-3 2026-12-05 adds 4 pages; Wave-4 2026-12-10 adds 4 pages. */
 export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
@@ -185,4 +190,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/superhero-name-generator": [SUPERPOWER, MARVEL, CHARACTER_NAME],
   "/planet-name-generator": [FANTASY_WORLD, CITY_NAME, CHARACTER_NAME],
   "/nickname-generator": [USERNAME_GEN, AESTHETIC_USERNAME, RANDOM_NAME],
+  "/free-fire-name-generator": [ROBLOX_FONT, USERNAME_GEN, FANCY_TEXT],
+  "/es/nombres-de-free-fire": [ES_LAST_NAME, ES_RANDOM_TEAM, ES_WHEEL_OF_NAMES],
+  "/dnd-loot-generator": [DND_CHARACTER, DND_NAME, DICE_ROLLER],
 };
