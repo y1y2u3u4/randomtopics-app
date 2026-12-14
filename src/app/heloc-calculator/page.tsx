@@ -111,6 +111,9 @@ export default function HelocCalculatorPage() {
         </>
       }
       related={[
+        { href: "/home-affordability-calculator", label: "US Home Affordability (28/36 DTI) Calculator" },
+        { href: "/refinance-calculator", label: "US Mortgage Refinance Calculator" },
+        { href: "/rental-property-calculator", label: "US Rental Property Cash Flow Calculator" },
         { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
         { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
@@ -238,6 +241,18 @@ export default function HelocCalculatorPage() {
             , model extra-payment payoff savings for education loans on our{" "}
             <a href="/student-loan-calculator" className={linkClass}>
               US Student Loan Calculator
+            </a>
+            , compare a HELOC against refinancing your first mortgage on the{" "}
+            <a href="/refinance-calculator" className={linkClass}>
+              Mortgage Refinance Calculator
+            </a>
+            , size your 28/36 DTI home purchase budget on our{" "}
+            <a href="/home-affordability-calculator" className={linkClass}>
+              Home Affordability Calculator
+            </a>
+            , evaluate rental property cash flow, NOI, and Cap Rate on the{" "}
+            <a href="/rental-property-calculator" className={linkClass}>
+              Rental Property Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

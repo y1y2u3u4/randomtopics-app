@@ -112,6 +112,9 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/home-affordability-calculator", label: "US Home Affordability (28/36 DTI) Calculator" },
+        { href: "/refinance-calculator", label: "US Mortgage Refinance Calculator" },
+        { href: "/rental-property-calculator", label: "US Rental Property Cash Flow Calculator" },
         { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
         { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
         { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
@@ -305,6 +308,18 @@ export default function MortgageCalculatorPage() {
             , compare true lender APR after points and origination fees on our{" "}
             <Link prefetch={false} href="/apr-calculator" className={linkClass}>
               True APR Calculator
+            </Link>
+            , solve 28/36 DTI Conservative, Comfortable, and Stretch buying budgets on the{" "}
+            <Link prefetch={false} href="/home-affordability-calculator" className={linkClass}>
+              Home Affordability Calculator
+            </Link>
+            , calculate break-even months and lifetime refi interest savings on our{" "}
+            <Link prefetch={false} href="/refinance-calculator" className={linkClass}>
+              Mortgage Refinance Calculator
+            </Link>
+            , underwrite rental cash flow, annual NOI, and Cap Rate on the{" "}
+            <Link prefetch={false} href="/rental-property-calculator" className={linkClass}>
+              Rental Property Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

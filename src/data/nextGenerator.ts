@@ -94,6 +94,9 @@ const CAGR_CALC = card("/cagr-calculator", "CAGR Calculator", "🚀");
 const FREELANCE_RATE_CALC = card("/freelance-rate-calculator", "Freelance Rate Calculator", "💼");
 const SELF_EMPLOYMENT_TAX_CALC = card("/self-employment-tax-calculator", "Self-Employment Tax Calculator", "🧾");
 const HOURLY_TO_SALARY_CALC = card("/hourly-to-salary-calculator", "Hourly to Salary Calculator", "⏰");
+const HOME_AFFORDABILITY_CALC = card("/home-affordability-calculator", "Home Affordability Calculator", "🏡");
+const REFINANCE_CALC = card("/refinance-calculator", "Mortgage Refinance Calculator", "🔄");
+const RENTAL_PROPERTY_CALC = card("/rental-property-calculator", "Rental Property Calculator", "🏘️");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -187,7 +190,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/character-counter": [CASE_CONVERTER, RANDOM_PARAGRAPH, FREAKY_FONT],
   "/compound-interest-calculator": [MORTGAGE_CALC, SALARY_CALC, LOAN_CALC],
   "/loan-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, SALARY_CALC],
-  "/mortgage-calculator": [DOWN_PAYMENT_CALC, HELOC_CALC, APR_CALC],
+  "/mortgage-calculator": [HOME_AFFORDABILITY_CALC, REFINANCE_CALC, DOWN_PAYMENT_CALC],
   "/salary-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
   "/date-calculator": [AGE_CALC, COUNTDOWN_TIMER, PERCENTAGE_CALC],
   "/calorie-calculator": [BMI_CALC, AGE_CALC, PERCENTAGE_CALC],
@@ -207,11 +210,11 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/paycheck-calculator": [HOURLY_TO_SALARY_CALC, SELF_EMPLOYMENT_TAX_CALC, STUDENT_LOAN_CALC],
   "/student-loan-calculator": [PAYCHECK_CALC, BUDGET_CALC, SALARY_TO_HOURLY_CALC],
   "/salary-to-hourly-calculator": [HOURLY_TO_SALARY_CALC, PAYCHECK_CALC, FREELANCE_RATE_CALC],
-  "/rent-vs-buy-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, HELOC_CALC],
+  "/rent-vs-buy-calculator": [HOME_AFFORDABILITY_CALC, MORTGAGE_CALC, RENTAL_PROPERTY_CALC],
   "/cd-calculator": [SAVINGS_CALC, INFLATION_CALC, INVESTMENT_CALC],
   "/inflation-calculator": [FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC, RETIREMENT_CALC],
-  "/heloc-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, APR_CALC],
-  "/down-payment-calculator": [MORTGAGE_CALC, RENT_VS_BUY_CALC, APR_CALC],
+  "/heloc-calculator": [REFINANCE_CALC, MORTGAGE_CALC, HOME_AFFORDABILITY_CALC],
+  "/down-payment-calculator": [HOME_AFFORDABILITY_CALC, MORTGAGE_CALC, RENT_VS_BUY_CALC],
   "/apr-calculator": [MORTGAGE_CALC, HELOC_CALC, AUTO_LOAN_CALC],
   "/401k-calculator": [FIRE_CALC, ROTH_IRA_CALC, NET_WORTH_CALC],
   "/roth-ira-calculator": [CAPITAL_GAINS_CALC, FOUR_OH_ONE_K_CALC, FIRE_CALC],
@@ -223,11 +226,14 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/markup-calculator": [PROFIT_MARGIN_CALC, BREAK_EVEN_CALC, DISCOUNT_CALC],
   "/break-even-calculator": [PROFIT_MARGIN_CALC, MARKUP_CALC, BUDGET_CALC],
   "/emergency-fund-calculator": [SAVINGS_CALC, BUDGET_CALC, INVESTMENT_CALC],
-  "/roi-calculator": [CAGR_CALC, INVESTMENT_CALC, PROFIT_MARGIN_CALC],
+  "/roi-calculator": [RENTAL_PROPERTY_CALC, CAGR_CALC, INVESTMENT_CALC],
   "/cagr-calculator": [ROI_CALC, INVESTMENT_CALC, SAVINGS_CALC],
   "/freelance-rate-calculator": [SELF_EMPLOYMENT_TAX_CALC, HOURLY_TO_SALARY_CALC, PROFIT_MARGIN_CALC],
   "/self-employment-tax-calculator": [FREELANCE_RATE_CALC, PAYCHECK_CALC, CAPITAL_GAINS_CALC],
   "/hourly-to-salary-calculator": [SALARY_TO_HOURLY_CALC, PAYCHECK_CALC, FREELANCE_RATE_CALC],
+  "/home-affordability-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, RENT_VS_BUY_CALC],
+  "/refinance-calculator": [MORTGAGE_CALC, HELOC_CALC, HOME_AFFORDABILITY_CALC],
+  "/rental-property-calculator": [ROI_CALC, MORTGAGE_CALC, RENT_VS_BUY_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],

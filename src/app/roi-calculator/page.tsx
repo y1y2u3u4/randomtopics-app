@@ -110,6 +110,9 @@ export default function RoiCalculatorPage() {
         </>
       }
       related={[
+        { href: "/rental-property-calculator", label: "US Rental Property Cash Flow Calculator" },
+        { href: "/home-affordability-calculator", label: "US Home Affordability (28/36 DTI) Calculator" },
+        { href: "/refinance-calculator", label: "US Mortgage Refinance Calculator" },
         { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Calculator" },
         { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
@@ -234,6 +237,18 @@ export default function RoiCalculatorPage() {
             , organize monthly cash flow on our{" "}
             <a href="/budget-calculator" className={linkClass}>
               50/30/20 Budget Calculator
+            </a>
+            , underwrite real estate cash flow, NOI, Cap Rate, and Cash-on-Cash Return on the{" "}
+            <a href="/rental-property-calculator" className={linkClass}>
+              Rental Property Calculator
+            </a>
+            , calculate 28/36 DTI home budgets on our{" "}
+            <a href="/home-affordability-calculator" className={linkClass}>
+              Home Affordability Calculator
+            </a>
+            , evaluate mortgage refinance break-even savings on the{" "}
+            <a href="/refinance-calculator" className={linkClass}>
+              Mortgage Refinance Calculator
             </a>
             , or explore all free browser utilities on{" "}
             <a href="/" className={linkClass}>
