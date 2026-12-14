@@ -56,6 +56,7 @@ export default function FantasyMapMakerPage() {
       updated="2026-10-11"
       faq={FAQ}
       related={[
+        { href: "/planet-name-generator", label: "Planet name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
         { href: "/country-name-generator", label: "Country name generator" },

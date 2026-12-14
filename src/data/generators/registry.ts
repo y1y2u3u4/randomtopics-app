@@ -1264,6 +1264,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Adjective Generator" },
     detail: { en: "260 vivid English adjectives by mood, A–Z letter & syllables, click-to-copy" },
   },
+  {
+    href: "/superhero-name-generator",
+    emoji: "🦸",
+    label: { en: "Superhero Name Generator" },
+    detail: { en: "Hero, villain & anti-hero names by power & comic era with origins" },
+  },
+  {
+    href: "/planet-name-generator",
+    emoji: "🪐",
+    label: { en: "Planet Name Generator" },
+    detail: { en: "150 sci-fi, fantasy, gas giant, habitable & alien worlds with tags" },
+  },
+  {
+    href: "/nickname-generator",
+    emoji: "💫",
+    label: { en: "Nickname Generator" },
+    detail: { en: "Cute, funny, gaming, cool & BFF nicknames + custom name blender" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

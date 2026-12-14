@@ -269,6 +269,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-nhl-team-generator", label: "Random NHL Team Generator", emoji: "🏒", blurb: "All 32 NHL teams, conference/division filters & 1v1 spin", groups: ["party", "classroom"] },
   { href: "/random-album-generator", label: "Random Album Generator", emoji: "💿", blurb: "128 classic albums (1960s–2020s) + listened checklist", groups: ["my9", "creative", "party"] },
   { href: "/random-adjective-generator", label: "Random Adjective Generator", emoji: "✨", blurb: "260 vivid adjectives by mood, A–Z letter & syllables", groups: ["creative", "classroom", "names"] },
+  { href: "/superhero-name-generator", label: "Superhero Name Generator", emoji: "🦸", blurb: "Heroes, villains & anti-heroes by power & comic era with origins", groups: ["names", "creative"] },
+  { href: "/planet-name-generator", label: "Planet Name Generator", emoji: "🪐", blurb: "150 sci-fi, fantasy, gas giant, habitable & alien worlds with tags", groups: ["names", "creative"] },
+  { href: "/nickname-generator", label: "Nickname Generator", emoji: "💫", blurb: "Cute, funny, gaming, cool & BFF nicknames + custom name blender", groups: ["names", "party"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

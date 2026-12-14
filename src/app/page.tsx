@@ -127,6 +127,9 @@ export default function Home() {
                 { emoji: "🏘️", label: "Town Name Generator", detail: "Fantasy, cozy, medieval & coastal", href: "/town-name-generator" },
                 { emoji: "🏡", label: "Village Name Generator", detail: "Rustic, alpine & haunted hamlets", href: "/village-name-generator" },
                 { emoji: "🧙‍♀️", label: "Witch Name Generator", detail: "Gothic, herbal & celestial covens", href: "/witch-name-generator" },
+                { emoji: "🦸", label: "Superhero Name Generator", detail: "Heroes, villains & anti-heroes + origins", href: "/superhero-name-generator" },
+                { emoji: "🪐", label: "Planet Name Generator", detail: "Sci-fi, fantasy, gas giant & alien worlds", href: "/planet-name-generator" },
+                { emoji: "💫", label: "Nickname Generator", detail: "Cute, funny, gaming, cool & custom names", href: "/nickname-generator" },
               ] },
               { heading: "Party games", tools: [
                 { emoji: "🕵️", label: "Imposter Word Game", detail: "Pass-and-play deduction, 3–12 players", href: "/imposter-game" },

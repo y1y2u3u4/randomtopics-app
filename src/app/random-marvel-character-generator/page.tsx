@@ -80,6 +80,7 @@ export default function RandomMarvelCharacterGeneratorPage() {
         </p>
       }
       related={[
+        { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },
         { href: "/random-pokemon-generator", label: "Random Pokemon generator" },
         { href: "/random-character-generator", label: "Random character generator" },

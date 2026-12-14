@@ -1,0 +1,206 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
+import type { Metadata } from "next";
+import GeneratorPageShell, {
+  SectionTitle,
+  linkClass,
+} from "@/components/generators/GeneratorPageShell";
+import NicknameGenerator from "@/components/generators/NicknameGenerator";
+import { CURATED_NICKNAMES, NICKNAME_STYLES } from "@/data/nicknameIdeas";
+import { SITE_URL, hreflangAlternates } from "@/i18n/config";
+import { generatorSocial } from "@/lib/generatorSocial";
+
+const PATH = "/nickname-generator";
+const UPDATED = "2026-12-14";
+const TITLE = "Nickname Generator — Cute, Funny, Gaming & Cool Nicknames";
+const DESCRIPTION =
+  "Free nickname generator for cute, funny, gaming, cool & best friend nicknames. Enter a name for custom ideas or roll random picks, copy & save favorites.";
+
+const SOCIAL = generatorSocial({
+  card: "character-name-generator",
+  title: TITLE,
+  description: DESCRIPTION,
+  alt: "Nickname generator with cute, funny, gaming, cool, and best friend styles plus custom name blending",
+});
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: [
+    "nickname generator",
+    "cute nickname generator",
+    "funny nickname generator",
+    "gaming nickname generator",
+    "cool nicknames",
+    "best friend nicknames",
+    "nickname maker from my name",
+    "random nickname ideas",
+  ],
+  alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE_URL}${PATH}`,
+    siteName: "Random Topics",
+    type: "website",
+    images: SOCIAL.images,
+  },
+  twitter: SOCIAL.twitter,
+};
+
+const FAQ = [
+  {
+    question: "How do I generate personalized nicknames from my name?",
+    answer:
+      "Type any first name (like Alex, Maya, or Sam) into the optional name box above, choose a style (Cute, Funny, Gaming, Cool, Best Friend, or All Styles), and press Generate. The tool builds custom nicknames using your full name, shortened stem, and initial.",
+  },
+  {
+    question: "Can I use this nickname generator without entering a name?",
+    answer:
+      `Yes. Leave the name box blank to roll from ${CURATED_NICKNAMES.length} standalone curated nicknames across all 5 styles — ideal for contact names, group chats, pets, Discord servers, or character handles.`,
+  },
+  {
+    question: "What nickname styles are supported?",
+    answer:
+      "Five popular styles: Cute (sweet and cozy pet names), Funny (playful puns and inside-joke titles), Gaming (clean esports and Discord callouts), Cool (sleek, minimal one- and two-word aliases), and Best Friend (warm, loyal BFF nicknames).",
+  },
+  {
+    question: "Are the gaming nicknames short enough for Discord, Xbox, and Steam?",
+    answer:
+      "Yes. Both standalone and personalized gaming nicknames stay concise, readable on voice chat, and free of messy random digit strings. For strict platform character checks, pair this with our dedicated Username Generator.",
+  },
+  {
+    question: "How do I save and copy my favorite nickname ideas?",
+    answer:
+      "Click Copy on any card to copy a single nickname instantly, Copy All for the current batch, or Save to pin your top picks into the Saved Nicknames shortlist stored locally in your browser.",
+  },
+  {
+    question: "Is my entered name stored on a server or sent to an AI?",
+    answer:
+      "No. Everything runs 100% locally in your browser with zero account required. Your optional name input and saved favorites never leave your device.",
+  },
+];
+
+const STYLE_SAMPLES = NICKNAME_STYLES.map((style) => {
+  const picks = CURATED_NICKNAMES.filter((n) => n.style === style).slice(0, 4);
+  return {
+    style,
+    examples: picks.map((p) => p.nickname).join(", "),
+    bestFor:
+      style === "Cute"
+        ? "Partners, cozy chats, pets & soft bios"
+        : style === "Funny"
+          ? "Group chats, siblings & inside jokes"
+          : style === "Gaming"
+            ? "Discord, Steam, Xbox, Twitch & squads"
+            : style === "Cool"
+              ? "Display names, creative aliases & social handles"
+              : "Contact names, matching duos & day-one friends",
+  };
+});
+
+export default function NicknameGeneratorPage() {
+  return (
+    <GeneratorPageShell
+      locale="en"
+      path={PATH}
+      name="Nickname Generator"
+      heading={["Nickname", "Generator"]}
+      intro={`Find the right nickname in seconds across 5 styles — Cute, Funny, Gaming, Cool, and Best Friend. Type an optional name for personalized ideas or roll from ${CURATED_NICKNAMES.length} curated picks with one-click copy and a favorites list.`}
+      description={DESCRIPTION}
+      updated={UPDATED}
+      faq={FAQ}
+      compactHeroOnMobile
+      inShort={
+        <>
+          This free nickname generator creates 1–10 nicknames per click across 5 styles ({NICKNAME_STYLES.join(", ")}).
+          Enter an optional first name to generate custom personalized nicknames built from your name, stem, and
+          initial, or leave it blank to browse {CURATED_NICKNAMES.length} curated nicknames with one-click copy and
+          browser-saved favorites.
+        </>
+      }
+      related={[
+        { href: "/username-generator", label: "Username generator" },
+        { href: "/aesthetic-username-generator", label: "Aesthetic username generator" },
+        { href: "/random-name-generator", label: "Random name generator" },
+        { href: "/superhero-name-generator", label: "Superhero name generator" },
+        { href: "/planet-name-generator", label: "Planet name generator" },
+        { href: "/xbox-username-generator", label: "Xbox username generator" },
+        { href: "/fancy-text-generator", label: "Fancy text generator" },
+        { href: "/", label: "Random Topic Generator" },
+      ]}
+      content={
+        <>
+          <SectionTitle>Nickname styles and when to use each one</SectionTitle>
+          <p>
+            The best nicknames actually stick because they are effortless to say aloud and match your real dynamic. A
+            two-syllable pet name fits a phone contact or partner, a punchy pun shines in a group chat, and a crisp
+            CamelCase handle reads cleanly on a game leaderboard.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse" data-nick-styles-table>
+              <thead>
+                <tr className="text-left text-[var(--text-muted)] border-b border-white/10">
+                  <th className="py-2 pr-3">Style</th>
+                  <th className="py-2 pr-3">Sample Nicknames</th>
+                  <th className="py-2">Best Used For</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06]">
+                {STYLE_SAMPLES.map((row) => (
+                  <tr key={row.style}>
+                    <td className="py-2 pr-3 whitespace-nowrap font-semibold text-[var(--neon-cyan)]">{row.style}</td>
+                    <td className="py-2 pr-3">{row.examples}</td>
+                    <td className="py-2 text-[var(--text-muted)]">{row.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <SectionTitle>Three quick ways to make a custom nickname stick</SectionTitle>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>
+              <strong>Shorten first, style second:</strong> Trimming a longer name down to its crisp first syllable
+              (like <em>Alex</em> or <em>Sam</em>) makes cute suffixes, cool tags, and gamer handles flow naturally.
+            </li>
+            <li>
+              <strong>Tie it to a real habit:</strong> A funny title like <em>Snack Bandit</em> or{" "}
+              <em>Coffee Copilot</em> feels personal right away when it matches an everyday inside joke.
+            </li>
+            <li>
+              <strong>Save 3 candidates and test them aloud:</strong> Pin your favorites in the shortlist above, say
+              them in a casual sentence, and pick the one that makes you grin without feeling forced.
+            </li>
+          </ul>
+
+          <SectionTitle>Need a matching handle or stylized display name?</SectionTitle>
+          <p>
+            Turning your nickname into an online account? Check platform length rules with our{" "}
+            <a href="/username-generator" className={linkClass}>
+              username generator
+            </a>{" "}
+            or{" "}
+            <a href="/aesthetic-username-generator" className={linkClass}>
+              aesthetic username generator
+            </a>
+            , dress it up for a bio in the{" "}
+            <a href="/fancy-text-generator" className={linkClass}>
+              fancy text generator
+            </a>
+            , browse real full names with the{" "}
+            <a href="/random-name-generator" className={linkClass}>
+              random name generator
+            </a>
+            , or invent a heroic alter ego in our{" "}
+            <a href="/superhero-name-generator" className={linkClass}>
+              superhero name generator
+            </a>
+            .
+          </p>
+        </>
+      }
+    >
+      <NicknameGenerator />
+    </GeneratorPageShell>
+  );
+}
