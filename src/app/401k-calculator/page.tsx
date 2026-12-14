@@ -115,6 +115,9 @@ export default function FourOhOneKCalculatorPage() {
         </>
       }
       related={[
+        { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
+        { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
+        { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
         { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
         { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
         { href: "/retirement-calculator", label: "US Retirement & 4% Rule Calculator" },
@@ -244,6 +247,18 @@ export default function FourOhOneKCalculatorPage() {
             , check real dollar purchasing power against US CPI history on our{" "}
             <a href="/inflation-calculator" className={linkClass}>
               US Inflation Calculator
+            </a>
+            , calculate Lean, Regular, and Fat early retirement ages on our{" "}
+            <a href="/fire-calculator" className={linkClass}>
+              US FIRE Calculator
+            </a>
+            , estimate 2026 federal investment taxes on the{" "}
+            <a href="/capital-gains-tax-calculator" className={linkClass}>
+              US Capital Gains Tax Calculator
+            </a>
+            , compare Snowball vs. Avalanche multi-debt payoff on our{" "}
+            <a href="/debt-snowball-calculator" className={linkClass}>
+              Debt Snowball Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

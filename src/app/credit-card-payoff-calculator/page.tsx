@@ -111,6 +111,9 @@ export default function CreditCardPayoffCalculatorPage() {
         </>
       }
       related={[
+        { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
+        { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
+        { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
         { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
@@ -236,6 +239,18 @@ export default function CreditCardPayoffCalculatorPage() {
             , convert annual salary to hourly pay across 7 pay periods on our{" "}
             <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
               Salary to Hourly Calculator
+            </Link>
+            , compare multi-debt Snowball vs. Avalanche payoff across cards and loans on our{" "}
+            <Link prefetch={false} href="/debt-snowball-calculator" className={linkClass}>
+              Debt Snowball Calculator
+            </Link>
+            , estimate 2026 federal stock or crypto taxes on the{" "}
+            <Link prefetch={false} href="/capital-gains-tax-calculator" className={linkClass}>
+              US Capital Gains Tax Calculator
+            </Link>
+            , map out Lean, Regular, and Fat early retirement goals on our{" "}
+            <Link prefetch={false} href="/fire-calculator" className={linkClass}>
+              US FIRE Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
