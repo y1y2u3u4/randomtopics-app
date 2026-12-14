@@ -109,6 +109,9 @@ export default function DownPaymentCalculatorPage() {
         </>
       }
       related={[
+        { href: "/home-affordability-calculator", label: "US Home Affordability (28/36 DTI) Calculator" },
+        { href: "/refinance-calculator", label: "US Mortgage Refinance Calculator" },
+        { href: "/rental-property-calculator", label: "US Rental Property Cash Flow Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
         { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
@@ -228,6 +231,18 @@ export default function DownPaymentCalculatorPage() {
             , model student loan payoff alongside saving for a house on the{" "}
             <a href="/student-loan-calculator" className={linkClass}>
               US Student Loan Calculator
+            </a>
+            , test 28/36 DTI home price tiers with your down payment cash on our{" "}
+            <a href="/home-affordability-calculator" className={linkClass}>
+              Home Affordability Calculator
+            </a>
+            , compare refinance break-even timelines on the{" "}
+            <a href="/refinance-calculator" className={linkClass}>
+              Mortgage Refinance Calculator
+            </a>
+            , underwrite investment cash flow, NOI, and Cap Rate on our{" "}
+            <a href="/rental-property-calculator" className={linkClass}>
+              Rental Property Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

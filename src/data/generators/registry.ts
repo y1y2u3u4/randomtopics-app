@@ -1385,6 +1385,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Hourly wage + 1.5× overtime to annual, monthly, biweekly, weekly & after-tax pay" },
   },
   {
+    href: "/home-affordability-calculator",
+    emoji: "🏡",
+    label: { en: "Home Affordability Calculator" },
+    detail: { en: "US 28/36 DTI Conservative, Comfortable & Stretch house budgets with monthly PITI" },
+  },
+  {
+    href: "/refinance-calculator",
+    emoji: "🔄",
+    label: { en: "Mortgage Refinance Calculator" },
+    detail: { en: "Monthly savings, break-even months & lifetime net interest saved vs closing costs" },
+  },
+  {
+    href: "/rental-property-calculator",
+    emoji: "🏘️",
+    label: { en: "Rental Property Calculator" },
+    detail: { en: "Monthly cash flow, annual NOI, Cap Rate % & Cash-on-Cash Return with 3 presets" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

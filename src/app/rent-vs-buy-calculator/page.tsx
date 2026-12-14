@@ -111,6 +111,9 @@ export default function RentVsBuyCalculatorPage() {
         </>
       }
       related={[
+        { href: "/home-affordability-calculator", label: "US Home Affordability (28/36 DTI) Calculator" },
+        { href: "/refinance-calculator", label: "US Mortgage Refinance Calculator" },
+        { href: "/rental-property-calculator", label: "US Rental Property Cash Flow Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
         { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
         { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
@@ -252,6 +255,18 @@ export default function RentVsBuyCalculatorPage() {
             , compare true lender APR after points and fees on the{" "}
             <a href="/apr-calculator" className={linkClass}>
               True APR Calculator
+            </a>
+            , check 28/36 DTI Conservative, Comfortable, and Stretch home budgets on our{" "}
+            <a href="/home-affordability-calculator" className={linkClass}>
+              Home Affordability Calculator
+            </a>
+            , estimate refinance monthly savings and break-even months on the{" "}
+            <a href="/refinance-calculator" className={linkClass}>
+              Mortgage Refinance Calculator
+            </a>
+            , model buy-and-hold rental cash flow, NOI, and Cap Rate on our{" "}
+            <a href="/rental-property-calculator" className={linkClass}>
+              Rental Property Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>
