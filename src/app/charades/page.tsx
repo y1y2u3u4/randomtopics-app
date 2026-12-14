@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -5,7 +6,6 @@ import CharadesGenerator from "@/components/CharadesGenerator";
 import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 import FaqSchema from "@/components/FaqSchema";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
@@ -29,10 +29,13 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-03 G-17, 145 chars): `Get ${CHARADES_WORDS.length} actable charades words in one tap. Filter by difficulty and category with a built-in hide-the-word round timer. Free, no signup.`
   // Old title (rollback, 2026-12-10 Wave-5, 53 chars): `Charades Generator — Free 1-Click Words (${CHARADES_WORDS.length} + Timer)`
   // Old desc  (rollback, 2026-12-10 Wave-5, 146 chars): `Play instantly with our free Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories with a built-in round timer. One click, no signup—try now!`
-  title: { absolute: `Charades Generator — Free Instant ${CHARADES_WORDS.length} Words & Timer` },
+  // Old title (rollback, 2026-12-14 Wave-8, 51 chars): `Charades Generator — Free Instant ${CHARADES_WORDS.length} Words & Timer`
+  // Old desc  (rollback, 2026-12-14 Wave-8, 146 chars): `Free instant Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (easy–hard), hide-word timer & team scores. Tap to play free, no signup.`
+  title: { absolute: `Free Charades Word Generator — ${CHARADES_WORDS.length} Instant Words & Timer` },
   description:
-    `Free instant Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (easy–hard), hide-word timer & team scores. Tap to play free, no signup.`,
+    `Free instant charades word generator (2026): ${CHARADES_WORDS.length} fresh actable words in ${CHARADES_CATEGORIES.length} categories, hide-word timer & team scores. Tap to play, no signup.`,
   keywords: [
+    "free charades word generator",
     "charades generator",
     "charades word generator",
     "charade generator",
@@ -56,7 +59,7 @@ const DIFFICULTY_ROWS = ([[1, "Easy", "Kids, first rounds"], [2, "Medium", "Mixe
 const FAQ_ITEMS = [
   {
     question: "Can you give me a word for charades?",
-    answer: `Sure: try ${PICK_WORDS.slice(0, 3).join(", ")}. Tap the generator above for a new random charades word each turn, with a timer and a button that hides the word from the guessers.`,
+    answer: `Sure: try ${PICK_WORDS.slice(0, 3).join(", ")}. Tap this free charades word generator above for an instant random charades word each turn, with a timer and a button that hides the word from the guessers — no signup.`,
   },
   {
     question: "How do you play charades?",
@@ -308,10 +311,10 @@ export default function CharadesPage() {
                 className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Free Charades <span className="gradient-text">Generator</span>
+                Free Charades Word <span className="gradient-text">Generator</span>
               </h1>
               <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-                Free charades generator: {CHARADES_WORDS.length} charades words and ideas across {CHARADES_CATEGORIES.length} categories. Tap for a random charades word, let the actor read it, then start the timer and hide the answer. Easy to hard, kids to adults. No signup.
+                Free instant charades word generator: {CHARADES_WORDS.length} fresh actable words and ideas across {CHARADES_CATEGORIES.length} categories. Tap for a random charades word, let the actor read it, then start the timer and hide the answer. Easy to hard, kids to adults. No signup.
               </p>
             </section>
 
@@ -341,15 +344,15 @@ export default function CharadesPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 shrink-0">
-                  <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
+                  <a href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
                     🎅 Christmas Charades →
-                  </Link>
-                  <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                  </a>
+                  <a href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                     🎄 Christmas QOTD
-                  </Link>
-                  <Link prefetch={false} href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                  </a>
+                  <a href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                     🎁 Secret Santa Generator
-                  </Link>
+                  </a>
                 </div>
               </div>
             </section>
@@ -399,7 +402,7 @@ export default function CharadesPage() {
 
         <FactSheet
           heading="Charades generator at a glance"
-          updated="2026-10-21"
+          updated="2026-12-14"
           rows={[
             ["Word list", `${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories, written and checked by our editors.`],
             ["Difficulty", `Easy ${CHARADES_WORDS.filter((w) => w.d === 1).length} \u00b7 Medium ${CHARADES_WORDS.filter((w) => w.d === 2).length} \u00b7 Hard ${CHARADES_WORDS.filter((w) => w.d === 3).length}`],
@@ -457,28 +460,28 @@ export default function CharadesPage() {
               </h3>
               <p>
                 Playing with young children? Try the{" "}
-                <Link prefetch={false} href="/charades/kids" className="text-[var(--neon-cyan)] hover:underline">charades generator for kids</Link>{" "}
+                <a href="/charades/kids" className="text-[var(--neon-cyan)] hover:underline">charades generator for kids</a>{" "}
                 with easy words by age. Charades also pairs perfectly with our other party tools — run{" "}
-                <Link prefetch={false} href="/truth-or-dare" className="text-[var(--neon-cyan)] hover:underline">Truth or Dare</Link>{" "}
+                <a href="/truth-or-dare" className="text-[var(--neon-cyan)] hover:underline">Truth or Dare</a>{" "}
                 between rounds, warm up with{" "}
-                <Link prefetch={false} href="/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">Would You Rather</Link>{" "}
+                <a href="/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">Would You Rather</a>{" "}
                 or{" "}
-                <Link prefetch={false} href="/never-have-i-ever" className="text-[var(--neon-cyan)] hover:underline">Never Have I Ever</Link>,
+                <a href="/never-have-i-ever" className="text-[var(--neon-cyan)] hover:underline">Never Have I Ever</a>,
                 spin the{" "}
-                <Link prefetch={false} href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">wheel</Link>{" "}
+                <a href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">wheel</a>{" "}
                 to pick who acts first, and cool down with{" "}
-                <Link prefetch={false} href="/this-or-that" className="text-[var(--neon-cyan)] hover:underline">This or That</Link>.
+                <a href="/this-or-that" className="text-[var(--neon-cyan)] hover:underline">This or That</a>.
                 Same teams, different game: the{" "}
-                <Link prefetch={false} href="/trivia-questions" className="text-[var(--neon-cyan)] hover:underline">trivia questions</Link>{" "}
+                <a href="/trivia-questions" className="text-[var(--neon-cyan)] hover:underline">trivia questions</a>{" "}
                 host mode keeps score for up to eight teams.
                 Hosting a bigger crowd? Grab openers from{" "}
-                <Link prefetch={false} href="/topics/questions-to-ask-at-a-party" className="text-[var(--neon-cyan)] hover:underline">questions to ask at a party</Link>.
+                <a href="/topics/questions-to-ask-at-a-party" className="text-[var(--neon-cyan)] hover:underline">questions to ask at a party</a>.
                 Between rounds, put someone in the{" "}
-                <Link prefetch={false} href="/hot-seat-questions" className="text-[var(--neon-cyan)] hover:underline">hot seat</Link>{" "}
+                <a href="/hot-seat-questions" className="text-[var(--neon-cyan)] hover:underline">hot seat</a>{" "}
                 or swap stories with{" "}
-                <Link prefetch={false} href="/topics/two-truths-and-a-lie-ideas" className="text-[var(--neon-cyan)] hover:underline">two truths and a lie ideas</Link>.
+                <a href="/topics/two-truths-and-a-lie-ideas" className="text-[var(--neon-cyan)] hover:underline">two truths and a lie ideas</a>.
                 Playing Pictionary instead? The{" "}
-                <Link prefetch={false} href="/random-word-generator" className="text-[var(--neon-cyan)] hover:underline">random word generator</Link>{" "}
+                <a href="/random-word-generator" className="text-[var(--neon-cyan)] hover:underline">random word generator</a>{" "}
                 has a drawable-words-only filter.
               </p>
 
@@ -532,7 +535,7 @@ export default function CharadesPage() {
             </ol>
             <h3 className="text-lg font-semibold text-[var(--text-primary)] pt-6 mb-2">Charades categories at a glance</h3>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-              {CHARADES_CATEGORIES.map((cat) => `${cat.label} (${CHARADES_WORDS.filter((word) => word.c === cat.id).length})`).join(" \u00b7 ")}. For drawing instead of acting, use the <Link prefetch={false} href="/pictionary-word-generator" className="text-[var(--neon-cyan)] hover:underline">Pictionary word generator</Link>; for the holidays, the <Link prefetch={false} href="/charades/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas charades list</Link>.
+              {CHARADES_CATEGORIES.map((cat) => `${cat.label} (${CHARADES_WORDS.filter((word) => word.c === cat.id).length})`).join(" \u00b7 ")}. For drawing instead of acting, use the <a href="/pictionary-word-generator" className="text-[var(--neon-cyan)] hover:underline">Pictionary word generator</a>; for the holidays, the <a href="/charades/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas charades list</a>.
             </p>
           </div>
         </section>

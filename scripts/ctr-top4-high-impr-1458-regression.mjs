@@ -52,33 +52,33 @@ const pages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Official-Style", "Rap Name", "(Free)"],
-    descHooks: ["real name", "Wu-Tang Clan", "1 second", "25,500", "no signup"],
+    startsWith: "Wu-Tang Clan Name Generator",
+    titleHooks: ["Instant", "Free", "2026"],
+    descHooks: ["Wutang name generator", "Wu-Tang Clan", "25,500", "no signup"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Name", "Generator"]}') &&
-      wuSrc.includes("classic Wu-Tang rap name in 1 second"),
+      wuSrc.includes('heading={["Wu-Tang Clan Name", "Generator"]}') &&
+      wuSrc.includes("Wutang name generator"),
   },
   {
     path: "/yo-mama-randomizer",
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
-    startsWith: "Yo Mama Joke Generator & Randomizer",
-    titleHooks: ["72", "576", "Free Jokes"],
-    descHooks: ["Instant", "joke generator & randomizer", "72", "576", "6 categories", "1-click copy", "no sign-up"],
+    startsWith: "Yo Mama Joke Randomizer",
+    titleHooks: ["Free", "Instant", "72", "576"],
+    descHooks: ["Free instant", "Yo Mama joke randomizer", "72", "576", "6 categories", "1-click copy", "no signup"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Joke Generator &amp; Randomizer</h1>") &&
+      ymSrc.includes(">Yo Mama Joke Randomizer &amp; Generator</h1>") &&
       ymSrc.includes("across 6 categories"),
   },
   {
     path: "/wheel-of-names",
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
-    startsWith: "Wheel of Names — Free Random Name Picker Spinner",
-    titleHooks: ["Free Random Name Picker", "Spinner Wheel"],
-    descHooks: ["Wheel of Names spinner", "custom lists", "200 names", "1 click", "no popups", "no signup"],
+    startsWith: "Free Wheel of Names Spinner",
+    titleHooks: ["Instant", "Random Picker", "2026"],
+    descHooks: ["Wheel of Names spinner", "200 names", "1-click", "no popups", "no signup"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of", "Names"]}') &&
+      wheelSrc.includes('heading={["Free Wheel of Names", "Spinner"]}') &&
       wheelSrc.includes("no popups"),
   },
   {

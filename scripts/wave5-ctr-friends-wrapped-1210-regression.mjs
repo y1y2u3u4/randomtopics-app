@@ -49,8 +49,8 @@ const ctrPages = [
     path: "/charades",
     title: charadesTitle,
     desc: charadesDesc,
-    startsWith: "Charades Generator",
-    h1Check: () => charadesSrc.includes('Free Charades <span className="gradient-text">Generator</span>'),
+    startsWith: "Free Charades Word Generator",
+    h1Check: () => charadesSrc.includes('Free Charades Word <span className="gradient-text">Generator</span>'),
   },
   {
     path: "/number-randomizer",

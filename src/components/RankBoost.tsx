@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 // Extra, original content sections for pages that rank 5-9 on Google but earn a
@@ -28,7 +27,7 @@ export function renderInline(text: string): ReactNode[] {
   for (const m of text.matchAll(LINK)) {
     const at = m.index ?? 0;
     if (at > last) out.push(text.slice(last, at));
-    out.push(<Link prefetch={false} key={key++} href={m[2]} className={linkClass}>{m[1]}</Link>);
+    out.push(<a key={key++} href={m[2]} className={linkClass}>{m[1]}</a>);
     last = at + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));

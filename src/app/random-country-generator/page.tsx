@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import RandomCountryGenerator from "@/components/generators/RandomCountryGenerator";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
@@ -16,16 +16,18 @@ const PATH = "/random-country-generator";
 // Old desc  (rollback, 2026-12-12, 145 chars): "Pick 1–20 random countries from all 195 UN nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup."
 // Old title (rollback, 2026-12-12, 57 chars): "Random Country Generator: Free 1-Click Picker (195 Flags)"
 // Old desc  (rollback, 2026-12-12, 146 chars): "Pick 1–20 random countries instantly from 195 nations with flags & capitals. Filter by continent or size, no repeats, 1-click copy. Free, no signup."
-const TITLE = "Random Country Generator: Instant Free 195 Countries/Flags";
+// Old title (rollback, 2026-12-14, 58 chars): "Random Country Generator: Instant Free 195 Countries/Flags"
+// Old desc  (rollback, 2026-12-14, 143 chars): "Free random country generator: pick 1–20 countries instantly from 195 nations with flags & capitals. Filter by continent, no repeats, no signup."
+const TITLE = "Random Country Generator With Flag & Map (Free Instant)";
 const DESCRIPTION =
-  "Free random country generator: pick 1–20 countries instantly from 195 nations with flags & capitals. Filter by continent, no repeats, no signup.";
+  "Free instant random country generator with flag, capital & map link for all 195 UN nations (2026). Pick 1–20 by continent, no repeats, no signup.";
 
-const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator — world flags" });
+const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator With Flag & Map — world flags" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["random country generator", "random country", "random country picker", "country picker", "pick a random country", "random country with flag", "random country generator by continent"],
+  keywords: ["random country generator", "random country generator with flag and map", "random country generator map", "random country", "random country picker", "country picker", "pick a random country", "random country with flag", "random country generator by continent"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -48,8 +50,8 @@ const FAQ = [
       "Rounded 2024 estimates in five groups: under 1 million, 1–10 million, 10–50 million, 50–100 million and over 100 million. Bands are meant for filtering, for example to find small countries you might not know, and are not exact counts.",
   },
   {
-    question: "Does it show the flag and the capital?",
-    answer: "Every result shows the flag emoji, the capital city and the continent. Where a country has more than one capital in practice, such as Bolivia, the note says so.",
+    question: "Does it show the flag, capital, and map?",
+    answer: "Yes. Every result shows the flag emoji, the capital city, the continent, and a one-tap View on Map button so you can see where the country sits on the world map. Where a country has more than one capital in practice, such as Bolivia, the note says so.",
   },
   {
     question: "Will the same country come up twice?",
@@ -76,11 +78,11 @@ export default function RandomCountryGeneratorPage() {
       path={PATH}
       name="Random Country Generator"
       heading={["Random Country", "Generator"]}
-      intro="Pick 1 to 20 random countries instantly from all 195 nations with flags, capitals & continents — filter by region or size, no repeats. Free, no signup."
+      intro="Free instant random country generator with flag, capital & 1-click map link — pick 1 to 20 from all 195 UN nations, filter by continent or size, no repeats. No signup."
       description={DESCRIPTION}
-      updated="2026-12-13"
+      updated="2026-12-14"
       faq={FAQ}
-      inShort="Click Generate to pick 1, 5, 10, or 20 random real countries instantly from all 195 UN nations, complete with flag, capital, and continent. Filter by continent or population band with no repeats, then copy the list or share a link — free and no signup."
+      inShort="Click Generate to pick 1, 5, 10, or 20 random real countries instantly from all 195 UN nations, complete with flag, capital, continent, and a 1-click View on Map link. Filter by continent or population band with no repeats, then copy the list or share a link — free and no signup."
       related={[
         { href: "/random-city-generator", label: "Random city generator" },
         { href: "/random-state-generator", label: "Random state generator" },
@@ -93,9 +95,10 @@ export default function RandomCountryGeneratorPage() {
       ]}
       content={
         <>
-          <SectionTitle>Random country picker by continent, flag &amp; capital</SectionTitle>
+          <SectionTitle>Random country picker with flag, capital &amp; map</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Flag</strong> — shown as an emoji, so it works on phones and projectors without loading images.</li>
+            <li><strong>Map link</strong> — tap View on Map on any country to open its location directly on the world map.</li>
             <li><strong>Capital</strong> — handy for quick quizzes (&lsquo;Can you name the capital before you press again?&rsquo;).</li>
             <li><strong>Continent</strong> — six groupings: Africa, Asia, Europe, North America, South America and Oceania.</li>
             <li><strong>Population band</strong> — from under one million to over one hundred million, to spot the giants and the micro-states.</li>
@@ -106,15 +109,15 @@ export default function RandomCountryGeneratorPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Geography class</strong> — a &lsquo;country of the day&rsquo; warm-up: find it on the map, name two neighbours, say one thing you know.</li>
             <li><strong>Travel inspiration</strong> — filter to a continent you have never visited and use the result as the start of a research rabbit hole.</li>
-            <li><strong>Cook the world</strong> — draw a country each week and cook a dish from it; the <Link prefetch={false} href="/random-food-generator" className={linkClass}>random food generator</Link> has ideas.</li>
+            <li><strong>Cook the world</strong> — draw a country each week and cook a dish from it; the <a href="/random-food-generator" className={linkClass}>random food generator</a> has ideas.</li>
             <li><strong>Quiz nights</strong> — ask for 10 countries, read out the flags and let teams guess the capitals.</li>
             <li><strong>Writing and worldbuilding</strong> — set a story in the country you draw, or pick two for a cultural contrast.</li>
           </ul>
           <SectionTitle>Real countries or invented ones?</SectionTitle>
           <p>
-            This page draws from the world as it is. For made-up nations, kingdoms and republics, use the <Link prefetch={false} href="/country-name-generator" className={linkClass}>country name generator</Link>.
-            To pick a town instead, try the <Link prefetch={false} href="/random-city-generator" className={linkClass}>random city generator</Link>, or stay within the United States with the
-            {" "}<Link prefetch={false} href="/random-state-generator" className={linkClass}>random state generator</Link>.
+            This page draws from the world as it is. For made-up nations, kingdoms and republics, use the <a href="/country-name-generator" className={linkClass}>country name generator</a>.
+            To pick a town instead, try the <a href="/random-city-generator" className={linkClass}>random city generator</a>, or stay within the United States with the
+            {" "}<a href="/random-state-generator" className={linkClass}>random state generator</a>.
           </p>
           <SectionTitle>{`All ${COUNTRIES.length} countries in the generator, by continent`}</SectionTitle>
           <p>Every country the generator can pick, with its capital. Handy as an answer key for quizzes or to see what is in the pool.</p>
