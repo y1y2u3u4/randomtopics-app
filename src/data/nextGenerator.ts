@@ -34,6 +34,8 @@ const RANDOM_QUOTE = card("/random-quote-generator", "Random Quote Generator", "
 const RANDOM_SENTENCE = card("/random-sentence-generator", "Random Sentences", "✍️");
 const RANDOM_STRING = card("/random-string-generator", "Random String Generator", "🔑");
 const USERNAME_GEN = card("/username-generator", "Username Generator", "🎮");
+const AESTHETIC_USERNAME = card("/aesthetic-username-generator", "Aesthetic Usernames", "✨");
+const FANTASY_WORLD = card("/fantasy-world-generator", "Fantasy World Generator", "🌍");
 const RANDOM_NUMBER = card("/random-number-generator", "Random Number Generator", "🔢");
 const RANDOM_NFL_TEAM = card("/random-nfl-team-generator", "Random NFL Team", "🏈");
 const MY_9_ALBUMS = card("/my-9-albums", "My 9 Albums", "💿");
@@ -180,4 +182,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],
   "/random-adjective-generator": [RANDOM_WORD, RANDOM_NOUN, RANDOM_SENTENCE],
+  "/superhero-name-generator": [SUPERPOWER, MARVEL, CHARACTER_NAME],
+  "/planet-name-generator": [FANTASY_WORLD, CITY_NAME, CHARACTER_NAME],
+  "/nickname-generator": [USERNAME_GEN, AESTHETIC_USERNAME, RANDOM_NAME],
 };

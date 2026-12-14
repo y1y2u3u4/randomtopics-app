@@ -87,6 +87,7 @@ export default function RandomSuperpowerGeneratorPage() {
         </>
       }
       related={[
+        { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/character-name-generator", label: "Character name generator" },

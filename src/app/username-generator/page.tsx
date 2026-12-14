@@ -92,6 +92,7 @@ export default function UsernameGeneratorPage() {
       hero={{ src: "/generators/hero/username-generator.webp", alt: "Gamer holding a phone covered in colorful avatar badges" }}
       inShort="Pick a style (gaming, cute, cool or Instagram), set the length, numbers and format, then tap Generate. Every username shows its length and which platforms' rules it fits, so you only try names that will be accepted."
       related={[
+        { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/adopt-me-font-generator", label: "Adopt Me font generator" },
         { href: "/character-name-generator", label: "Character name generator" },
