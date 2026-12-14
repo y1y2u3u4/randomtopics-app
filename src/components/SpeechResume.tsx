@@ -12,7 +12,13 @@ import type { SpeechResult } from "./SpeechFeedbackResult";
 import { speechPurpose } from "@/lib/speech/purpose";
 import SpeechReturnTrial from "./SpeechReturnTrial";
 
-export default function SpeechResume({ attemptId, next = false, topics = [] }: { attemptId: string; next?: boolean; topics?: Topic[] }) {
+type ResumeProps = { attemptId: string; next?: boolean; topics?: Topic[] };
+
+export default function SpeechResume(props: ResumeProps) {
+  return <ResumeAttempt key={props.attemptId} {...props} />;
+}
+
+function ResumeAttempt({ attemptId, next = false, topics = [] }: ResumeProps) {
   const [saved, setSaved] = useState<(SpeechResult & { topic: string }) | null>(null);
   const [chosen, setChosen] = useState<Topic | null>(null);
   const [error, setError] = useState("");
@@ -38,7 +44,6 @@ export default function SpeechResume({ attemptId, next = false, topics = [] }: {
         }
       } catch (e) { if (active && ticket === version) { setSaved(null); setError(e instanceof Error ? e.message : "Could not open this practice."); } }
     };
-    setSaved(null); setChosen(null); setError("");
     void load();
     speechClient().then(client => {
       if (!active) return;
@@ -62,7 +67,7 @@ export default function SpeechResume({ attemptId, next = false, topics = [] }: {
     {error && <div role="alert" className="mt-4 space-y-3">
       <p>{error}</p>
       <button type="button" className="min-h-11 rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold"
-        onClick={() => { setError(""); setReload(value => value + 1); }}>Try opening this practice again</button>
+        onClick={() => { setChosen(null); setError(""); setReload(value => value + 1); }}>Try opening this practice again</button>
       <p className="text-sm">If your session expired, open practice history to sign in with your linked email.</p>
     </div>}
     {!saved && !error && <p role="status" className="mt-4">Opening your saved feedback…</p>}

@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { PracticeRequestError } from "@/lib/speech/client";
 import { readLocal, subFetch, trackSub, trackSubUsage, writeLocal } from "@/lib/subs/client";
 import SubPaywall from "./SubPaywall";
@@ -84,7 +85,9 @@ export default function RosterWheel({ locale = "en" }: { locale?: "en" | "es" })
   const plan = useSubPlan("wheel", locale === "es"
     ? { thanks: "Wheel Pro activado. ¡Gracias!", pending: "Aún no pudimos confirmar el pago. Si pagaste, recarga la página en un minuto." }
     : { thanks: "Wheel Pro is on — thank you!", pending: "We could not confirm the payment yet. If you paid, reload this page in a minute." });
-  const [text, setText] = useState("");
+  const savedNames = useBrowserSnapshot(() => readLocal("rt_roster_names", ""));
+  const [editedNames, setText] = useState<string>();
+  const text = editedNames ?? savedNames ?? "";
   const [listName, setListName] = useState("");
   const [noRepeat, setNoRepeat] = useState(true);
   const [localDrawn, setLocalDrawn] = useState<string[]>([]);
@@ -99,8 +102,6 @@ export default function RosterWheel({ locale = "en" }: { locale?: "en" | "es" })
   const section = useRef<HTMLElement>(null);
   const opened = useRef(false);
 
-  useEffect(() => { setText(readLocal("rt_roster_names", "")); }, []);
-
   useEffect(() => {
     const el = section.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
@@ -111,10 +112,10 @@ export default function RosterWheel({ locale = "en" }: { locale?: "en" | "es" })
     return () => io.disconnect();
   }, [locale]);
 
-  const refresh = useCallback(async () => {
-    const res = await subFetch<{ lists: WheelList[] }>("wheel", { action: "list" }).catch(() => null);
-    if (res) setLists(res.lists);
-  }, []);
+  const refresh = useCallback(() =>
+    subFetch<{ lists: WheelList[] }>("wheel", { action: "list" })
+      .then(res => { if (res) setLists(res.lists); })
+      .catch(() => null), []);
   useEffect(() => { void refresh(); }, [refresh, plan.active]);
 
   // The Pro panel counts as the product's landing view; the click that opens it is the entry click.

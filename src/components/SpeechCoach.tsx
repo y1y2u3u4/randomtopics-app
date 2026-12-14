@@ -82,7 +82,8 @@ export default function SpeechCoach({
   const [typing, setTyping] = useState(false);
   const [typedText, setTypedText] = useState("");
   const typedInput = useRef<HTMLTextAreaElement>(null);
-  const beganAttempt = useRef(false);
+  const [beganAttempt, setBeganAttempt] = useState(false);
+  const beganAttemptGuard = useRef(false);
   const originalTranscript = useRef("");
   const resultPanel = useRef<HTMLDivElement>(null);
   const feedbackButton = useRef<HTMLButtonElement>(null);
@@ -95,15 +96,15 @@ export default function SpeechCoach({
   const warmup = isSpeechWarmup(topic);
   const warmupButton = useRef<HTMLButtonElement>(null);
   const warmupSeen = useRef(false);
-  const warmupOriginal = useRef<Topic | null>(null);
+  const [warmupOriginal, setWarmupOriginal] = useState<Topic | null>(null);
   const warmupOriginalTarget = useRef(60);
   useEffect(() => {
-    if (!visible || stage !== "ready" || previous || carriedGoal || beganAttempt.current || warmup || warmupSeen.current || !warmupButton.current) return;
+    if (!visible || stage !== "ready" || previous || carriedGoal || beganAttempt || warmup || warmupSeen.current || !warmupButton.current) return;
     return observeVisibleAction(warmupButton.current, () => {
       warmupSeen.current = true;
       trackSpeech("speech_warmup_offer_view", { content_source: contentSource, attempt: 1 });
     });
-  }, [visible, stage, previous, warmup, contentSource, carriedGoal]);
+  }, [visible, stage, previous, warmup, contentSource, carriedGoal, beganAttempt]);
   useEffect(() => {
     if (!visible || stage !== "ready") return;
     // The lazy coach can mount after the entry has already scrolled its loader.
@@ -183,8 +184,9 @@ export default function SpeechCoach({
     }
   };
   function beginAttempt() {
-    if (beganAttempt.current) return;
-    beganAttempt.current = true;
+    if (beganAttemptGuard.current) return;
+    beganAttemptGuard.current = true;
+    setBeganAttempt(true);
     emit(previous ? "speech_retry_attempt_start" : "speech_first_attempt_start");
     if (!previous) emit("speech_start_v2_begin");
     if (!previous) emit("speech_task_start_begin");
@@ -530,7 +532,7 @@ export default function SpeechCoach({
               const next = topics.find((t) => t.id === e.target.value);
               if (next) {
                 if (warmup) { setTarget(warmupOriginalTarget.current); emit("speech_warmup_return"); }
-                warmupOriginal.current = null;
+                setWarmupOriginal(null);
                 onTopicChange(next);
               }
             }}
@@ -639,7 +641,7 @@ export default function SpeechCoach({
             </div>
             <p className="text-xs leading-relaxed text-[var(--text-muted)]">Uses one of your free attempts. Your text goes through OpenRouter to a model provider for feedback; we save it privately. Next, try saying the improved version out loud and compare. <Link prefetch={false} href="/privacy" className="underline">Privacy details</Link></p>
           </div>}
-          {stage === "ready" && !previous && !carriedGoal && !beganAttempt.current && <details className="mt-3 text-sm">
+          {stage === "ready" && !previous && !carriedGoal && !beganAttempt && <details className="mt-3 text-sm">
             <summary className="min-h-11 cursor-pointer py-3">Personalize my practice goal · optional</summary>
             <SpeechPurposeChoice value={purpose} onChange={setSelectedPurpose} visible={visible} contentSource={contentSource} />
           </details>}
@@ -654,19 +656,19 @@ export default function SpeechCoach({
             Recording ends after two minutes or when you leave this tab.
           </p>
           {stage === "recording" && seconds >= target && <p role="status" className="mt-2 text-sm text-[var(--neon-cyan)]">You’ve reached your practice target. Finish your sentence, then stop.</p>}
-          {stage === "ready" && !previous && !carriedGoal && !beganAttempt.current && <div className="mt-3 border-t border-white/10 pt-3 text-sm">
-            {warmup ? warmupOriginal.current && <button type="button" className="min-h-11 py-2 underline" onClick={() => {
-              if (busy.current || beganAttempt.current || !warmupOriginal.current) return;
-              const original = warmupOriginal.current;
-              warmupOriginal.current = null;
+          {stage === "ready" && !previous && !carriedGoal && !beganAttempt && <div className="mt-3 border-t border-white/10 pt-3 text-sm">
+            {warmup ? warmupOriginal && <button type="button" className="min-h-11 py-2 underline" onClick={() => {
+              if (busy.current || beganAttempt || !warmupOriginal) return;
+              const original = warmupOriginal;
+              setWarmupOriginal(null);
               setTarget(warmupOriginalTarget.current);
               onTopicChange(original);
               emit("speech_warmup_return");
             }}>Return to my original topic</button> : <>
               <p className="text-[var(--text-muted)]">Hard to answer this topic on the spot?</p>
               <button ref={warmupButton} type="button" className="min-h-11 py-2 underline" onClick={() => {
-                if (busy.current || beganAttempt.current || warmupOriginal.current) return;
-                warmupOriginal.current = topic;
+                if (busy.current || beganAttempt || warmupOriginal) return;
+                setWarmupOriginal(topic);
                 warmupOriginalTarget.current = target;
                 onTopicChange(SPEECH_WARMUP_TOPIC);
                 setTarget(20);
@@ -696,7 +698,7 @@ export default function SpeechCoach({
           />
         </label>
       )}
-      {stage === "ready" && !previous && !carriedGoal && !beganAttempt.current && (
+      {stage === "ready" && !previous && !carriedGoal && !beganAttempt && (
         <SpeechStartReasons visible={visible} contentSource={contentSource} />
       )}
       {stage === "recorded" && (
@@ -794,7 +796,8 @@ export default function SpeechCoach({
           <SpeechFeedbackResult key={`${result.id}-${result.correctionsRemaining}`} result={result} repeated={Boolean(previous)} visible={visible} contentSource={contentSource} fromTimer={fromTimer && !warmup} fromWarmup={warmup}
             onRetry={() => {
               emit("speech_retry_start", { attempt: 2 });
-              beganAttempt.current = false;
+              beganAttemptGuard.current = false;
+              setBeganAttempt(false);
               setPrevious(result);
               setTarget(result.feedback.drill ? 20 : 60);
               reset();

@@ -71,12 +71,14 @@ for (const [locale, cadence] of [["en", "month"], ["es", "mes"]]) {
         return React.useState(state === "paywall" ? true : initial);
       },
     },
+    "@/components/useBrowserSnapshot": load("src/components/useBrowserSnapshot.ts"),
     "./SubPaywall": { __esModule: true, default: SubPaywall },
     "./useSubPlan": { useSubPlan: () => ({ active: false }) },
     "@/lib/speech/client": {},
     "@/lib/subs/client": {},
   }).default;
   const html = renderToStaticMarkup(React.createElement(RosterWheel, { locale }));
+  assert.equal(index, states.length, "Only RosterWheel state belongs in the paywall fixture");
   const buttons = parse(html).querySelectorAll('[data-sub-paywall="wheel"] button:not([disabled])');
   assert.ok(buttons.some(button => button.text.trim().endsWith(`/${cadence}`)), `${locale}: blocked Wheel Pro shows an enabled purchase button`);
 }

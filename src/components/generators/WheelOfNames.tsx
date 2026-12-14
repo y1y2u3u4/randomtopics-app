@@ -326,7 +326,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   };
 
   const segments = shownEntries.map((entry) => ({ label: entry.name, weight: weightOf(entry.name) }));
-  spinRef.current = spin;
+  useEffect(() => { spinRef.current = spin; });
   useEffect(() => {
     if (!pro) return;
     const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); spinRef.current(); } };

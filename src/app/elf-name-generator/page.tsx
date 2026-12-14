@@ -84,7 +84,7 @@ export default function ElfNameGeneratorPage() {
           <SectionTitle>Elf names with meanings you can read</SectionTitle>
           <p>
             Most <strong>elf name generators</strong> hand you a string of pretty syllables and leave you guessing. Here every first name is
-            assembled from word-parts, and the meaning is shown with the result, so a name like one meaning "song of the oak" tells you who
+            assembled from word-parts, and the meaning is shown with the result, so a name like one meaning &quot;song of the oak&quot; tells you who
             the character is before you write a word about them. Family houses carry a meaning as well, so the full name reads as a small
             piece of worldbuilding.
           </p>

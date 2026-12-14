@@ -1,7 +1,7 @@
 // Regression for the 2026-10-28 recommendation cards: scene-based picks, "next step" row,
 // same-language locale cards, next_* events. Run: node scripts/next-cards-regression.mjs
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { load } from "./lib/load-typescript.mjs";
 

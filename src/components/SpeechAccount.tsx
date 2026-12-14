@@ -51,6 +51,7 @@ export default function SpeechAccount() {
   const actionInFlight = useRef(false);
   const retryInitialization = useRef<(() => Promise<void>) | null>(null);
   const checkoutIntent = useRef(false);
+  const [practiceId, setPracticeId] = useState<string>();
   const practiceReference = useRef<string | undefined>(undefined);
   const historyReturn = useRef(false);
   const existingSessionOnly = useRef(false);
@@ -278,6 +279,7 @@ export default function SpeechAccount() {
       practiceReference.current = validPracticeReference(reference) ? reference : undefined;
       if (explicitHistory && practiceReference.current) rememberHistoryReturn(practiceReference.current, speechQaSession());
       if (checkoutIntent.current) rememberCheckoutIntent(speechQaSession(), undefined, practiceReference.current ?? null);
+      setPracticeId(practiceReference.current);
       setCheckoutMode(checkoutIntent.current);
       trackSpeech("speech_account_arrive", { content_source: "speech_account", outcome: checkoutIntent.current ? "plan" : "history" });
       const auth = (await speechClient()).auth;
@@ -396,7 +398,7 @@ export default function SpeechAccount() {
       throw error;
     }
   }
-  const context = checkoutMode ? attempts.find(item => item.id === practiceReference.current && item.status === "complete" && item.feedback) : undefined;
+  const context = checkoutMode ? attempts.find(item => item.id === practiceId && item.status === "complete" && item.feedback) : undefined;
   const emailPanel = (
         <section ref={emailStep} className={checkoutMode && loaded && billing ? "space-y-3 border-t border-white/15 pt-4" : "glass-card space-y-4 p-5"}>
           <h2 className="text-xl font-semibold">
@@ -480,7 +482,7 @@ export default function SpeechAccount() {
             </p>
           )}
           {context?.feedback && <SpeechCheckoutContext key={context.id} attempt={{ id: context.id, feedback: context.feedback, purpose: context.purpose }} />}
-          {checkoutMode && practiceReference.current && !context && <p className="text-sm">
+          {checkoutMode && practiceId && !context && <p className="text-sm">
             This saved goal is not available in this account. You can review the plan for this account; signing in does not transfer another account’s practice.
           </p>}
           {subscription.active ? <>

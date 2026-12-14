@@ -1,5 +1,6 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { PracticeRequestError, speechClient } from "@/lib/speech/client";
 import { readLocal, subFetch, trackSub, trackSubUsage, writeLocal } from "@/lib/subs/client";
 import { BACKFILL_DAYS, FREE_ENTRIES, MAX_BODY, daysBetween, promptForDay } from "@/lib/subs/journal";
@@ -34,10 +35,16 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", 
 
 export default function WritingJournal() {
   const plan = useSubPlan("journal");
-  const [today, setToday] = useState<string | null>(null);
-  const [editDay, setEditDay] = useState<string | null>(null);
-  const [text, setText] = useState("");
-  const [month, setMonth] = useState<string | null>(null);
+  const initial = useBrowserSnapshot(() => {
+    const today = browserDay();
+    return { today, draft: readLocal<string>(draftKey(today), "") };
+  });
+  const today = initial?.today;
+  const [selectedDay, setSelectedDay] = useState<string>();
+  const editDay = selectedDay ?? today;
+  const [editedText, setText] = useState<string>();
+  const [selectedMonth, setMonth] = useState<string>();
+  const month = selectedMonth ?? today?.slice(0, 7);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [totals, setTotals] = useState<Totals>({ entries: 0, streak: 0 });
   const [busy, setBusy] = useState(false);
@@ -47,37 +54,21 @@ export default function WritingJournal() {
   const [mailBusy, setMailBusy] = useState(false);
   const [mailMessage, setMailMessage] = useState<string | null>(null);
   const [known, setKnown] = useState<Record<string, Entry>>({});
-  const [ready, setReady] = useState(false);
-  const loadedDay = useRef<string | null>(null);
+  const text = editedText ?? ((!selectedDay && initial?.draft) || (editDay && known[editDay]?.body) || "");
+  const selectDay = (day: string) => {
+    setSelectedDay(day);
+    setText(readLocal<string>(draftKey(day), "") || known[day]?.body);
+  };
 
-  useEffect(() => {
-    const t = browserDay();
-    setToday(t);
-    setEditDay(t);
-    setMonth(t.slice(0, 7));
-  }, []);
-
-  const load = useCallback(async (m: string) => {
-    try {
-      const res = await subFetch<ListResult>("journal", { action: "list", month: m, timeZone: browserZone() });
+  const load = useCallback((m: string) =>
+    subFetch<ListResult>("journal", { action: "list", month: m, timeZone: browserZone() }).then(res => {
       if (!res) return;
       setEntries(res.entries);
       setTotals(res.totals);
       setKnown((k) => { const next = { ...k }; for (const e of res.entries) next[e.day] = e; return next; });
-    } catch { /* a failed read keeps what is on screen */ }
-    setReady(true);
-  }, []);
+    }).catch(() => { /* a failed read keeps what is on screen */ }), []);
 
   useEffect(() => { if (month) void load(month); }, [month, load, plan.active]);
-
-  // Fill the editor when the day being edited changes: saved entry, else the local draft.
-  useEffect(() => {
-    if (!editDay || loadedDay.current === editDay) return;
-    const saved = known[editDay];
-    const draft = readLocal<string>(draftKey(editDay), "");
-    setText(draft || saved?.body || "");
-    if (saved || draft || ready) loadedDay.current = editDay;
-  }, [editDay, known, ready]);
 
   const prompt = useMemo(() => (editDay ? promptForDay(editDay) : ""), [editDay]);
   const existing = editDay ? known[editDay] : undefined;
@@ -127,7 +118,7 @@ export default function WritingJournal() {
       const res = await subFetch<SaveResult>("journal", { action: "delete", day, timeZone: browserZone() });
       if (res) setTotals(res.totals);
       setKnown((k) => { const next = { ...k }; delete next[day]; return next; });
-      if (day === editDay) { loadedDay.current = null; setText(""); }
+      if (day === editDay) { setText(readLocal<string>(draftKey(day), "")); }
       if (month) await load(month);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not delete. Please try again.");
@@ -201,7 +192,7 @@ export default function WritingJournal() {
         />
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" className={primary} disabled={busy || !editable} onClick={save}>{busy ? "Saving…" : existing ? "Update entry" : "Save entry"}</button>
-          {editDay !== today && <button type="button" className={ghost} onClick={() => { loadedDay.current = null; setEditDay(today); }}>Back to today</button>}
+          {editDay !== today && <button type="button" className={ghost} onClick={() => { selectDay(today); }}>Back to today</button>}
           <span className="text-sm opacity-70">{text.length.toLocaleString("en-US")} / {MAX_BODY.toLocaleString("en-US")}</span>
         </div>
         {message && <p className="mt-2 text-sm" role="status">{message}</p>}
@@ -242,7 +233,7 @@ export default function WritingJournal() {
                 <p className="text-xs italic opacity-70">{e.prompt}</p>
                 <p className="mt-1 line-clamp-4 whitespace-pre-wrap text-sm">{e.body}</p>
                 <div className="mt-2 flex gap-2">
-                  <button type="button" className={ghost} onClick={() => { loadedDay.current = null; setEditDay(e.day); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                  <button type="button" className={ghost} onClick={() => { selectDay(e.day); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
                     {daysBetween(e.day, today) <= BACKFILL_DAYS ? "Edit" : "Read"}
                   </button>
                   <button type="button" className={ghost} onClick={() => remove(e.day)}>Delete</button>

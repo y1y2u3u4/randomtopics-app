@@ -102,7 +102,7 @@ export default function WarriorCatNameGeneratorPage() {
           <p>
             Seven themes cover the usual clan identities: pelt and colour, plants and forest, water and marsh, sky and night, fire and embers,
             stone and earth, and wild animals. Combine themes to blend a woodland clan with a river clan, or use only one to give a group of
-            cats a strong shared feel. Every prefix comes with a short note about what it suggests, so you can match a name to a cat's fur,
+            cats a strong shared feel. Every prefix comes with a short note about what it suggests, so you can match a name to a cat&apos;s fur,
             temperament or backstory.
           </p>
           <p>

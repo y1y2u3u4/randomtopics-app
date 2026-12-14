@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import {
   AESTHETIC_CATEGORIES,
   AESTHETIC_STYLES,
@@ -40,30 +41,22 @@ export default function RandomAestheticGenerator() {
   const [current, setCurrent] = useState<AestheticStyle>(initialStyle);
   const [usedIds, setUsedIds] = useState<string[]>([initialStyle.id]);
   const [history, setHistory] = useState<AestheticStyle[]>([initialStyle]);
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const storedFavorites = useBrowserSnapshot(() => {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]");
+      if (Array.isArray(parsed)) return parsed.filter((id): id is string => typeof id === "string" && Boolean(STYLE_MAP[id]));
+    } catch {
+      // Storage may be blocked.
+    }
+    return [];
+  });
+  const [editedFavorites, setFavoriteIds] = useState<string[]>();
+  const favoriteIds = useMemo(() => editedFavorites ?? storedFavorites ?? [], [editedFavorites, storedFavorites]);
   const [activeTab, setActiveTab] = useState<ActiveTab>("history");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        setFavoriteIds(
-          parsed.filter(
-            (id): id is string =>
-              typeof id === "string" && Boolean(STYLE_MAP[id]),
-          ),
-        );
-      }
-    } catch {
-      // Ignore storage errors in restricted browsers.
-    }
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -180,15 +173,13 @@ export default function RandomAestheticGenerator() {
   };
 
   const handleToggleFavorite = (id: string) => {
-    setFavoriteIds((prev) => {
-      const exists = prev.includes(id);
-      const next = exists ? prev.filter((x) => x !== id) : [id, ...prev];
-      persistFavorites(next);
-      showFeedback(
-        exists ? "Removed aesthetic from favorites." : "Saved aesthetic to favorites!",
-      );
-      return next;
-    });
+    const exists = favoriteIds.includes(id);
+    const next = exists ? favoriteIds.filter((x) => x !== id) : [id, ...favoriteIds];
+    persistFavorites(next);
+    showFeedback(
+      exists ? "Removed aesthetic from favorites." : "Saved aesthetic to favorites!",
+    );
+    setFavoriteIds(next);
   };
 
   const handleResetDeck = () => {

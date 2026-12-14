@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { readLocal, subFetch, trackSub, trackSubUsage, writeLocal } from "@/lib/subs/client";
 import { PracticeRequestError } from "@/lib/speech/client";
 import { useSubPlan } from "./useSubPlan";
@@ -99,7 +100,13 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
   const plan = useSubPlan("couples");
   const [data, setData] = useState<TodayData | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [invite, setInvite] = useState<string | null>(null);
+  const location = useBrowserSnapshot(() => {
+    const room = new URLSearchParams(window.location.search).get("room");
+    const invite = room && /^[A-Za-z0-9]{10,16}$/.test(room) && readLocal<string | null>(CODE_KEY, null) !== room ? room : null;
+    return { invite, page: window.location.origin + window.location.pathname };
+  });
+  const [joined, setJoined] = useState(false);
+  const invite = joined ? null : location?.invite;
   const [busy, setBusy] = useState<"create" | "join" | "answer" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [text, setText] = useState("");
@@ -107,40 +114,36 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [historyNext, setHistoryNext] = useState<string | null>(null);
   const [historyMore, setHistoryMore] = useState(false);
-  const [historyBusy, setHistoryBusy] = useState(false);
-  const [link, setLink] = useState("");
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [historyFor, setHistoryFor] = useState("");
   const code = data?.room?.code ?? null;
   const revealed = Boolean(data?.answers);
+  const historyKey = `${code}:${revealed}`;
+  const historyBusy = loadingMore || historyFor !== historyKey;
+  const link = location && code ? `${location.page}?room=${code}` : "";
   const firedReveal = useRef<string | null>(null);
 
-  const load = useCallback(async () => {
-    try {
-      const saved = readLocal<string | null>(CODE_KEY, null);
-      const next = await subFetch<TodayData>("couples", { action: "today", ...(saved ? { code: saved } : {}), timeZone: timeZone() });
-      if (next?.room) { writeLocal(CODE_KEY, next.room.code); setData(next); }
-      else { setData(null); if (saved) writeLocal(CODE_KEY, null); }
-    } catch (e) {
-      if (e instanceof PracticeRequestError && (e.status === 404 || e.status === 401)) { writeLocal(CODE_KEY, null); setData(null); }
-    } finally {
-      setLoaded(true);
-    }
+  const load = useCallback(() => {
+    const saved = readLocal<string | null>(CODE_KEY, null);
+    return subFetch<TodayData>("couples", { action: "today", ...(saved ? { code: saved } : {}), timeZone: timeZone() })
+      .then(next => {
+        if (next?.room) { writeLocal(CODE_KEY, next.room.code); setData(next); }
+        else { setData(null); if (saved) writeLocal(CODE_KEY, null); }
+      })
+      .catch(e => {
+        if (e instanceof PracticeRequestError && (e.status === 404 || e.status === 401)) { writeLocal(CODE_KEY, null); setData(null); }
+      })
+      .finally(() => setLoaded(true));
   }, []);
 
-  // First load: the ?room= invite is handled by the join card, everything else asks the server for our room.
   useEffect(() => {
-    const room = new URLSearchParams(window.location.search).get("room");
-    if (room && /^[A-Za-z0-9]{10,16}$/.test(room) && readLocal<string | null>(CODE_KEY, null) !== room) {
-      setInvite(room);
-      setLoaded(true);
-      return;
-    }
-    void load();
-  }, [load]);
+    if (location && !location.invite) void load();
+  }, [location, load]);
 
   // A plan bought in this browser (or the return from Checkout) changes what the room may do.
   const planState = plan.state;
   useEffect(() => {
-    if (planState === "active" && !invite) void load();
+    if (planState === "active" && invite === null) void load();
   }, [planState, invite, load]);
 
   // Poll every 20 seconds while the page is visible and we are waiting on the partner.
@@ -165,11 +168,6 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
     writeLocal(key, true);
     trackSubUsage("couples_reveal", "couples", { locale, streak: data.streak ?? 0 });
   }, [data, code, locale]);
-
-  // Invite link for the owner.
-  useEffect(() => {
-    if (code) setLink(`${window.location.origin}${window.location.pathname}?room=${code}`);
-  }, [code]);
 
   const create = async () => {
     setError(null);
@@ -200,7 +198,8 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
       if (next?.room) {
         writeLocal(CODE_KEY, next.room.code);
         setData(next);
-        setInvite(null);
+        setJoined(true);
+        setLoaded(true);
         const params = new URLSearchParams(window.location.search);
         params.delete("room");
         const rest = params.toString();
@@ -228,29 +227,25 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
     }
   };
 
-  const loadHistory = async (before?: string | null) => {
-    if (!code) return;
-    setHistoryBusy(true);
-    try {
-      const res = await subFetch<{ items: HistoryItem[]; hasMore: boolean; next: string | null }>("couples", { action: "history", code, ...(before ? { before } : {}) });
-      if (res) {
+  const loadHistory = useCallback((before?: string | null) =>
+    subFetch<{ items: HistoryItem[]; hasMore: boolean; next: string | null }>("couples", { action: "history", code, ...(before ? { before } : {}) })
+      .then(res => {
+        if (!res) return;
         setHistory((old) => (before ? [...old, ...res.items] : res.items));
         setHistoryMore(res.hasMore);
         setHistoryNext(res.next);
-      }
-    } catch {
-      /* history is a convenience; the today card keeps working */
-    } finally {
-      setHistoryBusy(false);
-    }
-  };
+      })
+      .catch(() => { /* History is optional. */ }), [code]);
 
   // History refreshes when today's reveal happens.
   useEffect(() => {
-    if (code) void loadHistory();
-    // loadHistory is stable enough for this: it only reads `code`
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [code, revealed]);
+    if (code) void loadHistory().finally(() => setHistoryFor(historyKey));
+  }, [code, historyKey, loadHistory]);
+
+  const loadMore = () => {
+    setLoadingMore(true);
+    void loadHistory(historyNext).finally(() => setLoadingMore(false));
+  };
 
   const copy = async () => {
     try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
@@ -264,7 +259,7 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
     <section className="max-w-2xl mx-auto px-4 sm:px-6 pb-10 space-y-4" aria-live="polite">{children}</section>
   );
 
-  if (!loaded) return wrap(<div className={`${box} h-40 animate-pulse`} aria-hidden="true" />);
+  if (!loaded && !invite) return wrap(<div className={`${box} h-40 animate-pulse`} aria-hidden="true" />);
 
   if (invite && !data) {
     return wrap(
@@ -359,7 +354,7 @@ export default function CouplesDaily({ locale = "en" }: { locale?: Locale }) {
             ))}
           </ul>
         )}
-        {historyMore && <button type="button" disabled={historyBusy} onClick={() => loadHistory(historyNext)} className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-bold hover:bg-white/10">{historyBusy ? t.loading : t.more}</button>}
+        {historyMore && <button type="button" disabled={historyBusy} onClick={loadMore} className="mt-3 rounded-xl border border-white/20 px-4 py-2 text-sm font-bold hover:bg-white/10">{historyBusy ? t.loading : t.more}</button>}
       </div>
       <p className="text-xs opacity-60">{t.remembered}</p>
     </>,

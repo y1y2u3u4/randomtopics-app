@@ -23,29 +23,35 @@ function fmt(ms: number) {
 }
 
 /** Client-only follow-up actions shown directly under a generated speech/debate topic. */
-export default function ResultNextActions({ kind, busy, onReroll, resetKey }: Props) {
+export default function ResultNextActions(props: Props) {
   const [timerOpen, setTimerOpen] = useState(false);
+  const [rubricOpen, setRubricOpen] = useState(false);
+  return <TopicActions key={props.resetKey} {...props} timerOpen={timerOpen} setTimerOpen={setTimerOpen}
+    rubricOpen={rubricOpen} setRubricOpen={setRubricOpen} />;
+}
+
+type PanelState = {
+  timerOpen: boolean;
+  rubricOpen: boolean;
+  setTimerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setRubricOpen: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+function TopicActions({ kind, busy, onReroll, timerOpen, setTimerOpen, rubricOpen, setRubricOpen }: Props & PanelState) {
   const [endAt, setEndAt] = useState<number | null>(null);
   const [left, setLeft] = useState(0);
   const [done, setDone] = useState(false);
-  const [rubricOpen, setRubricOpen] = useState(false);
   const [scores, setScores] = useState<Record<string, number>>({});
   const [copied, setCopied] = useState(false);
   const tick = useRef<number | null>(null);
 
   const stop = () => { if (tick.current) window.clearInterval(tick.current); tick.current = null; setEndAt(null); };
 
-  // A new topic resets the timer and the self-score.
-  useEffect(() => {
-    if (tick.current) window.clearInterval(tick.current);
-    tick.current = null;
-    setEndAt(null); setDone(false); setScores({}); setCopied(false);
-  }, [resetKey]);
   useEffect(() => () => { if (tick.current) window.clearInterval(tick.current); }, []);
 
-  const start = (minutes: number) => {
+  const start = (minutes: number, now: number) => {
     stop();
-    const end = Date.now() + minutes * 60000;
+    const end = now + minutes * 60000;
     setEndAt(end); setLeft(minutes * 60000); setDone(false);
     tick.current = window.setInterval(() => {
       const remaining = end - Date.now();
@@ -85,7 +91,7 @@ export default function ResultNextActions({ kind, busy, onReroll, resetKey }: Pr
         <div className="mt-4 text-center">
           <div className="flex justify-center gap-2" role="group" aria-label="Timer length">
             {MINUTES.map((m) => (
-              <button key={m} type="button" className={BTN} onClick={() => start(m)}>{m} min</button>
+              <button key={m} type="button" className={BTN} onClick={() => start(m, Date.now())}>{m} min</button>
             ))}
           </div>
           {endAt !== null && (

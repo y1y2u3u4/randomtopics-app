@@ -1,3 +1,4 @@
+import { utcDay } from "@/lib/utcDay";
 import { seoTitle } from "@/lib/seoTitle";
 import NextListLink from "@/components/NextListLink";
 import EthicsDiscussionCards from "@/components/EthicsDiscussionCards";
@@ -172,7 +173,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const boost = ARTICLE_BOOST[article.slug];
   const faqAll = [...article.faq, ...(boost ? boost.faq : [])];
   const dailyLabel = DAILY_PICK[article.slug];
-  const dailyItem = dailyLabel ? articleItems[Math.floor(Date.now() / 86_400_000) % articleItems.length] : null;
+  const dailyItem = dailyLabel ? articleItems[utcDay() % articleItems.length] : null;
   const isTwoTruths = article.slug === "two-truths-and-a-lie-ideas";
   const bank = getQuestionBank(article.slug);
   const bankInitial = bank && bank.kind === "wyr" ? bank.cats[0].entries[0] : undefined;

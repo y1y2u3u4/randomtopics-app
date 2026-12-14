@@ -1,30 +1,45 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useBrowserSnapshot } from "@/components/useBrowserSnapshot";
 import { pickerItems, pickerPool, pickItems, countryDisplay, type PickerKind, type PickerItem } from "@/data/randomPickers";
 import { track } from "@/lib/track";
 const groupLabels: Record<string, string> = {home:"Home", kitchen:"Kitchen", desk:"Desk & school", workshop:"Workshop", outdoors:"Outdoors", travel:"Travel", northeast:"Northeast", midwest:"Midwest", south:"South", west:"West", fantasy:"Fantasy", modern:"Modern", scifi:"Sci-fi"};
 export default function RandomPicker({kind}: {kind: PickerKind}) {
-  const items = pickerItems(kind), starter = items[0], key = `rt_picker_${kind}_v1`;
-  const [group, setGroup] = useState("all"), [count, setCount] = useState(1), [contiguous, setContiguous] = useState(false), [form, setForm] = useState("name");
-  const [seen, setSeen] = useState<string[]>([starter.id]), seenRef = useRef<string[]>([starter.id]);
-  const [results, setResults] = useState<PickerItem[]>([starter]);
-  const [ready, setReady] = useState(false), [notice, setNotice] = useState("");
-  const busy = useRef(false), groups = [...new Set(items.map(p => p.group))];
-  useEffect(() => {
+  return <PickerSession key={kind} kind={kind} />;
+}
+
+function PickerSession({ kind }: { kind: PickerKind }) {
+  const items = pickerItems(kind), key = `rt_picker_${kind}_v1`;
+  const saved = useBrowserSnapshot(() => {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(key) || "null");
-      if (saved && Array.isArray(saved.seen) && Array.isArray(saved.results)) {
-        const restored = items.filter(p => saved.seen.includes(p.id)).map(p => p.id);
-        seenRef.current = restored; setSeen(restored);
-        setResults([...new Set(saved.results.slice(0, 10))].flatMap((id: unknown) => items.filter(p => p.id === id)));
-        if ((saved.group === "all" || items.some(p => p.group === saved.group))) setGroup(saved.group);
-        if ([1,3,5,10].includes(saved.count)) setCount(saved.count);
-        if (typeof saved.contiguous === "boolean") setContiguous(saved.contiguous);
-        if (["name","kingdom","republic"].includes(saved.form)) setForm(saved.form);
+      const round = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (round && Array.isArray(round.seen) && Array.isArray(round.results)) {
+        return {
+          seen: items.filter(p => round.seen.includes(p.id)).map(p => p.id),
+          results: [...new Set(round.results.slice(0, 10))].flatMap((id: unknown) => items.filter(p => p.id === id)),
+          group: round.group === "all" || items.some(p => p.group === round.group) ? String(round.group) : "all",
+          count: [1,3,5,10].includes(round.count) ? Number(round.count) : 1,
+          contiguous: round.contiguous === true,
+          form: ["name","kingdom","republic"].includes(round.form) ? String(round.form) : "name",
+        };
       }
     } catch { /* Optional round restoration. */ }
-    setReady(true);
-  }, [items, key]);
+    return null;
+  });
+  return <PickerRound key={saved ? "restored" : "initial"} kind={kind} saved={saved} />;
+}
+
+type Round = { seen: string[]; results: PickerItem[]; group: string; count: number; contiguous: boolean; form: string };
+
+function PickerRound({ kind, saved }: { kind: PickerKind; saved?: Round | null }) {
+  const items = pickerItems(kind), starter = items[0], key = `rt_picker_${kind}_v1`;
+  const [group, setGroup] = useState(saved?.group ?? "all"), [count, setCount] = useState(saved?.count ?? 1);
+  const [contiguous, setContiguous] = useState(saved?.contiguous ?? false), [form, setForm] = useState(saved?.form ?? "name");
+  const [seen, setSeen] = useState<string[]>(saved?.seen ?? [starter.id]), seenRef = useRef(seen);
+  const [results, setResults] = useState<PickerItem[]>(saved?.results ?? [starter]);
+  const ready = saved !== undefined;
+  const [notice, setNotice] = useState("");
+  const busy = useRef(false), groups = [...new Set(items.map(p => p.group))];
   useEffect(() => { if (ready) try { sessionStorage.setItem(key, JSON.stringify({group,count,contiguous,form,seen,results:results.map(p=>p.id)})); } catch { /* No storage, no return restoration. */ } }, [ready,key,group,count,contiguous,form,seen,results]);
   const pool = pickerPool(kind, group, contiguous), remaining = pool.filter(p => !seen.includes(p.id)).length;
   const params = { action_surface: `${kind}_generator`, category: group, count, output_style: kind === "country" ? form : kind === "state" && contiguous ? "contiguous" : "all" };

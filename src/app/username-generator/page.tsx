@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import UsernameGenerator from "@/components/generators/UsernameGenerator";
-import { PLATFORM_RULES, USERNAME_NOUNS, usernameGenerator } from "@/lib/generators/username";
+import { PLATFORM_RULES, usernameGenerator } from "@/lib/generators/username";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
