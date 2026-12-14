@@ -1282,6 +1282,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Nickname Generator" },
     detail: { en: "Cute, funny, gaming, cool & BFF nicknames + custom name blender" },
   },
+  {
+    href: "/dnd-loot-generator",
+    emoji: "💎",
+    label: { en: "D&D Loot Generator" },
+    detail: { en: "5e CR 0–17+ treasure hoards, coins, gems, art & magic items" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

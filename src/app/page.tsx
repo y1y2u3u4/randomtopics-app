@@ -130,6 +130,8 @@ export default function Home() {
                 { emoji: "🦸", label: "Superhero Name Generator", detail: "Heroes, villains & anti-heroes + origins", href: "/superhero-name-generator" },
                 { emoji: "🪐", label: "Planet Name Generator", detail: "Sci-fi, fantasy, gas giant & alien worlds", href: "/planet-name-generator" },
                 { emoji: "💫", label: "Nickname Generator", detail: "Cute, funny, gaming, cool & custom names", href: "/nickname-generator" },
+                { emoji: "🔥", label: "Free Fire Name Generator", detail: "Pro, Clan, Girl, Boy & Sweaty Unicode borders", href: "/free-fire-name-generator" },
+                { emoji: "💎", label: "D&D Loot Generator", detail: "5e CR 0–17+ treasure hoards, coins & magic items", href: "/dnd-loot-generator" },
               ] },
               { heading: "Party games", tools: [
                 { emoji: "🕵️", label: "Imposter Word Game", detail: "Pass-and-play deduction, 3–12 players", href: "/imposter-game" },

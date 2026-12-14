@@ -49,6 +49,7 @@ const POPULAR_TOOLS = [
   { emoji: "📊", title: "Temas para Exponer", detail: "Área + nivel + enfoque", href: "/es/generador-de-temas-para-exponer" },
   { emoji: "🔎", title: "Temas Aleatorios para Investigar", detail: "Pregunta + alcance por nivel", href: "/es/generador-de-temas-para-investigar" },
   { emoji: "🧠", title: "Temas para Estudiar", detail: "Materia + dificultad", href: "/es/generador-de-temas-para-estudiar" },
+  { emoji: "🔥", title: "Nombres para Free Fire", detail: "Letras bonitas, símbolos y estilos Pro", href: "/es/nombres-de-free-fire" },
 ];
 
 const FAQ = [

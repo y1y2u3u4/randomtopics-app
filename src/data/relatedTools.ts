@@ -272,6 +272,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/superhero-name-generator", label: "Superhero Name Generator", emoji: "🦸", blurb: "Heroes, villains & anti-heroes by power & comic era with origins", groups: ["names", "creative"] },
   { href: "/planet-name-generator", label: "Planet Name Generator", emoji: "🪐", blurb: "150 sci-fi, fantasy, gas giant, habitable & alien worlds with tags", groups: ["names", "creative"] },
   { href: "/nickname-generator", label: "Nickname Generator", emoji: "💫", blurb: "Cute, funny, gaming, cool & BFF nicknames + custom name blender", groups: ["names", "party"] },
+  { href: "/dnd-loot-generator", label: "D&D Loot Generator", emoji: "💎", blurb: "5e CR 0–17+ individual & hoard treasure, coins, gems, art & magic items", groups: ["names", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

@@ -249,6 +249,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/superhero-name-generator",
   "/planet-name-generator",
   "/nickname-generator",
+  "/dnd-loot-generator",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",
