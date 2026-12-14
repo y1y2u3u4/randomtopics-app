@@ -117,6 +117,9 @@ export default function RetirementCalculatorPage() {
         </>
       }
       related={[
+        { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
+        { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
+        { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
         { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
         { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
         { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
@@ -290,6 +293,18 @@ export default function RetirementCalculatorPage() {
             , track total household assets and liabilities on our{" "}
             <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
               Personal Net Worth Calculator
+            </Link>
+            , map out Lean, Regular, and Fat early retirement ages on our{" "}
+            <Link prefetch={false} href="/fire-calculator" className={linkClass}>
+              US FIRE Calculator
+            </Link>
+            , estimate 2026 federal stock sale taxes on the{" "}
+            <Link prefetch={false} href="/capital-gains-tax-calculator" className={linkClass}>
+              US Capital Gains Tax Calculator
+            </Link>
+            , compare Snowball vs. Avalanche multi-debt payoff on our{" "}
+            <Link prefetch={false} href="/debt-snowball-calculator" className={linkClass}>
+              Debt Snowball Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

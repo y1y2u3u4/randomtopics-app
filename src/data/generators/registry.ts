@@ -1313,6 +1313,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "US assets vs liabilities, debt-to-asset ratio, allocation bars & CSV export" },
   },
   {
+    href: "/debt-snowball-calculator",
+    emoji: "❄️",
+    label: { en: "Debt Snowball Calculator" },
+    detail: { en: "Multi-debt Snowball vs Avalanche payoff months, total interest & rollover order" },
+  },
+  {
+    href: "/capital-gains-tax-calculator",
+    emoji: "🧾",
+    label: { en: "Capital Gains Tax Calculator" },
+    detail: { en: "2026 US federal short-term vs long-term tax brackets, NIIT & net profit" },
+  },
+  {
+    href: "/fire-calculator",
+    emoji: "🔥",
+    label: { en: "FIRE Calculator" },
+    detail: { en: "Lean, Regular & Fat FIRE numbers, early retirement age & 4% Rule curve" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

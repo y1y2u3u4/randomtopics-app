@@ -111,6 +111,9 @@ export default function NetWorthCalculatorPage() {
         </>
       }
       related={[
+        { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
+        { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
+        { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
         { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
         { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
         { href: "/retirement-calculator", label: "US Retirement & 4% Rule Calculator" },
@@ -226,6 +229,18 @@ export default function NetWorthCalculatorPage() {
             , measure long-run US CPI purchasing power on our{" "}
             <a href="/inflation-calculator" className={linkClass}>
               US Inflation Calculator
+            </a>
+            , compare Snowball vs. Avalanche payoff across multiple loans on our{" "}
+            <a href="/debt-snowball-calculator" className={linkClass}>
+              Debt Snowball Calculator
+            </a>
+            , estimate 2026 federal capital gains taxes on the{" "}
+            <a href="/capital-gains-tax-calculator" className={linkClass}>
+              US Capital Gains Tax Calculator
+            </a>
+            , project Lean, Regular, and Fat FIRE milestones on our{" "}
+            <a href="/fire-calculator" className={linkClass}>
+              US FIRE Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

@@ -114,6 +114,9 @@ export default function RothIraCalculatorPage() {
         </>
       }
       related={[
+        { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
+        { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
+        { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
         { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
         { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
         { href: "/retirement-calculator", label: "US Retirement & 4% Rule Calculator" },
@@ -244,6 +247,18 @@ export default function RothIraCalculatorPage() {
             , check real dollar purchasing power on our{" "}
             <a href="/inflation-calculator" className={linkClass}>
               US Inflation Calculator
+            </a>
+            , estimate 2026 short-term vs. long-term brokerage taxes on our{" "}
+            <a href="/capital-gains-tax-calculator" className={linkClass}>
+              US Capital Gains Tax Calculator
+            </a>
+            , find your Lean, Regular, and Fat early retirement target on the{" "}
+            <a href="/fire-calculator" className={linkClass}>
+              US FIRE Calculator
+            </a>
+            , wipe out high-APR balances with our{" "}
+            <a href="/debt-snowball-calculator" className={linkClass}>
+              Debt Snowball Calculator
             </a>
             , or browse all free browser tools on{" "}
             <a href="/" className={linkClass}>

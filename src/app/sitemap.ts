@@ -260,6 +260,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/401k-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/roth-ira-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/net-worth-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/debt-snowball-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/capital-gains-tax-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/fire-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/random-nhl-team-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/random-album-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/random-adjective-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
