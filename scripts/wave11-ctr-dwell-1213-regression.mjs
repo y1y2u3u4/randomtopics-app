@@ -57,9 +57,9 @@ const pages = [
   {
     path: "/random-country-generator",
     file: "src/app/random-country-generator/page.tsx",
-    startsWith: "Random Country Generator With Flag & Map",
-    titleHooks: ["Flag & Map", "Free", "Instant"],
-    descHooks: ["Free instant random country generator", "1–20", "195", "flag, capital & map", "no signup"],
+    startsWith: "Random Country Generator",
+    titleHooks: ["Flag, Map", "Continent Filter"],
+    descHooks: ["Free instant random country generator", "1–20", "195", "flag, capital, 1-click map & continent filter", "no signup"],
     relatedHrefs: ["/random-date-generator", "/wheel-of-names", "/question-of-the-day", "/scattergories-list-generator"],
     nextHrefs: ["/random-city-generator", "/random-date-generator", "/question-of-the-day"],
   },

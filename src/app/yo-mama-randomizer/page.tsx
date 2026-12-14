@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
+import FaqSchema from "@/components/FaqSchema";
 import YoMamaRandomizer from "@/components/YoMamaRandomizer";
 import { YO_MAMA_JOKES, YO_MAMA_THEMES, YO_MAMA_SETUPS, YO_MAMA_ENDINGS } from "@/data/yoMama";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
@@ -28,9 +29,12 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-14, 146 chars): `Free yo mama randomizer & joke generator: roll ${YO_MAMA_JOKES.length} instant clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, 1-click copy, no signup.`
 // Old title (rollback, 2026-12-14 #1458, 56 chars): `Yo Mama Joke Generator & Randomizer: ${YO_MAMA_JOKES.length} + ${combinations} Free Jokes`
 // Old desc  (rollback, 2026-12-14 #1458, 154 chars): `Instant Yo Mama joke generator & randomizer: ${YO_MAMA_JOKES.length} clean jokes & ${combinations} absurd remixes in 6 categories. No repeats, 1-click copy. Free, no sign-up.`
+// Old title (rollback, 2026-12-14 #1486, 55 chars): `Yo Mama Joke Randomizer — Free Instant Jokes (${YO_MAMA_JOKES.length} + ${combinations})`
+// Old desc  (rollback, 2026-12-14 #1486, 146 chars): `Free instant Yo Mama joke randomizer & generator (2026): ${YO_MAMA_JOKES.length} fresh clean jokes + ${combinations} absurd remixes in 6 categories. 1-click copy, no signup.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
-const title = `Yo Mama Joke Randomizer — Free Instant Jokes (${YO_MAMA_JOKES.length} + ${combinations})`;
-const description = `Free instant Yo Mama joke randomizer & generator (2026): ${YO_MAMA_JOKES.length} fresh clean jokes + ${combinations} absurd remixes in 6 categories. 1-click copy, no signup.`;
+const totalJokes = YO_MAMA_JOKES.length + combinations;
+const title = `Yo Mama Randomizer: ${totalJokes} Free Instant Clean & Funny Jokes`;
+const description = `Free instant Yo Mama joke randomizer & generator: ${YO_MAMA_JOKES.length} clean funny jokes + ${combinations} absurd remixes in 6 themes. 1-click copy, no repeats, no signup.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -48,15 +52,15 @@ const faq = [
 ] as const;
 
 export default function Page() {
-  return <><Navbar /><main className="flex-1 mv-content mv-content-yo-mama-randomizer">
+  return <><FaqSchema items={faq.map(([question, answer]) => ({ question, answer }))} /><Navbar /><main className="flex-1 mv-content mv-content-yo-mama-randomizer">
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Funny topics", href: "/funny" }, { label: "Yo Mama Randomizer" }]} />
     <div className={TOOL_DESKTOP_SHELL_CLASS}>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
           <header className="py-5 sm:py-7 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · Instant · Fresh 2026 · Free · No signup</p>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Joke Randomizer &amp; Generator</h1>
-            <p className="mt-3 text-base text-[var(--text-secondary)]">Spin this free Yo Mama joke randomizer for instant, fresh clean one-liners ({YO_MAMA_JOKES.length} original jokes) or {combinations} absurd remixes across 6 categories. No repeats and 1-click copy — free, no signup.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · {totalJokes} clean &amp; funny · Instant · Free · No signup</p>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer &amp; Joke Generator</h1>
+            <p className="mt-3 text-base text-[var(--text-secondary)]">Spin for {totalJokes} instant clean &amp; funny Yo Mama jokes ({YO_MAMA_JOKES.length} one-liners + {combinations} absurd remixes across 6 categories) — 1-click copy, no repeats, free &amp; no signup.</p>
             <a href="#joke-collection" className="mt-2 inline-flex min-h-11 items-center text-xs text-[var(--neon-cyan)] underline underline-offset-4">Browse all {YO_MAMA_JOKES.length} clean jokes and the remix parts ↓</a>
           </header>
           <YoMamaRandomizer />
@@ -94,7 +98,7 @@ export default function Page() {
             </section>
 
             <section className="glass-card p-5 sm:p-7"><h2 className="text-xl font-bold">Keep it playful</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">A good round needs people who want to join in. Keep the joke about the imaginary scene, skip personal insecurities, and let anyone pass. For a classroom, workplace or unfamiliar group, a <a href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] underline">funny question of the day</a> may be a better opener.</p>
-              <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-14">December 14, 2026</time>. <a href="/how-we-curate" className="underline">How we curate</a></p>
+              <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-15">December 15, 2026</time>. <a href="/how-we-curate" className="underline">How we curate</a></p>
             </section>
             <section><h2 className="text-xl font-bold">Questions about the randomizer</h2><div className="mt-4 space-y-4">{faq.map(([question, answer]) => <div key={question} className="glass-card p-5"><h3 className="font-semibold">{question}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{answer}</p></div>)}</div></section>
           </article>
@@ -102,7 +106,10 @@ export default function Page() {
             {[
               { href: "/funny", label: "Funny conversation topics" },
               { href: "/funny-question-of-the-day", label: "Funny question of the day" },
+              { href: "/roast-me-in-one-sentence", label: "One-sentence roast generator" },
               { href: "/would-you-rather", label: "Would you rather?" },
+              { href: "/this-or-that", label: "This or that questions" },
+              { href: "/wheel-of-names", label: "Wheel of names" },
             ].map((item) => (
               <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center underline">{item.label}</a>
             ))}

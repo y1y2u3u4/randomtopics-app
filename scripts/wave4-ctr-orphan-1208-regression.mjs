@@ -63,9 +63,9 @@ const ctrPages = [
   },
   {
     path: "/yo-mama-randomizer",
-    title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": jokes, combinations: combos }),
-    desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": jokes, combinations: combos }),
-    startsWith: "Yo Mama Joke Randomizer",
+    title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": jokes, combinations: combos, totalJokes: jokes + combos }),
+    desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": jokes, combinations: combos, totalJokes: jokes + combos }),
+    startsWith: "Yo Mama Randomizer",
   },
   {
     path: "/question-of-the-day",

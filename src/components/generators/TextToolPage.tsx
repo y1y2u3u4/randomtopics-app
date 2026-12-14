@@ -1,4 +1,4 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import UnicodeTextTool from "@/components/generators/UnicodeTextTool";
 import { TEXT_TOOL_PAGES } from "@/data/textToolPages";
@@ -90,7 +90,7 @@ export default function TextToolPage({ variant }: { variant: Exclude<Variant, "p
           </div>
           <p className="text-xs text-[var(--text-muted)]">
             Compared with the top results for “{p.name.toLowerCase()}” in October 2026. Need a name to style? Try the{" "}
-            <Link prefetch={false} href="/username-generator" className={linkClass}>username generator</Link>.
+            <a href="/username-generator" className={linkClass}>username generator</a>.
           </p>
         </>
       }

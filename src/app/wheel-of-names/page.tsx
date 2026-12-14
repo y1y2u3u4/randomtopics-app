@@ -13,9 +13,11 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-14, 145 chars): "Free instant Wheel of Names spinner: paste up to 200 names, click Spin for a fair random winner, remove winners & share a link. Free, no signup."
 // Old title (rollback, 2026-12-14 #1458, 54 chars): "Wheel of Names — Free Random Name Picker Spinner Wheel"
 // Old desc  (rollback, 2026-12-14 #1458, 141 chars): "Spin our free Wheel of Names spinner with custom lists (up to 200 names) in 1 click! Remove winners, save & share links—no popups, no signup."
-const TITLE = "Free Wheel of Names Spinner — Instant Random Picker (2026)";
+// Old title (rollback, 2026-12-14 #1486, 58 chars): "Free Wheel of Names Spinner — Instant Random Picker (2026)"
+// Old desc  (rollback, 2026-12-14 #1486, 143 chars): "Free instant Wheel of Names spinner (2026): paste up to 200 names, spin 1-click for a fair winner, remove winners & share. No popups, no signup."
+const TITLE = "Wheel of Names — Free Spinner & Instant Picker (No Signup)";
 const DESCRIPTION =
-  "Free instant Wheel of Names spinner (2026): paste up to 200 names, spin 1-click for a fair winner, remove winners & share. No popups, no signup.";
+  "Free Wheel of Names spinner & instant random picker: paste up to 200 names, spin in 1 click for a fair winner, remove winners & share. No signup.";
 
 const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Free Wheel of Names Spinner — a colorful spinning wheel with names" });
 
@@ -74,10 +76,10 @@ export default function WheelOfNamesPage() {
       locale="en"
       path={PATH}
       name="Wheel of Names"
-      heading={["Free Wheel of Names", "Spinner"]}
-      intro="Free instant Wheel of Names spinner: paste a custom list (up to 200 names), spin in 1 click for a fair random winner, remove winners & share a link. No popups, no signup."
+      heading={["Wheel of Names:", "Free Instant Spinner"]}
+      intro="Paste up to 200 names into this free Wheel of Names spinner & instant picker, spin in 1 click for a fair winner, remove winners & share — no signup."
       description={DESCRIPTION}
-      updated="2026-12-14"
+      updated="2026-12-15"
       faq={FAQ}
       afterTool={<WheelFamilyLinks path={PATH} />}
       inShort="Put one name per line in this free Wheel of Names spinner, press Spin, and the wheel lands on an instant fair winner. Turn on 'Remove the winner after each spin' to avoid repeats, shuffle or sort the list, and copy a link that reopens the same wheel. Free, no popups, no signup, and your names stay in your browser."
