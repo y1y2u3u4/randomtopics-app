@@ -1403,6 +1403,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Monthly cash flow, annual NOI, Cap Rate % & Cash-on-Cash Return with 3 presets" },
   },
   {
+    href: "/dividend-calculator",
+    emoji: "💸",
+    label: { en: "Dividend Calculator (DRIP)" },
+    detail: { en: "DRIP reinvestment, annual passive income, Yield on Cost & yearly compounding table" },
+  },
+  {
+    href: "/personal-loan-calculator",
+    emoji: "💳",
+    label: { en: "Personal Loan Calculator" },
+    detail: { en: "Monthly payment, net proceeds after origination fee, effective APR & CSV schedule" },
+  },
+  {
+    href: "/car-lease-calculator",
+    emoji: "🚘",
+    label: { en: "Car Lease Calculator" },
+    detail: { en: "Monthly lease payment (depreciation + money factor ↔ APR + tax) & total lease cost" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

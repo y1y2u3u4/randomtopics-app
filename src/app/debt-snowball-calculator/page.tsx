@@ -109,6 +109,9 @@ export default function DebtSnowballCalculatorPage() {
         </>
       }
       related={[
+        { href: "/personal-loan-calculator", label: "US Personal Loan Calculator" },
+        { href: "/car-lease-calculator", label: "US Car Lease Payment Calculator" },
+        { href: "/dividend-calculator", label: "DRIP Dividend Reinvestment Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Single Credit Card Payoff Calculator" },
         { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
         { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
@@ -230,6 +233,18 @@ export default function DebtSnowballCalculatorPage() {
             , model inflation-adjusted 4% Rule retirement income on our{" "}
             <a href="/retirement-calculator" className={linkClass}>
               US Retirement Calculator
+            </a>
+            , compare consolidating high-APR cards into a fixed monthly payment on our{" "}
+            <a href="/personal-loan-calculator" className={linkClass}>
+              US Personal Loan Calculator
+            </a>
+            , estimate monthly car lease depreciation and money factors on the{" "}
+            <a href="/car-lease-calculator" className={linkClass}>
+              US Car Lease Calculator
+            </a>
+            , turn freed-up cash flow into passive DRIP income on our{" "}
+            <a href="/dividend-calculator" className={linkClass}>
+              DRIP Dividend Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

@@ -275,6 +275,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/home-affordability-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/refinance-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/rental-property-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/dividend-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/personal-loan-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/car-lease-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/random-nhl-team-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/random-album-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/random-adjective-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });

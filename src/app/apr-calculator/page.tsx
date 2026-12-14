@@ -111,6 +111,9 @@ export default function AprCalculatorPage() {
         </>
       }
       related={[
+        { href: "/personal-loan-calculator", label: "US Personal Loan Calculator" },
+        { href: "/car-lease-calculator", label: "US Car Lease Payment Calculator" },
+        { href: "/dividend-calculator", label: "DRIP Dividend Reinvestment Calculator" },
         { href: "/mortgage-calculator", label: "US Mortgage (PITI) Calculator" },
         { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
         { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
@@ -224,6 +227,18 @@ export default function AprCalculatorPage() {
             , model extra-payment payoff savings on our{" "}
             <a href="/student-loan-calculator" className={linkClass}>
               US Student Loan Calculator
+            </a>
+            , calculate personal loan net proceeds, origination fees, and CSV amortization on the{" "}
+            <a href="/personal-loan-calculator" className={linkClass}>
+              US Personal Loan Calculator
+            </a>
+            , convert car lease Money Factors into equivalent APR% and monthly lease payments on our{" "}
+            <a href="/car-lease-calculator" className={linkClass}>
+              US Car Lease Calculator
+            </a>
+            , project DRIP dividend reinvestment income on the{" "}
+            <a href="/dividend-calculator" className={linkClass}>
+              DRIP Dividend Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>
