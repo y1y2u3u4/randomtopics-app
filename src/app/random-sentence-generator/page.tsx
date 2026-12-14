@@ -61,6 +61,7 @@ export default function RandomSentenceGeneratorPage() {
       faq={FAQ}
       inShort="Choose a sentence type (everyday, funny, story or question), draw 1, 5 or 10 random sentences and tap one to copy it. Each sentence is built from a grammatical template with random words, so there are over half a million possible results. Free, instant, no signup."
       related={[
+        { href: "/random-adjective-generator", label: "Random adjective generator" },
         { href: "/random-paragraph-generator", label: "Random paragraph generator" },
         { href: "/writing", label: "Writing prompt generator" },
         { href: "/random-word-generator", label: "Random word generator" },
@@ -86,7 +87,8 @@ export default function RandomSentenceGeneratorPage() {
           <SectionTitle>Turn one sentence into a lesson</SectionTitle>
           <p>
             Draw five sentences, pick the one you like least and rewrite it three ways: shorter, more vivid, from another point of view. For single words instead of whole sentences, try the{" "}
-            <Link prefetch={false} href="/random-word-generator" className={linkClass}>random word generator</Link> or the{" "}
+            <Link prefetch={false} href="/random-word-generator" className={linkClass}>random word generator</Link>,{" "}
+            <Link prefetch={false} href="/random-adjective-generator" className={linkClass}>random adjective generator</Link>, or the{" "}
             <Link prefetch={false} href="/random-noun-generator" className={linkClass}>random noun generator</Link>; for full multi-sentence passages, open our{" "}
             <Link prefetch={false} href="/random-paragraph-generator" className={linkClass}>random paragraph generator</Link>, or for longer prompts use the{" "}
             <Link prefetch={false} href="/writing" className={linkClass}>writing prompt generator</Link>.

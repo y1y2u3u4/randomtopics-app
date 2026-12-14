@@ -1233,6 +1233,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "US Paycheck Calculator" },
     detail: { en: "Take-home net pay estimator with 2025/2026 federal brackets, FICA, 401(k) & state tax" },
   },
+  {
+    href: "/random-nhl-team-generator",
+    emoji: "🏒",
+    label: { en: "Random NHL Team Generator" },
+    detail: { en: "All 32 NHL teams (incl. Utah & Kraken), conference/division filters & 1v1 spin" },
+  },
+  {
+    href: "/random-album-generator",
+    emoji: "💿",
+    label: { en: "Random Album Generator" },
+    detail: { en: "128 classic albums (1960s–2020s) across 8 genres with local Listened checklist" },
+  },
+  {
+    href: "/random-adjective-generator",
+    emoji: "✨",
+    label: { en: "Random Adjective Generator" },
+    detail: { en: "260 vivid English adjectives by mood, A–Z letter & syllables, click-to-copy" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

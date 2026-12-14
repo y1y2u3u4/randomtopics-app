@@ -61,6 +61,7 @@ export default function RandomNounGeneratorPage() {
       faq={FAQ}
       inShort="Pick filters (level, word length, category or starting letter) and draw 1 to 20 random nouns from a list of 789 common English nouns. Results do not repeat within a session, and you can copy them in one tap. It is free and needs no signup."
       related={[
+        { href: "/random-adjective-generator", label: "Random adjective generator" },
         { href: "/random-word-generator", label: "Random word generator" },
         { href: "/random-sentence-generator", label: "Random sentence generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
@@ -84,7 +85,8 @@ export default function RandomNounGeneratorPage() {
           </p>
           <SectionTitle>Nouns, words and sentences</SectionTitle>
           <p>
-            Need any part of speech? Use the <Link prefetch={false} href="/random-word-generator" className={linkClass}>random word generator</Link>. Want a whole line built from nouns, verbs and adjectives?
+            Need any part of speech? Use the <Link prefetch={false} href="/random-word-generator" className={linkClass}>random word generator</Link>, or pair nouns with vivid modifiers from our{" "}
+            <Link prefetch={false} href="/random-adjective-generator" className={linkClass}>random adjective generator</Link>. Want a whole line built from nouns, verbs and adjectives?
             The <Link prefetch={false} href="/random-sentence-generator" className={linkClass}>random sentence generator</Link> does that. For a single starting letter, the{" "}
             <Link prefetch={false} href="/random-letter-generator" className={linkClass}>random letter generator</Link> works well alongside this page.
           </p>
