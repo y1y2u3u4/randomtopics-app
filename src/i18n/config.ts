@@ -57,6 +57,7 @@ export const CUSTOM_SPANISH_ALTERNATES: Readonly<Record<string, string>> = {
   "/couples-daily-question": "/es/pregunta-diaria-pareja",
   "/random-team-generator": "/es/generador-de-equipos-aleatorios",
   "/random-animal-generator": "/es/generador-de-animales-aleatorios",
+  "/free-fire-name-generator": "/es/nombres-de-free-fire",
   "/last-name-generator": "/es/generador-de-apellidos",
   "/random-word-generator": "/es/generador-de-palabras-aleatorias",
   // 2026-10-21 batch (src/data/localePages/es.ts)

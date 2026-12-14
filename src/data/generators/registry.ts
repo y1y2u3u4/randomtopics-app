@@ -128,6 +128,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Prefixes, suffixes & ranks" },
   },
   {
+    href: "/free-fire-name-generator",
+    esHref: "/es/nombres-de-free-fire",
+    emoji: "🔥",
+    label: { en: "Free Fire Name Generator", es: "Generador de nombres para Free Fire" },
+    detail: { en: "Stylish fonts, symbols & a 12-character check", es: "Letras, símbolos y contador de caracteres" },
+  },
+  {
     href: "/covey-name-generator",
     emoji: "🎻",
     label: { en: "Covey Name Generator" },
