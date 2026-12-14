@@ -1259,6 +1259,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Bidirectional annual ↔ hourly converter across 7 pay periods, unpaid weeks & 1.5× OT" },
   },
   {
+    href: "/rent-vs-buy-calculator",
+    emoji: "🏡",
+    label: { en: "Rent vs Buy Calculator" },
+    detail: { en: "US home buying vs renting break-even year, total cost comparison & net worth diff" },
+  },
+  {
+    href: "/cd-calculator",
+    emoji: "🏛️",
+    label: { en: "CD Calculator" },
+    detail: { en: "Certificate of deposit APY maturity value, daily–annual compounding & 5-yr ladder" },
+  },
+  {
+    href: "/inflation-calculator",
+    emoji: "📉",
+    label: { en: "US Inflation Calculator" },
+    detail: { en: "Real BLS CPI-U purchasing power (1913–2026) + custom future inflation forecast" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

@@ -115,6 +115,9 @@ export default function InvestmentCalculatorPage() {
         </>
       }
       related={[
+        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
+        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
+        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/compound-interest-calculator", label: "Compound Interest Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
@@ -243,6 +246,18 @@ export default function InvestmentCalculatorPage() {
             , split your take-home income with the{" "}
             <Link prefetch={false} href="/budget-calculator" className={linkClass}>
               50/30/20 Budget Calculator
+            </Link>
+            , compare stock-market investing against homeownership on our{" "}
+            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
+              Rent vs. Buy Calculator
+            </Link>
+            , compare guaranteed fixed-rate deposits on the{" "}
+            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
+              CD Calculator
+            </Link>
+            , adjust historical or future returns for CPI purchasing power on our{" "}
+            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
+              US Inflation Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

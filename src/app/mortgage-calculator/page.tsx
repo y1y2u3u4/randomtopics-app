@@ -112,6 +112,9 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
+        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
+        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
         { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
@@ -275,6 +278,18 @@ export default function MortgageCalculatorPage() {
             , convert annual salary and hourly wages across 7 pay periods on the{" "}
             <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
               Salary to Hourly Calculator
+            </Link>
+            , compare buying vs. renting and investing the down payment on our{" "}
+            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
+              US Rent vs. Buy Calculator
+            </Link>
+            , lock in fixed APY yields on your down-payment cash with the{" "}
+            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
+              CD Calculator
+            </Link>
+            , measure long-term dollar purchasing power on our{" "}
+            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
+              US Inflation Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
