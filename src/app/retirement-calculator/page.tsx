@@ -117,6 +117,9 @@ export default function RetirementCalculatorPage() {
         </>
       }
       related={[
+        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
+        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
+        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
         { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
         { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
         { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
@@ -275,6 +278,18 @@ export default function RetirementCalculatorPage() {
             , compare homeownership vs. renting and investing on our{" "}
             <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
               Rent vs. Buy Calculator
+            </Link>
+            , calculate workplace employer match and IRS contribution caps on our{" "}
+            <Link prefetch={false} href="/401k-calculator" className={linkClass}>
+              US 401(k) Calculator
+            </Link>
+            , compare tax-free Roth compounding against a taxable brokerage on the{" "}
+            <Link prefetch={false} href="/roth-ira-calculator" className={linkClass}>
+              US Roth IRA Calculator
+            </Link>
+            , track total household assets and liabilities on our{" "}
+            <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
+              Personal Net Worth Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

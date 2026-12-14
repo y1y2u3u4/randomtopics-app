@@ -10,6 +10,7 @@ const read = (p) => readFileSync(resolve(root, p), "utf8");
 const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 
 const expected = [
+  "/401k-calculator",
   "/age-calculator",
   "/apr-calculator",
   "/auto-loan-calculator",
@@ -51,6 +52,7 @@ const expected = [
   "/loan-calculator",
   "/mortgage-calculator",
   "/my-9-manga",
+  "/net-worth-calculator",
   "/nickname-generator",
   "/pace-calculator",
   "/paycheck-calculator",
@@ -77,6 +79,7 @@ const expected = [
   "/random-word-generator",
   "/rent-vs-buy-calculator",
   "/retirement-calculator",
+  "/roth-ira-calculator",
   "/salary-calculator",
   "/salary-to-hourly-calculator",
   "/sales-tax-calculator",

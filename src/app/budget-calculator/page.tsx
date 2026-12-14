@@ -113,6 +113,9 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
+        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
+        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
+        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
         { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
@@ -255,6 +258,18 @@ export default function BudgetCalculatorPage() {
             , convert annual salary to hourly pay across 7 periods on the{" "}
             <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
               Salary to Hourly Calculator
+            </Link>
+            , model workplace 401(k) employer matching and IRS caps on our{" "}
+            <Link prefetch={false} href="/401k-calculator" className={linkClass}>
+              US 401(k) Calculator
+            </Link>
+            , compare tax-free Roth IRA growth vs. a taxable account on the{" "}
+            <Link prefetch={false} href="/roth-ira-calculator" className={linkClass}>
+              US Roth IRA Calculator
+            </Link>
+            , track assets, liabilities, and debt-to-asset ratio on our{" "}
+            <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
+              Personal Net Worth Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

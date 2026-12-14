@@ -115,6 +115,9 @@ export default function InvestmentCalculatorPage() {
         </>
       }
       related={[
+        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
+        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
+        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
         { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
         { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
@@ -258,6 +261,18 @@ export default function InvestmentCalculatorPage() {
             , adjust historical or future returns for CPI purchasing power on our{" "}
             <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
               US Inflation Calculator
+            </Link>
+            , model workplace employer matching and IRS caps on our{" "}
+            <Link prefetch={false} href="/401k-calculator" className={linkClass}>
+              US 401(k) Calculator
+            </Link>
+            , compare tax-free Roth IRA growth against a taxable account on the{" "}
+            <Link prefetch={false} href="/roth-ira-calculator" className={linkClass}>
+              US Roth IRA Calculator
+            </Link>
+            , total your full household assets and debts with our{" "}
+            <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
+              Personal Net Worth Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
