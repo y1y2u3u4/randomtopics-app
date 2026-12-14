@@ -15,6 +15,7 @@ import KeepPlaying from "@/components/KeepPlaying";
 import NextListLink from "@/components/NextListLink";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 
 const TITLE = "Would You Rather Generator: 60+ Clean Questions (Free)";
 const DESCRIPTION =
@@ -74,31 +75,34 @@ export default function WouldYouRatherPage() {
             { label: "Would You Rather" },
           ]}
         />
-        <KidsVersionSwitch general="/would-you-rather" kids="/would-you-rather/kids" active="general" />
-        <PartyIllustration game="would-you-rather" />
-        <PartyGenerator
-          questions={WOULD_YOU_RATHER}
-          title="Would You Rather Generator"
-          subtitle="60+ clean either/or dilemmas — one click per question, no repeats until you've seen the whole deck."
-          emoji="🤔"
-        />
-        <HostPassEntry generator="would-you-rather" />
-        <TryNext path="/would-you-rather" />
-        <PartyGameLinks currentPath="/would-you-rather" />
-        <p className="max-w-3xl mx-auto px-4 sm:px-6 pb-6 text-center text-sm text-[var(--text-muted)]">
-          Want a full list with a vote screen? Browse the <Link prefetch={false} href="/topics/would-you-rather-questions" className="text-[var(--neon-cyan)] hover:underline">398 would you rather questions by category</Link> or{" "}
-          <Link prefetch={false} href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">spin the wheel</Link> to pick who goes first.
-          For the holidays, play <Link prefetch={false} href="/would-you-rather/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving would you rather</Link> or{" "}
-          <Link prefetch={false} href="/would-you-rather/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas would you rather</Link>.
-        </p>
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1">
+            <KidsVersionSwitch general="/would-you-rather" kids="/would-you-rather/kids" active="general" />
+            <PartyIllustration game="would-you-rather" />
+            <PartyGenerator
+              questions={WOULD_YOU_RATHER}
+              title="Would You Rather Generator"
+              subtitle="60+ clean either/or dilemmas — one click per question, no repeats until you've seen the whole deck."
+              emoji="🤔"
+            />
+            <HostPassEntry generator="would-you-rather" />
+            <TryNext path="/would-you-rather" />
+            <PartyGameLinks currentPath="/would-you-rather" />
+            <p className="max-w-3xl mx-auto px-4 sm:px-6 pb-6 text-center text-sm text-[var(--text-muted)]">
+              Want a full list with a vote screen? Browse the <Link prefetch={false} href="/topics/would-you-rather-questions" className="text-[var(--neon-cyan)] hover:underline">398 would you rather questions by category</Link> or{" "}
+              <Link prefetch={false} href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">spin the wheel</Link> to pick who goes first.
+              For the holidays, play <Link prefetch={false} href="/would-you-rather/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving would you rather</Link> or{" "}
+              <Link prefetch={false} href="/would-you-rather/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas would you rather</Link>.
+            </p>
 
-        {/* SEO Content */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
-          <div className="glass-card p-8 sm:p-10">
-            <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
-              The Perfect Question Game for Any Group
-            </h2>
-            <div className="space-y-4 text-[var(--text-secondary)] text-sm leading-relaxed">
+            {/* SEO Content */}
+            <article aria-label="Would You Rather guide and FAQ" className="mv-article-body entry-content">
+            <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+              <div className="glass-card p-8 sm:p-10">
+                <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
+                  The Perfect Question Game for Any Group
+                </h2>
+                <div className="space-y-5 text-[var(--text-secondary)] text-[15px] leading-7">
               <p>
                 <strong>Would You Rather</strong> works because it forces a choice. Open questions let
                 people shrug; an either/or dilemma demands a position, and positions demand reasons.
@@ -170,8 +174,12 @@ export default function WouldYouRatherPage() {
           intro="The full curated deck, numbered for easy reference. Mix of everyday dilemmas and impossible hypotheticals, all clean and party-safe."
           questions={WOULD_YOU_RATHER}
         />
+            </article>
         <NextListLink path="/would-you-rather" />
         <KeepPlaying path="/would-you-rather" />
+          </div>
+          <ToolSidebar path="/would-you-rather" />
+        </div>
       </main>
       <Footer />
     </>

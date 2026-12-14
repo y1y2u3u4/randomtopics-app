@@ -17,6 +17,7 @@ import KeepPlaying from "@/components/KeepPlaying";
 import NextListLink from "@/components/NextListLink";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import { THIS_OR_THAT_CATEGORIES } from "@/data/thisOrThatCategories";
 
 export const metadata: Metadata = withSocial({
@@ -69,25 +70,28 @@ export default function ThisOrThatPage() {
       <Navbar />
       <main className="flex-1 mv-content mv-content-this-or-that">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "This or That" }]} />
-        <KidsVersionSwitch general="/this-or-that" kids="/this-or-that/kids" active="general" />
-        <PartyIllustration game="this-or-that" />
-        <PartyGenerator
-          questions={THIS_OR_THAT}
-          title="This or That Questions"
-          subtitle="38 classic either/or prompts — one click per question, no repeats until you've seen the whole deck."
-          emoji="⚖️"
-        />
-        <NextGenerator path="/this-or-that" />
-        <HostPassEntry generator="this-or-that" />
-        <TryNext path="/this-or-that" />
-        <PartyGameLinks currentPath="/this-or-that" />
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1">
+            <KidsVersionSwitch general="/this-or-that" kids="/this-or-that/kids" active="general" />
+            <PartyIllustration game="this-or-that" />
+            <PartyGenerator
+              questions={THIS_OR_THAT}
+              title="This or That Questions"
+              subtitle="38 classic either/or prompts — one click per question, no repeats until you've seen the whole deck."
+              emoji="⚖️"
+            />
+            <NextGenerator path="/this-or-that" />
+            <HostPassEntry generator="this-or-that" />
+            <TryNext path="/this-or-that" />
+            <PartyGameLinks currentPath="/this-or-that" />
 
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
-          <div className="glass-card p-8 sm:p-10">
-            <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
-              The Fastest Icebreaker There Is
-            </h2>
-            <div className="space-y-4 text-[var(--text-secondary)] text-sm leading-relaxed">
+            <article aria-label="This or That guide and FAQ" className="mv-article-body entry-content">
+            <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+              <div className="glass-card p-8 sm:p-10">
+                <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
+                  The Fastest Icebreaker There Is
+                </h2>
+                <div className="space-y-5 text-[var(--text-secondary)] text-[15px] leading-7">
               <p>
                 <strong>This or That</strong> works because it demands an instant choice. There&apos;s no wrong
                 answer and no long setup — just two options and a snap decision, which is exactly why it
@@ -176,9 +180,13 @@ export default function ThisOrThatPage() {
           intro="The complete deck of quick either/or prompts &mdash; scan it, steal from it, or copy the whole list for your next session."
           questions={THIS_OR_THAT}
         />
+            </article>
 
         <NextListLink path="/this-or-that" />
         <KeepPlaying path="/this-or-that" />
+          </div>
+          <ToolSidebar path="/this-or-that" />
+        </div>
       </main>
       <Footer />
     </>

@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 // Spanish counterpart of ClassroomToolLinks: only pages that exist in Spanish.
 export const CLASSROOM_TOOLS_ES = [
   { href: "/es/this-or-that/kids", emoji: "⚖️", label: "Esto o aquello para niños", detail: "Elige un lado del aula · primaria" },
@@ -17,13 +15,13 @@ export default function ClassroomToolLinksEs({ currentPath }: { currentPath?: st
       <ul className="grid gap-3 sm:grid-cols-2">
         {CLASSROOM_TOOLS_ES.filter((t) => t.href !== currentPath).map((t) => (
           <li key={t.href}>
-            <Link prefetch={false} href={t.href} className="glass-card flex items-start gap-3 p-4 h-full hover:border-[var(--neon-cyan)]/40 transition-colors">
+            <a href={t.href} className="glass-card flex items-start gap-3 p-4 h-full hover:border-[var(--neon-cyan)]/40 transition-colors">
               <span className="text-2xl" aria-hidden="true">{t.emoji}</span>
               <span>
                 <span className="block text-sm font-semibold text-[var(--text-primary)]">{t.label}</span>
                 <span className="block text-xs text-[var(--text-muted)] mt-0.5">{t.detail}</span>
               </span>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const PARTY_GAMES = [
   { href: "/truth-or-dare", emoji: "🎭", label: "Truth or Dare", detail: "Clean truths and dares" },
   { href: "/would-you-rather", emoji: "🤔", label: "Would You Rather", detail: "Impossible either/or choices" },
@@ -20,7 +18,7 @@ export default function PartyGameLinks({ currentPath }: { currentPath: string })
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {PARTY_GAMES.filter((game) => game.href !== currentPath).map((game) => (
-          <Link prefetch={false}
+          <a
             key={game.href}
             href={game.href}
             className="glass-card p-4 flex items-center gap-3 hover:border-[var(--neon-cyan)]/30 transition-all group"
@@ -32,7 +30,7 @@ export default function PartyGameLinks({ currentPath }: { currentPath: string })
               </span>
               <span className="block text-xs text-[var(--text-muted)] mt-0.5">{game.detail}</span>
             </span>
-          </Link>
+          </a>
         ))}
       </div>
     </section>

@@ -86,16 +86,16 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-4">{copy.siblingsHeading}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {siblings.filter((p) => p.href !== path).map((p) => (
-              <Link prefetch={false} key={p.href} href={p.href} className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-colors">
+              <a key={p.href} href={p.href} className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-colors">
                 <p className="text-sm font-bold text-[var(--text-primary)]">{p.label}</p>
                 <p className="text-xs text-[var(--text-muted)] mt-1">{p.detail}</p>
-              </Link>
+              </a>
             ))}
           </div>
         </section>
 
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-          <div className="glass-card p-6 sm:p-10 space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <article aria-label={`${title} guide and FAQ`} className="max-w-3xl mx-auto px-4 sm:px-6 pb-16 mv-article-body entry-content">
+          <div className="glass-card p-6 sm:p-10 space-y-5 text-[15px] leading-7 text-[var(--text-secondary)]">
             <h2 className="section-heading text-2xl text-[var(--text-primary)]">{copy.howToHeading}</h2>
             <ol className="list-decimal pl-5 space-y-2">
               {howTo.map((step) => (
@@ -116,8 +116,8 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
             ))}
             <h2 className="section-heading text-2xl text-[var(--text-primary)] pt-4">{copy.faqHeading}</h2>
             {faq.map((item) => (
-              <div key={item.question}>
-                <h3 className="text-base font-semibold text-[var(--text-primary)] pt-2">{item.question}</h3>
+              <div key={item.question} className="space-y-1.5 pt-2">
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">{item.question}</h3>
                 <p>{item.answer}</p>
               </div>
             ))}
@@ -125,7 +125,7 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
               {copy.englishNote} <Link prefetch={false} href={englishHref} className="text-[var(--neon-cyan)] hover:underline">{copy.englishLabel}</Link>.
             </p>
           </div>
-        </section>
+        </article>
       </main>
       <Footer />
     </>

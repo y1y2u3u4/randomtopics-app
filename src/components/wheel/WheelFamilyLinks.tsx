@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { WHEEL_FAMILY } from "@/data/wheelTemplates";
 
-/** Grid of every wheel tool and template. Static server HTML: crawlable links, no JS. */
+/** Grid of every wheel tool and template. Static server HTML: crawlable full-document links, no JS. */
 export default function WheelFamilyLinks({ path, heading = "Wheel templates and tools", compact = false }: { path?: string; heading?: string; compact?: boolean }) {
   const items = WHEEL_FAMILY.filter((w) => w.href !== path);
   return (
@@ -10,11 +9,11 @@ export default function WheelFamilyLinks({ path, heading = "Wheel templates and 
       <p className="text-sm text-[var(--text-secondary)] mb-4">Each template opens a ready-made wheel you can edit, spin and share.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {items.map((w) => (
-          <Link prefetch={false} key={w.href} href={w.href} className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group">
+          <a key={w.href} href={w.href} className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group">
             <span className="text-2xl" aria-hidden="true">{w.emoji}</span>
             <span className="block text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">{w.label}</span>
             <span className="block text-xs text-[var(--text-muted)] mt-1">{w.blurb}</span>
-          </Link>
+          </a>
         ))}
       </div>
     </section>

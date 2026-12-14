@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -8,6 +7,7 @@ import { pickerItems, type PickerKind } from "@/data/randomPickers";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
 // Rollback 2026-12-14 (Item #1476):
 // object old title (56): "Random Object Generator: Free Instant 72 Everyday Things"
@@ -25,15 +25,17 @@ export function pickerMetadata(kind: PickerKind): Metadata {
 }
 export default function RandomPickerPage({kind}: {kind: PickerKind}) {
   const c=PICKER_PAGES[kind],items=pickerItems(kind),groups=[...new Set(items.map(p=>p.group))];
-  return <><Navbar /><main className={`flex-1 ${getMainSemanticClassName(`/${c.slug}`)}`}><Breadcrumb items={[{label:"Home",href:"/"},{label:c.name}]} /><div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
+  return <><Navbar /><main className={`flex-1 ${getMainSemanticClassName(`/${c.slug}`)}`}><Breadcrumb items={[{label:"Home",href:"/"},{label:c.name}]} /><div className={TOOL_DESKTOP_SHELL_CLASS}><div className="min-w-0 flex-1"><div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
     <header className="py-5 sm:py-8 text-center"><h1 className="text-3xl sm:text-4xl font-extrabold" style={{fontFamily:"var(--font-display)"}}>{"h1" in c ? c.h1 : c.name}</h1><p className="text-base text-[var(--text-secondary)] mt-3">{c.intro}</p><p className="mt-2 text-xs text-[var(--text-secondary)]">{items.length} choices · Free · No account</p></header>
     <RandomPicker key={kind} kind={kind} />
     <TryNext path={`/${c.slug}`} />
-    <section className="glass-card p-5 sm:p-8 mt-8"><h2 className="text-xl font-bold">Make your next pick useful</h2><ol className="list-decimal pl-5 mt-3 space-y-2">{c.steps.map(s=><li key={s}>{s}</li>)}</ol><p className="text-sm text-[var(--text-secondary)] mt-3">The starting example counts in your round. Progress restores in the same tab when browser storage is available; a new tab has its own round.</p></section>
-    <section className="mt-8"><h2 className="text-xl font-bold">{kind === "country" ? "Browse the fictional name pool" : kind === "state" ? "The 50-state reference" : "Browse the object collection"}</h2><div className="mt-4 space-y-3">{groups.map(group=><details key={group} className="glass-card p-4"><summary className="capitalize font-semibold cursor-pointer min-h-11">{group === "scifi" ? "Sci-fi" : group} · {items.filter(p=>p.group===group).length} choices</summary><ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">{items.filter(p=>p.group===group).map(p=><li key={p.id}>{p.name}{kind === "state" && <> ({p.id}) · Capital: {p.capital}</>}</li>)}</ul></details>)}</div>
-      {kind === "state" && <p className="text-xs text-[var(--text-secondary)] mt-4">Regions follow the <a href="https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf" className="underline">US Census region map</a>; abbreviations follow <a href="https://pe.usps.com/text/pub28/28apb.htm" className="underline">USPS</a>. This pool excludes DC and territories.</p>}
-    </section>
-    <section className="glass-card p-5 sm:p-8 mt-8"><h2 className="text-xl font-bold">Questions about this picker</h2>{c.faq.map(([q,a])=><div key={q} className="mt-4"><h3 className="font-bold">{q}</h3><p className="mt-2 text-[var(--text-secondary)]">{a}</p></div>)}</section>
-    <section className="mt-8"><h2 className="font-bold">Choose another kind of inspiration</h2><div className="flex flex-wrap gap-4 mt-3">{Object.entries(PICKER_PAGES).filter(([k])=>k!==kind).map(([k,p])=><Link prefetch={false} key={k}href={`/${p.slug}`}className="underline text-[var(--neon-cyan)]">{p.name}</Link>)}<Link prefetch={false} href="/random-drawing-generator" className="underline text-[var(--neon-cyan)]">Random Drawing Generator</Link></div></section>
-  </div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:c.name,url:`${SITE_URL}/${c.slug}`,description:c.description,applicationCategory:kind==="state"?"EducationalApplication":"EntertainmentApplication",operatingSystem:"Any",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}})}} /><KeepPlaying path={`/${c.slug}`} /></main><Footer /></>;
+    <article aria-label={`${c.name} guide and FAQ`} className="mt-8 space-y-8 mv-article-body entry-content leading-7">
+      <section className="glass-card p-5 sm:p-8"><h2 className="text-xl font-bold">Make your next pick useful</h2><ol className="list-decimal pl-5 mt-3 space-y-2">{c.steps.map(s=><li key={s}>{s}</li>)}</ol><p className="text-sm text-[var(--text-secondary)] mt-4 leading-relaxed">The starting example counts in your round. Progress restores in the same tab when browser storage is available; a new tab has its own round.</p></section>
+      <section><h2 className="text-xl font-bold">{kind === "country" ? "Browse the fictional name pool" : kind === "state" ? "The 50-state reference" : "Browse the object collection"}</h2><div className="mt-4 space-y-3">{groups.map(group=><details key={group} className="glass-card p-4"><summary className="capitalize font-semibold cursor-pointer min-h-11">{group === "scifi" ? "Sci-fi" : group} · {items.filter(p=>p.group===group).length} choices</summary><ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">{items.filter(p=>p.group===group).map(p=><li key={p.id}>{p.name}{kind === "state" && <> ({p.id}) · Capital: {p.capital}</>}</li>)}</ul></details>)}</div>
+        {kind === "state" && <p className="text-xs text-[var(--text-secondary)] mt-4">Regions follow the <a href="https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf" className="underline">US Census region map</a>; abbreviations follow <a href="https://pe.usps.com/text/pub28/28apb.htm" className="underline">USPS</a>. This pool excludes DC and territories.</p>}
+      </section>
+      <section className="glass-card p-5 sm:p-8"><h2 className="text-xl font-bold">Questions about this picker</h2>{c.faq.map(([q,a])=><div key={q} className="mt-5"><h3 className="font-bold">{q}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{a}</p></div>)}</section>
+    </article>
+    <section className="mt-8"><h2 className="font-bold">Choose another kind of inspiration</h2><div className="flex flex-wrap gap-4 mt-3">{[...Object.entries(PICKER_PAGES).filter(([k])=>k!==kind).map(([,p])=>({href:`/${p.slug}`,name:p.name})),{href:"/random-drawing-generator",name:"Random Drawing Generator"}].map((item)=><a key={item.href} href={item.href} className="underline text-[var(--neon-cyan)]">{item.name}</a>)}</div></section>
+  </div><KeepPlaying path={`/${c.slug}`} /></div><ToolSidebar path={`/${c.slug}`} /></div><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"WebApplication",name:c.name,url:`${SITE_URL}/${c.slug}`,description:c.description,applicationCategory:kind==="state"?"EducationalApplication":"EntertainmentApplication",operatingSystem:"Any",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}})}} /></main><Footer /></>;
 }

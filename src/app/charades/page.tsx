@@ -12,6 +12,7 @@ import { hreflangAlternates } from "@/i18n/config";
 import { CHARADES_WORDS, CHARADES_CATEGORIES } from "@/data/charades";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import FactSheet from "@/components/FactSheet";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import FullListActions from "@/components/FullListActions";
@@ -299,57 +300,61 @@ export default function CharadesPage() {
           ]}
         />
 
-        {/* Hero */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
-          <h1
-            className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Free Charades <span className="gradient-text">Generator</span>
-          </h1>
-          <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-            Free charades generator: {CHARADES_WORDS.length} charades words and ideas across {CHARADES_CATEGORIES.length} categories. Tap for a random charades word, let the actor read it, then start the timer and hide the answer. Easy to hard, kids to adults. No signup.
-          </p>
-        </section>
-
-        <CharadesGenerator />
-        <HostPassEntry generator="charades" />
-
-        <div className="pt-6">
-          <AnswerFirst
-            path="/charades"
-            question="Give me a random word for charades"
-            answer={`Here are six random charades words: ${PICK_WORDS.join(", ")}. Tap the generator above for a new one each turn. It draws from ${CHARADES_WORDS.length} words in ${CHARADES_CATEGORIES.length} categories, each labeled easy, medium or hard, with a timer and a button that hides the word.`}
-            table={{ caption: "Charades words by difficulty", head: ["Level", "Words", "Examples", "Good for"], rows: DIFFICULTY_ROWS }}
-          />
-        </div>
-        <TryNext path="/charades" />
-
-        {/* December seasonal spotlight: route holiday traffic straight into the Christmas charades & QOTD pages */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-4">
-          <div className="glass-card p-5 border-[var(--neon-pink)]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">🎄 December holiday deck</p>
-              <p className="text-sm font-semibold text-[var(--text-primary)] mt-1">
-                Hosting a holiday party or class countdown?
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1">
+            {/* Hero */}
+            <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
+              <h1
+                className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Free Charades <span className="gradient-text">Generator</span>
+              </h1>
+              <p className="text-[var(--text-muted)] max-w-xl mx-auto">
+                Free charades generator: {CHARADES_WORDS.length} charades words and ideas across {CHARADES_CATEGORIES.length} categories. Tap for a random charades word, let the actor read it, then start the timer and hide the answer. Easy to hard, kids to adults. No signup.
               </p>
-              <p className="text-xs text-[var(--text-muted)] mt-1">
-                Play 272 dedicated holiday words, movies and carols, or kick off the night with today&apos;s Christmas QOTD.
-              </p>
+            </section>
+
+            <CharadesGenerator />
+            <HostPassEntry generator="charades" />
+
+            <div className="pt-6">
+              <AnswerFirst
+                path="/charades"
+                question="Give me a random word for charades"
+                answer={`Here are six random charades words: ${PICK_WORDS.join(", ")}. Tap the generator above for a new one each turn. It draws from ${CHARADES_WORDS.length} words in ${CHARADES_CATEGORIES.length} categories, each labeled easy, medium or hard, with a timer and a button that hides the word.`}
+                table={{ caption: "Charades words by difficulty", head: ["Level", "Words", "Examples", "Good for"], rows: DIFFICULTY_ROWS }}
+              />
             </div>
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
-                🎅 Christmas Charades →
-              </Link>
-              <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
-                🎄 Christmas QOTD
-              </Link>
-              <Link prefetch={false} href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
-                🎁 Secret Santa Generator
-              </Link>
-            </div>
-          </div>
-        </section>
+            <TryNext path="/charades" />
+
+            {/* December seasonal spotlight: route holiday traffic straight into the Christmas charades & QOTD pages */}
+            <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-4">
+              <div className="glass-card p-5 border-[var(--neon-pink)]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">🎄 December holiday deck</p>
+                  <p className="text-sm font-semibold text-[var(--text-primary)] mt-1">
+                    Hosting a holiday party or class countdown?
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)] mt-1">
+                    Play 272 dedicated holiday words, movies and carols, or kick off the night with today&apos;s Christmas QOTD.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
+                    🎅 Christmas Charades →
+                  </Link>
+                  <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                    🎄 Christmas QOTD
+                  </Link>
+                  <Link prefetch={false} href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+                    🎁 Secret Santa Generator
+                  </Link>
+                </div>
+              </div>
+            </section>
+
+            <article aria-label="Charades Generator guide, word bank and FAQ" className="mv-article-body entry-content">
 
 
         {/* Why this one */}
@@ -532,7 +537,11 @@ export default function CharadesPage() {
           </div>
         </section>
         <RankBoost sections={BOOST_SECTIONS} faq={BOOST_FAQ} />
+            </article>
         <KeepPlaying path="/charades" />
+          </div>
+          <ToolSidebar path="/charades" />
+        </div>
       </main>
       <Footer />
     </>

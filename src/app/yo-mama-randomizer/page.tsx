@@ -8,6 +8,7 @@ import { YO_MAMA_JOKES, YO_MAMA_THEMES, YO_MAMA_SETUPS, YO_MAMA_ENDINGS } from "
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 
 const path = "/yo-mama-randomizer";
 // Old title (rollback, 2026-10-26): "Yo Mama Randomizer: 72 Clean Yo Mama Jokes + Joke Remixer"
@@ -47,57 +48,68 @@ const faq = [
 export default function Page() {
   return <><Navbar /><main className="flex-1 mv-content mv-content-yo-mama-randomizer">
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Funny topics", href: "/funny" }, { label: "Yo Mama Randomizer" }]} />
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
-      <header className="py-5 sm:py-7 text-center">
-        <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · Instant · Free · No sign-up</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Joke Generator &amp; Randomizer</h1>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">Roll a clean, funny yo mama joke in one tap from {YO_MAMA_JOKES.length} original one-liners or {combinations} absurd remixes across 6 categories. No repeats and 1-click copy — free, no sign-up.</p>
-        <a href="#joke-collection" className="mt-2 inline-flex min-h-11 items-center text-xs text-[var(--neon-cyan)] underline underline-offset-4">Browse all {YO_MAMA_JOKES.length} clean jokes and the remix parts ↓</a>
-      </header>
-      <YoMamaRandomizer />
-      <TryNext path="/yo-mama-randomizer" />
+    <div className={TOOL_DESKTOP_SHELL_CLASS}>
+      <div className="min-w-0 flex-1">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
+          <header className="py-5 sm:py-7 text-center">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Original text jokes · Instant · Free · No sign-up</p>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Joke Generator &amp; Randomizer</h1>
+            <p className="mt-3 text-base text-[var(--text-secondary)]">Roll a clean, funny yo mama joke in one tap from {YO_MAMA_JOKES.length} original one-liners or {combinations} absurd remixes across 6 categories. No repeats and 1-click copy — free, no sign-up.</p>
+            <a href="#joke-collection" className="mt-2 inline-flex min-h-11 items-center text-xs text-[var(--neon-cyan)] underline underline-offset-4">Browse all {YO_MAMA_JOKES.length} clean jokes and the remix parts ↓</a>
+          </header>
+          <YoMamaRandomizer />
+          <TryNext path="/yo-mama-randomizer" />
 
-      <section className="glass-card mt-8 p-5 sm:p-7" aria-labelledby="how-it-works">
-        <h2 id="how-it-works" className="text-xl font-bold">A quick joke, or a little nonsense engineering</h2>
-        <div className="mt-4 grid gap-5 sm:grid-cols-2">
-          <div><h3 className="font-semibold text-[var(--neon-cyan)]">Clean jokes</h3><p className="mt-2 text-sm text-[var(--text-secondary)]">Choose from {YO_MAMA_JOKES.length} complete lines across six themes. Tap Another joke, pause before the punchline, and read it as playfully as you like.</p></div>
-          <div><h3 className="font-semibold text-[var(--neon-pink)]">Absurd remix</h3><p className="mt-2 text-sm text-[var(--text-secondary)]">Our {YO_MAMA_SETUPS.length} setups and {YO_MAMA_ENDINGS.length} endings make {combinations} possible text pairings with All themes. New setup keeps the ending; New ending keeps the setup. A single theme has 16 pairings.</p></div>
+          <article aria-label="Yo Mama Randomizer guide, jokes and FAQ" className="mt-8 space-y-10 mv-article-body entry-content leading-7">
+            <section className="glass-card p-5 sm:p-7" aria-labelledby="how-it-works">
+              <h2 id="how-it-works" className="text-xl font-bold">A quick joke, or a little nonsense engineering</h2>
+              <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                <div><h3 className="font-semibold text-[var(--neon-cyan)]">Clean jokes</h3><p className="mt-2 text-sm text-[var(--text-secondary)]">Choose from {YO_MAMA_JOKES.length} complete lines across six themes. Tap Another joke, pause before the punchline, and read it as playfully as you like.</p></div>
+                <div><h3 className="font-semibold text-[var(--neon-pink)]">Absurd remix</h3><p className="mt-2 text-sm text-[var(--text-secondary)]">Our {YO_MAMA_SETUPS.length} setups and {YO_MAMA_ENDINGS.length} endings make {combinations} possible text pairings with All themes. New setup keeps the ending; New ending keeps the setup. A single theme has 16 pairings.</p></div>
+              </div>
+              <p className="mt-4 text-sm text-[var(--text-secondary)]">For a friendly game, take turns keeping one half and changing the other. Vote on the strangest imaginary scene, not on a real person. Copy the final line when you find one you like.</p>
+            </section>
+
+            <section id="joke-collection" className="scroll-mt-24" aria-labelledby="collection-heading">
+              <h2 id="collection-heading" className="text-2xl font-bold">All {YO_MAMA_JOKES.length} clean yo mama jokes</h2>
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">Written for this collection in the familiar yo mama format. The punchlines play with gadgets, snack rituals and impossible situations. Every complete joke is below, so you can browse without running the generator.</p>
+              <div className="mt-5 space-y-4">{YO_MAMA_THEMES.map(theme => {
+                const jokes = YO_MAMA_JOKES.filter(joke => joke.theme === theme.id);
+                return <section key={theme.id} className="glass-card p-5 sm:p-6"><h3 className="text-lg font-bold"><span aria-hidden="true">{theme.emoji} </span>{theme.label} <span className="text-sm font-normal text-[var(--text-secondary)]">· {jokes.length} jokes</span></h3>
+                  <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">{jokes.map(joke => <li key={joke.id} data-yo-mama-joke={joke.id}>{joke.text}</li>)}</ol>
+                </section>;
+              })}</div>
+            </section>
+
+            <section aria-labelledby="remix-library">
+              <h2 id="remix-library" className="text-2xl font-bold">Inside the absurd remix pool</h2>
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">The recipe is “Yo mama [setup] — now [ending].” These are authored text fragments, not clips from a show. Cross-theme pairings are intentionally odd; choose a single theme for a more connected scene.</p>
+              <div className="mt-5 space-y-3">{YO_MAMA_THEMES.map(theme => <details key={theme.id} className="glass-card p-5">
+                <summary className="min-h-11 cursor-pointer font-semibold">{theme.label} · 4 setups + 4 endings</summary>
+                <div className="grid gap-4 sm:grid-cols-2"><div><h3 className="text-sm font-bold text-[var(--neon-cyan)]">Yo mama…</h3><ul className="mt-2 space-y-2 text-sm text-[var(--text-secondary)]">{YO_MAMA_SETUPS.filter(part => part.theme === theme.id).map(part => <li key={part.id} data-remix-setup={part.id}>{part.text}</li>)}</ul></div>
+                  <div><h3 className="text-sm font-bold text-[var(--neon-pink)]">…now…</h3><ul className="mt-2 space-y-2 text-sm text-[var(--text-secondary)]">{YO_MAMA_ENDINGS.filter(part => part.theme === theme.id).map(part => <li key={part.id} data-remix-ending={part.id}>{part.text}</li>)}</ul></div></div>
+              </details>)}</div>
+            </section>
+
+            <section className="glass-card p-5 sm:p-7"><h2 className="text-xl font-bold">Keep it playful</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">A good round needs people who want to join in. Keep the joke about the imaginary scene, skip personal insecurities, and let anyone pass. For a classroom, workplace or unfamiliar group, a <Link prefetch={false} href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] underline">funny question of the day</Link> may be a better opener.</p>
+              <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-14">December 14, 2026</time>. <Link prefetch={false} href="/how-we-curate" className="underline">How we curate</Link></p>
+            </section>
+            <section><h2 className="text-xl font-bold">Questions about the randomizer</h2><div className="mt-4 space-y-4">{faq.map(([question, answer]) => <div key={question} className="glass-card p-5"><h3 className="font-semibold">{question}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{answer}</p></div>)}</div></section>
+          </article>
+          <section className="mt-8"><h2 className="font-bold">Keep the conversation going</h2><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--neon-cyan)]">
+            {[
+              { href: "/funny", label: "Funny conversation topics" },
+              { href: "/funny-question-of-the-day", label: "Funny question of the day" },
+              { href: "/would-you-rather", label: "Would you rather?" },
+            ].map((item) => (
+              <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center underline">{item.label}</a>
+            ))}
+          </div></section>
         </div>
-        <p className="mt-4 text-sm text-[var(--text-secondary)]">For a friendly game, take turns keeping one half and changing the other. Vote on the strangest imaginary scene, not on a real person. Copy the final line when you find one you like.</p>
-      </section>
-
-      <section id="joke-collection" className="mt-10 scroll-mt-24" aria-labelledby="collection-heading">
-        <h2 id="collection-heading" className="text-2xl font-bold">All {YO_MAMA_JOKES.length} clean yo mama jokes</h2>
-        <p className="mt-3 text-sm text-[var(--text-secondary)]">Written for this collection in the familiar yo mama format. The punchlines play with gadgets, snack rituals and impossible situations. Every complete joke is below, so you can browse without running the generator.</p>
-        <div className="mt-5 space-y-4">{YO_MAMA_THEMES.map(theme => {
-          const jokes = YO_MAMA_JOKES.filter(joke => joke.theme === theme.id);
-          return <section key={theme.id} className="glass-card p-5 sm:p-6"><h3 className="text-lg font-bold"><span aria-hidden="true">{theme.emoji} </span>{theme.label} <span className="text-sm font-normal text-[var(--text-secondary)]">· {jokes.length} jokes</span></h3>
-            <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">{jokes.map(joke => <li key={joke.id} data-yo-mama-joke={joke.id}>{joke.text}</li>)}</ol>
-          </section>;
-        })}</div>
-      </section>
-
-      <section className="mt-10" aria-labelledby="remix-library">
-        <h2 id="remix-library" className="text-2xl font-bold">Inside the absurd remix pool</h2>
-        <p className="mt-3 text-sm text-[var(--text-secondary)]">The recipe is “Yo mama [setup] — now [ending].” These are authored text fragments, not clips from a show. Cross-theme pairings are intentionally odd; choose a single theme for a more connected scene.</p>
-        <div className="mt-5 space-y-3">{YO_MAMA_THEMES.map(theme => <details key={theme.id} className="glass-card p-5">
-          <summary className="min-h-11 cursor-pointer font-semibold">{theme.label} · 4 setups + 4 endings</summary>
-          <div className="grid gap-4 sm:grid-cols-2"><div><h3 className="text-sm font-bold text-[var(--neon-cyan)]">Yo mama…</h3><ul className="mt-2 space-y-2 text-sm text-[var(--text-secondary)]">{YO_MAMA_SETUPS.filter(part => part.theme === theme.id).map(part => <li key={part.id} data-remix-setup={part.id}>{part.text}</li>)}</ul></div>
-            <div><h3 className="text-sm font-bold text-[var(--neon-pink)]">…now…</h3><ul className="mt-2 space-y-2 text-sm text-[var(--text-secondary)]">{YO_MAMA_ENDINGS.filter(part => part.theme === theme.id).map(part => <li key={part.id} data-remix-ending={part.id}>{part.text}</li>)}</ul></div></div>
-        </details>)}</div>
-      </section>
-
-      <section className="glass-card mt-8 p-5 sm:p-7"><h2 className="text-xl font-bold">Keep it playful</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">A good round needs people who want to join in. Keep the joke about the imaginary scene, skip personal insecurities, and let anyone pass. For a classroom, workplace or unfamiliar group, a <Link prefetch={false} href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] underline">funny question of the day</Link> may be a better opener.</p>
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-14">December 14, 2026</time>. <Link prefetch={false} href="/how-we-curate" className="underline">How we curate</Link></p>
-      </section>
-      <section className="mt-8"><h2 className="text-xl font-bold">Questions about the randomizer</h2><div className="mt-4 space-y-4">{faq.map(([question, answer]) => <div key={question} className="glass-card p-5"><h3 className="font-semibold">{question}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{answer}</p></div>)}</div></section>
-      <section className="mt-8"><h2 className="font-bold">Keep the conversation going</h2><div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--neon-cyan)]">
-        <Link prefetch={false} href="/funny" className="inline-flex min-h-11 items-center underline">Funny conversation topics</Link>
-        <Link prefetch={false} href="/funny-question-of-the-day" className="inline-flex min-h-11 items-center underline">Funny question of the day</Link>
-        <Link prefetch={false} href="/would-you-rather" className="inline-flex min-h-11 items-center underline">Would you rather?</Link>
-      </div></section>
+        <KeepPlaying path="/yo-mama-randomizer" />
+      </div>
+      <ToolSidebar path="/yo-mama-randomizer" />
     </div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Yo Mama Randomizer", url: SITE_URL + path, description, applicationCategory: "EntertainmentApplication", operatingSystem: "Any", inLanguage: "en", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
-    <KeepPlaying path="/yo-mama-randomizer" />
       </main><Footer /></>;
 }

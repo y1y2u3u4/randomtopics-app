@@ -24,7 +24,10 @@ for (const href of hrefs) {
 const answer = read("src/components/AnswerFirst.tsx");
 assert.match(answer, /POPULAR_GENERATORS\.filter\(\(g\) => g\.href !== path\)/, "AnswerFirst must link the other popular generators");
 assert.match(answer, /FREE_RULE/, "AnswerFirst must show the free rule");
-assert.match(answer, /<Link prefetch=\{false\}/, "AnswerFirst links must not prefetch");
+// Native <a href> (Item #1482): triggers full-document navigation for Mediavine ad auction
+// and avoids Next.js viewport prefetching.
+assert.match(answer, /<a href=\{g\.href\}/, "AnswerFirst links must render native <a href> for full-page navigation");
+assert.ok(!answer.includes("next/link"), "AnswerFirst must not use client-side next/link");
 
 const home = read("src/app/page.tsx");
 assert.match(home, /POPULAR_GENERATORS\.map/, "homepage must render the popular generators entry");
