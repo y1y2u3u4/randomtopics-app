@@ -36,6 +36,10 @@ const RANDOM_STRING = card("/random-string-generator", "Random String Generator"
 const USERNAME_GEN = card("/username-generator", "Username Generator", "🎮");
 const RANDOM_NUMBER = card("/random-number-generator", "Random Number Generator", "🔢");
 const RANDOM_NFL_TEAM = card("/random-nfl-team-generator", "Random NFL Team", "🏈");
+const MY_9_ALBUMS = card("/my-9-albums", "My 9 Albums", "💿");
+const MIXTAPE = card("/mixtape-for-you", "Mixtape for You", "📼");
+const RANDOM_MOVIE = card("/random-movie-generator", "Random Movie Generator", "🎬");
+const RANDOM_NOUN = card("/random-noun-generator", "Random Nouns", "📦");
 const MAGIC_8_BALL = card("/magic-8-ball", "Magic 8 Ball", "🎱");
 const DICE_ROLLER = card("/dice-roller", "Dice Roller", "🎲");
 const COIN_FLIP = card("/coin-flip", "3D Coin Flip", "🪙");
@@ -173,4 +177,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/investment-calculator": [RETIREMENT_CALC, COMPOUND_INTEREST_CALC, PAYCHECK_CALC],
   "/paycheck-calculator": [SALARY_CALC, BUDGET_CALC, INVESTMENT_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
+  "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
+  "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],
+  "/random-adjective-generator": [RANDOM_WORD, RANDOM_NOUN, RANDOM_SENTENCE],
 };

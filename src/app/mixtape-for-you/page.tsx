@@ -67,6 +67,7 @@ export default function MixtapeForYouPage() {
       updated="2026-12-01"
       faq={FAQ}
       related={[
+        { href: "/random-album-generator", label: "Random album generator" },
         { href: "/my-9-songs", label: "My 9 songs grid" },
         { href: "/my-9-albums", label: "My 9 albums grid" },
         { href: "/my-9-artists", label: "My 9 artists grid" },
@@ -126,7 +127,8 @@ export default function MixtapeForYouPage() {
             Want to show your taste instead of sending a playlist? Make a{" "}
             <Link prefetch={false} href="/my-9-songs" className={linkClass}>my 9 songs</Link> grid, a{" "}
             <Link prefetch={false} href="/my-9-albums" className={linkClass}>my 9 albums</Link> grid or a{" "}
-            <Link prefetch={false} href="/my-9-artists" className={linkClass}>my 9 artists</Link> grid with real cover art.
+            <Link prefetch={false} href="/my-9-artists" className={linkClass}>my 9 artists</Link> grid with real cover art, or spin classic records on our{" "}
+            <Link prefetch={false} href="/random-album-generator" className={linkClass}>random album generator</Link>.
           </p>
         </>
       }

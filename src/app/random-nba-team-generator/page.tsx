@@ -95,6 +95,7 @@ export default function RandomNbaTeamGeneratorPage() {
       }
       related={[
         { href: "/random-nfl-team-generator", label: "Random NFL team generator" },
+        { href: "/random-nhl-team-generator", label: "Random NHL team generator" },
         { href: "/random-mlb-team-generator", label: "Random MLB team generator" },
         { href: "/random-nba-player-generator", label: "Random NBA player generator" },
         { href: "/random-team-generator", label: "Random team generator" },
@@ -163,7 +164,11 @@ export default function RandomNbaTeamGeneratorPage() {
             <Link prefetch={false} href="/random-mlb-team-generator" className={linkClass}>
               random MLB team generator
             </Link>{" "}
-            for all 30 baseball clubs, pull legends and active stars with the{" "}
+            for all 30 baseball clubs, spin all 32 hockey teams on the{" "}
+            <Link prefetch={false} href="/random-nhl-team-generator" className={linkClass}>
+              random NHL team generator
+            </Link>
+            , pull legends and active stars with the{" "}
             <Link prefetch={false} href="/random-nba-player-generator" className={linkClass}>
               random NBA player generator
             </Link>

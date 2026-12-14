@@ -94,6 +94,7 @@ export default function RandomNflTeamGeneratorPage() {
         </>
       }
       related={[
+        { href: "/random-nhl-team-generator", label: "Random NHL team generator" },
         { href: "/random-nba-team-generator", label: "Random NBA team generator" },
         { href: "/random-mlb-team-generator", label: "Random MLB team generator" },
         { href: "/super-bowl-squares", label: "Super Bowl squares" },
@@ -167,6 +168,10 @@ export default function RandomNflTeamGeneratorPage() {
             , pick baseball franchises with the{" "}
             <Link prefetch={false} href="/random-mlb-team-generator" className={linkClass}>
               random MLB team generator
+            </Link>
+            , spin hockey teams on our{" "}
+            <Link prefetch={false} href="/random-nhl-team-generator" className={linkClass}>
+              random NHL team generator
             </Link>
             , or host a full game-day party with{" "}
             <Link prefetch={false} href="/super-bowl-squares" className={linkClass}>

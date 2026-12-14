@@ -264,6 +264,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-pokemon-generator", label: "Random Pokémon Generator", emoji: "⚡", blurb: "Gen 1-9, types, teams of six", groups: ["party", "creative"] },
   { href: "/random-emoji-generator", label: "Random Emoji Generator", emoji: "😀", blurb: "Tap to copy", groups: ["party", "creative"] },
   { href: "/vancouver-citation-generator", label: "Vancouver Citation Generator", emoji: "🩺", blurb: "Numbered Vancouver references", groups: ["citation"] },
+  { href: "/random-nhl-team-generator", label: "Random NHL Team Generator", emoji: "🏒", blurb: "All 32 NHL teams, conference/division filters & 1v1 spin", groups: ["party", "classroom"] },
+  { href: "/random-album-generator", label: "Random Album Generator", emoji: "💿", blurb: "128 classic albums (1960s–2020s) + listened checklist", groups: ["my9", "creative", "party"] },
+  { href: "/random-adjective-generator", label: "Random Adjective Generator", emoji: "✨", blurb: "260 vivid adjectives by mood, A–Z letter & syllables", groups: ["creative", "classroom", "names"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

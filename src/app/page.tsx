@@ -112,6 +112,7 @@ export default function Home() {
               { heading: "Writing & speaking", tools: [
                 { emoji: "✍️", label: "Writing Topic Generator", detail: "Essay, journal, fiction", href: "/writing-topic-generator" },
                 { emoji: "📄", label: "Random Paragraph Generator", detail: "210+ original paragraphs + HTML <p>", href: "/random-paragraph-generator" },
+                { emoji: "✨", label: "Random Adjective Generator", detail: "260 adjectives by mood, A–Z & syllables", href: "/random-adjective-generator" },
                 { emoji: "🎤", label: "Speech Practice", detail: "Topics + a practice timer", href: "/speech" },
                 { emoji: "🔎", label: "Random Research Topic Generator", detail: "96 research questions + scope notes", href: "/research-topic-generator" },
                 { emoji: "📊", label: "Present It", detail: "Audience + slide angle", href: "/presentation-topic-generator" },
@@ -134,6 +135,8 @@ export default function Home() {
                 { emoji: "🤥", label: "Two Truths and a Lie", detail: "Ideas to bluff with", href: "/topics/two-truths-and-a-lie-ideas" },
                 { emoji: "👉", label: "Most Likely To", detail: "Group voting questions", href: "/most-likely-to" },
                 { emoji: "💿", label: "My 9 Maker", detail: "3×3 favorites grid", href: "/my-9-albums" },
+                { emoji: "🎧", label: "Random Album Generator", detail: "128 classic albums + listened tracker", href: "/random-album-generator" },
+                { emoji: "🏒", label: "Random NHL Team Generator", detail: "All 32 NHL teams, divisions & 1v1 spin", href: "/random-nhl-team-generator" },
                 { emoji: "🏆", label: "Bracket Maker", detail: "Tournament brackets, 4–64", href: "/bracket-maker" },
                 { emoji: "🎁", label: "Secret Santa Generator", detail: "Private links, exclusions", href: "/secret-santa-generator" },
                 { emoji: "🎉", label: "Friends Wrapped Ideas", detail: "Year-end awards, slides & prompts", href: "/friends-wrapped" },
