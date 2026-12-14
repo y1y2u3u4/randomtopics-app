@@ -1277,6 +1277,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Real BLS CPI-U purchasing power (1913–2026) + custom future inflation forecast" },
   },
   {
+    href: "/heloc-calculator",
+    emoji: "🏦",
+    label: { en: "HELOC Calculator" },
+    detail: { en: "US home equity line (80%/85%/90% LTV), 10-yr draw & 20-yr repayment payments" },
+  },
+  {
+    href: "/down-payment-calculator",
+    emoji: "🔑",
+    label: { en: "Down Payment Calculator" },
+    detail: { en: "Dual-mode 3%–20% down payment or cash-to-home-price with closing costs & PMI" },
+  },
+  {
+    href: "/apr-calculator",
+    emoji: "📐",
+    label: { en: "True APR Calculator" },
+    detail: { en: "Exact Newton-Raphson APR % vs nominal rate with origination fees & points" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

@@ -116,6 +116,9 @@ export default function AutoLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
+        { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
+        { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
         { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
         { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -273,6 +276,18 @@ export default function AutoLoanCalculatorPage() {
             , convert annual salary and hourly pay across 7 pay periods with the{" "}
             <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
               Salary to Hourly Calculator
+            </Link>
+            , uncover the real APR behind dealer origination fees on our{" "}
+            <Link prefetch={false} href="/apr-calculator" className={linkClass}>
+              True APR Calculator
+            </Link>
+            , estimate home equity lines with the{" "}
+            <Link prefetch={false} href="/heloc-calculator" className={linkClass}>
+              US HELOC Calculator
+            </Link>
+            , plan home purchase cash to close on our{" "}
+            <Link prefetch={false} href="/down-payment-calculator" className={linkClass}>
+              Down Payment Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

@@ -111,6 +111,9 @@ export default function StudentLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
+        { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
+        { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
         { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
         { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
@@ -251,6 +254,18 @@ export default function StudentLoanCalculatorPage() {
             , track US dollar purchasing power with real BLS CPI-U history on our{" "}
             <a href="/inflation-calculator" className={linkClass}>
               US Inflation Calculator
+            </a>
+            , compare true APR after origination fees and points with the{" "}
+            <a href="/apr-calculator" className={linkClass}>
+              True APR Calculator
+            </a>
+            , calculate home down payment and closing costs on our{" "}
+            <a href="/down-payment-calculator" className={linkClass}>
+              Down Payment Calculator
+            </a>
+            , estimate home equity credit lines on the{" "}
+            <a href="/heloc-calculator" className={linkClass}>
+              US HELOC Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>
