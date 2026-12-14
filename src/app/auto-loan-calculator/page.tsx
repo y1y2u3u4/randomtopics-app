@@ -116,6 +116,9 @@ export default function AutoLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/car-lease-calculator", label: "US Car Lease Payment Calculator" },
+        { href: "/personal-loan-calculator", label: "US Personal Loan Calculator" },
+        { href: "/dividend-calculator", label: "DRIP Dividend Reinvestment Calculator" },
         { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
         { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
         { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
@@ -288,6 +291,18 @@ export default function AutoLoanCalculatorPage() {
             , plan home purchase cash to close on our{" "}
             <Link prefetch={false} href="/down-payment-calculator" className={linkClass}>
               Down Payment Calculator
+            </Link>
+            , compare leasing with Depreciation, Money Factor ↔ APR, and Residual Value on the{" "}
+            <Link prefetch={false} href="/car-lease-calculator" className={linkClass}>
+              US Car Lease Calculator
+            </Link>
+            , estimate unsecured personal loan payments and origination fees on our{" "}
+            <Link prefetch={false} href="/personal-loan-calculator" className={linkClass}>
+              US Personal Loan Calculator
+            </Link>
+            , project DRIP passive dividend income on the{" "}
+            <Link prefetch={false} href="/dividend-calculator" className={linkClass}>
+              DRIP Dividend Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

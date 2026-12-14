@@ -97,6 +97,9 @@ const HOURLY_TO_SALARY_CALC = card("/hourly-to-salary-calculator", "Hourly to Sa
 const HOME_AFFORDABILITY_CALC = card("/home-affordability-calculator", "Home Affordability Calculator", "🏡");
 const REFINANCE_CALC = card("/refinance-calculator", "Mortgage Refinance Calculator", "🔄");
 const RENTAL_PROPERTY_CALC = card("/rental-property-calculator", "Rental Property Calculator", "🏘️");
+const DIVIDEND_CALC = card("/dividend-calculator", "DRIP Dividend Calculator", "💸");
+const PERSONAL_LOAN_CALC = card("/personal-loan-calculator", "Personal Loan Calculator", "💳");
+const CAR_LEASE_CALC = card("/car-lease-calculator", "Car Lease Calculator", "🚘");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -188,7 +191,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/case-converter": [RANDOM_PARAGRAPH, FREAKY_FONT, RANDOM_WORD],
   "/bmi-calculator": [CALORIE_CALC, AGE_CALC, TIP_CALC],
   "/character-counter": [CASE_CONVERTER, RANDOM_PARAGRAPH, FREAKY_FONT],
-  "/compound-interest-calculator": [MORTGAGE_CALC, SALARY_CALC, LOAN_CALC],
+  "/compound-interest-calculator": [DIVIDEND_CALC, INVESTMENT_CALC, MORTGAGE_CALC],
   "/loan-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, SALARY_CALC],
   "/mortgage-calculator": [HOME_AFFORDABILITY_CALC, REFINANCE_CALC, DOWN_PAYMENT_CALC],
   "/salary-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
@@ -200,13 +203,13 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/gpa-calculator": [PERCENTAGE_CALC, FRACTION_CALC, TIME_DURATION_CALC],
   "/unit-converter": [PACE_CALC, PERCENTAGE_CALC, BMI_CALC],
   "/pace-calculator": [UNIT_CONVERTER, STOPWATCH, CALORIE_CALC],
-  "/auto-loan-calculator": [APR_CALC, LOAN_CALC, MORTGAGE_CALC],
+  "/auto-loan-calculator": [CAR_LEASE_CALC, PERSONAL_LOAN_CALC, APR_CALC],
   "/savings-calculator": [EMERGENCY_FUND_CALC, CD_CALC, INFLATION_CALC],
   "/retirement-calculator": [FIRE_CALC, FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC],
   "/fraction-calculator": [PERCENTAGE_CALC, GPA_CALC, UNIT_CONVERTER],
   "/credit-card-payoff-calculator": [DEBT_SNOWBALL_CALC, BUDGET_CALC, LOAN_CALC],
   "/budget-calculator": [NET_WORTH_CALC, CREDIT_CARD_PAYOFF_CALC, FOUR_OH_ONE_K_CALC],
-  "/investment-calculator": [ROI_CALC, CAGR_CALC, ROTH_IRA_CALC],
+  "/investment-calculator": [DIVIDEND_CALC, ROI_CALC, CAGR_CALC],
   "/paycheck-calculator": [HOURLY_TO_SALARY_CALC, SELF_EMPLOYMENT_TAX_CALC, STUDENT_LOAN_CALC],
   "/student-loan-calculator": [PAYCHECK_CALC, BUDGET_CALC, SALARY_TO_HOURLY_CALC],
   "/salary-to-hourly-calculator": [HOURLY_TO_SALARY_CALC, PAYCHECK_CALC, FREELANCE_RATE_CALC],
@@ -215,11 +218,11 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/inflation-calculator": [FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC, RETIREMENT_CALC],
   "/heloc-calculator": [REFINANCE_CALC, MORTGAGE_CALC, HOME_AFFORDABILITY_CALC],
   "/down-payment-calculator": [HOME_AFFORDABILITY_CALC, MORTGAGE_CALC, RENT_VS_BUY_CALC],
-  "/apr-calculator": [MORTGAGE_CALC, HELOC_CALC, AUTO_LOAN_CALC],
+  "/apr-calculator": [PERSONAL_LOAN_CALC, CAR_LEASE_CALC, AUTO_LOAN_CALC],
   "/401k-calculator": [FIRE_CALC, ROTH_IRA_CALC, NET_WORTH_CALC],
   "/roth-ira-calculator": [CAPITAL_GAINS_CALC, FOUR_OH_ONE_K_CALC, FIRE_CALC],
   "/net-worth-calculator": [FIRE_CALC, DEBT_SNOWBALL_CALC, CAPITAL_GAINS_CALC],
-  "/debt-snowball-calculator": [CREDIT_CARD_PAYOFF_CALC, NET_WORTH_CALC, FIRE_CALC],
+  "/debt-snowball-calculator": [PERSONAL_LOAN_CALC, CREDIT_CARD_PAYOFF_CALC, NET_WORTH_CALC],
   "/capital-gains-tax-calculator": [ROTH_IRA_CALC, FIRE_CALC, FOUR_OH_ONE_K_CALC],
   "/fire-calculator": [RETIREMENT_CALC, FOUR_OH_ONE_K_CALC, CAPITAL_GAINS_CALC],
   "/profit-margin-calculator": [MARKUP_CALC, BREAK_EVEN_CALC, DISCOUNT_CALC],
@@ -234,6 +237,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/home-affordability-calculator": [MORTGAGE_CALC, DOWN_PAYMENT_CALC, RENT_VS_BUY_CALC],
   "/refinance-calculator": [MORTGAGE_CALC, HELOC_CALC, HOME_AFFORDABILITY_CALC],
   "/rental-property-calculator": [ROI_CALC, MORTGAGE_CALC, RENT_VS_BUY_CALC],
+  "/dividend-calculator": [INVESTMENT_CALC, COMPOUND_INTEREST_CALC, ROTH_IRA_CALC],
+  "/personal-loan-calculator": [DEBT_SNOWBALL_CALC, APR_CALC, AUTO_LOAN_CALC],
+  "/car-lease-calculator": [AUTO_LOAN_CALC, PERSONAL_LOAN_CALC, APR_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],

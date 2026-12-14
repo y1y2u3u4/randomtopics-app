@@ -115,6 +115,9 @@ export default function InvestmentCalculatorPage() {
         </>
       }
       related={[
+        { href: "/dividend-calculator", label: "DRIP Dividend Reinvestment Calculator" },
+        { href: "/personal-loan-calculator", label: "US Personal Loan Calculator" },
+        { href: "/car-lease-calculator", label: "US Car Lease Payment Calculator" },
         { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
         { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
         { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
@@ -303,6 +306,18 @@ export default function InvestmentCalculatorPage() {
             , calculate compound annual growth rates and year-by-year forecasts on our{" "}
             <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
               CAGR Calculator
+            </Link>
+            , project DRIP dividend reinvestment income and Yield on Cost on our{" "}
+            <Link prefetch={false} href="/dividend-calculator" className={linkClass}>
+              DRIP Dividend Calculator
+            </Link>
+            , estimate personal loan payments, origination fees, and CSV schedules on the{" "}
+            <Link prefetch={false} href="/personal-loan-calculator" className={linkClass}>
+              US Personal Loan Calculator
+            </Link>
+            , compare monthly car lease depreciation and money factors on our{" "}
+            <Link prefetch={false} href="/car-lease-calculator" className={linkClass}>
+              US Car Lease Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
