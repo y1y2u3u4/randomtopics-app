@@ -53,44 +53,44 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Clan Name Generator",
-    titleHooks: ["Instant", "Free", "2026"],
-    descHooks: ["Wutang name generator", "Wu-Tang Clan", "25,500", "no signup"],
+    titleHooks: ["Wutang Name", "Free"],
+    descHooks: ["Wutang Clan name generator", "Wu-Tang Clan", "25,500", "no signup"],
     h1Check: () =>
       wuSrc.includes('heading={["Wu-Tang Clan Name", "Generator"]}') &&
-      wuSrc.includes("Wutang name generator"),
+      wuSrc.includes("Wutang Clan name generator"),
   },
   {
     path: "/yo-mama-randomizer",
-    title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
-    desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
-    startsWith: "Yo Mama Joke Randomizer",
-    titleHooks: ["Free", "Instant", "72", "576"],
-    descHooks: ["Free instant", "Yo Mama joke randomizer", "72", "576", "6 categories", "1-click copy", "no signup"],
+    title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
+    desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
+    startsWith: "Yo Mama Randomizer",
+    titleHooks: ["648", "Free", "Instant", "Clean & Funny Jokes"],
+    descHooks: ["Free instant", "Yo Mama joke randomizer", "72", "576", "6 themes", "1-click copy", "no signup"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Joke Randomizer &amp; Generator</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer &amp; Joke Generator</h1>") &&
       ymSrc.includes("across 6 categories"),
   },
   {
     path: "/wheel-of-names",
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
-    startsWith: "Free Wheel of Names Spinner",
-    titleHooks: ["Instant", "Random Picker", "2026"],
-    descHooks: ["Wheel of Names spinner", "200 names", "1-click", "no popups", "no signup"],
+    startsWith: "Wheel of Names",
+    titleHooks: ["Free Spinner", "Instant Picker", "No Signup"],
+    descHooks: ["Wheel of Names spinner", "200 names", "1 click", "remove winners", "no signup"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Free Wheel of Names", "Spinner"]}') &&
-      wheelSrc.includes("no popups"),
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Spinner"]}') &&
+      wheelSrc.includes("instant picker"),
   },
   {
     path: "/es/conversation",
     title: esTitle,
     desc: esDesc,
-    startsWith: "Temas de Conversación — Generador Gratis (Parejas y Amigos)",
-    titleHooks: ["Generador Gratis", "Parejas y Amigos"],
-    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "1 clic", "gratis", "sin registro"],
+    startsWith: "Temas de Conversación al Azar: 320 Preguntas (Gratis)",
+    titleHooks: ["al Azar", "320 Preguntas", "Gratis"],
+    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación"') &&
-      esConvSrc.includes("Generador gratis con 320 temas de conversación"),
+      esConvSrc.includes("Generador gratis al azar con 320 temas de conversación"),
   },
 ];
 

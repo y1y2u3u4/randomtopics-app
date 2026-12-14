@@ -1,12 +1,13 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import TopicGenerator from "@/components/TopicGenerator";
 import FaqSchema from "@/components/FaqSchema";
 import ConversationExamplesEs from "@/components/ConversationExamplesEs";
-import Link from "next/link";
 import TryNext from "@/components/TryNext";
 import EsExtraBlocks, { EsRich, stripMarkup } from "@/components/EsExtraBlocks";
+import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import { ES_CONVERSATION_GUIDE } from "@/data/seoExtras.es";
 import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import type { Metadata } from "next";
@@ -24,9 +25,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-12, 147 chars): "Generador gratis con 320 temas de conversación y preguntas para pareja, amigos, citas o WhatsApp en 16 categorías. Copia al instante, sin registro."
   // Old title (rollback, 2026-12-14, 58 chars): "Temas de Conversación: 320 Preguntas Interesantes (Gratis)"
   // Old desc  (rollback, 2026-12-14, 147 chars): "¿De qué hablar? Genera 320 temas de conversación al instante en 16 categorías para pareja, amigos, citas o WhatsApp. Copia en 1 clic, sin registro."
-  title: { absolute: "Temas de Conversación — Generador Gratis (Parejas y Amigos)" },
+  // Old title (rollback, 2026-12-14 #1458, 59 chars): "Temas de Conversación — Generador Gratis (Parejas y Amigos)"
+  // Old desc  (rollback, 2026-12-14 #1458, 144 chars): "¿De qué hablar hoy? Genera 320 temas de conversación y preguntas en 16 categorías para pareja, amigos o WhatsApp. 1 clic, gratis y sin registro."
+  title: { absolute: "Temas de Conversación al Azar: 320 Preguntas (Gratis)" },
   description:
-    "¿De qué hablar hoy? Genera 320 temas de conversación y preguntas en 16 categorías para pareja, amigos o WhatsApp. 1 clic, gratis y sin registro.",
+    "¿De qué hablar hoy? Generador al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos o chat. Sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -46,9 +49,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación — Generador Gratis (Parejas y Amigos)",
+    title: "Temas de Conversación al Azar: 320 Preguntas (Gratis)",
     description:
-      "¿De qué hablar hoy? Genera 320 temas de conversación y preguntas en 16 categorías para pareja, amigos o WhatsApp. 1 clic, gratis y sin registro.",
+      "¿De qué hablar hoy? Generador al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos o chat. Sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -111,11 +114,13 @@ export default function ConversationPageEs() {
             { label: "Temas de Conversación" },
           ]}
         />
+        <div className={TOOL_DESKTOP_SHELL_CLASS}>
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <TopicGenerator
           initialMode="conversation"
           locale="es"
           title="Temas de Conversación"
-          subtitle="Generador gratis con 320 temas de conversación y preguntas en 16 categorías para parejas, amigos, citas o WhatsApp. Filtra por profundidad y copia en 1 clic, sin registro."
+          subtitle="Generador gratis al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos, citas o WhatsApp — 1 clic, sin registro."
           heroLinks={
             <nav aria-label="Empieza a conversar" className="mt-5 flex flex-wrap justify-center gap-3 text-sm">
               <a href="#preguntas-para-conversar" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--neon-cyan)] hover:underline">Ver 12 preguntas y repreguntas</a>
@@ -136,14 +141,14 @@ export default function ConversationPageEs() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {CONVERSATION_COLLECTIONS_ES.map((collection) => (
-                <Link prefetch={false}
+                <a
                   key={collection.href}
                   href={collection.href}
                   className="rounded-xl border border-[rgba(255,255,255,0.06)] p-4 transition-all hover:border-[var(--neon-cyan)]/30 hover:bg-[rgba(0,229,255,0.04)]"
                 >
                   <span className="block text-sm font-semibold text-[var(--text-primary)]">{collection.title}</span>
                   <span className="block text-xs text-[var(--text-muted)] mt-1">{collection.detail}</span>
-                </Link>
+                </a>
               ))}
             </div>
           </div>
@@ -164,7 +169,7 @@ export default function ConversationPageEs() {
 
 
         {/* SEO Content */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+        <article aria-label="Guía y preguntas frecuentes de temas de conversación" className="max-w-3xl mx-auto px-4 sm:px-6 py-16 mv-article-body entry-content">
           <div className="glass-card p-8 sm:p-10">
             <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
               Temas de Conversación Interesantes: Cómo Empezar sin Silencios
@@ -184,10 +189,12 @@ export default function ConversationPageEs() {
                 conjunto variado de ideas en español para distintas ocasiones.
               </p>
               <p>
-                ¿Necesitas otro tipo de propuesta? Prueba nuestro <Link prefetch={false} href="/es/writing" className="text-[var(--neon-cyan)] hover:underline">generador de ideas para escribir</Link>,
-                el <Link prefetch={false} href="/es/debate" className="text-[var(--neon-cyan)] hover:underline">generador de temas de debate</Link>,
-                nuevas <Link prefetch={false} href="/es/icebreaker" className="text-[var(--neon-cyan)] hover:underline">preguntas rompehielos</Link> para reuniones,
-                o <Link prefetch={false} href="/es/speech" className="text-[var(--neon-cyan)] hover:underline">temas para discursos</Link> con un cronómetro de práctica integrado.
+                ¿Necesitas otro tipo de propuesta? Prueba nuestro <a href="/es/writing" className="text-[var(--neon-cyan)] hover:underline">generador de ideas para escribir</a>,
+                el <a href="/es/debate" className="text-[var(--neon-cyan)] hover:underline">generador de temas de debate</a>,
+                nuevas <a href="/es/icebreaker" className="text-[var(--neon-cyan)] hover:underline">preguntas rompehielos</a> para reuniones,
+                <a href="/es/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">¿qué prefieres?</a>,{" "}
+                <a href="/es/this-or-that" className="text-[var(--neon-cyan)] hover:underline">esto o aquello</a>,
+                o <a href="/es/speech" className="text-[var(--neon-cyan)] hover:underline">temas para discursos</a> con un cronómetro de práctica integrado.
               </p>
 
               <h3
@@ -204,9 +211,9 @@ export default function ConversationPageEs() {
                 infancia o qué haría con un día libre inesperado. Evita al principio los temas demasiado
                 personales o polémicos: céntrate en asuntos que revelen personalidad y valores sin que parezca un
                 interrogatorio. ¿Buscas más ideas específicas para citas? Echa un vistazo a nuestra guía de{" "}
-                <Link prefetch={false} href="/es/topics/conversation-starters-for-couples" className="text-[var(--neon-cyan)] hover:underline">iniciadores de conversación para parejas</Link>,{" "}
-                las <Link prefetch={false} href="/es/topics/preguntas-para-mi-novio" className="text-[var(--neon-cyan)] hover:underline">preguntas para mi novio</Link> o los{" "}
-                <Link prefetch={false} href="/es/topics/temas-de-conversacion-con-mi-novia" className="text-[var(--neon-cyan)] hover:underline">temas de conversación con mi novia</Link>.
+                <a href="/es/topics/conversation-starters-for-couples" className="text-[var(--neon-cyan)] hover:underline">iniciadores de conversación para parejas</a>,{" "}
+                las <a href="/es/topics/preguntas-para-mi-novio" className="text-[var(--neon-cyan)] hover:underline">preguntas para mi novio</a> o los{" "}
+                <a href="/es/topics/temas-de-conversacion-con-mi-novia" className="text-[var(--neon-cyan)] hover:underline">temas de conversación con mi novia</a>.
               </p>
 
               <h4 className="text-base font-semibold text-[var(--neon-pink)] pt-2">En el Trabajo</h4>
@@ -222,9 +229,9 @@ export default function ConversationPageEs() {
                 Incluso los amigos más cercanos pueden caer en rutinas de conversación. Rompe el patrón con
                 preguntas hipotéticas («Si pudieras vivir en cualquier época, ¿cuál elegirías?»), propuestas
                 nostálgicas o preguntas profundas sobre metas de vida. Para ideas frescas,
-                explora <Link prefetch={false} href="/es/topics/random-questions-to-ask-friends" className="text-[var(--neon-cyan)] hover:underline">preguntas al azar para hacer a los amigos</Link>,{" "}
-                las <Link prefetch={false} href="/es/topics/preguntas-incomodas" className="text-[var(--neon-cyan)] hover:underline">preguntas incómodas</Link> o{" "}
-                <Link prefetch={false} href="/es/topics/yo-nunca-nunca-amigos" className="text-[var(--neon-cyan)] hover:underline">yo nunca para amigos</Link>.
+                explora <a href="/es/topics/random-questions-to-ask-friends" className="text-[var(--neon-cyan)] hover:underline">preguntas al azar para hacer a los amigos</a>,{" "}
+                las <a href="/es/topics/preguntas-incomodas" className="text-[var(--neon-cyan)] hover:underline">preguntas incómodas</a> o{" "}
+                <a href="/es/topics/yo-nunca-nunca-amigos" className="text-[var(--neon-cyan)] hover:underline">yo nunca para amigos</a>.
               </p>
 
               <h4 className="text-base font-semibold text-[var(--neon-pink)] pt-2">Con la Familia</h4>
@@ -306,7 +313,10 @@ export default function ConversationPageEs() {
               ))}
             </div>
           </div>
-        </section>
+        </article>
+          </div>
+          <ToolSidebar path="/es/conversation" locale="es" />
+        </div>
 
       </main>
       <Footer locale="es" />

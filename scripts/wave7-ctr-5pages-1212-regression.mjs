@@ -81,8 +81,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Clan Name Generator",
-    titleHooks: ["Instant", "Free", "2026"],
-    descHooks: ["Wutang name generator", "Wu-Tang Clan", "25,500", "No signup"],
+    titleHooks: ["Wutang Name", "Free"],
+    descHooks: ["Wutang Clan name generator", "Wu-Tang Clan", "25,500", "No signup"],
     h1Check: () =>
       wuSrc.includes('heading={["Wu-Tang Clan Name", "Generator"]}') &&
       wuSrc.includes("25,500 combos") &&
@@ -90,14 +90,14 @@ const pages = [
   },
   {
     path: "/yo-mama-randomizer",
-    title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
-    desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576 }),
-    startsWith: "Yo Mama Joke Randomizer",
-    titleHooks: ["Free", "Instant", "72", "576"],
+    title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
+    desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
+    startsWith: "Yo Mama Randomizer",
+    titleHooks: ["648", "Free", "Instant", "Clean & Funny Jokes"],
     descHooks: ["Free instant", "Yo Mama joke randomizer", "72", "576", "1-click copy", "no signup"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Joke Randomizer &amp; Generator</h1>") &&
-      ymSrc.includes("Original text jokes · Instant · Fresh 2026 · Free · No signup") &&
+      ymSrc.includes(">Yo Mama Randomizer &amp; Joke Generator</h1>") &&
+      ymSrc.includes("Original text jokes") &&
       ymSrc.includes("1-click copy"),
   },
   {
@@ -117,11 +117,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["Flag & Map", "Free", "Instant"],
-    descHooks: ["1–20", "instant", "195", "flag, capital & map", "no signup"],
+    titleHooks: ["Flag, Map", "Continent Filter"],
+    descHooks: ["1–20", "instant", "195", "flag, capital, 1-click map & continent filter", "no signup"],
     h1Check: () =>
       countrySrc.includes('heading={["Random Country", "Generator"]}') &&
-      countrySrc.includes("flag, capital & 1-click map link") &&
+      countrySrc.includes("flag, capital, 1-click map link & continent filter") &&
       countrySrc.includes("inShort="),
   },
   {
@@ -129,11 +129,11 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["Generador Gratis", "Parejas y Amigos"],
+    titleHooks: ["al Azar", "320 Preguntas", "Gratis"],
     descHooks: ["¿De qué hablar hoy?", "320", "16 categorías", "pareja", "amigos", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación"') &&
-      esConvSrc.includes("Generador gratis con 320 temas de conversación"),
+      esConvSrc.includes("Generador gratis al azar con 320 temas de conversación"),
   },
 ];
 

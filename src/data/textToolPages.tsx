@@ -129,12 +129,14 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
     // Old desc  (rollback, 2026-12-06, 145 chars): "Instant free online Zalgo & cursed text generator for glitch, creepy & corrupted fonts. 1–10 slider—copy & paste for Discord & TikTok. No signup."
     // Old title (rollback, 2026-12-10 Wave-5, 55 chars): "Zalgo Text Generator — Free Instant Cursed Copy & Paste"
     // Old desc  (rollback, 2026-12-10 Wave-5, 148 chars): "Generate Zalgo text & cursed glitch fonts instantly! Slide chaos 1–10 and 1-click copy & paste for Discord, TikTok & Reddit. Free online, no signup."
-    title: "Zalgo Text Generator — Free Instant Copy & Paste (Cursed)",
+    // Old title (rollback, 2026-12-13 Wave-8, 57 chars): "Zalgo Text Generator — Free Instant Copy & Paste (Cursed)"
+    // Old desc  (rollback, 2026-12-13 Wave-8, 143 chars): "Free instant Zalgo text & cursed glitch generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit — no signup."
+    title: "Zalgo Text Generator (Cursed Text) — Free Copy & Paste",
     description:
-      "Free instant Zalgo text & cursed glitch generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit — no signup.",
-    updated: "2026-12-13",
+      "Free instant Zalgo text & cursed text generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit. No signup.",
+    updated: "2026-12-15",
     keywords: ["cursed text generator", "zalgo text generator", "cursed text", "zalgo text", "creepy zalgo", "glitchy text", "cursed font", "corrupted text generator"],
-    intro: "Zalgo text with a strength slider: start subtle, crank it to chaos. Ten cursed styles, each one tap to copy.",
+    intro: "Free Zalgo text & cursed text generator: drag the 1–10 chaos slider and 1-tap copy 10 glitchy styles for Discord, TikTok & Reddit — no signup.",
     inShort:
       "Cursed text (Zalgo) stacks Unicode combining marks above, through and below each letter so the words look like they are melting or possessed. This generator lets you set the strength from 1 (a few marks, still readable) to 10 (towering chaos), shows 10 cursed styles at once, and copies any of them in one tap.",
     card: "random-word-generator",

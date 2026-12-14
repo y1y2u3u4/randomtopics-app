@@ -73,7 +73,7 @@ const pages = [
     title: cursedTitle,
     desc: cursedDesc,
     startsWith: "Zalgo Text Generator",
-    titleHooks: ["Free Instant", "Copy & Paste", "Cursed"],
+    titleHooks: ["Cursed Text", "Free Copy & Paste"],
     descHooks: ["Free instant Zalgo text", "1–10 chaos slider", "copy & paste", "no signup"],
     h1Check: () => cursedBlock.includes('heading: ["Zalgo & Cursed", "Text Generator"]'),
   },
@@ -81,10 +81,10 @@ const pages = [
     path: "/wheel-of-names",
     title: wheelTitle,
     desc: wheelDesc,
-    startsWith: "Free Wheel of Names Spinner",
-    titleHooks: ["Instant", "Random Picker", "2026"],
-    descHooks: ["Free instant Wheel of Names spinner", "200 names", "No popups", "no signup"],
-    h1Check: () => wheelSrc.includes('heading={["Free Wheel of Names", "Spinner"]}'),
+    startsWith: "Wheel of Names",
+    titleHooks: ["Free Spinner", "Instant Picker", "No Signup"],
+    descHooks: ["Free Wheel of Names spinner", "200 names", "remove winners", "no signup"],
+    h1Check: () => wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Spinner"]}'),
   },
 ];
 

@@ -51,8 +51,9 @@ const pages = [
     vars: {
       "YO_MAMA_JOKES.length": ym.YO_MAMA_JOKES.length,
       combinations: ym.YO_MAMA_SETUPS.length * ym.YO_MAMA_ENDINGS.length,
+      totalJokes: ym.YO_MAMA_JOKES.length + ym.YO_MAMA_SETUPS.length * ym.YO_MAMA_ENDINGS.length,
     },
-    startsWith: "Yo Mama Joke Randomizer",
+    startsWith: "Yo Mama Randomizer",
     titleMust: ["Free", "Jokes"],
     descMust: ["yo mama", "1-click copy", "no signup"],
   },
