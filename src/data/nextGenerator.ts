@@ -88,6 +88,9 @@ const FIRE_CALC = card("/fire-calculator", "FIRE Calculator", "🔥");
 const PROFIT_MARGIN_CALC = card("/profit-margin-calculator", "Profit Margin Calculator", "💹");
 const MARKUP_CALC = card("/markup-calculator", "Markup Calculator", "🏷️");
 const BREAK_EVEN_CALC = card("/break-even-calculator", "Break-Even Calculator", "⚖️");
+const EMERGENCY_FUND_CALC = card("/emergency-fund-calculator", "Emergency Fund Calculator", "🛟");
+const ROI_CALC = card("/roi-calculator", "ROI Calculator", "📊");
+const CAGR_CALC = card("/cagr-calculator", "CAGR Calculator", "🚀");
 const RANDOM_PARAGRAPH = card("/random-paragraph-generator", "Random Paragraph Generator", "📄");
 const RANDOM_GROUP = card("/random-group-generator", "Random Group Generator", "🧩");
 const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
@@ -192,12 +195,12 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/unit-converter": [PACE_CALC, PERCENTAGE_CALC, BMI_CALC],
   "/pace-calculator": [UNIT_CONVERTER, STOPWATCH, CALORIE_CALC],
   "/auto-loan-calculator": [APR_CALC, LOAN_CALC, MORTGAGE_CALC],
-  "/savings-calculator": [CD_CALC, NET_WORTH_CALC, INFLATION_CALC],
+  "/savings-calculator": [EMERGENCY_FUND_CALC, CD_CALC, INFLATION_CALC],
   "/retirement-calculator": [FIRE_CALC, FOUR_OH_ONE_K_CALC, ROTH_IRA_CALC],
   "/fraction-calculator": [PERCENTAGE_CALC, GPA_CALC, UNIT_CONVERTER],
   "/credit-card-payoff-calculator": [DEBT_SNOWBALL_CALC, BUDGET_CALC, LOAN_CALC],
   "/budget-calculator": [NET_WORTH_CALC, CREDIT_CARD_PAYOFF_CALC, FOUR_OH_ONE_K_CALC],
-  "/investment-calculator": [ROTH_IRA_CALC, FOUR_OH_ONE_K_CALC, RETIREMENT_CALC],
+  "/investment-calculator": [ROI_CALC, CAGR_CALC, ROTH_IRA_CALC],
   "/paycheck-calculator": [SALARY_TO_HOURLY_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
   "/student-loan-calculator": [PAYCHECK_CALC, BUDGET_CALC, SALARY_TO_HOURLY_CALC],
   "/salary-to-hourly-calculator": [PAYCHECK_CALC, BUDGET_CALC, STUDENT_LOAN_CALC],
@@ -216,6 +219,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/profit-margin-calculator": [MARKUP_CALC, BREAK_EVEN_CALC, DISCOUNT_CALC],
   "/markup-calculator": [PROFIT_MARGIN_CALC, BREAK_EVEN_CALC, DISCOUNT_CALC],
   "/break-even-calculator": [PROFIT_MARGIN_CALC, MARKUP_CALC, BUDGET_CALC],
+  "/emergency-fund-calculator": [SAVINGS_CALC, BUDGET_CALC, INVESTMENT_CALC],
+  "/roi-calculator": [CAGR_CALC, INVESTMENT_CALC, PROFIT_MARGIN_CALC],
+  "/cagr-calculator": [ROI_CALC, INVESTMENT_CALC, SAVINGS_CALC],
   "/random-nfl-team-generator": [RANDOM_NBA_TEAM, RANDOM_MLB_TEAM, SUPER_BOWL_SQUARES],
   "/random-nhl-team-generator": [RANDOM_NFL_TEAM, RANDOM_NBA_TEAM, RANDOM_MLB_TEAM],
   "/random-album-generator": [MY_9_ALBUMS, MIXTAPE, RANDOM_MOVIE],

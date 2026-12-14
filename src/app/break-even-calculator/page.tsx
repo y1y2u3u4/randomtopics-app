@@ -112,6 +112,9 @@ export default function BreakEvenCalculatorPage() {
         </>
       }
       related={[
+        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
+        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
+        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
         { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
         { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -237,6 +240,18 @@ export default function BreakEvenCalculatorPage() {
             , project long-term investment growth of retained earnings on the{" "}
             <a href="/investment-calculator" className={linkClass}>
               Investment Calculator
+            </a>
+            , evaluate total and annualized campaign or equipment returns on our{" "}
+            <a href="/roi-calculator" className={linkClass}>
+              ROI Calculator
+            </a>
+            , forecast multi-year compound revenue growth on the{" "}
+            <a href="/cagr-calculator" className={linkClass}>
+              CAGR Calculator
+            </a>
+            , plan a 3-to-12-month cash reserve cushion on our{" "}
+            <a href="/emergency-fund-calculator" className={linkClass}>
+              Emergency Fund Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>

@@ -113,6 +113,9 @@ export default function SavingsCalculatorPage() {
         </>
       }
       related={[
+        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
+        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
+        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
         { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
         { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
         { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
@@ -306,6 +309,18 @@ export default function SavingsCalculatorPage() {
             , track cash, investments, and debts together on our{" "}
             <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
               Personal Net Worth Calculator
+            </Link>
+            , size your 3-to-12-month essential cash cushion on our{" "}
+            <Link prefetch={false} href="/emergency-fund-calculator" className={linkClass}>
+              Emergency Fund Calculator
+            </Link>
+            , compare total and annualized investment returns on the{" "}
+            <Link prefetch={false} href="/roi-calculator" className={linkClass}>
+              ROI Calculator
+            </Link>
+            , solve multi-year compound annual growth rates and forecasts on our{" "}
+            <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
+              CAGR Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

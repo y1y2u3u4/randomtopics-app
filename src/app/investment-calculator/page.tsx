@@ -115,6 +115,9 @@ export default function InvestmentCalculatorPage() {
         </>
       }
       related={[
+        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
+        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
+        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
         { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
         { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
         { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
@@ -288,6 +291,18 @@ export default function InvestmentCalculatorPage() {
             , find break-even units and target profit sales volume on our{" "}
             <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
               Break-Even Calculator
+            </Link>
+            , build your 3-to-12-month cash safety net on our{" "}
+            <Link prefetch={false} href="/emergency-fund-calculator" className={linkClass}>
+              Emergency Fund Calculator
+            </Link>
+            , measure total and annualized deal returns on the{" "}
+            <Link prefetch={false} href="/roi-calculator" className={linkClass}>
+              ROI Calculator
+            </Link>
+            , calculate compound annual growth rates and year-by-year forecasts on our{" "}
+            <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
+              CAGR Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
