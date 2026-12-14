@@ -84,7 +84,7 @@ export default function GeneratorPageShell(props: Props) {
       <main className={`flex-1 ${getMainSemanticClassName(path)}`} {...(locale !== "en" ? { lang: locale } : {})}>
         <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             <section className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-10 sm:pb-6" : heroHideOnShort ? "pt-6 sm:pt-8 pb-4" : "pt-10 pb-6"} text-center`}>
               {showHero && hero && (
                 // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
