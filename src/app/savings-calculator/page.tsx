@@ -113,6 +113,9 @@ export default function SavingsCalculatorPage() {
         </>
       }
       related={[
+        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
+        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
+        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -276,6 +279,18 @@ export default function SavingsCalculatorPage() {
             , estimate net take-home pay after taxes and 401(k) deductions on the{" "}
             <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
               US Paycheck Calculator
+            </Link>
+            , lock in fixed certificate of deposit rates and 5-year ladders on our{" "}
+            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
+              CD Calculator
+            </Link>
+            , check real dollar purchasing power against US CPI history on the{" "}
+            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
+              US Inflation Calculator
+            </Link>
+            , compare renting vs. buying a home with your down-payment savings on our{" "}
+            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
+              Rent vs. Buy Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

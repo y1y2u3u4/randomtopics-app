@@ -117,6 +117,9 @@ export default function RetirementCalculatorPage() {
         </>
       }
       related={[
+        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
+        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
+        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -260,6 +263,18 @@ export default function RetirementCalculatorPage() {
             , estimate net take-home pay after federal tax and 401(k) deductions on the{" "}
             <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
               US Paycheck Calculator
+            </Link>
+            , measure historical US CPI purchasing power and future inflation erosion on our{" "}
+            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
+              US Inflation Calculator
+            </Link>
+            , model fixed-income CD ladders for near-retirement cash on the{" "}
+            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
+              CD Calculator
+            </Link>
+            , compare homeownership vs. renting and investing on our{" "}
+            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
+              Rent vs. Buy Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

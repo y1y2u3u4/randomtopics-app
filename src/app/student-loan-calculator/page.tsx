@@ -111,6 +111,9 @@ export default function StudentLoanCalculatorPage() {
         </>
       }
       related={[
+        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
+        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
+        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
         { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
@@ -236,6 +239,18 @@ export default function StudentLoanCalculatorPage() {
             , model full homeownership PITI payments on the{" "}
             <a href="/mortgage-calculator" className={linkClass}>
               US Mortgage Calculator
+            </a>
+            , decide whether to rent or buy a home while managing loan payments on our{" "}
+            <a href="/rent-vs-buy-calculator" className={linkClass}>
+              Rent vs. Buy Calculator
+            </a>
+            , compare fixed APY savings yields on the{" "}
+            <a href="/cd-calculator" className={linkClass}>
+              CD Calculator
+            </a>
+            , track US dollar purchasing power with real BLS CPI-U history on our{" "}
+            <a href="/inflation-calculator" className={linkClass}>
+              US Inflation Calculator
             </a>
             , or explore all free browser tools on{" "}
             <a href="/" className={linkClass}>
