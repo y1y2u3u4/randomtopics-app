@@ -1331,6 +1331,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Lean, Regular & Fat FIRE numbers, early retirement age & 4% Rule curve" },
   },
   {
+    href: "/profit-margin-calculator",
+    emoji: "💹",
+    label: { en: "Profit Margin Calculator" },
+    detail: { en: "Gross margin %, profit, markup & reverse target selling price ladder" },
+  },
+  {
+    href: "/markup-calculator",
+    emoji: "🏷️",
+    label: { en: "Markup Calculator" },
+    detail: { en: "Selling price, unit profit, gross margin % & Margin vs. Markup chart" },
+  },
+  {
+    href: "/break-even-calculator",
+    emoji: "⚖️",
+    label: { en: "Break-Even Calculator" },
+    detail: { en: "Contribution margin, break-even units & revenue, target profit & SVG chart" },
+  },
+  {
     href: "/random-nhl-team-generator",
     emoji: "🏒",
     label: { en: "Random NHL Team Generator" },

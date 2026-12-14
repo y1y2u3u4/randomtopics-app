@@ -121,6 +121,9 @@ export default function PercentageCalculatorPage() {
         </>
       }
       related={[
+        { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
+        { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
+        { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
         { href: "/fraction-calculator", label: "Fraction & Mixed Number Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
@@ -372,6 +375,18 @@ export default function PercentageCalculatorPage() {
             or{" "}
             <Link prefetch={false} href="/dice-roller" className={linkClass}>
               Dice Roller
+            </Link>
+            , compute business gross margin and suggested selling prices on our{" "}
+            <Link prefetch={false} href="/profit-margin-calculator" className={linkClass}>
+              Profit Margin Calculator
+            </Link>
+            , convert markup % into selling prices and gross margin on the{" "}
+            <Link prefetch={false} href="/markup-calculator" className={linkClass}>
+              Markup Calculator
+            </Link>
+            , calculate monthly break-even units and revenue on our{" "}
+            <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
+              Break-Even Calculator
             </Link>
             , or browse all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
