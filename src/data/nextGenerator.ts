@@ -77,6 +77,7 @@ const YES_OR_NO_WHEEL = card("/yes-or-no-wheel", "Yes or No Wheel", "🎡");
 const DECISION_MAKER = card("/decision-maker", "Decision Maker", "🧭");
 const TRIVIA = card("/trivia-questions", "Trivia Questions", "❓");
 const WHEEL_OF_NAMES = card("/wheel-of-names", "Wheel of Names", "🎡");
+const RANDOM_NAME_PICKER = card("/random-name-picker", "Random Name Picker", "🎩");
 const RANDOM_DRAWING = card("/random-drawing-generator", "Random Drawing", "✏️");
 const RANDOM_THEME = card("/random-theme-generator", "Random Themes", "🎨");
 const RANDOM_WORD = card("/random-word-generator", "Random Words", "🔠");
@@ -202,4 +203,5 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/surname-generator": [FRENCH_NAME, LAST_NAME, CHARACTER_NAME],
   "/french-name-generator": [SURNAME_GEN, GERMAN_NAME, CHARACTER_NAME],
   "/random-website-generator": [RANDOM_IDEA, RANDOM_LEARN, RANDOM_OBJECT],
+  "/instagram-giveaway-picker": [WHEEL_OF_NAMES, RANDOM_NAME_PICKER, INSTAGRAM_FONT],
 };

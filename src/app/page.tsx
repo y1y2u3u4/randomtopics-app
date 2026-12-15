@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import RandomGeneratorsGroup from "@/components/generators/RandomGeneratorsGroup";
 import { SelectedTopicPractice } from "@/components/TopicHandoff";
 import Navbar from "@/components/Navbar";
@@ -101,6 +102,20 @@ export default function Home() {
               Random Research Topic Generator →
             </Link>
           </div>
+          <div className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-[var(--neon-pink)]/20">
+            <div>
+              <p className="text-sm font-bold text-[var(--text-primary)]">Running a holiday or creator Instagram giveaway?</p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                Paste comments or @handles with zero login, remove duplicates, filter #hashtags, and export a Winner Certificate.
+              </p>
+            </div>
+            <a
+              href="/instagram-giveaway-picker"
+              className="text-sm font-semibold text-[var(--neon-cyan)] whitespace-nowrap hover:underline"
+            >
+              Instagram Giveaway Picker →
+            </a>
+          </div>
         </section>
 
         {/* Search intent handoff: each tool has its own filters and result shape,
@@ -190,6 +205,7 @@ export default function Home() {
                 { emoji: "🐾", label: "Adopt Me Font Generator", detail: "Preppy & bubble fonts + PNG", href: "/adopt-me-font-generator" },
                 { emoji: "𝓕", label: "Freaky Font Generator", detail: "24+ viral cursive & gothic fonts", href: "/freaky-font-generator" },
                 { emoji: "✨", label: "Instagram Font Generator", detail: "24+ copy-paste IG bio fonts", href: "/instagram-font-generator" },
+                { emoji: "🎁", label: "Instagram Giveaway Picker", detail: "No-login comment winner picker, dedupe & certificate", href: "/instagram-giveaway-picker" },
                 { emoji: "💘", label: "Date Ideas Generator", detail: "Random date plans by budget", href: "/date-ideas-generator" },
               ] },
             ].map((group) => (

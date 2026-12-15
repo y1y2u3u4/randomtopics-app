@@ -276,6 +276,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/surname-generator", label: "Surname Generator", emoji: "🏛️", blurb: "260+ real surnames across 12 origins, A–Z letters & Common/Rare tiers", groups: ["names", "creative"] },
   { href: "/french-name-generator", label: "French Name Generator", emoji: "🇫🇷", blurb: "Male, female & unisex Classic/Modern/Noble French names with pronunciation", groups: ["names", "creative"] },
   { href: "/random-website-generator", label: "Random Website Generator", emoji: "🌐", blurb: "75 safe Fun, Science, Art, Games & Relax sites with preview-before-visit", groups: ["creative", "party"] },
+  { href: "/instagram-giveaway-picker", label: "Instagram Giveaway Picker", emoji: "🎁", blurb: "No-login IG comment picker with deduplication, #hashtag filter, 1–10 winners + backups & certificate", groups: ["party", "text", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
