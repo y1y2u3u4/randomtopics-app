@@ -80,6 +80,8 @@ export default function CharacterNameGeneratorPage() {
         { href: "/japanese-name-generator", label: "Japanese name generator" },
         { href: "/chinese-name-generator", label: "Chinese name generator" },
         { href: "/korean-name-generator", label: "Korean name generator" },
+        { href: "/surname-generator", label: "Surname generator" },
+        { href: "/french-name-generator", label: "French name generator" },
       ]}
       content={
         <>

@@ -132,6 +132,13 @@ const FANCY_TEXT = card("/fancy-text-generator", "Fancy Text Generator", "✍️
 const ROBLOX_FONT = card("/roblox-font-generator", "Roblox Font Generator", "🎮");
 const DND_CHARACTER = card("/dnd-character-generator", "D&D Character Generator", "🐉");
 const DND_NAME = card("/dnd-name-generator", "D&D Name Generator", "⚔️");
+const LAST_NAME = card("/last-name-generator", "Last Name Generator", "🏷️");
+const SURNAME_GEN = card("/surname-generator", "Surname Generator", "🏛️");
+const FRENCH_NAME = card("/french-name-generator", "French Name Generator", "🇫🇷");
+const GERMAN_NAME = card("/german-name-generator", "German Name Generator", "🇩🇪");
+const RANDOM_IDEA = card("/random-idea-generator", "Random Idea Generator", "💡");
+const RANDOM_LEARN = card("/random-learning-topic-generator", "Random Learning Topics", "🧠");
+const RANDOM_OBJECT = card("/random-object-generator", "Random Object Generator", "🎲");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -250,4 +257,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/free-fire-name-generator": [ROBLOX_FONT, USERNAME_GEN, FANCY_TEXT],
   "/es/nombres-de-free-fire": [ES_LAST_NAME, ES_RANDOM_TEAM, ES_WHEEL_OF_NAMES],
   "/dnd-loot-generator": [DND_CHARACTER, DND_NAME, DICE_ROLLER],
+  "/surname-generator": [FRENCH_NAME, LAST_NAME, CHARACTER_NAME],
+  "/french-name-generator": [SURNAME_GEN, GERMAN_NAME, CHARACTER_NAME],
+  "/random-website-generator": [RANDOM_IDEA, RANDOM_LEARN, RANDOM_OBJECT],
 };

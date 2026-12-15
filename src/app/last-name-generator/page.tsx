@@ -117,6 +117,8 @@ export default function LastNameGeneratorPage() {
       faq={[...FAQ, ...faqForSchema(LASTNAME_BOOST.faq)]}
       afterTool={ANSWER}
       related={[
+        { href: "/surname-generator", label: "Surname generator (origin, A–Z & rarity)" },
+        { href: "/french-name-generator", label: "French name generator" },
         { href: "/random-name-generator", label: "Random full name generator (first + last)" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },
         { href: "/chinese-name-generator", label: "Chinese name generator" },

@@ -132,6 +132,8 @@ export default function Home() {
                 { emoji: "💫", label: "Nickname Generator", detail: "Cute, funny, gaming, cool & custom names", href: "/nickname-generator" },
                 { emoji: "🔥", label: "Free Fire Name Generator", detail: "Pro, Clan, Girl, Boy & Sweaty Unicode borders", href: "/free-fire-name-generator" },
                 { emoji: "💎", label: "D&D Loot Generator", detail: "5e CR 0–17+ treasure hoards, coins & magic items", href: "/dnd-loot-generator" },
+                { emoji: "🏛️", label: "Surname Generator", detail: "260+ surnames by 12 origins, A–Z & Common/Rare", href: "/surname-generator" },
+                { emoji: "🇫🇷", label: "French Name Generator", detail: "Male, female, unisex & noble names + pronunciation", href: "/french-name-generator" },
               ] },
               { heading: "Party games", tools: [
                 { emoji: "🕵️", label: "Imposter Word Game", detail: "Pass-and-play deduction, 3–12 players", href: "/imposter-game" },
@@ -147,6 +149,7 @@ export default function Home() {
                 { emoji: "🎉", label: "Friends Wrapped Ideas", detail: "Year-end awards, slides & prompts", href: "/friends-wrapped" },
               ] },
               { heading: "More ideas", tools: [
+                { emoji: "🌐", label: "Random Website Generator", detail: "75 safe Fun, Science, Art, Games & Relax sites", href: "/random-website-generator" },
                 { emoji: "🧠", label: "Random Topics to Learn", detail: "Subject + difficulty", href: "/random-learning-topic-generator" },
                 { emoji: "🪙", label: "3D Coin Flip", detail: "50/50 3D coin, Best of 3/5/7 & 100x", href: "/coin-flip" },
                 { emoji: "⏱️", label: "Online Countdown Timer", detail: "Fullscreen, 4 multi-timers & event dates", href: "/countdown-timer" },

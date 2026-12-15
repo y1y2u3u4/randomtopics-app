@@ -302,6 +302,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/planet-name-generator", label: "Planet Name Generator", emoji: "🪐", blurb: "150 sci-fi, fantasy, gas giant, habitable & alien worlds with tags", groups: ["names", "creative"] },
   { href: "/nickname-generator", label: "Nickname Generator", emoji: "💫", blurb: "Cute, funny, gaming, cool & BFF nicknames + custom name blender", groups: ["names", "party"] },
   { href: "/dnd-loot-generator", label: "D&D Loot Generator", emoji: "💎", blurb: "5e CR 0–17+ individual & hoard treasure, coins, gems, art & magic items", groups: ["names", "creative"] },
+  { href: "/surname-generator", label: "Surname Generator", emoji: "🏛️", blurb: "260+ real surnames across 12 origins, A–Z letters & Common/Rare tiers", groups: ["names", "creative"] },
+  { href: "/french-name-generator", label: "French Name Generator", emoji: "🇫🇷", blurb: "Male, female & unisex Classic/Modern/Noble French names with pronunciation", groups: ["names", "creative"] },
+  { href: "/random-website-generator", label: "Random Website Generator", emoji: "🌐", blurb: "75 safe Fun, Science, Art, Games & Relax sites with preview-before-visit", groups: ["creative", "party"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

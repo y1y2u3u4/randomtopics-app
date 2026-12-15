@@ -140,6 +140,10 @@ export default function RandomQuoteGeneratorPage() {
           label: "Random Password Generator",
         },
         {
+          href: "/random-website-generator",
+          label: "Random Website Generator",
+        },
+        {
           href: "/random-aesthetic-generator",
           label: "Random Aesthetic Generator",
         },

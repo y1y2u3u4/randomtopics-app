@@ -1462,6 +1462,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "D&D Loot Generator" },
     detail: { en: "5e CR 0–17+ treasure hoards, coins, gems, art & magic items" },
   },
+  {
+    href: "/surname-generator",
+    emoji: "🏛️",
+    label: { en: "Surname Generator" },
+    detail: { en: "260+ real surnames by 12 origins, A–Z letter & Common/Rare tiers" },
+  },
+  {
+    href: "/french-name-generator",
+    emoji: "🇫🇷",
+    label: { en: "French Name Generator" },
+    detail: { en: "Male, female & unisex French names (Classic, Modern, Noble) + pronunciation" },
+  },
+  {
+    href: "/random-website-generator",
+    emoji: "🌐",
+    label: { en: "Random Website Generator" },
+    detail: { en: "75 safe SFW Fun, Science, Art, Games & Relax sites with preview first" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

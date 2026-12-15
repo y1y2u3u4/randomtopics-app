@@ -285,6 +285,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/planet-name-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/nickname-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
   entries.push({ path: "/dnd-loot-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-14" });
+  entries.push({ path: "/surname-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/french-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
+  entries.push({ path: "/random-website-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-15" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
