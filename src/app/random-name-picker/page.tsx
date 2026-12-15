@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -48,6 +49,7 @@ export default function RandomNamePickerPage() {
       afterTool={<WheelFamilyLinks path={PATH} heading="Prefer a wheel? Spin it" />}
       inShort="Paste a list of names, choose how many to draw, and press Pick a name. Winners are removed from the hat so nobody is picked twice until everyone has had a turn, and one button puts the whole list in a random order. It is free and needs no account, and the list never leaves your browser."
       related={[
+        { href: "/instagram-giveaway-picker", label: "Instagram giveaway picker" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/fake-name-generator", label: "Fake name generator" },
@@ -62,7 +64,7 @@ export default function RandomNamePickerPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Classroom cold calls</strong> — paste the class list once; with no repeats on, every student gets a turn before anyone is called twice.</li>
             <li><strong>Presentation order</strong> — “Random order for everyone” gives a numbered running order you can copy to the board.</li>
-            <li><strong>Raffles and giveaways</strong> — one line per ticket; add a name twice to give it two tickets.</li>
+            <li><strong>Raffles and giveaways</strong> — one line per ticket; add a name twice to give it two tickets. Running a social comment giveaway with <code>#hashtag</code> filtering, deduplication, and a Winner Certificate? Use our no-login <a href="/instagram-giveaway-picker" className={linkClass}>Instagram giveaway picker</a>.</li>
             <li><strong>Gift exchanges</strong> — drawing names where nobody can pick themselves or their partner? Use the <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link> with exclusions and private reveal links.</li>
             <li><strong>Game night</strong> — decide who goes first in <Link prefetch={false} href="/charades" className={linkClass}>charades</Link> or who answers the next <Link prefetch={false} href="/hot-seat-questions" className={linkClass}>hot seat question</Link>.</li>
           </ul>

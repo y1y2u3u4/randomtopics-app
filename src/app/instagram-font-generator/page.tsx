@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -109,6 +110,7 @@ export default function InstagramFontGeneratorPage() {
         </>
       }
       related={[
+        { href: "/instagram-giveaway-picker", label: "Instagram giveaway picker" },
         { href: "/freaky-font-generator", label: "Freaky font generator" },
         { href: "/random-aesthetic-generator", label: "Random aesthetic generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
@@ -180,6 +182,10 @@ export default function InstagramFontGeneratorPage() {
             <Link prefetch={false} href="/aesthetic-username-generator" className={linkClass}>
               aesthetic username generator
             </Link>
+            . Hosting a contest on your feed? Draw fair comment winners with zero login using our{" "}
+            <a href="/instagram-giveaway-picker" className={linkClass}>
+              Instagram giveaway picker
+            </a>
             .
           </p>
         </>

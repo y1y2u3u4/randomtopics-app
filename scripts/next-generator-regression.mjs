@@ -42,6 +42,7 @@ const expected = [
   "/icebreaker-questions",
   "/imposter-game",
   "/instagram-font-generator",
+  "/instagram-giveaway-picker",
   "/investment-calculator",
   "/last-name-generator",
   "/loan-calculator",

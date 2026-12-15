@@ -1306,6 +1306,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Website Generator" },
     detail: { en: "75 safe SFW Fun, Science, Art, Games & Relax sites with preview first" },
   },
+  {
+    href: "/instagram-giveaway-picker",
+    emoji: "🎁",
+    label: { en: "Instagram Giveaway Picker" },
+    detail: { en: "No-login comment winner picker, dedupe, #hashtag filter & certificate" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

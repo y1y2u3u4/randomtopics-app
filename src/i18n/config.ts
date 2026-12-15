@@ -399,6 +399,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/subscript-generator",
   "/username-generator",
   "/city-name-generator",
+  "/instagram-giveaway-picker",
 ]);
 
 /** Spanish-only editorial pages with no honest one-to-one English alternate. */
