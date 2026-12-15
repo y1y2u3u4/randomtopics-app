@@ -62,9 +62,9 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
       <Navbar showLocaleSwitcher={showLocaleSwitcher} />
       <main className={`flex-1 ${getMainSemanticClassName(path)}`}>
         {path === copy.homeHref ? null : <Breadcrumb items={[{ label: copy.homeLabel, href: copy.homeHref }, { label: title }]} />}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
-          <h1 className="section-heading text-3xl sm:text-4xl text-[var(--text-primary)]">{title}</h1>
-          <p className="mt-4 text-[var(--text-secondary)] leading-relaxed">{lead}</p>
+        <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-4 sm:pt-8 sm:pb-5 text-center">
+          <h1 className="section-heading text-2xl sm:text-4xl text-[var(--text-primary)]">{title}</h1>
+          <p className="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">{lead}</p>
           {mainPage && (
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               {mainPage.prefix}{" "}
@@ -72,7 +72,7 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
             </p>
           )}
           <p className="mt-2 text-xs text-[var(--text-muted)]">{copy.meta.replace("{n}", String(total))}</p>
-        </section>
+        </header>
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
           <LocaleTopicPicker groups={groups} mode={mode} buttonLabel={buttonLabel} ui={copy.ui} />

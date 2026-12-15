@@ -25,7 +25,7 @@ export function pickerMetadata(kind: PickerKind): Metadata {
 }
 export default function RandomPickerPage({kind}: {kind: PickerKind}) {
   const c=PICKER_PAGES[kind],items=pickerItems(kind),groups=[...new Set(items.map(p=>p.group))];
-  return <><Navbar /><main className={`flex-1 ${getMainSemanticClassName(`/${c.slug}`)}`}><Breadcrumb items={[{label:"Home",href:"/"},{label:c.name}]} /><div className={TOOL_DESKTOP_SHELL_CLASS}><div className="min-w-0 flex-1"><div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
+  return <><Navbar /><main className={`flex-1 ${getMainSemanticClassName(`/${c.slug}`)}`}><Breadcrumb items={[{label:"Home",href:"/"},{label:c.name}]} /><div className={TOOL_DESKTOP_SHELL_CLASS}><div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]"><div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
     <header className="py-5 sm:py-8 text-center"><h1 className="text-3xl sm:text-4xl font-extrabold" style={{fontFamily:"var(--font-display)"}}>{"h1" in c ? c.h1 : c.name}</h1><p className="text-base text-[var(--text-secondary)] mt-3">{c.intro}</p><p className="mt-2 text-xs text-[var(--text-secondary)]">{items.length} choices · Free · No account</p></header>
     <RandomPicker key={kind} kind={kind} />
     <TryNext path={`/${c.slug}`} />

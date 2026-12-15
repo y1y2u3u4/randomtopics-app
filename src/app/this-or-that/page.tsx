@@ -71,7 +71,7 @@ export default function ThisOrThatPage() {
       <main className="flex-1 mv-content mv-content-this-or-that">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "This or That" }]} />
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             <KidsVersionSwitch general="/this-or-that" kids="/this-or-that/kids" active="general" />
             <PartyIllustration game="this-or-that" />
             <PartyGenerator

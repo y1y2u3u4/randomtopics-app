@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import ThemeGenerator from "@/components/generators/ThemeGenerator";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
@@ -7,8 +7,10 @@ import { THEMES, THEME_USES, themeGenerator } from "@/lib/generators/themes";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/random-theme-generator";
-const TITLE = `Random Theme Generator: ${THEMES.length} Themes for Parties & Writing`;
-const DESCRIPTION = `Free random theme generator with ${THEMES.length}+ themes for parties, writing, drawing, photography, events, classrooms and game jams. Filter by use and mood, draw without repeats, copy or share.`;
+// Old title (rollback, 2026-12-15 #1559, 56 chars): `Random Theme Generator: ${THEMES.length} Themes for Parties & Writing`
+// Old desc  (rollback, 2026-12-15 #1559, 194 chars): `Free random theme generator with ${THEMES.length}+ themes for parties, writing, drawing, photography, events, classrooms and game jams. Filter by use and mood, draw without repeats, copy or share.`
+const TITLE = `Random Theme Generator: ${THEMES.length}+ Free Party, Art & Story Ideas`;
+const DESCRIPTION = `Free instant random theme generator: ${THEMES.length}+ themes for parties, art, writing, photos & game jams. Filter by use & mood, no repeats, no signup.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -57,10 +59,10 @@ export default function RandomThemeGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Theme Generator"
-      heading={["Random Theme", "Generator"]}
-      intro={`${THEMES.length}+ themes for parties, writing, art, photography, events, classrooms and game jams. Filter by use and mood, no repeats.`}
+      heading={["Random Theme Generator:", "Free Instant Ideas"]}
+      intro={`${THEMES.length}+ curated themes for parties, art, writing, photography & game jams — click Generate for instant ideas, filter by mood, zero repeats, no signup.`}
       description={DESCRIPTION}
-      updated="2026-10-27"
+      updated="2026-12-15"
       faq={FAQ}
       related={[
         { href: "/random-drawing-generator", label: "Random drawing generator" },
@@ -86,8 +88,8 @@ export default function RandomThemeGeneratorPage() {
           <SectionTitle>Pick the use, then the mood</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Party and event themes</strong> — guest activities, decor and one anchor food or game, not only a colour scheme.</li>
-            <li><strong>Writing themes</strong> — story questions you can answer in a scene or a novel. Pair with <Link prefetch={false} href="/topics/writing-prompts-for-kids" className={linkClass}>writing prompts</Link>.</li>
-            <li><strong>Art and drawing themes</strong> — subjects with a built-in contrast. More in the <Link prefetch={false} href="/random-drawing-generator" className={linkClass}>random drawing generator</Link>.</li>
+            <li><strong>Writing themes</strong> — story questions you can answer in a scene or a novel. Pair with <a href="/topics/writing-prompts-for-kids" className={linkClass}>writing prompts</a>.</li>
+            <li><strong>Art and drawing themes</strong> — subjects with a built-in contrast. More in the <a href="/random-drawing-generator" className={linkClass}>random drawing generator</a>.</li>
             <li><strong>Photography themes</strong> — a constraint you can finish on one walk.</li>
             <li><strong>Classroom themes</strong> — week or unit themes that tie several subjects together.</li>
             <li><strong>Game jam themes</strong> — short, open prompts that can be read in several ways.</li>
@@ -96,8 +98,8 @@ export default function RandomThemeGeneratorPage() {
           <p>
             Choose <strong>Game jam</strong> under use and roll a few themes. Jam themes here are two to four words, such as Only One Button or
             Shrinking World, so a team can read them as a mechanic, a setting or a story. For a 48-hour jam, roll five, give everyone one vote and
-            keep the runner-up as a twist. Pair it with the <Link prefetch={false} href="/random-concept-generator" className={linkClass}>random concept generator</Link> for
-            a game premise, or run a <Link prefetch={false} href="/bracket-maker" className={linkClass}>bracket</Link> to let the group pick the final theme.
+            keep the runner-up as a twist. Pair it with the <a href="/random-concept-generator" className={linkClass}>random concept generator</a> for
+            a game premise, or run a <a href="/bracket-maker" className={linkClass}>bracket</a> to let the group pick the final theme.
           </p>
           <SectionTitle>Tips for using a random theme</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">

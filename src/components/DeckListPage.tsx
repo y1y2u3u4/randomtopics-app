@@ -51,7 +51,7 @@ export default function DeckListPage(c: DeckListConfig) {
       <main className={`flex-1 ${getMainSemanticClassName(c.path)}`}>
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: c.name }]} />
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
               <header className="text-center py-4 sm:py-6">
                 <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>{c.name}</h1>

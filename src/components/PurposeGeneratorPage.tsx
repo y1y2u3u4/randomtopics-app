@@ -28,7 +28,7 @@ export default function PurposeGeneratorPage({ config }: { config: PurposeGenera
         ]} />
 
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-10 text-center">
               <p className="text-4xl mb-4" aria-hidden="true">{config.emoji}</p>
               <h1 className="section-heading text-4xl sm:text-6xl font-extrabold mb-4">{config.title}</h1>

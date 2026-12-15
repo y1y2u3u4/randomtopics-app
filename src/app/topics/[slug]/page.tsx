@@ -212,7 +212,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         />
 
         {/* Hero */}
-        <div className={`text-center ${isTwoTruths || bank || article.slug === "ethical-dilemma-questions" || article.slug === "most-likely-to-questions" ? "pt-8 sm:pt-12 pb-8" : "pt-12 sm:pt-20 pb-8 sm:pb-12"} max-w-4xl mx-auto px-4 sm:px-6`}>
+        <div className={`text-center ${isTwoTruths || bank || article.slug === "ethical-dilemma-questions" || article.slug === "most-likely-to-questions" || article.slug === "random-questions-to-ask-friends" ? "pt-6 sm:pt-10 pb-6" : "pt-12 sm:pt-20 pb-8 sm:pb-12"} max-w-4xl mx-auto px-4 sm:px-6`}>
           <h1
             className="section-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 leading-[1.15] tracking-tight"
           >
@@ -381,15 +381,31 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </section>
         )}
 
-        {(article.slug === "random-topics-to-talk-about-with-friends" || article.slug === "psychology-topics-to-talk-about") && (
+        {(article.slug === "random-topics-to-talk-about-with-friends" || article.slug === "psychology-topics-to-talk-about" || article.slug === "random-questions-to-ask-friends") && (
           <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-10">
             <InlineQuestionGenerator
               items={articleItems}
               groups={article.sections.map((section) => ({ label: section.heading, items: section.items }))}
-              title={article.slug === "psychology-topics-to-talk-about" ? "Pick a Random Psychology Topic" : "Pick a Random Topic to Talk About"}
-              description={`Draw from all ${articleItems.length} topics without repeats, or filter to one section. Copy it for the group chat or read it out loud.`}
-              source={article.slug === "psychology-topics-to-talk-about" ? "psychology_topics_article" : "friends_topics_article"}
-              actionLabel="Give Me a Topic"
+              title={
+                article.slug === "psychology-topics-to-talk-about"
+                  ? "Pick a Random Psychology Topic"
+                  : article.slug === "random-questions-to-ask-friends"
+                    ? "Pick a Random Question to Ask Friends"
+                    : "Pick a Random Topic to Talk About"
+              }
+              description={
+                article.slug === "random-questions-to-ask-friends"
+                  ? `Draw from all ${articleItems.length} funny, deep, and weird questions without repeats, or filter by vibe. Copy for group chats or ask out loud.`
+                  : `Draw from all ${articleItems.length} topics without repeats, or filter to one section. Copy it for the group chat or read it out loud.`
+              }
+              source={
+                article.slug === "psychology-topics-to-talk-about"
+                  ? "psychology_topics_article"
+                  : article.slug === "random-questions-to-ask-friends"
+                    ? "friends_questions_article"
+                    : "friends_topics_article"
+              }
+              actionLabel={article.slug === "random-questions-to-ask-friends" ? "Give Me a Question" : "Give Me a Topic"}
             />
           </section>
         )}

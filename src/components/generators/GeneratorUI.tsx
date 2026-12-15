@@ -249,66 +249,39 @@ export default function GeneratorUI(props: GeneratorUIProps) {
 
   return (
     <section id="tool" className="max-w-4xl mx-auto px-4 sm:px-6 scroll-mt-20">
-      <div className={`glass-card p-5 sm:p-8 ${lockable ? "flex flex-col" : ""}`}>
-        {presets && presets.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Quick picks">
-            {presets.map((p) => (
-              <button key={p.id} type="button" onClick={() => applyPreset(p.id, "chip")} className={chip(false)}>{p.label}</button>
-            ))}
+      <div className="glass-card p-5 sm:p-8 flex flex-col">
+        {/* Primary action stays first so Generate / Generate again is always above the fold and clear of bottom adhesion bars on mobile & desktop. */}
+        <div className="order-1">
+          <div className="flex flex-wrap items-center justify-center gap-3 flex-row">
+            <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+              {strings.howMany}
+              <select
+                value={count}
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  setCount(next);
+                  writeUrl(state, next, results);
+                }}
+                className="bg-[var(--bg-secondary)] border border-white/10 rounded-lg px-2 py-1.5 text-[var(--text-primary)]"
+              >
+                {counts.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <button type="button" onClick={run} disabled={size === 0} className="btn-generate disabled:opacity-40">
+              <span aria-hidden="true">🎲</span> {results.length ? strings.again : strings.generate}
+            </button>
           </div>
-        )}
-        {filters.map((group) => (
-          <div key={group.id} className="mb-4">
-            <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">{group.label}</p>
-            <div className="flex flex-wrap gap-2">
-              {group.multi && (
-                <button type="button" onClick={() => toggle(group, "")} className={chip((state[group.id] ?? []).length === 0)}>
-                  {strings.all}
-                </button>
-              )}
-              {group.options.map((o) => {
-                const active = group.multi
-                  ? (state[group.id] ?? []).includes(o.value)
-                  : (state[group.id]?.[0] ?? group.options[0].value) === o.value;
-                return (
-                  <button key={o.value} type="button" onClick={() => toggle(group, o.value)} className={chip(active)} aria-pressed={active}>
-                    {o.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-
-        <div className={`flex flex-wrap items-center justify-center gap-3 ${lockable ? "order-first mb-4" : "mt-6 flex-col sm:flex-row"}`}>
-          <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-            {strings.howMany}
-            <select
-              value={count}
-              onChange={(e) => {
-                const next = Number(e.target.value);
-                setCount(next);
-                writeUrl(state, next, results);
-              }}
-              className="bg-[var(--bg-secondary)] border border-white/10 rounded-lg px-2 py-1.5 text-[var(--text-primary)]"
-            >
-              {counts.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <button type="button" onClick={run} disabled={size === 0} className="btn-generate disabled:opacity-40">
-            <span aria-hidden="true">🎲</span> {results.length ? strings.again : strings.generate}
-          </button>
+          <p className="text-xs text-[var(--text-muted)] text-center mt-2.5">
+            {size === 0 ? strings.noMatch : strings.poolSize(size)}
+          </p>
         </div>
-        <p className="text-xs text-[var(--text-muted)] text-center mt-3">
-          {size === 0 ? strings.noMatch : strings.poolSize(size)}
-        </p>
 
-        <div aria-live="polite" className="mt-6" data-generator-results>
+        <div aria-live="polite" className={shown.length > 0 ? "order-2 mt-5" : "order-4 mt-5"} data-generator-results>
           {shown.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center">
-              <p className="text-[var(--text-muted)] text-sm mb-4">{strings.empty}</p>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-center">
+              <p className="text-[var(--text-muted)] text-sm mb-3">{strings.empty}</p>
               {preview.length > 0 && (
                 <ul className="text-left max-w-md mx-auto space-y-2 opacity-70">
                   {preview.map((r) => (
@@ -378,20 +351,54 @@ export default function GeneratorUI(props: GeneratorUIProps) {
               ))}
             </ul>
           )}
+
+          {pageId && <p className="text-xs text-center text-[var(--text-muted)] mt-3">Press Space or Enter to draw again.</p>}
+          {history.length > 1 && <p className="text-sm text-[var(--text-secondary)] mt-3 text-center"><span className="text-xs uppercase tracking-widest text-[var(--text-muted)]">History: </span>{history.slice(1, 9).join(" · ")}</p>}
+
+          {shown.length > 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
+              <button type="button" onClick={() => doCopy("copy")} className="px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors">
+                {flash === "copy" ? strings.copied : strings.copy}
+              </button>
+              <button type="button" onClick={() => doCopy("share")} className="px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors">
+                {flash === "share" ? strings.shared : strings.share}
+              </button>
+              {props.footer}
+            </div>
+          )}
         </div>
 
-        {pageId && <p className="text-xs text-center text-[var(--text-muted)] mt-3">Press Space or Enter to draw again.</p>}
-        {history.length > 1 && <p className="text-sm text-[var(--text-secondary)] mt-3 text-center"><span className="text-xs uppercase tracking-widest text-[var(--text-muted)]">History: </span>{history.slice(1, 9).join(" · ")}</p>}
-
-        {shown.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-5">
-            <button type="button" onClick={() => doCopy("copy")} className="px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors">
-              {flash === "copy" ? strings.copied : strings.copy}
-            </button>
-            <button type="button" onClick={() => doCopy("share")} className="px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors">
-              {flash === "share" ? strings.shared : strings.share}
-            </button>
-            {props.footer}
+        {(Boolean(presets?.length) || filters.length > 0) && (
+          <div className="order-3 mt-5 pt-5 border-t border-white/5">
+            {presets && presets.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Quick picks">
+                {presets.map((p) => (
+                  <button key={p.id} type="button" onClick={() => applyPreset(p.id, "chip")} className={chip(false)}>{p.label}</button>
+                ))}
+              </div>
+            )}
+            {filters.map((group) => (
+              <div key={group.id} className="mb-4 last:mb-0">
+                <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">{group.label}</p>
+                <div className="flex flex-wrap gap-2">
+                  {group.multi && (
+                    <button type="button" onClick={() => toggle(group, "")} className={chip((state[group.id] ?? []).length === 0)}>
+                      {strings.all}
+                    </button>
+                  )}
+                  {group.options.map((o) => {
+                    const active = group.multi
+                      ? (state[group.id] ?? []).includes(o.value)
+                      : (state[group.id]?.[0] ?? group.options[0].value) === o.value;
+                    return (
+                      <button key={o.value} type="button" onClick={() => toggle(group, o.value)} className={chip(active)} aria-pressed={active}>
+                        {o.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>

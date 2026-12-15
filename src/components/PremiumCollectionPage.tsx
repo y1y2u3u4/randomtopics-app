@@ -108,7 +108,7 @@ export default function PremiumCollectionPage({ config }: { config: PremiumColle
 
         {config.faqSchema && <FaqSchema items={config.faq} />}
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             <header className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-9 text-center">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--neon-cyan)]">{config.eyebrow}</p>
               <h1 className="section-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-3 leading-[1.1] tracking-tight">

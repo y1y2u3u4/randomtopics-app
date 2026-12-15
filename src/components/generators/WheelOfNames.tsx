@@ -348,13 +348,13 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   return (
     <section className="max-w-4xl mx-auto px-4 sm:px-6">
       <div className="glass-card p-4 sm:p-8 grid md:grid-cols-2 gap-6 items-start">
-        <div className={extended ? "flex flex-col" : undefined}>
+        <div className="flex flex-col">
           {(classroomAttendance ? names.length >= 2 && shownEntries.length >= 1 : shownEntries.length >= 2) ? (
-            <div className={extended ? "order-2 w-full max-w-[250px] sm:max-w-[360px] md:max-w-none mx-auto" : undefined}>
+            <div className="order-2 w-full max-w-[250px] sm:max-w-[320px] mx-auto">
             <SpinWheel segments={segments} target={target} onDone={done} ariaLabel={ui.aria(shownEntries.length)} />
             </div>
           ) : classroomAttendance && summary.allAbsent ? (
-            <div data-all-absent-state className={`${extended ? "order-2 " : ""}aspect-square w-full max-w-[250px] sm:max-w-[360px] md:max-w-none mx-auto rounded-full border-2 border-dashed border-amber-400/50 bg-amber-500/5 flex flex-col items-center justify-center text-center p-6 sm:p-8 gap-3`}>
+            <div data-all-absent-state className="order-2 aspect-square w-full max-w-[250px] sm:max-w-[320px] mx-auto rounded-full border-2 border-dashed border-amber-400/50 bg-amber-500/5 flex flex-col items-center justify-center text-center p-6 sm:p-8 gap-3">
               <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{ui.allAbsentTitle}</p>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-[220px]">{ui.allAbsentHint}</p>
               <button
@@ -384,12 +384,13 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           ) : (
             <div className={`${extended ? "order-2 " : ""}aspect-square max-w-[360px] mx-auto rounded-full border-2 border-dashed border-white/15 flex items-center justify-center text-center p-8 text-[var(--text-muted)]`}>{ui.needTwo}</div>
           )}
-          <div className={`text-center ${extended ? "order-3 mt-3 min-h-16" : "mt-4 min-h-20"}`} aria-live="polite">
+          <div className="text-center order-3 mt-3 min-h-16" aria-live="polite">
             {spinning ? <p className="text-xl text-[var(--text-muted)]">{ui.spinning}</p>
               : winner ? <><p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{ui.winner}</p><p className="text-3xl sm:text-4xl font-extrabold gradient-text break-words" style={{ fontFamily: "var(--font-display)" }} data-wheel-winner>{winner}</p></>
               : <p className="text-[var(--text-muted)]">{ui.pressSpin}</p>}
           </div>
-          <div className={`flex justify-center ${extended ? "order-1 mb-3 md:order-4 md:mb-0" : ""}`}><button type="button" className="btn-generate" disabled={!canSpin} onClick={spin}>🎡 {winner ? ui.spinAgain : ui.spin}</button></div>
+          {/* Keep Spin CTA at top of wheel column on both mobile & desktop so bottom adhesion ads never occlude it. */}
+          <div className="flex justify-center order-1 mb-3"><button type="button" className="btn-generate" disabled={!canSpin} onClick={spin}>🎡 {winner ? ui.spinAgain : ui.spin}</button></div>
         </div>
         <div>
           <label htmlFor="wheel-names" className="block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">{extended ? ui.namesExtended : ui.names}{names.length}{names.length >= MAX ? `, max ${MAX}` : ""})</label>

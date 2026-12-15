@@ -113,8 +113,56 @@ export default function LocaleTopicPicker({ groups, mode = "card", buttonLabel, 
     .join(", ")})`;
 
   return (
-    <div className="glass-card p-5 sm:p-8">
-      <div className="flex flex-wrap gap-2" role="group" aria-label={ui.chooseCategory}>
+    <div className="glass-card p-5 sm:p-8 flex flex-col">
+      {mode === "wheel" && (
+        <div className="order-1 relative mx-auto mb-5 h-52 w-52 sm:h-60 sm:w-60" aria-hidden="true">
+          <div className="absolute left-1/2 -top-2 z-10 h-0 w-0 -translate-x-1/2 border-x-[10px] border-t-[18px] border-x-transparent border-t-[var(--text-primary)]" />
+          <div
+            className="h-full w-full rounded-full border-4 border-[var(--text-primary)]/20"
+            style={{
+              background: gradient,
+              transform: `rotate(${rotation}deg)`,
+              transition: spinning ? "transform 2.2s cubic-bezier(0.17, 0.67, 0.21, 1)" : "none",
+            }}
+          />
+        </div>
+      )}
+
+      {/* Keep primary draw button and live result at the top of the card so mobile (390px) and desktop (1280px) stay above the fold and clear of bottom adhesion bars. */}
+      <div className="order-2 flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={pick} disabled={spinning} className="btn-generate disabled:opacity-50">
+          {mode === "wheel" ? ui.spin : buttonLabel ?? ui.defaultButton}
+        </button>
+        {mode === "timer" && topic && (
+          <button type="button" onClick={() => setSecondsLeft(60)} className="min-h-11 rounded-lg border border-[var(--neon-cyan)]/40 px-5 text-sm text-[var(--neon-cyan)]">
+            {secondsLeft === null ? ui.startTimer : ui.restartTimer}
+          </button>
+        )}
+        {topic && (
+          <button type="button" onClick={copy} className="min-h-11 rounded-lg border border-[var(--text-muted)]/40 px-5 text-sm text-[var(--text-secondary)]">
+            {copied ? ui.copied : ui.copy}
+          </button>
+        )}
+      </div>
+
+      <div className="order-3 mt-4 min-h-20 rounded-xl border border-[var(--neon-cyan)]/25 p-4 sm:p-5 text-center" aria-live="polite">
+        {topic ? (
+          <p className="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">{topic}</p>
+        ) : (
+          <p className="text-sm sm:text-base text-[var(--text-muted)]">{spinning ? ui.spinning : ui.prompt}</p>
+        )}
+        {mode === "timer" && secondsLeft !== null && (
+          <p className={`mt-3 text-3xl font-bold tabular-nums ${secondsLeft === 0 ? "text-[var(--neon-pink,#f472b6)]" : "text-[var(--neon-cyan)]"}`}>
+            {secondsLeft === 0 ? ui.timeUp : `0:${String(secondsLeft).padStart(2, "0")}`}
+          </p>
+        )}
+      </div>
+
+      <p className="order-4 mt-3 text-center text-xs text-[var(--text-muted)]">
+        {pool.length} {ui.topicsWord} · {seen > 0 ? `${seen} ${ui.shownWord} · ` : ""}{ui.noRepeat}
+      </p>
+
+      <div className="order-5 mt-5 pt-4 border-t border-white/5 flex flex-wrap justify-center gap-2" role="group" aria-label={ui.chooseCategory}>
         {[{ id: "all", label: ui.all }, ...groups].map((g) => (
           <button
             key={g.id}
@@ -131,52 +179,6 @@ export default function LocaleTopicPicker({ groups, mode = "card", buttonLabel, 
           </button>
         ))}
       </div>
-
-      {mode === "wheel" && (
-        <div className="relative mx-auto mt-6 h-56 w-56 sm:h-64 sm:w-64" aria-hidden="true">
-          <div className="absolute left-1/2 -top-2 z-10 h-0 w-0 -translate-x-1/2 border-x-[10px] border-t-[18px] border-x-transparent border-t-[var(--text-primary)]" />
-          <div
-            className="h-full w-full rounded-full border-4 border-[var(--text-primary)]/20"
-            style={{
-              background: gradient,
-              transform: `rotate(${rotation}deg)`,
-              transition: spinning ? "transform 2.2s cubic-bezier(0.17, 0.67, 0.21, 1)" : "none",
-            }}
-          />
-        </div>
-      )}
-
-      <div className="mt-6 min-h-24 rounded-xl border border-[var(--neon-cyan)]/25 p-5 text-center" aria-live="polite">
-        {topic ? (
-          <p className="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">{topic}</p>
-        ) : (
-          <p className="text-[var(--text-muted)]">{spinning ? ui.spinning : ui.prompt}</p>
-        )}
-        {mode === "timer" && secondsLeft !== null && (
-          <p className={`mt-3 text-3xl font-bold tabular-nums ${secondsLeft === 0 ? "text-[var(--neon-pink,#f472b6)]" : "text-[var(--neon-cyan)]"}`}>
-            {secondsLeft === 0 ? ui.timeUp : `0:${String(secondsLeft).padStart(2, "0")}`}
-          </p>
-        )}
-      </div>
-
-      <div className="mt-5 flex flex-wrap justify-center gap-3">
-        <button type="button" onClick={pick} disabled={spinning} className="btn-generate disabled:opacity-50">
-          {mode === "wheel" ? ui.spin : buttonLabel ?? ui.defaultButton}
-        </button>
-        {mode === "timer" && topic && (
-          <button type="button" onClick={() => setSecondsLeft(60)} className="min-h-11 rounded-lg border border-[var(--neon-cyan)]/40 px-5 text-sm text-[var(--neon-cyan)]">
-            {secondsLeft === null ? ui.startTimer : ui.restartTimer}
-          </button>
-        )}
-        {topic && (
-          <button type="button" onClick={copy} className="min-h-11 rounded-lg border border-[var(--text-muted)]/40 px-5 text-sm text-[var(--text-secondary)]">
-            {copied ? ui.copied : ui.copy}
-          </button>
-        )}
-      </div>
-      <p className="mt-4 text-center text-xs text-[var(--text-muted)]">
-        {pool.length} {ui.topicsWord} · {seen > 0 ? `${seen} ${ui.shownWord} · ` : ""}{ui.noRepeat}
-      </p>
     </div>
   );
 }

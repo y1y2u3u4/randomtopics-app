@@ -8,10 +8,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
 
+// Old title (rollback, 2026-12-15 #1559, 57 chars): "Debate Motions: 104 This House Would & BP Examples (Free)"
+// Old desc  (rollback, 2026-12-15 #1559, 142 chars): "104 free debate motions in This House Would & Believes format for BP, parliamentary & club debate. Browse by politics, AI, ethics & education."
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Debate Motions: 104 This House Would & BP Examples (Free)" },
+  title: { absolute: "Debate Motions: 104 This House Would Topics (BP & Free)" },
   description:
-    "104 free debate motions in This House Would & Believes format for BP, parliamentary & club debate. Browse by politics, AI, ethics & education.",
+    "Browse 104 free debate motions in This House Would & Believes format for BP, WSDC & club rounds—politics, AI, ethics & instant case prep notes.",
   keywords: [
     "debate motions",
     "debate motion",
@@ -254,18 +256,18 @@ export default function DebateMotionsPage() {
         />
 
         {/* Hero */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-8 text-center">
+        <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-5 sm:pt-10 sm:pb-6 text-center">
           <h1
-            className="text-3xl sm:text-5xl font-bold mb-4 text-[var(--text-primary)]"
+            className="text-3xl sm:text-5xl font-bold mb-3 text-[var(--text-primary)]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            100+ Debate <span className="gradient-text">Motions</span>
+            104 Debate <span className="gradient-text">Motions</span> (This House Would)
           </h1>
-          <p className="text-[var(--text-muted)] text-base sm:text-lg max-w-2xl mx-auto">
-            A ready-to-run motions bank in This House Would format — organized by theme, balanced for
-            real clash, and suitable for BP, parliamentary, World Schools, and club debate.
+          <p className="text-[var(--text-muted)] text-sm sm:text-lg max-w-2xl mx-auto">
+            104 balanced This House Would &amp; Believes debate motions across 8 themes — ready for BP,
+            WSDC, parliamentary, and club rounds, with instant case prep notes.
           </p>
-          <div className="flex flex-wrap justify-center gap-3 mt-6">
+          <div className="flex flex-wrap justify-center gap-3 mt-5">
             <Link prefetch={false} href="/debate" className="btn-generate inline-flex items-center gap-2 text-sm px-6 py-3">
               <span>🎲</span> Random Motion Generator
             </Link>
@@ -276,7 +278,7 @@ export default function DebateMotionsPage() {
               💬 Debate Question Generator
             </Link>
           </div>
-        </section>
+        </header>
 
         {/* Quick nav */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">

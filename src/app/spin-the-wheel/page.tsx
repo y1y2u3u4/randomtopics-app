@@ -70,7 +70,7 @@ export default function SpinTheWheelPage() {
       <main className="flex-1 mv-content mv-content-spin-the-wheel">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Spin the Wheel" }]} />
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             {/* Decorative banner; dropped on short screens so the Spin button stays in the first screen. */}
             <div className="[@media(max-height:900px)]:hidden">
               <PartyIllustration game="spin-the-wheel" />
