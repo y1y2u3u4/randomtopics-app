@@ -116,14 +116,6 @@ export default function AutoLoanCalculatorPage() {
         </>
       }
       related={[
-        { href: "/car-lease-calculator", label: "US Car Lease Payment Calculator" },
-        { href: "/personal-loan-calculator", label: "US Personal Loan Calculator" },
-        { href: "/dividend-calculator", label: "DRIP Dividend Reinvestment Calculator" },
-        { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
-        { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
-        { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
-        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
-        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
         { href: "/budget-calculator", label: "50/30/20 Monthly Budget Calculator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
@@ -271,38 +263,6 @@ export default function AutoLoanCalculatorPage() {
             , map monthly income into Needs, Wants, and Savings on the{" "}
             <Link prefetch={false} href="/budget-calculator" className={linkClass}>
               50/30/20 Budget Calculator
-            </Link>
-            , model student loan payoff and extra-payment interest savings on our{" "}
-            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
-              US Student Loan Calculator
-            </Link>
-            , convert annual salary and hourly pay across 7 pay periods with the{" "}
-            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
-              Salary to Hourly Calculator
-            </Link>
-            , uncover the real APR behind dealer origination fees on our{" "}
-            <Link prefetch={false} href="/apr-calculator" className={linkClass}>
-              True APR Calculator
-            </Link>
-            , estimate home equity lines with the{" "}
-            <Link prefetch={false} href="/heloc-calculator" className={linkClass}>
-              US HELOC Calculator
-            </Link>
-            , plan home purchase cash to close on our{" "}
-            <Link prefetch={false} href="/down-payment-calculator" className={linkClass}>
-              Down Payment Calculator
-            </Link>
-            , compare leasing with Depreciation, Money Factor ↔ APR, and Residual Value on the{" "}
-            <Link prefetch={false} href="/car-lease-calculator" className={linkClass}>
-              US Car Lease Calculator
-            </Link>
-            , estimate unsecured personal loan payments and origination fees on our{" "}
-            <Link prefetch={false} href="/personal-loan-calculator" className={linkClass}>
-              US Personal Loan Calculator
-            </Link>
-            , project DRIP passive dividend income on the{" "}
-            <Link prefetch={false} href="/dividend-calculator" className={linkClass}>
-              DRIP Dividend Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

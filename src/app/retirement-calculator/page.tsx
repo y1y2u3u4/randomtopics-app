@@ -117,15 +117,6 @@ export default function RetirementCalculatorPage() {
         </>
       }
       related={[
-        { href: "/fire-calculator", label: "US FIRE Early Retirement Calculator" },
-        { href: "/capital-gains-tax-calculator", label: "2026 US Capital Gains Tax Calculator" },
-        { href: "/debt-snowball-calculator", label: "Debt Snowball vs. Avalanche Calculator" },
-        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
-        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
-        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
-        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
-        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
-        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -269,42 +260,6 @@ export default function RetirementCalculatorPage() {
             , estimate net take-home pay after federal tax and 401(k) deductions on the{" "}
             <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
               US Paycheck Calculator
-            </Link>
-            , measure historical US CPI purchasing power and future inflation erosion on our{" "}
-            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
-              US Inflation Calculator
-            </Link>
-            , model fixed-income CD ladders for near-retirement cash on the{" "}
-            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
-              CD Calculator
-            </Link>
-            , compare homeownership vs. renting and investing on our{" "}
-            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
-              Rent vs. Buy Calculator
-            </Link>
-            , calculate workplace employer match and IRS contribution caps on our{" "}
-            <Link prefetch={false} href="/401k-calculator" className={linkClass}>
-              US 401(k) Calculator
-            </Link>
-            , compare tax-free Roth compounding against a taxable brokerage on the{" "}
-            <Link prefetch={false} href="/roth-ira-calculator" className={linkClass}>
-              US Roth IRA Calculator
-            </Link>
-            , track total household assets and liabilities on our{" "}
-            <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
-              Personal Net Worth Calculator
-            </Link>
-            , map out Lean, Regular, and Fat early retirement ages on our{" "}
-            <Link prefetch={false} href="/fire-calculator" className={linkClass}>
-              US FIRE Calculator
-            </Link>
-            , estimate 2026 federal stock sale taxes on the{" "}
-            <Link prefetch={false} href="/capital-gains-tax-calculator" className={linkClass}>
-              US Capital Gains Tax Calculator
-            </Link>
-            , compare Snowball vs. Avalanche multi-debt payoff on our{" "}
-            <Link prefetch={false} href="/debt-snowball-calculator" className={linkClass}>
-              Debt Snowball Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

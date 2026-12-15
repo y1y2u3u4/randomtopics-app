@@ -112,9 +112,6 @@ export default function CompoundInterestCalculatorPage() {
         </>
       }
       related={[
-        { href: "/dividend-calculator", label: "DRIP Dividend Reinvestment Calculator" },
-        { href: "/personal-loan-calculator", label: "US Personal Loan Calculator" },
-        { href: "/car-lease-calculator", label: "US Car Lease Payment Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/retirement-calculator", label: "US 401(k) & Retirement Calculator" },
@@ -280,18 +277,6 @@ export default function CompoundInterestCalculatorPage() {
             , estimate net take-home pay per paycheck after federal tax, FICA, and 401(k) deductions on the{" "}
             <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
               US Paycheck Calculator
-            </Link>
-            , project DRIP dividend reinvestment and annual passive income on our{" "}
-            <Link prefetch={false} href="/dividend-calculator" className={linkClass}>
-              DRIP Dividend Calculator
-            </Link>
-            , estimate personal loan monthly payments, net proceeds, and origination fees on the{" "}
-            <Link prefetch={false} href="/personal-loan-calculator" className={linkClass}>
-              US Personal Loan Calculator
-            </Link>
-            , compute monthly car lease payments and money factor APR on our{" "}
-            <Link prefetch={false} href="/car-lease-calculator" className={linkClass}>
-              US Car Lease Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

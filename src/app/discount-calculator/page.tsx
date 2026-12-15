@@ -113,9 +113,6 @@ export default function DiscountCalculatorPage() {
         </>
       }
       related={[
-        { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
-        { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
-        { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
         { href: "/sales-tax-calculator", label: "US Sales Tax & Reverse Calculator" },
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/tip-calculator", label: "Tip & Bill Split Calculator" },
@@ -244,18 +241,6 @@ export default function DiscountCalculatorPage() {
             and{" "}
             <Link prefetch={false} href="/mortgage-calculator" className={linkClass}>
               US Mortgage Calculator
-            </Link>
-            , calculate business gross margin and target selling prices on our{" "}
-            <Link prefetch={false} href="/profit-margin-calculator" className={linkClass}>
-              Profit Margin Calculator
-            </Link>
-            , convert wholesale cost and markup % into retail prices on the{" "}
-            <Link prefetch={false} href="/markup-calculator" className={linkClass}>
-              Markup Calculator
-            </Link>
-            , find the exact monthly sales volume needed to cover overhead on our{" "}
-            <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
-              Break-Even Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

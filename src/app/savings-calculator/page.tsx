@@ -113,15 +113,6 @@ export default function SavingsCalculatorPage() {
         </>
       }
       related={[
-        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
-        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
-        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
-        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
-        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
-        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
-        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
-        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
-        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -285,42 +276,6 @@ export default function SavingsCalculatorPage() {
             , estimate net take-home pay after taxes and 401(k) deductions on the{" "}
             <Link prefetch={false} href="/paycheck-calculator" className={linkClass}>
               US Paycheck Calculator
-            </Link>
-            , lock in fixed certificate of deposit rates and 5-year ladders on our{" "}
-            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
-              CD Calculator
-            </Link>
-            , check real dollar purchasing power against US CPI history on the{" "}
-            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
-              US Inflation Calculator
-            </Link>
-            , compare renting vs. buying a home with your down-payment savings on our{" "}
-            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
-              Rent vs. Buy Calculator
-            </Link>
-            , project workplace retirement balances with employer match on our{" "}
-            <Link prefetch={false} href="/401k-calculator" className={linkClass}>
-              US 401(k) Calculator
-            </Link>
-            , compare tax-free Roth IRA compounding vs. a taxable account on the{" "}
-            <Link prefetch={false} href="/roth-ira-calculator" className={linkClass}>
-              US Roth IRA Calculator
-            </Link>
-            , track cash, investments, and debts together on our{" "}
-            <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
-              Personal Net Worth Calculator
-            </Link>
-            , size your 3-to-12-month essential cash cushion on our{" "}
-            <Link prefetch={false} href="/emergency-fund-calculator" className={linkClass}>
-              Emergency Fund Calculator
-            </Link>
-            , compare total and annualized investment returns on the{" "}
-            <Link prefetch={false} href="/roi-calculator" className={linkClass}>
-              ROI Calculator
-            </Link>
-            , solve multi-year compound annual growth rates and forecasts on our{" "}
-            <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
-              CAGR Calculator
             </Link>
             , or explore all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

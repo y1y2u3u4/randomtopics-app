@@ -112,17 +112,6 @@ export default function MortgageCalculatorPage() {
         </>
       }
       related={[
-        { href: "/home-affordability-calculator", label: "US Home Affordability (28/36 DTI) Calculator" },
-        { href: "/refinance-calculator", label: "US Mortgage Refinance Calculator" },
-        { href: "/rental-property-calculator", label: "US Rental Property Cash Flow Calculator" },
-        { href: "/heloc-calculator", label: "US HELOC (Home Equity) Calculator" },
-        { href: "/down-payment-calculator", label: "US Home Down Payment Calculator" },
-        { href: "/apr-calculator", label: "True APR & Loan Fee Calculator" },
-        { href: "/rent-vs-buy-calculator", label: "US Rent vs. Buy Calculator" },
-        { href: "/cd-calculator", label: "US CD (Certificate of Deposit) Calculator" },
-        { href: "/inflation-calculator", label: "US Inflation & Purchasing Power Calculator" },
-        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
-        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/discount-calculator", label: "Discount & Stackable Coupon Calculator" },
@@ -276,50 +265,6 @@ export default function MortgageCalculatorPage() {
             , grow your down-payment fund with APY compounding on the{" "}
             <Link prefetch={false} href="/savings-calculator" className={linkClass}>
               High-Yield Savings Calculator
-            </Link>
-            , factor education debt payoff into your monthly DTI on our{" "}
-            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
-              US Student Loan Calculator
-            </Link>
-            , convert annual salary and hourly wages across 7 pay periods on the{" "}
-            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
-              Salary to Hourly Calculator
-            </Link>
-            , compare buying vs. renting and investing the down payment on our{" "}
-            <Link prefetch={false} href="/rent-vs-buy-calculator" className={linkClass}>
-              US Rent vs. Buy Calculator
-            </Link>
-            , lock in fixed APY yields on your down-payment cash with the{" "}
-            <Link prefetch={false} href="/cd-calculator" className={linkClass}>
-              CD Calculator
-            </Link>
-            , measure long-term dollar purchasing power on our{" "}
-            <Link prefetch={false} href="/inflation-calculator" className={linkClass}>
-              US Inflation Calculator
-            </Link>
-            , estimate home equity borrowing power with our{" "}
-            <Link prefetch={false} href="/heloc-calculator" className={linkClass}>
-              US HELOC Calculator
-            </Link>
-            , calculate cash to close and PMI across 3%–20% down on the{" "}
-            <Link prefetch={false} href="/down-payment-calculator" className={linkClass}>
-              Down Payment Calculator
-            </Link>
-            , compare true lender APR after points and origination fees on our{" "}
-            <Link prefetch={false} href="/apr-calculator" className={linkClass}>
-              True APR Calculator
-            </Link>
-            , solve 28/36 DTI Conservative, Comfortable, and Stretch buying budgets on the{" "}
-            <Link prefetch={false} href="/home-affordability-calculator" className={linkClass}>
-              Home Affordability Calculator
-            </Link>
-            , calculate break-even months and lifetime refi interest savings on our{" "}
-            <Link prefetch={false} href="/refinance-calculator" className={linkClass}>
-              Mortgage Refinance Calculator
-            </Link>
-            , underwrite rental cash flow, annual NOI, and Cap Rate on the{" "}
-            <Link prefetch={false} href="/rental-property-calculator" className={linkClass}>
-              Rental Property Calculator
             </Link>
             , or explore all free browser tools on{" "}
             <Link prefetch={false} href="/" className={linkClass}>

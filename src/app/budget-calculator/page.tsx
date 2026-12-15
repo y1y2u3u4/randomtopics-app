@@ -113,20 +113,6 @@ export default function BudgetCalculatorPage() {
         </>
       }
       related={[
-        { href: "/freelance-rate-calculator", label: "Freelance Hourly & Project Rate Calculator" },
-        { href: "/self-employment-tax-calculator", label: "2026 US 1099 Self-Employment Tax Calculator" },
-        { href: "/hourly-to-salary-calculator", label: "Hourly to Salary Calculator" },
-        { href: "/emergency-fund-calculator", label: "Emergency Fund Goal Calculator" },
-        { href: "/roi-calculator", label: "ROI & Annualized Return Calculator" },
-        { href: "/cagr-calculator", label: "CAGR Compound Growth Calculator" },
-        { href: "/profit-margin-calculator", label: "Profit Margin & Target Price Calculator" },
-        { href: "/markup-calculator", label: "Markup Calculator & Margin Chart" },
-        { href: "/break-even-calculator", label: "Break-Even Point Calculator" },
-        { href: "/401k-calculator", label: "US 401(k) & Employer Match Calculator" },
-        { href: "/roth-ira-calculator", label: "US Roth IRA Tax-Free Calculator" },
-        { href: "/net-worth-calculator", label: "Personal Net Worth Calculator" },
-        { href: "/student-loan-calculator", label: "US Student Loan Calculator" },
-        { href: "/salary-to-hourly-calculator", label: "Salary to Hourly Calculator" },
         { href: "/paycheck-calculator", label: "US Paycheck & Take-Home Pay Estimator" },
         { href: "/investment-calculator", label: "Investment & Index Fund Return Calculator" },
         { href: "/credit-card-payoff-calculator", label: "Credit Card Payoff Calculator" },
@@ -259,62 +245,6 @@ export default function BudgetCalculatorPage() {
             , project long-term index fund growth across 3 return scenarios on the{" "}
             <Link prefetch={false} href="/investment-calculator" className={linkClass}>
               Investment Calculator
-            </Link>
-            , plan extra monthly education debt payoff on our{" "}
-            <Link prefetch={false} href="/student-loan-calculator" className={linkClass}>
-              US Student Loan Calculator
-            </Link>
-            , convert annual salary to hourly pay across 7 periods on the{" "}
-            <Link prefetch={false} href="/salary-to-hourly-calculator" className={linkClass}>
-              Salary to Hourly Calculator
-            </Link>
-            , model workplace 401(k) employer matching and IRS caps on our{" "}
-            <Link prefetch={false} href="/401k-calculator" className={linkClass}>
-              US 401(k) Calculator
-            </Link>
-            , compare tax-free Roth IRA growth vs. a taxable account on the{" "}
-            <Link prefetch={false} href="/roth-ira-calculator" className={linkClass}>
-              US Roth IRA Calculator
-            </Link>
-            , track assets, liabilities, and debt-to-asset ratio on our{" "}
-            <Link prefetch={false} href="/net-worth-calculator" className={linkClass}>
-              Personal Net Worth Calculator
-            </Link>
-            , price products with exact gross margin and target price ladders on our{" "}
-            <Link prefetch={false} href="/profit-margin-calculator" className={linkClass}>
-              Profit Margin Calculator
-            </Link>
-            , convert wholesale markup % to gross margin on the{" "}
-            <Link prefetch={false} href="/markup-calculator" className={linkClass}>
-              Markup Calculator
-            </Link>
-            , model monthly fixed vs. variable costs to find break-even sales on our{" "}
-            <Link prefetch={false} href="/break-even-calculator" className={linkClass}>
-              Break-Even Calculator
-            </Link>
-            , size your 3-to-12-month essential cash reserve on our{" "}
-            <Link prefetch={false} href="/emergency-fund-calculator" className={linkClass}>
-              Emergency Fund Calculator
-            </Link>
-            , measure total and annualized investment returns on the{" "}
-            <Link prefetch={false} href="/roi-calculator" className={linkClass}>
-              ROI Calculator
-            </Link>
-            , calculate multi-year compound annual growth rates and forecasts on our{" "}
-            <Link prefetch={false} href="/cagr-calculator" className={linkClass}>
-              CAGR Calculator
-            </Link>
-            , reverse-calculate freelance hourly, day, and project rates on the{" "}
-            <Link prefetch={false} href="/freelance-rate-calculator" className={linkClass}>
-              Freelance Rate Calculator
-            </Link>
-            , estimate 2026 US 1099 self-employment and quarterly taxes on our{" "}
-            <Link prefetch={false} href="/self-employment-tax-calculator" className={linkClass}>
-              Self-Employment Tax Calculator
-            </Link>
-            , convert an hourly wage plus 1.5× overtime into annual pay on the{" "}
-            <Link prefetch={false} href="/hourly-to-salary-calculator" className={linkClass}>
-              Hourly to Salary Calculator
             </Link>
             , or browse all free browser utilities on{" "}
             <Link prefetch={false} href="/" className={linkClass}>
