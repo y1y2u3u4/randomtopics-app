@@ -123,28 +123,28 @@ export default function WheelGenerator({ mode = null, title, subtitle, directAns
   }, [mode, locale, sessionScope]);
 
   return (
-    <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
-      <div className="text-center mb-6 sm:mb-8">
+    <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 sm:pt-7">
+      <div className="text-center mb-4 sm:mb-6">
         <h1
-          className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
+          className="section-heading text-3xl sm:text-5xl font-extrabold mb-2.5"
           style={{ fontFamily: "var(--font-display)" }}
         >
           {title || t.wheel.title}
         </h1>
-        <p className="text-[var(--text-muted)] max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto">
           {subtitle || t.wheel.subtitle}
         </p>
         {directAnswer ? (
-          <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-2.5 text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
             {directAnswer}
           </p>
         ) : null}
       </div>
 
       {locale === "en" && !mode && !result && <SelectedTopicPractice returnSource="wheel" />}
-      <div className="glass-card p-6 sm:p-8 flex flex-col items-center">
-        {/* Wheel + pointer */}
-        <div className="relative" style={{ width: "min(100%, 340px, 40vh)" }}>
+      <div className="glass-card p-5 sm:p-6 flex flex-col items-center">
+        {/* Wheel + pointer — sized so both the wheel and Spin CTA stay above the fold and clear of bottom adhesion bars */}
+        <div className="relative" style={{ width: "min(100%, 260px, 32vh)" }}>
           {/* Pointer */}
           <div
             className="absolute left-1/2 -translate-x-1/2 z-10"
@@ -193,7 +193,7 @@ export default function WheelGenerator({ mode = null, title, subtitle, directAns
           </motion.div>
         </div>
 
-        <button onClick={spin} disabled={spinning} className="btn-generate mt-8 disabled:opacity-70">
+        <button onClick={spin} disabled={spinning} className="btn-generate mt-4 disabled:opacity-70">
           <span>🎡</span> {spinning ? t.wheel.spinning : result ? t.wheel.spinAgain : t.wheel.spin}
         </button>
 

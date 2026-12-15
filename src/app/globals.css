@@ -50,6 +50,12 @@
   scrollbar-color: var(--neon-purple) var(--bg-secondary);
 }
 
+/* Reserve scroll clearance for sticky Navbar (65px) and Mediavine bottom adhesion bars (50-100px). */
+html {
+  scroll-padding-top: 80px;
+  scroll-padding-bottom: 112px;
+}
+
 body {
   background: var(--bg-primary);
   color: var(--text-primary);

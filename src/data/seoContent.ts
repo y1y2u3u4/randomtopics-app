@@ -2029,18 +2029,20 @@ export const SEO_ARTICLES: SeoArticle[] = [
   },
 
   // 15. Random Questions to Ask Friends
+  // Old metaTitle (rollback, 2026-12-15 #1559, 56 chars): "70 Random Questions to Ask Friends for Fun Conversations"
+  // Old metaDescription (rollback, 2026-12-15 #1559, 145 chars): "Spark fun conversations with 70 random questions to ask friends—from hilarious hypotheticals to deep late-night topics for road trips & hangouts."
   {
     slug: "random-questions-to-ask-friends",
-    title: "70 Random Questions to Ask Friends for Fun Conversations",
-    metaTitle: "70 Random Questions to Ask Friends for Fun Conversations",
+    title: "70 Random Questions to Ask Friends (Funny & Deep)",
+    metaTitle: "Random Questions to Ask Friends: 70 Funny & Deep (Free)",
     metaDescription:
-      "Spark fun conversations with 70 random questions to ask friends—from hilarious hypotheticals to deep late-night topics for road trips & hangouts.",
-    heroTitle: "70 Random Questions to Ask Friends for Fun Conversations",
+      "70 random questions to ask friends—funny, deep, weird & this-or-that picks with a 1-click randomizer for road trips, hangouts & texting. Free!",
+    heroTitle: "70 Random Questions to Ask Friends (Funny & Deep)",
     heroSubtitle:
-      "The perfect mix of funny, random, and deep questions that keep friend group conversations going for hours.",
+      "Draw a random question in 1 click or browse all 70 funny, deep, and weird prompts for hangouts, road trips, and late-night chats — free, no signup.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
-    lastModified: "2026-04-08",
+    lastModified: "2026-12-15",
     sections: [
       {
         heading: "Random Hypotheticals",

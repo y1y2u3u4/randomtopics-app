@@ -85,18 +85,19 @@ export default function GeneratorPageShell(props: Props) {
         <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
           <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
-            <section className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-10 sm:pb-6" : heroHideOnShort ? "pt-6 sm:pt-8 pb-4" : "pt-10 pb-6"} text-center`}>
+            {/* Semantic <header> (not <section>) keeps Hero + Tool coupled above the fold so Mediavine's section-based in-content model places ads below the tool instead of between H1 and Generate. */}
+            <header className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-8 sm:pb-5" : heroHideOnShort ? "pt-4 sm:pt-6 pb-3" : "pt-5 pb-4 sm:pt-8 sm:pb-5"} text-center`}>
               {showHero && hero && (
                 // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
                 <img src={hero.src} alt={hero.alt} decoding="async"
                   {...(hero.width && hero.height ? { width: hero.width, height: hero.height } : (heroSizes as Record<string, { width: number; height: number }>)[hero.src])}
-                  className={`${hero.className ?? "mx-auto mb-6 h-28 sm:h-40 w-auto rounded-2xl"}${heroHideOnShort ? " [@media(max-height:900px)]:hidden" : ""}`} />
+                  className={`${hero.className ?? "mx-auto mb-4 h-24 sm:h-36 w-auto rounded-2xl"}${heroHideOnShort ? " [@media(max-height:900px)]:hidden" : ""}`} />
               )}
-              <h1 className={`section-heading ${compactHeroOnMobile ? "text-3xl mb-2 sm:mb-4" : "text-4xl mb-4"} sm:text-6xl font-extrabold`} style={{ fontFamily: "var(--font-display)" }}>
+              <h1 className={`section-heading ${compactHeroOnMobile ? "text-3xl mb-2 sm:mb-3" : "text-3xl sm:text-5xl mb-3"} font-extrabold`} style={{ fontFamily: "var(--font-display)" }}>
                 {heading[0]} <span className="gradient-text">{heading[1]}</span>
               </h1>
-              <p className={`text-[var(--text-muted)] max-w-xl mx-auto${compactHeroOnMobile ? " text-sm sm:text-base" : ""}`}>{intro}</p>
-            </section>
+              <p className={`text-[var(--text-muted)] max-w-xl mx-auto${compactHeroOnMobile ? " text-sm sm:text-base" : " text-sm sm:text-base"}`}>{intro}</p>
+            </header>
 
             {children}
             {NEXT_GENERATORS[path] && <NextGenerator path={path} />}

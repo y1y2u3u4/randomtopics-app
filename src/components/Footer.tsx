@@ -85,7 +85,7 @@ export default function Footer({ locale = defaultLocale }: { locale?: Locale }) 
   const headingStyle = { fontFamily: "var(--font-display)", color: "var(--text-secondary)" };
 
   return (
-    <footer className="mt-auto pt-16 pb-8 px-4 sm:px-6 relative">
+    <footer className="mt-auto pt-16 pb-28 px-4 sm:px-6 relative">
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{

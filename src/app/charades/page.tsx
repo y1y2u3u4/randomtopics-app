@@ -304,7 +304,7 @@ export default function CharadesPage() {
         />
 
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             {/* Hero */}
             <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
               <h1

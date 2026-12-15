@@ -76,7 +76,7 @@ export default function WouldYouRatherPage() {
           ]}
         />
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             <KidsVersionSwitch general="/would-you-rather" kids="/would-you-rather/kids" active="general" />
             <PartyIllustration game="would-you-rather" />
             <PartyGenerator

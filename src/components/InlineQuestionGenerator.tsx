@@ -107,17 +107,68 @@ export default function InlineQuestionGenerator({
   }, [locale, source]);
 
   return (
-    <div id={`generator-${source}`} className="glass-card scroll-mt-24 p-6 sm:p-8 border-[var(--neon-cyan)]/20 bg-gradient-to-br from-[rgba(0,229,255,0.05)] to-[rgba(255,45,120,0.04)]">
-      <div className="text-center">
+    <div id={`generator-${source}`} className="glass-card scroll-mt-24 p-5 sm:p-8 border-[var(--neon-cyan)]/20 bg-gradient-to-br from-[rgba(0,229,255,0.05)] to-[rgba(255,45,120,0.04)] flex flex-col">
+      <div className="order-1 text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--neon-cyan)]">
           {isSpanish ? "Generador incluido" : "Built-in generator"}
         </p>
-        <h2 className="mt-2 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">{title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{description}</p>
+        <h2 className="mt-1.5 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">{title}</h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{description}</p>
       </div>
 
+      {/* Keep primary CTA and live prompt above category chips so mobile & desktop stay above the fold and clear of bottom adhesion bars. */}
+      <div className="order-2 mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" data-generate-button onClick={generate} disabled={!pool.length} className="btn-generate">
+          <span aria-hidden="true">🎲</span> {current
+            ? (isSpanish ? "Siguiente pregunta" : "Next Prompt")
+            : (actionLabel ?? (isSpanish ? "Sacar una pregunta" : "Pick a Random Prompt"))}
+        </button>
+      </div>
+
+      <div className="order-3 mt-4 min-h-[6.5rem] rounded-2xl border border-white/10 bg-black/10 px-5 py-6 text-center" aria-live="polite">
+        <div className="flex min-h-[3.5rem] flex-col items-center justify-center">
+          {currentGroup ? <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--neon-cyan)]">{currentGroup}</p> : null}
+          <p className={`leading-relaxed ${current ? "text-xl sm:text-2xl font-semibold text-[var(--text-primary)]" : "text-sm text-[var(--text-muted)]"}`}>
+            {current ?? (isSpanish ? "Pulsa el botón para sacar una pregunta al azar." : "Choose a random prompt from the complete collection.")}
+          </p>
+        </div>
+        {current && currentSupport ? (
+          <div className="mx-auto mt-4 max-w-xl rounded-xl border border-white/10 p-4 text-left">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">{currentSupport.title}</h3>
+            <ol className="mt-2 space-y-1.5 pl-5 text-sm text-[var(--text-secondary)] list-decimal">
+              {currentSupport.items.map((item) => <li key={item}>{item}</li>)}
+            </ol>
+          </div>
+        ) : null}
+      </div>
+
+      {current ? (
+        <div className="order-4 mt-3">
+          <GeneratedResultActions
+            key={current}
+            text={current}
+            copyValue={currentSupport ? `${current}\n${currentSupport.title}:\n${currentSupport.items.map((item, index) => `${index + 1}. ${item}`).join("\n")}` : current}
+            copyLabel={currentSupport
+              ? (isSpanish ? "Copiar pregunta + guía" : "Copy prompt + framework")
+              : (isSpanish ? "Copiar pregunta" : "Copy prompt")}
+            shareTitle={title}
+            saveTopic={saveTopic}
+            locale={locale}
+            toolType="inline_question_generator"
+            contentSource={source}
+            actionSurface="article_inline_result"
+            showMessageCopy
+            isPostGenerate
+          />
+        </div>
+      ) : null}
+
+      <p className="order-5 mt-3 text-center text-xs text-[var(--text-muted)]">
+        {pool.length} {isSpanish ? "opciones en este filtro · sin repeticiones hasta completar la lista" : "prompts in this filter · no repeats until the collection is complete"}
+      </p>
+
       {groups.length > 1 ? (
-        <fieldset className="mt-6">
+        <fieldset className="order-6 mt-4 pt-4 border-t border-white/5">
           <legend className="sr-only">{isSpanish ? "Filtrar por categoría" : "Filter by category"}</legend>
           {groups.length > 5 ? (
             <label className="mx-auto block max-w-xl text-sm text-[var(--text-secondary)]">
@@ -147,54 +198,6 @@ export default function InlineQuestionGenerator({
           </div>}
         </fieldset>
       ) : null}
-
-      <div className="mt-6 min-h-[9rem] rounded-2xl border border-white/10 bg-black/10 px-6 py-8 text-center" aria-live="polite">
-        <div className="flex min-h-[5rem] flex-col items-center justify-center">
-          {currentGroup ? <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--neon-cyan)]">{currentGroup}</p> : null}
-          <p className={`leading-relaxed ${current ? "text-xl sm:text-2xl font-semibold text-[var(--text-primary)]" : "text-sm text-[var(--text-muted)]"}`}>
-            {current ?? (isSpanish ? "Pulsa el botón para sacar una pregunta al azar." : "Choose a random prompt from the complete collection.")}
-          </p>
-        </div>
-        {current && currentSupport ? (
-          <div className="mx-auto mt-5 max-w-xl rounded-xl border border-white/10 p-4 text-left">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">{currentSupport.title}</h3>
-            <ol className="mt-2 space-y-1.5 pl-5 text-sm text-[var(--text-secondary)] list-decimal">
-              {currentSupport.items.map((item) => <li key={item}>{item}</li>)}
-            </ol>
-          </div>
-        ) : null}
-      </div>
-
-      <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button type="button" data-generate-button onClick={generate} disabled={!pool.length} className="btn-generate">
-          <span aria-hidden="true">🎲</span> {current
-            ? (isSpanish ? "Siguiente pregunta" : "Next Prompt")
-            : (actionLabel ?? (isSpanish ? "Sacar una pregunta" : "Pick a Random Prompt"))}
-        </button>
-      </div>
-      {current ? (
-        <div className="mt-3">
-          <GeneratedResultActions
-            key={current}
-            text={current}
-            copyValue={currentSupport ? `${current}\n${currentSupport.title}:\n${currentSupport.items.map((item, index) => `${index + 1}. ${item}`).join("\n")}` : current}
-            copyLabel={currentSupport
-              ? (isSpanish ? "Copiar pregunta + guía" : "Copy prompt + framework")
-              : (isSpanish ? "Copiar pregunta" : "Copy prompt")}
-            shareTitle={title}
-            saveTopic={saveTopic}
-            locale={locale}
-            toolType="inline_question_generator"
-            contentSource={source}
-            actionSurface="article_inline_result"
-            showMessageCopy
-            isPostGenerate
-          />
-        </div>
-      ) : null}
-      <p className="mt-4 text-center text-xs text-[var(--text-muted)]">
-        {pool.length} {isSpanish ? "opciones en este filtro · sin repeticiones hasta completar la lista" : "prompts in this filter · no repeats until the collection is complete"}
-      </p>
     </div>
   );
 }

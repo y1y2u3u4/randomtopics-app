@@ -61,7 +61,7 @@ export default function NameGeneratorPage({ kind }: { kind: NameKind }) {
   return <div className={styles.page}><Navbar /><main className={`flex-1 ${getMainSemanticClassName(path)}`}>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: page.name }]} />
     <div className={TOOL_DESKTOP_SHELL_CLASS}>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12 [overflow-wrap:anywhere]">
           <header className="py-4 sm:py-7">
             <p className="text-xs text-[var(--text-secondary)]">{page.category}</p>
