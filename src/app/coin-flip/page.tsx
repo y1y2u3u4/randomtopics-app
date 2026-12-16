@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, {
   SectionTitle,
   linkClass,
@@ -10,16 +10,18 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/coin-flip";
-const UPDATED = "2026-12-13";
-const TITLE = "Flip a Coin Online — Fair 3D Coin Flipper (50/50)";
+const UPDATED = "2026-12-16";
+// Old title (rollback, 2026-12-16 #1586, 51 chars): "Flip a Coin Online — Fair 3D Coin Flipper (50/50)"
+// Old desc  (rollback, 2026-12-16 #1586, 136 chars): "Flip a fair 3D coin online with 50/50 Web Crypto odds. Play Best of 3/5/7, batch flip 10–100 coins, or set custom heads & tails choices."
+const TITLE = "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails)";
 const DESCRIPTION =
-  "Flip a fair 3D coin online with 50/50 Web Crypto odds. Play Best of 3/5/7, batch flip 10–100 coins, or set custom heads & tails choices.";
+  "Toss a coin online: instant 50/50 fair coin flip (heads or tails) with Best of 3/5/7 & multi-coin toss. Free, no popup ads on mobile & desktop.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
   title: TITLE,
   description: DESCRIPTION,
-  alt: "Flip a Coin Online — 3D metallic coin flipper with 50/50 Web Crypto odds, Best of 3/5/7, Multi-Flip 10–100, and custom two-choice labels",
+  alt: "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails) with instant 50/50 Web Crypto odds, Best of 3/5/7, and multi-coin toss",
 });
 
 export const metadata: Metadata = {
@@ -28,6 +30,9 @@ export const metadata: Metadata = {
   keywords: [
     "coin flip",
     "flip a coin",
+    "toss a coin",
+    "online coin toss",
+    "heads or tails",
     "flip a coin online",
     "3d coin flip",
     "virtual coin flip",
@@ -73,9 +78,19 @@ const MODE_GUIDE = [
 
 const FAQ = [
   {
-    question: "Is this 3D online coin flip strictly 50/50 fair?",
+    question: "How fair is an online coin toss?",
     answer:
-      "Yes. Every flip draws a uniform 32-bit integer from your browser's cryptographic random generator (window.crypto.getRandomValues) and checks its least-significant bit. Because 2³² is an exact multiple of 2, Heads and Tails each have an exact 50.0% probability with zero modulo bias, and every flip is completely independent of previous results.",
+      "This online coin toss is strictly 50/50 fair. Every flip draws a uniform 32-bit integer from your browser's cryptographic random generator (window.crypto.getRandomValues) and checks its least-significant bit. Because 2³² is an exact multiple of 2, Heads and Tails each have an exact 50.0% probability with zero modulo bias, and every toss is completely independent of previous results.",
+  },
+  {
+    question: "What is the heads or tails probability on each coin flip?",
+    answer:
+      "The heads or tails probability is always exactly 50% (1/2) per flip, regardless of what landed before—prior Tails never make Heads 'due' next. For consecutive streaks, the probability of flipping n heads (or tails) in a row is (1/2)ⁿ: 25% for 2 in a row, 12.5% for 3, 3.13% for 5 (1 in 32), and 0.10% for 10 in a row (1 in 1,024).",
+  },
+  {
+    question: "Can I flip multiple coins or play Best of 3/5/7?",
+    answer:
+      "Yes. Open the 'Multi-Flip' tab to toss 10, 50, or 100 coins at once in a single Web Crypto batch with a live Heads-vs-Tails distribution bar, exact percentages, and individual flip tokens. Or switch to 'Best of 3 / 5 / 7' to play a head-to-head series where the first side to 2, 3, or 4 wins clinches the match on a live scoreboard.",
   },
   {
     question: "How do I turn the coin flip into a custom two-option decision maker?",
@@ -83,29 +98,14 @@ const FAQ = [
       "Click 'Customize Heads / Tails' or choose the 'Custom Decision' coin style. Type any two choices—such as 'Order Pizza' and 'Cook at Home'—or tap a quick preset. Your custom labels appear directly on the 3D coin faces, scoreboard, live stats, and Copy Result summary.",
   },
   {
-    question: "How does Best of 3, Best of 5, or Best of 7 work?",
-    answer:
-      "Switch to the 'Best of 3 / 5 / 7' tab and select your series length. The first side to win a majority—2 wins in Best of 3, 3 wins in Best of 5, or 4 wins in Best of 7—clinches the series and triggers a winner banner. Click 'New Best of N' anytime to start a fresh match.",
-  },
-  {
-    question: "Can I flip a coin 10, 50, or 100 times at once?",
-    answer:
-      "Yes. Open the 'Multi-Flip' tab, pick 10, 50, or 100 coins, and click Flip. All outcomes are generated in a single Web Crypto batch and displayed with a proportional Heads-vs-Tails bar, exact percentages, and individual flip tokens—ideal for statistics homework or testing streaks.",
-  },
-  {
-    question: "What are the odds of flipping heads 5 or 10 times in a row?",
-    answer:
-      "Because flips are independent, the chance of flipping n consecutive heads is (1/2)ⁿ: 25% for 2 in a row, 12.5% for 3, 3.13% for 5 (1 in 32), and 0.10% for 10 in a row (1 in 1,024). Even so, streaks of 5 or 6 happen regularly inside a 100-flip session.",
-  },
-  {
-    question: "Is a digital coin flip fairer than flipping a real physical coin?",
+    question: "Is a digital coin toss fairer than flipping a real physical coin?",
     answer:
       "Slightly yes. A famous large-scale physics study of more than 350,000 real human coin tosses confirmed Persi Diaconis's model: physical coins tend to land on whichever side started face-up about 50.8% of the time due to tiny wobble (precession). A Web Crypto digital flip has no starting orientation, eliminating that ~0.8% bias.",
   },
   {
-    question: "Can I flip with the keyboard or mute the metallic sound?",
+    question: "Can I toss a coin with the keyboard or mute the metallic sound?",
     answer:
-      "Yes. Press the Spacebar anywhere outside text inputs to flip immediately, or click the 3D coin directly. You can toggle the synthesized Web Audio metallic coin clink on or off anytime with the Sound button in the top-right corner.",
+      "Yes. Press the Spacebar anywhere outside text inputs to flip immediately on desktop, or tap the 3D coin or Flip button on mobile with zero popup ads. You can toggle the synthesized Web Audio metallic coin clink on or off anytime with the Sound button in the top-right corner.",
   },
 ];
 
@@ -115,8 +115,8 @@ export default function CoinFlipPage() {
       locale="en"
       path={PATH}
       name="Coin Flip"
-      heading={["Flip a Coin", "Online"]}
-      intro="Toss a fair 3D metallic coin powered by Web Crypto (50/50). Switch between Single Flip, Best of 3/5/7, Multi-Flip 10–100, or custom two-choice decision labels."
+      heading={["Flip a Coin Online:", "Heads or Tails"]}
+      intro="Toss a coin online for an instant 50/50 fair heads or tails flip—no popup ads, free on mobile & desktop. Play Single Flip, Best of 3/5/7, or Multi-Coin Toss (10–100)."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
@@ -248,45 +248,45 @@ export default function CoinFlipPage() {
           <p>
             Need a six-sided or polyhedral roll for board games and tabletop
             RPGs? Try the{" "}
-            <Link prefetch={false} href="/dice-roller" className={linkClass}>
+            <a href="/dice-roller" className={linkClass}>
               Dice Roller
-            </Link>
+            </a>
             . Prefer our classic multi-coin table or cricket call mode? Visit{" "}
-            <Link prefetch={false} href="/flip-a-coin" className={linkClass}>
+            <a href="/flip-a-coin" className={linkClass}>
               Flip a Coin (1–10 coins)
-            </Link>
+            </a>
             ,{" "}
-            <Link prefetch={false} href="/heads-or-tails" className={linkClass}>
+            <a href="/heads-or-tails" className={linkClass}>
               Heads or Tails
-            </Link>
+            </a>
             , or{" "}
-            <Link prefetch={false} href="/toss-a-coin" className={linkClass}>
+            <a href="/toss-a-coin" className={linkClass}>
               Toss a Coin
-            </Link>
+            </a>
             . Deciding between three or more options? Spin the{" "}
-            <Link prefetch={false} href="/decision-maker" className={linkClass}>
+            <a href="/decision-maker" className={linkClass}>
               Decision Maker
-            </Link>
+            </a>
             ,{" "}
-            <Link prefetch={false} href="/yes-or-no-wheel" className={linkClass}>
+            <a href="/yes-or-no-wheel" className={linkClass}>
               Yes or No Wheel
-            </Link>
+            </a>
             , or{" "}
-            <Link prefetch={false} href="/wheel-of-names" className={linkClass}>
+            <a href="/wheel-of-names" className={linkClass}>
               Wheel of Names
-            </Link>
+            </a>
             , time rounds with our{" "}
-            <Link prefetch={false} href="/countdown-timer" className={linkClass}>
+            <a href="/countdown-timer" className={linkClass}>
               Online Countdown Timer
-            </Link>{" "}
+            </a>{" "}
             or track split laps with our{" "}
-            <Link prefetch={false} href="/stopwatch" className={linkClass}>
+            <a href="/stopwatch" className={linkClass}>
               Online Stopwatch
-            </Link>
+            </a>
             , or browse every free randomizer on the{" "}
-            <Link prefetch={false} href="/" className={linkClass}>
+            <a href="/" className={linkClass}>
               Random Topics
-            </Link>{" "}
+            </a>{" "}
             homepage.
           </p>
         </>

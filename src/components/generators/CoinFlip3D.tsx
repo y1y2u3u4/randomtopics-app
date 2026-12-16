@@ -567,8 +567,8 @@ export default function CoinFlip3D() {
       <style>{`
         @keyframes coinArcJump {
           0%   { transform: translateY(0px) scale(1); }
-          42%  { transform: translateY(-62px) scale(1.1); }
-          75%  { transform: translateY(-16px) scale(1.03); }
+          42%  { transform: translateY(-52px) scale(1.09); }
+          75%  { transform: translateY(-14px) scale(1.03); }
           90%  { transform: translateY(4px) scale(0.98); }
           100% { transform: translateY(0px) scale(1); }
         }
@@ -591,9 +591,9 @@ export default function CoinFlip3D() {
         }
       `}</style>
 
-      <div className="glass-card p-4 sm:p-7 overflow-hidden">
+      <div className="glass-card p-4 sm:p-6 overflow-hidden">
         {/* Top Row: Mode Switcher + Sound Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
           <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Coin flip mode">
             <button
               type="button"
@@ -661,7 +661,7 @@ export default function CoinFlip3D() {
         )}
 
         {mode === "batch" && (
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Multi-flip coin count">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Multi-flip coin count">
             <span className="text-xs uppercase tracking-widest text-[var(--text-muted)] mr-1">
               Batch
             </span>
@@ -682,135 +682,25 @@ export default function CoinFlip3D() {
           </div>
         )}
 
-        {/* Style & Custom Decision Toggle Bar */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label="Coin finish style">
-          {COIN_STYLE_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={coinStyle === opt.id}
-              data-coin-style-btn={opt.id}
-              onClick={() => handleStyleSelect(opt.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                coinStyle === opt.id
-                  ? "border-[var(--neon-yellow)]/70 bg-[var(--neon-yellow)]/15 text-[var(--text-primary)]"
-                  : "border-white/10 bg-white/[0.02] text-[var(--text-muted)] hover:border-white/25 hover:text-[var(--text-secondary)]"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-          <button
-            type="button"
-            aria-expanded={showCustomEditor}
-            data-custom-toggle
-            onClick={() => setShowCustomEditor((open) => !open)}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-              showCustomEditor || customActive
-                ? "border-[var(--neon-pink)]/65 bg-[var(--neon-pink)]/15 text-[var(--text-primary)]"
-                : "border-white/10 bg-white/[0.02] text-[var(--text-muted)] hover:border-white/25 hover:text-[var(--text-secondary)]"
-            }`}
-          >
-            ✏️ {customActive ? "Custom Labels Active" : "Customize Heads / Tails"}
-          </button>
-        </div>
-
-        {/* Custom Decision Two-Option Editor */}
-        {showCustomEditor && (
+        {/* 3D Metallic Coin Stage + Primary CTA (paired side-by-side on desktop, compact stack on mobile so Flip CTA stays well clear of Mediavine bottom adhesion) */}
+        <div className="mt-3 mb-1 flex flex-col sm:flex-row sm:items-center sm:justify-center sm:gap-8">
           <div
-            className="mt-4 rounded-2xl border border-[var(--neon-pink)]/25 bg-white/[0.03] p-3.5 sm:p-4 text-left"
-            data-custom-editor
+            className="relative flex flex-col items-center justify-center pt-5 pb-2 sm:py-4 shrink-0 select-none"
+            style={{
+              perspective: "1100px",
+              ["--coin-dur" as string]: `${flipDurationMs}ms`,
+            }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--neon-cyan)]">
-                Two-Option Decision Mode
-              </p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleSwapLabels}
-                  className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline cursor-pointer"
-                >
-                  ⇄ Swap
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLabels(DEFAULT_COIN_LABELS)}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] underline cursor-pointer"
-                >
-                  Reset
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="block min-w-0">
-                <span className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                  Heads Side Label
-                </span>
-                <input
-                  type="text"
-                  value={labels.heads}
-                  maxLength={MAX_LABEL_LENGTH}
-                  placeholder="Order Pizza"
-                  data-heads-input
-                  onChange={(e) => setLabels((prev) => ({ ...prev, heads: e.target.value }))}
-                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--neon-cyan)] focus:outline-none"
-                />
-              </label>
-
-              <label className="block min-w-0">
-                <span className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                  Tails Side Label
-                </span>
-                <input
-                  type="text"
-                  value={labels.tails}
-                  maxLength={MAX_LABEL_LENGTH}
-                  placeholder="Cook at Home"
-                  data-tails-input
-                  onChange={(e) => setLabels((prev) => ({ ...prev, tails: e.target.value }))}
-                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--neon-pink)] focus:outline-none"
-                />
-              </label>
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-[var(--text-muted)] mr-1">Presets:</span>
-              {DECISION_PRESETS.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  data-preset-btn={preset.id}
-                  onClick={() => setLabels({ heads: preset.heads, tails: preset.tails })}
-                  className="px-2.5 py-1 rounded-lg text-xs border border-white/10 bg-white/[0.03] text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  {preset.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 3D Metallic Coin Stage */}
-        <div
-          className="relative mt-6 mb-2 flex flex-col items-center justify-center pt-10 pb-4 select-none"
-          style={{
-            perspective: "1100px",
-            ["--coin-dur" as string]: `${flipDurationMs}ms`,
-          }}
-        >
-          <button
-            type="button"
-            onClick={handlePrimaryFlip}
-            disabled={flipping}
-            aria-label={primaryButtonLabel}
-            data-coin-button
-            data-coin-style={coinStyle}
-            data-coin-side={lastSide ?? "ready"}
-            className="group relative flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-primary)] cursor-pointer disabled:cursor-wait"
-            style={{ width: 196, height: 196 }}
-          >
+            <button
+              type="button"
+              onClick={handlePrimaryFlip}
+              disabled={flipping}
+              aria-label={primaryButtonLabel}
+              data-coin-button
+              data-coin-style={coinStyle}
+              data-coin-side={lastSide ?? "ready"}
+              className="group relative flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-primary)] cursor-pointer disabled:cursor-wait w-[156px] h-[156px] sm:w-[168px] sm:h-[168px]"
+            >
             <div
               key={tossKey}
               className={`relative w-full h-full ${flipping ? "coin-arc-active" : "transition-transform duration-200 group-hover:scale-[1.03] group-active:scale-[0.97]"}`}
@@ -911,31 +801,64 @@ export default function CoinFlip3D() {
             </div>
           </button>
 
-          {/* Dynamic Ground Shadow */}
-          <div
-            key={`shadow-${tossKey}`}
-            aria-hidden="true"
-            className={`mt-5 h-3.5 w-36 rounded-full bg-black/70 blur-md ${flipping ? "coin-shadow-active" : ""}`}
-          />
+            {/* Dynamic Ground Shadow */}
+            <div
+              key={`shadow-${tossKey}`}
+              aria-hidden="true"
+              className={`mt-2.5 h-3 w-28 rounded-full bg-black/70 blur-md ${flipping ? "coin-shadow-active" : ""}`}
+            />
+          </div>
+
+          {/* Result Headline & Primary Action Row */}
+          <div className="text-center sm:text-left sm:flex-1 sm:max-w-sm">
+            <p
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)] min-h-8 sm:min-h-10 break-words"
+              style={{ fontFamily: "var(--font-display)" }}
+              aria-live="polite"
+              data-coin-result
+            >
+              {activeHeadline}
+            </p>
+
+            {errorMsg && (
+              <p className="mt-2 text-xs text-rose-400" role="alert">
+                {errorMsg}
+              </p>
+            )}
+
+            <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+              <button
+                type="button"
+                onClick={handlePrimaryFlip}
+                disabled={flipping}
+                data-flip-cta
+                className="btn-generate px-6 py-3 text-sm sm:text-base cursor-pointer disabled:opacity-60"
+              >
+                🪙 {primaryButtonLabel}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyResult}
+                data-copy-result
+                className="px-4 py-3 rounded-xl text-sm font-semibold border border-white/15 bg-white/[0.03] text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {copied ? "✓ Copied" : "Copy Result"}
+              </button>
+            </div>
+
+            <p className="mt-2.5 text-xs text-[var(--text-muted)]">
+              Click the coin or press{" "}
+              <kbd className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                Space
+              </kbd>{" "}
+              to flip · Powered by <code className="text-[var(--text-secondary)]">crypto.getRandomValues</code> (50/50)
+            </p>
+          </div>
         </div>
 
-        {/* Result Headline */}
+        {/* Mode-specific Live Boards */}
         <div className="text-center">
-          <p
-            className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] min-h-9 sm:min-h-11 break-words"
-            style={{ fontFamily: "var(--font-display)" }}
-            aria-live="polite"
-            data-coin-result
-          >
-            {activeHeadline}
-          </p>
-
-          {errorMsg && (
-            <p className="mt-2 text-xs text-rose-400" role="alert">
-              {errorMsg}
-            </p>
-          )}
-
           {/* Best of 3 / 5 / 7 Live Scoreboard */}
           {mode === "series" && (
             <div
@@ -1063,37 +986,117 @@ export default function CoinFlip3D() {
               </div>
             </div>
           )}
-
-          {/* Primary Action Row */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              type="button"
-              onClick={handlePrimaryFlip}
-              disabled={flipping}
-              data-flip-cta
-              className="btn-generate px-6 py-3 text-sm sm:text-base cursor-pointer disabled:opacity-60"
-            >
-              🪙 {primaryButtonLabel}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleCopyResult}
-              data-copy-result
-              className="px-4 py-3 rounded-xl text-sm font-semibold border border-white/15 bg-white/[0.03] text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-            >
-              {copied ? "✓ Copied" : "Copy Result"}
-            </button>
-          </div>
-
-          <p className="mt-2.5 text-xs text-[var(--text-muted)]">
-            Click the coin or press{" "}
-            <kbd className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-              Space
-            </kbd>{" "}
-            to flip · Powered by <code className="text-[var(--text-secondary)]">crypto.getRandomValues</code> (50/50)
-          </p>
         </div>
+
+        {/* Style & Custom Decision Toggle Bar (below primary CTA to protect ATF Mediavine adhesion clearance) */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label="Coin finish style">
+          {COIN_STYLE_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              aria-pressed={coinStyle === opt.id}
+              data-coin-style-btn={opt.id}
+              onClick={() => handleStyleSelect(opt.id)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                coinStyle === opt.id
+                  ? "border-[var(--neon-yellow)]/70 bg-[var(--neon-yellow)]/15 text-[var(--text-primary)]"
+                  : "border-white/10 bg-white/[0.02] text-[var(--text-muted)] hover:border-white/25 hover:text-[var(--text-secondary)]"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-expanded={showCustomEditor}
+            data-custom-toggle
+            onClick={() => setShowCustomEditor((open) => !open)}
+            className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+              showCustomEditor || customActive
+                ? "border-[var(--neon-pink)]/65 bg-[var(--neon-pink)]/15 text-[var(--text-primary)]"
+                : "border-white/10 bg-white/[0.02] text-[var(--text-muted)] hover:border-white/25 hover:text-[var(--text-secondary)]"
+            }`}
+          >
+            ✏️ {customActive ? "Custom Labels Active" : "Customize Heads / Tails"}
+          </button>
+        </div>
+
+        {/* Custom Decision Two-Option Editor */}
+        {showCustomEditor && (
+          <div
+            className="mt-4 rounded-2xl border border-[var(--neon-pink)]/25 bg-white/[0.03] p-3.5 sm:p-4 text-left"
+            data-custom-editor
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--neon-cyan)]">
+                Two-Option Decision Mode
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSwapLabels}
+                  className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline cursor-pointer"
+                >
+                  ⇄ Swap
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLabels(DEFAULT_COIN_LABELS)}
+                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] underline cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="block min-w-0">
+                <span className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                  Heads Side Label
+                </span>
+                <input
+                  type="text"
+                  value={labels.heads}
+                  maxLength={MAX_LABEL_LENGTH}
+                  placeholder="Order Pizza"
+                  data-heads-input
+                  onChange={(e) => setLabels((prev) => ({ ...prev, heads: e.target.value }))}
+                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--neon-cyan)] focus:outline-none"
+                />
+              </label>
+
+              <label className="block min-w-0">
+                <span className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
+                  Tails Side Label
+                </span>
+                <input
+                  type="text"
+                  value={labels.tails}
+                  maxLength={MAX_LABEL_LENGTH}
+                  placeholder="Cook at Home"
+                  data-tails-input
+                  onChange={(e) => setLabels((prev) => ({ ...prev, tails: e.target.value }))}
+                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--neon-pink)] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] text-[var(--text-muted)] mr-1">Presets:</span>
+              {DECISION_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  data-preset-btn={preset.id}
+                  onClick={() => setLabels({ heads: preset.heads, tails: preset.tails })}
+                  className="px-2.5 py-1 rounded-lg text-xs border border-white/10 bg-white/[0.03] text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Real-Time Stats & Recent 50 History */}
         <div
