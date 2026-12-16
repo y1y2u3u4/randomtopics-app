@@ -69,7 +69,7 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
       "/truth-or-dare", "/never-have-i-ever", "/most-likely-to", "/friends-wrapped", "/would-you-rather", "/this-or-that", "/charades", "/scattergories-list-generator", "/pictionary-word-generator",
       "/pictionary-words", "/pictionary-phrase-generator", "/two-truths-and-a-lie", "/hot-seat-questions", "/paranoia-questions", "/put-a-finger-down",
       "/yo-mama-randomizer", "/magic-8-ball", "/topics/truth-or-dare-questions", "/topics/never-have-i-ever-questions", "/topics/most-likely-to-questions",
-      "/topics/would-you-rather-questions", "/topics/this-or-that-questions",
+      "/topics/would-you-rather-questions", "/topics/this-or-that-questions", "/topics/random-questions-to-ask-friends",
     ],
     picks: [
       t("/truth-or-dare"), t("/never-have-i-ever"), t("/most-likely-to"), t("/would-you-rather"), t("/this-or-that"), t("/charades"),
@@ -283,3 +283,6 @@ NEXT_STEPS["/random-4-digit-number-generator"] = { next: t("/random-number-gener
 NEXT_STEPS["/point-buy-calculator-5e"] = { next: t("/dnd-name-generator", "Name your character", "🐉"), collection: t("/dice-roller", "Dice roller", "🎲") };
 NEXT_STEPS["/fantasy-world-generator"] = { next: t("/fantasy-map-maker", "Draw its map", "🗺️"), collection: t("/fantasy-name-generator", "Fantasy names", "🗡️") };
 NEXT_STEPS["/random-place-generator"] = { next: t("/fantasy-world-generator", "Build a fantasy world", "🌍"), collection: t("/city-name-generator", "City names", "🏰") };
+NEXT_STEPS["/last-name-generator"] = { next: t("/character-name-generator", "Pair with a character name", "✍️"), collection: t("/surname-generator", "Filter surnames A–Z & by rarity", "🏛️") };
+NEXT_STEPS["/random-object-generator"] = { next: t("/random-drawing-generator", "Get a random drawing prompt", "✏️"), collection: t("/pictionary-word-generator", "Play Pictionary word generator", "🖍️") };
+NEXT_STEPS["/topics/random-questions-to-ask-friends"] = { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/most-likely-to", "Play Most Likely To with friends", "👉") };

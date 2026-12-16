@@ -71,6 +71,7 @@ export default function ChristmasNameGeneratorPage() {
       related={[
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/question-of-the-day", label: "Question of the Day" },
+        { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
         { href: "/random-bible-verse-generator", label: "Random Bible Verse Generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
@@ -128,6 +129,7 @@ export default function ChristmasNameGeneratorPage() {
             <Link prefetch={false} href="/scattergories-list-generator" className={linkClass}>Scattergories list generator</Link>{" "}
             (includes a Christmas deck) or warm up the room with today&apos;s{" "}
             <Link prefetch={false} href="/question-of-the-day" className={linkClass}>Question of the Day</Link>, plus{" "}
+            <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>,{" "}
             <Link prefetch={false} href="/elf-name-generator" className={linkClass}>fantasy elf names</Link>,{" "}
             <Link prefetch={false} href="/charades/christmas" className={linkClass}>Christmas charades</Link>,{" "}
             <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link>,{" "}

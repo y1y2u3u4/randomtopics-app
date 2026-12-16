@@ -63,6 +63,7 @@ export default function RandomNounGeneratorPage() {
       related={[
         { href: "/random-adjective-generator", label: "Random adjective generator" },
         { href: "/random-word-generator", label: "Random word generator" },
+        { href: "/random-object-generator", label: "Random object generator" },
         { href: "/random-sentence-generator", label: "Random sentence generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/writing", label: "Writing prompt generator" },
@@ -75,7 +76,7 @@ export default function RandomNounGeneratorPage() {
             <li><strong>Creative writing</strong> — a noun is the smallest possible prompt. Draw three and build a scene that contains all of them.</li>
             <li><strong>Drawing games</strong> — pass a noun to the artist, let everyone guess. Use short, concrete words for younger players.</li>
             <li><strong>Vocabulary lessons</strong> — draw nouns by level and have students write a sentence, define the word or act it out.</li>
-            <li><strong>Brainstorming</strong> — force a connection between your project and a random object to break a stuck idea.</li>
+            <li><strong>Brainstorming</strong> — force a connection between your project and a <Link prefetch={false} href="/random-object-generator" className={linkClass}>random object generator</Link> pick to break a stuck idea.</li>
             <li><strong>Word games</strong> — Pictionary, charades, 20 questions and Scattergories need a steady supply of nouns.</li>
           </ul>
           <SectionTitle>Using the filters</SectionTitle>

@@ -2031,18 +2031,22 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // 15. Random Questions to Ask Friends
   // Old metaTitle (rollback, 2026-12-15 #1559, 56 chars): "70 Random Questions to Ask Friends for Fun Conversations"
   // Old metaDescription (rollback, 2026-12-15 #1559, 145 chars): "Spark fun conversations with 70 random questions to ask friends—from hilarious hypotheticals to deep late-night topics for road trips & hangouts."
+  // Old metaTitle (rollback, 2026-12-16 #1616, 55 chars): "Random Questions to Ask Friends: 70 Funny & Deep (Free)"
+  // Old metaDescription (rollback, 2026-12-16 #1616, 142 chars): "70 random questions to ask friends—funny, deep, weird & this-or-that picks with a 1-click randomizer for road trips, hangouts & texting. Free!"
   {
     slug: "random-questions-to-ask-friends",
-    title: "70 Random Questions to Ask Friends (Funny & Deep)",
-    metaTitle: "Random Questions to Ask Friends: 70 Funny & Deep (Free)",
+    title: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
+    metaTitle: "Random Questions to Ask Your Friends: 70 Funny + Picker",
     metaDescription:
-      "70 random questions to ask friends—funny, deep, weird & this-or-that picks with a 1-click randomizer for road trips, hangouts & texting. Free!",
-    heroTitle: "70 Random Questions to Ask Friends (Funny & Deep)",
+      "70 random questions to ask your friends — funny, deep, weird & this-or-that prompts with a 1-click picker & printable PDF for hangouts & texting. Free!",
+    heroTitle: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
     heroSubtitle:
-      "Draw a random question in 1 click or browse all 70 funny, deep, and weird prompts for hangouts, road trips, and late-night chats — free, no signup.",
+      "Pick a random question in 1 click, print as PDF, or browse 70 funny, deep & weird prompts for hangouts, road trips & texting — free, no login.",
+    directAnswer:
+      "Need a random question to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Use the 1-click picker above to draw without repeats, or browse all 70 below.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
-    lastModified: "2026-12-15",
+    lastModified: "2026-12-16",
     sections: [
       {
         heading: "Random Hypotheticals",
@@ -2178,10 +2182,24 @@ export const SEO_ARTICLES: SeoArticle[] = [
         answer:
           "Absolutely. Random questions are actually perfect for texting because they give the conversation a clear topic and make it easy to respond. Instead of the standard 'What is up?' which often leads nowhere, sending a random hypothetical or fun question creates an immediate hook. Keep the questions shorter for text and save the deeper ones for in-person conversations or phone calls.",
       },
+      {
+        question: "What are the best random questions to ask your friends at sleepovers or road trips?",
+        answer:
+          "Start with quick This or That speed-round picks to warm everyone up, move into Funny and Ridiculous hypotheticals for laughs, and save Deep Late-Night Questions for when the group gets reflective. Mixing vibes keeps every friend engaged without feeling like an interview.",
+      },
+      {
+        question: "Can I pick a random question or print this list for free?",
+        answer:
+          "Yes. Use the built-in 1-click picker at the top of the page to draw a random question without repeats or filter by vibe, copy any prompt straight to your group chat, or press Print or save as PDF to bring all 70 questions offline — completely free with no login.",
+      },
     ],
     relatedLinks: [
       { label: "Funny Conversation Topics", href: "/topics/funny-conversation-topics" },
       { label: "Would You Rather Questions", href: "/topics/would-you-rather-questions" },
+      { label: "Most Likely To Game", href: "/most-likely-to" },
+      { label: "This or That Generator", href: "/this-or-that" },
+      { label: "Truth or Dare Generator", href: "/truth-or-dare" },
+      { label: "Question of the Day", href: "/question-of-the-day" },
       { label: "Conversation Starters for Couples", href: "/topics/conversation-starters-for-couples" },
       { label: "Browse Conversation Topics", href: "/conversation" },
       { label: "Random Topics to Talk About With Friends", href: "/topics/random-topics-to-talk-about-with-friends" },

@@ -86,6 +86,7 @@ export default function PictionaryWordGeneratorPage() {
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/21-questions", label: "21 Questions game" },
         { href: "/random-drawing-generator", label: "Random drawing ideas" },
+        { href: "/random-object-generator", label: "Random object generator" },
       ]}
       content={
         <>
