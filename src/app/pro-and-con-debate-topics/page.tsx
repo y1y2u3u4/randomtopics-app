@@ -156,9 +156,18 @@ export default function ProAndConDebateTopicsPage() {
             <p className="text-sm text-[var(--text-secondary)] mb-5">
               Generate unlimited debate topics with filters for category and depth, plus talking points for prep.
             </p>
-            <Link prefetch={false} href="/debate" className="btn-generate inline-flex px-6 py-3 text-sm">
-              ⚔️ Open the Debate Topic Generator
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link prefetch={false} href="/debate" className="btn-generate inline-flex px-6 py-3 text-sm">
+                ⚔️ Open the Debate Topic Generator
+              </Link>
+              <Link
+                prefetch={false}
+                href="/debate/motions"
+                className="inline-flex items-center px-6 py-3 text-sm rounded-lg border border-white/10 text-[var(--text-secondary)] hover:text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)]/30 transition-all"
+              >
+                📜 Browse 104 Debate Motions
+              </Link>
+            </div>
           </div>
         </section>
 

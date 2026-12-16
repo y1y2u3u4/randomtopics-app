@@ -134,6 +134,8 @@ export default function JapaneseNameGeneratorPage() {
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-character-generator", label: "Random character generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
+        { href: "/ja/kyukyoku-no-nitaku", label: "究極の二択（日本語ランダム出題）" },
+        { href: "/ja/gesture-game-odai", label: "ジェスチャーゲーム お題（日本語）" },
       ]}
       content={
         <>

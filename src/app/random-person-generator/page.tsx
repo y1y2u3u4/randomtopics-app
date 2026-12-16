@@ -9,8 +9,10 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-person-generator";
 // Old title (rollback, 2026-11-30, 80 chars): "Random Person Generator — Name, Age, Look, Goal & Secret for Writing and Drawing"
-const TITLE = "Random Person Generator: Name, Look, Job & Secret (Free)";
-const DESCRIPTION = `Generate a random person for stories, drawing or RPGs: name, age, ${JOBS.length} jobs, look, goal, secret & habit. Pick setting and age. Free, no signup.`;
+// Old title (rollback, 2026-12-16 #1619, 56 chars): "Random Person Generator: Name, Look, Job & Secret (Free)"
+// Old desc  (rollback, 2026-12-16 #1619, 148 chars): `Generate a random person for stories, drawing or RPGs: name, age, ${JOBS.length} jobs, look, goal, secret & habit. Pick setting and age. Free, no signup.`
+const TITLE = "Random Person Generator: Roll 1–20 People (Free, No Login)";
+const DESCRIPTION = `Roll 1–20 random people in 1 click! Get name, age, ${JOBS.length} jobs, look, goal & secret across 4 settings for writing, drawing & RPGs. Free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Person Generator — a person with a job, look, goal and secret" });
 
@@ -36,6 +38,8 @@ const FAQ = [
   { question: "Can I use it for improv or acting exercises?", answer: "Yes. Give each actor one person, and let them play the goal and hide the secret. The habit is a physical choice to repeat, and the trait gives a way of speaking. Two random people in a scene give you a conflict with no preparation." },
   { question: "Can I pick the setting and the age?", answer: "Yes. Choose modern, historical, fantasy or sci-fi, and any of five age groups from teen to senior. Jobs are matched to the age, so you will not get a teenage sea captain or a retired barista from the 1800s." },
   { question: "Can this generate a random human to draw or write about?", answer: "Yes. Every random human comes with an age group, a setting-matched job, two visual details, signature clothing, a personality trait, a goal, a secret and a habit — enough to sketch a portrait or drop into a story immediately." },
+  { question: "Can I generate 10 or 20 random people at once?", answer: "Yes. Choose 1, 5, 10 or 20 results before clicking Generate to populate an entire town, classroom or RPG tavern in one click, then copy individual profiles or the whole batch with no login required." },
+  { question: "Can I filter random people by gender, age group or genre?", answer: "Yes. Combine any of four settings (Modern, Historical, Fantasy, Sci-fi), five age groups (Teen to Senior) and gender filters (Male, Female, Gender-neutral) so every name, job and outfit fits your scene." },
   { question: "Are the people real?", answer: "No. Names come from a list of first names and surnames fitted to each setting, and everything else is drawn separately. Any match with a real person is a coincidence." },
 ];
 
@@ -45,10 +49,11 @@ export default function RandomPersonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Person Generator"
-      heading={["Random Person", "Generator"]}
-      intro={`Get a random person with a name, age, job, look, personality, goal, secret and habit, ready for a story, a game or a sketch. Pick a setting and age group, then generate 10 at a time — free, no sign-up.`}
+      heading={["Random Person Generator:", "Name, Age, Job & Look"]}
+      intro={`Roll 1–20 random people in one click — each with a name, age, setting-matched job (${JOBS.length} roles), look, personality, goal, secret & habit for stories, drawing or RPGs. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-11-30"
+      compactHeroOnMobile
+      updated="2026-12-16"
       faq={FAQ}
       inShort={
         <>
@@ -60,10 +65,12 @@ export default function RandomPersonGeneratorPage() {
       }
       related={[
         { href: "/fake-person-generator", label: "Fake person generator" },
+        { href: "/random-character-generator", label: "Random character generator" },
         { href: "/character-name-generator", label: "Character name generator" },
+        { href: "/last-name-generator", label: "Last name generator" },
         { href: "/oc-name-generator", label: "OC name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },
-        { href: "/random-character-generator", label: "Random character generator" },
+        { href: "/random-drawing-generator", label: "Random drawing prompt generator" },
       ]}
       content={
         <>

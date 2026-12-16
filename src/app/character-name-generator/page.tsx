@@ -74,6 +74,7 @@ export default function CharacterNameGeneratorPage() {
         { href: "/star-wars-name-generator", label: "Star Wars name generator" },
         { href: "/roman-name-generator", label: "Roman name generator" },
         { href: "/random-character-generator", label: "Random character generator" },
+        { href: "/random-person-generator", label: "Random person generator" },
         { href: "/random-marvel-character-generator", label: "Random Marvel character generator" },
         { href: "/writing", label: "Writing prompt generator" },
         { href: "/writing-topic-generator", label: "Writing topic generator" },

@@ -91,6 +91,7 @@ export default function RandomSuperpowerGeneratorPage() {
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/character-name-generator", label: "Character name generator" },
+        { href: "/random-person-generator", label: "Random person generator" },
         { href: "/wizard-name-generator", label: "Wizard name generator" },
       ]}
       content={

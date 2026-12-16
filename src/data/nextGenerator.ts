@@ -210,4 +210,5 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-celebrity-generator": [CHARADES_GEN, PICTIONARY_WORD, MARVEL],
   "/star-wars-name-generator": [PLANET_NAME, CYBERPUNK_NAME, CHARACTER_NAME],
   "/roman-name-generator": [VIKING_NAME, SURNAME_GEN, CHARACTER_NAME],
+  "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };

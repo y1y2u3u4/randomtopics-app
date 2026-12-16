@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import FaqSchema from "@/components/FaqSchema";
 import DebatePreparation from "@/components/DebatePreparation";
+import TryNext from "@/components/TryNext";
 import { MOTION_PREPARATION } from "@/data/motionPreparation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -10,10 +11,12 @@ import { withSocial } from "@/lib/metadata/social";
 
 // Old title (rollback, 2026-12-15 #1559, 57 chars): "Debate Motions: 104 This House Would & BP Examples (Free)"
 // Old desc  (rollback, 2026-12-15 #1559, 142 chars): "104 free debate motions in This House Would & Believes format for BP, parliamentary & club debate. Browse by politics, AI, ethics & education."
+// Old title (rollback, 2026-12-16 #1619, 55 chars): "Debate Motions: 104 This House Would Topics (BP & Free)"
+// Old desc  (rollback, 2026-12-16 #1619, 143 chars): "Browse 104 free debate motions in This House Would & Believes format for BP, WSDC & club rounds—politics, AI, ethics & instant case prep notes."
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Debate Motions: 104 This House Would Topics (BP & Free)" },
+  title: { absolute: "Debate Motions: 104 This House Would Examples (Free List)" },
   description:
-    "Browse 104 free debate motions in This House Would & Believes format for BP, WSDC & club rounds—politics, AI, ethics & instant case prep notes.",
+    "104 ready-to-use debate motions (This House Would & Believes) across 8 themes: politics, AI, ethics, education & fun—plus BP/WSDC case prep. Free!",
   keywords: [
     "debate motions",
     "debate motion",
@@ -239,6 +242,28 @@ const FAQ_ITEMS = [
     answer:
       "Yes — our debate topic generator works as a random motion generator: every result is a two-sided proposition you can read as a motion directly or flip into This-House wording. Generate ten at once to build a motions bank for a tournament, or use random draws in practice so neither side can prepare in advance.",
   },
+  {
+    question: "What is the difference between THW, THBT, THR and THS motions?",
+    answer:
+      "THW (This House Would) debates a concrete policy action; THBT (This House Believes That) debates a value judgment; THR (This House Regrets) evaluates whether a past event or trend made the world worse; and THS (This House Supports) backs an existing movement or actor without proposing new legislation.",
+  },
+  {
+    question: "What are the best debate motions for beginners and school clubs?",
+    answer:
+      "Start with the Education and Fun & Accessible sections above — motions like banning homework in primary schools, making financial literacy compulsory, or whether the book is always better than the movie give every speaker immediate intuition without specialist background knowledge.",
+  },
+];
+
+const RELATED_DEBATE_RESOURCES = [
+  { title: "Random Debate Topic Generator (500+)", href: "/debate" },
+  { title: "Debate Question Generator", href: "/debate/questions" },
+  { title: "100 Pro and Con Debate Topics", href: "/pro-and-con-debate-topics" },
+  { title: "High School Debate Topics (60 Resolutions)", href: "/debate/high-school" },
+  { title: "College Debate Topic Generator", href: "/debate/college" },
+  { title: "Student Debate Topic Generator", href: "/debate/students" },
+  { title: "Funny Debate Topics Generator", href: "/debate/funny" },
+  { title: "Random Argument Generator", href: "/argument-generator" },
+  { title: "100+ Group Discussion (GD) Topics", href: "/group-discussion-topics" },
 ];
 
 export default function DebateMotionsPage() {
@@ -256,7 +281,10 @@ export default function DebateMotionsPage() {
         />
 
         {/* Hero */}
-        <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-5 sm:pt-10 sm:pb-6 text-center">
+        <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-4 sm:pt-8 sm:pb-5 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--neon-cyan)] mb-2">
+            8 Themes · BP, WSDC &amp; Parliamentary · Instant Case Prep · Free
+          </p>
           <h1
             className="text-3xl sm:text-5xl font-bold mb-3 text-[var(--text-primary)]"
             style={{ fontFamily: "var(--font-display)" }}
@@ -264,8 +292,8 @@ export default function DebateMotionsPage() {
             104 Debate <span className="gradient-text">Motions</span> (This House Would)
           </h1>
           <p className="text-[var(--text-muted)] text-sm sm:text-lg max-w-2xl mx-auto">
-            104 balanced This House Would &amp; Believes debate motions across 8 themes — ready for BP,
-            WSDC, parliamentary, and club rounds, with instant case prep notes.
+            Ready-to-use This House Would &amp; Believes debate motions across 8 themes — built for BP,
+            WSDC, school clubs &amp; impromptu rounds, with guided case prep notes below.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-5">
             <Link prefetch={false} href="/debate" className="btn-generate inline-flex items-center gap-2 text-sm px-6 py-3">
@@ -356,8 +384,10 @@ export default function DebateMotionsPage() {
           </div>
         </section>
 
+        <TryNext path="/debate/motions" />
+
         {/* SEO content + FAQ */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-10">
           <div className="glass-card p-8 sm:p-10">
             <h2 className="section-heading text-2xl sm:text-3xl mb-6 text-[var(--text-primary)]">
               How to Use This Motions Bank
@@ -395,7 +425,30 @@ export default function DebateMotionsPage() {
                   <p>{item.answer}</p>
                 </div>
               ))}
+              <p className="text-xs text-[var(--text-muted)] pt-3">
+                Updated: <time dateTime="2026-12-16">December 16, 2026</time>
+              </p>
             </div>
+          </div>
+        </section>
+
+        {/* Related debate tools & collections */}
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+          <h2 className="section-heading text-xl sm:text-2xl mb-4 text-[var(--text-primary)]">
+            More Debate <span className="gradient-text">Tools &amp; Lists</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {RELATED_DEBATE_RESOURCES.map((item) => (
+              <Link
+                prefetch={false}
+                key={item.href}
+                href={item.href}
+                className="glass-card p-4 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--neon-cyan)] transition-all hover:border-[var(--neon-cyan)]/30"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {item.title} →
+              </Link>
+            ))}
           </div>
         </section>
       </main>
