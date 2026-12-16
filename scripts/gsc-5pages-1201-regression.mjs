@@ -36,7 +36,7 @@ const ctrPages = [
     path: "/wu-tang-name-generator",
     file: "src/app/wu-tang-name-generator/page.tsx",
     vars: {},
-    startsWith: "Wu-Tang Clan Name Generator",
+    startsWith: "Wu-Tang Name Generator",
   },
   {
     path: "/random-word-generator",
