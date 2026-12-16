@@ -18,9 +18,11 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-11, 151 chars): "Random last name & surname generator: filter by origin/culture for real surnames with meanings, up to 20 per click, free no signup for stories & games."
 // Old title (rollback, 2026-12-16 #1616, 58 chars): "Last Name Generator: 485+ Free Surnames (Origin & Meaning)"
 // Old desc  (rollback, 2026-12-16 #1616, 149 chars): "Free instant last name & surname generator: roll 485+ real surnames from 22 origins with meanings, up to 20 per click for stories & games. No signup."
-const TITLE = "Last Name Generator: 485+ Random Surnames (Free, No Login)";
+// Old title (rollback, 2026-12-17 #1641 Wave-7, 58 chars): "Last Name Generator: 485+ Random Surnames (Free, No Login)"
+// Old desc  (rollback, 2026-12-17 #1641 Wave-7, 149 chars): "Roll 1–20 random last names in 1 click! 485+ real surnames from 22 origins with meanings for characters, stories & games. Instant copy, free, no login."
+const TITLE = "Last Name Generator: 485+ Free Surnames (Filter & Copy)";
 const DESCRIPTION =
-  "Roll 1–20 random last names in 1 click! 485+ real surnames from 22 origins with meanings for characters, stories & games. Instant copy, free, no login.";
+  "Instant random last name generator: filter 485+ real surnames across 22 origins with meanings. Roll 1–20, 1-click copy & share — free, no sign-up.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — surnames by origin with meanings" });
 
@@ -82,6 +84,10 @@ const FAQ = [
     answer:
       "Yes. Each of the 22 origin pools blends familiar family names with distinctive, less common surnames that work cleanly for novels, tabletop RPGs, and character sheets. For A–Z browsing or rarity filters, pair it with our Surname Generator.",
   },
+  {
+    question: "Can I filter random last names by origin and copy them without signing up?",
+    answer: `Yes. Pick any combination of ${Object.keys(ORIGIN_LABELS).length} origins (Irish, Italian, Japanese, English, Spanish, German, and more), roll 1 to 20 non-repeating surnames with meanings, and copy the full list or a shareable link in one click — completely free with no sign-up.`,
+  },
 ];
 
 const ORIGIN_SECTION: BoostSection = {
@@ -122,10 +128,10 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Last Name Generator:", "485+ Random Surnames"]}
-      intro={`Roll 1–20 random last names in 1 click from ${LAST_NAMES.length}+ real surnames across ${Object.keys(ORIGIN_LABELS).length} origins, each with origin & meaning — free, no login.`}
+      heading={["Last Name Generator:", "485+ Real Surnames by Origin"]}
+      intro={`Generate 1–20 random last names instantly from ${LAST_NAMES.length}+ real surnames across ${Object.keys(ORIGIN_LABELS).length} origins with meanings. Filter by culture, 1-click copy or share — free, no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-12-16"
+      updated="2026-12-17"
       compactHeroOnMobile
       faq={[...FAQ, ...faqForSchema(LASTNAME_BOOST.faq)]}
       afterTool={ANSWER}

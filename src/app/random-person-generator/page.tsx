@@ -11,8 +11,10 @@ const PATH = "/random-person-generator";
 // Old title (rollback, 2026-11-30, 80 chars): "Random Person Generator — Name, Age, Look, Goal & Secret for Writing and Drawing"
 // Old title (rollback, 2026-12-16 #1619, 56 chars): "Random Person Generator: Name, Look, Job & Secret (Free)"
 // Old desc  (rollback, 2026-12-16 #1619, 148 chars): `Generate a random person for stories, drawing or RPGs: name, age, ${JOBS.length} jobs, look, goal, secret & habit. Pick setting and age. Free, no signup.`
-const TITLE = "Random Person Generator: Roll 1–20 People (Free, No Login)";
-const DESCRIPTION = `Roll 1–20 random people in 1 click! Get name, age, ${JOBS.length} jobs, look, goal & secret across 4 settings for writing, drawing & RPGs. Free, no login.`;
+// Old title (rollback, 2026-12-17 #1641 Wave-7, 58 chars): "Random Person Generator: Roll 1–20 People (Free, No Login)"
+// Old desc  (rollback, 2026-12-17 #1641 Wave-7, 149 chars): `Roll 1–20 random people in 1 click! Get name, age, ${JOBS.length} jobs, look, goal & secret across 4 settings for writing, drawing & RPGs. Free, no login.`
+const TITLE = "Random Person Generator: Instant Name, Job & Look (Free)";
+const DESCRIPTION = `Instant random person generator: roll 1–20 people with name, age, ${JOBS.length} jobs, look & secret. Filter setting, age & gender; 1-click copy. Free, no sign-up.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Person Generator — a person with a job, look, goal and secret" });
 
@@ -40,6 +42,7 @@ const FAQ = [
   { question: "Can this generate a random human to draw or write about?", answer: "Yes. Every random human comes with an age group, a setting-matched job, two visual details, signature clothing, a personality trait, a goal, a secret and a habit — enough to sketch a portrait or drop into a story immediately." },
   { question: "Can I generate 10 or 20 random people at once?", answer: "Yes. Choose 1, 5, 10 or 20 results before clicking Generate to populate an entire town, classroom or RPG tavern in one click, then copy individual profiles or the whole batch with no login required." },
   { question: "Can I filter random people by gender, age group or genre?", answer: "Yes. Combine any of four settings (Modern, Historical, Fantasy, Sci-fi), five age groups (Teen to Senior) and gender filters (Male, Female, Gender-neutral) so every name, job and outfit fits your scene." },
+  { question: "Can I copy or share generated random person profiles without signing up?", answer: "Yes. Every random person card can be copied individually or as a full batch of up to 20 profiles in one click, and Copy share link generates a URL that reproduces the exact same people for your writing group or RPG table — completely free with no sign-up." },
   { question: "Are the people real?", answer: "No. Names come from a list of first names and surnames fitted to each setting, and everything else is drawn separately. Any match with a real person is a coincidence." },
 ];
 
@@ -49,11 +52,11 @@ export default function RandomPersonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Person Generator"
-      heading={["Random Person Generator:", "Name, Age, Job & Look"]}
-      intro={`Roll 1–20 random people in one click — each with a name, age, setting-matched job (${JOBS.length} roles), look, personality, goal, secret & habit for stories, drawing or RPGs. Free, no login.`}
+      heading={["Random Person Generator:", "Instant Name, Age, Job & Look"]}
+      intro={`Generate 1–20 random people instantly with name, age, ${JOBS.length} setting-matched jobs, look, personality, goal & secret. Filter by genre, age & gender and 1-click copy — free, no sign-up.`}
       description={DESCRIPTION}
       compactHeroOnMobile
-      updated="2026-12-16"
+      updated="2026-12-17"
       faq={FAQ}
       inShort={
         <>
