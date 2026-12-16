@@ -13,26 +13,30 @@ const PATH = "/coin-flip";
 const UPDATED = "2026-12-16";
 // Old title (rollback, 2026-12-16 #1586, 51 chars): "Flip a Coin Online — Fair 3D Coin Flipper (50/50)"
 // Old desc  (rollback, 2026-12-16 #1586, 136 chars): "Flip a fair 3D coin online with 50/50 Web Crypto odds. Play Best of 3/5/7, batch flip 10–100 coins, or set custom heads & tails choices."
-const TITLE = "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails)";
+// Old title (rollback, 2026-12-16 #1625 Wave-5, 54 chars): "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails)"
+// Old desc  (rollback, 2026-12-16 #1625 Wave-5, 143 chars): "Toss a coin online: instant 50/50 fair coin flip (heads or tails) with Best of 3/5/7 & multi-coin toss. Free, no popup ads on mobile & desktop."
+const TITLE = "Toss a Coin Online: Free 3D Heads or Tails Flip (50/50)";
 const DESCRIPTION =
-  "Toss a coin online: instant 50/50 fair coin flip (heads or tails) with Best of 3/5/7 & multi-coin toss. Free, no popup ads on mobile & desktop.";
+  "Toss a coin online with a fair 50/50 3D heads or tails flip. Click or press Spacebar for Single, Best of 3/5/7 & 10–100 multi-toss. Free, no login.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
   title: TITLE,
   description: DESCRIPTION,
-  alt: "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails) with instant 50/50 Web Crypto odds, Best of 3/5/7, and multi-coin toss",
+  alt: "Toss a Coin Online: Free 3D Heads or Tails Flip (50/50) with instant Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
 });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
+    "toss a coin",
+    "toss a coin online",
+    "heads or tails",
+    "heads or tails flip",
     "coin flip",
     "flip a coin",
-    "toss a coin",
     "online coin toss",
-    "heads or tails",
     "flip a coin online",
     "3d coin flip",
     "virtual coin flip",
@@ -115,17 +119,17 @@ export default function CoinFlipPage() {
       locale="en"
       path={PATH}
       name="Coin Flip"
-      heading={["Flip a Coin Online:", "Heads or Tails"]}
-      intro="Toss a coin online for an instant 50/50 fair heads or tails flip—no popup ads, free on mobile & desktop. Play Single Flip, Best of 3/5/7, or Multi-Coin Toss (10–100)."
+      heading={["Toss a Coin Online:", "Heads or Tails Flip"]}
+      intro="Toss a coin online for an instant 50/50 fair heads or tails flip—click the 3D coin or press Spacebar. Free, no login: Single Flip, Best of 3/5/7, or 10–100 Multi-Toss."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          Click the 3D coin or press <strong>Spacebar</strong> to flip a fair
-          50/50 coin locally in your browser using{" "}
-          <code>window.crypto.getRandomValues</code>. Choose{" "}
+          Toss a coin or run an instant 50/50 <strong>heads or tails flip</strong>{" "}
+          by clicking the 3D coin or pressing <strong>Spacebar</strong>—powered
+          locally by <code>window.crypto.getRandomValues</code>. Choose{" "}
           <strong>Classic Gold</strong>, <strong>Silver Quarter</strong>, or{" "}
           <strong>Custom Decision</strong> (edit Heads &amp; Tails into any two
           choices like <em>Order Pizza</em> vs <em>Cook at Home</em>), play{" "}

@@ -309,11 +309,14 @@ export const TR_A: LocalePageConfig[] = [
     path: "/tr/bu-mu-su-mu",
     enPath: "/this-or-that",
     englishLabel: "This or That",
-    metaTitle: "Bu mu Şu mu? {n} Soru ile Eğlenceli Seçim Oyunu (2026)",
+    // Rollback 2026-12-16 (Item #1625 Wave-5):
+    // old metaTitle (53): "Bu mu Şu mu? {n} Soru ile Eğlenceli Seçim Oyunu (2026)"
+    // old description (158): "Bu mu şu mu soruları: yemek, günlük hayat, tatil, pop kültür ve komik kategorilerde {n} kısa seçim. Arkadaşlarınla oyna, rastgele soru çek, tamamen ücretsiz."
+    metaTitle: "O mu Bu mu / Bu mu Şu mu: {n} Eğlenceli Soru (Ücretsiz)",
     description:
-      "Bu mu şu mu soruları: yemek, günlük hayat, tatil, pop kültür ve komik kategorilerde {n} kısa seçim. Arkadaşlarınla oyna, rastgele soru çek, tamamen ücretsiz.",
-    title: "Bu mu şu mu soruları",
-    lead: "Bu mu şu mu, iki seçenek arasında hızlıca karar verdiğin eğlenceli bir sohbet oyunudur. {n} soru arasından rastgele bir tane çek, arkadaşlarınla ya da sınıfta oyna.",
+      "O mu bu mu ve bu mu şu mu oyunu için {n} eğlenceli soru! Yemek, tatil, pop kültür, günlük hayat ve komik seçenekleri tek tıkla rastgele çek. Ücretsiz.",
+    title: "O mu Bu mu? (Bu mu Şu mu) — 70 Eğlenceli Soru",
+    lead: "O mu bu mu (bu mu şu mu) oynarken tek tıkla rastgele soru çek! {n} eğlenceli iki seçenekli soru — yemek, günlük hayat, tatil, pop kültür ve komik; arkadaşlarla veya sınıfta ücretsiz oyna.",
     buttonLabel: "Soru getir",
     mode: "card",
     sibling: { label: "Bu mu şu mu", detail: "Hızlı seçim oyunu", emoji: "⚖️" },
@@ -437,14 +440,19 @@ export const TR_A: LocalePageConfig[] = [
           "Sorular genel olarak her yaştan oyuncuya uygundur ve temiz tutulmuştur. Sınıfta, aile sofrasında, tanışma etkinliklerinde ve arkadaş buluşmalarında oynanabilir. Yemek ve tatil kategorileri çekingen kişilerle başlamak için iyi bir seçimdir.",
       },
       {
-        question: "Bu mu o mu ile aynı şey mi?",
+        question: "O mu bu mu ile bu mu şu mu aynı oyun mu?",
         answer:
-          "Evet, aynı oyunun farklı söylenişidir: iki seçenek arasından hızlıca birini seçersin. Bu sayfadaki sorular 'bu mu, şu mu?' kalıbıyla yazılmıştır ve her seferinde rastgele yeni bir çift gelir.",
+          "Evet, o mu bu mu ve bu mu şu mu aynı seçim oyununun farklı söylenişleridir: iki seçenek arasından anında birini seçersin. Bu sayfada yemekten tatil ve komik ikilemlere kadar 70 soru tek tıkla rastgele gelir.",
       },
       {
         question: "Sınıfta bu mu şu mu nasıl kullanılır?",
         answer:
           "Sınıfı iki tarafa ayır; soruyu oku ve herkes seçtiği tarafa geçsin. Birkaç kişiden sebebini açıklamasını iste. Bu, tanışma ve ısınma etkinliği olarak da iyi çalışır.",
+      },
+      {
+        question: "O mu bu mu oyunu arkadaşlarla veya çiftlerle nasıl oynanır?",
+        answer:
+          "Üçe kadar sayıp aynı anda cevabınızı söyleyin; farklı seçenekleri seçtiğinizde kısa bir savunma yapın. Yemek, tatil ve pop kültür kategorileri arkadaş buluşmaları, çift sohbetleri ve yol oyunları için idealdir.",
       },
       {
         question: "Kendi sorularımı ekleyebilir miyim?",

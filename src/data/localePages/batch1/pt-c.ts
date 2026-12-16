@@ -5,11 +5,14 @@ export const PT_C: LocalePageConfig[] = [
     path: "/pt/eu-nunca",
     enPath: "/never-have-i-ever",
     englishLabel: "Never Have I Ever",
-    metaTitle: "Eu Nunca: {n} Perguntas para o Jogo (Amigos e Casais)",
+    // Rollback 2026-12-16 (Item #1625 Wave-5):
+    // old metaTitle (52): "Eu Nunca: {n} Perguntas para o Jogo (Amigos e Casais)"
+    // old description (155): "Jogo Eu Nunca com {n} frases prontas: para amigos, escola, viagem, comida, situações engraçadas e casais. Sorteie uma e descubra quem já fez o quê. Grátis."
+    metaTitle: "Eu Nunca: {n} Perguntas de Festa, Amigos e Casais (Grátis)",
     description:
-      "Jogo Eu Nunca com {n} frases prontas: para amigos, escola, viagem, comida, situações engraçadas e casais. Sorteie uma e descubra quem já fez o quê. Grátis.",
-    title: "Perguntas para o jogo Eu Nunca",
-    lead: "Sorteie uma frase do Eu Nunca e veja quem do grupo já passou por aquilo. São {n} perguntas separadas por tema, de amigos e escola a viagem, comida e casais, todas leves e sem constrangimento pesado. Funciona em churrasco, resenha, festa do pijama ou chamada de vídeo.",
+      "Jogue Eu Nunca online grátis! Sorteie {n} perguntas de festa, engraçadas, para amigos, escola, viagem e casais em 1 clique — sem cadastro e sem repetir.",
+    title: "Eu Nunca: 72 Perguntas para Festa, Amigos e Casais",
+    lead: "Sorteie uma das {n} perguntas do jogo Eu Nunca em 1 clique — frases leves e engraçadas de festa para amigos, casais, churrasco, resenha ou chamada de vídeo. Grátis e sem cadastro.",
     buttonLabel: "Sortear frase",
     mode: "card",
     sibling: { label: "Eu Nunca", detail: "Frases para jogar em grupo", emoji: "🙊" },
@@ -149,6 +152,11 @@ export const PT_C: LocalePageConfig[] = [
         question: "Tem perguntas de Eu Nunca para casais?",
         answer:
           "Tem. O grupo “Para casais (leve)” traz frases sobre encontros, ciúme e mensagens, sem nada explícito, para jogar com o namorado ou a namorada e se conhecer melhor."
+      },
+      {
+        question: "Quais são as melhores perguntas de Eu Nunca para festas e resenhas?",
+        answer:
+          "Comece pelas categorias “Engraçadas”, “Para amigos” e “Viagem e rolês” para quebrar o gelo rápido na festa ou no churrasco. Você pode sortear sem repetir nenhuma frase até o fim da rodada, tudo grátis e sem cadastro."
       },
       {
         question: "O que fazer quando a pessoa não quer contar a história?",

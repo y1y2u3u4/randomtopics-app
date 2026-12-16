@@ -67,13 +67,13 @@ const pages = [
     path: "/country-name-generator",
     title: countryTitle,
     desc: countryDesc,
-    startsWith: "Country Name Generator — Fantasy, Modern & Sci-Fi Nations",
-    titleHooks: ["Fantasy", "Modern", "Sci-Fi Nations"],
-    descHooks: ["144 instant fictional nation names", "Fantasy, Modern, Sci-Fi", "worldbuilding", "RPGs", "no repeats", "no login"],
+    startsWith: "Country Name Generator: 144 Instant Fictional Names (Free)",
+    titleHooks: ["144", "Instant", "Fictional Names", "Free"],
+    descHooks: ["1–10 fictional country names", "144 Fantasy, Modern & Sci-Fi", "Kingdom/Republic", "maps & RPGs", "Free, no login"],
     h1Check: () =>
-      countryH1 === "Country Name Generator — Fictional Nation Names" &&
-      Boolean(countryIntro?.includes("144 instant fictional country names")) &&
-      Boolean(countryIntro?.includes("worldbuilding")) &&
+      countryH1 === "Country Name Generator: 144 Fictional & Fantasy Nations" &&
+      Boolean(countryIntro?.includes("144 Fantasy, Modern & Sci-Fi")) &&
+      Boolean(countryIntro?.includes("Kingdom or Republic")) &&
       !countryTitle?.includes("195") &&
       !countryDesc?.includes("195") &&
       !countryIntro?.includes("195"),

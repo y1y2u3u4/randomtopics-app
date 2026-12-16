@@ -23,23 +23,23 @@ assert.ok(
   title.length >= 53 && title.length <= 59,
   `/coin-flip title length ${title.length} outside 53-59: ${title}`,
 );
-assert.ok(title.startsWith("Flip a Coin"), `/coin-flip title must start with Flip a Coin: ${title}`);
-assert.ok(/coin toss/i.test(title), `/coin-flip title must cover coin toss: ${title}`);
-assert.ok(/heads or tails/i.test(title), `/coin-flip title must cover heads or tails: ${title}`);
+assert.ok(title.startsWith("Toss a Coin"), `/coin-flip title must start with Toss a Coin: ${title}`);
+assert.ok(/heads or tails flip/i.test(title), `/coin-flip title must cover heads or tails flip: ${title}`);
+assert.ok(/50\/50/.test(title), `/coin-flip title must cover 50/50: ${title}`);
 
 const desc = pageSrc.match(/const DESCRIPTION\s*=\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(desc, "/coin-flip: missing DESCRIPTION");
 assert.ok(
-  desc.length >= 140 && desc.length <= 152,
-  `/coin-flip description length ${desc.length} outside 140-152: ${desc}`,
+  desc.length >= 140 && desc.length <= 148,
+  `/coin-flip description length ${desc.length} outside 140-148: ${desc}`,
 );
-for (const hook of [/toss a coin/i, /50\/50/, /heads or tails/i, /best of 3\/5/i, /multi-coin toss/i, /no popup/i, /mobile & desktop/i]) {
+for (const hook of [/toss a coin/i, /50\/50/, /heads or tails flip/i, /best of 3\/5/i, /multi-toss/i, /no login/i]) {
   assert.match(desc, hook, `/coin-flip description missing ${hook}: ${desc}`);
 }
 
 // 2. H1, intro & FAQPage JSON-LD coverage (rendered via GeneratorPageShell -> FaqSchema)
 assert.ok(
-  pageSrc.includes('heading={["Flip a Coin Online:", "Heads or Tails"]}'),
+  pageSrc.includes('heading={["Toss a Coin Online:", "Heads or Tails Flip"]}'),
   "/coin-flip: missing upgraded H1 heading",
 );
 assert.match(pageSrc, /intro="Toss a coin online for an instant 50\/50 fair heads or tails/, "/coin-flip: missing upgraded intro promise");
