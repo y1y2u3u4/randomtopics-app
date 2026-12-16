@@ -62,9 +62,9 @@ const pages = [
     getMeta: () => cursedMeta,
     absoluteRe: /title:\s*\{\s*absolute:\s*P\.title\s*\}/,
     startsWith: "Zalgo Text Generator",
-    titleMust: ["Cursed Text", "Copy & Paste"],
-    descStartsWith: "Free instant Zalgo text & cursed text generator:",
-    descMust: ["copy & paste for Discord, TikTok & Reddit", "no signup"],
+    titleMust: ["Cursed Text", "1-Tap Copy"],
+    descStartsWith: "Type & 1-tap copy Zalgo text",
+    descMust: ["Discord, TikTok & Reddit", "no login"],
   },
   {
     path: "/last-name-generator",

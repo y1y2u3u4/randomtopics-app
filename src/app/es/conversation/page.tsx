@@ -27,9 +27,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-14, 147 chars): "¿De qué hablar? Genera 320 temas de conversación al instante en 16 categorías para pareja, amigos, citas o WhatsApp. Copia en 1 clic, sin registro."
   // Old title (rollback, 2026-12-14 #1458, 59 chars): "Temas de Conversación — Generador Gratis (Parejas y Amigos)"
   // Old desc  (rollback, 2026-12-14 #1458, 144 chars): "¿De qué hablar hoy? Genera 320 temas de conversación y preguntas en 16 categorías para pareja, amigos o WhatsApp. 1 clic, gratis y sin registro."
-  title: { absolute: "Temas de Conversación al Azar: 320 Preguntas (Gratis)" },
+  // Old title (rollback, 2026-12-15 #1538, 53 chars): "Temas de Conversación al Azar: 320 Preguntas (Gratis)"
+  // Old desc  (rollback, 2026-12-15 #1538, 147 chars): "¿De qué hablar hoy? Generador al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos o chat. Sin registro."
+  title: { absolute: "Temas de Conversación: 320 Preguntas en 1 Clic (Gratis)" },
   description:
-    "¿De qué hablar hoy? Generador al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos o chat. Sin registro.",
+    "¿Sin tema? Saca 320 temas de conversación al instante en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Copia gratis, sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -49,9 +51,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación al Azar: 320 Preguntas (Gratis)",
+    title: "Temas de Conversación: 320 Preguntas en 1 Clic (Gratis)",
     description:
-      "¿De qué hablar hoy? Generador al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos o chat. Sin registro.",
+      "¿Sin tema? Saca 320 temas de conversación al instante en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Copia gratis, sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -119,10 +121,11 @@ export default function ConversationPageEs() {
         <TopicGenerator
           initialMode="conversation"
           locale="es"
+          compactMobileHero
           title="Temas de Conversación"
-          subtitle="Generador gratis al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos, citas o WhatsApp — 1 clic, sin registro."
+          subtitle="Generador al azar de 320 temas de conversación en español (16 categorías) para pareja, amigos, citas o WhatsApp — 1 clic, gratis y sin registro."
           heroLinks={
-            <nav aria-label="Empieza a conversar" className="mt-5 flex flex-wrap justify-center gap-3 text-sm">
+            <nav aria-label="Empieza a conversar" className="mt-3 flex flex-wrap justify-center gap-3 text-sm">
               <a href="#preguntas-para-conversar" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--neon-cyan)] hover:underline">Ver 12 preguntas y repreguntas</a>
               <a href="#colecciones-conversacion" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--text-secondary)] hover:underline">Elegir según mi grupo</a>
             </nav>
@@ -318,6 +321,25 @@ export default function ConversationPageEs() {
           <ToolSidebar path="/es/conversation" locale="es" />
         </div>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Temas de Conversación",
+            url: `${SITE_URL}/es/conversation`,
+            description:
+              "¿Sin tema? Saca 320 temas de conversación al instante en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Copia gratis, sin registro.",
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Any",
+            inLanguage: "es",
+            isAccessibleForFree: true,
+            dateModified: "2026-12-16",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          }),
+        }}
+      />
       </main>
       <Footer locale="es" />
     </>

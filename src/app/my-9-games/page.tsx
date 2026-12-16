@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import NineGridMaker from "@/components/generators/NineGridMaker";
 import NineGridTabs from "@/components/generators/NineGridTabs";
@@ -14,9 +14,11 @@ const PATH = "/my-9-games";
 // Old desc  (rollback, 2026-12-11, 142 chars): "Make your My 9 Games (#my9games) 3x3 top 9 games grid free. Search box art, drag to arrange & export a 1080x1080 HD PNG in seconds. No signup."
 // Old title (rollback, 2026-12-11 Wave-6, 55 chars): "My 9 Games: Free 3x3 Grid Maker — Instant HD PNG (2026)"
 // Old desc  (rollback, 2026-12-11 Wave-6, 148 chars): "Make your My 9 Games (#my9games) 3x3 top 9 games grid free. Auto-search box art, drag to rank & export instant 1080x1080 HD PNG or Story. No signup."
-const TITLE = "My 9 Games — Free Instant 3x3 Grid Maker (HD PNG, 2026)";
+// Old title (rollback, 2026-12-13 Wave-8, 55 chars): "My 9 Games — Free Instant 3x3 Grid Maker (HD PNG, 2026)"
+// Old desc  (rollback, 2026-12-13 Wave-8, 146 chars): "Free My 9 Games (#my9games) 3x3 top 9 games grid template. Auto-search box art, drag to rank & export instant HD PNG with no watermark. No signup."
+const TITLE = "My 9 Games: Make Your 3x3 Grid Free (HD PNG, No Login)";
 const DESCRIPTION =
-  "Free My 9 Games (#my9games) 3x3 top 9 games grid template. Auto-search box art, drag to rank & export instant HD PNG with no watermark. No signup.";
+  "Make your My 9 Games (#my9games) 3x3 grid in seconds: auto-search box art, drag to rank & download HD PNG or Story. Free, no watermark, no login.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
@@ -53,9 +55,9 @@ export default function MyNineGamesPage() {
       path={PATH}
       name="My 9 Games"
       heading={["My 9 Games Template:", "9 Games That Shaped Me"]}
-      intro="Search 9 video games, auto-fill box art into a 3×3 grid & download a 1080×1080 HD PNG or Story image instantly. Free, no signup, no watermark."
+      intro="Type any game to auto-fill box art into your 3×3 grid, drag to rank & download an instant 1080×1080 HD PNG or Story — free, no watermark, no login."
       description={DESCRIPTION}
-      updated="2026-12-13"
+      updated="2026-12-16"
       faq={FAQ}
       related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
       inShort="Search any video game, tap nine covers into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Box art comes from each game's Wikipedia article — Nintendo, PlayStation, Xbox, PC and retro — and you can upload your own picture for anything missing."
@@ -86,7 +88,7 @@ export default function MyNineGamesPage() {
           </ol>
           <SectionTitle>My 9 Games template vs My 9 grid</SectionTitle>
           <p>
-            This page is the <strong>My 9 Games template</strong>: search a game and its box art drops into the grid, so you never hunt for covers. For a grid of your own photos, screenshots or anything that is not a game, use the <Link prefetch={false} href="/my-9-grid" className={linkClass}>My 9 grid maker</Link>. Albums, movies, anime and characters have their own templates in the tabs above the grid.
+            This page is the <strong>My 9 Games template</strong>: search a game and its box art drops into the grid, so you never hunt for covers. For a grid of your own photos, screenshots or anything that is not a game, use the <a href="/my-9-grid" className={linkClass}>My 9 grid maker</a>. Albums, movies, anime and characters have their own templates in the tabs above the grid.
           </p>
           <SectionTitle>Ideas for your grid</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "Nine games that made me · the games that made me a gamer · my 9 games of all time · 9 childhood games · nine games I'd replay forever · my top 9 indie games · my 9 favorite games · my nine games of the decade." }} />
