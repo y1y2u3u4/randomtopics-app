@@ -55,7 +55,7 @@ const pages = [
     },
     startsWith: "Yo Mama Randomizer",
     titleMust: ["Free", "Jokes"],
-    descMust: ["yo mama", "1-click copy", "no signup"],
+    descMust: ["yo mama", "1-click copy", "no login"],
   },
   {
     path: "/my-9-albums",

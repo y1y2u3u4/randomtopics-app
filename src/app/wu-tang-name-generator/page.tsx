@@ -20,9 +20,11 @@ const PATH = "/wu-tang-name-generator";
 // Old desc  (rollback, 2026-12-14 #1458, 146 chars): "Enter your real name to get a classic Wu-Tang Clan rap name in 1 second! 25,500 instant kung-fu aliases, origin legend & share card. Free, no signup."
 // Old title (rollback, 2026-12-14 #1486, 54 chars): "Wu-Tang Clan Name Generator — Instant Free Name (2026)"
 // Old desc  (rollback, 2026-12-14 #1486, 143 chars): "Free Wutang name generator (2026): type your name for an instant Wu-Tang Clan rap name from 25,500 combos, origin legend & PNG card. No signup."
-const TITLE = "Wu-Tang Clan Name Generator: Get Your Wutang Name (Free)";
+// Old title (rollback, 2026-12-15 #1538, 56 chars): "Wu-Tang Clan Name Generator: Get Your Wutang Name (Free)"
+// Old desc  (rollback, 2026-12-15 #1538, 145 chars): "Free Wu-Tang Clan & Wutang Clan name generator: type your name to get an instant rap name from 25,500 combos, origin legend & PNG card. No signup."
+const TITLE = "Wu-Tang Name Generator: Instant Clan Name (Free, No Login)";
 const DESCRIPTION =
-  "Free Wu-Tang Clan & Wutang Clan name generator: type your name to get an instant rap name from 25,500 combos, origin legend & PNG card. No signup.";
+  "Free Wu-Tang Clan & Wutang name generator: enter your name or roll random for an instant rap alias from 25,500 combos, legend & PNG card. No login.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Clan Name Generator — a bold black and gold name card" });
 
@@ -86,11 +88,12 @@ export default function WuTangNameGeneratorPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Wu-Tang Clan Name Generator"
-      heading={["Wu-Tang Clan Name", "Generator"]}
-      intro="Enter your name in this free Wu-Tang Clan & Wutang Clan name generator to get your instant rap alias (25,500 combos, same name = same result) + PNG card."
+      name="Wu-Tang Name Generator"
+      heading={["Wu-Tang Name", "Generator"]}
+      compactHeroOnMobile
+      intro="Type your name or hit Random in this free Wu-Tang Clan & Wutang name generator for an instant rap alias (25,500 combos) + PNG card — no login."
       description={DESCRIPTION}
-      updated="2026-12-15"
+      updated="2026-12-16"
       faq={FAQ}
       related={[
         { href: "/character-name-generator", label: "Character name generator" },

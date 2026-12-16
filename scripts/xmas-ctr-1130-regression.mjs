@@ -59,7 +59,7 @@ const titleChecks = [
     path: "/wu-tang-name-generator",
     title: extractConst(read("src/app/wu-tang-name-generator/page.tsx"), "TITLE"),
     description: extractConst(read("src/app/wu-tang-name-generator/page.tsx"), "DESCRIPTION"),
-    startsWith: "Wu-Tang Clan Name Generator",
+    startsWith: "Wu-Tang Name Generator",
   },
   {
     path: "/random-word-generator",

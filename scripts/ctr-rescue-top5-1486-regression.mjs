@@ -67,12 +67,12 @@ const pages = [
     usesShell: true,
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Clan Name Generator",
-    titleHooks: ["Wutang Name", "Free"],
-    descHooks: ["Wutang Clan name generator", "instant", "Wu-Tang Clan", "25,500", "No signup"],
+    startsWith: "Wu-Tang Name Generator",
+    titleHooks: ["Instant", "Clan Name", "Free", "No Login"],
+    descHooks: ["Wutang name generator", "instant", "Wu-Tang Clan", "25,500", "No login"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Clan Name", "Generator"]}') &&
-      wuSrc.includes("Wutang Clan name generator") &&
+      wuSrc.includes('heading={["Wu-Tang Name", "Generator"]}') &&
+      wuSrc.includes("Wutang name generator") &&
       wuSrc.includes("25,500 combos"),
   },
   {
@@ -83,11 +83,11 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648", "Free", "Instant", "Clean & Funny Jokes"],
-    descHooks: ["Free instant", "Yo Mama joke randomizer", "72", "576", "1-click copy", "no signup"],
+    titleHooks: ["648", "Instant Jokes", "Free", "No Login"],
+    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "1-click copy", "no login"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Randomizer &amp; Joke Generator</h1>") &&
-      ymSrc.includes("1-click copy"),
+      ymSrc.includes(">Yo Mama Randomizer</h1>") &&
+      ymSrc.includes("instant copy"),
   },
   {
     path: "/random-country-generator",
@@ -97,8 +97,8 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["Flag, Map", "Continent Filter"],
-    descHooks: ["Free instant", "flag, capital, 1-click map & continent filter", "195", "1–20", "no repeats", "no signup"],
+    titleHooks: ["Pick Flag & Map", "Free", "No Login"],
+    descHooks: ["random countries instantly", "flag, capital, 1-click world map & continent filter", "195", "1–20", "no repeats", "no login"],
     h1Check: () =>
       countrySrc.includes('heading={["Random Country", "Generator"]}') &&
       countrySrc.includes("flag, capital, 1-click map link & continent filter") &&
@@ -126,11 +126,11 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free Spinner", "Instant Picker", "No Signup"],
-    descHooks: ["Free Wheel of Names spinner", "200 names", "remove winners", "no signup"],
+    titleHooks: ["Spin to Pick a Winner", "Free", "No Login"],
+    descHooks: ["free Wheel of Names spinner", "200 names", "remove winners", "no login"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Spinner"]}') &&
-      wheelSrc.includes("free Wheel of Names spinner"),
+      wheelSrc.includes('heading={["Wheel of Names", "Spinner"]}') &&
+      wheelSrc.includes("instant fair winner"),
   },
 ];
 

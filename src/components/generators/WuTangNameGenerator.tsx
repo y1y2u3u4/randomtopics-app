@@ -271,8 +271,12 @@ export default function WuTangNameGenerator() {
         <div className="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-[var(--text-muted)]">
           <span>Same name, same result — every time.</span>
           <span aria-hidden="true">·</span>
-          <button type="button" onClick={fromRandom} className="text-[var(--neon-yellow)] hover:underline font-semibold">
-            🎲 {shown && !shown.input ? "Roll another random name" : "Give me a random Wu name"}
+          <button
+            type="button"
+            onClick={fromRandom}
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--neon-yellow)]/45 bg-[var(--neon-yellow)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--neon-yellow)] hover:bg-[var(--neon-yellow)]/20 transition-colors"
+          >
+            🎲 {shown && !shown.input ? "Roll another random name" : "Instant random Wu name"}
           </button>
         </div>
 
