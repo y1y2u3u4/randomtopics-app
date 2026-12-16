@@ -228,7 +228,53 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
 
   return (
     <section id="charades-generator" aria-label={t.aria} className="max-w-3xl mx-auto px-4 sm:px-6 scroll-mt-24">
-      <div className="glass-card p-5 sm:p-8">
+      <div className="glass-card p-4 sm:p-7">
+        {!big && scoreboard}
+        {!pool.length && <div role="status" className="mb-4 rounded-xl border border-amber-300/30 bg-amber-300/5 p-4">
+          <p className="text-sm">{t.noMatch}</p>
+          <button type="button" onClick={() => changeDifficulty(0)} className={`${buttonClass} ${idleClass} mt-3`}>{t.anyDifficulty}</button>
+        </div>}
+        <div data-charades-stage={big ? "fullscreen" : "inline"} role={big ? "dialog" : undefined} aria-modal={big || undefined} aria-label={big ? t.aria : undefined} className={`text-center ${big ? "fixed inset-0 z-[70] flex flex-col justify-center overflow-y-auto bg-[var(--bg-primary)] p-6" : "rounded-2xl border p-5 sm:p-8"} ${timeUp ? "border-[var(--neon-pink)]/60 bg-[rgba(255,45,120,0.06)]" : "border-white/10 bg-white/[0.02]"}`}>
+          {big && <div className="mb-6 flex flex-col items-center gap-3">
+            <button type="button" onClick={exitBig} className={`${buttonClass} ${idleClass} self-end`}>✕ {t.exitFullscreen}</button>
+            {scoreboard}
+          </div>}
+          {teamCount > 0 && current && !turnDone && <p className="mb-2 text-sm font-semibold text-[var(--neon-cyan)]">{t.turnOf(teamName(turn))}</p>}
+          <div aria-live="polite" className="flex min-h-24 flex-col items-center justify-center gap-3">
+            {current ? <>
+              <p className="text-xs uppercase tracking-widest text-[var(--neon-cyan)]">{hidden ? t.hiddenLabel : t.actorOnly}</p>
+              <p data-charades-result="true" className={`break-words font-extrabold leading-tight ${big ? "text-5xl sm:text-8xl" : "text-3xl sm:text-5xl"}`} style={{ fontFamily: "var(--font-display)" }}>{hidden ? t.readyToAct : current.w}</p>
+              {!hidden && <p className="text-xs text-[var(--text-muted)]">{resultCategory?.emoji} {resultCategory?.label} · {DIFFICULTIES[current.d].label}</p>}
+            </> : <p className="text-base sm:text-lg text-[var(--text-muted)]">{t.empty}</p>}
+          </div>
+          {current && <button type="button" aria-pressed={hidden} onClick={() => {
+            setHidden(!hidden); track(hidden ? "charades_word_reveal" : "charades_word_hide", eventParams);
+          }} className={`${buttonClass} ${idleClass} mt-4`}>{hidden ? t.reveal : t.hide}</button>}
+          {current && timerLength > 0 && <div className="mx-auto mt-5 max-w-sm">
+            <div className="h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true"><div className={`h-full ${secondsLeft <= 10 ? "bg-[var(--neon-pink)]" : "bg-[var(--neon-cyan)]"}`} style={{ width: `${secondsLeft / timerLength * 100}%` }} /></div>
+            <p role="timer" aria-label={t.timeLeft} aria-live="off" className={`mt-2 font-bold tabular-nums ${big ? "text-6xl" : "text-3xl"}`}>{secondsLeft}s</p>
+            <p role="status" className="mt-1 text-sm text-[var(--text-muted)]">{timeUp ? t.timeUp : timerState === "paused" ? t.paused : timerState === "running" ? t.running : t.ready}</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              {timerState === "running" ? <button type="button" onClick={pauseTimer} className={`${buttonClass} ${selectedClass}`}>{t.pause}</button> : <button type="button" onClick={startTimer} className={`${buttonClass} ${selectedClass}`}>{timerState === "paused" ? t.resume : timeUp ? t.restart : t.start}</button>}
+              {timerState !== "ready" && <button type="button" onClick={() => { resetTimer(timerLength); track("timer_reset", { ...eventParams, timer_seconds: timerLength }); }} className={`${buttonClass} ${idleClass}`}>{t.reset}</button>}
+            </div>
+            <p className="mt-3 text-xs text-[var(--text-muted)]">{t.hideNote}</p>
+          </div>}
+          {current && !timerLength && <p className="mt-4 text-sm text-[var(--text-muted)]">{t.timerOff}</p>}
+          {current && teamCount > 0 && !turnDone && <div className="mt-5 flex flex-wrap justify-center gap-2" data-charades-score-buttons>
+            <button type="button" onClick={() => endTurn(true)} className={`${buttonClass} ${selectedClass} font-semibold`}>{t.gotIt(teamName(turn))}</button>
+            <button type="button" onClick={() => endTurn(false)} className={`${buttonClass} ${idleClass}`}>{t.missed}</button>
+          </div>}
+          {turnNote && <p role="status" className="mt-4 text-sm text-[var(--text-secondary)]">{turnNote}{best > 0 ? ` ${t.leader(teamName(leaderIndex), best)}.` : ""}</p>}
+          {big && <div className="mt-6 flex justify-center"><button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {current ? t.next : t.deal}</button></div>}
+        </div>
+        <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {current ? t.next : t.deal}</button>
+          <button type="button" onClick={enterBig} className={`${buttonClass} ${idleClass}`} data-charades-fullscreen>{t.fullscreen}</button>
+          {pool.length > 0 && <PrintButton heading={t.printHeading} items={pool.map((word) => `${word.w} — ${DIFFICULTIES[word.d].label}`)} intro={deckLevels ? `${pool.length} words · ${category === "all" ? t.allCategories : CATEGORIES.find((item) => item.id === category)?.label ?? ""} · ${DIFFICULTIES[difficulty].label}. Print and cut into cards.` : t.printIntro(pool.length, category === "all" ? t.allCategories : CATEGORIES.find((item) => item.id === category)?.label ?? "", DIFFICULTIES[difficulty].label)} label={t.printLabel} />}
+        </div>
+        <p className="mt-3 text-center text-xs text-[var(--text-muted)]">{t.deckLine(pool.length, remaining)}</p>
+        <div className="mt-6 border-t border-white/10 pt-5">
         {!deck && <fieldset>
           <legend className="mb-2 text-xs uppercase tracking-widest text-[var(--text-muted)]">{t.quick}</legend>
           <div className="mb-5 flex flex-wrap gap-2" data-charades-quick>
@@ -277,52 +323,8 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
             </div>
           </fieldset>
         </div>
-        <p className="mb-4 text-xs leading-relaxed text-[var(--text-muted)]">{t.filtersNote}</p>
-        {!pool.length && <div role="status" className="mb-4 rounded-xl border border-amber-300/30 bg-amber-300/5 p-4">
-          <p className="text-sm">{t.noMatch}</p>
-          <button type="button" onClick={() => changeDifficulty(0)} className={`${buttonClass} ${idleClass} mt-3`}>{t.anyDifficulty}</button>
-        </div>}
-        {!big && scoreboard}
-        <div data-charades-stage={big ? "fullscreen" : "inline"} role={big ? "dialog" : undefined} aria-modal={big || undefined} aria-label={big ? t.aria : undefined} className={`text-center ${big ? "fixed inset-0 z-[70] flex flex-col justify-center overflow-y-auto bg-[var(--bg-primary)] p-6" : "rounded-2xl border p-6 sm:p-10"} ${timeUp ? "border-[var(--neon-pink)]/60 bg-[rgba(255,45,120,0.06)]" : "border-white/10 bg-white/[0.02]"}`}>
-          {big && <div className="mb-6 flex flex-col items-center gap-3">
-            <button type="button" onClick={exitBig} className={`${buttonClass} ${idleClass} self-end`}>✕ {t.exitFullscreen}</button>
-            {scoreboard}
-          </div>}
-          {teamCount > 0 && current && !turnDone && <p className="mb-2 text-sm font-semibold text-[var(--neon-cyan)]">{t.turnOf(teamName(turn))}</p>}
-          <div aria-live="polite" className="flex min-h-28 flex-col items-center justify-center gap-3">
-            {current ? <>
-              <p className="text-xs uppercase tracking-widest text-[var(--neon-cyan)]">{hidden ? t.hiddenLabel : t.actorOnly}</p>
-              <p data-charades-result="true" className={`break-words font-extrabold leading-tight ${big ? "text-5xl sm:text-8xl" : "text-3xl sm:text-5xl"}`} style={{ fontFamily: "var(--font-display)" }}>{hidden ? t.readyToAct : current.w}</p>
-              {!hidden && <p className="text-xs text-[var(--text-muted)]">{resultCategory?.emoji} {resultCategory?.label} · {DIFFICULTIES[current.d].label}</p>}
-            </> : <p className="text-lg text-[var(--text-muted)]">{t.empty}</p>}
-          </div>
-          {current && <button type="button" aria-pressed={hidden} onClick={() => {
-            setHidden(!hidden); track(hidden ? "charades_word_reveal" : "charades_word_hide", eventParams);
-          }} className={`${buttonClass} ${idleClass} mt-4`}>{hidden ? t.reveal : t.hide}</button>}
-          {current && timerLength > 0 && <div className="mx-auto mt-5 max-w-sm">
-            <div className="h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true"><div className={`h-full ${secondsLeft <= 10 ? "bg-[var(--neon-pink)]" : "bg-[var(--neon-cyan)]"}`} style={{ width: `${secondsLeft / timerLength * 100}%` }} /></div>
-            <p role="timer" aria-label={t.timeLeft} aria-live="off" className={`mt-2 font-bold tabular-nums ${big ? "text-6xl" : "text-3xl"}`}>{secondsLeft}s</p>
-            <p role="status" className="mt-1 text-sm text-[var(--text-muted)]">{timeUp ? t.timeUp : timerState === "paused" ? t.paused : timerState === "running" ? t.running : t.ready}</p>
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
-              {timerState === "running" ? <button type="button" onClick={pauseTimer} className={`${buttonClass} ${selectedClass}`}>{t.pause}</button> : <button type="button" onClick={startTimer} className={`${buttonClass} ${selectedClass}`}>{timerState === "paused" ? t.resume : timeUp ? t.restart : t.start}</button>}
-              {timerState !== "ready" && <button type="button" onClick={() => { resetTimer(timerLength); track("timer_reset", { ...eventParams, timer_seconds: timerLength }); }} className={`${buttonClass} ${idleClass}`}>{t.reset}</button>}
-            </div>
-            <p className="mt-3 text-xs text-[var(--text-muted)]">{t.hideNote}</p>
-          </div>}
-          {current && !timerLength && <p className="mt-4 text-sm text-[var(--text-muted)]">{t.timerOff}</p>}
-          {current && teamCount > 0 && !turnDone && <div className="mt-5 flex flex-wrap justify-center gap-2" data-charades-score-buttons>
-            <button type="button" onClick={() => endTurn(true)} className={`${buttonClass} ${selectedClass} font-semibold`}>{t.gotIt(teamName(turn))}</button>
-            <button type="button" onClick={() => endTurn(false)} className={`${buttonClass} ${idleClass}`}>{t.missed}</button>
-          </div>}
-          {turnNote && <p role="status" className="mt-4 text-sm text-[var(--text-secondary)]">{turnNote}{best > 0 ? ` ${t.leader(teamName(leaderIndex), best)}.` : ""}</p>}
-          {big && <div className="mt-6 flex justify-center"><button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {current ? t.next : t.deal}</button></div>}
+        <p className="mb-2 text-xs leading-relaxed text-[var(--text-muted)]">{t.filtersNote}</p>
         </div>
-        <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {current ? t.next : t.deal}</button>
-          <button type="button" onClick={enterBig} className={`${buttonClass} ${idleClass}`} data-charades-fullscreen>{t.fullscreen}</button>
-          {pool.length > 0 && <PrintButton heading={t.printHeading} items={pool.map((word) => `${word.w} — ${DIFFICULTIES[word.d].label}`)} intro={deckLevels ? `${pool.length} words · ${category === "all" ? t.allCategories : CATEGORIES.find((item) => item.id === category)?.label ?? ""} · ${DIFFICULTIES[difficulty].label}. Print and cut into cards.` : t.printIntro(pool.length, category === "all" ? t.allCategories : CATEGORIES.find((item) => item.id === category)?.label ?? "", DIFFICULTIES[difficulty].label)} label={t.printLabel} />}
-        </div>
-        <p className="mt-4 text-center text-xs text-[var(--text-muted)]">{t.deckLine(pool.length, remaining)}</p>
         <p className="mt-3 text-center"><a href="#charades-word-bank" className="inline-flex min-h-11 items-center text-sm text-[var(--neon-cyan)] underline underline-offset-4">{t.browse(WORDS.length)}</a></p>
       </div>
     </section>

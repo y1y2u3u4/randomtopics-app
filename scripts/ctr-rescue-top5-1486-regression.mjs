@@ -111,12 +111,12 @@ const pages = [
     usesShell: false,
     title: charadesTitle,
     desc: charadesDesc,
-    startsWith: "Free Charades Word Generator",
-    titleHooks: [String(charadesCount), "Instant", "Words & Timer"],
-    descHooks: ["Free instant charades word generator", "2026", String(charadesCount), "fresh", "hide-word timer", "no signup"],
+    startsWith: "Charades Generator",
+    titleHooks: [String(charadesCount), "Free Words & Timer", "No Login"],
+    descHooks: ["Free charades generator", String(charadesCount), "actable words", "hide-word timer", "no login"],
     h1Check: () =>
-      charadesSrc.includes('Free Charades Word <span className="gradient-text">Generator</span>') &&
-      charadesSrc.includes("Free instant charades word generator"),
+      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>') &&
+      charadesSrc.includes("Tap once to deal from"),
   },
   {
     path: "/wheel-of-names",

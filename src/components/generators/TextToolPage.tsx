@@ -33,7 +33,8 @@ export default function TextToolPage({ variant }: { variant: Exclude<Variant, "p
       intro={p.intro}
       description={p.description}
       updated={p.updated ?? "2026-10-22"}
-      compactHeroOnMobile={variant === "smallcaps"}
+      compactHeroOnMobile={variant === "smallcaps" || variant === "cursed"}
+      heroHideOnShort={variant === "cursed"}
       faq={p.faq}
       hero={p.hero}
       inShort={p.inShort}

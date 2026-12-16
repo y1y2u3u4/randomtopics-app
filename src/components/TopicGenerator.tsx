@@ -276,7 +276,7 @@ export default function TopicGenerator({
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6">
       {/* Hero */}
-      <div className={`text-center ${compactMobileHero ? "pt-4 pb-4" : "pt-16 pb-10"} sm:pt-24 sm:pb-12`}>
+      <div className={`text-center ${compactMobileHero ? "pt-4 pb-4 sm:pt-8 sm:pb-6" : "pt-16 pb-10 sm:pt-24 sm:pb-12"}`}>
         {title ? (
           <h1 className={`section-heading ${compactMobileHero ? "text-4xl [overflow-wrap:anywhere]" : "text-5xl"} sm:text-6xl lg:text-7xl font-extrabold mb-5 leading-[1.1] tracking-tight`}>
             {title}

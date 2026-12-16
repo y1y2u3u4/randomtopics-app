@@ -122,8 +122,8 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["al Azar", "320 Preguntas", "Gratis"],
-    descHooks: ["Generador al azar", "320 temas de conversación", "en español", "16 categorías", "Sin registro"],
+    titleHooks: ["320 Preguntas", "1 Clic", "Gratis"],
+    descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "WhatsApp", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación"') &&
       esConvSrc.includes("<FaqSchema"),
@@ -150,11 +150,11 @@ const pages = [
     title: cursedBlock.match(/title:\s*"([^"]+)"/)?.[1],
     desc: cursedBlock.match(/description:\s*\n?\s*"([^"]+)"/)?.[1],
     startsWith: "Zalgo Text Generator",
-    titleHooks: ["Cursed Text", "Free Copy & Paste"],
-    descHooks: ["Free instant Zalgo text", "cursed text generator", "1–10 chaos slider", "copy & paste", "No signup"],
+    titleHooks: ["Cursed Text", "1-Tap Copy", "No Login"],
+    descHooks: ["Type & 1-tap copy Zalgo text", "cursed glitch fonts", "1–10", "Discord, TikTok & Reddit", "no login"],
     h1Check: () =>
-      cursedBlock.includes('heading: ["Zalgo & Cursed", "Text Generator"]') &&
-      cursedBlock.includes("Free Zalgo text & cursed text generator"),
+      cursedBlock.includes('heading: ["Zalgo Text Generator", "& Cursed Text"]') &&
+      cursedBlock.includes("Type once to generate Zalgo text & cursed glitch fonts"),
   },
 ];
 

@@ -8,7 +8,7 @@ import { spreadPick } from "@/data/popularGenerators";
 import FaqSchema from "@/components/FaqSchema";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
-import { hreflangAlternates } from "@/i18n/config";
+import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import { CHARADES_WORDS, CHARADES_CATEGORIES } from "@/data/charades";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
@@ -31,9 +31,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-10 Wave-5, 146 chars): `Play instantly with our free Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories with a built-in round timer. One click, no signup—try now!`
   // Old title (rollback, 2026-12-14 Wave-8, 51 chars): `Charades Generator — Free Instant ${CHARADES_WORDS.length} Words & Timer`
   // Old desc  (rollback, 2026-12-14 Wave-8, 146 chars): `Free instant Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (easy–hard), hide-word timer & team scores. Tap to play free, no signup.`
-  title: { absolute: `Free Charades Word Generator — ${CHARADES_WORDS.length} Instant Words & Timer` },
+  // Old title (rollback, 2026-12-15 #1486, 56 chars): `Free Charades Word Generator — ${CHARADES_WORDS.length} Instant Words & Timer`
+  // Old desc  (rollback, 2026-12-15 #1486, 153 chars): `Free instant charades word generator (2026): ${CHARADES_WORDS.length} fresh actable words in ${CHARADES_CATEGORIES.length} categories, hide-word timer & team scores. Tap to play, no signup.`
+  title: { absolute: `Charades Generator — ${CHARADES_WORDS.length} Free Words & Timer (No Login)` },
   description:
-    `Free instant charades word generator (2026): ${CHARADES_WORDS.length} fresh actable words in ${CHARADES_CATEGORIES.length} categories, hide-word timer & team scores. Tap to play, no signup.`,
+    `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`,
   keywords: [
     "free charades word generator",
     "charades generator",
@@ -306,17 +308,17 @@ export default function CharadesPage() {
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
           <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             {/* Hero */}
-            <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
+            <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-3 pb-3 sm:pt-5 sm:pb-3 text-center">
               <h1
-                className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
+                className="section-heading text-3xl sm:text-5xl font-extrabold mb-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Free Charades Word <span className="gradient-text">Generator</span>
+                Charades <span className="gradient-text">Generator</span>
               </h1>
-              <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-                Free instant charades word generator: {CHARADES_WORDS.length} fresh actable words and ideas across {CHARADES_CATEGORIES.length} categories. Tap for a random charades word, let the actor read it, then start the timer and hide the answer. Easy to hard, kids to adults. No signup.
+              <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto">
+                Tap once to deal from {CHARADES_WORDS.length} actable charades words across {CHARADES_CATEGORIES.length} categories — built-in hide-word timer, team scores &amp; printable cards. Free, no login.
               </p>
-            </section>
+            </header>
 
             <CharadesGenerator />
             <HostPassEntry generator="charades" />
@@ -402,7 +404,7 @@ export default function CharadesPage() {
 
         <FactSheet
           heading="Charades generator at a glance"
-          updated="2026-12-14"
+          updated="2026-12-16"
           rows={[
             ["Word list", `${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories, written and checked by our editors.`],
             ["Difficulty", `Easy ${CHARADES_WORDS.filter((w) => w.d === 1).length} \u00b7 Medium ${CHARADES_WORDS.filter((w) => w.d === 2).length} \u00b7 Hard ${CHARADES_WORDS.filter((w) => w.d === 3).length}`],
@@ -545,6 +547,24 @@ export default function CharadesPage() {
           </div>
           <ToolSidebar path="/charades" />
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: "Charades Generator",
+              url: `${SITE_URL}/charades`,
+              description: `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`,
+              applicationCategory: "GameApplication",
+              operatingSystem: "Any",
+              inLanguage: "en",
+              isAccessibleForFree: true,
+              dateModified: "2026-12-16",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            }),
+          }}
+        />
       </main>
       <Footer />
     </>

@@ -49,8 +49,8 @@ const ctrPages = [
     path: "/charades",
     title: charadesTitle,
     desc: charadesDesc,
-    startsWith: "Free Charades Word Generator",
-    h1Check: () => charadesSrc.includes('Free Charades Word <span className="gradient-text">Generator</span>'),
+    startsWith: "Charades Generator",
+    h1Check: () => charadesSrc.includes('Charades <span className="gradient-text">Generator</span>'),
   },
   {
     path: "/number-randomizer",
@@ -64,7 +64,7 @@ const ctrPages = [
     title: cursedTitle,
     desc: cursedDesc,
     startsWith: "Zalgo Text Generator",
-    h1Check: () => cursedBlock.includes('heading: ["Zalgo & Cursed", "Text Generator"]'),
+    h1Check: () => cursedBlock.includes('heading: ["Zalgo Text Generator", "& Cursed Text"]'),
   },
   {
     path: "/my-9-albums",

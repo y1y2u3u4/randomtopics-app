@@ -122,7 +122,7 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
     hero: { src: "/generators/hero/cursed-text-generator.webp", alt: "Spooky storybook scene of letters dripping with glitchy marks" },
     toolType: "cursed_text_generator",
     name: "Cursed Text Generator",
-    heading: ["Zalgo & Cursed", "Text Generator"],
+    heading: ["Zalgo Text Generator", "& Cursed Text"],
     // Old title (rollback, 2026-12-05 Wave-3, 54 chars): "Cursed Text & Zalgo Text Generator — Free Copy & Paste"
     // Old desc  (rollback, 2026-12-05 Wave-3, 148 chars): "Free Cursed Text & Zalgo Text Generator with a 1–10 glitch slider and 10 creepy styles. Instant copy & paste for Discord, TikTok & Reddit. No signup."
     // Old title (rollback, 2026-12-06, 54 chars): "Zalgo Text Generator & Cursed Text — Free Copy & Paste"
@@ -131,12 +131,14 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
     // Old desc  (rollback, 2026-12-10 Wave-5, 148 chars): "Generate Zalgo text & cursed glitch fonts instantly! Slide chaos 1–10 and 1-click copy & paste for Discord, TikTok & Reddit. Free online, no signup."
     // Old title (rollback, 2026-12-13 Wave-8, 57 chars): "Zalgo Text Generator — Free Instant Copy & Paste (Cursed)"
     // Old desc  (rollback, 2026-12-13 Wave-8, 143 chars): "Free instant Zalgo text & cursed glitch generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit — no signup."
-    title: "Zalgo Text Generator (Cursed Text) — Free Copy & Paste",
+    // Old title (rollback, 2026-12-15 #1538, 54 chars): "Zalgo Text Generator (Cursed Text) — Free Copy & Paste"
+    // Old desc  (rollback, 2026-12-15 #1538, 139 chars): "Free instant Zalgo text & cursed text generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit. No signup."
+    title: "Zalgo Text Generator / Cursed Text: 1-Tap Copy (No Login)",
     description:
-      "Free instant Zalgo text & cursed text generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit. No signup.",
-    updated: "2026-12-15",
+      "Type & 1-tap copy Zalgo text and cursed glitch fonts live! Slide chaos 1–10 across 10 creepy styles for Discord, TikTok & Reddit. Free, no login.",
+    updated: "2026-12-16",
     keywords: ["cursed text generator", "zalgo text generator", "cursed text", "zalgo text", "creepy zalgo", "glitchy text", "cursed font", "corrupted text generator"],
-    intro: "Free Zalgo text & cursed text generator: drag the 1–10 chaos slider and 1-tap copy 10 glitchy styles for Discord, TikTok & Reddit — no signup.",
+    intro: "Type once to generate Zalgo text & cursed glitch fonts — slide chaos 1–10 and 1-tap copy 10 styles for Discord, TikTok & Reddit. Free, no login.",
     inShort:
       "Cursed text (Zalgo) stacks Unicode combining marks above, through and below each letter so the words look like they are melting or possessed. This generator lets you set the strength from 1 (a few marks, still readable) to 10 (towering chaos), shows 10 cursed styles at once, and copies any of them in one tap.",
     card: "random-word-generator",
