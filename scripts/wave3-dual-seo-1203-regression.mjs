@@ -43,7 +43,9 @@ const my9Desc = my9Src.match(/const DESCRIPTION =\s*\n?\s*"([^"]+)";/)?.[1];
 
 const esWordsSrc = read("src/app/es/generador-de-palabras-aleatorias/page.tsx");
 assert.match(esWordsSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/es/generador-de-palabras-aleatorias: must use title.absolute");
-const esWordsTitle = esWordsSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1];
+const esWordsTitle = esWordsSrc
+  .match(/const TITLE =\s*["`]([^"`]+)["`];/)?.[1]
+  ?.replace("${WORDS.es.length}", String(esWordsCount));
 const esWordsDesc = esWordsSrc
   .match(/const DESCRIPTION =\s*`([^`]+)`;/)?.[1]
   ?.replace("${WORDS.es.length}", String(esWordsCount));
@@ -85,8 +87,8 @@ const pages = [
     path: "/es/generador-de-palabras-aleatorias",
     title: esWordsTitle,
     description: esWordsDesc,
-    titleMust: ["Generador de Palabras Aleatorias Gratis"],
-    descMust: ["Generador de palabras aleatorias gratis", "Sin registro"],
+    titleMust: ["Palabras Aleatorias", "Generador Gratis"],
+    descMust: ["Palabras aleatorias en 1 clic", "Sin registro"],
     sitemapToken: "generador-de-palabras-aleatorias",
   },
 ];
