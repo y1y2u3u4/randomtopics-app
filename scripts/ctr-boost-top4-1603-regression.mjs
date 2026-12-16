@@ -69,12 +69,12 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Instant", "Clan Name", "Free", "No Login"],
-    descHooks: ["Wu-Tang Clan", "Wutang name generator", "instant rap alias", "25,500", "PNG card", "No login"],
+    titleHooks: ["Free", "1-Click", "Clan Name", "No Signup"],
+    descHooks: ["Wu-Tang Clan", "Wutang name generator", "1-click", "25,500", "PNG card", "No signup"],
     atfCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name", "Generator"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Clan Name Maker"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
-      wuSrc.includes('updated="2026-12-16"'),
+      wuSrc.includes('updated="2026-12-17"'),
   },
   {
     path: "/yo-mama-randomizer",
@@ -84,10 +84,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648", "Instant Jokes", "Free", "No Login"],
-    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "6 themes", "1-click copy", "no login"],
+    titleHooks: ["648", "Free Instant", "Joke Generator"],
+    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "6 themes", "instant copy", "no signup"],
     atfCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),
@@ -100,12 +100,12 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["Pick Flag & Map", "Free", "No Login"],
-    descHooks: ["1–20 random countries instantly", "195", "flag, capital, 1-click world map & continent filter", "no repeats", "no login"],
+    titleHooks: ["195 Flags & Map", "Free", "1-Click"],
+    descHooks: ["random country generator", "1–20", "195", "flag, capital, world map & continent filter", "no repeats", "no signup"],
     atfCheck: () =>
-      countrySrc.includes('heading={["Random Country", "Generator"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "195 Flags & Map"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
-      countrySrc.includes('updated="2026-12-16"'),
+      countrySrc.includes('updated="2026-12-17"'),
   },
   {
     path: "/wheel-of-names",

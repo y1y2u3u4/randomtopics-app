@@ -33,16 +33,16 @@ assert.ok(
   desc.length >= 140 && desc.length <= 148,
   `/coin-flip description length ${desc.length} outside 140-148: ${desc}`,
 );
-for (const hook of [/toss a coin/i, /50\/50/, /heads or tails flip/i, /best of 3\/5/i, /multi-toss/i, /no login/i]) {
+for (const hook of [/toss a coin/i, /50\/50/, /heads or tails flip/i, /best of 3\/5/i, /multi-toss/i, /no signup/i]) {
   assert.match(desc, hook, `/coin-flip description missing ${hook}: ${desc}`);
 }
 
 // 2. H1, intro & FAQPage JSON-LD coverage (rendered via GeneratorPageShell -> FaqSchema)
 assert.ok(
-  pageSrc.includes('heading={["Toss a Coin Online:", "Heads or Tails Flip"]}'),
+  pageSrc.includes('heading={["Toss a Coin:", "Free 1-Click Heads or Tails"]}'),
   "/coin-flip: missing upgraded H1 heading",
 );
-assert.match(pageSrc, /intro="Toss a coin online for an instant 50\/50 fair heads or tails/, "/coin-flip: missing upgraded intro promise");
+assert.match(pageSrc, /intro="Toss a coin in 1 click for a fair 50\/50 heads or tails/, "/coin-flip: missing upgraded intro promise");
 assert.ok(pageSrc.includes("faq={FAQ}"), "/coin-flip: must pass FAQ to GeneratorPageShell (renders FAQPage JSON-LD)");
 assert.ok(shellSrc.includes("<FaqSchema items={faq} />"), "GeneratorPageShell must render FaqSchema JSON-LD");
 assert.match(pageSrc, /How fair is an online coin toss\?/, "/coin-flip FAQ missing fairness question");

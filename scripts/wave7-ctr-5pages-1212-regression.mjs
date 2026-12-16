@@ -81,11 +81,11 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Instant", "Clan Name", "Free", "No Login"],
-    descHooks: ["Wu-Tang Clan", "Wutang name generator", "25,500", "No login"],
+    titleHooks: ["Free", "1-Click", "Clan Name", "No Signup"],
+    descHooks: ["Wu-Tang Clan", "Wutang name generator", "25,500", "No signup"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Name", "Generator"]}') &&
-      wuSrc.includes("25,500 combos") &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Clan Name Maker"]}') &&
+      wuSrc.includes("25,500 rap aliases") &&
       wuSrc.includes("inShort={"),
   },
   {
@@ -93,11 +93,11 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648", "Instant Jokes", "Free", "No Login"],
-    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "1-click copy", "no login"],
+    titleHooks: ["648", "Free Instant", "Joke Generator"],
+    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "instant copy", "no signup"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Randomizer</h1>") &&
-      ymSrc.includes("Original text jokes") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
+      ymSrc.includes("Free instant joke generator") &&
       ymSrc.includes("1-click roll"),
   },
   {
@@ -117,11 +117,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["Pick Flag & Map", "Free", "No Login"],
-    descHooks: ["1–20", "instantly", "195", "flag, capital, 1-click world map & continent filter", "no login"],
+    titleHooks: ["195 Flags & Map", "Free", "1-Click"],
+    descHooks: ["1–20", "instant", "195", "flag, capital, world map & continent filter", "no signup"],
     h1Check: () =>
-      countrySrc.includes('heading={["Random Country", "Generator"]}') &&
-      countrySrc.includes("flag, capital, 1-click map link & continent filter") &&
+      countrySrc.includes('heading={["Random Country Generator:", "195 Flags & Map"]}') &&
+      countrySrc.includes("flag, capital, world map link & continent filter") &&
       countrySrc.includes("inShort="),
   },
   {
