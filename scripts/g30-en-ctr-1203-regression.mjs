@@ -83,9 +83,9 @@ const pages = [
     path: "/country-name-generator",
     title: countryTitle,
     description: countryDesc,
-    expectedTitle: "Country Name Generator — Fantasy, Modern & Sci-Fi Nations",
+    expectedTitle: "Country Name Generator: 144 Instant Fictional Names (Free)",
     expectedDesc:
-      "Free country name generator: 144 instant fictional nation names (Fantasy, Modern, Sci-Fi) for worldbuilding, stories & RPGs. No repeats, no login.",
+      "Generate 1–10 fictional country names in 1 click! 144 Fantasy, Modern & Sci-Fi nation ideas with Kingdom/Republic forms for maps & RPGs. Free, no login.",
     sitemapToken: "country-name-generator",
   },
   {
