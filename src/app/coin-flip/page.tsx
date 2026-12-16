@@ -10,14 +10,16 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/coin-flip";
-const UPDATED = "2026-12-16";
+const UPDATED = "2026-12-17";
 // Old title (rollback, 2026-12-16 #1586, 51 chars): "Flip a Coin Online — Fair 3D Coin Flipper (50/50)"
 // Old desc  (rollback, 2026-12-16 #1586, 136 chars): "Flip a fair 3D coin online with 50/50 Web Crypto odds. Play Best of 3/5/7, batch flip 10–100 coins, or set custom heads & tails choices."
 // Old title (rollback, 2026-12-16 #1625 Wave-5, 54 chars): "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails)"
 // Old desc  (rollback, 2026-12-16 #1625 Wave-5, 143 chars): "Toss a coin online: instant 50/50 fair coin flip (heads or tails) with Best of 3/5/7 & multi-coin toss. Free, no popup ads on mobile & desktop."
-const TITLE = "Toss a Coin Online: Free 3D Heads or Tails Flip (50/50)";
+// Old title (rollback, 2026-12-17 #1644 Wave-8, 55 chars): "Toss a Coin Online: Free 3D Heads or Tails Flip (50/50)"
+// Old desc  (rollback, 2026-12-17 #1644 Wave-8, 147 chars): "Toss a coin online with a fair 50/50 3D heads or tails flip. Click or press Spacebar for Single, Best of 3/5/7 & 10–100 multi-toss. Free, no login."
+const TITLE = "Toss a Coin: Free 1-Click Heads or Tails Flip (50/50)";
 const DESCRIPTION =
-  "Toss a coin online with a fair 50/50 3D heads or tails flip. Click or press Spacebar for Single, Best of 3/5/7 & 10–100 multi-toss. Free, no login.";
+  "Toss a coin online in 1 click: free instant 50/50 heads or tails flip. Press Spacebar for Single, Best of 3/5/7 & 10–100 multi-toss. No signup.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
@@ -111,6 +113,11 @@ const FAQ = [
     answer:
       "Yes. Press the Spacebar anywhere outside text inputs to flip immediately on desktop, or tap the 3D coin or Flip button on mobile with zero popup ads. You can toggle the synthesized Web Audio metallic coin clink on or off anytime with the Sound button in the top-right corner.",
   },
+  {
+    question: "Can I toss a coin for heads or tails instantly with no signup?",
+    answer:
+      "Yes. Click the 3D coin or press Spacebar for a free 1-click 50/50 heads or tails flip on desktop or mobile—powered locally by Web Crypto with instant Single, Best of 3/5/7, and 10–100 multi-toss modes and no signup required.",
+  },
 ];
 
 export default function CoinFlipPage() {
@@ -119,8 +126,8 @@ export default function CoinFlipPage() {
       locale="en"
       path={PATH}
       name="Coin Flip"
-      heading={["Toss a Coin Online:", "Heads or Tails Flip"]}
-      intro="Toss a coin online for an instant 50/50 fair heads or tails flip—click the 3D coin or press Spacebar. Free, no login: Single Flip, Best of 3/5/7, or 10–100 Multi-Toss."
+      heading={["Toss a Coin:", "Free 1-Click Heads or Tails"]}
+      intro="Toss a coin in 1 click for a fair 50/50 heads or tails flip—click the 3D coin or press Spacebar. Free instant generator, no signup: Single, Best of 3/5/7 & 10–100 multi-toss."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
@@ -136,7 +143,7 @@ export default function CoinFlipPage() {
           <strong>Single Flip</strong>, <strong>Best of 3 / 5 / 7</strong>, or{" "}
           <strong>Multi-Flip (10 / 50 / 100)</strong>, and track live Heads/Tails
           percentages, streaks, and your last 50 flips with optional metallic
-          sound—free, instant, and zero login.
+          sound—free, instant, and no signup.
         </>
       }
       related={[
