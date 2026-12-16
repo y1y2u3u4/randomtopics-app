@@ -169,11 +169,14 @@ export const PT_C: LocalePageConfig[] = [
     path: "/pt/verdade-ou-desafio",
     enPath: "/truth-or-dare",
     englishLabel: "Truth or Dare",
-    metaTitle: "Verdade ou Desafio: {n} Perguntas e Desafios Prontos",
+    // Rollback 2026-12-16 (Item #1626 Wave-6):
+    // old metaTitle (52): "Verdade ou Desafio: {n} Perguntas e Desafios Prontos"
+    // old description (163): "Perguntas e desafios de verdade ou desafio: {n} ideias para amigos, casais, crianças e online, todas seguras e sem nada perigoso. Sorteie e jogue agora, grátis."
+    metaTitle: "Verdade ou Desafio: {n} Perguntas Grátis (Amigos e Casal)",
     description:
-      "Perguntas e desafios de verdade ou desafio: {n} ideias para amigos, casais, crianças e online, todas seguras e sem nada perigoso. Sorteie e jogue agora, grátis.",
-    title: "Perguntas e desafios de Verdade ou Desafio",
-    lead: "Sorteie uma verdade ou um desafio e role a brincadeira. São {n} ideias organizadas por situação: amigos, casal, crianças, desafios engraçados e jogos pelo celular. Tudo pode ser feito dentro de casa, sem perigo e sem humilhar ninguém.",
+      "Verdade ou Desafio: sorteie {n} perguntas e desafios para amigos, casal, crianças e WhatsApp em 1 clique — grátis, sem cadastro e sem repetir.",
+    title: "Verdade ou Desafio: 72 Perguntas e Desafios (Amigos e Casal)",
+    lead: "Sorteie uma das {n} perguntas e desafios de Verdade ou Desafio em 1 clique — categorias para amigos, casal, crianças, engraçados e pelo celular/WhatsApp. Grátis e sem cadastro.",
     buttonLabel: "Sortear verdade ou desafio",
     mode: "card",
     sibling: { label: "Verdade ou Desafio", detail: "Perguntas e desafios seguros", emoji: "🎲" },
@@ -313,6 +316,11 @@ export const PT_C: LocalePageConfig[] = [
         question: "Dá para jogar verdade ou desafio online?",
         answer:
           "Dá. Em chamada de vídeo ou no grupo do WhatsApp, use o grupo “Pelo celular e online”, com desafios de áudio, selfies e perguntas sobre o que você faz no celular."
+      },
+      {
+        question: "Tem perguntas de Verdade ou Desafio para casal?",
+        answer:
+          "Sim. O grupo “Verdades para casal” reúne 12 perguntas românticas e divertidas sobre primeiro encontro, hábitos engraçados e planos juntos — tudo leve, para jogar a dois em casa ou pelo celular."
       },
       {
         question: "O que fazer se eu não quiser cumprir o desafio?",

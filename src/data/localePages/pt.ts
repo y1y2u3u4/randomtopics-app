@@ -1093,10 +1093,13 @@ export const PT_PAGES: LocalePageConfig[] = [
     "path": "/pt/gerador-de-palavras-aleatorias",
     "enPath": "/random-word-generator",
     "englishLabel": "Random Word Generator",
-    "metaTitle": "Gerador de Palavras Aleatórias em Português ({n} palavras)",
-    "description": "Gerador de palavras aleatórias em português: {n} palavras comuns do dia a dia, de substantivos, verbos e adjetivos. Ideal para jogos, escrita criativa e aulas.",
-    "title": "Gerador de palavras aleatórias",
-    "lead": "Sorteie uma entre {n} palavras do português brasileiro: substantivos, verbos, adjetivos, comidas, lugares e mais. Use em jogos, desafios de escrita, aulas ou brincadeiras.",
+    // Rollback 2026-12-16 (Item #1626 Wave-6):
+    // old metaTitle (58): "Gerador de Palavras Aleatórias em Português ({n} palavras)"
+    // old description (158): "Gerador de palavras aleatórias em português: {n} palavras comuns do dia a dia, de substantivos, verbos e adjetivos. Ideal para jogos, escrita criativa e aulas."
+    "metaTitle": "Gerador de Palavras Aleatórias Grátis: {n} em Português",
+    "description": "Gerador de palavras aleatórias grátis: sorteie {n} palavras em português (substantivos, verbos, adjetivos, Stop, forca e mímica). Sem cadastro.",
+    "title": "Gerador de Palavras Aleatórias: 382 Palavras em Português",
+    "lead": "Sorteie uma entre {n} palavras aleatórias em português em 1 clique — substantivos, verbos, adjetivos, comidas e lista para Stop, forca e mímica. Grátis e sem cadastro.",
     "buttonLabel": "Sortear palavra",
     "mode": "card",
     "sibling": {
@@ -1561,6 +1564,10 @@ export const PT_PAGES: LocalePageConfig[] = [
       {
         "question": "Dá para sortear só substantivos, verbos ou adjetivos?",
         "answer": "Sim, basta escolher o grupo desejado antes de sortear. Assim você pode montar frases completas sorteando um substantivo, um verbo e um adjetivo."
+      },
+      {
+        "question": "O gerador de palavras aleatórias funciona para Stop, forca e mímica?",
+        "answer": "Sim. Escolha o grupo “Palavras para jogos (Stop, forca e charadas)” ou sorteie entre todas as 382 palavras concretas e fáceis de desenhar ou representar, sem repetir na mesma rodada e sem precisar de cadastro."
       }
     ]
   },

@@ -235,11 +235,14 @@ export const DE_B: LocalePageConfig[] = [
     path: "/de/frage-des-tages",
     enPath: "/question-of-the-day",
     englishLabel: "Question of the Day",
-    metaTitle: "Frage des Tages: {n} Fragen, lustig & zum Nachdenken (2026)",
+    // Rollback 2026-12-16 (Item #1626 Wave-6):
+    // old metaTitle (59): "Frage des Tages: {n} Fragen, lustig & zum Nachdenken (2026)"
+    // old description (146): "Frage des Tages für Team, Freunde und Klasse: {n} Fragen zu Alltag, Humor, Arbeit und Träumen. Täglich eine ziehen, kostenlos und ohne Anmeldung."
+    metaTitle: "Frage des Tages: {n} Fragen (Lustig, Nachdenken & Team)",
     description:
-      "Frage des Tages für Team, Freunde und Klasse: {n} Fragen zu Alltag, Humor, Arbeit und Träumen. Täglich eine ziehen, kostenlos und ohne Anmeldung.",
-    title: "Frage des Tages",
-    lead: "Die Frage des Tages ist der einfachste Weg, jeden Tag ein gutes Gespräch zu starten: im Büro vor dem Meeting, im Freundeskreis oder zu Beginn der Unterrichtsstunde. Aus {n} Fragen ziehst du eine zufällige, kopierst sie und teilst sie mit deiner Gruppe.",
+      "Frage des Tages per 1 Klick ziehen: {n} Fragen (lustig, zum Nachdenken, Alltag & Team) zum Kopieren für Freunde & Schule. Kostenlos & ohne Anmeldung.",
+    title: "Frage des Tages: 70 Fragen für Team, Freunde & Schule",
+    lead: "Ziehe per 1 Klick deine Frage des Tages aus {n} Fragen — lustig, zum Nachdenken, Alltag, Team und Träume. Sofort kopieren für Meeting, Klasse oder Gruppenchat. Kostenlos und ohne Anmeldung.",
     buttonLabel: "Frage des Tages ziehen",
     mode: "card",
     sibling: { label: "Frage des Tages", detail: "Jeden Tag eine neue Frage", emoji: "📅" },
@@ -366,6 +369,16 @@ export const DE_B: LocalePageConfig[] = [
         question: "Kann ich die Frage des Tages in der Schule verwenden?",
         answer:
           "Ja, als Einstieg in die Stunde oder als Morgenrunde passt sie gut. Die Fragen sind schulgeeignet, und alle können nach Lust antworten.",
+      },
+      {
+        question: "Eignen sich die Fragen des Tages für Freunde, Paare oder WhatsApp?",
+        answer:
+          "Ja. Tippe auf „Frage des Tages ziehen“, kopiere die Frage mit einem Klick und schicke sie direkt in den Gruppenchat oder an deinen Partner. Besonders die Gruppen „Alltag“, „Lustig“ und „Träume & Ideen“ sorgen sofort für Gesprächsstoff.",
+      },
+      {
+        question: "Wiederholen sich die 70 Fragen beim Ziehen?",
+        answer:
+          "Nein. Der Generator merkt sich während deiner Sitzung bereits gezogene Fragen und wiederholt keine Frage, bis alle 70 Fragen aus deiner gewählten Kategorie einmal dran waren.",
       },
       {
         question: "Kostet das etwas?",
