@@ -71,6 +71,8 @@ export default function CharacterNameGeneratorPage() {
       faq={FAQ}
       related={[
         { href: "/superhero-name-generator", label: "Superhero name generator" },
+        { href: "/star-wars-name-generator", label: "Star Wars name generator" },
+        { href: "/roman-name-generator", label: "Roman name generator" },
         { href: "/random-character-generator", label: "Random character generator" },
         { href: "/random-marvel-character-generator", label: "Random Marvel character generator" },
         { href: "/writing", label: "Writing prompt generator" },

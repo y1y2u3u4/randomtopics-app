@@ -94,6 +94,7 @@ export default function GodNameGeneratorPage() {
       }
       related={[
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
+        { href: "/roman-name-generator", label: "Roman name generator" },
         { href: "/fantasy-world-generator", label: "Fantasy world generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/wizard-name-generator", label: "Wizard name generator" },

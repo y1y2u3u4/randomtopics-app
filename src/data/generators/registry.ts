@@ -1312,6 +1312,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Instagram Giveaway Picker" },
     detail: { en: "No-login comment winner picker, dedupe, #hashtag filter & certificate" },
   },
+  {
+    href: "/random-celebrity-generator",
+    emoji: "🌟",
+    label: { en: "Random Celebrity Generator" },
+    detail: { en: "160+ actors, musicians, athletes, icons & historical figures for games" },
+  },
+  {
+    href: "/star-wars-name-generator",
+    emoji: "🌌",
+    label: { en: "Star Wars Name Generator" },
+    detail: { en: "Unofficial fan-inspired original sci-fi galaxy names & short lore" },
+  },
+  {
+    href: "/roman-name-generator",
+    emoji: "🏛️",
+    label: { en: "Roman Name Generator" },
+    detail: { en: "Authentic Latin Tria Nomina for Male, Female, Senator, Gladiator & Imperial" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

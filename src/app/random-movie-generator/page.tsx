@@ -102,6 +102,7 @@ export default function RandomMovieGeneratorPage() {
       faq={FAQ}
       related={[
         { href: "/random-website-generator", label: "Random website generator" },
+        { href: "/random-celebrity-generator", label: "Random celebrity generator" },
         { href: "/random-album-generator", label: "Random album generator" },
         { href: "/my-9-movies", label: "My 9 movies grid" },
         { href: "/random-food-generator", label: "Random food generator" },

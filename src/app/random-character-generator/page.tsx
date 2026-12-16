@@ -101,6 +101,8 @@ export default function RandomCharacterGeneratorPage() {
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/writing", label: "Writing prompt generator" },
         { href: "/random-marvel-character-generator", label: "Random Marvel character generator" },
+        { href: "/random-celebrity-generator", label: "Random celebrity generator" },
+        { href: "/star-wars-name-generator", label: "Star Wars name generator" },
       ]}
       content={
         <>

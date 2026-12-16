@@ -78,6 +78,7 @@ export default function PictionaryWordGeneratorPage() {
       }
       related={[
         { href: "/pictionary-words", label: "Pictionary word list" },
+        { href: "/random-celebrity-generator", label: "Random celebrity generator" },
         { href: "/pictionary-phrase-generator", label: "Pictionary phrase generator" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/charades-generator", label: "Charades party generator" },

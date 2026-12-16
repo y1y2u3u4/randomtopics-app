@@ -118,6 +118,7 @@ export default function SuperheroNameGeneratorPage() {
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/oc-name-generator", label: "OC name generator" },
         { href: "/planet-name-generator", label: "Planet name generator" },
+        { href: "/star-wars-name-generator", label: "Star Wars name generator" },
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/catchphrase-generator", label: "Catchphrase generator" },
         { href: "/", label: "Random Topic Generator" },
