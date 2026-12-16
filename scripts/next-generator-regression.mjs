@@ -69,6 +69,7 @@ const expected = [
   "/random-nhl-team-generator",
   "/random-paragraph-generator",
   "/random-password-generator",
+  "/random-person-generator",
   "/random-quote-generator",
   "/random-superpower-generator",
   "/random-theme-generator",

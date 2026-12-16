@@ -66,9 +66,9 @@ const pages = [
     path: "/debate/motions",
     title: motionsTitle,
     description: motionsDesc,
-    expectedTitle: "Debate Motions: 104 This House Would Topics (BP & Free)",
+    expectedTitle: "Debate Motions: 104 This House Would Examples (Free List)",
     expectedDesc:
-      "Browse 104 free debate motions in This House Would & Believes format for BP, WSDC & club rounds—politics, AI, ethics & instant case prep notes.",
+      "104 ready-to-use debate motions (This House Would & Believes) across 8 themes: politics, AI, ethics, education & fun—plus BP/WSDC case prep. Free!",
     sitemapToken: "debate/motions",
   },
   {

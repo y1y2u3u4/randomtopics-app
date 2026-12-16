@@ -118,11 +118,12 @@ export default function DebateQuestionsPage() {
               </ol>
 
               <p className="pt-2">
-                Want the formal framing instead? Our main{" "}
-                <Link prefetch={false} href="/debate" className="text-[var(--neon-cyan)] hover:underline">debate topic generator</Link>{" "}
-                covers topics and motions, and the{" "}
+                Want the formal framing instead? Browse our{" "}
+                <Link prefetch={false} href="/debate/motions" className="text-[var(--neon-cyan)] hover:underline">104 This House Would debate motions</Link>,
+                try our main{" "}
+                <Link prefetch={false} href="/debate" className="text-[var(--neon-cyan)] hover:underline">debate topic generator</Link>, or use the{" "}
                 <Link prefetch={false} href="/argument-generator" className="text-[var(--neon-cyan)] hover:underline">argument generator</Link>{" "}
-                builds out full pro/con cases. Prefer a printable list? Start with{" "}
+                to build out full pro/con cases. Prefer a printable list? Start with{" "}
                 <Link prefetch={false} href="/topics/debate-topics-for-students" className="text-[var(--neon-cyan)] hover:underline">75 debate topics for students</Link>.
               </p>
 
