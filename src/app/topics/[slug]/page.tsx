@@ -401,7 +401,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               }
               description={
                 article.slug === "random-questions-to-ask-friends"
-                  ? `Draw from all ${articleItems.length} funny, deep, and weird questions without repeats, or filter by vibe. Copy for group chats or ask out loud.`
+                  ? `Filter ${articleItems.length} funny, deep & weird friend questions across 6 vibes, draw without repeats & 1-click copy for texting or hangouts — free, no sign-up.`
                   : `Draw from all ${articleItems.length} topics without repeats, or filter to one section. Copy it for the group chat or read it out loud.`
               }
               source={

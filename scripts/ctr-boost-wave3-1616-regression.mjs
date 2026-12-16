@@ -70,26 +70,26 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Random Surnames", "Free, No Login"],
-    descHooks: ["1–20 random last names", "485+ real surnames", "22 origins", "meanings", "no login"],
+    titleHooks: ["485+", "Free Surnames", "Filter & Copy"],
+    descHooks: ["random last name generator", "485+ real surnames", "22 origins", "meanings", "no sign-up"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "485+ Random Surnames"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
-      lnSrc.includes('updated="2026-12-16"') &&
+      lnSrc.includes('updated="2026-12-17"') &&
       lnSrc.includes("Can I generate a full first and last name together?"),
   },
   {
     path: "/topics/random-questions-to-ask-friends",
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
-    startsWith: "Random Questions to Ask Your Friends:",
-    titleHooks: ["70", "Funny", "Picker"],
-    descHooks: ["70 random questions to ask your friends", "1-click picker", "printable PDF", "hangouts & texting"],
+    startsWith: "Random Questions to Ask Friends:",
+    titleHooks: ["70", "Instant Picks", "Free"],
+    descHooks: ["70 random questions to ask friends", "Instant picker", "printable PDF", "no sign-up"],
     extraCheck: () =>
-      friendsArticle.heroTitle.includes("70 Random Questions to Ask Your Friends") &&
+      friendsArticle.heroTitle.includes("70 Random Questions to Ask Friends") &&
       Boolean(friendsArticle.directAnswer && friendsArticle.directAnswer.length > 80) &&
-      friendsArticle.lastModified === "2026-12-16" &&
-      friendsArticle.faq.length >= 6 &&
+      friendsArticle.lastModified === "2026-12-17" &&
+      friendsArticle.faq.length >= 7 &&
       topicsPageSrc.includes('"random-questions-to-ask-friends": {'),
   },
   {
@@ -97,10 +97,10 @@ const pages = [
     title: objectLine.match(/title:"([^"]+)"/)?.[1],
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
     startsWith: "Random Object Generator:",
-    titleHooks: ["Pick 1–10 Things", "Free, No Login"],
-    descHooks: ["1–10 everyday things", "72 items", "6 categories", "Pictionary", "no login"],
+    titleHooks: ["Instant 1–10 Things", "Free, Copy"],
+    descHooks: ["1–10 things", "72 filterable items", "6 categories", "Pictionary", "no sign-up"],
     extraCheck: () =>
-      objectLine.includes('h1:"Random Object Generator: Free Instant Thing Picker"') &&
+      objectLine.includes('h1:"Random Object Generator: Instant Free Thing Picker"') &&
       objectLine.includes("Can I use this random object generator for drawing, Pictionary, or classroom games?") &&
       objectLine.includes("Which object categories can I filter by?") &&
       pickerSrc.includes("<FaqSchema"),

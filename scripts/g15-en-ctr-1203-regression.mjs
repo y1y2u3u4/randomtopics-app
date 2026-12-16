@@ -54,9 +54,9 @@ const pages = [
     path: "/topics/random-questions-to-ask-friends",
     title: seoTitle(friendsArticle.metaTitle),
     description: friendsArticle.metaDescription,
-    expectedTitle: "Random Questions to Ask Your Friends: 70 Funny + Picker",
+    expectedTitle: "Random Questions to Ask Friends: 70 Instant Picks (Free)",
     expectedDesc:
-      "70 random questions to ask your friends — funny, deep, weird & this-or-that prompts with a 1-click picker & printable PDF for hangouts & texting. Free!",
+      "Instant picker + 70 random questions to ask friends: filter funny, deep, weird & this-or-that vibes. 1-click copy or printable PDF — free, no sign-up.",
     inSitemap: "SEO_ARTICLES",
   },
   {

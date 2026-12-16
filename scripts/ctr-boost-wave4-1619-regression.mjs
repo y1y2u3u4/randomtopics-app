@@ -31,13 +31,13 @@ const personDesc = personSrc
 assert.ok(personTitle && personTitle.length >= 50 && personTitle.length <= 58, `/random-person-generator title ${personTitle?.length}/50-58: ${personTitle}`);
 assert.ok(personDesc && personDesc.length >= 140 && personDesc.length <= 152, `/random-person-generator desc ${personDesc?.length}/140-152: ${personDesc}`);
 assert.ok(personTitle.startsWith("Random Person Generator:"), `/random-person-generator title prefix: ${personTitle}`);
-for (const h of ["1–20 People", "Free, No Login"]) assert.ok(personTitle.includes(h), `/random-person-generator title missing "${h}"`);
-for (const h of ["1–20 random people", `${JOBS.length} jobs`, "4 settings", "no login"]) {
+for (const h of ["Instant Name, Job & Look", "Free"]) assert.ok(personTitle.includes(h), `/random-person-generator title missing "${h}"`);
+for (const h of ["1–20 people", `${JOBS.length} jobs`, "Filter setting, age & gender", "no sign-up"]) {
   assert.ok(personDesc.toLowerCase().includes(h.toLowerCase()), `/random-person-generator desc missing "${h}"`);
 }
-assert.ok(personSrc.includes('heading={["Random Person Generator:", "Name, Age, Job & Look"]}'), "/random-person-generator: H1 missing");
+assert.ok(personSrc.includes('heading={["Random Person Generator:", "Instant Name, Age, Job & Look"]}'), "/random-person-generator: H1 missing");
 assert.ok(personSrc.includes("compactHeroOnMobile"), "/random-person-generator: compactHeroOnMobile must be enabled");
-assert.ok(personSrc.includes('updated="2026-12-16"'), "/random-person-generator: updated date must be 2026-12-16");
+assert.ok(personSrc.includes('updated="2026-12-17"'), "/random-person-generator: updated date must be 2026-12-17");
 assert.ok(personSrc.includes("Can I generate 10 or 20 random people at once?"), "/random-person-generator: batch FAQ missing");
 assert.ok(personSrc.includes("Can I filter random people by gender, age group or genre?"), "/random-person-generator: filter FAQ missing");
 assert.ok(personSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/random-person-generator: canonical/hreflang must stay intact");

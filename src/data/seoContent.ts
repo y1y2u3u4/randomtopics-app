@@ -2032,21 +2032,23 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaTitle (rollback, 2026-12-15 #1559, 56 chars): "70 Random Questions to Ask Friends for Fun Conversations"
   // Old metaDescription (rollback, 2026-12-15 #1559, 145 chars): "Spark fun conversations with 70 random questions to ask friends—from hilarious hypotheticals to deep late-night topics for road trips & hangouts."
   // Old metaTitle (rollback, 2026-12-16 #1616, 55 chars): "Random Questions to Ask Friends: 70 Funny & Deep (Free)"
-  // Old metaDescription (rollback, 2026-12-16 #1616, 142 chars): "70 random questions to ask friends—funny, deep, weird & this-or-that picks with a 1-click randomizer for road trips, hangouts & texting. Free!"
+  // Old metaDescription (rollback, 2026-12-16 #1616, 142 chars): "70 random questions to ask friends—funny, deep, weird & this-or-that picks with a 1-click picker for road trips, hangouts & texting. Free!"
+  // Old metaTitle (rollback, 2026-12-17 #1641 Wave-7, 55 chars): "Random Questions to Ask Your Friends: 70 Funny + Picker"
+  // Old metaDescription (rollback, 2026-12-17 #1641 Wave-7, 150 chars): "70 random questions to ask your friends — funny, deep, weird & this-or-that prompts with a 1-click picker & printable PDF for hangouts & texting. Free!"
   {
     slug: "random-questions-to-ask-friends",
-    title: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
-    metaTitle: "Random Questions to Ask Your Friends: 70 Funny + Picker",
+    title: "70 Random Questions to Ask Friends (Instant Picker & PDF)",
+    metaTitle: "Random Questions to Ask Friends: 70 Instant Picks (Free)",
     metaDescription:
-      "70 random questions to ask your friends — funny, deep, weird & this-or-that prompts with a 1-click picker & printable PDF for hangouts & texting. Free!",
-    heroTitle: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
+      "Instant picker + 70 random questions to ask friends: filter funny, deep, weird & this-or-that vibes. 1-click copy or printable PDF — free, no sign-up.",
+    heroTitle: "70 Random Questions to Ask Friends (Instant Picker & PDF)",
     heroSubtitle:
-      "Pick a random question in 1 click, print as PDF, or browse 70 funny, deep & weird prompts for hangouts, road trips & texting — free, no login.",
+      "Roll an instant random question in 1 click, filter 6 vibes (funny, deep, weird & this-or-that), copy for texting or print as PDF — free, no sign-up.",
     directAnswer:
-      "Need a random question to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Use the 1-click picker above to draw without repeats, or browse all 70 below.",
+      "Need a random question to ask friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Use the instant 1-click picker above to filter by vibe, draw without repeats, and copy straight to group chat — or browse all 70 below.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
-    lastModified: "2026-12-16",
+    lastModified: "2026-12-17",
     sections: [
       {
         heading: "Random Hypotheticals",
@@ -2190,7 +2192,12 @@ export const SEO_ARTICLES: SeoArticle[] = [
       {
         question: "Can I pick a random question or print this list for free?",
         answer:
-          "Yes. Use the built-in 1-click picker at the top of the page to draw a random question without repeats or filter by vibe, copy any prompt straight to your group chat, or press Print or save as PDF to bring all 70 questions offline — completely free with no login.",
+          "Yes. Use the built-in 1-click picker at the top of the page to draw a random question without repeats or filter by vibe, copy any prompt straight to your group chat, or press Print or save as PDF to bring all 70 questions offline — completely free with no sign-up.",
+      },
+      {
+        question: "Can I filter these friend questions by vibe and copy them for group chats?",
+        answer:
+          "Yes. Use the built-in instant picker at the top to filter across 6 vibes — Random Hypotheticals, Getting to Know You, This or That, Deep Late-Night, Funny & Ridiculous, and Friendship-Specific — draw without repeats, and 1-click copy any question straight into iMessage, WhatsApp, or Discord with no sign-up.",
       },
     ],
     relatedLinks: [
