@@ -149,8 +149,11 @@ export default function Home() {
                 { emoji: "💎", label: "D&D Loot Generator", detail: "5e CR 0–17+ treasure hoards, coins & magic items", href: "/dnd-loot-generator" },
                 { emoji: "🏛️", label: "Surname Generator", detail: "260+ surnames by 12 origins, A–Z & Common/Rare", href: "/surname-generator" },
                 { emoji: "🇫🇷", label: "French Name Generator", detail: "Male, female, unisex & noble names + pronunciation", href: "/french-name-generator" },
+                { emoji: "🌌", label: "Star Wars Name Generator", detail: "Unofficial original sci-fi Jedi-style, smuggler & droid names", href: "/star-wars-name-generator" },
+                { emoji: "🏛️", label: "Roman Name Generator", detail: "Authentic Latin Tria Nomina: Senator, Gladiator & Imperial", href: "/roman-name-generator" },
               ] },
               { heading: "Party games", tools: [
+                { emoji: "🌟", label: "Random Celebrity Generator", detail: "160+ actors, musicians, athletes, icons & historical picks", href: "/random-celebrity-generator" },
                 { emoji: "🕵️", label: "Imposter Word Game", detail: "Pass-and-play deduction, 3–12 players", href: "/imposter-game" },
                 { emoji: "📡", label: "Wavelength Spectrum Game", detail: "Interactive dial, 108 prompts & team scores", href: "/wavelength-game" },
                 { emoji: "🎭", label: "Charades Generator", detail: "600+ words + round timer", href: "/charades" },

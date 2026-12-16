@@ -99,6 +99,7 @@ export default function GermanNameGeneratorPage() {
       }
       related={[
         { href: "/french-name-generator", label: "French name generator" },
+        { href: "/roman-name-generator", label: "Roman name generator" },
         { href: "/surname-generator", label: "Surname generator" },
         { href: "/english-name-generator", label: "English name generator" },
         { href: "/last-name-generator", label: "Last name generator" },

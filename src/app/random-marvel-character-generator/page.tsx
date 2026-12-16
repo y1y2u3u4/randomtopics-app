@@ -81,6 +81,8 @@ export default function RandomMarvelCharacterGeneratorPage() {
       }
       related={[
         { href: "/superhero-name-generator", label: "Superhero name generator" },
+        { href: "/random-celebrity-generator", label: "Random celebrity generator" },
+        { href: "/star-wars-name-generator", label: "Star Wars name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },
         { href: "/random-pokemon-generator", label: "Random Pokemon generator" },
         { href: "/random-character-generator", label: "Random character generator" },

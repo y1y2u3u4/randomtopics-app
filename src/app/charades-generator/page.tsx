@@ -107,6 +107,7 @@ export default function CharadesGeneratorPage() {
       }
       related={[
         { href: "/imposter-game", label: "Imposter word game" },
+        { href: "/random-celebrity-generator", label: "Random celebrity generator" },
         { href: "/wavelength-game", label: "Wavelength spectrum game" },
         { href: "/pictionary-word-generator", label: "Pictionary word generator" },
         { href: "/family-feud-game-maker", label: "Family Feud game maker" },

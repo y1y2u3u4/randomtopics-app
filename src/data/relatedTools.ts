@@ -277,6 +277,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/french-name-generator", label: "French Name Generator", emoji: "🇫🇷", blurb: "Male, female & unisex Classic/Modern/Noble French names with pronunciation", groups: ["names", "creative"] },
   { href: "/random-website-generator", label: "Random Website Generator", emoji: "🌐", blurb: "75 safe Fun, Science, Art, Games & Relax sites with preview-before-visit", groups: ["creative", "party"] },
   { href: "/instagram-giveaway-picker", label: "Instagram Giveaway Picker", emoji: "🎁", blurb: "No-login IG comment picker with deduplication, #hashtag filter, 1–10 winners + backups & certificate", groups: ["party", "text", "creative"] },
+  { href: "/random-celebrity-generator", label: "Random Celebrity Generator", emoji: "🌟", blurb: "160+ curated actors, musicians, athletes, icons & historical figures with era, bio & Charades tips", groups: ["party", "creative", "names"] },
+  { href: "/star-wars-name-generator", label: "Star Wars Name Generator", emoji: "🌌", blurb: "Unofficial fan-inspired original sci-fi syllable engine for Jedi-style, smuggler, droid, bounty hunter & alien names", groups: ["names", "creative"] },
+  { href: "/roman-name-generator", label: "Roman Name Generator", emoji: "🏛️", blurb: "Historically researched Latin Tria Nomina (Praenomen, Nomen, Cognomen) for Male, Female, Senator, Gladiator & Imperial", groups: ["names", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

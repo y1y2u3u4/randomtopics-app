@@ -41,6 +41,8 @@ interface Props {
   inShort?: React.ReactNode;
   /** Extra sections between the tool and the explainer. */
   afterTool?: React.ReactNode;
+  /** JSON-LD application type (defaults to WebApplication; pass SoftwareApplication where required). */
+  schemaType?: "WebApplication" | "SoftwareApplication";
 }
 
 const UI = {
@@ -55,14 +57,14 @@ function heroFileExists(src: string): boolean {
 }
 
 export default function GeneratorPageShell(props: Props) {
-  const { locale, path, name, heading, intro, description, updated, faq, children, content, related = [], hero, heroHideOnShort, compactHeroOnMobile, inShort, afterTool } = props;
+  const { locale, path, name, heading, intro, description, updated, faq, children, content, related = [], hero, heroHideOnShort, compactHeroOnMobile, inShort, afterTool, schemaType = "WebApplication" } = props;
   const ui = UI[locale];
   const shellLocale = locale === "es" ? "es" : "en";
   const others = locale === "id" ? [] : generatorsFor(shellLocale, { crossLinks: true }).filter((g) => g.href !== path);
   const showHero = Boolean(hero && heroFileExists(hero.src));
   const appSchema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": schemaType,
     name,
     url: `${SITE_URL}${path}`,
     description,
