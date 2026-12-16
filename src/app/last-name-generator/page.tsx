@@ -16,9 +16,11 @@ import { spreadPick } from "@/data/popularGenerators";
 const PATH = "/last-name-generator";
 // Old title (rollback, 2026-12-11, 56 chars): "Last Name Generator: Random Surnames by Origin & Meaning"
 // Old desc  (rollback, 2026-12-11, 151 chars): "Random last name & surname generator: filter by origin/culture for real surnames with meanings, up to 20 per click, free no signup for stories & games."
-const TITLE = "Last Name Generator: 485+ Free Surnames (Origin & Meaning)";
+// Old title (rollback, 2026-12-16 #1616, 58 chars): "Last Name Generator: 485+ Free Surnames (Origin & Meaning)"
+// Old desc  (rollback, 2026-12-16 #1616, 149 chars): "Free instant last name & surname generator: roll 485+ real surnames from 22 origins with meanings, up to 20 per click for stories & games. No signup."
+const TITLE = "Last Name Generator: 485+ Random Surnames (Free, No Login)";
 const DESCRIPTION =
-  "Free instant last name & surname generator: roll 485+ real surnames from 22 origins with meanings, up to 20 per click for stories & games. No signup.";
+  "Roll 1–20 random last names in 1 click! 485+ real surnames from 22 origins with meanings for characters, stories & games. Instant copy, free, no login.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — surnames by origin with meanings" });
 
@@ -70,6 +72,16 @@ const FAQ = [
     answer:
       "Yes. Copy results gives you the names with their meanings as text, and Copy share link creates a URL that shows exactly the same names to anyone who opens it.",
   },
+  {
+    question: "Can I generate a full first and last name together?",
+    answer:
+      "Yes. Use this tool when you already have a first name and want to browse real surnames by origin, or open our Random Full Name Generator and Character Name Generator below to roll complete first-and-last pairs in one click.",
+  },
+  {
+    question: "Does this last name generator work for rare, story, or RPG surnames?",
+    answer:
+      "Yes. Each of the 22 origin pools blends familiar family names with distinctive, less common surnames that work cleanly for novels, tabletop RPGs, and character sheets. For A–Z browsing or rarity filters, pair it with our Surname Generator.",
+  },
 ];
 
 const ORIGIN_SECTION: BoostSection = {
@@ -110,16 +122,21 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Free Last Name", "Generator"]}
-      intro={`Roll ${LAST_NAMES.length}+ real surnames from ${Object.keys(ORIGIN_LABELS).length} origins with meanings — up to 20 per click. Free, instant, no signup.`}
+      heading={["Last Name Generator:", "485+ Random Surnames"]}
+      intro={`Roll 1–20 random last names in 1 click from ${LAST_NAMES.length}+ real surnames across ${Object.keys(ORIGIN_LABELS).length} origins, each with origin & meaning — free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-11"
+      updated="2026-12-16"
+      compactHeroOnMobile
       faq={[...FAQ, ...faqForSchema(LASTNAME_BOOST.faq)]}
       afterTool={ANSWER}
       related={[
         { href: "/surname-generator", label: "Surname generator (origin, A–Z & rarity)" },
-        { href: "/french-name-generator", label: "French name generator" },
+        { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-name-generator", label: "Random full name generator (first + last)" },
+        { href: "/fantasy-name-generator", label: "Fantasy name generator" },
+        { href: "/dnd-name-generator", label: "D&D name generator" },
+        { href: "/random-person-generator", label: "Random person generator" },
+        { href: "/french-name-generator", label: "French name generator" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },
         { href: "/chinese-name-generator", label: "Chinese name generator" },
         { href: "/korean-name-generator", label: "Korean name generator" },

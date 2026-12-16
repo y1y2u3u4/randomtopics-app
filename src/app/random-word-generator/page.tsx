@@ -81,6 +81,7 @@ export default function RandomWordGeneratorPage() {
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/random-letter-generator", label: "Random letter generator" },
         { href: "/random-character-generator", label: "Random character generator" },
+        { href: "/random-object-generator", label: "Random object generator" },
         { href: "/fake-word-generator", label: "Fake word generator (made-up words)" },
       ]}
       content={

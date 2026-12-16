@@ -89,6 +89,12 @@ const ARTICLE_CTA: Record<string, { href: string; text: string; label: string; e
     label: "Open the Table Topics Generator + Timer",
     emoji: "🎙️",
   },
+  "random-questions-to-ask-friends": {
+    href: "/would-you-rather",
+    text: "Want to turn your hangout into a fast-paced group game? Draw clean Would You Rather dilemmas or vote on Most Likely To.",
+    label: "Play Would You Rather Next",
+    emoji: "🤔",
+  },
 };
 
 const ETHICAL_COLLECTIONS = [

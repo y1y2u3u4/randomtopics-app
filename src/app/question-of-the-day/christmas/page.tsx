@@ -10,8 +10,11 @@ export const metadata: Metadata = {
   title: { absolute: config.metaTitle },
   description: config.metaDescription,
   keywords: [
+    "question of the day christmas edition",
     "christmas question of the day",
     "christmas questions of the day",
+    "printable christmas question of the day",
+    "christmas question of the day for classroom",
     "christmas qotd",
     "christmas questions for kids",
     "christmas questions for work",

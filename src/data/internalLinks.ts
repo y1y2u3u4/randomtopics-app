@@ -141,7 +141,18 @@ export const articleToPages: Record<
   },
   "random-topics-to-talk-about-with-friends": { modes: ["conversation", "icebreaker"], categories: ["relationships", "weird-fun"] },
   "psychology-topics-to-talk-about": { modes: ["conversation"], categories: ["psychology"] },
-  "random-questions-to-ask-friends": { modes: ["conversation", "icebreaker"], categories: ["relationships", "weird-fun"] },
+  "random-questions-to-ask-friends": {
+    modes: ["conversation", "icebreaker"],
+    categories: ["relationships", "weird-fun"],
+    tools: [
+      { emoji: "🤔", label: "Would You Rather", href: "/would-you-rather" },
+      { emoji: "👉", label: "Most Likely To", href: "/most-likely-to" },
+      { emoji: "⚖️", label: "This or That", href: "/this-or-that" },
+      { emoji: "🎲", label: "Truth or Dare", href: "/truth-or-dare" },
+      { emoji: "🎉", label: "Friends Wrapped", href: "/friends-wrapped" },
+      { emoji: "🎡", label: "Spin the Wheel", href: "/spin-the-wheel" },
+    ],
+  },
   "debate-topics-for-middle-school": { modes: ["debate"], categories: ["education"] },
   "icebreaker-questions-for-virtual-meetings": { modes: ["icebreaker"], categories: ["business"] },
   "random-essay-topics-for-college": {
