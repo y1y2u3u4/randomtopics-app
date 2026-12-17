@@ -112,11 +112,11 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: [String(charadesCount), "Free Words & Timer", "No Login"],
-    descHooks: ["Free charades generator", String(charadesCount), "actable words", "hide-word timer", "no login"],
+    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
+    descHooks: ["Free charades generator", String(charadesCount), "actable words", "hide-word timer", "no signup"],
     h1Check: () =>
-      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>') &&
-      charadesSrc.includes("Tap once to deal from"),
+      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words') &&
+      charadesSrc.includes("1-tap deal from"),
   },
   {
     path: "/wheel-of-names",
@@ -126,11 +126,11 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Spin to Pick a Winner", "Free", "No Login"],
+    titleHooks: ["Free", "1-Click Spinner", "200 Names", "No Login"],
     descHooks: ["free Wheel of Names spinner", "200 names", "remove winners", "no login"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names", "Spinner"]}') &&
-      wheelSrc.includes("instant fair winner"),
+      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Spinner"]}') &&
+      wheelSrc.includes("fair random winner"),
   },
 ];
 

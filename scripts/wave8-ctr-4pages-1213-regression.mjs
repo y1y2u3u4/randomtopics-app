@@ -55,9 +55,9 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: [String(charadesCount), "Free Words & Timer", "No Login"],
-    descHooks: ["Free charades generator", String(charadesCount), "hide-word timer", "no login"],
-    h1Check: () => charadesSrc.includes('Charades <span className="gradient-text">Generator</span>'),
+    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
+    descHooks: ["Free charades generator", String(charadesCount), "hide-word timer", "no signup"],
+    h1Check: () => charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words'),
   },
   {
     path: "/my-9-games",
@@ -82,9 +82,9 @@ const pages = [
     title: wheelTitle,
     desc: wheelDesc,
     startsWith: "Wheel of Names",
-    titleHooks: ["Spin to Pick a Winner", "Free", "No Login"],
+    titleHooks: ["Free", "1-Click Spinner", "200 Names", "No Login"],
     descHooks: ["free Wheel of Names spinner", "200 names", "remove winners", "no login"],
-    h1Check: () => wheelSrc.includes('heading={["Wheel of Names", "Spinner"]}'),
+    h1Check: () => wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Spinner"]}'),
   },
 ];
 

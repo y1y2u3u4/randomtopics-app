@@ -106,13 +106,13 @@ const esDesc = esSrc
 assert.ok(esTitle && esTitle.length >= 45 && esTitle.length <= 58, `/es/generador-de-palabras-aleatorias title ${esTitle?.length}/45-58: ${esTitle}`);
 assert.ok(esDesc && esDesc.length >= 135 && esDesc.length <= 152, `/es/generador-de-palabras-aleatorias desc ${esDesc?.length}/135-152: ${esDesc}`);
 assert.ok(esTitle.startsWith("Palabras Aleatorias:"), `/es/generador-de-palabras-aleatorias title prefix: ${esTitle}`);
-for (const hook of ["Generador Gratis", String(esCount), "Español"]) {
+for (const hook of ["Generador Gratis", "Sin Registro", String(esCount)]) {
   assert.ok(esTitle.includes(hook), `/es/generador-de-palabras-aleatorias title missing "${hook}": ${esTitle}`);
 }
-for (const hook of ["palabras aleatorias en 1 clic", "generador gratis", `${esCount} palabras`, "sustantivo", "mímica", "sin registro"]) {
+for (const hook of ["palabras aleatorias gratis en 1 clic", String(esCount), "sustantivo", "mímica", "sin registro"]) {
   assert.ok(esDesc.toLowerCase().includes(hook), `/es/generador-de-palabras-aleatorias desc missing "${hook}": ${esDesc}`);
 }
-assert.ok(esSrc.includes('heading={["Palabras Aleatorias:", "Generador Gratis en Español"]}'), "/es/generador-de-palabras-aleatorias: upgraded H1 missing");
+assert.ok(esSrc.includes('heading={["Palabras Aleatorias:", `${WORDS.es.length} Gratis en Español`]}'), "/es/generador-de-palabras-aleatorias: upgraded H1 missing");
 assert.ok(esSrc.includes("compactHeroOnMobile"), "/es/generador-de-palabras-aleatorias: compactHeroOnMobile must stay enabled");
 assert.ok(esSrc.includes("inShort="), "/es/generador-de-palabras-aleatorias: inShort direct answer missing");
 assert.ok(esSrc.includes('alternates: { canonical: PATH, languages: hreflangAlternates("/random-word-generator") }'), "/es/generador-de-palabras-aleatorias: canonical/hreflang must stay intact");

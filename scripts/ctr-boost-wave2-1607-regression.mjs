@@ -92,14 +92,14 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320 Preguntas", "1 Clic", "Gratis"],
+    titleHooks: ["320 Preguntas", "Gratis", "Sin Registro"],
     descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "WhatsApp", "sin registro"],
     atfCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación"') &&
+      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas Gratis"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.includes('"@type": "WebApplication"') &&
-      esConvSrc.includes('dateModified: "2026-12-16"') &&
+      esConvSrc.includes('dateModified: "2026-12-17"') &&
       esConvSrc.includes("mv-content-conversation"),
   },
   {
@@ -125,13 +125,13 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: [String(charadesCount), "Free Words & Timer", "No Login"],
-    descHooks: ["Free charades generator", "tap to deal", String(charadesCount), "hide-word timer", "team scores", "no login"],
+    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
+    descHooks: ["Free charades generator", "1-tap deal", String(charadesCount), "hide-word timer", "team scores", "no signup"],
     atfCheck: () =>
-      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>') &&
+      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words') &&
       charadesSrc.includes("<FaqSchema") &&
       charadesSrc.includes('"@type": "WebApplication"') &&
-      charadesSrc.includes('dateModified: "2026-12-16"') &&
+      charadesSrc.includes('dateModified: "2026-12-17"') &&
       charadesSrc.includes("mv-content-charades"),
   },
   {

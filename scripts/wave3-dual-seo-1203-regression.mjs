@@ -87,8 +87,8 @@ const pages = [
     path: "/es/generador-de-palabras-aleatorias",
     title: esWordsTitle,
     description: esWordsDesc,
-    titleMust: ["Palabras Aleatorias", "Generador Gratis"],
-    descMust: ["Palabras aleatorias en 1 clic", "Sin registro"],
+    titleMust: ["Palabras Aleatorias", "Generador Gratis", "Sin Registro"],
+    descMust: ["palabras aleatorias gratis en 1 clic", "Sin registro"],
     sitemapToken: "generador-de-palabras-aleatorias",
   },
 ];
