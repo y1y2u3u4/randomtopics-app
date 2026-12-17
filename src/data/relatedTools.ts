@@ -233,6 +233,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/journal-prompts", label: "Journal Prompts", emoji: "📓", blurb: "Prompts for daily journaling", groups: ["creative", "classroom"] },
   { href: "/morning-meeting-questions", label: "Morning Meeting Questions", emoji: "🌅", blurb: "Greeting and share prompts", groups: ["classroom"] },
   { href: "/random-group-generator", label: "Random Group Generator", emoji: "🧩", blurb: "Split a class into groups", groups: ["classroom"] },
+  { href: "/classroom-noise-monitor", label: "Classroom Noise Monitor", emoji: "🌱", blurb: "Reward quiet work on the board", groups: ["classroom"] },
   { href: "/classroom-timer", label: "Classroom Timer", emoji: "⏲️", blurb: "Big countdown for the projector", groups: ["classroom"] },
   { href: "/charades/kids", label: "Charades for Kids", emoji: "🧸", blurb: "Easy words by age, with timer", groups: ["party", "classroom"] },
   { href: "/random-theme-generator", label: "Random Theme Generator", emoji: "🎨", blurb: "Themes for parties, writing, art", groups: ["creative", "party"] },
