@@ -518,24 +518,27 @@ export const THANKSGIVING_QOTD_CONFIG = config({
 
 export const CHRISTMAS_QOTD_CONFIG = config({
   slug: "christmas",
-  title: "Christmas Question of the Day — 2026 Christmas Edition",
+  title: "Christmas Question of the Day: 2026 Christmas Edition",
   // Old metaTitle (rollback, 2026-12-11, 56 chars): "Christmas Question of the Day: 40 Free QOTD Ideas (2026)"
   // Old metaDescription (rollback, 2026-12-11, 151 chars): "Today's free Christmas question of the day plus 40 holiday QOTD ideas for kids, class, family and work. Filter by age & time, copy or print. No signup."
   // Old metaTitle (rollback, 2026-12-16 #1616, 57 chars): "Christmas Question of the Day: 40 Free Instant Ideas 2026"
   // Old metaDescription (rollback, 2026-12-16 #1616, 147 chars): "Today's instant Christmas question of the day + 40 free 2026 ideas for kids, class, family & work. Filter by age or time, copy or print. No signup."
   // Old metaTitle (rollback, 2026-12-17 pre-holiday-countdown, 58 chars): "Question of the Day: Christmas Edition — 40 Free Printable"
   // Old metaDescription (rollback, 2026-12-17 pre-holiday-countdown, 151 chars): "Today's free Christmas question of the day (Christmas edition) + 40 printable 2026 prompts for kids, classroom, family & work. Copy or print, no login."
-  metaTitle: "Christmas Question of the Day (2026): 40 Free, No Login",
-  metaDescription: "Today's free 2026 Christmas question of the day (Christmas edition) + 40 instant prompts for parties, classroom & office. Copy or print, no login.",
-  eyebrow: "2026 Christmas Edition QOTD · 40 Free Instant Prompts",
-  subtitle: "Ready-to-use 2026 Christmas question of the day + 40 free prompts for holiday parties, classrooms & office teams — copy or print, no login.",
-  intro: "This 2026 Question of the Day: Christmas Edition is ready to use right now for holiday parties, classroom morning meetings, and office Slack or Teams channels. All 40 original printable prompts cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults or work. Everyone sees the same daily question; copy or print in one click, or build a 5-day Christmas countdown plan completely free with no login.",
+  // Old metaTitle (rollback, 2026-12-17 #444, 55 chars): "Christmas Question of the Day (2026): 40 Free, No Login"
+  // Old metaDescription (rollback, 2026-12-17 #444, 146 chars): "Today's free 2026 Christmas question of the day (Christmas edition) + 40 instant prompts for parties, classroom & office. Copy or print, no login."
+  metaTitle: "Christmas Question of the Day: 2026 Countdown (40 Free)",
+  metaDescription: "Today's free 2026 Christmas question of the day (Christmas edition) + 40 printable countdown prompts for parties, classroom & office. Copy, no login.",
+  eyebrow: "2026 Christmas Countdown · 40 Free Printable QOTD Prompts",
+  subtitle: "Final-week 2026 Christmas question of the day (Christmas edition) + 40 printable countdown prompts for parties, class & work — copy, no login.",
+  intro: "Kick off your final Christmas countdown with today's 2026 Question of the Day: Christmas Edition—ready right now for holiday parties, last-week classroom morning meetings, and office Slack or Teams channels. All 40 original printable prompts cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults, or work. Everyone sees the same daily question; copy or print in one click, or build a 5-day Christmas countdown plan completely free with no login.",
   categories: ["Traditions", "Gifts & Giving", "Winter Fun", "Imagination"],
   items: CHRISTMAS_QUESTIONS,
   season: "Christmas",
   toolTitle: "Today's Christmas Question",
   updated: "2026-12-17",
   faq: [
+    { question: "How do I run a last-week Christmas countdown with this Question of the Day: Christmas Edition?", answer: "Start with Today's Christmas Question at the top of the page, then click the built-in 5-day planner to generate a no-repeat countdown deck for the final days before December 25. Filter by Kids, Classroom, Teens & Adults, or Work, and 1-click Copy into Slack, Teams, or a party chat—or Print all 40 prompts free with no login." },
     { question: "Can I use this 2026 Christmas question of the day for holiday parties, classrooms, and office teams with no login?", answer: "Yes. Every 2026 Christmas edition prompt is ready to use instantly with no login or sign-up—filter by Kids, Classroom, Teens & Adults, or Work, copy today's question into Slack, Teams, or a party group chat, or print all 40 prompts for your holiday table or classroom whiteboard." },
     { question: "What is included in this Question of the Day: Christmas Edition?", answer: "You get a rotating daily Christmas question plus 40 original printable prompts across Traditions, Gifts & Giving, Winter Fun, and Imagination — filterable by Kids, Classroom, Teens & Adults, or Work, with a built-in 5-day planner and 1-click Copy or Print." },
     { question: "Are these Christmas questions of the day printable for classrooms and morning meetings?", answer: "Yes. Every prompt stays visible on the page and prints cleanly with one click via the Print button, making it easy to post on a classroom whiteboard, ESL warm-up sheet, or family holiday table — completely free with no login." },
