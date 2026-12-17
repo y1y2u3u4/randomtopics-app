@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   addSession, ambient, classifyNoise, emptyDay, margins, relativeDb, score,
   type Day, type Sample,
 } from "@/lib/noise-monitor";
-import Scene, { themes, type Theme } from "./Scene";
+import Scene from "./Scene";
+import { themes, type Theme } from "@/data/noiseScenes";
 import Report, { type Result } from "./Report";
 
 const storageKey = "classroom-noise-v1";
@@ -49,7 +51,11 @@ export default function NoiseMonitor({ es, alarm, initialTheme }: {
   const [day, setDay] = useState(emptyDay);
   const [result, setResult] = useState<Result | null>(null);
   const [message, setMessage] = useState("");
-  const [full, setFull] = useState(false);
+  const [mode, setMode] = useState<"native" | "css" | null>(null);
+  const [cueEnabled, setCueEnabled] = useState(alarm);
+  const full = mode !== null;
+  const [open, setOpen] = useState(false);
+  const projecting = full && !result;
   const panel = useRef<HTMLDivElement>(null);
   const cue = useRef(alarm);
   const calibrating = useRef<number | null>(null);
@@ -66,27 +72,51 @@ export default function NoiseMonitor({ es, alarm, initialTheme }: {
       const now = new Date();
       setDay(prev => addSession(stored.date ? stored : prev, now, 0, false));
     };
-    const sync = () => setFull(document.fullscreenElement === panel.current);
+    const sync = () => {
+      setMode(document.fullscreenElement === panel.current ? "native" : null);
+      setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.fullscreenElement) {
+        setMode(null);
+        setOpen(false);
+      }
+    };
     const leave = () => finish.current?.();
     const timer = window.setInterval(refresh, 30000);
     const first = window.setTimeout(refresh, 0);
     window.addEventListener("pagehide", leave);
     document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("keydown", escape);
     return () => {
       clearTimeout(first);
       clearInterval(timer);
       release.current?.();
       window.removeEventListener("pagehide", leave);
       document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("keydown", escape);
     };
   }, []);
 
   async function fullscreen() {
+    setOpen(false);
+    if (full) {
+      if (document.fullscreenElement === panel.current) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          setMode(document.fullscreenElement === panel.current ? "native" : null);
+        }
+      } else {
+        setMode(null);
+      }
+      return;
+    }
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await panel.current?.requestFullscreen();
+      if (panel.current?.requestFullscreen) await panel.current.requestFullscreen();
+      else setMode("css");
     } catch {
-      setMessage(t("Fullscreen unavailable. Try browser fullscreen.", "Usa la pantalla completa del navegador."));
+      setMode("css");
     }
   }
 
@@ -157,6 +187,7 @@ export default function NoiseMonitor({ es, alarm, initialTheme }: {
       let calibration = 0;
       let loud = false;
       setPhase("running");
+      setOpen(false);
       timer = window.setInterval(() => {
         const now = performance.now();
         const interval = now - previous;
@@ -210,25 +241,35 @@ export default function NoiseMonitor({ es, alarm, initialTheme }: {
     : frame.loud ? t("A little softer", "Un poco más bajo") : t("On target", "Dentro del límite");
   const position = (db: number) => (90 + db) / 0.9 + "%";
 
-  return (
-    <div className="max-w-3xl mx-auto px-3 text-sm">
-      <div ref={panel} data-projector className="bg-[#10192f] text-white rounded-3xl p-4 sm:p-6 space-y-4 fullscreen:rounded-none fullscreen:overflow-auto fullscreen:flex fullscreen:flex-col fullscreen:justify-center-safe">
-        {!result && <>
-          <div className="flex justify-between items-center gap-2 font-bold text-lg sm:text-2xl fullscreen:text-4xl">
-            <span role="status" className={frame.loud ? "text-amber-200" : "text-teal-200"}>{status}</span>
-            <span className="tabular-nums text-3xl">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
-          </div>
-          <Scene theme={theme} count={count} preview={!active} />
-          <div className="flex justify-between gap-2 text-slate-200">
-            <span>{phase === "running" ? Math.round(frame.db) : "—"} dB · {t("Target", "Límite")} {Math.round(threshold)} dB</span>
-            <span>{active ? count + " / 10" : t("Preview", "Vista previa")}</span>
-          </div>
-          <div className="relative bg-slate-600 rounded-full h-3">
-            <div className={`h-full rounded-full ${frame.loud ? "bg-amber-300" : "bg-teal-300"}`} style={{ width: position(frame.db) }} />
-            <div className="absolute -top-1 h-5 border-l-2 border-white" style={{ left: position(threshold) }} />
-          </div>
-        </>}
-        {result && <Report result={result} es={es} />}
+  const monitor = (
+    <div ref={panel} data-projector className={full ? `noise-projector text-sm text-white${result ? " noise-report" : ""}` :
+      "bg-[#10192f] text-white rounded-3xl p-4 sm:p-6 space-y-4"}>
+      {!result && <>
+        <div className={projecting ? "noise-clock" : "flex justify-between items-center gap-2 font-bold text-lg sm:text-2xl"}>
+          <span role="status" className={projecting ? "sr-only" : frame.loud ? "text-amber-200" : "text-teal-200"}>{status}</span>
+          <span className={projecting ? "tabular-nums" : "tabular-nums text-3xl"}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span>
+        </div>
+        <Scene theme={theme} count={count} preview={!active} loud={frame.loud} />
+        <div hidden={projecting} className="flex justify-between gap-2 text-slate-200">
+          <span>{phase === "running" ? Math.round(frame.db) : "—"} dB · {t("Target", "Límite")} {Math.round(threshold)} dB</span>
+          <span>{active ? count + " / 10" : t("Preview", "Vista previa")}</span>
+        </div>
+        <div className={projecting ? "noise-meter" : "relative bg-slate-600 rounded-full h-3"}>
+          <div className={`h-full rounded-full ${frame.loud ? "bg-amber-300" : "bg-teal-300"}`} style={{ width: position(frame.db) }} />
+          <div className="absolute -top-1 h-5 border-l-2 border-white" style={{ left: position(threshold) }} />
+        </div>
+      </>}
+      {result && <Report result={result} es={es} />}
+      {projecting && (
+        <button type="button" className="noise-exit" onClick={fullscreen}>{t("Exit", "Salir")}</button>
+      )}
+      {projecting && (
+        <button type="button" className="noise-toggle" aria-expanded={open}
+          aria-label={t("Controls", "Controles")} onClick={() => setOpen(!open)}>
+          {open ? "×" : "☰"}
+        </button>
+      )}
+      <div hidden={projecting && !open} className={projecting ? "noise-options space-y-4" : "space-y-4"}>
         <div className="flex flex-wrap justify-center gap-2 items-center">
           <button type="button" className="rounded-xl bg-teal-200 text-slate-950 font-bold px-7 py-3" onClick={active ? () => finish.current?.() : start}>
             {!active ? t("Start", "Iniciar") : phase === "waiting" ? t("Cancel", "Cancelar") : t("Finish", "Terminar")}
@@ -236,10 +277,13 @@ export default function NoiseMonitor({ es, alarm, initialTheme }: {
           <button type="button" className={button} disabled={phase !== "running" || !!frame.calibration} onClick={() => { calibrating.current = performance.now(); }}>
             {t("Calibrate", "Calibrar")} · 3 s
           </button>
-          <button type="button" className={button} onClick={fullscreen}>
+          <button type="button" hidden={projecting} className={button} onClick={fullscreen}>
             {full ? t("Exit fullscreen", "Salir") : t("Fullscreen", "Pantalla completa")}
           </button>
-          <label><input type="checkbox" defaultChecked={alarm} onChange={e => { cue.current = e.target.checked; }} /> {t("Gentle cue", "Aviso suave")}</label>
+          <label><input type="checkbox" checked={cueEnabled} onChange={e => {
+            cue.current = e.target.checked;
+            setCueEnabled(e.target.checked);
+          }} /> {t("Gentle cue", "Aviso suave")}</label>
         </div>
         {message && <p role="alert" className="text-amber-200 text-center">{message}</p>}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -267,6 +311,12 @@ export default function NoiseMonitor({ es, alarm, initialTheme }: {
           </label>
         </div>
       </div>
+    </div>
+  );
+
+  return (
+    <div className="max-w-3xl mx-auto px-3 text-sm">
+      {mode === "css" ? createPortal(monitor, document.body) : monitor}
       <p className="text-center mt-4 font-semibold text-[var(--neon-cyan)]">
         {t("Quiet today", "Tiempo en calma hoy")} · {((day.quiet + (active ? frame.quiet : 0)) / 60000).toFixed(1)} min · {t("Streak", "Racha")} · {day.streak} {t("days", "días")}
       </p>

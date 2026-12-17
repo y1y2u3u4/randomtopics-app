@@ -8,6 +8,31 @@ const { classifyNoise, relativeDb, ambient, margins, addSession, emptyDay, score
   load ? load("src/lib/noise-monitor.ts") : await import("../src/lib/noise-monitor.ts");
 const { pages, pathFor } = load ? load("src/data/noisePages.ts") : await import("../src/data/noisePages.ts");
 
+const { scenes, themes } = load ? load("src/data/noiseScenes.ts") : await import("../src/data/noiseScenes.ts");
+const css = read("src/components/noise/scene.css");
+const projectorStyle = css.match(/^\.noise-projector\s*\{([^}]*)\}/m)?.[1] ?? "";
+assert.match(projectorStyle, /position:\s*fixed;/);
+assert.match(projectorStyle, /inset:\s*0;/);
+assert.match(projectorStyle, /z-index:\s*2147483647;/);
+assert.match(css, /\.is-loud \.noise-friend\s*\{[^}]*opacity: 0/);
+assert.match(css, /prefers-reduced-motion: reduce[^}]*animation: none/);
+assert.doesNotMatch(css, /filter:|transition: all/);
+assert.deepEqual(Object.keys(scenes).sort(), Object.keys(themes).sort());
+for (const [theme, { anchors, characters }] of Object.entries(scenes)) {
+  assert.ok(characters.length >= 10 && anchors.length >= characters.length, theme);
+  for (const field of [0, 1]) assert.equal(new Set(characters.map(c => c[field])).size, characters.length, theme);
+  for (const [i, [x, y, scale]] of anchors.entries()) {
+    assert.ok(scale >= .6 && scale <= 1.3, theme);
+    for (const ratio of [9/16, 4/3, 16/9, 21/9]) {
+      const size = Math.min(14 * ratio, 24);
+      assert.ok(Math.min(x * ratio, (100 - x) * ratio, y, 100 - y) >= size * scale / 2, theme);
+      for (const [a, b, other] of anchors.slice(0, i)) {
+        assert.ok(Math.hypot((x - a) * ratio, y - b) >= size * (scale + other) / 2, theme + " overlap " + i);
+      }
+    }
+  }
+}
+
 const series = Array.from({ length: 51 }, (_, i) => ({ at: i * 100, db: -30 }));
 const loud = (samples, delay = 3000) => classifyNoise(samples, -45, delay);
 assert.equal(loud([]), false);
@@ -88,6 +113,7 @@ if (load) {
   const sitemap = load("src/app/sitemap.ts").default();
   const origin = "https://randomtopics.app";
   const overrides = {
+    "./scene.css": {},
     "@/data/generators/registry": { generatorsFor: () => [] },
     "@/data/nextGenerator": { NEXT_GENERATORS: {} },
     "@/lib/semanticClasses": { getMainSemanticClassName: () => "" },
@@ -96,6 +122,20 @@ if (load) {
     overrides["@/components/" + name] = () => null;
   }
   const cache = new Map();
+  const Scene = load("src/components/noise/Scene.tsx", overrides, cache).default;
+  const { createElement } = await import("react");
+  for (const theme of Object.keys(themes)) {
+    const scene = (count, loud = false) => renderToStaticMarkup(createElement(Scene, { theme, count, loud, preview: false }));
+    const all = scene(10);
+    const nodes = [...all.matchAll(/<svg\b.*?<\/svg>/gs)].reduce((sum, [svg]) => sum + svg.match(/<[a-z]/gi).length, 0);
+    assert.ok(nodes > 0 && nodes <= 400, theme + " SVG nodes " + nodes);
+    for (let n = 0; n <= 10; n++) {
+      const quiet = scene(n);
+      assert.equal((quiet.match(/data-character=/g) || []).length, n);
+      assert.equal(scene(n, true), quiet.replace('class="noise-scene"', 'class="noise-scene is-loud"'));
+    }
+    console.log(`Noise monitor: ${theme} 10 characters, ${nodes} SVG nodes`);
+  }
   for (const [id, page] of Object.entries(pages)) {
     const path = pathFor(id);
     const route = load(`src/app${path}/page.tsx`, overrides, cache);
@@ -119,8 +159,11 @@ if (load) {
 if (load) {
   let index = 0;
   const slots = [];
+  let mount, sync, keydown;
+  const { renderToStaticMarkup } = await import("react-dom/server");
   const react = {
-    useEffect() {},
+    memo: component => component,
+    useEffect(effect) { mount = effect; },
     useState(initial) {
       const slot = index++;
       if (!(slot in slots)) slots[slot] = initial;
@@ -128,7 +171,13 @@ if (load) {
     },
     useRef(initial) { return react.useState({ current: initial })[0]; },
   };
-  const Monitor = load("src/components/noise/NoiseMonitor.tsx", { react }).default;
+  const Monitor = load("src/components/noise/NoiseMonitor.tsx", {
+    react, "./scene.css": {},
+    "react-dom": { createPortal(node, target) {
+      assert.equal(target, document.body);
+      return node;
+    } },
+  }).default;
   const render = () => {
     index = 0;
     const nodes = [];
@@ -158,7 +207,14 @@ if (load) {
   }
   const mocks = {
     AudioContext,
-    window: { AudioContext, setInterval(fn) { tick = fn; return 0; } },
+    document: {
+      body: {},
+      addEventListener(event, fn) {
+        if (event === "fullscreenchange") sync = fn;
+        if (event === "keydown") keydown = fn;
+      },
+    },
+    window: { AudioContext, addEventListener() {}, setTimeout() {}, setInterval(fn) { tick = fn; return 0; } },
     performance: { now: () => now },
     localStorage: { getItem: () => saved, setItem: (_, value) => { saved = value; } },
     navigator: { mediaDevices: { getUserMedia() {
@@ -172,7 +228,43 @@ if (load) {
   try {
     for (const [key, value] of Object.entries(mocks)) Object.defineProperty(globalThis, key, { value, configurable: true });
     const advance = n => { for (let i = 0; i < n; i++) { now += 100; tick(); } };
-    render();
+    const panel = () => render().find(node => "data-projector" in node.props);
+    const element = { async requestFullscreen() { throw new DOMException("blocked", "NotAllowedError"); } };
+    panel().props.ref.current = element;
+    mount();
+    const options = () => render().find(node => node.props.className?.includes("noise-options"));
+    function checkProjector() {
+      assert.match(panel().props.className, /\bnoise-projector\b/);
+      assert.equal(options().props.hidden, true);
+      assert.ok(render().some(node => node.props.className === "noise-clock"));
+      assert.ok(render().some(node => node.props.className === "noise-meter"));
+      assert.doesNotMatch(renderToStaticMarkup(panel()), /<ins\b|<iframe\b|adsbygoogle|data-ad[-=]|ad-slot|mediavine/i);
+    }
+    await press("Fullscreen");
+    checkProjector();
+    keydown({ key: "Escape" });
+    assert.doesNotMatch(panel().props.className, /noise-projector/);
+    delete element.requestFullscreen;
+    await press("Fullscreen");
+    checkProjector();
+    await press("Exit");
+    assert.doesNotMatch(panel().props.className, /noise-projector/);
+    element.requestFullscreen = async () => {
+      document.fullscreenElement = element;
+      sync();
+    };
+    await press("Fullscreen");
+    checkProjector();
+    render().find(node => node.props["aria-label"] === "Controls").props.onClick();
+    assert.equal(options().props.hidden, false);
+    document.exitFullscreen = async () => {
+      document.fullscreenElement = null;
+      sync();
+    };
+    await press("Exit");
+    assert.equal(document.fullscreenElement, null);
+    assert.equal(options(), undefined);
+    console.log("Noise monitor: rejected, unsupported and native fullscreen, Escape, Exit and ad-free projector passed");
     assert.equal(requests, 0);
     await press("Start");
     assert.ok(render().some(node => node.props.role === "alert" && node.props.children.includes("denied")));
@@ -195,8 +287,17 @@ if (load) {
     volume = 0.1;
     advance(31);
     assert.equal(cues, 2);
+    const sceneProps = () => render().find(node => "preview" in node.props).props;
+    assert.equal(sceneProps().loud, true);
+    const earned = sceneProps().count;
+    assert.ok(earned > 0);
+    advance(10);
+    assert.equal(sceneProps().count, earned);
     volume = 0.0001;
-    advance(522);
+    advance(1);
+    assert.equal(sceneProps().loud, false);
+    assert.equal(sceneProps().count, earned);
+    advance(511);
     assert.equal(stops, 1, "calibration must pause countdown");
     advance(1);
     assert.equal(stops, 2);
