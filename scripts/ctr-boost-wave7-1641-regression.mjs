@@ -106,12 +106,12 @@ const pages = [
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
     maxDesc: 148,
     startsWith: "Random Object Generator:",
-    titleHooks: ["Instant 1–10 Things", "Free, Copy"],
-    descHooks: ["Instant random object generator", "1–10 things", "72 filterable items", "6 categories", "1-click copy", "Pictionary", "No sign-up"],
+    titleHooks: ["72 Things", "1-Click", "No Login"],
+    descHooks: ["Free random object generator", "1–10 things", "72 items", "6 categories", "Pictionary", "no repeats", "No login"],
     extraCheck: () =>
-      objectLine.includes('h1:"Random Object Generator: Instant Free Thing Picker"') &&
+      objectLine.includes('h1:"Random Object Generator: 72 Things in 1 Click (Free)"') &&
       objectLine.includes("Gimme a random object") &&
-      objectLine.includes("Can I copy random objects in bulk without signing up?"),
+      objectLine.includes("Can I copy random objects in bulk with no login?"),
   },
   {
     path: "/random-person-generator",

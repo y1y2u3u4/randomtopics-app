@@ -68,8 +68,8 @@ const pages = [
     path: "/pictionary-words",
     title: picTitle,
     description: picDesc,
-    expectedTitle: `Pictionary Words: ${pictionaryCount} Easy to Hard Ideas (Free)`,
-    expectedDesc: `Printable list of ${pictionaryCount} Pictionary words for kids & adults: animals, objects, actions & movies sorted easy, medium & hard. Copy, print or pick random.`,
+    expectedTitle: `Pictionary Words: ${pictionaryCount} Easy to Hard + Picker (No Login)`,
+    expectedDesc: `${pictionaryCount} free Pictionary words (easy, medium & hard) for kids & adults: animals, objects, actions & movies. 1-click picker, copy all or print PDF. No login.`,
     sitemapToken: "pictionary-words",
   },
   {

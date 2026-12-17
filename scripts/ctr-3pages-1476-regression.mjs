@@ -42,14 +42,14 @@ const pages = [
     path: "/random-object-generator",
     title: objectTitle,
     desc: objectDesc,
-    startsWith: "Random Object Generator: Instant 1–10 Things (Free, Copy)",
-    titleHooks: ["Instant 1–10 Things", "Free, Copy"],
-    descHooks: ["1–10", "6 categories", "drawing", "Pictionary", "72 filterable items", "no sign-up"],
+    startsWith: "Random Object Generator: 72 Things, 1-Click (No Login)",
+    titleHooks: ["72 Things", "1-Click", "No Login"],
+    descHooks: ["1–10", "6 categories", "drawing", "Pictionary", "72 items", "No login"],
     h1Check: () =>
-      objectH1 === "Random Object Generator: Instant Free Thing Picker" &&
+      objectH1 === "Random Object Generator: 72 Things in 1 Click (Free)" &&
       Boolean(objectIntro?.toLowerCase().includes("gimme a random object")) &&
       Boolean(objectIntro?.includes("6 categories")) &&
-      Boolean(objectIntro?.toLowerCase().includes("no sign-up")),
+      Boolean(objectIntro?.toLowerCase().includes("no login")),
   },
   {
     path: "/my-9-manga",

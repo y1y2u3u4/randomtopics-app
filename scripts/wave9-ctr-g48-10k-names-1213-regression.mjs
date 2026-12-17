@@ -36,9 +36,9 @@ const wave9Pages = [
     title: objectTitle,
     desc: objectDesc,
     startsWith: "Random Object Generator",
-    titleHooks: ["Instant 1–10 Things", "Free, Copy"],
-    descHooks: ["Instant random object generator", "1–10", "72 filterable items", "6 categories", "no sign-up"],
-    h1Check: () => objectLine.includes('h1:"Random Object Generator: Instant Free Thing Picker"'),
+    titleHooks: ["72 Things", "1-Click", "No Login"],
+    descHooks: ["Free random object generator", "1–10", "72 items", "6 categories", "No login"],
+    h1Check: () => objectLine.includes('h1:"Random Object Generator: 72 Things in 1 Click (Free)"'),
   },
   {
     path: "/my-9-manga",
