@@ -100,9 +100,9 @@ assert.equal(nitakuTotal, 150, `/ja/kyukyoku-no-nitaku total should be 150, got 
 const nitakuTitle = nitaku.metaTitle.replaceAll("{n}", String(nitakuTotal));
 const nitakuDesc = nitaku.description.replaceAll("{n}", String(nitakuTotal));
 assert.ok(nitakuTitle.length <= 32, `/ja/kyukyoku-no-nitaku title ${nitakuTitle.length}/32: ${nitakuTitle}`);
-assert.ok(nitakuTitle.startsWith("究極の二択 150選"), `/ja/kyukyoku-no-nitaku title prefix: ${nitakuTitle}`);
+assert.ok(nitakuTitle.startsWith("究極の二択 恋愛"), `/ja/kyukyoku-no-nitaku title prefix: ${nitakuTitle}`);
 assert.ok(nitakuTitle.indexOf("恋愛") < nitakuTitle.indexOf("面白い"), `/ja/kyukyoku-no-nitaku must lead with 恋愛 before 面白い: ${nitakuTitle}`);
-for (const h of ["どっち派", "無料", "ランダム"]) assert.ok(nitakuTitle.includes(h), `/ja/kyukyoku-no-nitaku title missing "${h}"`);
+for (const h of ["150選", "どっち派", "無料", "ランダム"]) assert.ok(nitakuTitle.includes(h), `/ja/kyukyoku-no-nitaku title missing "${h}"`);
 assert.ok(nitakuDesc.length >= 60 && nitakuDesc.length <= 80, `/ja/kyukyoku-no-nitaku desc ${nitakuDesc.length}/60-80: ${nitakuDesc}`);
 for (const h of ["150問", "恋愛", "7ジャンル", "どっち派", "パーティー", "登録不要"]) {
   assert.ok(nitakuDesc.includes(h), `/ja/kyukyoku-no-nitaku desc missing "${h}"`);

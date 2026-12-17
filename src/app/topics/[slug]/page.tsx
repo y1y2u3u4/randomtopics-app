@@ -396,12 +396,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 article.slug === "psychology-topics-to-talk-about"
                   ? "Pick a Random Psychology Topic"
                   : article.slug === "random-questions-to-ask-friends"
-                    ? "Pick a Random Question to Ask Friends"
+                    ? "Pick a Random Question to Ask Your Friends"
                     : "Pick a Random Topic to Talk About"
               }
               description={
                 article.slug === "random-questions-to-ask-friends"
-                  ? `Filter ${articleItems.length} funny, deep & weird friend questions across 6 vibes, draw without repeats & 1-click copy for texting or hangouts — free, no sign-up.`
+                  ? `Roll ${articleItems.length} random questions to ask your friends across 6 vibes (funny, deep, weird & more) — no repeats, 1-click copy for texting or hangouts. Free, no login.`
                   : `Draw from all ${articleItems.length} topics without repeats, or filter to one section. Copy it for the group chat or read it out loud.`
               }
               source={

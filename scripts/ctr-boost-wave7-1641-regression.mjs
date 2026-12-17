@@ -90,14 +90,14 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     maxDesc: 152,
-    startsWith: "Random Questions to Ask Friends:",
-    titleHooks: ["70", "Instant Picks", "Free"],
-    descHooks: ["Instant picker", "70 random questions to ask friends", "filter funny, deep, weird", "1-click copy", "printable PDF", "no sign-up"],
+    startsWith: "Random Questions to Ask Your Friends",
+    titleHooks: ["70", "Free", "Picker"],
+    descHooks: ["70 random questions to ask your friends", "funny, deep, weird", "1-click random picker", "texting", "PDF", "no login"],
     extraCheck: () =>
-      friendsArticle.heroTitle === "70 Random Questions to Ask Friends (Instant Picker & PDF)" &&
-      friendsArticle.heroSubtitle.includes("no sign-up") &&
+      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (Free 1-Click Picker)" &&
+      friendsArticle.heroSubtitle.includes("no login") &&
       friendsArticle.lastModified === "2026-12-17" &&
-      friendsArticle.faq.length >= 7 &&
+      friendsArticle.faq.length >= 8 &&
       friendsArticle.faq.some((f) => f.question.includes("filter these friend questions by vibe and copy")),
   },
   {

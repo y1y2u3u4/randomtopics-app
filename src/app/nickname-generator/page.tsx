@@ -10,10 +10,12 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/nickname-generator";
-const UPDATED = "2026-12-14";
-const TITLE = "Nickname Generator — Cute, Funny, Gaming & Cool Nicknames";
+const UPDATED = "2026-12-17";
+// Old title (rollback, 2026-12-14 #1485, 57 chars): "Nickname Generator — Cute, Funny, Gaming & Cool Nicknames"
+// Old desc  (rollback, 2026-12-14 #1485, 152 chars): "Free nickname generator for cute, funny, gaming, cool & best friend nicknames. Enter a name for custom ideas or roll random picks, copy & save favorites."
+const TITLE = "Nickname Generator: Free Cute, Funny & Gaming (No Login)";
 const DESCRIPTION =
-  "Free nickname generator for cute, funny, gaming, cool & best friend nicknames. Enter a name for custom ideas or roll random picks, copy & save favorites.";
+  "Free nickname generator with 150+ cute, funny, gaming, cool & BFF nicknames. Enter a name for instant custom ideas, 1-click copy & save — no login.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",
@@ -78,6 +80,11 @@ const FAQ = [
     answer:
       "No. Everything runs 100% locally in your browser with zero account required. Your optional name input and saved favorites never leave your device.",
   },
+  {
+    question: "Is this nickname generator free to use with no login or signup?",
+    answer:
+      `Yes. Generate unlimited custom nicknames from any name or roll from ${CURATED_NICKNAMES.length} curated cute, funny, gaming, cool, and best friend picks, copy in 1 click, and save favorites locally — 100% free with no login, no signup, and no app download.`,
+  },
 ];
 
 const STYLE_SAMPLES = NICKNAME_STYLES.map((style) => {
@@ -104,18 +111,18 @@ export default function NicknameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Nickname Generator"
-      heading={["Nickname", "Generator"]}
-      intro={`Find the right nickname in seconds across 5 styles — Cute, Funny, Gaming, Cool, and Best Friend. Type an optional name for personalized ideas or roll from ${CURATED_NICKNAMES.length} curated picks with one-click copy and a favorites list.`}
+      heading={["Nickname Generator:", "Free Cute, Funny & Gaming"]}
+      intro={`Roll ${CURATED_NICKNAMES.length}+ cute, funny, gaming, cool & BFF nicknames in 1 click, or enter any name for instant custom ideas — copy & save favorites free, no login.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          This free nickname generator creates 1–10 nicknames per click across 5 styles ({NICKNAME_STYLES.join(", ")}).
+          This free nickname generator creates 1–10 nicknames in 1 click across 5 styles ({NICKNAME_STYLES.join(", ")}).
           Enter an optional first name to generate custom personalized nicknames built from your name, stem, and
-          initial, or leave it blank to browse {CURATED_NICKNAMES.length} curated nicknames with one-click copy and
-          browser-saved favorites.
+          initial, or leave it blank to roll from {CURATED_NICKNAMES.length} curated nicknames with 1-click copy and
+          browser-saved favorites — no login or signup required.
         </>
       }
       related={[

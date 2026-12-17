@@ -82,14 +82,14 @@ const pages = [
     path: "/topics/random-questions-to-ask-friends",
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
-    startsWith: "Random Questions to Ask Friends:",
-    titleHooks: ["70", "Instant Picks", "Free"],
-    descHooks: ["70 random questions to ask friends", "Instant picker", "printable PDF", "no sign-up"],
+    startsWith: "Random Questions to Ask Your Friends",
+    titleHooks: ["70", "Free", "Picker"],
+    descHooks: ["70 random questions to ask your friends", "1-click random picker", "PDF", "no login"],
     extraCheck: () =>
-      friendsArticle.heroTitle.includes("70 Random Questions to Ask Friends") &&
+      friendsArticle.heroTitle.includes("70 Random Questions to Ask Your Friends") &&
       Boolean(friendsArticle.directAnswer && friendsArticle.directAnswer.length > 80) &&
       friendsArticle.lastModified === "2026-12-17" &&
-      friendsArticle.faq.length >= 7 &&
+      friendsArticle.faq.length >= 8 &&
       topicsPageSrc.includes('"random-questions-to-ask-friends": {'),
   },
   {

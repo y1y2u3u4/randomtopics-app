@@ -2035,17 +2035,19 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaDescription (rollback, 2026-12-16 #1616, 142 chars): "70 random questions to ask friends—funny, deep, weird & this-or-that picks with a 1-click picker for road trips, hangouts & texting. Free!"
   // Old metaTitle (rollback, 2026-12-17 #1641 Wave-7, 55 chars): "Random Questions to Ask Your Friends: 70 Funny + Picker"
   // Old metaDescription (rollback, 2026-12-17 #1641 Wave-7, 150 chars): "70 random questions to ask your friends — funny, deep, weird & this-or-that prompts with a 1-click picker & printable PDF for hangouts & texting. Free!"
+  // Old metaTitle (rollback, 2026-12-17 #1676 Wave-10, 56 chars): "Random Questions to Ask Friends: 70 Instant Picks (Free)"
+  // Old metaDescription (rollback, 2026-12-17 #1676 Wave-10, 149 chars): "Instant picker + 70 random questions to ask friends: filter funny, deep, weird & this-or-that vibes. 1-click copy or printable PDF — free, no sign-up."
   {
     slug: "random-questions-to-ask-friends",
-    title: "70 Random Questions to Ask Friends (Instant Picker & PDF)",
-    metaTitle: "Random Questions to Ask Friends: 70 Instant Picks (Free)",
+    title: "70 Random Questions to Ask Your Friends (Free 1-Click Picker)",
+    metaTitle: "Random Questions to Ask Your Friends (70 Free + Picker)",
     metaDescription:
-      "Instant picker + 70 random questions to ask friends: filter funny, deep, weird & this-or-that vibes. 1-click copy or printable PDF — free, no sign-up.",
-    heroTitle: "70 Random Questions to Ask Friends (Instant Picker & PDF)",
+      "70 random questions to ask your friends — funny, deep, weird & this-or-that vibes. 1-click random picker, copy for texting or PDF. Free, no login.",
+    heroTitle: "70 Random Questions to Ask Your Friends (Free 1-Click Picker)",
     heroSubtitle:
-      "Roll an instant random question in 1 click, filter 6 vibes (funny, deep, weird & this-or-that), copy for texting or print as PDF — free, no sign-up.",
+      "Tap for an instant random question to ask your friends — filter 6 vibes (funny, deep, weird & this-or-that), copy for texting or save as PDF. Free, no login.",
     directAnswer:
-      "Need a random question to ask friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Use the instant 1-click picker above to filter by vibe, draw without repeats, and copy straight to group chat — or browse all 70 below.",
+      "Looking for random questions to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Roll the 1-click picker above to filter 6 vibes with no repeats, copy straight to group chat, or browse all 70 below.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
     lastModified: "2026-12-17",
@@ -2197,7 +2199,12 @@ export const SEO_ARTICLES: SeoArticle[] = [
       {
         question: "Can I filter these friend questions by vibe and copy them for group chats?",
         answer:
-          "Yes. Use the built-in instant picker at the top to filter across 6 vibes — Random Hypotheticals, Getting to Know You, This or That, Deep Late-Night, Funny & Ridiculous, and Friendship-Specific — draw without repeats, and 1-click copy any question straight into iMessage, WhatsApp, or Discord with no sign-up.",
+          "Yes. Use the built-in instant picker at the top to filter across 6 vibes — Random Hypotheticals, Getting to Know You, This or That, Deep Late-Night, Funny & Ridiculous, and Friendship-Specific — draw without repeats, and 1-click copy any question straight into iMessage, WhatsApp, or Discord with no login.",
+      },
+      {
+        question: "What are the best random questions to ask your friends over text or on a call?",
+        answer:
+          "Punchy hypotheticals and speed-round This or That picks work best over text because anyone can reply in seconds, while Funny & Ridiculous and Deep Late-Night questions shine on late-night calls. Tap Give Me a Question above to roll a random prompt and copy it straight into your chat — free, no login.",
       },
     ],
     relatedLinks: [
