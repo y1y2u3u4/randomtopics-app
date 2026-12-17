@@ -7,16 +7,19 @@ import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/fantasy-name-generator";
 // Old title (rollback, 2026-11-06): "Fantasy Name Generator — Elf, Dwarf, Orc, Dragonborn & More"
-const TITLE = "Fantasy Name Generator: 1,000+ Elf, Dwarf & Orc Names";
+// Rollback 2026-12-17 (Item #1678 Wave-11):
+// old title (53): "Fantasy Name Generator: 1,000+ Elf, Dwarf & Orc Names"
+// old desc  (150): "Generate 1,000+ fantasy names with surnames & meanings for elves, dwarves, orcs & more. Built for D&D characters and fantasy writing. Free, no signup."
+const TITLE = "Fantasy Name Generator: Elf, Dwarf, Orc & D&D RPG (Free)";
 const DESCRIPTION =
-  "Generate 1,000+ fantasy names with surnames & meanings for elves, dwarves, orcs & more. Built for D&D characters and fantasy writing. Free, no signup.";
+  "Free fantasy name generator for D&D & RPG characters: 1,000+ Elf, Dwarf, Orc & 14-race names with surnames, meanings & 1-click copy. No login.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Fantasy Name Generator — a dragon and a spellbook" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["fantasy name generator", "fantasy names", "random fantasy name generator", "fantasy character name generator", "rpg name generator", "elf dwarf orc names"],
+  keywords: ["fantasy name generator", "fantasy names", "random fantasy name generator", "fantasy character name generator", "dnd name generator", "rpg name generator", "elf dwarf orc names"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -48,6 +51,16 @@ const FAQ = [
     question: "Is there a version for just one race?",
     answer: "Yes — for deeper lists use the elf, D&D, Viking, gnome, vampire or pirate name generators linked below. This page is the quick way to browse every race in one place.",
   },
+  {
+    question: "Can I copy and share fantasy character names in 1 click without logging in?",
+    answer:
+      "Yes. Roll 1, 5, 10, or 20 fantasy names at once, then hit Copy results to paste straight into your D&D character sheet, RPG notes, or story draft, or Copy share link to send your batch to your party — completely free with no login.",
+  },
+  {
+    question: "How do I filter Elf, Dwarf, Orc, and D&D RPG character names?",
+    answer:
+      "Select one or more of the 14 race chips (High Elf, Wood Elf, Dark Elf, Sea Elf, Dwarf, Orc, Tiefling, Dragonborn, Halfling, Gnome, Human, Half-Elf, Aasimar, or Norse), choose Male, Female, or Neutral gender, and pick First name + surname or First name only.",
+  },
 ];
 
 export default function FantasyNameGeneratorPage() {
@@ -56,14 +69,15 @@ export default function FantasyNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Fantasy Name Generator"
-      heading={["Fantasy Name", "Generator"]}
-      intro="Names for elves, dwarves, orcs, dragonborn and more — each with a matching surname and a meaning behind it."
+      heading={["Fantasy Name Generator:", "Elf, Dwarf, Orc & RPG Names"]}
+      intro="Generate 1,000+ fantasy character names for D&D, RPGs & stories — 14 races (Elf, Dwarf, Orc, Dragonborn & more) with surnames, meanings & 1-click copy. Free, no login."
       description={DESCRIPTION}
-      updated="2026-10-28"
+      updated="2026-12-17"
       faq={FAQ}
       inShort="Pick one or more races, choose a gender if you care, and press Generate. Every result pairs a first name with a surname or house from the same culture and explains what both parts suggest. The pool holds more than a thousand first names across 14 races and cultures, and results can be copied or shared by link."
       related={[
         { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
+        { href: "/country-name-generator", label: "Country name generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },

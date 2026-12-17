@@ -41,6 +41,8 @@ export const TR_PAGES = [
   { href: "/tr/munazara-konulari", label: "Münazara Konuları", detail: "Sınıf ve kulüp için tartışma" },
   { href: "/tr/sohbet-konulari", label: "Sohbet Konuları", detail: "Konuşmayı başlatan sorular" },
   { href: "/tr/gunun-sorusu", label: "Günün Sorusu", detail: "Her gün yeni bir soru" },
+  { href: "/tr/bu-mu-su-mu", label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 eğlenceli seçim sorusu" },
+  { href: "/tr/hangisini-tercih-edersin", label: "Hangisini Tercih Edersin?", detail: "İki zor seçenek arasında karar ver" },
   { href: "/tr/komik-sorular", label: "Komik Sorular", detail: "Arkadaş ortamı için" },
   { href: "/tr/bugun-ne-yesem", label: "Bugün Ne Yesem?", detail: "Karar veremeyenlere yemek önerisi" },
 ];

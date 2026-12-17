@@ -8,16 +8,19 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/woman-name-generator";
-const TITLE = "Woman Name Generator: 237 Female Names & Meanings (Free)";
+// Rollback 2026-12-17 (Item #1678 Wave-11):
+// old title (56): "Woman Name Generator: 237 Female Names & Meanings (Free)"
+// old desc  (141): "Generate 237 real female first names from 15 cultures with origins, meanings, and matching surnames. Filter by era or style. Free, no signup."
+const TITLE = "Random Girl & Woman Name Generator: 237 Names (Free)";
 const DESCRIPTION =
-  "Generate 237 real female first names from 15 cultures with origins, meanings, and matching surnames. Filter by era or style. Free, no signup.";
+  "Free random girl & woman name generator: 237 real female names from 15 cultures with meanings, surnames & 1-click copy. Filter by era. No login.";
 
-const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Woman Name Generator — female names with origin and meaning" });
+const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Girl & Woman Name Generator — female names with origin and meaning" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["woman name generator", "female name generator", "girl name generator", "random female name generator", "female names with meanings", "random woman name", "women's names by origin"],
+  keywords: ["random girl name generator", "girl name generator", "random girl & woman name generator", "woman name generator", "female name generator", "random female name generator", "female names with meanings"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -36,6 +39,8 @@ const FAQ = [
   { question: "Is this the same as a girl name generator?", answer: "The names are for women and adults, not a baby-name list. Many are also used for girls, so you can use the tool as a female or girl name generator, but the results are chosen for characters and general use, not for choosing a name for a newborn." },
   { question: "Why do Japanese, Chinese and Korean results put the surname first?", answer: "In those cultures the family name is normally written before the given name, so the tool follows that order and marks it. Swap the two if your story or form uses Western order." },
   { question: "How accurate are the meanings?", answer: "Only meanings that are widely agreed are included. For Chinese names the meaning depends on the character used, so those entries say so, and Korean names are given with the pure Korean word they come from." },
+  { question: "How do I use this random girl name generator for characters or stories?", answer: "Pick one or more of the 15 cultures (English, Spanish, Japanese, Arabic, Nordic, African and more), choose Classic, Modern, Vintage, or Rare era, and roll 1, 5, 10, or 20 random girl and woman names at once — each paired with a surname, origin, and meaning." },
+  { question: "Can I copy random girl and woman names in 1 click without logging in?", answer: "Yes. Generate up to 20 random girl or woman names in one click, then hit Copy results to paste your shortlist into story notes, RPG sheets, or character profiles, or Copy share link to save the batch — completely free with no login." },
 ];
 
 export default function WomanNameGeneratorPage() {
@@ -43,17 +48,17 @@ export default function WomanNameGeneratorPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Woman Name Generator"
-      heading={["Woman Name", "Generator"]}
-      intro={`Get real women's names from ${WOMAN_ORIGINS.length} cultures, each with its origin, meaning and a matching surname. Filter by culture and era, then generate 10 at a time — free, no sign-up.`}
+      name="Random Girl & Woman Name Generator"
+      heading={["Random Girl & Woman", "Name Generator"]}
+      intro={`Generate random girl & woman names from ${WOMAN_ORIGINS.length} cultures — ${WOMAN_NAMES.length} real female first names with origins, meanings, matching surnames & 1-click copy. Filter by era; free, no login.`}
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-17"
       faq={FAQ}
       inShort={
         <>
-          A woman name generator suggests female names at random. This one gives {WOMAN_NAMES.length} real first names from{" "}
+          A random girl and woman name generator suggests real female names at random. This one gives {WOMAN_NAMES.length} real first names from{" "}
           {WOMAN_ORIGINS.length} cultures, from English and Spanish to Japanese, Arabic and African, with the origin, the meaning and a
-          matching surname. Filter by classic, modern, vintage or rare. It is free, needs no sign-up and every name can be copied.
+          matching surname. Filter by classic, modern, vintage or rare. It is free, needs no login and every name can be copied in 1 click.
         </>
       }
       related={[

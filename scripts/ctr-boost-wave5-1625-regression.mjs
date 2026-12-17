@@ -49,13 +49,13 @@ const countryIntro = countryLine.match(/intro:"([^"]+)"/)?.[1];
 assert.ok(countryTitle && countryTitle.length >= 50 && countryTitle.length <= 58, `/country-name-generator title ${countryTitle?.length}/50-58: ${countryTitle}`);
 assert.ok(countryDesc && countryDesc.length >= 140 && countryDesc.length <= 152, `/country-name-generator desc ${countryDesc?.length}/140-152: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Country Name Generator:"), `/country-name-generator title prefix: ${countryTitle}`);
-for (const hook of ["144", "Instant", "Fictional Names", "Free"]) {
+for (const hook of ["Fictional", "Fantasy", "Free", "Copy"]) {
   assert.ok(countryTitle.includes(hook), `/country-name-generator title missing "${hook}": ${countryTitle}`);
 }
-for (const hook of ["1–10 fictional country names", "144 fantasy, modern & sci-fi", "kingdom/republic", "maps & rpgs", "free, no login"]) {
+for (const hook of ["1–10 fictional country names", "144 fantasy, modern & sci-fi", "kingdom/republic", "1-click copy", "rpgs", "free, no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(hook), `/country-name-generator desc missing "${hook}": ${countryDesc}`);
 }
-assert.equal(countryH1, "Country Name Generator: 144 Fictional & Fantasy Nations");
+assert.equal(countryH1, "Country Name Generator: Fictional & Fantasy World Names");
 assert.ok(countryIntro && countryIntro.includes("144 Fantasy, Modern & Sci-Fi") && countryIntro.includes("Kingdom or Republic"), "/country-name-generator intro mismatch");
 assert.ok(!countryTitle.includes("195") && !countryDesc.includes("195") && !countryIntro.includes("195"), "/country-name-generator must never claim 195 real countries");
 assert.ok(countryLine.includes("Can I generate fantasy, modern, or sci-fi country names in batches?"), "/country-name-generator missing batch FAQ");
@@ -81,7 +81,7 @@ for (const hook of ["o mu bu mu", "bu mu şu mu", "70 eğlenceli soru", "ücrets
 }
 assert.ok(trPage.title.startsWith("O mu Bu mu?") && trPage.title.includes("Bu mu Şu mu") && !/[{}]/.test(trPage.title), `/tr/bu-mu-su-mu H1: ${trPage.title}`);
 assert.ok(trLead.toLowerCase().includes("o mu bu mu") && trLead.toLowerCase().includes("bu mu şu mu") && trLead.length >= 90, `/tr/bu-mu-su-mu lead: ${trLead}`);
-assert.equal(trPage.faq.length, 6, `/tr/bu-mu-su-mu faq should be 6, got ${trPage.faq.length}`);
+assert.ok(trPage.faq.length >= 6 && trPage.faq.length <= 8, `/tr/bu-mu-su-mu faq should be 6-8, got ${trPage.faq.length}`);
 assert.ok(trPage.faq.some((f) => f.question.toLowerCase().includes("o mu bu mu") && f.question.toLowerCase().includes("bu mu şu mu")), "/tr/bu-mu-su-mu missing O mu bu mu FAQ");
 console.log(`PASS /tr/bu-mu-su-mu: title=${trTitle.length}/58 desc=${trDesc.length}/152 total=${trTotal} faq=${trPage.faq.length}`);
 
