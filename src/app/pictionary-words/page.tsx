@@ -8,8 +8,11 @@ import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/pictionary-words";
 const TOTAL = PICTIONARY_WORDS.length;
-const TITLE = `Pictionary Words: ${TOTAL} Easy to Hard Ideas (Free)`;
-const DESCRIPTION = `Printable list of ${TOTAL} Pictionary words for kids & adults: animals, objects, actions & movies sorted easy, medium & hard. Copy, print or pick random.`;
+// Rollback 2026-12-17 (Item #1688 Wave-13):
+// old TITLE (47): `Pictionary Words: ${TOTAL} Easy to Hard Ideas (Free)`
+// old DESCRIPTION (151): `Printable list of ${TOTAL} Pictionary words for kids & adults: animals, objects, actions & movies sorted easy, medium & hard. Copy, print or pick random.`
+const TITLE = `Pictionary Words: ${TOTAL} Easy to Hard + Picker (No Login)`;
+const DESCRIPTION = `${TOTAL} free Pictionary words (easy, medium & hard) for kids & adults: animals, objects, actions & movies. 1-click picker, copy all or print PDF. No login.`;
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -21,23 +24,23 @@ export const metadata: Metadata = withSocial({
 const FAQ = [
   {
     question: "What are good Pictionary words?",
-    answer: "Words with one clear shape that cannot be confused with something else: elephant, umbrella, lighthouse, juggling. Avoid words that need letters (a brand name) or are too vague (thing, stuff). Every word on this list was chosen to be drawable without letters.",
+    answer: "Words with one clear visual shape that cannot be confused with something else: elephant, umbrella, lighthouse, juggling. Avoid words that need letters (a brand name) or are too vague (thing, stuff). Every word on this 240-word list was chosen to be drawable without letters.",
   },
   {
     question: "What are easy Pictionary words for kids?",
-    answer: "The Easy column in each theme: cat, fish, ball, sun, jump, swim, Finding Nemo. They can be drawn in a few lines and are known to most children by age six.",
+    answer: "The Easy column in each theme: cat, fish, ball, sun, jump, swim, Finding Nemo. They can be sketched in a few quick lines and are familiar to most kids by age six.",
   },
   {
     question: "What are hard Pictionary words for adults?",
-    answer: "The Hard column: platypus, metronome, procrastinating, eavesdropping, The Truman Show. For even harder prompts, try the Pictionary phrase generator with idioms.",
+    answer: "The Hard column: platypus, metronome, procrastinating, eavesdropping, The Truman Show. For even harder multi-word prompts, try the Pictionary phrase generator with idioms.",
   },
   {
-    question: "Can I print this Pictionary word list?",
-    answer: "Yes. Press Print / PDF at the top for a clean one-column list you can save as PDF or cut into slips. Copy the whole list pastes every word grouped by theme.",
+    question: "Can I pick a random Pictionary word, copy the list, or print a PDF with no login?",
+    answer: "Yes. Press Pick a random word at the top to draw non-repeating prompts in one click, hit Copy the whole list to paste all 240 words grouped by theme, or press Print / PDF for a clean printable sheet — completely free with no login or sign-up.",
   },
   {
-    question: "How many words do I need for a game?",
-    answer: "About 10 per player for a full game: a party of eight uses roughly 80 words. With 60 words per theme you can play a single-theme night without repeats.",
+    question: "How many Pictionary words do I need for a full game?",
+    answer: "Plan on about 10 words per player for a full game: a group of eight uses roughly 80 words. With 240 total words (60 per theme across animals, objects, actions, and movies), you can run multiple rounds without repeats.",
   },
 ];
 
@@ -54,10 +57,11 @@ export default function PictionaryWordsPage() {
       locale="en"
       path={PATH}
       name="Pictionary Words"
-      heading={["Pictionary", "Words"]}
-      intro={`${TOTAL} drawable Pictionary words and ideas, sorted by theme and difficulty. Pick one at random, copy the whole list or print it for game night.`}
+      heading={["Pictionary Words:", `${TOTAL} Easy to Hard + 1-Click Picker`]}
+      intro={`Tap "Pick a random word" below for an instant drawable prompt, or browse ${TOTAL} Pictionary words (easy, medium & hard) across 4 themes — copy all or print PDF, free with no login.`}
       description={DESCRIPTION}
-      updated="2026-10-19"
+      updated="2026-12-17"
+      compactHeroOnMobile
       faq={FAQ}
       inShort={
         <>

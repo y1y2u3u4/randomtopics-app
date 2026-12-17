@@ -238,11 +238,14 @@ export const DE_B: LocalePageConfig[] = [
     // Rollback 2026-12-16 (Item #1626 Wave-6):
     // old metaTitle (59): "Frage des Tages: {n} Fragen, lustig & zum Nachdenken (2026)"
     // old description (146): "Frage des Tages für Team, Freunde und Klasse: {n} Fragen zu Alltag, Humor, Arbeit und Träumen. Täglich eine ziehen, kostenlos und ohne Anmeldung."
-    metaTitle: "Frage des Tages: {n} Fragen (Lustig, Nachdenken & Team)",
+    // Rollback 2026-12-17 (Item #1688 Wave-13):
+    // old metaTitle (55): "Frage des Tages: {n} Fragen (Lustig, Nachdenken & Team)"
+    // old description (148): "Frage des Tages per 1 Klick ziehen: {n} Fragen (lustig, zum Nachdenken, Alltag & Team) zum Kopieren für Freunde & Schule. Kostenlos & ohne Anmeldung."
+    metaTitle: "Frage des Tages: {n} Fragen per 1 Klick (Ohne Anmeldung)",
     description:
-      "Frage des Tages per 1 Klick ziehen: {n} Fragen (lustig, zum Nachdenken, Alltag & Team) zum Kopieren für Freunde & Schule. Kostenlos & ohne Anmeldung.",
-    title: "Frage des Tages: 70 Fragen für Team, Freunde & Schule",
-    lead: "Ziehe per 1 Klick deine Frage des Tages aus {n} Fragen — lustig, zum Nachdenken, Alltag, Team und Träume. Sofort kopieren für Meeting, Klasse oder Gruppenchat. Kostenlos und ohne Anmeldung.",
+      "Frage des Tages Generator: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) in 1 Klick ziehen & kopieren für Freunde & Schule. Gratis, ohne Anmeldung.",
+    title: "Frage des Tages: 70 Fragen per 1 Klick (Gratis)",
+    lead: "Tippe unten auf den Button und ziehe sofort deine Frage des Tages aus {n} Fragen (Alltag, Lustig, Nachdenken, Team & Träume) — kopierfertig für Meeting, Schule & WhatsApp. Gratis & ohne Anmeldung.",
     buttonLabel: "Frage des Tages ziehen",
     mode: "card",
     sibling: { label: "Frage des Tages", detail: "Jeden Tag eine neue Frage", emoji: "📅" },
@@ -356,34 +359,29 @@ export const DE_B: LocalePageConfig[] = [
     ],
     faq: [
       {
-        question: "Wie nutze ich die Frage des Tages im Team?",
+        question: "Wie nutze ich die Frage des Tages im Team oder Meeting?",
         answer:
-          "Zieh sie vor dem Meeting oder poste sie morgens im Teamchat. Zwei Minuten reichen, damit alle ins Gespräch kommen und sich besser kennenlernen.",
+          "Ziehe per 1 Klick eine Frage vor dem Meeting oder poste sie morgens in Slack, Teams oder im Teamchat. Zwei Minuten reichen als Eisbrecher, damit alle schnell ins Gespräch kommen.",
       },
       {
-        question: "Gibt es auch lustige Fragen und Fragen zum Nachdenken?",
+        question: "Gibt es lustige Fragen des Tages und Fragen zum Nachdenken?",
         answer:
-          "Ja, die Fragen sind in fünf Gruppen sortiert, darunter „Lustig“ und „Zum Nachdenken“. Du kannst eine Gruppe wählen oder alles mischen lassen.",
+          "Ja, alle 70 Fragen sind in fünf Kategorien sortiert — Alltag, Lustig, Zum Nachdenken, Arbeit & Team sowie Träume & Ideen. Du kannst gezielt eine Kategorie wählen oder alle mischen.",
       },
       {
-        question: "Kann ich die Frage des Tages in der Schule verwenden?",
+        question: "Kann ich die Frage des Tages in der Schule oder im Unterricht nutzen?",
         answer:
-          "Ja, als Einstieg in die Stunde oder als Morgenrunde passt sie gut. Die Fragen sind schulgeeignet, und alle können nach Lust antworten.",
+          "Ja, als Einstieg in die Stunde, Morgenkreis oder Vertretungsstunde eignen sich alle 70 Fragen optimal. Sie sind schulgeeignet und lassen sich sofort vorlesen oder an die Tafel schreiben.",
       },
       {
         question: "Eignen sich die Fragen des Tages für Freunde, Paare oder WhatsApp?",
         answer:
-          "Ja. Tippe auf „Frage des Tages ziehen“, kopiere die Frage mit einem Klick und schicke sie direkt in den Gruppenchat oder an deinen Partner. Besonders die Gruppen „Alltag“, „Lustig“ und „Träume & Ideen“ sorgen sofort für Gesprächsstoff.",
+          "Ja. Tippe auf „Frage des Tages ziehen“, kopiere die Frage mit einem Klick und schicke sie direkt per WhatsApp an Freunde oder deinen Partner. Besonders „Alltag“, „Lustig“ und „Träume & Ideen“ liefern sofort Gesprächsstoff.",
       },
       {
-        question: "Wiederholen sich die 70 Fragen beim Ziehen?",
+        question: "Wiederholen sich die 70 Fragen und ist der Generator ohne Anmeldung kostenlos?",
         answer:
-          "Nein. Der Generator merkt sich während deiner Sitzung bereits gezogene Fragen und wiederholt keine Frage, bis alle 70 Fragen aus deiner gewählten Kategorie einmal dran waren.",
-      },
-      {
-        question: "Kostet das etwas?",
-        answer:
-          "Nein, die Seite ist kostenlos und braucht keine Anmeldung. Du kannst so oft ziehen, wie du magst.",
+          "Nein, bereits gezogene Fragen wiederholen sich in deiner Sitzung erst, wenn alle 70 Fragen deiner Auswahl einmal dran waren. Der gesamte Frage-des-Tages-Generator ist komplett gratis und funktioniert sofort ohne Anmeldung.",
       },
     ],
   },
