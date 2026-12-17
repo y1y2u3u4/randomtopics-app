@@ -8,9 +8,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/elf-name-generator";
-const TITLE = "Elf Name Generator: 328 Fantasy Elf Names & Houses (Free)";
-const DESCRIPTION =
-  "Generate 328 fantasy elf names and family houses—high elf, dark elf (drow), wood & sea elf—with meanings for D&D and writing. Free, no signup.";
+// Rollback 2026-12-18 (Item #1712 Wave-15):
+// old title (57): "Elf Name Generator: 328 Fantasy Elf Names & Houses (Free)"
+// old desc  (141): "Generate 328 fantasy elf names and family houses—high elf, dark elf (drow), wood & sea elf—with meanings for D&D and writing. Free, no signup."
+const TITLE = `Elf Name Generator: ${ELF_FIRST.length} High, Dark & Wood Elf (1-Click)`;
+const DESCRIPTION = `Free 1-click elf name generator: ${ELF_FIRST.length} fantasy elf names & ${ELF_HOUSES.length} houses (high, dark/drow, wood & sea elf) with meanings & instant copy. No login.`;
 
 const SOCIAL = generatorSocial({ card: "dnd-name-generator", title: TITLE, description: DESCRIPTION, alt: "Elf Name Generator — names for high, wood, dark and sea elves" });
 
@@ -61,6 +63,10 @@ const FAQ = [
     answer:
       "Yes. Set the name style to First name only to skip the house name. That is handy for NPCs and spirits, or settings where elves do not use family names.",
   },
+  {
+    question: "Can I copy elf names in 1 click without logging in (or get Christmas elf names)?",
+    answer: `Yes. Roll 1, 5, 10, or 20 of the ${ELF_FIRST.length} fantasy elf names and ${ELF_HOUSES.length} houses in one click, copy your shortlist instantly, or share a batch link with no login. Looking for funny holiday or Santa's elf names for Christmas gift tags? Try our Christmas Name Generator linked below.`,
+  },
 ];
 
 export default function ElfNameGeneratorPage() {
@@ -69,12 +75,21 @@ export default function ElfNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Elf Name Generator"
-      heading={["Elf Name", "Generator"]}
-      intro={`${ELF_FIRST.length} elf first names and ${ELF_HOUSES.length} house names with meanings — filter by elf type and gender.`}
+      heading={["Elf Name Generator:", `${ELF_FIRST.length} Fantasy Names & Houses`]}
+      intro={`Generate ${ELF_FIRST.length} fantasy elf names & ${ELF_HOUSES.length} family houses in 1 click — High, Wood, Dark (Drow) & Sea elves with meanings & instant copy. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-10-22"
+      updated="2026-12-18"
       faq={FAQ}
+      compactHeroOnMobile
+      inShort={
+        <>
+          This free 1-click elf name generator pairs {ELF_FIRST.length} original elf first names with {ELF_HOUSES.length} matching family house
+          names across 4 lineages (High, Wood, Dark/Drow, and Sea elves), complete with readable meanings, gender filters, and instant copy—no login required.
+        </>
+      }
       related={[
+        { href: "/christmas-name-generator", label: "Christmas name generator" },
+        { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/gnome-name-generator", label: "Gnome name generator" },

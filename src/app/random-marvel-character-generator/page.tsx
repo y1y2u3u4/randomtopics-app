@@ -10,8 +10,11 @@ const PATH = "/random-marvel-character-generator";
 const TOTAL = MARVEL_CHARACTERS.length;
 // Old title (rollback, 2026-12-13, 60 chars): "Random Marvel Character Generator — Heroes, Villains & Wheel"
 // Old desc (rollback, 2026-12-13, 219 chars): `Free random Marvel character generator: ${TOTAL} heroes, villains and anti-heroes with real names, debut year, powers and teams. Filter by team, era or power, spin the wheel, or guess the daily character. No signup.`
-const TITLE = `Random Marvel Character Generator: Free ${TOTAL} Heroes & Wheel`;
-const DESCRIPTION = `Free instant random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, teams, wheel spinner & daily guess. No signup.`;
+// Rollback 2026-12-18 (Item #1712 Wave-15):
+// old title (58): `Random Marvel Character Generator: Free ${TOTAL} Heroes & Wheel`
+// old desc  (148): `Free instant random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, teams, wheel spinner & daily guess. No signup.`
+const TITLE = `Random Marvel Character Generator: ${TOTAL} Heroes (1-Click)`;
+const DESCRIPTION = `1-click random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, wheel spinner, daily guess & instant copy. No login.`;
 
 const SOCIAL = generatorSocial({ card: "random-marvel-character-generator", title: TITLE, description: DESCRIPTION, alt: "Random Marvel Character Generator — comic books, a prize wheel and dice" });
 
@@ -57,6 +60,10 @@ const FAQ = [
     question: "Is this an official Marvel site?",
     answer: "No. Random Topics is an unofficial fan tool and is not affiliated with, endorsed or sponsored by Marvel or Disney. Character names belong to their owners; descriptions are written by us, and no official artwork or logos are used.",
   },
+  {
+    question: "Can I copy random Marvel characters in 1 click with no login?",
+    answer: `Yes. Draw 1, 3, 5, or 10 of the ${TOTAL} Marvel characters in one click, copy any card or hit Copy all characters, or copy a share link for your team or wheel — completely free with no login or signup.`,
+  },
 ];
 
 export default function RandomMarvelCharacterGeneratorPage() {
@@ -65,19 +72,20 @@ export default function RandomMarvelCharacterGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Marvel Character Generator"
-      heading={["Random Marvel", "Character Generator"]}
-      intro={`Draw random Marvel heroes, villains and anti-heroes from ${TOTAL} characters — or spin the wheel, or guess today's character.`}
+      heading={["Random Marvel Character Generator:", `${TOTAL} Heroes & Wheel`]}
+      intro={`Roll ${TOTAL} Marvel heroes, villains & anti-heroes in 1 click — filter by team or era, spin the wheel, guess the daily character & instant copy. Free, no login.`}
       description={DESCRIPTION}
       hero={{ src: "/generators/hero/marvel.webp", alt: "Comic books, a small prize wheel, dice and an original caped toy hero" }}
       heroHideOnShort
-      updated="2026-12-13"
+      compactHeroOnMobile
+      updated="2026-12-18"
       faq={FAQ}
       inShort={
-        <p>
-          <strong>In short:</strong> a free, no-signup random Marvel character generator with {TOTAL} characters ({HEROES} heroes, {VILLAINS} villains,{" "}
-          {ANTI} anti-heroes) from {OLDEST.debut} to today. Every result shows the real name, debut year, powers and teams. Filter by team, era, power
-          or on-screen appearances, spin a Marvel wheel, or play the daily guess. Unofficial fan tool, not affiliated with Marvel.
-        </p>
+        <>
+          A free, 1-click random Marvel character generator with {TOTAL} characters ({HEROES} heroes, {VILLAINS} villains,{" "}
+          {ANTI} anti-heroes) from {OLDEST.debut} to today. Every card shows the real name, debut year, powers and teams—filter by team, era, power
+          or on-screen appearances, spin a Marvel wheel, play the daily guess, and copy results instantly with no login. Unofficial fan tool, not affiliated with Marvel.
+        </>
       }
       related={[
         { href: "/superhero-name-generator", label: "Superhero name generator" },

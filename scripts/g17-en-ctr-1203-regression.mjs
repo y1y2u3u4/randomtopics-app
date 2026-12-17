@@ -35,10 +35,17 @@ const ethicsBlock = seoContentSrc.slice(
 const ethicsTitle = ethicsBlock.match(/metaTitle:\s*"([^"]+)"/)?.[1];
 const ethicsDesc = ethicsBlock.match(/metaDescription:\s*\n?\s*"([^"]+)"/)?.[1];
 
+const elfData = load("src/lib/generators/elf.ts");
+const elfFirstCount = elfData.ELF_FIRST.length;
+const elfHouseCount = elfData.ELF_HOUSES.length;
 const elfSrc = read("src/app/elf-name-generator/page.tsx");
 assert.match(elfSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/elf-name-generator: must use title.absolute");
-const elfTitle = elfSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1];
-const elfDesc = elfSrc.match(/const DESCRIPTION =\s*\n?\s*"([^"]+)";/)?.[1];
+const elfTitle = (elfSrc.match(/const TITLE =\s*["`]([^"`]+)["`];/)?.[1] ?? "")
+  .replaceAll("${ELF_FIRST.length}", String(elfFirstCount))
+  .replaceAll("${ELF_HOUSES.length}", String(elfHouseCount));
+const elfDesc = (elfSrc.match(/const DESCRIPTION =\s*\n?\s*["`]([^"`]+)["`];/)?.[1] ?? "")
+  .replaceAll("${ELF_FIRST.length}", String(elfFirstCount))
+  .replaceAll("${ELF_HOUSES.length}", String(elfHouseCount));
 
 const creepyPageSrc = read("src/app/creepy-text-generator/page.tsx");
 assert.match(creepyPageSrc, /title:\s*\{\s*absolute:\s*P\.title\s*\}/, "/creepy-text-generator: must use title.absolute");
@@ -72,9 +79,8 @@ const pages = [
     path: "/elf-name-generator",
     title: elfTitle,
     description: elfDesc,
-    expectedTitle: "Elf Name Generator: 328 Fantasy Elf Names & Houses (Free)",
-    expectedDesc:
-      "Generate 328 fantasy elf names and family houses—high elf, dark elf (drow), wood & sea elf—with meanings for D&D and writing. Free, no signup.",
+    expectedTitle: `Elf Name Generator: ${elfFirstCount} High, Dark & Wood Elf (1-Click)`,
+    expectedDesc: `Free 1-click elf name generator: ${elfFirstCount} fantasy elf names & ${elfHouseCount} houses (high, dark/drow, wood & sea elf) with meanings & instant copy. No login.`,
     sitemapToken: "elf-name-generator",
   },
   {
