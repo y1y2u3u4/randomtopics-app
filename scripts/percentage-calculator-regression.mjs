@@ -291,9 +291,9 @@ assert.ok(
 );
 assert.ok(
   read("src/app/random-number-generator/page.tsx").includes(
-    'const TITLE = "Random Number Generator 1-100 — Free, Instant, No Repeats";',
+    'const TITLE = "Random Number Generator 1-100: Custom Range, No Repeats";',
   ),
-  "Existing /random-number-generator title must not be modified",
+  "Existing /random-number-generator title must match Item #1702 Wave-14 CTR-optimized title",
 );
 
 // Zero popunder / adsterra / window.open guard

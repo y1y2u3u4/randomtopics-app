@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -138,8 +139,9 @@ export default function AdoptMeFontGeneratorPage() {
           <p>
             Short names look best in bubble letters. Try a pet&apos;s rarity plus a vibe — <em>Mega Neon Mochi</em>, <em>Frost Fury</em>,
             <em> Shadow Bean</em>, <em>Lil Bat</em>, <em>Queen Owl</em> — then add a frame like ʚ ɞ for a preppy pet tag. Need more ideas?
-            Try the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> or pick a
-            creature with the <Link prefetch={false} href="/random-animal-generator" className={linkClass}>random animal generator</Link>.
+            Try the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link>, pick a
+            creature with the <Link prefetch={false} href="/random-animal-generator" className={linkClass}>random animal generator</Link>, or check
+            working Roblox rewards on our <a href="/roll-a-username-codes" className={linkClass}>Roll a Username codes</a> page.
           </p>
 
           <p className="text-xs text-[var(--text-muted)]">

@@ -9,15 +9,28 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 import { foodGenerator } from "@/lib/generators/foods";
 
 const PATH = "/random-food-generator";
-const TITLE = `Random Food Generator: ${FOODS.length}+ Dishes to Eat (Free)`;
-const DESCRIPTION = `Can't decide what to eat? Pick from ${FOODS.length}+ dishes across ${Object.keys(CUISINES).length} cuisines. Filter by meal, cuisine & vegetarian, vegan or gluten-free. Free, no signup.`;
+// Old title (rollback, 2026-12-03 G-20, 48 chars): `Random Food Generator: ${FOODS.length}+ Dishes to Eat (Free)`
+// Old desc  (rollback, 2026-12-03 G-20, 150 chars): `Can't decide what to eat? Pick from ${FOODS.length}+ dishes across ${Object.keys(CUISINES).length} cuisines. Filter by meal, cuisine & vegetarian, vegan or gluten-free. Free, no signup.`
+const TITLE = "What Should I Eat? Random Food Generator (Dinner & Lunch)";
+const DESCRIPTION = `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${FOODS.length}+ dishes (${Object.keys(CUISINES).length} cuisines) & diet filters. Free, no signup.`;
 
-const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "Random Food Generator — a spread of dishes from around the world" });
+const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "What Should I Eat? Random Food Generator — dinner and lunch dishes from around the world" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["random food generator", "what should i eat", "what to eat today", "random meal generator", "random dinner generator", "food picker", "random dish generator"],
+  keywords: [
+    "what should i eat",
+    "random food generator",
+    "what should i eat for dinner",
+    "what should i eat for lunch",
+    "what to eat today",
+    "random meal generator",
+    "random dinner generator",
+    "random lunch generator",
+    "food picker",
+    "random dish generator",
+  ],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -31,6 +44,10 @@ const EXAMPLES = [
 ];
 
 const FAQ = [
+  {
+    question: "What should I eat for dinner or lunch tonight?",
+    answer: `Press Generate above to decide dinner or lunch in 1 click from ${FOODS.length}+ real dishes across ${Object.keys(CUISINES).length} world cuisines. Filter by Dinner, Lunch, Breakfast, Snack, or Dessert, pick cuisines you are craving, and reroll without repeats until something clicks.`,
+  },
   {
     question: "How does the random food generator decide what I should eat?",
     answer: `It picks at random from ${FOODS.length}+ well-known dishes that match your filters — meal, cuisine and diet. Each result has a one-line description so you know what you're getting. Dishes don't repeat until you've seen everything that matches.`,
@@ -50,6 +67,11 @@ const FAQ = [
     answer:
       "To end the 'I don't know, what do you want?' loop, to plan meals for the week, to choose a dish to learn to cook, for food-themed party games, or for a cuisine-of-the-week challenge.",
   },
+  {
+    question: "Can I use this random food generator in 1 click with no signup?",
+    answer:
+      "Yes. It runs free in your browser on mobile and desktop with no login or account required—tap once for an instant meal idea, lock filters for dinner or lunch, or switch to our Food Wheel to spin your own restaurant shortlist.",
+  },
 ];
 
 export default function RandomFoodGeneratorPage() {
@@ -58,12 +80,23 @@ export default function RandomFoodGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Food Generator"
-      heading={["Random Food", "Generator"]}
-      intro={`What should you eat today? Let chance decide — ${FOODS.length}+ real dishes from ${Object.keys(CUISINES).length} cuisines, filtered by meal and diet.`}
+      heading={["What Should I Eat?", "1-Click Random Food Generator"]}
+      intro={`Decide dinner, lunch, or takeout in 1 click—pick from ${FOODS.length}+ real dishes across ${Object.keys(CUISINES).length} cuisines with vegetarian, vegan & gluten-free filters. Free, no signup.`}
       description={DESCRIPTION}
-      updated="2026-10-10"
+      updated="2026-12-17"
       faq={FAQ}
+      compactHeroOnMobile
+      inShort={
+        <>
+          Wondering <strong>what should I eat</strong> for dinner or lunch? This 1-click{" "}
+          <strong>random food generator</strong> chooses from {FOODS.length}+ real dishes across{" "}
+          {Object.keys(CUISINES).length} cuisines with instant meal (Breakfast, Lunch, Dinner, Snack, Dessert) and diet
+          (Vegetarian, Vegan, Gluten-free) filters—no repeats until you cycle through your matches, free with no signup.
+        </>
+      }
       related={[
+        { href: "/food-wheel", label: "Food wheel spinner" },
+        { href: "/decision-maker", label: "Decision maker" },
         { href: "/this-or-that", label: "This or that questions" },
         { href: "/would-you-rather", label: "Would you rather" },
         { href: "/categories/food-travel", label: "Food & travel topics" },

@@ -6,14 +6,27 @@ import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/random-date-generator";
-const TITLE = "Random Date Generator: Free Instant Picker (1–100 Dates)";
+// Old title (rollback, 2026-12-13 Wave-11, 56 chars): "Random Date Generator: Free Instant Picker (1–100 Dates)"
+// Old desc  (rollback, 2026-12-13 Wave-11, 142 chars): "Free instant random date generator: pick 1–100 dates in any range, exclude weekends, choose ISO/US/EU format & export CSV. No signup required."
+const TITLE = "Random Date Generator: Any Range, History & Writing (Free)";
 const DESCRIPTION =
-  "Free instant random date generator: pick 1–100 dates in any range, exclude weekends, choose ISO/US/EU format & export CSV. No signup required.";
+  "Free instant random date generator: pick 1–100 dates in any custom range for writing, history, or QA. Skip weekends, ISO/US/EU & CSV. No signup.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["random date generator", "random date picker", "generate random dates", "random date between two dates", "random weekday generator", "random date in range", "random dates csv"],
+  keywords: [
+    "random date generator",
+    "random date picker",
+    "generate random dates",
+    "random date between two dates",
+    "random historical date generator",
+    "random date generator for writing",
+    "random birthday generator",
+    "random weekday generator",
+    "random date in range",
+    "random dates csv",
+  ],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
 });
 
@@ -42,6 +55,14 @@ const FAQ = [
     question: "What can I use random dates for?",
     answer: "Test data, sampling days for an audit or survey, picking a surprise date night, scheduling a random spot check, choosing a historical date for a quiz, or seeding a spreadsheet.",
   },
+  {
+    question: "Can I generate random historical dates for trivia, classrooms, or fiction writing?",
+    answer: "Yes. Set From and To to any past century or era (such as 1800–1999 or 1940–2005) and choose Long format to get full weekdays for history quizzes, timeline prompts, worldbuilding, or fictional character birthdays—up to 100 unique dates in one click with no signup.",
+  },
+  {
+    question: "How do I pick a random date in a custom year range without repeating days?",
+    answer: "Enter your custom start and end dates, choose how many dates you need (1–100), keep No repeats checked, and click Generate. You can optionally exclude weekends, sort results chronologically, copy the list, or export a CSV in ISO, US, and EU formats.",
+  },
 ];
 
 const COMPARE = [
@@ -59,15 +80,17 @@ export default function RandomDateGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Date Generator"
-      heading={["Random Date", "Generator"]}
-      intro="Pick random dates between any two days. Exclude weekends, choose ISO, US or EU format, and copy or download up to 100 dates at once."
+      heading={["Random Date Generator:", "Any Range, History & Writing"]}
+      intro="Pick 1–100 random dates between any two days for stories, historical prompts, or QA testing—skip weekends, choose ISO/US/EU format & export CSV free with no signup."
       description={DESCRIPTION}
-      updated="2026-12-13"
+      updated="2026-12-17"
       faq={FAQ}
+      compactHeroOnMobile
       inShort={
         <>
-          A random date generator picks days at random from a range you set. This one includes both end dates, can skip weekends, returns
-          up to 100 unique dates in ISO, US or EU format, and exports a CSV with the weekday for each date.
+          This free <strong>random date generator</strong> picks 1–100 random days inside any custom date range—from modern QA test windows to
+          historical eras (1700–1999) and fiction character birthdays. Both start and end dates are included, you can skip weekends or prevent repeats,
+          format results in ISO, US, EU, or long weekday form, and export a CSV with no signup.
         </>
       }
       related={[
@@ -102,6 +125,7 @@ export default function RandomDateGeneratorPage() {
                 <tr className="border-b border-white/10 align-top"><td className="py-2 pr-3">Surprise date night</td><td className="py-2 pr-3">Next 30 days, 1 date</td><td className="py-2">Saturday, November 7, 2026</td></tr>
                 <tr className="border-b border-white/10 align-top"><td className="py-2 pr-3">Test data for a form</td><td className="py-2 pr-3">1990 – 2005, 100 dates, US format, CSV</td><td className="py-2">04/18/1997, 11/02/2001, …</td></tr>
                 <tr className="border-b border-white/10 align-top"><td className="py-2 pr-3">History quiz</td><td className="py-2 pr-3">1900 – 1999, 10 dates, long format</td><td className="py-2">Tuesday, July 20, 1954, …</td></tr>
+                <tr className="border-b border-white/10 align-top"><td className="py-2 pr-3">Fiction / character birthday</td><td className="py-2 pr-3">1985 – 2005, 5 dates, no repeats, long format</td><td className="py-2">Thursday, March 14, 1996, …</td></tr>
               </tbody>
             </table>
           </div>
