@@ -66,6 +66,7 @@ const TRY_NEXT_CORE: Record<PageLocale, { href: string; label: string; emoji: st
     { href: "/fr/sujets-de-discussion", label: "Sujets de discussion", emoji: "💬" },
   ],
   tr: [
+    { href: "/tr/bu-mu-su-mu", label: "O mu Bu mu?", emoji: "⚖️" },
     { href: "/tr/gunun-sorusu", label: "Günün Sorusu", emoji: "📅" },
     { href: "/tr/rastgele-konu-carki", label: "Rastgele Konu Çarkı", emoji: "🎡" },
     { href: "/tr/hangisini-tercih-edersin", label: "Hangisini Tercih Edersin?", emoji: "🤔" },

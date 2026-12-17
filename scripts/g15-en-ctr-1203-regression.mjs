@@ -72,9 +72,9 @@ const pages = [
     path: "/fantasy-name-generator",
     title: extractConst(fantasySrc, "TITLE"),
     description: extractConst(fantasySrc, "DESCRIPTION"),
-    expectedTitle: "Fantasy Name Generator: 1,000+ Elf, Dwarf & Orc Names",
+    expectedTitle: "Fantasy Name Generator: Elf, Dwarf, Orc & D&D RPG (Free)",
     expectedDesc:
-      "Generate 1,000+ fantasy names with surnames & meanings for elves, dwarves, orcs & more. Built for D&D characters and fantasy writing. Free, no signup.",
+      "Free fantasy name generator for D&D & RPG characters: 1,000+ Elf, Dwarf, Orc & 14-race names with surnames, meanings & 1-click copy. No login.",
     inSitemap: "fantasy-name-generator",
   },
 ];

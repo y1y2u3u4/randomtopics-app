@@ -312,14 +312,17 @@ export const TR_A: LocalePageConfig[] = [
     // Rollback 2026-12-16 (Item #1625 Wave-5):
     // old metaTitle (53): "Bu mu Şu mu? {n} Soru ile Eğlenceli Seçim Oyunu (2026)"
     // old description (158): "Bu mu şu mu soruları: yemek, günlük hayat, tatil, pop kültür ve komik kategorilerde {n} kısa seçim. Arkadaşlarınla oyna, rastgele soru çek, tamamen ücretsiz."
-    metaTitle: "O mu Bu mu / Bu mu Şu mu: {n} Eğlenceli Soru (Ücretsiz)",
+    // Rollback 2026-12-17 (Item #1678 Wave-11):
+    // old metaTitle (55): "O mu Bu mu / Bu mu Şu mu: {n} Eğlenceli Soru (Ücretsiz)"
+    // old description (151): "O mu bu mu ve bu mu şu mu oyunu için {n} eğlenceli soru! Yemek, tatil, pop kültür, günlük hayat ve komik seçenekleri tek tıkla rastgele çek. Ücretsiz."
+    metaTitle: "O mu Bu mu? (Bu mu Şu mu) {n} Soru — Ücretsiz Tek Tık Oyna",
     description:
-      "O mu bu mu ve bu mu şu mu oyunu için {n} eğlenceli soru! Yemek, tatil, pop kültür, günlük hayat ve komik seçenekleri tek tıkla rastgele çek. Ücretsiz.",
-    title: "O mu Bu mu? (Bu mu Şu mu) — 70 Eğlenceli Soru",
-    lead: "O mu bu mu (bu mu şu mu) oynarken tek tıkla rastgele soru çek! {n} eğlenceli iki seçenekli soru — yemek, günlük hayat, tatil, pop kültür ve komik; arkadaşlarla veya sınıfta ücretsiz oyna.",
+      "O mu bu mu ve bu mu şu mu oyunu: yemek, tatil, pop kültür, günlük hayat ve komik 5 kategoride {n} eğlenceli soru. Tek tıkla oyna — ücretsiz, kayıtsız.",
+    title: "O mu Bu mu? (Bu mu Şu mu) — 70 Soru & 5 Kategori",
+    lead: "O mu bu mu (bu mu şu mu) oyununu tek tıkla hemen oyna! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} eğlenceli iki seçenekli soru — tekrarsız, ücretsiz ve kayıt olmadan.",
     buttonLabel: "Soru getir",
     mode: "card",
-    sibling: { label: "Bu mu şu mu", detail: "Hızlı seçim oyunu", emoji: "⚖️" },
+    sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 eğlenceli seçim sorusu", emoji: "⚖️" },
     groups: [
       {
         id: "yemek",
@@ -458,6 +461,16 @@ export const TR_A: LocalePageConfig[] = [
         question: "Kendi sorularımı ekleyebilir miyim?",
         answer:
           "Sayfa rastgele soru seçtiği için kendi sorularını eklemek için not alıp bir listede tutabilirsin. Kendi grubuna özel seçenekler, örneğin bir diziden iki karakter ya da okuldaki iki sınıf, oyunu daha kişisel yapar.",
+      },
+      {
+        question: "O mu bu mu oyununda hangi kategoriler var?",
+        answer:
+          "O mu bu mu (bu mu şu mu) soru havuzunda Yemek, Günlük hayat, Tatil, Pop kültür ve Komik olmak üzere 5 farklı kategoride toplam 70 soru yer alır. Üstteki kategori çiplerinden tek tıkla filtreleyebilir veya Tümü seçeneğiyle karışık oynayabilirsin.",
+      },
+      {
+        question: "O mu bu mu oyunu ücretsiz mi, kayıt veya uygulama gerekir mi?",
+        answer:
+          "Tamamen ücretsizdir; kayıt, giriş veya uygulama indirme gerektirmez. Telefon ve bilgisayarda doğrudan tarayıcıdan açıp tek tıkla rastgele soru çekebilirsin, deste bitene kadar aynı soru tekrar çıkmaz.",
       },
     ],
   },
