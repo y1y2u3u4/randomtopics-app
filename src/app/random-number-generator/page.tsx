@@ -9,16 +9,32 @@ import { generatorSocial } from "@/lib/generatorSocial";
 const PATH = "/random-number-generator";
 // Old title (rollback, 2026-12-05, 52 chars): "Random Number Generator 1-100: Any Range, No Repeats"
 // Old desc  (rollback, 2026-12-05, 145 chars): "Generate random numbers 1-100 or any custom range instantly. Pick up to 1,000 numbers with no repeats, sort & copy in one click. Free, no signup."
-const TITLE = "Random Number Generator 1-100 — Free, Instant, No Repeats";
+// Old title (rollback, 2026-12-03 G-14, 57 chars): "Random Number Generator 1-100 — Free, Instant, No Repeats"
+// Old desc  (rollback, 2026-12-03 G-14, 142 chars): "Free online number generator: instant 1–100 & custom range random numbers with no repeats. Pick up to 1,000, sort & copy in 1 click. No signup."
+const TITLE = "Random Number Generator 1-100: Custom Range, No Repeats";
 const DESCRIPTION =
-  "Free online number generator: instant 1–100 & custom range random numbers with no repeats. Pick up to 1,000, sort & copy in 1 click. No signup.";
+  "Free 1-click number generator 1-100 & custom range with no repeats. Pick 1–1,000 unique numbers for raffles, games or class, sort & copy. No signup.";
 
-const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator — numbered tiles" });
+const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator 1-100: Custom Range, No Repeats — numbered tiles" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["random number generator", "random number", "number generator", "random number between", "random number 1-100", "random number 0 to 1000", "random number between 0 and 1000", "random number 1-1000", "random number picker", "rng"],
+  keywords: [
+    "random number generator",
+    "number generator 1-100",
+    "random number 1-100",
+    "random number generator no repeats",
+    "custom range random number generator",
+    "random number",
+    "number generator",
+    "random number between",
+    "random number 0 to 1000",
+    "random number between 0 and 1000",
+    "random number 1-1000",
+    "random number picker",
+    "rng",
+  ],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -76,6 +92,10 @@ const FAQ = [
     question: "What is the difference between this and the number randomizer?",
     answer: "They share the same fair engine. This page has presets for programmers, gamers and big ranges (0–9, d20, 1–1,000,000); the number randomizer page has presets for quick picks such as 1 or 2 and lottery numbers.",
   },
+  {
+    question: "Can I pick custom-range numbers 1–100 with no repeats for a raffle or giveaway?",
+    answer: "Yes. Set From and To to 1–100 or any custom range (up to ±1,000,000,000), choose how many winners to draw (up to 1,000), keep No repeats switched on, and click Generate. You can sort the list, copy results in 1 click, or share a link to the exact setup with no signup.",
+  },
 ];
 
 export default function RandomNumberGeneratorPage() {
@@ -84,12 +104,13 @@ export default function RandomNumberGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Number Generator"
-      heading={["Random Number", "Generator"]}
-      intro="Choose a range, say how many numbers you need and press Generate. Allow repeats or draw each number only once."
+      heading={["Random Number Generator:", "1–100 & Custom Range, No Repeats"]}
+      intro="Generate instant random numbers from 1–100 or any custom range in 1 click—draw up to 1,000 unique numbers with No Repeats, sort, copy, or share free with no signup."
       description={DESCRIPTION}
-      updated="2026-11-23"
+      updated="2026-12-17"
       faq={FAQ}
-      inShort="Enter a minimum and maximum, choose how many numbers you want and press Generate. With No repeats on, each number appears once; turn it off for dice-style rolls. Presets cover 1–10, 1–100, 0–9, a coin flip and a million-number range, and results can be sorted, copied and shared as a link."
+      compactHeroOnMobile
+      inShort="Use this free 1-click number generator 1–100 or set any custom minimum and maximum to draw up to 1,000 random whole numbers. With No repeats enabled by default, every number appears once for fair raffles, classroom picks, and games; turn it off for dice-style independent rolls, then sort, copy, or share your setup with no signup."
       related={[
         { href: "/number-randomizer", label: "Number randomizer" },
         { href: "/percentage-calculator", label: "Percentage calculator" },

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -133,7 +134,9 @@ export default function RobloxFontGeneratorPage() {
             <Link prefetch={false} href="/adopt-me-font-generator" className={linkClass}>Adopt Me font generator</Link>. Building a full profile
             description? Use the{" "}
             <Link prefetch={false} href="/aesthetic-bio-maker" className={linkClass}>aesthetic bio maker</Link> or find a matching handle with the{" "}
-            <Link prefetch={false} href="/aesthetic-username-generator" className={linkClass}>aesthetic username generator</Link>.
+            <Link prefetch={false} href="/aesthetic-username-generator" className={linkClass}>aesthetic username generator</Link>. Playing Roblox
+            name-rolling games? Grab active Luck Tickets and Daily Spins on our{" "}
+            <a href="/roll-a-username-codes" className={linkClass}>Roll a Username codes</a> page.
           </p>
         </>
       }

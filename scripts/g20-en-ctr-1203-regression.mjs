@@ -30,7 +30,7 @@ const iqDesc = iqSrc.match(/const DESCRIPTION =\s*`([^`]+)`;/)?.[1]?.replace("${
 
 const foodSrc = read("src/app/random-food-generator/page.tsx");
 assert.match(foodSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-food-generator: must use title.absolute");
-const foodTitle = foodSrc.match(/const TITLE =\s*`([^`]+)`;/)?.[1]?.replace("${FOODS.length}", foodsCount);
+const foodTitle = (foodSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1] ?? foodSrc.match(/const TITLE =\s*`([^`]+)`;/)?.[1])?.replace("${FOODS.length}", foodsCount);
 const foodDesc = foodSrc
   .match(/const DESCRIPTION =\s*`([^`]+)`;/)?.[1]
   ?.replace("${FOODS.length}", foodsCount)
@@ -63,8 +63,8 @@ const pages = [
     path: "/random-food-generator",
     title: foodTitle,
     description: foodDesc,
-    expectedTitle: `Random Food Generator: ${foodsCount}+ Dishes to Eat (Free)`,
-    expectedDesc: `Can't decide what to eat? Pick from ${foodsCount}+ dishes across ${cuisinesCount} cuisines. Filter by meal, cuisine & vegetarian, vegan or gluten-free. Free, no signup.`,
+    expectedTitle: "What Should I Eat? Random Food Generator (Dinner & Lunch)",
+    expectedDesc: `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${foodsCount}+ dishes (${cuisinesCount} cuisines) & diet filters. Free, no signup.`,
     sitemapToken: "random-food-generator",
   },
   {

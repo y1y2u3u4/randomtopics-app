@@ -153,6 +153,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/fantasy-world-generator", label: "Fantasy World Generator", emoji: "🌍", blurb: "Magic, factions & story hooks", groups: ["creative", "names"] },
   { href: "/random-place-generator", label: "Random Place Generator", emoji: "📍", blurb: "Everyday, landmark & fantasy places", groups: ["creative"] },
   { href: "/username-generator", label: "Username Generator", emoji: "🎮", blurb: "Gaming, cute & Instagram handles", groups: ["names"] },
+  { href: "/roll-a-username-codes", label: "Roll a Username Codes", emoji: "🎟️", blurb: "Working Roblox codes, Luck Tickets & Daily Spins", groups: ["names"] },
   { href: "/city-name-generator", label: "City Name Generator", emoji: "🏰", blurb: "Fantasy, sci-fi & real-style towns", groups: ["names"] },
   { href: "/fancy-text-generator", label: "Fancy Text Generator", emoji: "✨", blurb: "30+ copy-paste font styles", groups: ["text"] },
   { href: "/cursed-text-generator", label: "Cursed Text Generator", emoji: "👁️", blurb: "Zalgo text with a strength slider", groups: ["text"] },
