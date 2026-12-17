@@ -8,11 +8,14 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/christmas-name-generator";
+const COMBOS = XMAS_STYLES.reduce((n, s) => n + XMAS_FIRST.filter((f) => f.style === s.id).length * XMAS_LAST.filter((l) => l.style === s.id).length, 0);
 // Old title (rollback, 2026-12-13, 62 chars): "Christmas Name Generator: Funny Names & Secret Santa Codenames"
 // Old desc (rollback, 2026-12-13, 171 chars): "Free Christmas name generator: funny and cute Christmas names, Secret Santa codenames for gift tags and reindeer names — plus a “your Christmas name” chart by birth month."
-const TITLE = "Christmas Name Generator: Free Funny & Secret Santa Names";
-const DESCRIPTION =
-  "Free instant Christmas name generator: funny, cute, reindeer & Secret Santa codenames plus a birth-month chart for party tags & chats. No signup.";
+// Rollback 2026-12-18 (Item #1712 Wave-15):
+// old title (57): "Christmas Name Generator: Free Funny & Secret Santa Names"
+// old desc  (144): "Free instant Christmas name generator: funny, cute, reindeer & Secret Santa codenames plus a birth-month chart for party tags & chats. No signup."
+const TITLE = `Christmas Name Generator: ${COMBOS.toLocaleString("en-US")} Funny & Santa (1-Click)`;
+const DESCRIPTION = `Free 1-click Christmas name generator: ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa codenames + birth-month chart. Instant copy for tags. No login.`;
 const SOCIAL = generatorSocial({ card: "christmas-name-generator", title: TITLE, description: DESCRIPTION, alt: "Christmas Name Generator — funny names, Secret Santa codenames and reindeer names" });
 
 export const metadata: Metadata = {
@@ -23,8 +26,6 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
 };
-
-const COMBOS = XMAS_STYLES.reduce((n, s) => n + XMAS_FIRST.filter((f) => f.style === s.id).length * XMAS_LAST.filter((l) => l.style === s.id).length, 0);
 
 // Real output from the generator with fixed seeds.
 const EXAMPLES = [
@@ -54,6 +55,10 @@ const FAQ = [
     question: "Can I spin a wheel instead?",
     answer: "Generate 10 or 20 names, copy them and paste them into the wheel of names to spin for them at a party. To draw names for gift giving, use the Secret Santa generator instead.",
   },
+  {
+    question: "Can I copy Christmas & Secret Santa names in 1 click without logging in?",
+    answer: `Yes. Roll 1, 5, 10, or 20 of the ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer, and Secret Santa codenames in one click, then hit Copy results for gift tags and party chats or Copy share link to send your batch — 100% free with no login.`,
+  },
 ];
 
 export default function ChristmasNameGeneratorPage() {
@@ -62,10 +67,10 @@ export default function ChristmasNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Christmas Name Generator"
-      heading={["Christmas Name", "Generator"]}
-      intro={`${COMBOS.toLocaleString("en-US")} funny, cute, Secret Santa and reindeer names — pick a style and generate.`}
+      heading={["Christmas Name Generator:", `${COMBOS.toLocaleString("en-US")} Funny & Secret Santa`]}
+      intro={`Roll ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa names in 1 click — plus a birth-month Christmas name chart & instant copy. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-13"
+      updated="2026-12-18"
       faq={FAQ}
       compactHeroOnMobile
       related={[
@@ -79,8 +84,9 @@ export default function ChristmasNameGeneratorPage() {
       ]}
       inShort={
         <>
-          A Christmas name is a festive nickname such as <strong>Figgy Snowpants</strong> or <strong>Agent Tinsel</strong>. Use the generator above for
-          funny, cute, Secret Santa codename or reindeer names, or find your name in the chart below using the first letter of your name and your birth month.
+          This free 1-click Christmas name generator creates {COMBOS.toLocaleString("en-US")} festive nicknames like{" "}
+          <strong>Figgy Snowpants</strong> and <strong>Agent Tinsel</strong> across 4 styles (funny, cute, Secret Santa codename, and reindeer/pet),
+          plus a first-letter + birth-month chart—all with instant copy and no login required.
         </>
       }
       content={

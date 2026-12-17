@@ -11,8 +11,11 @@ const PATH = "/random-word-generator";
 // Old title (rollback, 2026-11-30, 71 chars): `Random Word Generator: Words at Random, ${WORDS.en.length}+ Nouns, Verbs & Adjectives`
 // Old title (rollback, 2026-12-05, 54 chars): `Random Word Generator: ${WORDS.en.length}+ Free Words (Nouns, Verbs)`
 // Old desc  (rollback, 2026-12-05, 153 chars): `Generate 1–50 random words instantly from ${WORDS.en.length}+ English words. Filter by noun, verb, adjective, letter, length or drawable words. Free, no signup.`
-const TITLE = `Random Word Generator — Free 1–50 Words (${WORDS.en.length}+ & Filters)`;
-const DESCRIPTION = `Get 1–50 random words in 1 click from ${WORDS.en.length}+ real words. Filter by noun, verb, adjective, letter or Pictionary—no repeats, 1-tap copy, free & no signup.`;
+// Rollback 2026-12-18 (Item #1712 Wave-15):
+// old title (57): `Random Word Generator — Free 1–50 Words (${WORDS.en.length}+ & Filters)`
+// old desc  (151): `Get 1–50 random words in 1 click from ${WORDS.en.length}+ real words. Filter by noun, verb, adjective, letter or Pictionary—no repeats, 1-tap copy, free & no signup.`
+const TITLE = `Random Word Generator: 1–50 Free Words (${WORDS.en.length}, No Login)`;
+const DESCRIPTION = `Free 1-click random word generator: draw 1–50 words from ${WORDS.en.length} nouns, verbs, adjectives & Pictionary picks. No repeats, instant copy, no login.`;
 
 const SOCIAL = generatorSocial({ card: "random-word-generator", title: TITLE, description: DESCRIPTION, alt: "Random Word Generator — dictionary with word cards" });
 
@@ -59,6 +62,10 @@ const FAQ = [
     answer:
       "Generate three random words and write a story, poem or paragraph that uses all three. Hard adjectives make great vocabulary warm-ups, and a random verb is a quick way to break writer's block.",
   },
+  {
+    question: "Is this random word generator free with instant copy and no login?",
+    answer: `Yes. Draw 1, 3, 5, 10, 20, or 50 non-repeating words from ${WORDS.en.length} real English words in one click, copy your entire list or share a link instantly, and use every filter for Pictionary, writing, or classrooms—100% free with no login.`,
+  },
 ];
 
 export default function RandomWordGeneratorPage() {
@@ -67,11 +74,18 @@ export default function RandomWordGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Word Generator"
-      heading={["Random Word", "Generator"]}
-      intro={`Generate 1 to 50 random words in one click from ${WORDS.en.length}+ hand-picked English words. Filter by noun, verb, adjective, difficulty, length, first letter or drawable words — free, no sign-up.`}
+      heading={["Random Word Generator:", `1–50 of ${WORDS.en.length} Words (1-Click)`]}
+      intro={`Draw 1–50 random words in 1 click from ${WORDS.en.length} hand-checked English words — filter by noun, verb, adjective, letter or Pictionary with no repeats & instant copy. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-11-30"
+      updated="2026-12-18"
       faq={FAQ}
+      compactHeroOnMobile
+      inShort={
+        <>
+          This free 1-click random word generator draws 1–50 non-repeating words from {WORDS.en.length} hand-checked English words. Filter by
+          noun, verb, adjective, adverb, difficulty, word length, starting letter, or drawable Pictionary words, then copy or share your list instantly with no login.
+        </>
+      }
       related={[
         { href: "/random-adjective-generator", label: "Random adjective generator" },
         { href: "/random-drawing-generator", label: "Random drawing generator" },

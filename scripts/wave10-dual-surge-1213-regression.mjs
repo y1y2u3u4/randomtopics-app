@@ -13,10 +13,26 @@ import { load } from "./lib/load-typescript.mjs";
 const read = (p) => readFileSync(p, "utf8");
 
 // 1. /christmas-name-generator
+const xmasData = load("src/lib/generators/christmasNames.ts");
+const xmasCombos = xmasData.XMAS_STYLES.reduce(
+  (n, s) =>
+    n +
+    xmasData.XMAS_FIRST.filter((f) => f.style === s.id).length *
+      xmasData.XMAS_LAST.filter((l) => l.style === s.id).length,
+  0,
+);
 const xmasSrc = read("src/app/christmas-name-generator/page.tsx");
 assert.match(xmasSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/christmas-name-generator: must use title.absolute");
-const xmasTitle = xmasSrc.match(/const TITLE =\s*"([^"]+)";/)?.[1];
-const xmasDesc = xmasSrc.match(/const DESCRIPTION =\s*\n?\s*"([^"]+)";/)?.[1];
+const xmasTitleMatch = xmasSrc.match(/const TITLE =\s*(?:"([^"]+)"|`([^`]+)`);/);
+const xmasTitle = (xmasTitleMatch?.[1] ?? xmasTitleMatch?.[2] ?? "").replaceAll(
+  '${COMBOS.toLocaleString("en-US")}',
+  xmasCombos.toLocaleString("en-US"),
+);
+const xmasDescMatch = xmasSrc.match(/const DESCRIPTION =\s*\n?\s*(?:"([^"]+)"|`([^`]+)`);/);
+const xmasDesc = (xmasDescMatch?.[1] ?? xmasDescMatch?.[2] ?? "").replaceAll(
+  '${COMBOS.toLocaleString("en-US")}',
+  xmasCombos.toLocaleString("en-US"),
+);
 assert.ok(xmasTitle && xmasTitle.length <= 58, `/christmas-name-generator title ${xmasTitle?.length}/58: ${xmasTitle}`);
 assert.ok(xmasTitle.startsWith("Christmas Name Generator"), `/christmas-name-generator title prefix: ${xmasTitle}`);
 assert.ok(xmasDesc && xmasDesc.length >= 140 && xmasDesc.length <= 148, `/christmas-name-generator desc ${xmasDesc?.length}/140-148: ${xmasDesc}`);
