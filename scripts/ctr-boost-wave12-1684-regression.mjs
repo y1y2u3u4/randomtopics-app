@@ -135,18 +135,18 @@ assert.ok(xmasDesc.length >= 140 && xmasDesc.length <= 152, `/question-of-the-da
 assert.ok(xmasTitle.startsWith("Christmas Question of the Day:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
 assert.ok(!xmasTitle.includes("| RandomTopics"), "/question-of-the-day/christmas must not append brand suffix");
 assert.match(xmasPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/question-of-the-day/christmas must use title.absolute");
-for (const h of ["2026", "Countdown", "40 Free"]) {
+for (const h of ["2026", "Edition", "40 Free"]) {
   assert.ok(xmasTitle.includes(h), `/question-of-the-day/christmas title missing "${h}" -> ${xmasTitle}`);
 }
-for (const h of ["christmas question of the day", "christmas edition", "2026", "40 printable countdown prompts", "parties", "classroom", "office", "no login"]) {
+for (const h of ["question of the day: christmas edition", "2026", "40 free printable prompts", "classroom", "parties", "office", "no login"]) {
   assert.ok(xmasDesc.toLowerCase().includes(h), `/question-of-the-day/christmas desc missing "${h}" -> ${xmasDesc}`);
 }
 assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: 2026 Christmas Edition");
 assert.ok(CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Countdown"), "/question-of-the-day/christmas eyebrow must highlight Countdown");
-assert.ok(CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 && CHRISTMAS_QOTD_CONFIG.subtitle.toLowerCase().includes("countdown"), "/question-of-the-day/christmas subtitle mismatch");
-assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-17", "/question-of-the-day/christmas updated must be 2026-12-17");
+assert.ok(CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 && CHRISTMAS_QOTD_CONFIG.subtitle.toLowerCase().includes("christmas edition"), "/question-of-the-day/christmas subtitle mismatch");
+assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-18", "/question-of-the-day/christmas updated must be 2026-12-18");
 assert.equal(CHRISTMAS_QOTD_CONFIG.faqSchema, true, "/question-of-the-day/christmas faqSchema must be true");
-assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 10, `/question-of-the-day/christmas expected >=10 FAQs, got ${CHRISTMAS_QOTD_CONFIG.faq.length}`);
+assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 11, `/question-of-the-day/christmas expected >=11 FAQs, got ${CHRISTMAS_QOTD_CONFIG.faq.length}`);
 assert.ok(CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("last-week Christmas countdown")), "/question-of-the-day/christmas missing countdown FAQ");
 assert.equal((xmasPageSrc.match(/<FaqSchema\b/g) || []).length, 0, "/question-of-the-day/christmas must rely on PremiumCollectionPage FaqSchema (no duplicate)");
 assert.ok(xmasPageSrc.includes("alternates: { canonical: config.path }"), "/question-of-the-day/christmas canonical intact");

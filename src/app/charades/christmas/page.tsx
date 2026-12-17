@@ -64,6 +64,7 @@ export default function ChristmasCharadesPage() {
       faq={FAQ}
       related={[
         { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
+        { href: "/christmas-name-generator", label: "Christmas name generator" },
         { href: "/trivia-questions/christmas", label: "Christmas trivia" },
         { href: "/this-or-that/christmas", label: "Christmas this or that" },
         { href: "/would-you-rather/christmas", label: "Christmas would you rather" },
@@ -123,7 +124,8 @@ export default function ChristmasCharadesPage() {
             Between rounds, start the night with today&apos;s <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>,
             switch to <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> with the same teams,
             play rapid-fire <Link prefetch={false} href="/this-or-that/christmas" className={linkClass}>Christmas this or that</Link> or{" "}
-            <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link>, draw gift names with the{" "}
+            <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link>, pick festive party tags with our{" "}
+            <Link prefetch={false} href="/christmas-name-generator" className={linkClass}>Christmas name generator</Link>, draw gift names with the{" "}
             <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link>, or open the full year-round{" "}
             <Link prefetch={false} href="/charades" className={linkClass}>charades generator</Link> once the holiday deck is used up.
           </p>
