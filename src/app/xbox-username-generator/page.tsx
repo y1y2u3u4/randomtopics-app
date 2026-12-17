@@ -83,6 +83,7 @@ export default function XboxUsernameGeneratorPage() {
       }
       related={[
         { href: "/username-generator", label: "Username generator" },
+        { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/orc-name-generator", label: "Orc name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },

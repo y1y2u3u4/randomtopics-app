@@ -120,6 +120,7 @@ export default function NicknameGeneratorPage() {
       }
       related={[
         { href: "/username-generator", label: "Username generator" },
+        { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/free-fire-name-generator", label: "Free Fire name generator" },
         { href: "/aesthetic-username-generator", label: "Aesthetic username generator" },
         { href: "/random-name-generator", label: "Random name generator" },

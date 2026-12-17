@@ -77,10 +77,10 @@ const pages = [
     desc: extractConst(lnSrc, "DESCRIPTION"),
     maxDesc: 152,
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Free Surnames", "Filter & Copy"],
-    descHooks: ["Instant random last name generator", "filter 485+ real surnames", "22 origins", "1-click copy", "no sign-up"],
+    titleHooks: ["485+", "Real Surnames", "22 Origins, Free"],
+    descHooks: ["Free random last name generator", "485+", "22 origins", "Irish, Italian, Japanese", "no login"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames (22 Origins)"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-17"') &&
       lnSrc.includes("Can I filter random last names by origin and copy them without signing up?"),

@@ -66,9 +66,9 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator",
-    titleHooks: [`${lastNamesCount}+`, "Free", "Surnames", "Filter & Copy"],
-    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "no sign-up"],
-    h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin"]}'),
+    titleHooks: [`${lastNamesCount}+`, "Real", "Surnames", "22 Origins, Free"],
+    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "no login"],
+    h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames (22 Origins)"]}'),
   },
   {
     path: "/random-movie-generator",
@@ -82,10 +82,10 @@ const pages = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Question of the Day: Christmas Edition",
-    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "Printable"],
+    startsWith: "Christmas Question of the Day",
+    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "2026", "No Login"],
     h1Check: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day — Christmas Edition" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day — 2026 Christmas Edition" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,
   },
 ];

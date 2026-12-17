@@ -70,6 +70,7 @@ export default function RandomNameGeneratorPage() {
       related={[
         { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/otp-prompt-generator", label: "OTP prompt generator" },
+        { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/surname-generator", label: "Surname generator" },
         { href: "/french-name-generator", label: "French name generator" },
         { href: "/nickname-generator", label: "Nickname generator" },

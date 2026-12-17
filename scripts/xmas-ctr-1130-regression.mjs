@@ -47,7 +47,7 @@ const titleChecks = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     description: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Question of the Day: Christmas Edition",
+    startsWith: "Christmas Question of the Day",
   },
   {
     path: "/random-country-generator",

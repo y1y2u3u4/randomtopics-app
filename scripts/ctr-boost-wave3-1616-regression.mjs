@@ -70,10 +70,10 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Free Surnames", "Filter & Copy"],
-    descHooks: ["random last name generator", "485+ real surnames", "22 origins", "meanings", "no sign-up"],
+    titleHooks: ["485+", "Real Surnames", "22 Origins, Free"],
+    descHooks: ["random last name generator", "485+", "22 origins", "meanings", "no login"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames (22 Origins)"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-17"') &&
       lnSrc.includes("Can I generate a full first and last name together?"),
@@ -109,13 +109,13 @@ const pages = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Question of the Day: Christmas Edition",
-    titleHooks: ["40", "Free", "Printable"],
-    descHooks: ["Christmas question of the day", "Christmas edition", "40 printable 2026 prompts", "classroom", "no login"],
+    startsWith: "Christmas Question of the Day",
+    titleHooks: ["2026", "40", "Free", "No Login"],
+    descHooks: ["Christmas question of the day", "Christmas edition", "40 instant prompts", "classroom", "office", "no login"],
     extraCheck: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day — Christmas Edition" &&
-      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-16" &&
-      CHRISTMAS_QOTD_CONFIG.faq.length >= 8 &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day — 2026 Christmas Edition" &&
+      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-17" &&
+      CHRISTMAS_QOTD_CONFIG.faq.length >= 9 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Christmas Edition")) &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.toLowerCase().includes("printable")) &&
       xmasPageSrc.includes('"question of the day christmas edition"'),
