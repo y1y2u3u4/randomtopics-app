@@ -256,6 +256,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/random-celebrity-generator",
   "/star-wars-name-generator",
   "/roman-name-generator",
+  "/fantasy-city-name-generator",
+  "/otp-prompt-generator",
   "/town-name-generator",
   "/village-name-generator",
   "/witch-name-generator",

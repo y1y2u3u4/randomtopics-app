@@ -111,6 +111,8 @@ const GERMAN_NAME = card("/german-name-generator", "German Name Generator", "�
 const VIKING_NAME = card("/viking-name-generator", "Viking Name Generator", "🛡️");
 const CYBERPUNK_NAME = card("/cyberpunk-name-generator", "Cyberpunk Name Generator", "⚡");
 const PLANET_NAME = card("/planet-name-generator", "Planet Name Generator", "🪐");
+const STORY_PROMPT = card("/story-prompt-generator", "Story Prompt Generator", "📖");
+const SHIP_DYNAMIC = card("/ship-dynamic-template", "Ship Dynamic Template", "💘");
 const RANDOM_IDEA = card("/random-idea-generator", "Random Idea Generator", "💡");
 const RANDOM_LEARN = card("/random-learning-topic-generator", "Random Learning Topics", "🧠");
 const RANDOM_OBJECT = card("/random-object-generator", "Random Object Generator", "🎲");
@@ -210,5 +212,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-celebrity-generator": [CHARADES_GEN, PICTIONARY_WORD, MARVEL],
   "/star-wars-name-generator": [PLANET_NAME, CYBERPUNK_NAME, CHARACTER_NAME],
   "/roman-name-generator": [VIKING_NAME, SURNAME_GEN, CHARACTER_NAME],
+  "/fantasy-city-name-generator": [CITY_NAME, FANTASY_WORLD, TOWN_NAME],
+  "/otp-prompt-generator": [STORY_PROMPT, SHIP_DYNAMIC, CHARACTER],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };

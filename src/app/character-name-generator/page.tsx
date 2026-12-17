@@ -70,6 +70,8 @@ export default function CharacterNameGeneratorPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/otp-prompt-generator", label: "OTP prompt generator" },
+        { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/star-wars-name-generator", label: "Star Wars name generator" },
         { href: "/roman-name-generator", label: "Roman name generator" },

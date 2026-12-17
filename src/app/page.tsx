@@ -126,6 +126,7 @@ export default function Home() {
             {[
               { heading: "Writing & speaking", tools: [
                 { emoji: "✍️", label: "Writing Topic Generator", detail: "Essay, journal, fiction", href: "/writing-topic-generator" },
+                { emoji: "💘", label: "OTP Prompt Generator", detail: "216 Fluff, Angst, Enemies-to-Lovers & AU prompts", href: "/otp-prompt-generator" },
                 { emoji: "📄", label: "Random Paragraph Generator", detail: "210+ original paragraphs + HTML <p>", href: "/random-paragraph-generator" },
                 { emoji: "✨", label: "Random Adjective Generator", detail: "260 adjectives by mood, A–Z & syllables", href: "/random-adjective-generator" },
                 { emoji: "🎤", label: "Speech Practice", detail: "Topics + a practice timer", href: "/speech" },
@@ -151,6 +152,7 @@ export default function Home() {
                 { emoji: "🇫🇷", label: "French Name Generator", detail: "Male, female, unisex & noble names + pronunciation", href: "/french-name-generator" },
                 { emoji: "🌌", label: "Star Wars Name Generator", detail: "Unofficial original sci-fi Jedi-style, smuggler & droid names", href: "/star-wars-name-generator" },
                 { emoji: "🏛️", label: "Roman Name Generator", detail: "Authentic Latin Tria Nomina: Senator, Gladiator & Imperial", href: "/roman-name-generator" },
+                { emoji: "🏰", label: "Fantasy City Name Generator", detail: "6 kingdom styles & Village/City/Capital + lore hooks", href: "/fantasy-city-name-generator" },
               ] },
               { heading: "Party games", tools: [
                 { emoji: "🌟", label: "Random Celebrity Generator", detail: "160+ actors, musicians, athletes, icons & historical picks", href: "/random-celebrity-generator" },

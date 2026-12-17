@@ -280,6 +280,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-celebrity-generator", label: "Random Celebrity Generator", emoji: "🌟", blurb: "160+ curated actors, musicians, athletes, icons & historical figures with era, bio & Charades tips", groups: ["party", "creative", "names"] },
   { href: "/star-wars-name-generator", label: "Star Wars Name Generator", emoji: "🌌", blurb: "Unofficial fan-inspired original sci-fi syllable engine for Jedi-style, smuggler, droid, bounty hunter & alien names", groups: ["names", "creative"] },
   { href: "/roman-name-generator", label: "Roman Name Generator", emoji: "🏛️", blurb: "Historically researched Latin Tria Nomina (Praenomen, Nomen, Cognomen) for Male, Female, Senator, Gladiator & Imperial", groups: ["names", "creative"] },
+  { href: "/fantasy-city-name-generator", label: "Fantasy City Name Generator", emoji: "🏰", blurb: "6 kingdom styles & Village/City/Capital root engine with one-sentence lore hooks, landmarks & favorites", groups: ["names", "creative"] },
+  { href: "/otp-prompt-generator", label: "OTP Prompt Generator", emoji: "💘", blurb: "216 Fluff, Angst, Enemies-to-Lovers, AU, Humor & Slow Burn ship prompts with live Character A/B names", groups: ["creative", "names"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

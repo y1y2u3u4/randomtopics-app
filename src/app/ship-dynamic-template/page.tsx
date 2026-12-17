@@ -66,6 +66,7 @@ export default function ShipDynamicPage() {
       updated="2026-11-10"
       faq={FAQ}
       related={[
+        { href: "/otp-prompt-generator", label: "OTP Prompt Generator" },
         { href: "/ship-tier-list", label: "Ship Tier List Maker" },
         { href: "/4-characters-i-like", label: "4 Characters I Like" },
         { href: "/my-9-characters", label: "My 9 Characters" },
