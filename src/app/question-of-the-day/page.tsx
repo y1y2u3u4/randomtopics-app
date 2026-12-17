@@ -33,11 +33,13 @@ export const revalidate = 3600;
 // Old desc (rollback, 2026-12-08, 151 chars): `Get today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & group chats. Instant copy & daily archive. No signup.`
 // (2026-12-12, 57-58 chars): `Question of the Day (${day}): Daily Pick + 120 Ideas`
 // Old desc (rollback, 2026-12-12, 146 chars): `Copy today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & chats. Instant copy & daily archive. No signup.`
+// (2026-12-17 pre-holiday-countdown, 57 chars): `Question of the Day: Free QOTD + 120 Ideas (${day})`
+// Old desc (rollback, 2026-12-17 pre-holiday-countdown, 146 chars): `Get today's free Question of the Day (QOTD) in 1 click—or spin 120 curated ideas for class, work, kids & chats. Updated daily, free, no signup.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day: Free QOTD + 120 Ideas (${day})` },
-    description: `Get today's free Question of the Day (QOTD) in 1 click—or spin 120 curated ideas for class, work, kids & chats. Updated daily, free, no signup.`,
+    title: { absolute: `Question of the Day (${day}): 120 Free QOTD Ideas` },
+    description: `See today's free Question of the Day (QOTD) right now—or spin 120 instant ideas for classroom, work, kids & group chats. 1-click copy, no login.`,
     keywords: [
       "question of the day",
       "question of the day ideas",
@@ -77,6 +79,16 @@ const FAQ_ITEMS = [
     answer:
       "Yes — the featured question is chosen deterministically from the bank based on the date, so it's identical for the same daily category and local date, and switches at midnight in your local timezone. Your daily-category preference is stored only in this browser; if browser storage is blocked, it lasts for this open page. If today's doesn't fit your group, hit Random Question and filter by category; the generator never repeats a question until you've seen the whole set.",
   },
+  {
+    question: "Can I copy today's question of the day for class, Slack, or group chat with no login?",
+    answer:
+      "Yes. Today's free Question of the Day (QOTD) is ready at the top of the page with 1-click copy for classroom whiteboards, Slack, Microsoft Teams, Discord, or family group chats—plus 120 instant ideas across 5 categories with no login or sign-up.",
+  },
+  {
+    question: "Where can I find Christmas or seasonal question of the day ideas?",
+    answer:
+      "Use the December & Christmas QOTD card right below the generator to open our 40-prompt Christmas Question of the Day (2026 Christmas edition) for holiday parties, classrooms, and office teams, along with dedicated December, New Year, and January sets.",
+  },
 ];
 
 // The complete question bank is rendered below for reading and printing.
@@ -114,7 +126,7 @@ export default function QuestionOfTheDayPage() {
                 Question <span className="gradient-text">of the Day</span>
               </h1>
               <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-                Today’s free QOTD is ready below — copy it in one click for class, Slack, or group chat, or spin 120 curated question ideas with no signup.
+                Today’s free QOTD is ready below — copy in 1 click for classroom, Slack, kids, or group chat, or spin 120 instant ideas with no login.
               </p>
             </section>
 
@@ -235,7 +247,7 @@ export default function QuestionOfTheDayPage() {
 
         <FactSheet
           heading="Question of the Day at a glance"
-          updated="2026-12-12"
+          updated="2026-12-17"
           rows={[
             ["What it is", `A free daily question for classrooms, teams and families: ${QOTD_QUESTIONS.length} editor-written questions, one shown per day, plus a quick vote.`],
             ["Categories", QOTD_CATEGORIES.map((c) => `${c.label} (${QOTD_QUESTIONS.filter((q) => q.c === c.id).length})`).join(", ")],

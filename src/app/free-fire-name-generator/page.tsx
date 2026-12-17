@@ -47,6 +47,7 @@ export default function FreeFirePage() {
       inShort="Type any name or tap Random FF name to generate 24 stylish Free Fire nicknames with Unicode fonts and borders like ꧁༒...༒꧂, ★, ツ, and 么 across Pro, Clan, Girl, Boy, and Sweaty styles. Check the 12-character counter, pin favorites locally, and copy in one tap."
       related={[
         { href: "/roblox-font-generator", label: "Roblox font generator" },
+        { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },

@@ -153,6 +153,7 @@ export default function Home() {
                 { emoji: "🌌", label: "Star Wars Name Generator", detail: "Unofficial original sci-fi Jedi-style, smuggler & droid names", href: "/star-wars-name-generator" },
                 { emoji: "🏛️", label: "Roman Name Generator", detail: "Authentic Latin Tria Nomina: Senator, Gladiator & Imperial", href: "/roman-name-generator" },
                 { emoji: "🏰", label: "Fantasy City Name Generator", detail: "6 kingdom styles & Village/City/Capital + lore hooks", href: "/fantasy-city-name-generator" },
+                { emoji: "🎟️", label: "Roll a Username Codes", detail: "Working Roblox codes, Luck Tickets & Daily Spins", href: "/roll-a-username-codes", native: true },
               ] },
               { heading: "Party games", tools: [
                 { emoji: "🌟", label: "Random Celebrity Generator", detail: "160+ actors, musicians, athletes, icons & historical picks", href: "/random-celebrity-generator" },
@@ -217,13 +218,21 @@ export default function Home() {
               <div key={group.heading}>
                 <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-2">{group.heading}</h3>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  {group.tools.map((tool) => (
-                    <Link prefetch={false} key={tool.href} href={tool.href} className="glass-card p-4 hover:border-[var(--neon-pink)]/30 transition-all group">
-                      <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
-                      <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-pink)]">{tool.label}</p>
-                      <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
-                    </Link>
-                  ))}
+                  {group.tools.map((tool) =>
+                    "native" in tool && tool.native ? (
+                      <a key={tool.href} href={tool.href} className="glass-card p-4 hover:border-[var(--neon-pink)]/30 transition-all group">
+                        <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
+                        <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-pink)]">{tool.label}</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
+                      </a>
+                    ) : (
+                      <Link prefetch={false} key={tool.href} href={tool.href} className="glass-card p-4 hover:border-[var(--neon-pink)]/30 transition-all group">
+                        <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
+                        <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-pink)]">{tool.label}</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
+                      </Link>
+                    )
+                  )}
                 </div>
               </div>
             ))}

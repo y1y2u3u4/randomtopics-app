@@ -105,8 +105,8 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 12, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day",
-    titleHooks: ["Free", "QOTD", "120 Ideas"],
-    descHooks: ["QOTD", "1 click", "120 curated ideas", "Updated daily", "no signup"],
+    titleHooks: ["Free", "QOTD", "120"],
+    descHooks: ["QOTD", "1-click copy", "120 instant ideas", "no login"],
     h1Check: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
       qotdSrc.includes("Today’s free QOTD is ready below") &&

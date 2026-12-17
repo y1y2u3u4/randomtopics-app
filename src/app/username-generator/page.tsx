@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -92,6 +93,7 @@ export default function UsernameGeneratorPage() {
       hero={{ src: "/generators/hero/username-generator.webp", alt: "Gamer holding a phone covered in colorful avatar badges" }}
       inShort="Pick a style (gaming, cute, cool or Instagram), set the length, numbers and format, then tap Generate. Every username shows its length and which platforms' rules it fits, so you only try names that will be accepted."
       related={[
+        { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/adopt-me-font-generator", label: "Adopt Me font generator" },
@@ -152,7 +154,7 @@ export default function UsernameGeneratorPage() {
             <Link prefetch={false} href="/adopt-me-font-generator" className={linkClass}>Adopt Me font generator</Link> for preppy bubble text and cute frames, or the{" "}
             <Link prefetch={false} href="/glitch-text-generator" className={linkClass}>glitch text generator</Link> for a corrupted look. For characters in a
             story, the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> is a better fit. Playing Roll a Username on Roblox? See the current{" "}
-            <Link prefetch={false} href="/roll-a-username-codes" className={linkClass}>Roll a Username codes</Link>.
+            <a href="/roll-a-username-codes" className={linkClass}>Roll a Username codes</a>.
           </p>
           <SectionTitle>How this username generator compares</SectionTitle>
           <div className="overflow-x-auto">
