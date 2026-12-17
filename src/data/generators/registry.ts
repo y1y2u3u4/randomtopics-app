@@ -1330,6 +1330,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Roman Name Generator" },
     detail: { en: "Authentic Latin Tria Nomina for Male, Female, Senator, Gladiator & Imperial" },
   },
+  {
+    href: "/fantasy-city-name-generator",
+    emoji: "🏰",
+    label: { en: "Fantasy City Name Generator" },
+    detail: { en: "6 kingdom styles (High Fantasy, Dark, Elven, Dwarven, Coastal, Desert) + lore" },
+  },
+  {
+    href: "/otp-prompt-generator",
+    emoji: "💘",
+    label: { en: "OTP Prompt Generator" },
+    detail: { en: "216 Fluff, Angst, Enemies-to-Lovers, AU, Humor & Slow Burn ship prompts" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

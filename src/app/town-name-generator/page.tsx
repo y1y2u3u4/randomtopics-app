@@ -106,6 +106,7 @@ export default function TownNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/village-name-generator", label: "Village name generator" },
         { href: "/city-name-generator", label: "City name generator" },
         { href: "/witch-name-generator", label: "Witch name generator" },

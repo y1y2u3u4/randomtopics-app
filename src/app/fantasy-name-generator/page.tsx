@@ -63,6 +63,7 @@ export default function FantasyNameGeneratorPage() {
       faq={FAQ}
       inShort="Pick one or more races, choose a gender if you care, and press Generate. Every result pairs a first name with a surname or house from the same culture and explains what both parts suggest. The pool holds more than a thousand first names across 14 races and cultures, and results can be copied or shared by link."
       related={[
+        { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
