@@ -58,8 +58,8 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3", "HD PNG", "No Login"],
-    h1Check: () => my9Src.includes('heading={["My 9 Games Template:", "9 Games That Shaped Me"]}'),
+    titleHooks: ["1-Min", "3x3 Grid", "Free", "HD PNG", "No Login"],
+    h1Check: () => my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}'),
   },
   {
     path: "/last-name-generator",
@@ -83,9 +83,9 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "2026", "No Login"],
+    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "2026", "Countdown"],
     h1Check: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day — 2026 Christmas Edition" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 2026 Christmas Edition" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,
   },
 ];

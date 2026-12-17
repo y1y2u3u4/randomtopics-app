@@ -63,8 +63,8 @@ const pages = [
     path: "/speech",
     title: speechTitle,
     description: speechDesc,
-    titleMust: ["Speech Topic Generator", "Free Instant Topics", "1-Min Timer"],
-    descMust: ["persuasive, informative, impromptu & 1-minute speech topics", "No signup"],
+    titleMust: ["Random Speech Topic Generator", "296 Free Topics", "Timer"],
+    descMust: ["persuasive, informative, impromptu & 1-minute speech topics", "No login"],
     sitemapToken: '"/speech"',
   },
   {

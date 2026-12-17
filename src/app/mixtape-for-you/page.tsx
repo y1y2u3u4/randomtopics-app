@@ -7,16 +7,18 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/mixtape-for-you";
 // Old title (rollback, 2026-12-01, 50 chars): "Mixtape for You — Free Mixtape Maker for a Friend"
-const TITLE = "Mixtape for You: Free Cassette Mixtape Maker (No Signup)";
+// Old title (rollback, 2026-12-17 pre-Wave-12, 56 chars): "Mixtape for You: Free Cassette Mixtape Maker (No Signup)"
+// Old desc  (rollback, 2026-12-17 pre-Wave-12, 146 chars): "Make a mixtape for someone in 2 minutes: pick a cassette, add 6–12 songs & a note, then send a share link or PNG. Free, no signup (unofficial tool)."
+const TITLE = "Mixtape for You: Make & Share a Cassette Free (No Login)";
 const DESCRIPTION =
-  "Make a mixtape for someone in 2 minutes: pick a cassette, add 6–12 songs & a note, then send a share link or PNG. Free, no signup (unofficial tool).";
+  "Make a mixtape for you or a friend online in 2 min: pick a cassette, add 6–12 songs & a note, send a share link or PNG. Free, no login (unofficial).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
-    "mixtape for you", "make a mixtape for someone", "mixtape maker", "mixtape for you website", "mixtape for you app",
-    "make a mixtape for your friends", "online mixtape maker", "digital mixtape", "cassette playlist maker", "send a playlist to a friend",
+    "mixtape for you", "mixtape-for-you", "make a mixtape for you", "make a mixtape for someone", "mixtape maker", "mixtape for you website", "mixtape for you app",
+    "make a mixtape for your friends", "online mixtape maker", "digital mixtape", "cassette playlist maker", "shareable cassette mixtape", "send a playlist to a friend",
   ],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website" },
@@ -24,6 +26,10 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
+  {
+    question: "Can I make a mixtape for you or a friend online with no login?",
+    answer: `Yes. You can make a mixtape for yourself, a friend, or a partner right in your browser with no login or signup. Pick one of ${STYLES.length} cassette styles, add up to ${MAX_TRACKS} songs across Side A and Side B with a personal note, and instantly copy a share link or download a 1080×1350 PNG.`,
+  },
   {
     question: "How do I make a mixtape for someone online?",
     answer: "Pick a cassette color, write who it is for and from, add 6–12 songs (title and artist — a Spotify or YouTube link is optional), and add a short note. Then press Copy share link and send it, or download the cassette as a PNG. It takes about two minutes and needs no account.",
@@ -52,6 +58,10 @@ const FAQ = [
     question: "Can I post the mixtape on Instagram or TikTok?",
     answer: "Yes. Download PNG makes a 1080×1350 portrait image of the cassette with the full tracklist and your note — the right size for an Instagram post or a TikTok photo. Put the share link in your bio or message so friends can open the playlist.",
   },
+  {
+    question: "How do I share my online cassette mixtape by text, DM, or social bio?",
+    answer: "Press Copy share link to send an interactive cassette via iMessage, WhatsApp, Discord, or your social bio—your friend opens it with zero login and can tap YouTube or Spotify on every track. Or press Download PNG for a ready-to-post 1080×1350 vertical cassette card.",
+  },
 ];
 
 export default function MixtapeForYouPage() {
@@ -61,10 +71,10 @@ export default function MixtapeForYouPage() {
       compactHeroOnMobile
       path={PATH}
       name="Mixtape for You"
-      heading={["Mixtape", "for You"]}
-      intro="Make a mixtape for someone: cassette, songs, a note — send the link or save a PNG. Free, no signup."
+      heading={["Mixtape for You:", "Free Online Cassette Maker"]}
+      intro={`Make a mixtape for you or a friend online with no login: pick from ${STYLES.length} cassettes, add 6–${MAX_TRACKS} songs & a note, and copy a private share link or download a 1080×1350 PNG.`}
       description={DESCRIPTION}
-      updated="2026-12-01"
+      updated="2026-12-17"
       faq={FAQ}
       related={[
         { href: "/random-album-generator", label: "Random album generator" },

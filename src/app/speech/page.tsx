@@ -22,10 +22,13 @@ import FactTable from "@/components/FactTable";
 export const metadata: Metadata = withSocial({
   // Old title (rollback, 2026-12-05, 58 chars): "Speech Topic Generator: Persuasive, Informative, Impromptu"
   // Old desc  (rollback, 2026-12-05, 134 chars): "Free speech topic generator with 296 persuasive, informative & impromptu speech topics, talking points, and a practice timer. No signup."
-  title: { absolute: "Speech Topic Generator — Free Instant Topics & 1-Min Timer" },
+  // Old title (rollback, 2026-12-17 Wave-3, 58 chars): "Speech Topic Generator — Free Instant Topics & 1-Min Timer"
+  // Old desc  (rollback, 2026-12-17 Wave-3, 147 chars): "Free instant speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics with talking points & practice timer. No signup."
+  title: { absolute: "Random Speech Topic Generator: 296 Free Topics & Timer" },
   description:
-    "Free instant speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics with talking points & practice timer. No signup.",
+    "Free random speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics, 3 talking points & practice timer. No login.",
   keywords: [
+    "random speech topic generator",
     "speech topic generator",
     "persuasive speech topics",
     "informative speech topics",
@@ -95,6 +98,11 @@ const speechStarterTopics: Topic[] = [
 
 const FAQ_ITEMS = [
   {
+    question: "How does this random speech topic generator work with no login?",
+    answer:
+      "Click Generate to draw 1 to 10 random speech topics from 296 curated prompts across 16 categories, filtered by depth. Every topic opens with 3 ready-to-use talking points and a built-in 1, 2, 3, or 5-minute practice timer—completely free with no login or signup.",
+  },
+  {
     question: "Is this a speak topic generator?",
     answer:
       "Yes. Tap the button to get a random speaking topic with talking points, then start the timer and talk. It works as a speak topic generator for public speaking practice, Toastmasters Table Topics, class speeches and English speaking practice, free and without signing up.",
@@ -129,6 +137,11 @@ const FAQ_ITEMS = [
     answer:
       "Use a quick framework: open with your main point, give one or two supporting reasons or examples, then restate your point to close. It keeps you on track even when you are thinking on your feet.",
   },
+  {
+    question: "Can I use this speech topic generator for Toastmasters, class presentations, or interviews?",
+    answer:
+      "Yes. Teachers, students, job seekers, and Toastmasters clubs use this random speech topic generator for 1-minute warm-ups, 2-minute Table Topics drills, 5-minute class speeches, and persuasive or informative presentations. Copy, save, or share any topic in one click.",
+  },
 ];
 
 export default function SpeechPage() {
@@ -146,6 +159,7 @@ export default function SpeechPage() {
             description: metadata.description,
             applicationCategory: "EducationalApplication",
             operatingSystem: "Any",
+            dateModified: "2026-12-17",
             offers: {
               "@type": "Offer",
               price: "0",
@@ -173,18 +187,18 @@ export default function SpeechPage() {
         <SelectedTopicPractice locale="en" />
         <TopicGenerator
           initialMode="speech"
-          title="Speech Topic Generator"
-          subtitle="Find a topic for your next speech. Try a 60-second answer and get one specific suggestion to make it clearer."
+          title="Random Speech Topic Generator"
+          subtitle="Click Generate for an instant random speech topic from 296 prompts with 3 talking points and a built-in 1–5 minute timer—free, no login."
           contentSource="speech_hub"
           compactMobileHero
           speechPractice
           nextActions="speech"
-          directAnswer="Need a speech topic fast? Tap Generate for a random topic with talking points, drawn from 296 speech topics for class presentations, Toastmasters table topics, and informative or persuasive speeches. Then practice a 60-second answer against the built-in timer and get one specific tip to make it clearer. Free, with no signup."
+          directAnswer="Draw a random speech topic in one click from 296 curated prompts across 16 categories—persuasive, informative, impromptu, and Toastmasters Table Topics. Every prompt includes 3 talking points, a 1–5 minute practice timer, and optional 60-second clarity feedback. Free, no login."
         />
         <NextGenerator path="/speech" />
 
         <DirectAnswer question="What is a speech topic generator?">
-          A speech topic generator gives you a random speech topic with talking points in one tap, then lets you practice it against a built-in timer. This one has 296 topics, updated October 2026, for public speaking, presentations, Toastmasters table topics, and informative or persuasive speeches. Try a 60-second answer and get one tip to make it clearer. Free, no signup.
+          A random speech topic generator gives you a speech topic with 3 talking points in one tap, then lets you practice it against a built-in 1–5 minute timer. This one has 296 topics across 16 categories, updated December 2026, for public speaking, class presentations, Toastmasters table topics, and informative or persuasive speeches. Try a 60-second answer and get one tip to make it clearer. Free, no login.
         </DirectAnswer>
         <TryNext path="/speech" />
 
