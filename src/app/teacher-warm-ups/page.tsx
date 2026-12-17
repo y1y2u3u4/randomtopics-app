@@ -43,6 +43,7 @@ export default function TeacherWarmupsPage() {
       faq={FAQ}
       inShort={`Teacher Warm-ups gives you a new classroom warm-up every school day for K–5, 6–8 or 9–12, drawn from question of the day, debate, would you rather and ethics prompts, with no repeats in a school year. Today's warm-up, fullscreen presenting and Google Classroom copy are free. The Teacher plan (${m}/month or ${y}/year) adds a week planner, week copy and print, and removes ads.`}
       related={[
+        { href: "/classroom-noise-monitor", label: "Classroom Noise Monitor" },
         { href: "/topics/ethical-dilemma-questions", label: "Ethical dilemma questions" },
         { href: "/impromptu-speech-topics", label: "Impromptu speech topics" },
         { href: "/random-subject-generator", label: "Random subject generator" },

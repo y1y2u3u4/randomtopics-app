@@ -175,6 +175,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/trivia-questions/new-year", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-07" });
 
   // Classroom packs landing page (2026-10-14; free tools strip 2026-10-16).
+  for (const path of [
+    "/classroom-noise-monitor",
+    "/classroom-noise-monitor/animals",
+    "/classroom-noise-monitor/monster",
+    "/classroom-noise-monitor/fish",
+    "/classroom-noise-monitor/christmas",
+    "/classroom-noise-monitor/alarm",
+  ]) {
+    entries.push({ path, changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-17" });
+  }
   entries.push({ path: "/classroom-packs", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-10-16" });
 
   // Classroom pages, batches 1–3 (2026-10-16).

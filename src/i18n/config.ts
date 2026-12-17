@@ -51,6 +51,7 @@ export const SITE_URL = "https://randomtopics.app";
  * wording instead of mirroring the English slug.
  */
 export const CUSTOM_SPANISH_ALTERNATES: Readonly<Record<string, string>> = {
+  "/classroom-noise-monitor": "/es/medidor-de-ruido-en-el-aula",
   "/presentation-topic-generator": "/es/generador-de-temas-para-exponer",
   "/research-topic-generator": "/es/generador-de-temas-para-investigar",
   "/random-learning-topic-generator": "/es/generador-de-temas-para-estudiar",
@@ -124,6 +125,11 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/topics/psychology-topics-to-talk-about",
   "/morning-meeting-questions",
   "/riddles-for-kids",
+  "/classroom-noise-monitor/animals",
+  "/classroom-noise-monitor/monster",
+  "/classroom-noise-monitor/fish",
+  "/classroom-noise-monitor/christmas",
+  "/classroom-noise-monitor/alarm",
   "/classroom-timer",
   "/random-group-generator",
   "/account",

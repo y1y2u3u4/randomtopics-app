@@ -250,6 +250,7 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
       { question: "Can I spin on a projector or smartboard?", answer: "Yes. The wheel and winner are large and readable on a projector, and reduced-motion settings are respected." },
     ],
     related: [
+      { href: "/classroom-noise-monitor", label: "Classroom Noise Monitor" },
       { href: "/random-name-picker", label: "Random name picker" },
       { href: "/random-team-generator", label: "Random team generator" },
       { href: "/wheel-of-names", label: "Wheel of names" },
