@@ -17,9 +17,11 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-14 #1486, 143 chars): "Free instant Wheel of Names spinner (2026): paste up to 200 names, spin 1-click for a fair winner, remove winners & share. No popups, no signup."
 // Old title (rollback, 2026-12-15 #1538, 58 chars): "Wheel of Names — Free Spinner & Instant Picker (No Signup)"
 // Old desc  (rollback, 2026-12-15 #1538, 145 chars): "Free Wheel of Names spinner & instant random picker: paste up to 200 names, spin in 1 click for a fair winner, remove winners & share. No signup."
-const TITLE = "Wheel of Names: Spin to Pick a Winner (Free, No Login)";
+// Old title (rollback, 2026-12-16 #1603, 54 chars): "Wheel of Names: Spin to Pick a Winner (Free, No Login)"
+// Old desc  (rollback, 2026-12-16 #1603, 141 chars): "Spin this free Wheel of Names spinner to pick a fair winner in 1 click! Paste up to 200 names, remove winners, set weights & share. No login."
+const TITLE = "Wheel of Names: Free 1-Click Spinner (200 Names, No Login)";
 const DESCRIPTION =
-  "Spin this free Wheel of Names spinner to pick a fair winner in 1 click! Paste up to 200 names, remove winners, set weights & share. No login.";
+  "Free Wheel of Names spinner: paste up to 200 names & spin in 1 click for a fair winner. Remove winners, set weights, import CSV & share—no login.";
 
 const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Free Wheel of Names Spinner — a colorful spinning wheel with names" });
 
@@ -70,6 +72,11 @@ const FAQ = [
     answer:
       "Up to 200. Wheels with more than about 30 names stop printing labels on the slices to stay readable, but every name is still in the draw and the winner is always announced in large type underneath.",
   },
+  {
+    question: "Is this Wheel of Names spinner free with no login or signup?",
+    answer:
+      "Yes. Paste up to 200 names (or import a CSV), spin in 1 click for a fair random winner, remove winners after each draw, set slice weights, and share a link — 100% free with no login, no signup, and no app download.",
+  },
 ];
 
 export default function WheelOfNamesPage() {
@@ -78,14 +85,14 @@ export default function WheelOfNamesPage() {
       locale="en"
       path={PATH}
       name="Wheel of Names"
-      heading={["Wheel of Names", "Spinner"]}
+      heading={["Wheel of Names:", "Free 1-Click Spinner"]}
       compactHeroOnMobile
-      intro="Paste up to 200 names and click Spin for an instant fair winner — remove winners, set weights & share links. Free, no login."
+      intro="Paste up to 200 names and spin in 1 click for a fair random winner — remove winners, set weights, import CSV & share links. Free, no login."
       description={DESCRIPTION}
-      updated="2026-12-16"
+      updated="2026-12-17"
       faq={FAQ}
       afterTool={<WheelFamilyLinks path={PATH} />}
-      inShort="Put one name per line in this free Wheel of Names spinner, press Spin, and the wheel lands on an instant fair winner. Turn on 'Remove the winner after each spin' to avoid repeats, shuffle or sort the list, and copy a link that reopens the same wheel. Free, no popups, no signup, and your names stay in your browser."
+      inShort="Put up to 200 names in this free Wheel of Names spinner (or import a CSV) and press Spin in 1 click for a fair random winner. Remove winners after each draw, set custom slice weights, shuffle or sort, and copy a link that reopens the same wheel — 100% free, no login, and your names stay in your browser."
       related={[
         { href: "/instagram-giveaway-picker", label: "Instagram giveaway picker" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },

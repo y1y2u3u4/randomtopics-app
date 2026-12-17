@@ -75,22 +75,22 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Spin to Pick a Winner", "Free", "No Login"],
+    titleHooks: ["Free", "1-Click Spinner", "200 Names", "No Login"],
     descHooks: ["Wheel of Names spinner", "200 names", "1 click", "remove winners", "no login"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names", "Spinner"]}') &&
-      wheelSrc.includes("instant fair winner"),
+      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Spinner"]}') &&
+      wheelSrc.includes("fair random winner"),
   },
   {
     path: "/es/conversation",
     title: esTitle,
     desc: esDesc,
-    startsWith: "Temas de Conversación: 320 Preguntas en 1 Clic (Gratis)",
-    titleHooks: ["320 Preguntas", "1 Clic", "Gratis"],
+    startsWith: "Temas de Conversación: 320 Preguntas Gratis (Sin Registro)",
+    titleHooks: ["320 Preguntas", "Gratis", "Sin Registro"],
     descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación"') &&
-      esConvSrc.includes("Generador al azar de 320 temas de conversación"),
+      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas Gratis"') &&
+      esConvSrc.includes("Saca 320 temas de conversación al azar en 1 clic"),
   },
 ];
 

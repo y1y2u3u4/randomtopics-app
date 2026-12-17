@@ -33,9 +33,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-14 Wave-8, 146 chars): `Free instant Charades Generator: ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (easy–hard), hide-word timer & team scores. Tap to play free, no signup.`
   // Old title (rollback, 2026-12-15 #1486, 56 chars): `Free Charades Word Generator — ${CHARADES_WORDS.length} Instant Words & Timer`
   // Old desc  (rollback, 2026-12-15 #1486, 153 chars): `Free instant charades word generator (2026): ${CHARADES_WORDS.length} fresh actable words in ${CHARADES_CATEGORIES.length} categories, hide-word timer & team scores. Tap to play, no signup.`
-  title: { absolute: `Charades Generator — ${CHARADES_WORDS.length} Free Words & Timer (No Login)` },
+  // Old title (rollback, 2026-12-16 #1607, 54 chars): `Charades Generator — ${CHARADES_WORDS.length} Free Words & Timer (No Login)`
+  // Old desc  (rollback, 2026-12-16 #1607, 150 chars): `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`
+  title: { absolute: `Charades Generator: Free ${CHARADES_WORDS.length} Words + Timer (No Signup)` },
   description:
-    `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`,
+    `Free charades generator: 1-tap deal ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (kids–adults) with hide-word timer, team scores & cards. No signup.`,
   keywords: [
     "free charades word generator",
     "charades generator",
@@ -112,6 +114,10 @@ const FAQ_ITEMS = [
     question: "What are the best charades categories for a party?",
     answer:
       "Movies, animals, actions and kids are the four most requested decks, and each has a one-tap button at the top of the generator. Movies and phrases suit adults, animals and kids suit families, and actions work for every age.",
+  },
+  {
+    question: "Is this charades word generator free with no signup or app download?",
+    answer: `Yes. Deal from all ${CHARADES_WORDS.length} actable charades words across ${CHARADES_CATEGORIES.length} categories (kids to adults), run the built-in hide-word timer and team scoreboard, or print cards — 100% free in your browser with no signup and no app download.`,
   },
 ];
 
@@ -313,10 +319,10 @@ export default function CharadesPage() {
                 className="section-heading text-3xl sm:text-5xl font-extrabold mb-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Charades <span className="gradient-text">Generator</span>
+                Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words
               </h1>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto">
-                Tap once to deal from {CHARADES_WORDS.length} actable charades words across {CHARADES_CATEGORIES.length} categories — built-in hide-word timer, team scores &amp; printable cards. Free, no login.
+                1-tap deal from {CHARADES_WORDS.length} actable charades words across {CHARADES_CATEGORIES.length} categories (kids–adults) — hide-word timer, team scores &amp; printable cards. Free, no signup.
               </p>
             </header>
 
@@ -404,7 +410,7 @@ export default function CharadesPage() {
 
         <FactSheet
           heading="Charades generator at a glance"
-          updated="2026-12-16"
+          updated="2026-12-17"
           rows={[
             ["Word list", `${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories, written and checked by our editors.`],
             ["Difficulty", `Easy ${CHARADES_WORDS.filter((w) => w.d === 1).length} \u00b7 Medium ${CHARADES_WORDS.filter((w) => w.d === 2).length} \u00b7 Hard ${CHARADES_WORDS.filter((w) => w.d === 3).length}`],
@@ -555,12 +561,12 @@ export default function CharadesPage() {
               "@type": "WebApplication",
               name: "Charades Generator",
               url: `${SITE_URL}/charades`,
-              description: `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`,
+              description: `Free charades generator: 1-tap deal ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (kids–adults) with hide-word timer, team scores & cards. No signup.`,
               applicationCategory: "GameApplication",
               operatingSystem: "Any",
               inLanguage: "en",
               isAccessibleForFree: true,
-              dateModified: "2026-12-16",
+              dateModified: "2026-12-17",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             }),
           }}

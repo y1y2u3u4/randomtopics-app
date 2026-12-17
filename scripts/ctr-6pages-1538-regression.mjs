@@ -122,10 +122,10 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320 Preguntas", "1 Clic", "Gratis"],
+    titleHooks: ["320 Preguntas", "Gratis", "Sin Registro"],
     descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "WhatsApp", "sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación"') &&
+      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas Gratis"') &&
       esConvSrc.includes("<FaqSchema"),
   },
   {
@@ -136,11 +136,11 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Spin to Pick a Winner", "Free", "No Login"],
+    titleHooks: ["Free", "1-Click Spinner", "200 Names", "No Login"],
     descHooks: ["free Wheel of Names spinner", "fair winner", "200 names", "remove winners", "No login"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names", "Spinner"]}') &&
-      wheelSrc.includes("instant fair winner"),
+      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Spinner"]}') &&
+      wheelSrc.includes("fair random winner"),
   },
   {
     path: "/cursed-text-generator",
