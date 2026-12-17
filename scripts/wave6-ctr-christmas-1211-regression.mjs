@@ -83,7 +83,7 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "2026", "Countdown"],
+    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "2026", "Edition"],
     h1Check: () =>
       CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 2026 Christmas Edition" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,

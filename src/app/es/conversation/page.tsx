@@ -31,9 +31,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-15 #1538, 147 chars): "¿De qué hablar hoy? Generador al azar con 320 temas de conversación y preguntas en español (16 categorías) para pareja, amigos o chat. Sin registro."
   // Old title (rollback, 2026-12-16 #1607, 55 chars): "Temas de Conversación: 320 Preguntas en 1 Clic (Gratis)"
   // Old desc  (rollback, 2026-12-16 #1607, 144 chars): "¿Sin tema? Saca 320 temas de conversación al instante en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Copia gratis, sin registro."
-  title: { absolute: "Temas de Conversación: 320 Preguntas Gratis (Sin Registro)" },
+  // Old title (rollback, 2026-12-17 #1673 Wave-9, 58 chars): "Temas de Conversación: 320 Preguntas Gratis (Sin Registro)"
+  // Old desc  (rollback, 2026-12-17 #1673 Wave-9, 142 chars): "¿No sabes de qué hablar? Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Sin registro."
+  title: { absolute: "Temas de Conversación: Generador Gratis (320 Preguntas)" },
   description:
-    "¿No sabes de qué hablar? Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Sin registro.",
+    "Generador de temas de conversación gratis: saca 320 preguntas en 1 clic (16 categorías) para pareja, amigos, citas o WhatsApp. Copia sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -53,9 +55,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación: 320 Preguntas Gratis (Sin Registro)",
+    title: "Temas de Conversación: Generador Gratis (320 Preguntas)",
     description:
-      "¿No sabes de qué hablar? Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Sin registro.",
+      "Generador de temas de conversación gratis: saca 320 preguntas en 1 clic (16 categorías) para pareja, amigos, citas o WhatsApp. Copia sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -109,6 +111,11 @@ const FAQ_ITEMS = [
     answer:
       "Sí. Puedes generar los 320 temas de conversación en español en 1 clic, filtrar por 16 categorías y nivel de profundidad para pareja, amigos, citas o WhatsApp, y copiar cada pregunta al instante — 100 % gratis y sin registro.",
   },
+  {
+    question: "¿Cómo usar el generador de temas de conversación para WhatsApp, amigos o una cita?",
+    answer:
+      "Elige la categoría y el nivel de profundidad arriba, pulsa el botón para sacar un tema de conversación al azar entre las 320 preguntas y cópialo en 1 clic para enviarlo por WhatsApp o romper el hielo en una cita o con amigos — gratis y sin registro.",
+  },
 ];
 
 export default function ConversationPageEs() {
@@ -129,8 +136,8 @@ export default function ConversationPageEs() {
           initialMode="conversation"
           locale="es"
           compactMobileHero
-          title="Temas de Conversación: 320 Preguntas Gratis"
-          subtitle="¿No sabes de qué hablar? Saca 320 temas de conversación al azar en 1 clic (16 categorías para pareja, amigos, citas o WhatsApp) — gratis y sin registro."
+          title="Temas de Conversación: Generador Gratis (320 Preguntas)"
+          subtitle="Generador de temas de conversación al azar en 1 clic: 320 preguntas en 16 categorías para pareja, amigos, citas o WhatsApp. Copia gratis y sin registro."
           heroLinks={
             <nav aria-label="Empieza a conversar" className="mt-3 flex flex-wrap justify-center gap-3 text-sm">
               <a href="#preguntas-para-conversar" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--neon-cyan)] hover:underline">Ver 12 preguntas y repreguntas</a>
@@ -203,7 +210,9 @@ export default function ConversationPageEs() {
                 el <a href="/es/debate" className="text-[var(--neon-cyan)] hover:underline">generador de temas de debate</a>,
                 nuevas <a href="/es/icebreaker" className="text-[var(--neon-cyan)] hover:underline">preguntas rompehielos</a> para reuniones,
                 <a href="/es/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">¿qué prefieres?</a>,{" "}
-                <a href="/es/this-or-that" className="text-[var(--neon-cyan)] hover:underline">esto o aquello</a>,
+                <a href="/es/this-or-that" className="text-[var(--neon-cyan)] hover:underline">esto o aquello</a>,{" "}
+                la <a href="/es/question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">pregunta del día</a>,{" "}
+                el <a href="/es/generador-de-palabras-aleatorias" className="text-[var(--neon-cyan)] hover:underline">generador de palabras aleatorias</a>{" "}
                 o <a href="/es/speech" className="text-[var(--neon-cyan)] hover:underline">temas para discursos</a> con un cronómetro de práctica integrado.
               </p>
 
@@ -322,6 +331,13 @@ export default function ConversationPageEs() {
                 y sin registro.
               </p>
 
+              <h4 className="text-base font-semibold text-[var(--text-primary)] pt-2">¿Cómo usar el generador de temas de conversación para WhatsApp, amigos o una cita?</h4>
+              <p>
+                Elige la categoría y el nivel de profundidad arriba, pulsa el botón para sacar un tema de conversación
+                al azar entre las 320 preguntas y cópialo en 1 clic para enviarlo por WhatsApp o romper el hielo en una
+                cita o con amigos — gratis y sin registro.
+              </p>
+
               {ES_CONVERSATION_GUIDE.faq.map((f) => (
                 <div key={f.question}>
                   <h4 className="text-base font-semibold text-[var(--text-primary)] pt-2">{f.question}</h4>
@@ -344,12 +360,12 @@ export default function ConversationPageEs() {
             name: "Temas de Conversación",
             url: `${SITE_URL}/es/conversation`,
             description:
-              "¿No sabes de qué hablar? Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp. Sin registro.",
+              "Generador de temas de conversación gratis: saca 320 preguntas en 1 clic (16 categorías) para pareja, amigos, citas o WhatsApp. Copia sin registro.",
             applicationCategory: "UtilitiesApplication",
             operatingSystem: "Any",
             inLanguage: "es",
             isAccessibleForFree: true,
-            dateModified: "2026-12-17",
+            dateModified: "2026-12-18",
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           }),
         }}

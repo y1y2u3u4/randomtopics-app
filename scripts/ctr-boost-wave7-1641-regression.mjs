@@ -91,13 +91,13 @@ const pages = [
     desc: friendsArticle.metaDescription,
     maxDesc: 152,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "Picker"],
-    descHooks: ["70 random questions to ask your friends", "funny, deep, weird", "1-click random picker", "texting", "PDF", "no login"],
+    titleHooks: ["70", "6-Vibe", "Picker"],
+    descHooks: ["70 random questions to ask your friends", "funny, deep, weird", "1-click picker", "group-chat copy", "PDF", "no login"],
     extraCheck: () =>
-      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (Free 1-Click Picker)" &&
+      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (6-Vibe Instant Picker)" &&
       friendsArticle.heroSubtitle.includes("no login") &&
-      friendsArticle.lastModified === "2026-12-17" &&
-      friendsArticle.faq.length >= 8 &&
+      friendsArticle.lastModified === "2026-12-18" &&
+      friendsArticle.faq.length >= 9 &&
       friendsArticle.faq.some((f) => f.question.includes("filter these friend questions by vibe and copy")),
   },
   {

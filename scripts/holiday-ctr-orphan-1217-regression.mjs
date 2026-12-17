@@ -39,12 +39,12 @@ assert.ok(
   `/question-of-the-day/christmas: desc ${CHRISTMAS_QOTD_CONFIG.metaDescription.length}/135-155`,
 );
 assert.ok(CHRISTMAS_QOTD_CONFIG.metaTitle.startsWith("Christmas Question of the Day"), "christmas title must front-load main query");
-assert.ok(CHRISTMAS_QOTD_CONFIG.metaTitle.includes("2026") && CHRISTMAS_QOTD_CONFIG.metaTitle.includes("Countdown"), "christmas title hooks");
-for (const hook of ["christmas question of the day", "christmas edition", "2026", "parties", "classroom", "office", "no login"]) {
+assert.ok(CHRISTMAS_QOTD_CONFIG.metaTitle.includes("2026") && CHRISTMAS_QOTD_CONFIG.metaTitle.includes("Edition"), "christmas title hooks");
+for (const hook of ["question of the day: christmas edition", "2026", "parties", "classroom", "office", "no login"]) {
   assert.ok(CHRISTMAS_QOTD_CONFIG.metaDescription.toLowerCase().includes(hook), `/question-of-the-day/christmas: desc missing "${hook}"`);
 }
-assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 9, "/question-of-the-day/christmas: expected >=9 FAQ items");
-assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-17", "/question-of-the-day/christmas: updated date");
+assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 11, "/question-of-the-day/christmas: expected >=11 FAQ items");
+assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-18", "/question-of-the-day/christmas: updated date");
 
 // 2. /question-of-the-day
 const qotdTitleTpl = qotdPageSrc.match(/title:\s*\{\s*absolute:\s*`([^`]+)`\s*\}/)?.[1];

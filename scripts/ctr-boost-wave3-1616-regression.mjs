@@ -83,13 +83,13 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "Picker"],
-    descHooks: ["70 random questions to ask your friends", "1-click random picker", "PDF", "no login"],
+    titleHooks: ["70", "6-Vibe", "Picker"],
+    descHooks: ["70 random questions to ask your friends", "1-click picker", "PDF", "no login"],
     extraCheck: () =>
       friendsArticle.heroTitle.includes("70 Random Questions to Ask Your Friends") &&
       Boolean(friendsArticle.directAnswer && friendsArticle.directAnswer.length > 80) &&
-      friendsArticle.lastModified === "2026-12-17" &&
-      friendsArticle.faq.length >= 8 &&
+      friendsArticle.lastModified === "2026-12-18" &&
+      friendsArticle.faq.length >= 9 &&
       topicsPageSrc.includes('"random-questions-to-ask-friends": {'),
   },
   {
@@ -110,12 +110,12 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: ["2026", "Countdown", "40", "Free"],
-    descHooks: ["Christmas question of the day", "Christmas edition", "40 printable countdown prompts", "classroom", "office", "no login"],
+    titleHooks: ["2026", "Edition", "40", "Free"],
+    descHooks: ["Question of the Day: Christmas Edition", "40 free printable prompts", "classroom", "parties", "office", "no login"],
     extraCheck: () =>
       CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 2026 Christmas Edition" &&
-      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-17" &&
-      CHRISTMAS_QOTD_CONFIG.faq.length >= 10 &&
+      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-18" &&
+      CHRISTMAS_QOTD_CONFIG.faq.length >= 11 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Christmas Edition")) &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.toLowerCase().includes("printable")) &&
       xmasPageSrc.includes('"question of the day christmas edition"'),

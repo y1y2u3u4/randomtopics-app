@@ -100,7 +100,7 @@ export const NEXT_STEPS: Record<string, NextStep> = {
   "/charades": { next: t("/this-or-that", "Play This or That next", "⚖️"), collection: t("/charades/kids", "Easy charades for kids", "🧸") },
   "/charades/kids": { next: t("/riddles-for-kids", "Try riddles for kids next", "🧩"), collection: t("/charades", "All 500+ charades words", "🎭") },
   "/charades/christmas": { next: t("/question-of-the-day/christmas", "Christmas question of the day", "🎄"), collection: t("/trivia-questions/christmas", "Christmas trivia questions", "🎅") },
-  "/question-of-the-day/christmas": { next: t("/charades/christmas", "Play Christmas charades next", "🎅"), collection: t("/this-or-that/christmas", "48 Christmas This or That picks", "🎄") },
+  "/question-of-the-day/christmas": { next: t("/charades/christmas", "Play Christmas charades next", "🎅"), collection: t("/christmas-name-generator", "Get a Christmas & Santa name", "🎁") },
   "/paladin-name-generator": { next: t("/dnd-character-generator", "Roll a character sheet", "🛡️"), collection: t("/dnd-name-generator", "Find more fantasy names", "✨") },
   "/dnd-character-generator": { next: t("/point-buy-calculator-5e", "Adjust your point buy", "🐉"), collection: t("/dnd-name-generator", "Find fantasy names", "✨") },
   "/random-string-generator": { next: t("/random-letter-generator", "Generate random letters", "🔑"), collection: t("/username-generator", "Generate a username", "✨") },

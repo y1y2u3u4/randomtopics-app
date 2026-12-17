@@ -63,16 +63,16 @@ assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/rando
 assert.ok(friendsDesc.length >= 135 && friendsDesc.length <= 155, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/135-155: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends"), `/topics/random-questions-to-ask-friends title must front-load exact query: ${friendsTitle}`);
 assert.ok(!friendsTitle.includes("| RandomTopics"), "/topics/random-questions-to-ask-friends must not append brand suffix");
-for (const h of ["70", "Free", "Picker"]) {
+for (const h of ["70", "6-Vibe", "Picker"]) {
   assert.ok(friendsTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsTitle}`);
 }
-for (const h of ["70 random questions to ask your friends", "funny, deep, weird", "1-click random picker", "texting", "pdf", "free, no login"]) {
+for (const h of ["70 random questions to ask your friends", "funny, deep, weird", "1-click picker", "group-chat copy", "pdf", "free, no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free 1-Click Picker)");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (6-Vibe Instant Picker)");
 assert.ok(friendsArticle.heroSubtitle.includes("ask your friends") && friendsArticle.heroSubtitle.includes("no login"), "friends heroSubtitle hook missing");
-assert.equal(friendsArticle.lastModified, "2026-12-17", "friends lastModified must be 2026-12-17");
-assert.ok(friendsArticle.faq.length >= 8, `friends faq expected >= 8, got ${friendsArticle.faq.length}`);
+assert.equal(friendsArticle.lastModified, "2026-12-18", "friends lastModified must be 2026-12-18");
+assert.ok(friendsArticle.faq.length >= 9, `friends faq expected >= 9, got ${friendsArticle.faq.length}`);
 assert.ok(
   friendsArticle.faq.some((f) => f.question.includes("random questions to ask your friends over text")),
   "friends missing new text/call FAQ item",

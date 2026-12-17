@@ -527,17 +527,20 @@ export const CHRISTMAS_QOTD_CONFIG = config({
   // Old metaDescription (rollback, 2026-12-17 pre-holiday-countdown, 151 chars): "Today's free Christmas question of the day (Christmas edition) + 40 printable 2026 prompts for kids, classroom, family & work. Copy or print, no login."
   // Old metaTitle (rollback, 2026-12-17 #444, 55 chars): "Christmas Question of the Day (2026): 40 Free, No Login"
   // Old metaDescription (rollback, 2026-12-17 #444, 146 chars): "Today's free 2026 Christmas question of the day (Christmas edition) + 40 instant prompts for parties, classroom & office. Copy or print, no login."
-  metaTitle: "Christmas Question of the Day: 2026 Countdown (40 Free)",
-  metaDescription: "Today's free 2026 Christmas question of the day (Christmas edition) + 40 printable countdown prompts for parties, classroom & office. Copy, no login.",
-  eyebrow: "2026 Christmas Countdown · 40 Free Printable QOTD Prompts",
-  subtitle: "Final-week 2026 Christmas question of the day (Christmas edition) + 40 printable countdown prompts for parties, class & work — copy, no login.",
-  intro: "Kick off your final Christmas countdown with today's 2026 Question of the Day: Christmas Edition—ready right now for holiday parties, last-week classroom morning meetings, and office Slack or Teams channels. All 40 original printable prompts cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults, or work. Everyone sees the same daily question; copy or print in one click, or build a 5-day Christmas countdown plan completely free with no login.",
+  // Old metaTitle (rollback, 2026-12-18 #1714 Wave-16, 55 chars): "Christmas Question of the Day: 2026 Countdown (40 Free)"
+  // Old metaDescription (rollback, 2026-12-18 #1714 Wave-16, 149 chars): "Today's free 2026 Christmas question of the day (Christmas edition) + 40 printable countdown prompts for parties, classroom & office. Copy, no login."
+  metaTitle: "Christmas Question of the Day: 2026 Edition (40 Free)",
+  metaDescription: "Today's 2026 Question of the Day: Christmas Edition + 40 free printable prompts for classroom morning meetings, parties & office. Copy, no login.",
+  eyebrow: "2026 Christmas Edition · Final 7-Day Countdown · 40 Free Printable QOTD",
+  subtitle: "Today's 2026 Question of the Day (Christmas Edition) + 40 free printable prompts for classroom, parties & office — 1-click copy, no login.",
+  intro: "Kick off the final 7-day Christmas sprint with today's 2026 Question of the Day: Christmas Edition—ready right now for classroom morning meetings, holiday parties, family dinner tables, and office Slack or Teams channels. All 40 original printable prompts cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults, or work. Everyone sees the same daily question; copy or print in one click, or build a 5-day Christmas countdown plan completely free with no login.",
   categories: ["Traditions", "Gifts & Giving", "Winter Fun", "Imagination"],
   items: CHRISTMAS_QUESTIONS,
   season: "Christmas",
   toolTitle: "Today's Christmas Question",
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   faq: [
+    { question: "How do teachers and party hosts use this 2026 Christmas question of the day in the final week before break?", answer: "Teachers filter by Classroom or Kids and project Today's Christmas Question for a 3-minute morning meeting warm-up (or print the 5-day planner for the last week before winter break). Party hosts filter by Teens & Adults, read one question to break the ice, then jump into Christmas charades or our Christmas name generator below." },
     { question: "How do I run a last-week Christmas countdown with this Question of the Day: Christmas Edition?", answer: "Start with Today's Christmas Question at the top of the page, then click the built-in 5-day planner to generate a no-repeat countdown deck for the final days before December 25. Filter by Kids, Classroom, Teens & Adults, or Work, and 1-click Copy into Slack, Teams, or a party chat—or Print all 40 prompts free with no login." },
     { question: "Can I use this 2026 Christmas question of the day for holiday parties, classrooms, and office teams with no login?", answer: "Yes. Every 2026 Christmas edition prompt is ready to use instantly with no login or sign-up—filter by Kids, Classroom, Teens & Adults, or Work, copy today's question into Slack, Teams, or a party group chat, or print all 40 prompts for your holiday table or classroom whiteboard." },
     { question: "What is included in this Question of the Day: Christmas Edition?", answer: "You get a rotating daily Christmas question plus 40 original printable prompts across Traditions, Gifts & Giving, Winter Fun, and Imagination — filterable by Kids, Classroom, Teens & Adults, or Work, with a built-in 5-day planner and 1-click Copy or Print." },
@@ -605,14 +608,14 @@ THANKSGIVING_QOTD_CONFIG.relatedLinks = [
   { label: "Thanksgiving this or that", href: "/this-or-that/thanksgiving", description: "48 quick holiday picks for dinner, class and the car." },
 ];
 CHRISTMAS_QOTD_CONFIG.relatedLinks = [
-  ...CHRISTMAS_QOTD_CONFIG.relatedLinks,
-  { label: "December question of the day", href: "/question-of-the-day/december", description: "40 holiday-neutral winter, kindness and year-in-review prompts." },
   { label: "Christmas charades", href: "/charades/christmas", description: "272 holiday words, movies and carols to act out with a timer." },
+  { label: "Christmas name generator", href: "/christmas-name-generator", description: "1,596 funny, cute, reindeer and Secret Santa codenames plus a birth-month chart." },
   { label: "Christmas trivia", href: "/trivia-questions/christmas", description: "Festive questions and answers with multiple choice and host mode." },
   { label: "Christmas would you rather", href: "/would-you-rather/christmas", description: "48 gift, tree and movie dilemmas for December." },
   { label: "Christmas this or that", href: "/this-or-that/christmas", description: "48 quick Christmas picks for family, class and parties." },
   { label: "Secret Santa generator", href: "/secret-santa-generator", description: "Draw gift-exchange names with exclusions and private links." },
-  { label: "Christmas name generator", href: "/christmas-name-generator", description: "Funny, cute, reindeer and Secret Santa codenames plus a birth-month chart." },
+  { label: "December question of the day", href: "/question-of-the-day/december", description: "40 holiday-neutral winter, kindness and year-in-review prompts." },
+  ...CHRISTMAS_QOTD_CONFIG.relatedLinks,
 ];
 NEW_YEAR_QOTD_CONFIG.relatedLinks = [
   ...NEW_YEAR_QOTD_CONFIG.relatedLinks,

@@ -77,6 +77,7 @@ export default function ChristmasNameGeneratorPage() {
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
+        { href: "/charades/christmas", label: "Christmas charades" },
         { href: "/random-bible-verse-generator", label: "Random Bible Verse Generator" },
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
