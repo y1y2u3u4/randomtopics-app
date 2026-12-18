@@ -55,8 +55,8 @@ const pages = [
     path: "/last-name-generator",
     title: lastNameTitle,
     description: lastNameDesc,
-    titleMust: ["Last Name Generator", "Real Surnames", "Meanings", "Free"],
-    descMust: ["real surnames", "no login"],
+    titleMust: ["Random Last Name Generator", "485+", "Real Surnames", "No Signup"],
+    descMust: ["realistic surnames", "no signup"],
     sitemapToken: "last-name-generator",
   },
   {
@@ -87,8 +87,8 @@ const pages = [
     path: "/es/generador-de-palabras-aleatorias",
     title: esWordsTitle,
     description: esWordsDesc,
-    titleMust: ["Palabras Aleatorias en Español", "Generador Gratis", String(esWordsCount)],
-    descMust: ["Generador gratis de palabras aleatorias en español", "Sin registro"],
+    titleMust: ["Generador de Palabras Aleatorias", "Online Gratis", String(esWordsCount)],
+    descMust: ["Generador de palabras aleatorias online gratis", "Sin registro"],
     sitemapToken: "generador-de-palabras-aleatorias",
   },
 ];

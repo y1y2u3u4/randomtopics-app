@@ -69,11 +69,11 @@ const pages = [
     path: "/last-name-generator",
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
-    startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Real Surnames", "Meanings", "Free"],
-    descHooks: ["random last name generator", "485+", "22 origins", "meanings", "no login"],
+    startsWith: "Random Last Name Generator:",
+    titleHooks: ["485+", "Real Surnames", "No Signup"],
+    descHooks: ["random last name generator", "485+", "22 origins", "meanings", "no signup"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames & Meanings"]}') &&
+      lnSrc.includes('heading={["Instant Random Last Name Generator:", "485+ Real Surnames & Meanings"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-18"') &&
       lnSrc.includes("Can I generate a full first and last name together?"),
@@ -83,10 +83,11 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "Randomizer"],
-    descHooks: ["70 random questions to ask your friends", "1-click randomizer", "PDF", "no login"],
+    titleHooks: ["Funny, Deep & Weird"],
+    descHooks: ["70 funny, deep & weird random questions to ask your friends", "instant generator", "PDF", "no signup"],
     extraCheck: () =>
-      friendsArticle.heroTitle.includes("70 Random Questions to Ask Your Friends") &&
+      friendsArticle.heroTitle.includes("Random Questions to Ask Your Friends") &&
+      friendsArticle.heroTitle.includes("70") &&
       Boolean(friendsArticle.directAnswer && friendsArticle.directAnswer.length > 80) &&
       friendsArticle.lastModified === "2026-12-18" &&
       friendsArticle.faq.length >= 9 &&

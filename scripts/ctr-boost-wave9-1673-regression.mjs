@@ -133,11 +133,11 @@ const pages = [
     usesShell: true,
     title: extractConst(esWordsSrc, "TITLE", { "WORDS.es.length": esWordsCount }),
     desc: extractConst(esWordsSrc, "DESCRIPTION", { "WORDS.es.length": esWordsCount }),
-    startsWith: "Palabras Aleatorias en Español:",
-    titleHooks: ["Generador Gratis", "en Español", String(esWordsCount)],
-    descHooks: ["generador gratis de palabras aleatorias en español", "1–50", "en 1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"],
+    startsWith: "Generador de Palabras Aleatorias",
+    titleHooks: ["Online Gratis", String(esWordsCount)],
+    descHooks: ["generador de palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"],
     extraCheck: () =>
-      esWordsSrc.includes('heading={["Palabras Aleatorias en Español:", `Generador Gratis (${WORDS.es.length})`]}') &&
+      esWordsSrc.includes('heading={["Generador de Palabras Aleatorias", `Online Gratis (${WORDS.es.length})`]}') &&
       esWordsSrc.includes("compactHeroOnMobile") &&
       esWordsSrc.includes("¿Este generador de palabras aleatorias en español es gratis y sin registro?") &&
       esWordsSrc.includes('updated="2026-12-18"') &&

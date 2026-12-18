@@ -19,8 +19,11 @@ const PATH = "/es/generador-de-palabras-aleatorias";
 // Rollback 2026-12-18 (Item #1746 Wave-19):
 // old TITLE (54): `Palabras Aleatorias: Generador Gratis (${WORDS.es.length} en 1 Clic)`
 // old DESCRIPTION (145): `Generador de palabras aleatorias gratis: saca 1–50 en 1 clic (${WORDS.es.length} en español). Filtra sustantivo, verbo, adjetivo, Basta o mímica. Sin registro.`
-const TITLE = `Palabras Aleatorias en Español: Generador Gratis (${WORDS.es.length})`;
-const DESCRIPTION = `Generador gratis de palabras aleatorias en español: 1–50 de ${WORDS.es.length} en 1 clic. Filtra sustantivo, verbo, adjetivo, letra, Basta o mímica. Sin registro.`;
+// Rollback 2026-12-18 (Item #1746 Wave-19):
+// old TITLE (54): `Palabras Aleatorias en Español: Generador Gratis (${WORDS.es.length})`
+// old DESCRIPTION (146): `Generador gratis de palabras aleatorias en español: 1–50 de ${WORDS.es.length} en 1 clic. Filtra sustantivo, verbo, adjetivo, letra, Basta o mímica. Sin registro.`
+const TITLE = `Generador de Palabras Aleatorias Online Gratis (${WORDS.es.length})`;
+const DESCRIPTION = `Generador de palabras aleatorias online gratis: 1–50 de ${WORDS.es.length} en español (1 clic): sustantivo, verbo, adjetivo, letra, Basta o mímica. Sin registro.`;
 
 const SOCIAL = generatorSocial({ card: "es-generador-de-palabras-aleatorias", title: TITLE, description: DESCRIPTION, alt: "Generador de palabras aleatorias — diccionario con tarjetas de palabras" });
 
@@ -74,6 +77,10 @@ const FAQ = [
     question: "¿Cómo generar palabras aleatorias en español por letra inicial o dificultad?",
     answer: `Selecciona cualquier letra de la A a la Z (incluida la Ñ) en el filtro «Empieza por» y combina la dificultad (fácil, media o difícil) con sustantivos, verbos o adjetivos. Pulsa Generar para sacar de 1 a 50 palabras aleatorias de las ${WORDS.es.length} en español sin repetir y sin registro.`,
   },
+  {
+    question: "¿Cómo usar este generador de palabras aleatorias online gratis sin instalar nada?",
+    answer: `Abre esta página desde el móvil o el ordenador, elige cuántas palabras quieres (1 a 50) y los filtros que necesites entre nuestras ${WORDS.es.length} palabras en español, y pulsa Generar: obtendrás palabras al azar al instante con copia en 1 clic, online gratis y sin registro.`,
+  },
 ];
 
 export default function GeneradorDePalabrasPage() {
@@ -81,20 +88,26 @@ export default function GeneradorDePalabrasPage() {
     <GeneratorPageShell
       locale="es"
       path={PATH}
-      name="Palabras Aleatorias en Español — Generador Gratis"
-      heading={["Palabras Aleatorias en Español:", `Generador Gratis (${WORDS.es.length})`]}
-      intro={`Saca de 1 a 50 palabras aleatorias en español en 1 clic (${WORDS.es.length} reales): filtra sustantivo, verbo, adjetivo, letra A–Z/Ñ, freestyle, Basta o mímica. Gratis y sin registro.`}
+      name="Generador de Palabras Aleatorias Online Gratis"
+      heading={["Generador de Palabras Aleatorias", `Online Gratis (${WORDS.es.length})`]}
+      intro={`Generador de palabras aleatorias online gratis en español: saca de 1 a 50 en 1 clic (${WORDS.es.length} reales) con filtros de sustantivo, verbo, adjetivo, letra A–Z/Ñ, freestyle, Basta o mímica. Sin registro.`}
       compactHeroOnMobile
-      inShort={`Generador de palabras aleatorias en español 100 % gratis con ${WORDS.es.length} palabras reales: saca de 1 a 50 en 1 clic sin repetir, filtra por sustantivo, verbo, adjetivo, dificultad, letra inicial (A–Z y Ñ), freestyle, Basta o modo Pictionary/mímica, y copia la lista al instante sin registro.`}
+      inShort={`Generador de palabras aleatorias online gratis en español con ${WORDS.es.length} palabras reales: saca de 1 a 50 en 1 clic sin repetir, filtra por sustantivo, verbo, adjetivo, dificultad, letra inicial (A–Z y Ñ), freestyle, Basta o modo Pictionary/mímica, y copia la lista al instante sin registro.`}
       description={DESCRIPTION}
       updated="2026-12-18"
       faq={FAQ}
       related={[
-        { href: "/es/conversation", label: "Temas de conversación" },
         { href: "/es/palabras-para-pictionary", label: "Palabras para Pictionary" },
         { href: "/es/ruleta-de-letras", label: "Ruleta de letras (Basta/Stop)" },
         { href: "/es/charades", label: "Palabras para mímica" },
+        { href: "/es/ideas-para-dibujar", label: "Ideas para dibujar" },
+        { href: "/es/ideas-para-escribir-historias", label: "Ideas para escribir historias" },
+        { href: "/es/conversation", label: "Temas de conversación" },
         { href: "/es/writing", label: "Temas para escribir" },
+        { href: "/es/question-generator", label: "Generador de preguntas aleatorias" },
+        { href: "/es/ruleta-de-nombres", label: "Ruleta de nombres" },
+        { href: "/es/ruleta-si-o-no", label: "Ruleta Sí o No" },
+        { href: "/es/adivinanzas-para-ninos", label: "Adivinanzas para niños" },
         { href: "/es/generador-de-apellidos", label: "Generador de apellidos" },
         { href: "/es/generador-de-animales-aleatorios", label: "Generador de animales" },
       ]}
@@ -117,10 +130,10 @@ export default function GeneradorDePalabrasPage() {
           </ul>
           <SectionTitle>Ideas para usar palabras aleatorias</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
-            <li><strong>Pictionary y mímica</strong> — palabras dibujables y fáciles, una por turno; prueba también las <a href="/es/palabras-para-pictionary" className={linkClass}>palabras para Pictionary</a>.</li>
-            <li><strong>Cuentos de tres palabras</strong> — genera tres y escribe una historia con todas; más ideas en <a href="/es/writing" className={linkClass}>temas para escribir</a> y <a href="/es/conversation" className={linkClass}>temas de conversación</a>.</li>
+            <li><strong>Pictionary y mímica</strong> — palabras dibujables y fáciles, una por turno; prueba también las <a href="/es/palabras-para-pictionary" className={linkClass}>palabras para Pictionary</a>, <a href="/es/charades" className={linkClass}>palabras para mímica</a> o <a href="/es/ideas-para-dibujar" className={linkClass}>ideas para dibujar</a>.</li>
+            <li><strong>Cuentos de tres palabras</strong> — genera tres y escribe una historia con todas; más ideas en <a href="/es/ideas-para-escribir-historias" className={linkClass}>ideas para escribir historias</a>, <a href="/es/writing" className={linkClass}>temas para escribir</a> y <a href="/es/conversation" className={linkClass}>temas de conversación</a>.</li>
             <li><strong>Vocabulario</strong> — adjetivos difíciles: defínelos, úsalos en una frase y busca un sinónimo.</li>
-            <li><strong>Basta / Stop</strong> — elige letra y saca ejemplos para comprobar respuestas.</li>
+            <li><strong>Basta / Stop</strong> — elige letra o gira la <a href="/es/ruleta-de-letras" className={linkClass}>ruleta de letras</a> y saca ejemplos para comprobar respuestas.</li>
           </ul>
         </>
       }
