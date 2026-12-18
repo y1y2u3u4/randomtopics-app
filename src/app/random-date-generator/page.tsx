@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import RandomDateGenerator from "@/components/generators/RandomDateGenerator";
 import { withSocial } from "@/lib/metadata/social";
@@ -8,9 +8,11 @@ import { hreflangAlternates } from "@/i18n/config";
 const PATH = "/random-date-generator";
 // Old title (rollback, 2026-12-13 Wave-11, 56 chars): "Random Date Generator: Free Instant Picker (1–100 Dates)"
 // Old desc  (rollback, 2026-12-13 Wave-11, 142 chars): "Free instant random date generator: pick 1–100 dates in any range, exclude weekends, choose ISO/US/EU format & export CSV. No signup required."
-const TITLE = "Random Date Generator: Any Range, History & Writing (Free)";
+// Old title (rollback, 2026-12-17 Wave-14, 58 chars): "Random Date Generator: Any Range, History & Writing (Free)"
+// Old desc  (rollback, 2026-12-17 Wave-14, 141 chars): "Free instant random date generator: pick 1–100 dates in any custom range for writing, history, or QA. Skip weekends, ISO/US/EU & CSV. No signup."
+const TITLE = "Random Date Generator: Pick 1–100 Dates, Any Range (Free)";
 const DESCRIPTION =
-  "Free instant random date generator: pick 1–100 dates in any custom range for writing, history, or QA. Skip weekends, ISO/US/EU & CSV. No signup.";
+  "Free random date generator: pick 1–100 dates between any two dates (birthdays, QA, history). Skip weekends, no repeats, ISO/US/EU & CSV. No signup.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -63,6 +65,10 @@ const FAQ = [
     question: "How do I pick a random date in a custom year range without repeating days?",
     answer: "Enter your custom start and end dates, choose how many dates you need (1–100), keep No repeats checked, and click Generate. You can optionally exclude weekends, sort results chronologically, copy the list, or export a CSV in ISO, US, and EU formats.",
   },
+  {
+    question: "Can I generate a random birthday or random date between two dates in 1 click?",
+    answer: "Yes. Set From and To to any birth-year window (such as 1990–2005) or tap a quick range preset like This year (2026), Next 30 days, Q1 2027, or 1990–2026 to draw 1–100 fair calendar dates immediately with no signup. Looking for romantic date-night activities instead of calendar dates? Try our Date Ideas Generator linked below.",
+  },
 ];
 
 const COMPARE = [
@@ -80,17 +86,18 @@ export default function RandomDateGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Date Generator"
-      heading={["Random Date Generator:", "Any Range, History & Writing"]}
-      intro="Pick 1–100 random dates between any two days for stories, historical prompts, or QA testing—skip weekends, choose ISO/US/EU format & export CSV free with no signup."
+      heading={["Random Date Generator:", "Pick 1–100 Dates in Any Range"]}
+      intro="Generate 1–100 random calendar dates between any two days in 1 click—for QA testing, random birthdays, history trivia, or writing. Exclude weekends, prevent repeats, choose ISO/US/EU format & export CSV free with no signup."
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          This free <strong>random date generator</strong> picks 1–100 random days inside any custom date range—from modern QA test windows to
-          historical eras (1700–1999) and fiction character birthdays. Both start and end dates are included, you can skip weekends or prevent repeats,
-          format results in ISO, US, EU, or long weekday form, and export a CSV with no signup.
+          This free <strong>random date generator</strong> picks 1–100 random calendar dates between any two dates—from
+          QA test windows and random birthdays to historical eras (1700–1999) and fiction timelines. Both start and end
+          dates are included, you can skip weekends or prevent repeats, format results in ISO, US, EU, or long weekday
+          form, and export CSV with no signup.
         </>
       }
       related={[
@@ -99,6 +106,9 @@ export default function RandomDateGeneratorPage() {
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+        { href: "/date-calculator", label: "Date calculator" },
+        { href: "/date-ideas-generator", label: "Date ideas generator" },
+        { href: "/random-number-generator", label: "Random number generator" },
         { href: "/number-randomizer", label: "Number randomizer" },
         { href: "/random-zip-code-generator", label: "Random ZIP code generator" },
         { href: "/random-team-generator", label: "Random team generator" },
@@ -136,7 +146,13 @@ export default function RandomDateGeneratorPage() {
             <li><strong>US (MM/DD/YYYY):</strong> month first, used in the United States.</li>
             <li><strong>EU (DD/MM/YYYY):</strong> day first, used in the UK, Europe, India and most of the world.</li>
           </ul>
-          <p className="mt-3">Need other random test values? Pair dates with a <Link prefetch={false} href="/random-zip-code-generator" className={linkClass}>random ZIP code</Link> or a <Link prefetch={false} href="/number-randomizer" className={linkClass}>random number</Link>.</p>
+          <p className="mt-3">
+            Need other random test values? Pair dates with a{" "}
+            <a href="/random-zip-code-generator" className={linkClass}>random ZIP code</a>,{" "}
+            <a href="/random-number-generator" className={linkClass}>random number generator</a>, or{" "}
+            <a href="/date-calculator" className={linkClass}>date calculator</a>. Planning a romantic evening instead of picking calendar dates? Try our{" "}
+            <a href="/date-ideas-generator" className={linkClass}>date ideas generator</a>.
+          </p>
 
           <SectionTitle>How it compares</SectionTitle>
           <div className="overflow-x-auto">

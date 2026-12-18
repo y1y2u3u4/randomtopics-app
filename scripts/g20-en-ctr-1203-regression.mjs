@@ -63,8 +63,8 @@ const pages = [
     path: "/random-food-generator",
     title: foodTitle,
     description: foodDesc,
-    expectedTitle: "What Should I Eat? Random Food Generator (Dinner & Lunch)",
-    expectedDesc: `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${foodsCount}+ dishes (${cuisinesCount} cuisines) & diet filters. Free, no signup.`,
+    expectedTitle: "What Should I Eat? Random Food Generator (Dinner & Meals)",
+    expectedDesc: `What should I eat? Instant random food generator for dinner, lunch & meal ideas—${foodsCount} dishes across ${cuisinesCount} cuisines & diet filters. Free, no signup.`,
     sitemapToken: "random-food-generator",
   },
   {
