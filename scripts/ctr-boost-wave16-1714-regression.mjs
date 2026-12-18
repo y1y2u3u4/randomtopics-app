@@ -98,19 +98,19 @@ const esWordsTitle = extractConst(esWordsSrc, "TITLE", { "WORDS.es.length": esWo
 const esWordsDesc = extractConst(esWordsSrc, "DESCRIPTION", { "WORDS.es.length": esWordsCount });
 assert.ok(esWordsTitle.length >= 50 && esWordsTitle.length <= 58, `/es/generador-de-palabras-aleatorias title ${esWordsTitle.length}/50-58: ${esWordsTitle}`);
 assert.ok(esWordsDesc.length >= 140 && esWordsDesc.length <= 148, `/es/generador-de-palabras-aleatorias desc ${esWordsDesc.length}/140-148: ${esWordsDesc}`);
-assert.ok(esWordsTitle.startsWith("Generador de Palabras Aleatorias"), `/es/generador-de-palabras-aleatorias title prefix: ${esWordsTitle}`);
-for (const h of ["Online Gratis", String(esWordsCount)]) {
+assert.ok(esWordsTitle.startsWith("Palabras Aleatorias:"), `/es/generador-de-palabras-aleatorias title prefix: ${esWordsTitle}`);
+for (const h of ["Generador Online Gratis", String(esWordsCount)]) {
   assert.ok(esWordsTitle.includes(h), `/es/generador-de-palabras-aleatorias title missing "${h}" -> ${esWordsTitle}`);
 }
-for (const h of ["generador de palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"]) {
+for (const h of ["palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"]) {
   assert.ok(esWordsDesc.toLowerCase().includes(h), `/es/generador-de-palabras-aleatorias desc missing "${h}" -> ${esWordsDesc}`);
 }
-assert.ok(esWordsSrc.includes('heading={["Generador de Palabras Aleatorias", `Online Gratis (${WORDS.es.length})`]}'), "/es/generador-de-palabras-aleatorias H1 aligned");
+assert.ok(esWordsSrc.includes('heading={["Palabras Aleatorias:", `Generador Online Gratis (${WORDS.es.length})`]}'), "/es/generador-de-palabras-aleatorias H1 aligned");
 assert.ok(esWordsSrc.includes("compactHeroOnMobile"), "/es/generador-de-palabras-aleatorias compactHeroOnMobile intact");
 assert.ok(esWordsSrc.includes("¿Sirve este generador de palabras aleatorias para freestyle, clase o juegos de mesa?"), "/es/generador-de-palabras-aleatorias new FAQ present");
 assert.ok(esWordsSrc.includes('href: "/es/conversation"') && esWordsSrc.includes('href="/es/conversation"'), "/es/generador-de-palabras-aleatorias cross-links /es/conversation");
 assert.ok(esWordsSrc.includes('href: "/es/palabras-para-pictionary"'), "/es/generador-de-palabras-aleatorias cross-links /es/palabras-para-pictionary");
-assert.ok(esWordsSrc.includes('updated="2026-12-18"'), "/es/generador-de-palabras-aleatorias updated date");
+assert.ok(esWordsSrc.includes('updated="2026-12-19"'), "/es/generador-de-palabras-aleatorias updated date");
 assert.ok(!esWordsSrc.includes("next/link"), "/es/generador-de-palabras-aleatorias must use native <a href>");
 assert.ok(sitemapUrls.has("https://randomtopics.app/es/generador-de-palabras-aleatorias"), "/es/generador-de-palabras-aleatorias missing from sitemap");
 console.log(`PASS /es/generador-de-palabras-aleatorias: title=${esWordsTitle.length}/58 desc=${esWordsDesc.length}/148`);

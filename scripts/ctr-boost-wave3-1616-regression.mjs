@@ -98,10 +98,10 @@ const pages = [
     title: objectLine.match(/title:"([^"]+)"/)?.[1],
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
     startsWith: "Random Object Generator:",
-    titleHooks: ["Free Random Thing Picker", "72"],
-    descHooks: ["1–10", "72 items", "6 categories", "Pictionary", "no login"],
+    titleHooks: ["72 Random Things", "Free, No Login"],
+    descHooks: ["1–10", "72 things", "6 categories", "Pictionary", "no login"],
     extraCheck: () =>
-      objectLine.includes('h1:"Random Object Generator: 72 Free Things (Thing Picker)"') &&
+      objectLine.includes('h1:"Random Object Generator: 72 Free Random Things"') &&
       objectLine.includes("Can I use this random object generator for drawing, Pictionary, or classroom games?") &&
       objectLine.includes("Which object categories can I filter by?") &&
       pickerSrc.includes("<FaqSchema"),

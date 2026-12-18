@@ -133,14 +133,14 @@ const pages = [
     usesShell: true,
     title: extractConst(esWordsSrc, "TITLE", { "WORDS.es.length": esWordsCount }),
     desc: extractConst(esWordsSrc, "DESCRIPTION", { "WORDS.es.length": esWordsCount }),
-    startsWith: "Generador de Palabras Aleatorias",
-    titleHooks: ["Online Gratis", String(esWordsCount)],
-    descHooks: ["generador de palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"],
+    startsWith: "Palabras Aleatorias:",
+    titleHooks: ["Generador Online Gratis", String(esWordsCount)],
+    descHooks: ["palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"],
     extraCheck: () =>
-      esWordsSrc.includes('heading={["Generador de Palabras Aleatorias", `Online Gratis (${WORDS.es.length})`]}') &&
+      esWordsSrc.includes('heading={["Palabras Aleatorias:", `Generador Online Gratis (${WORDS.es.length})`]}') &&
       esWordsSrc.includes("compactHeroOnMobile") &&
       esWordsSrc.includes("¿Este generador de palabras aleatorias en español es gratis y sin registro?") &&
-      esWordsSrc.includes('updated="2026-12-18"') &&
+      esWordsSrc.includes('updated="2026-12-19"') &&
       esWordsSrc.includes('alternates: { canonical: PATH, languages: hreflangAlternates("/random-word-generator") }'),
   },
 ];
