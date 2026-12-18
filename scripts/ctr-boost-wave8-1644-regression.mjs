@@ -100,13 +100,13 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["195 Flags & Map", "Free", "1-Click"],
-    descHooks: ["free instant", "random country generator", "1-click", "1–20", "195", "flag, capital, world map & continent filter", "no repeats", "no signup"],
+    titleHooks: ["Free Flag, Capital & Map", "195"],
+    descHooks: ["free", "random country generator", "1 tap", "1–20", "195", "flag, capital, world map & continent filter", "no repeats", "no signup"],
     extraCheck: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "195 Flags & Map"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "Free Flag, Capital & Map"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
       countrySrc.includes("Is this random country generator free with no signup?") &&
-      countrySrc.includes('updated="2026-12-17"') &&
+      countrySrc.includes('updated="2026-12-18"') &&
       countrySrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
   {
@@ -116,14 +116,14 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Flip a Coin / Toss a Coin",
-    titleHooks: ["Flip a Coin", "Toss a Coin", "Heads or Tails", "Fair 50/50"],
-    descHooks: ["flip a coin", "toss a coin", "instant fair 50/50", "heads or tails flip", "heads and tails", "spacebar", "best of 3/5/7", "multi-toss", "no signup"],
+    startsWith: "Flip a Coin",
+    titleHooks: ["Flip a Coin", "Free 3D", "Heads or Tails", "Toss", "Fair 50/50"],
+    descHooks: ["flip a coin", "toss a coin", "instant fair 50/50", "heads or tails", "3d spin", "spacebar", "best of 3/5/7", "multi-toss", "no signup"],
     extraCheck: () =>
-      coinSrc.includes('heading={["Flip a Coin / Toss a Coin:", "Instant Heads or Tails (Fair 50/50)"]}') &&
+      coinSrc.includes('heading={["Flip a Coin:", "Free 3D Heads or Tails (Fair 50/50)"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
       coinSrc.includes("Can I flip a coin or toss heads and tails instantly with no signup?") &&
-      coinSrc.includes('const UPDATED = "2026-12-17"') &&
+      coinSrc.includes('const UPDATED = "2026-12-18"') &&
       coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
 ];

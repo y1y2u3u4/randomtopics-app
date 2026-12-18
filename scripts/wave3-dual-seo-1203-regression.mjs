@@ -79,8 +79,8 @@ const pages = [
     path: "/my-9-games",
     title: my9Title,
     description: my9Desc,
-    titleMust: ["My 9 Games", "3x3 Grid", "HD PNG"],
-    descMust: ["My 9 Games (#my9games) 3x3 grid", "no login"],
+    titleMust: ["My 9 Games", "3x3 Template", "Auto Box Art", "No Login"],
+    descMust: ["My 9 Games (#my9games) 3x3 template", "no login"],
     sitemapToken: "my-9-games",
   },
   {

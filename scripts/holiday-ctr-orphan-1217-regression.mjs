@@ -74,7 +74,7 @@ assert.ok(
   qotdPageSrc.includes("Where can I find Christmas or seasonal question of the day ideas?"),
   "/question-of-the-day: missing seasonal FAQ item",
 );
-assert.ok(qotdPageSrc.includes('updated="2026-12-17"'), "/question-of-the-day: FactSheet updated date");
+assert.ok(qotdPageSrc.includes('updated="2026-12-18"'), "/question-of-the-day: FactSheet updated date");
 
 // 3. /last-name-generator
 const lnTitle = lnPageSrc.match(/const TITLE = "([^"]+)";/)?.[1];

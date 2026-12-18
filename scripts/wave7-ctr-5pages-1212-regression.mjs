@@ -105,11 +105,11 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 12, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day",
-    titleHooks: ["Free", "QOTD", "120"],
-    descHooks: ["QOTD", "1-click copy", "120 instant ideas", "no login"],
+    titleHooks: ["Free Pick", "120 Ideas"],
+    descHooks: ["QOTD", "live vote", "120 free ideas", "1-click copy", "no login"],
     h1Check: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free QOTD is ready below") &&
+      qotdSrc.includes("Today’s free QOTD &amp; live vote are ready below") &&
       qotdSrc.includes('<DirectAnswer question="What is today\'s question of the day?">'),
   },
   {
@@ -117,11 +117,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Flags & Map", "Free", "1-Click"],
+    titleHooks: ["Free Flag, Capital & Map", "195"],
     descHooks: ["1–20", "instant", "195", "flag, capital, world map & continent filter", "no signup"],
     h1Check: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "195 Flags & Map"]}') &&
-      countrySrc.includes("flag, capital, world map link & continent filter") &&
+      countrySrc.includes('heading={["Random Country Generator:", "Free Flag, Capital & Map"]}') &&
+      countrySrc.includes("flag, capital, 1-tap world map & continent filter") &&
       countrySrc.includes("inShort="),
   },
   {

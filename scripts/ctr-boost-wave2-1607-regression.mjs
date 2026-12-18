@@ -110,12 +110,12 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games",
-    titleHooks: ["1-Min 3x3 Grid", "Free", "HD PNG", "Share", "No Login"],
-    descHooks: ["Make your My 9 Games (#my9games)", "3x3 grid", "box art", "HD PNG", "no watermark", "no login"],
+    titleHooks: ["Free", "3x3 Template", "Auto Box Art", "No Login"],
+    descHooks: ["Build your My 9 Games (#my9games)", "3x3 template", "box art", "HD PNG", "no watermark", "no login"],
     atfCheck: () =>
       my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}') &&
       my9Src.includes("compactHeroOnMobile") &&
-      my9Src.includes('updated="2026-12-17"'),
+      my9Src.includes('updated="2026-12-18"'),
   },
   {
     path: "/charades",

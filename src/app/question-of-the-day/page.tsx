@@ -35,11 +35,13 @@ export const revalidate = 3600;
 // Old desc (rollback, 2026-12-12, 146 chars): `Copy today's free Question of the Day in 1 click—or spin 120 curated ideas for class, work, kids & chats. Instant copy & daily archive. No signup.`
 // (2026-12-17 pre-holiday-countdown, 57 chars): `Question of the Day: Free QOTD + 120 Ideas (${day})`
 // Old desc (rollback, 2026-12-17 pre-holiday-countdown, 146 chars): `Get today's free Question of the Day (QOTD) in 1 click—or spin 120 curated ideas for class, work, kids & chats. Updated daily, free, no signup.`
+// (2026-12-17 holiday-ctr, 48-49 chars): `Question of the Day (${day}): 120 Free QOTD Ideas`
+// Old desc (rollback, 2026-12-17 holiday-ctr, 144 chars): `See today's free Question of the Day (QOTD) right now—or spin 120 instant ideas for classroom, work, kids & group chats. 1-click copy, no login.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day (${day}): 120 Free QOTD Ideas` },
-    description: `See today's free Question of the Day (QOTD) right now—or spin 120 instant ideas for classroom, work, kids & group chats. 1-click copy, no login.`,
+    title: { absolute: `Question of the Day (${day}): Free Pick + 120 Ideas` },
+    description: `Get today's Question of the Day (QOTD) + live vote right now—or spin 120 free ideas for classroom, work, kids & group chats. 1-click copy, no login.`,
     keywords: [
       "question of the day",
       "question of the day ideas",
@@ -89,6 +91,11 @@ const FAQ_ITEMS = [
     answer:
       "Use the December & Christmas QOTD card right below the generator to open our 40-prompt Christmas Question of the Day (2026 Christmas edition) for holiday parties, classrooms, and office teams, along with dedicated December, New Year, and January sets.",
   },
+  {
+    question: "Can I vote on today's question of the day or spin a random one for class, work, or kids?",
+    answer:
+      "Yes. Today's Question of the Day opens right at the top with a 1-tap quick vote (4 answers plus 'Something else'), 1-click copy for Slack, Teams, or class boards, and a Random Question spinner across 120 curated prompts in 5 categories—completely free with no login.",
+  },
 ];
 
 // The complete question bank is rendered below for reading and printing.
@@ -126,7 +133,7 @@ export default function QuestionOfTheDayPage() {
                 Question <span className="gradient-text">of the Day</span>
               </h1>
               <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-                Today’s free QOTD is ready below — copy in 1 click for classroom, Slack, kids, or group chat, or spin 120 instant ideas with no login.
+                Today’s free QOTD &amp; live vote are ready below — 1-click copy for classroom, Slack, kids, or group chat, or spin 120 instant ideas with no login.
               </p>
             </section>
 
@@ -247,7 +254,7 @@ export default function QuestionOfTheDayPage() {
 
         <FactSheet
           heading="Question of the Day at a glance"
-          updated="2026-12-17"
+          updated="2026-12-18"
           rows={[
             ["What it is", `A free daily question for classrooms, teams and families: ${QOTD_QUESTIONS.length} editor-written questions, one shown per day, plus a quick vote.`],
             ["Categories", QOTD_CATEGORIES.map((c) => `${c.label} (${QOTD_QUESTIONS.filter((q) => q.c === c.id).length})`).join(", ")],
