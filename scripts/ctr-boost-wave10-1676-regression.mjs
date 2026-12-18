@@ -92,14 +92,14 @@ assert.ok(nickDesc.length >= 135 && nickDesc.length <= 155, `/nickname-generator
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title must start with "Nickname Generator:": ${nickTitle}`);
 assert.ok(!nickTitle.includes("| RandomTopics"), "/nickname-generator must not append brand suffix");
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["Free", "Cute, Funny & Gaming", "No Login"]) {
+for (const h of ["150+", "Cute, Funny & Gaming", "Ideas", "Free"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["free nickname generator", "150+", "cute, funny, gaming, cool", "bff", "custom ideas", "1-click copy", "no login"]) {
+for (const h of ["free nickname generator", "150+", "cute, funny, gaming, cool", "bff", "50 custom picks", "1-click copy", "no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
-assert.ok(nickSrc.includes('heading={["Nickname Generator:", "Free Cute, Funny & Gaming"]}'), "/nickname-generator H1 mismatch");
-assert.ok(nickSrc.includes('const UPDATED = "2026-12-17";'), "/nickname-generator UPDATED must be 2026-12-17");
+assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Cute, Funny & Gaming Ideas"]}'), "/nickname-generator H1 mismatch");
+assert.ok(nickSrc.includes('const UPDATED = "2026-12-18";'), "/nickname-generator UPDATED must be 2026-12-18");
 assert.ok(nickSrc.includes("compactHeroOnMobile"), "/nickname-generator must keep compactHeroOnMobile");
 assert.ok(nickSrc.includes("Is this nickname generator free to use with no login or signup?"), "/nickname-generator missing new FAQ");
 assert.ok(nickSrc.includes('href: "/roll-a-username-codes"'), "/nickname-generator must preserve #444 /roll-a-username-codes inlink");
@@ -121,10 +121,10 @@ for (const h of ["無料", "ランダム", "出題", "面白い", "一覧"]) {
   assert.ok(gestureTitle.includes(h), `/ja/gesture-game-odai title missing "${h}" -> ${gestureTitle}`);
 }
 assert.ok(gestureDesc.length >= 70 && gestureDesc.length <= 80, `/ja/gesture-game-odai desc ${gestureDesc.length}/70-80: ${gestureDesc}`);
-for (const h of ["ジェスチャーゲームのお題154個", "無料ランダム出題", "7ジャンル", "パーティー", "登録不要"]) {
+for (const h of ["ジェスチャーゲームのお題154選", "無料ランダム出題", "7ジャンル", "パーティー", "登録不要"]) {
   assert.ok(gestureDesc.includes(h), `/ja/gesture-game-odai desc missing "${h}" -> ${gestureDesc}`);
 }
-assert.equal(gesture.title, "ジェスチャーゲーム お題 154選｜無料ランダム出題＆面白い一覧");
+assert.equal(gesture.title, "ジェスチャーゲーム お題 154選｜面白い・簡単〜難しい一覧＆無料ランダム出題");
 assert.equal(gesture.faq.length, 8, `/ja/gesture-game-odai faq count expected 8, got ${gesture.faq.length}`);
 assert.ok(
   gesture.faq.some((f) => f.question.includes("ジェスチャーゲームのお題を無料でランダム出題できますか")),

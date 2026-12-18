@@ -11,9 +11,12 @@ const PATH = "/woman-name-generator";
 // Rollback 2026-12-17 (Item #1678 Wave-11):
 // old title (56): "Woman Name Generator: 237 Female Names & Meanings (Free)"
 // old desc  (141): "Generate 237 real female first names from 15 cultures with origins, meanings, and matching surnames. Filter by era or style. Free, no signup."
-const TITLE = "Random Girl & Woman Name Generator: 237 Names (Free)";
+// Rollback 2026-12-18 (Item #1753 Wave-21):
+// old title (52): "Random Girl & Woman Name Generator: 237 Names (Free)"
+// old desc  (143): "Free random girl & woman name generator: 237 real female names from 15 cultures with meanings, surnames & 1-click copy. Filter by era. No login."
+const TITLE = "Random Girl Name Generator: 237 Real Woman Names (Free)";
 const DESCRIPTION =
-  "Free random girl & woman name generator: 237 real female names from 15 cultures with meanings, surnames & 1-click copy. Filter by era. No login.";
+  "Free random girl name generator with 237 real female & woman names from 15 cultures, meanings, surnames & 1-click copy. Draw 1–20 by era, no login.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Girl & Woman Name Generator — female names with origin and meaning" });
 
@@ -41,6 +44,7 @@ const FAQ = [
   { question: "How accurate are the meanings?", answer: "Only meanings that are widely agreed are included. For Chinese names the meaning depends on the character used, so those entries say so, and Korean names are given with the pure Korean word they come from." },
   { question: "How do I use this random girl name generator for characters or stories?", answer: "Pick one or more of the 15 cultures (English, Spanish, Japanese, Arabic, Nordic, African and more), choose Classic, Modern, Vintage, or Rare era, and roll 1, 5, 10, or 20 random girl and woman names at once — each paired with a surname, origin, and meaning." },
   { question: "Can I copy random girl and woman names in 1 click without logging in?", answer: "Yes. Generate up to 20 random girl or woman names in one click, then hit Copy results to paste your shortlist into story notes, RPG sheets, or character profiles, or Copy share link to save the batch — completely free with no login." },
+  { question: "How many random girl and woman name combinations can this generator make?", answer: `The bank pairs ${WOMAN_NAMES.length} real female first names across ${WOMAN_ORIGINS.length} cultures with 10 matching surnames per culture — ${womanGenerator.poolSize({}).toLocaleString()} authentic full-name combinations across Classic, Modern, Vintage, and Rare eras, all with origins and meanings.` },
 ];
 
 export default function WomanNameGeneratorPage() {
@@ -48,23 +52,30 @@ export default function WomanNameGeneratorPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Random Girl & Woman Name Generator"
-      heading={["Random Girl & Woman", "Name Generator"]}
-      intro={`Generate random girl & woman names from ${WOMAN_ORIGINS.length} cultures — ${WOMAN_NAMES.length} real female first names with origins, meanings, matching surnames & 1-click copy. Filter by era; free, no login.`}
+      name="Random Girl Name Generator"
+      heading={["Random Girl Name Generator:", "237 Female & Woman Names"]}
+      intro={`Generate 1–20 random girl & woman names from ${WOMAN_ORIGINS.length} cultures — ${WOMAN_NAMES.length} real female first names with origins, meanings, matching surnames & 1-click copy. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
+      compactHeroOnMobile
       inShort={
         <>
-          A random girl and woman name generator suggests real female names at random. This one gives {WOMAN_NAMES.length} real first names from{" "}
-          {WOMAN_ORIGINS.length} cultures, from English and Spanish to Japanese, Arabic and African, with the origin, the meaning and a
-          matching surname. Filter by classic, modern, vintage or rare. It is free, needs no login and every name can be copied in 1 click.
+          This free random girl name generator picks from {WOMAN_NAMES.length} real female and woman first names across{" "}
+          {WOMAN_ORIGINS.length} cultures ({womanGenerator.poolSize({}).toLocaleString()} full-name combinations) — from English and Spanish to
+          Japanese, Arabic, Nordic, and African — complete with origin, meaning, and a matching surname. Filter by Classic, Modern, Vintage,
+          or Rare era and draw 1–20 names with 1-click copy and zero login.
         </>
       }
       related={[
         { href: "/random-name-generator", label: "Random name generator" },
+        { href: "/nickname-generator", label: "Nickname generator" },
+        { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/last-name-generator", label: "Last name generator" },
+        { href: "/french-name-generator", label: "French name generator" },
+        { href: "/japanese-name-generator", label: "Japanese name generator" },
+        { href: "/random-person-generator", label: "Random person generator" },
         { href: "/fake-name-generator", label: "Fake name generator" },
       ]}
       content={

@@ -76,7 +76,7 @@ assert.ok(trTitle.startsWith("O mu Bu mu"), `/tr/bu-mu-su-mu title must front-lo
 for (const hook of ["Bu mu Şu mu", "70", "Ücretsiz"]) {
   assert.ok(trTitle.includes(hook), `/tr/bu-mu-su-mu title missing "${hook}": ${trTitle}`);
 }
-for (const hook of ["o mu bu mu", "bu mu şu mu", "70 eğlenceli soru", "ücretsiz"]) {
+for (const hook of ["o mu bu mu", "bu mu şu mu", "70 komik ve eğlenceli soru", "ücretsiz"]) {
   assert.ok(trDesc.toLowerCase().includes(hook), `/tr/bu-mu-su-mu desc missing "${hook}": ${trDesc}`);
 }
 assert.ok(trPage.title.startsWith("O mu Bu mu?") && trPage.title.includes("Bu mu Şu mu") && !/[{}]/.test(trPage.title), `/tr/bu-mu-su-mu H1: ${trPage.title}`);
