@@ -13,8 +13,11 @@ const TOTAL = MARVEL_CHARACTERS.length;
 // Rollback 2026-12-18 (Item #1712 Wave-15):
 // old title (58): `Random Marvel Character Generator: Free ${TOTAL} Heroes & Wheel`
 // old desc  (148): `Free instant random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, teams, wheel spinner & daily guess. No signup.`
-const TITLE = `Random Marvel Character Generator: ${TOTAL} Heroes (1-Click)`;
-const DESCRIPTION = `1-click random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, wheel spinner, daily guess & instant copy. No login.`;
+// Rollback 2026-12-18 (Item #1766 Wave-25):
+// old title (55): `Random Marvel Character Generator: ${TOTAL} Heroes (1-Click)`
+// old desc  (146): `1-click random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, wheel spinner, daily guess & instant copy. No login.`
+const TITLE = `Random Marvel Character Generator: ${TOTAL} Heroes, Free Wheel`;
+const DESCRIPTION = `Free random Marvel character generator: roll ${TOTAL} heroes, villains & anti-heroes in 1 click with powers, wheel spinner & daily guess. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-marvel-character-generator", title: TITLE, description: DESCRIPTION, alt: "Random Marvel Character Generator — comic books, a prize wheel and dice" });
 
@@ -64,6 +67,10 @@ const FAQ = [
     question: "Can I copy random Marvel characters in 1 click with no login?",
     answer: `Yes. Draw 1, 3, 5, or 10 of the ${TOTAL} Marvel characters in one click, copy any card or hit Copy all characters, or copy a share link for your team or wheel — completely free with no login or signup.`,
   },
+  {
+    question: "Does this Marvel generator include Avengers, X-Men, and Spider-Man without repeats?",
+    answer: `Yes. You can filter across ${TEAMS.length} teams (including Avengers, X-Men, Spider-Man allies/foes, Guardians of the Galaxy, and Fantastic Four) or only MCU/on-screen picks, and drawn characters never repeat until you exhaust your current filter.`,
+  },
 ];
 
 export default function RandomMarvelCharacterGeneratorPage() {
@@ -72,8 +79,8 @@ export default function RandomMarvelCharacterGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Marvel Character Generator"
-      heading={["Random Marvel Character Generator:", `${TOTAL} Heroes & Wheel`]}
-      intro={`Roll ${TOTAL} Marvel heroes, villains & anti-heroes in 1 click — filter by team or era, spin the wheel, guess the daily character & instant copy. Free, no login.`}
+      heading={["Random Marvel Character Generator:", `${TOTAL} Heroes & Free Wheel`]}
+      intro={`Roll ${TOTAL} Marvel heroes, villains & anti-heroes in 1 click — filter by team, era or MCU, spin the free wheel, or play the daily guess. Instant copy, no signup.`}
       description={DESCRIPTION}
       hero={{ src: "/generators/hero/marvel.webp", alt: "Comic books, a small prize wheel, dice and an original caped toy hero" }}
       heroHideOnShort

@@ -68,11 +68,11 @@ const pages = [
     title: extractConst(marvelSrc, "TITLE", { TOTAL: marvelTotal }),
     desc: extractConst(marvelSrc, "DESCRIPTION", { TOTAL: marvelTotal }),
     startsWith: "Random Marvel Character Generator:",
-    titleHooks: ["Random Marvel Character Generator", String(marvelTotal), "Heroes", "1-Click"],
-    descHooks: ["1-click", "random marvel character generator", String(marvelTotal), "wheel spinner", "instant copy", "no login"],
+    titleHooks: ["Random Marvel Character Generator", String(marvelTotal), "Heroes", "Free Wheel"],
+    descHooks: ["free random marvel character generator", String(marvelTotal), "1 click", "wheel spinner", "daily guess", "no signup"],
     minFaq: 6,
     extra: () =>
-      marvelSrc.includes('heading={["Random Marvel Character Generator:", `${TOTAL} Heroes & Wheel`]}') &&
+      marvelSrc.includes('heading={["Random Marvel Character Generator:", `${TOTAL} Heroes & Free Wheel`]}') &&
       marvelSrc.includes("Can I copy random Marvel characters in 1 click with no login?") &&
       marvelSrc.includes('updated="2026-12-18"') &&
       marvelSrc.includes("not affiliated with"),
@@ -83,11 +83,11 @@ const pages = [
     title: extractConst(xmasSrc, "TITLE", { 'COMBOS.toLocaleString("en-US")': xmasCombosFmt }),
     desc: extractConst(xmasSrc, "DESCRIPTION", { 'COMBOS.toLocaleString("en-US")': xmasCombosFmt }),
     startsWith: "Christmas Name Generator:",
-    titleHooks: ["Christmas Name Generator", xmasCombosFmt, "Funny", "Santa", "1-Click"],
-    descHooks: ["1-click", "christmas name generator", xmasCombosFmt, "secret santa", "birth-month chart", "instant copy", "no login"],
+    titleHooks: ["Christmas Name Generator", "Free", xmasCombosFmt, "Funny", "Secret Santa"],
+    descHooks: ["free christmas name generator", xmasCombosFmt, "secret santa", "1 click", "birth-month chart", "no signup"],
     minFaq: 5,
     extra: () =>
-      xmasSrc.includes('heading={["Christmas Name Generator:", `${COMBOS.toLocaleString("en-US")} Funny & Secret Santa`]}') &&
+      xmasSrc.includes('heading={["Christmas Name Generator:", `Free ${COMBOS.toLocaleString("en-US")} Funny & Secret Santa`]}') &&
       xmasSrc.includes("Can I copy Christmas & Secret Santa names in 1 click without logging in?") &&
       xmasSrc.includes('updated="2026-12-18"'),
   },

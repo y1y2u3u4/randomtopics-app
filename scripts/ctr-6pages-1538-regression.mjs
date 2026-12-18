@@ -122,10 +122,10 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["Generador Gratis", "320 Preguntas"],
-    descHooks: ["generador gratis con 320 temas de conversación", "en 1 clic", "16 categorías", "WhatsApp", "sin registro"],
+    titleHooks: ["320 Preguntas", "para Hablar", "Gratis"],
+    descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "WhatsApp", "sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas (Generador Gratis)"') &&
+      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"') &&
       esConvSrc.includes("<FaqSchema"),
   },
   {
