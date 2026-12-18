@@ -25,13 +25,13 @@ const coinTitle = coinSrc.match(/const TITLE = "([^"]+)";/)?.[1];
 const coinDesc = coinSrc.match(/const DESCRIPTION =\s*\n?\s*"([^"]+)";/)?.[1];
 assert.ok(coinTitle && coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle?.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc && coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc?.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Flip a Coin / Toss a Coin"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Flip a Coin"), `/coin-flip title prefix: ${coinTitle}`);
 assert.ok(/heads or tails/i.test(coinTitle), `/coin-flip title missing heads or tails: ${coinTitle}`);
 assert.ok(/50\/50/.test(coinTitle), `/coin-flip title missing 50/50: ${coinTitle}`);
-for (const hook of ["flip a coin", "toss a coin", "50/50", "heads or tails flip", "heads and tails", "spacebar", "best of 3/5/7", "multi-toss", "no signup"]) {
+for (const hook of ["flip a coin", "toss a coin", "50/50", "heads or tails", "3d spin", "spacebar", "best of 3/5/7", "multi-toss", "no signup"]) {
   assert.ok(coinDesc.toLowerCase().includes(hook), `/coin-flip desc missing "${hook}": ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Flip a Coin / Toss a Coin:", "Instant Heads or Tails (Fair 50/50)"]}'), "/coin-flip: upgraded H1 missing");
+assert.ok(coinSrc.includes('heading={["Flip a Coin:", "Free 3D Heads or Tails (Fair 50/50)"]}'), "/coin-flip: upgraded H1 missing");
 assert.ok(coinSrc.includes("compactHeroOnMobile"), "/coin-flip: compactHeroOnMobile must stay enabled");
 assert.ok(coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/coin-flip: canonical/hreflang must stay intact");
 console.log(`PASS /coin-flip: title=${coinTitle.length}/58 desc=${coinDesc.length}/148`);

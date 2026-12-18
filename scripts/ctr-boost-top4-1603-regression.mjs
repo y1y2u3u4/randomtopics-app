@@ -100,12 +100,12 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Flags & Map", "Free", "1-Click"],
+    titleHooks: ["Free Flag, Capital & Map", "195"],
     descHooks: ["random country generator", "1–20", "195", "flag, capital, world map & continent filter", "no repeats", "no signup"],
     atfCheck: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "195 Flags & Map"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "Free Flag, Capital & Map"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
-      countrySrc.includes('updated="2026-12-17"'),
+      countrySrc.includes('updated="2026-12-18"'),
   },
   {
     path: "/wheel-of-names",

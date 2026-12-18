@@ -24,9 +24,11 @@ const PATH = "/random-country-generator";
 // Old desc  (rollback, 2026-12-15 #1538, 143 chars): "Free instant random country generator with flag, capital, 1-click map & continent filter for all 195 nations. Pick 1–20, no repeats, no signup."
 // Old title (rollback, 2026-12-16 #1603, 58 chars): "Random Country Generator: Pick Flag & Map (Free, No Login)"
 // Old desc  (rollback, 2026-12-16 #1603, 146 chars): "Pick 1–20 random countries instantly from all 195 UN nations with flag, capital, 1-click world map & continent filter. No repeats, free, no login."
-const TITLE = "Random Country Generator: 195 Flags & Map (Free, 1-Click)";
+// Old title (rollback, 2026-12-17 #1644 Wave-8, 57 chars): "Random Country Generator: 195 Flags & Map (Free, 1-Click)"
+// Old desc  (rollback, 2026-12-17 #1644 Wave-8, 145 chars): "Free instant random country generator: 1-click pick 1–20 of 195 nations with flag, capital, world map & continent filter. No repeats, no signup."
+const TITLE = "Random Country Generator: Free Flag, Capital & Map (195)";
 const DESCRIPTION =
-  "Free instant random country generator: 1-click pick 1–20 of 195 nations with flag, capital, world map & continent filter. No repeats, no signup.";
+  "Free random country generator: pick 1–20 of 195 nations in 1 tap—instant flag, capital, world map & continent filter. No repeats, copy, no signup.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator With Flag & Map — world flags" });
 
@@ -79,6 +81,10 @@ const FAQ = [
     question: "Is this random country generator free with no signup?",
     answer: "Yes. Generate 1, 5, 10, or 20 random countries in 1 click from all 195 UN nations, filter by continent or population band, open any pick on the world map, and copy the list completely free with no signup.",
   },
+  {
+    question: "Can I pick a random country with its flag, capital, and map in 1 tap?",
+    answer: "Yes. Tap Generate at the top of the page to pick 1, 5, 10, or 20 random countries from all 195 UN nations—each card includes the flag, capital city, continent, population band, and a 1-tap View on Map link with no repeats and no signup.",
+  },
 ];
 
 export default function RandomCountryGeneratorPage() {
@@ -87,11 +93,11 @@ export default function RandomCountryGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Country Generator"
-      heading={["Random Country Generator:", "195 Flags & Map"]}
+      heading={["Random Country Generator:", "Free Flag, Capital & Map"]}
       compactHeroOnMobile
-      intro="1-click pick 1–20 random countries from all 195 UN nations with flag, capital, world map link & continent filter — free instant generator, no signup."
+      intro="Tap Generate below to pick 1–20 random countries from all 195 UN nations—with flag, capital, 1-tap world map & continent filter. No repeats, no signup."
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       inShort="Click Generate to pick 1, 5, 10, or 20 random real countries instantly from all 195 UN nations, complete with flag, capital, continent, and a 1-click View on Map link. Filter by continent or population band with no repeats, then copy the list or share a link — free and no signup."
       related={[

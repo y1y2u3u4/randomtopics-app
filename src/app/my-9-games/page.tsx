@@ -18,9 +18,11 @@ const PATH = "/my-9-games";
 // Old desc  (rollback, 2026-12-13 Wave-8, 146 chars): "Free My 9 Games (#my9games) 3x3 top 9 games grid template. Auto-search box art, drag to rank & export instant HD PNG with no watermark. No signup."
 // Old title (rollback, 2026-12-16 Wave-2 #1607, 54 chars): "My 9 Games: Make Your 3x3 Grid Free (HD PNG, No Login)"
 // Old desc  (rollback, 2026-12-16 Wave-2 #1607, 146 chars): "Make your My 9 Games (#my9games) 3x3 grid in seconds: auto-search box art, drag to rank & download HD PNG or Story. Free, no watermark, no login."
-const TITLE = "My 9 Games: 1-Min 3x3 Grid — Free HD PNG & Share, No Login";
+// Old title (rollback, 2026-12-17 Wave-12 #1684, 58 chars): "My 9 Games: 1-Min 3x3 Grid — Free HD PNG & Share, No Login"
+// Old desc  (rollback, 2026-12-17 Wave-12 #1684, 148 chars): "Make your My 9 Games (#my9games) 3x3 grid in 1 min: auto-search box art, drag to rank & 1-click export HD PNG or share link. No watermark, no login."
+const TITLE = "My 9 Games: Free 3x3 Template — Auto Box Art, No Login";
 const DESCRIPTION =
-  "Make your My 9 Games (#my9games) 3x3 grid in 1 min: auto-search box art, drag to rank & 1-click export HD PNG or share link. No watermark, no login.";
+  "Build your My 9 Games (#my9games) 3x3 template: search games to auto-fill box art, drag to rank & export HD PNG or Story. No watermark, no login.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
@@ -48,6 +50,7 @@ const FAQ = [
   { question: "Is this the my9games site?", answer: "No. my9games.net and my9games.app are separate My 9 Games makers run by other people; this is the free My 9 Games template on Random Topics. It does the same job — search nine games, get a 3×3 image for your #my9games post — and adds a 1080×1920 story size, a share link that keeps your picks, your own photo for any square, and sister grids for albums, movies, anime and books." },
   { question: "How do I make an “about me” videogames grid?", answer: "Type “About me: videogames” (or “About me — games”) as the title, search the nine video games that say the most about you and tap their covers into the 3×3 grid, then Download PNG or Share image. It is the same My 9 Games grid people pin to their profile as an about-me post." },
   { question: "My 9 Games or My 9 grid — which should I use?", answer: "Use this My 9 Games template when your picks are video games: it searches games and adds the box art for you. Use the My 9 grid maker when you want to fill the squares with your own photos or screenshots — anything at all." },
+  { question: "Does this My 9 Games template auto-fill video game box art for free?", answer: "Yes. Search any game title above the 3×3 grid and tap a match to auto-fill its box art into the next square—covering Nintendo, PlayStation, Xbox, PC, indie, and retro titles—or upload your own image for any square. Export a watermark-free 1080×1080 HD PNG, Story, or share link with no login." },
 ];
 
 export default function MyNineGamesPage() {
@@ -58,9 +61,9 @@ export default function MyNineGamesPage() {
       path={PATH}
       name="My 9 Games"
       heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}
-      intro="Build your 3×3 video game grid in 1 minute with no login: search any title to auto-fill box art, drag to rank & 1-click export HD PNG, Story, or share link."
+      intro="Search 9 games below to auto-fill box art for your 3×3 grid (9 Games That Shaped Me)—drag to rank & 1-click export HD PNG or Story. Free, no login."
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/roll-a-username-codes", label: "Roll a Username codes" }]}
       inShort="Search any video game, tap nine covers into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Box art comes from each game's Wikipedia article — Nintendo, PlayStation, Xbox, PC and retro — and you can upload your own picture for anything missing."

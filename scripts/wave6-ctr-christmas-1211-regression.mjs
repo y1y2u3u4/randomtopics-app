@@ -58,7 +58,7 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games",
-    titleHooks: ["1-Min", "3x3 Grid", "Free", "HD PNG", "No Login"],
+    titleHooks: ["Free", "3x3 Template", "Auto Box Art", "No Login"],
     h1Check: () => my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}'),
   },
   {
