@@ -113,7 +113,7 @@ for (const f of ["src/app/sitemap.ts", "src/i18n/config.ts", "public/llms.txt", 
 console.log("PASS bidirectional internal links & sitemap/llms/i18n/adPublicPaths sync");
 
 // 5. Hard redlines: existing high-traffic pages preserve exact Title & H1
-assert.ok(read("src/app/would-you-rather/page.tsx").includes('const TITLE = "Would You Rather Generator: 60+ Clean Questions (Free)";'), "/would-you-rather title must stay untouched");
+assert.ok(read("src/app/would-you-rather/page.tsx").includes('const TITLE = "Would You Rather Generator: 60+ Free Questions (1-Click)";'), "/would-you-rather title must stay aligned with Wave-28");
 assert.ok(xmasTriviaPage.includes('const TITLE = `Christmas Trivia — ${COUNT} Questions and Answers, With Timer & Scoreboard`;'), "/trivia-questions/christmas title must stay untouched");
 assert.equal(xmasWyr.title, "Christmas Would You Rather: 48 Holiday Questions", "/would-you-rather/christmas title must stay untouched");
 assert.equal(xmasWyr.h1, "Christmas Would You Rather Questions", "/would-you-rather/christmas H1 must stay untouched");

@@ -93,13 +93,13 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games:",
-    titleHooks: ["Free", "3x3 Template", "Auto Box Art", "No Login"],
-    descHooks: ["my 9 games (#my9games)", "3x3 template", "auto-fill box art", "drag to rank", "export hd png or story", "no watermark", "no login"],
+    titleHooks: ["Free", "3x3 Grid Maker", "1-Click", "HD PNG", "No Login"],
+    descHooks: ["my 9 games (#my9games)", "3x3 grid", "auto-fill box art", "drag to rank", "1080×1080 hd png or story", "no watermark", "no login"],
     extra: () =>
       !/my9games/i.test(extractConst(my9Src, "TITLE")) &&
       my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}') &&
       my9Src.includes("compactHeroOnMobile") &&
-      my9Src.includes('updated="2026-12-18"') &&
+      my9Src.includes('updated="2026-12-19"') &&
       my9Src.includes("faq={FAQ}") &&
       my9Src.includes("Does this My 9 Games template auto-fill video game box art for free?") &&
       (my9Src.match(/<FaqSchema\b/g) || []).length === 0 &&
@@ -113,12 +113,12 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 18, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day (",
-    titleHooks: ["Free Pick", "120 Ideas"],
-    descHooks: ["today's question of the day (qotd)", "live vote", "120 free ideas", "classroom, work, kids & group chats", "1-click copy", "no login"],
+    titleHooks: ["1-Tap QOTD", "120 Ideas"],
+    descHooks: ["today's question of the day (qotd)", "live vote", "120 instant ideas", "class, slack, kids & group chats", "1-click copy", "no login"],
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
       qotdSrc.includes("Today’s free QOTD &amp; live vote are ready below") &&
-      qotdSrc.includes('updated="2026-12-18"') &&
+      qotdSrc.includes('updated="2026-12-19"') &&
       (qotdSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       qotdSrc.includes("Can I vote on today's question of the day or spin a random one for class, work, or kids?") &&
       qotdSrc.includes("mv-content-question-of-the-day") &&

@@ -53,9 +53,9 @@ const pages = [
     path: "/would-you-rather",
     title: wyrTitle,
     description: wyrDesc,
-    expectedTitle: "Would You Rather Generator: 60+ Clean Questions (Free)",
+    expectedTitle: "Would You Rather Generator: 60+ Free Questions (1-Click)",
     expectedDesc:
-      "Generate 60+ clean Would You Rather questions with a no-repeat deck. One click per dilemma for parties, road trips & classrooms. Free, no signup.",
+      "Play 60+ clean Would You Rather questions in 1 click—no-repeat deck for parties, couples, kids, classrooms & road trips. Printable, free, no login.",
     sitemapToken: "would-you-rather",
   },
   {

@@ -64,8 +64,8 @@ const pages = [
     title: my9Title,
     desc: my9Desc,
     startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3 Template", "Auto Box Art", "No Login"],
-    descHooks: ["Build your My 9 Games (#my9games)", "box art", "HD PNG", "no watermark", "no login"],
+    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "No Login"],
+    descHooks: ["Make your My 9 Games (#my9games)", "box art", "HD PNG", "no watermark", "no login"],
     h1Check: () => my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}'),
   },
   {

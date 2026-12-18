@@ -57,15 +57,15 @@ assert.ok(my9Title.startsWith("My 9 Games:"), `/my-9-games title must front-load
 assert.ok(!/my9games/i.test(my9Title), `/my-9-games must not put competitor brand in title: ${my9Title}`);
 assert.ok(!my9Title.includes("| RandomTopics"), "/my-9-games must not append brand suffix");
 assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games must use title.absolute");
-for (const h of ["Free", "3x3 Template", "Auto Box Art", "No Login"]) {
+for (const h of ["Free", "3x3 Grid Maker", "1-Click", "HD PNG", "No Login"]) {
   assert.ok(my9Title.includes(h), `/my-9-games title missing "${h}" -> ${my9Title}`);
 }
-for (const h of ["my 9 games (#my9games)", "3x3 template", "box art", "drag to rank", "export hd png", "story", "no watermark", "no login"]) {
+for (const h of ["my 9 games (#my9games)", "3x3 grid", "box art", "drag to rank", "hd png", "story", "no watermark", "no login"]) {
   assert.ok(my9Desc.toLowerCase().includes(h), `/my-9-games desc missing "${h}" -> ${my9Desc}`);
 }
 assert.ok(my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}'), "/my-9-games H1 mismatch");
 assert.ok(my9Src.includes("compactHeroOnMobile"), "/my-9-games must preserve compactHeroOnMobile");
-assert.ok(my9Src.includes('updated="2026-12-18"'), "/my-9-games updated must be 2026-12-18");
+assert.ok(my9Src.includes('updated="2026-12-19"'), "/my-9-games updated must be 2026-12-19");
 assert.ok(my9Src.includes("Do I need to log in or sign up to make and export a My 9 Games 3×3 grid?"), "/my-9-games missing no-login 1-min FAQ");
 assert.ok(my9Src.includes('question: "Is this the my9games site?"'), "/my-9-games must keep honest my9games FAQ");
 assert.equal((my9Src.match(/<FaqSchema\b/g) || []).length, 0, "/my-9-games must rely on GeneratorPageShell FaqSchema (no duplicate)");
@@ -83,15 +83,15 @@ assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 152, `/
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title must front-load "Speech Topic Generator:": ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech must not put competitor brand in title: ${speechTitle}`);
 assert.ok(!speechTitle.includes("| RandomTopics"), "/speech must not append brand suffix");
-for (const h of ["296", "Free", "Instant", "Topics", "Timer"]) {
+for (const h of ["296", "Free", "Topics", "Outline", "Timer"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["free instant speech topic generator", "296", "persuasive, informative, impromptu & 1-minute topics", "3 talking points", "practice timer", "no login"]) {
+for (const h of ["1–10 free speech topics", "296", "persuasive, informative & impromptu prompts", "3-point outline", "1–5 min timer", "no login"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
 assert.ok(speechSrc.includes('title="Speech Topic Generator"'), "/speech H1 mismatch");
 assert.ok(speechSrc.includes("compactMobileHero"), "/speech must preserve compactMobileHero");
-assert.ok(speechSrc.includes('dateModified: "2026-12-18"'), "/speech WebApplication dateModified must be 2026-12-18");
+assert.ok(speechSrc.includes('dateModified: "2026-12-19"'), "/speech WebApplication dateModified must be 2026-12-19");
 assert.equal((speechSrc.match(/<FaqSchema\b/g) || []).length, 1, "/speech must mount exactly one <FaqSchema>");
 assert.ok(speechSrc.includes('question: "How does this random speech topic generator work with no login?"'), "/speech missing no-login FAQ");
 assert.ok(speechSrc.includes('question: "Is this Speech Topic Gen (speechtopicgen.com)?"'), "/speech must keep honest speechtopicgen FAQ");

@@ -63,8 +63,8 @@ const pages = [
     path: "/speech",
     title: speechTitle,
     description: speechDesc,
-    titleMust: ["Speech Topic Generator", "296 Free Instant Topics", "Timer"],
-    descMust: ["persuasive, informative, impromptu & 1-minute topics", "No login"],
+    titleMust: ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"],
+    descMust: ["persuasive, informative & impromptu prompts", "No login"],
     sitemapToken: '"/speech"',
   },
   {
@@ -79,8 +79,8 @@ const pages = [
     path: "/my-9-games",
     title: my9Title,
     description: my9Desc,
-    titleMust: ["My 9 Games", "3x3 Template", "Auto Box Art", "No Login"],
-    descMust: ["My 9 Games (#my9games) 3x3 template", "no login"],
+    titleMust: ["My 9 Games", "3x3 Grid Maker", "HD PNG", "No Login"],
+    descMust: ["My 9 Games (#my9games) 3x3 grid", "no login"],
     sitemapToken: "my-9-games",
   },
   {

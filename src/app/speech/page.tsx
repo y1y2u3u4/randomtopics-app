@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import NextGenerator from "@/components/NextGenerator";
 import { IMPROMPTU_COLLECTIONS } from "@/data/impromptuCollections";
 import { SelectedTopicPractice } from "@/components/TopicHandoff";
@@ -9,7 +10,6 @@ import EditorsPicks from "@/components/EditorsPicks";
 import { ModeIllustration } from "@/components/CategoryIllustration";
 import type { Topic } from "@/data/types";
 import { SPEECH_WARMUP_TOPIC } from "@/lib/speech/warmup";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
 import FaqSchema from "@/components/FaqSchema";
@@ -26,9 +26,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-17 Wave-3, 147 chars): "Free instant speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics with talking points & practice timer. No signup."
   // Old title (rollback, 2026-12-17 #1684, 54 chars): "Random Speech Topic Generator: 296 Free Topics & Timer"
   // Old desc  (rollback, 2026-12-17 #1684, 143 chars): "Free random speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics, 3 talking points & practice timer. No login."
-  title: { absolute: "Speech Topic Generator: 296 Free Instant Topics & Timer" },
+  // Old title (rollback, 2026-12-18 Wave-17 #1735, 55 chars): "Speech Topic Generator: 296 Free Instant Topics & Timer"
+  // Old desc  (rollback, 2026-12-18 Wave-17 #1735, 148 chars): "Free instant speech topic generator: roll 296 persuasive, informative, impromptu & 1-minute topics with 3 talking points & practice timer. No login."
+  title: { absolute: "Speech Topic Generator: 296 Free Topics, Outline & Timer" },
   description:
-    "Free instant speech topic generator: roll 296 persuasive, informative, impromptu & 1-minute topics with 3 talking points & practice timer. No login.",
+    "Roll 1–10 free speech topics in 1 click from 296 persuasive, informative & impromptu prompts—each with a 3-point outline & 1–5 min timer. No login.",
   keywords: [
     "random speech topic generator",
     "speech topic generator",
@@ -144,6 +146,11 @@ const FAQ_ITEMS = [
     answer:
       "Yes. Teachers, students, job seekers, and Toastmasters clubs use this random speech topic generator for 1-minute warm-ups, 2-minute Table Topics drills, 5-minute class speeches, and persuasive or informative presentations. Copy, save, or share any topic in one click.",
   },
+  {
+    question: "Does every generated speech topic include an outline and practice timer?",
+    answer:
+      "Yes. Every one of our 296 persuasive, informative, impromptu, and Toastmasters speech topics opens with 3 ready-to-use talking points (a fast 3-point outline) plus a built-in 1, 2, 3, or 5-minute speech timer and optional 60-second clarity feedback—free, no login.",
+  },
 ];
 
 export default function SpeechPage() {
@@ -161,7 +168,7 @@ export default function SpeechPage() {
             description: metadata.description,
             applicationCategory: "EducationalApplication",
             operatingSystem: "Any",
-            dateModified: "2026-12-18",
+            dateModified: "2026-12-19",
             offers: {
               "@type": "Offer",
               price: "0",
@@ -190,7 +197,7 @@ export default function SpeechPage() {
         <TopicGenerator
           initialMode="speech"
           title="Speech Topic Generator"
-          subtitle="Tap Generate for an instant free speech topic from 296 prompts with 3 talking points and a built-in 1–5 min practice timer—no signup."
+          subtitle="Click Generate below for 1–10 free speech topics from 296 prompts—each with a 3-point speaking outline & 1–5 min practice timer. No login."
           contentSource="speech_hub"
           compactMobileHero
           speechPractice
@@ -209,9 +216,9 @@ export default function SpeechPage() {
           intro="Pick the speech type first; it decides what a good topic looks like and which page to start from."
           columns={["Speech type", "Goal", "Typical length", "Start here"]}
           rows={[
-            ["Informative", "Teach the audience something they did not know, with examples or numbers", "Set by your class or event", <Link prefetch={false} key="i" href="/speech/informative" className="text-[var(--neon-cyan)] hover:underline">Informative speech topics</Link>],
-            ["Persuasive", "Change a belief or get the audience to act, with reasons and evidence", "Set by your class or event", <Link prefetch={false} key="p" href="/speech/persuasive" className="text-[var(--neon-cyan)] hover:underline">Persuasive speech topics</Link>],
-            ["Impromptu / Table Topics", "Answer a surprise question with a clear point and one example", "1–2 minutes (Toastmasters: green 1:00, red 2:00)", <Link prefetch={false} key="t" href="/table-topics-generator" className="text-[var(--neon-cyan)] hover:underline">Table topics generator</Link>],
+            ["Informative", "Teach the audience something they did not know, with examples or numbers", "Set by your class or event", <a key="i" href="/speech/informative" className="text-[var(--neon-cyan)] hover:underline">Informative speech topics</a>],
+            ["Persuasive", "Change a belief or get the audience to act, with reasons and evidence", "Set by your class or event", <a key="p" href="/speech/persuasive" className="text-[var(--neon-cyan)] hover:underline">Persuasive speech topics</a>],
+            ["Impromptu / Table Topics", "Answer a surprise question with a clear point and one example", "1–2 minutes (Toastmasters: green 1:00, red 2:00)", <a key="t" href="/table-topics-generator" className="text-[var(--neon-cyan)] hover:underline">Table topics generator</a>],
             ["Quick practice", "Warm up: say one point, one reason, one example out loud", "60 seconds", "Generator above, with timer and one tip"],
           ]}
         />
@@ -258,21 +265,21 @@ export default function SpeechPage() {
                   href: "/presentation-topic-generator",
                 },
               ].map((path) => (
-                <Link prefetch={false}
+                <a
                   key={path.href}
                   href={path.href}
                   className="rounded-xl border border-white/10 p-4 hover:border-[var(--neon-cyan)]/30 hover:bg-[rgba(0,229,255,0.04)] transition-colors"
                 >
                   <span className="block text-sm font-semibold text-[var(--text-primary)]">{path.title} →</span>
                   <span className="block mt-1 text-xs leading-5 text-[var(--text-muted)]">{path.detail}</span>
-                </Link>
+                </a>
               ))}
             </div>
             <p className="mt-4 text-xs text-[var(--text-muted)]">
               Running a club round? Use the focused{" "}
-              <Link prefetch={false} href="/table-topics-generator" className="text-[var(--neon-cyan)] hover:underline">
+              <a href="/table-topics-generator" className="text-[var(--neon-cyan)] hover:underline">
                 Table Topics generator
-              </Link>{" "}
+              </a>{" "}
               to draw prompts without browsing the full list.
             </p>
           </div>
@@ -289,9 +296,9 @@ export default function SpeechPage() {
                 Our built-in <strong>speech practice timer</strong> helps you develop impromptu speaking skills.
                 Generate a speech topic, start the timer, and practice delivering a 1, 2, 3, or 5-minute
                 speech on the spot. This is the same technique used in{" "}
-                <Link prefetch={false} href="/topics/toastmasters-table-topics" className="text-[var(--neon-cyan)] hover:underline">
+                <a href="/topics/toastmasters-table-topics" className="text-[var(--neon-cyan)] hover:underline">
                   Toastmasters Table Topics practice
-                </Link>{" "}
+                </a>{" "}
                 and speech competitions worldwide.
               </p>
               <p>
@@ -346,12 +353,17 @@ export default function SpeechPage() {
               </div>
               <p>
                 Looking for a broader starting point before choosing a speaking angle? Use the dedicated{" "}
-                <Link prefetch={false} href="/random-subject-generator" className="text-[var(--neon-cyan)] hover:underline">
+                <a href="/random-subject-generator" className="text-[var(--neon-cyan)] hover:underline">
                   random subject generator
-                </Link>{" "}
-                to pick a field first. For writing prompts, use the{" "}
-                <Link prefetch={false} href="/writing-topic-generator" className="text-[var(--neon-cyan)] hover:underline">writing topic generator</Link>
-                {" "}instead.
+                </a>{" "}
+                to pick a field first. For writing prompts or debates, try the{" "}
+                <a href="/writing-topic-generator" className="text-[var(--neon-cyan)] hover:underline">writing topic generator</a>{" "}
+                or{" "}
+                <a href="/debate" className="text-[var(--neon-cyan)] hover:underline">debate topic generator</a>. Warming up a class or club? Start with today&apos;s{" "}
+                <a href="/question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">question of the day</a>{" "}
+                or quick{" "}
+                <a href="/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">Would You Rather</a>{" "}
+                dilemmas.
               </p>
             </div>
           </div>
@@ -380,14 +392,14 @@ export default function SpeechPage() {
               { title: "Presentation Topic Generator", href: "/presentation-topic-generator" },
               ...IMPROMPTU_COLLECTIONS.map((c) => ({ title: c.h1, href: c.path })),
             ].map((item) => (
-              <Link prefetch={false}
+              <a
                 key={item.href}
                 href={item.href}
                 className="glass-card p-5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--neon-cyan)] transition-all hover:translate-y-[-2px] hover:border-[var(--neon-cyan)]/30"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {item.title} →
-              </Link>
+              </a>
             ))}
           </div>
         </section>
