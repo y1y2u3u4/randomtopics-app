@@ -29,6 +29,10 @@ export interface WheelTemplate {
   ogPaper: string[];
   /** Optional closing paragraph with extra context. */
   more?: string;
+  /** Optional last-updated ISO date (defaults to "2026-10-28"). */
+  updated?: string;
+  /** Tighter hero on phones so the spinning wheel stays above the fold. */
+  compactHeroOnMobile?: boolean;
 }
 
 const NAMES12 = "Alex\nBlake\nCasey\nDana\nEllis\nFinn\nGray\nHarper\nIndy\nJules\nKai\nLane";
@@ -37,16 +41,20 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
   {
     slug: "food-wheel",
     pageId: "food_wheel",
-    title: "Food Wheel — Spin to Pick What to Eat Tonight",
+    // Old title (rollback, 2026-12-19 pre-Wave-32, 45 chars): "Food Wheel — Spin to Pick What to Eat Tonight"
+    // Old desc  (rollback, 2026-12-19 pre-Wave-32, 174 chars): "Can't decide what to eat? Spin the food wheel for a dinner idea. Edit the foods, add your favourite takeaways, give some dishes better odds and share the wheel. Free, no signup."
+    title: "What Should I Eat? Free Food Wheel & Random Meal Picker",
     description:
-      "Can't decide what to eat? Spin the food wheel for a dinner idea. Edit the foods, add your favourite takeaways, give some dishes better odds and share the wheel. Free, no signup.",
-    heading: ["Food", "Wheel"],
+      "What should I eat? Spin our free food wheel & random food generator for instant dinner, lunch & takeout ideas. Edit dishes, add weights—no login.",
+    heading: ["What Should I Eat?", "Free Food Wheel"],
     name: "Food Wheel",
-    intro: "Spin to decide what to eat. Swap in your own dishes, takeaways or cuisines.",
+    intro: "Can't decide what to eat tonight? Spin the 12-dish food wheel for instant dinner, lunch, or takeout picks—edit your own list, weight favorites & share free.",
+    updated: "2026-12-19",
+    compactHeroOnMobile: true,
     inShort:
-      "Press Spin and the food wheel picks a meal at random from the 12 dishes on it. Replace them with what is actually in your kitchen or on your delivery app, give favourites extra weight, and tick remove the winner to rule out what you already ate. Free, no signup, and your list stays in your browser.",
+      "Press Spin to answer what should I eat in one click from 12 starter dinners on the food wheel. Replace them with dishes from your kitchen or delivery app, weight favorites for better odds, and tick remove the winner to avoid repeats. Free random food picker with no login, and your list stays in your browser.",
     preset: "Pizza\nTacos\nSushi\nBurgers\nPasta\nCurry\nRamen\nSalad\nStir fry\nBBQ\nSandwiches\nDumplings",
-    keywords: ["food wheel", "what to eat wheel", "dinner wheel", "what should i eat wheel", "food picker wheel", "random food wheel", "lunch wheel"],
+    keywords: ["what should i eat", "food wheel", "random food generator", "what to eat wheel", "dinner wheel", "what should i eat wheel", "what should i eat for dinner", "food picker wheel", "random food wheel", "lunch wheel"],
     emoji: "🍜",
     blurb: "What to eat tonight: dinner, lunch, takeaway",
     howTo: [
@@ -63,7 +71,8 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
       { title: "Meal planning", text: "Tick Remove the winner and spin seven times to fill a week of dinners without repeats." },
     ],
     faq: [
-      { question: "What should I eat today?", answer: "Spin the wheel above. It starts with 12 common dinners, and the result is a random draw where every dish has the same chance. If the answer disappoints you, that tells you what you actually wanted." },
+      { question: "What should I eat today?", answer: "Spin the food wheel above for an instant answer to what should I eat for dinner, lunch, or takeout. It starts with 12 popular meals where every dish has an equal chance—and if the winner disappoints you, tick Remove the winner and spin again." },
+      { question: "Can I use this food wheel as a random food generator for dinner, lunch, or takeout?", answer: "Yes. Spin the starter 12-dish wheel right away for instant dinner, lunch, or takeout ideas, or replace the slices with your favorite local restaurants and home recipes. Turn on Remove the winner to plan a full week of meals with zero repeats, or switch to our 100+ dish Random Food Generator for cuisine and diet filters." },
       { question: "Can I put my own foods on the wheel?", answer: "Yes. Edit the box next to the wheel, one dish per line, or import a TXT or CSV file. The wheel redraws as you type." },
       { question: "How do I stop it picking the same food again?", answer: "Tick Remove the winner after each spin. Every result leaves the wheel until you press Reset." },
       { question: "Can I make pizza more likely than salad?", answer: "Turn on weights and give pizza a higher number. A dish with weight 3 has three times the chance of one with weight 1." },
@@ -74,6 +83,11 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
       { href: "/decision-maker", label: "Decision maker" },
       { href: "/picker-wheel", label: "Picker wheel" },
       { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
+      { href: "/date-ideas-generator", label: "Date ideas generator" },
+      { href: "/heads-or-tails", label: "Heads or tails flip" },
+      { href: "/this-or-that", label: "This or that questions" },
+      { href: "/would-you-rather", label: "Would you rather" },
+      { href: "/categories/food-travel", label: "Food & travel topics" },
     ],
     ogLine: "Spin to decide what to eat tonight",
     ogChips: ["12 starter dishes", "Your own list", "Weights and no repeats"],

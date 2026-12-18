@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import WheelOfNames from "@/components/generators/WheelOfNames";
 import WheelFamilyLinks from "@/components/wheel/WheelFamilyLinks";
@@ -33,12 +33,13 @@ export default function WheelTemplatePage({ slug }: { slug: string }) {
   return (
     <GeneratorPageShell
       locale="en"
+      compactHeroOnMobile={t.compactHeroOnMobile}
       path={path}
       name={t.name}
       heading={t.heading}
       intro={t.intro}
       description={t.description}
-      updated="2026-10-28"
+      updated={t.updated ?? "2026-10-28"}
       faq={t.faq}
       inShort={t.inShort}
       related={[...t.related, { href: "/spin-the-wheel", label: "Spin the wheel (topics)" }]}
@@ -62,8 +63,8 @@ export default function WheelTemplatePage({ slug }: { slug: string }) {
             <li><strong>Keyboard</strong>: Tab to the Spin button, or press Ctrl+Enter (Cmd+Enter on Mac) anywhere on the page. With reduced motion on, the wheel skips the long spin.</li>
           </ul>
           <p>
-            Want a topic or a question to land on instead? Try the <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>spin the wheel topic generator</Link>, or the{" "}
-            <Link prefetch={false} href="/decision-maker" className={linkClass}>decision maker</Link> for a yes-or-no verdict.
+            Want a topic or a question to land on instead? Try the <a href="/spin-the-wheel" className={linkClass}>spin the wheel topic generator</a>, or the{" "}
+            <a href="/decision-maker" className={linkClass}>decision maker</a> for a yes-or-no verdict.
           </p>
         </>
       }

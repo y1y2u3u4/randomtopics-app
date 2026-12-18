@@ -10,11 +10,14 @@ export const metadata: Metadata = {
   title: { absolute: config.metaTitle },
   description: config.metaDescription,
   keywords: [
+    "question of the day funny",
     "funny question of the day",
     "funny questions of the day",
     "funny qotd",
     "fun question of the day for kids",
     "funny question of the day for work",
+    "funny question of the day for adults",
+    "clean funny question of the day",
     "daily funny questions",
   ],
   alternates: {

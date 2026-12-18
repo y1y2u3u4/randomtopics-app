@@ -156,6 +156,7 @@ NEXT_STEPS["/toss-a-coin"] = { next: t("/dice-roller", "Roll a dice next", "🎲
 NEXT_STEPS["/heads-or-tails"] = { next: t("/yes-or-no-wheel", "Spin the yes or no wheel", "✅"), collection: t("/decision-maker", "Choose between 3 or more options", "🧭") };
 NEXT_STEPS["/picker-wheel"] = { next: t("/decision-maker", "Let it decide: Decision Maker", "🧭"), collection: t("/random-name-picker", "Draw several names at once", "🎩") };
 NEXT_STEPS["/food-wheel"] = { next: t("/random-food-generator", "Get a dish idea", "🍜"), collection: t("/decision-maker", "Choose between 3 or more options", "🧭") };
+NEXT_STEPS["/funny-question-of-the-day"] = { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/question-of-the-day", "General question of the day", "📅") };
 NEXT_STEPS["/name-wheel"] = { next: t("/random-name-picker", "Draw several names at once", "🎩"), collection: t("/raffle-wheel", "Run a raffle draw", "🎟️") };
 NEXT_STEPS["/spin-the-wheel-custom"] = { next: t("/picker-wheel", "Saved lists: Picker Wheel", "🎡"), collection: t("/spin-the-wheel", "Spin the topic wheel", "🎡") };
 NEXT_STEPS["/random-wheel"] = { next: t("/number-randomizer", "Random number in any range", "🔢"), collection: t("/spin-the-wheel-custom", "Make your own wheel", "🎛️") };
@@ -170,7 +171,7 @@ NEXT_STEPS["/random-letter-generator"] = { next: t("/spin-the-wheel", "Spin the 
 NEXT_STEPS["/random-group-generator"] = { next: t("/random-team-generator", "Balance teams by skill", "👥"), collection: t("/spin-the-wheel", "Spin the wheel for a group topic", "🎡") };
 NEXT_STEPS["/random-team-generator"] = { next: t("/spin-the-wheel", "Spin the wheel for a team challenge", "🎡"), collection: t("/random-group-generator", "Groups with together/apart rules", "🧩") };
 NEXT_STEPS["/decision-maker"] = { next: t("/spin-the-wheel", "Spin the topic wheel next", "🎡"), collection: t("/yes-or-no-wheel", "Spin the yes or no wheel", "✅") };
-NEXT_STEPS["/number-randomizer"] = { next: t("/spin-the-wheel", "Spin the wheel instead", "🎡"), collection: t("/random-number-generator", "Random number generator 1–100", "🔢") };
+NEXT_STEPS["/number-randomizer"] = { next: t("/1-or-2", "1-tap 1 or 2 picker", "🔢"), collection: t("/random-number-generator", "Random number generator 1–100", "🔢") };
 NEXT_STEPS["/random-number-generator"] = { next: t("/spin-the-wheel", "Spin the wheel instead", "🎡"), collection: t("/number-randomizer", "Pick a number: 1 or 2, 1–10", "🔢") };
 
 // ---------------------------------------------------------------- other languages
