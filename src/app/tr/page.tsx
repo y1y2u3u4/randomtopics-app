@@ -6,13 +6,34 @@ import { hreflangAlternates } from "@/i18n/config";
 import { allLocaleSiblings } from "@/lib/localePages";
 
 const path = "/tr";
+// Old title (rollback, 2026-12-18 Wave-26, 67 chars): "Rastgele Konu Seçici — Ücretsiz Türkçe Konu Üretici | Random Topics"
+// Old desc  (rollback, 2026-12-18 Wave-26, 139 chars): "Rastgele konu seçici: tek tıkla Türkçe sohbet, tartışma, kompozisyon ve sunum konusu. 72 konu, 6 kategori, tekrar yok, kayıt yok, ücretsiz."
+const TITLE = "Rastgele Konu Seçici: 72 Ücretsiz Türkçe Konu (Tek Tıkla)";
+const DESCRIPTION =
+  "Ücretsiz rastgele konu seçici: tek tıkla 72 Türkçe sohbet, münazara, sunum ve ödev konusu çek. 6 kategori, tekrarsız deste, anında ve kayıt yok.";
 
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Rastgele Konu Seçici — Ücretsiz Türkçe Konu Üretici | Random Topics" },
-  description:
-    "Rastgele konu seçici: tek tıkla Türkçe sohbet, tartışma, kompozisyon ve sunum konusu. 72 konu, 6 kategori, tekrar yok, kayıt yok, ücretsiz.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: [
+    "rastgele konu seçici",
+    "rastgele konu üretici",
+    "rastgele konu çarkı",
+    "türkçe konu seçici",
+    "konuşma konuları",
+    "münazara konuları",
+  ],
   alternates: { canonical: path, languages: hreflangAlternates("/") },
 });
+
+const TR_QUICK_LINKS = [
+  { emoji: "🎡", label: "Rastgele Konu Çarkı", href: "/tr/rastgele-konu-carki" },
+  { emoji: "⏱️", label: "1 Dakika Konuşma", href: "/tr/1-dakika-konusma-konulari" },
+  { emoji: "🔎", label: "Araştırma Konuları", href: "/tr/rastgele-arastirma-konulari" },
+  { emoji: "⚔️", label: "Münazara Konuları", href: "/tr/munazara-konulari" },
+  { emoji: "💬", label: "Sohbet Konuları", href: "/tr/sohbet-konulari" },
+  { emoji: "☀️", label: "Günün Sorusu", href: "/tr/gunun-sorusu" },
+];
 
 export default function TurkishTopicPickerPage() {
   return (
@@ -20,8 +41,12 @@ export default function TurkishTopicPickerPage() {
       path={path}
       groups={TR_GENERAL_TOPICS}
       siblings={allLocaleSiblings("tr")}
-      title="Rastgele Konu Seçici"
-      lead="Butona bas, rastgele bir konu gelsin. Sohbet başlatmak, sınıfta tartışma açmak, kompozisyon yazmak ya da arkadaşlarla oyun oynamak için 6 kategoride 72 Türkçe konu; deste bitene kadar aynı konu tekrar çıkmaz."
+      quickLinks={TR_QUICK_LINKS}
+      title="Rastgele Konu Seçici: 72 Ücretsiz Türkçe Konu"
+      lead="Tek tıkla rastgele konu çek: sohbet, sınıf münazarası, 1 dakikalık konuşma, kompozisyon veya sunum için 6 kategoride 72 ücretsiz Türkçe konu — deste bitene kadar tekrar yok, kayıt yok."
+      description={DESCRIPTION}
+      updatedLabel="18 Aralık 2026'da güncellendi"
+      dateModified="2026-12-18"
       howTo={[
         "İstersen bir kategori seç (Günlük hayat, Teknoloji, Eğitim, Çevre, Eğlenceli, Toplum) ya da Tümü seçeneğinde kal.",
         "“Rastgele konu seç” butonuna bas; konu kartta görünür.",
@@ -32,12 +57,17 @@ export default function TurkishTopicPickerPage() {
         {
           question: "Rastgele konu seçici nedir?",
           answer:
-            "Önceden hazırlanmış Türkçe konu listesinden tek tıkla rastgele bir konu çeken ücretsiz bir araçtır. Sohbet, münazara, kompozisyon, sunum ve sınıf etkinlikleri için kullanılır.",
+            "Önceden hazırlanmış 72 Türkçe konu listesinden tek tıkla rastgele bir konu çeken ücretsiz bir araçtır. Sohbet, münazara, kompozisyon, sunum ve sınıf etkinlikleri için kullanılır.",
         },
         {
           question: "Aynı konu tekrar çıkar mı?",
           answer:
             "Hayır. Seçtiğin kategorideki tüm konular gösterilmeden aynı konu tekrar gelmez; deste bitince yeniden karıştırılır.",
+        },
+        {
+          question: "Rastgele konu seçici ile çark çevirme veya 1 dakikalık konuşma nasıl yapılır?",
+          answer:
+            "Bu sayfada kart modunda tek tıkla 72 Türkçe konudan birini çekebilirsin. Dönen çark için Rastgele Konu Çarkı (/tr/rastgele-konu-carki), 60 saniyelik sayaçlı pratik için 1 Dakika Konuşma Konuları (/tr/1-dakika-konusma-konulari) ve ödev fikirleri için Rastgele Araştırma Konuları (/tr/rastgele-arastirma-konulari) aracını ücretsiz kullanabilirsin.",
         },
         {
           question: "Öğretmenler sınıfta kullanabilir mi?",
