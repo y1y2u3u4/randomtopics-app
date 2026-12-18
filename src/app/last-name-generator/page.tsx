@@ -26,11 +26,13 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-18 pre-Wave-19, 148 chars): "Free random last name generator: roll 1–20 real surnames from 485+ across 22 origins with meanings. Filter Irish, Italian, Japanese & more, no login."
 // Old title (rollback, 2026-12-18 #1746 Wave-19, 57 chars): "Last Name Generator: 485+ Real Surnames & Meanings (Free)"
 // Old desc  (rollback, 2026-12-18 #1746 Wave-19, 147 chars): "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese & more). Copy, no login."
-const TITLE = "Random Last Name Generator: 485+ Real Surnames (No Signup)";
+// Old title (rollback, 2026-12-18 #1754 Wave-22, 58 chars): "Random Last Name Generator: 485+ Real Surnames (No Signup)"
+// Old desc  (rollback, 2026-12-18 #1754 Wave-22, 146 chars): "Instant random last name generator: roll 1–20 of 485+ realistic surnames with meanings across 22 origins (Irish, Italian, Japanese)—free, no signup."
+const TITLE = "Last Name Generator: 485+ Real Surnames by Origin (Free)";
 const DESCRIPTION =
-  "Instant random last name generator: roll 1–20 of 485+ realistic surnames with meanings across 22 origins (Irish, Italian, Japanese)—free, no signup.";
+  "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese)—1-click copy, no login.";
 
-const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Last Name Generator — 485+ real surnames across 22 origins with meanings" });
+const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — 485+ real surnames by origin and meaning" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -106,6 +108,10 @@ const FAQ = [
     question: "Are these realistic surnames or fantasy last names, and is it free with no signup?",
     answer: `Every result in this instant random last name generator is a realistic, real-world surname drawn from ${LAST_NAMES.length}+ family names across ${Object.keys(ORIGIN_LABELS).length} origins—ideal for modern fiction, historical stories, and tabletop RPGs, 100% free with no signup. Need invented fantasy or D&D surnames too? Open our Fantasy Name Generator or D&D Name Generator below.`,
   },
+  {
+    question: "What makes this free last name generator better for writers and RPG characters?",
+    answer: `Unlike generic random name lists, this last name generator draws from ${LAST_NAMES.length}+ real surnames across ${Object.keys(ORIGIN_LABELS).length} origins—showing each surname's culture and etymology alongside non-repeating 1–20 batch rolls and 1-click copy or share links, completely free with no login.`,
+  },
 ];
 
 const USE_CASES = [
@@ -153,23 +159,28 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Instant Random Last Name Generator:", "485+ Real Surnames & Meanings"]}
-      intro={`Roll 1–20 realistic last names in 1 tap from ${LAST_NAMES.length}+ real surnames with meanings across ${Object.keys(ORIGIN_LABELS).length} origins for stories, characters & RPGs — free, no signup.`}
+      heading={["Last Name Generator:", "485+ Real Surnames by Origin & Meaning"]}
+      intro={`Generate 1–20 random last names in 1 click from ${LAST_NAMES.length}+ real surnames with meanings across ${Object.keys(ORIGIN_LABELS).length} origins for stories, characters & RPGs — free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-19"
       compactHeroOnMobile
       inShort={
         <>
-          This <strong>instant random last name generator</strong> draws 1 to 20
-          non-repeating realistic surnames from{" "}
-          <strong>{LAST_NAMES.length}+ real family names</strong> across{" "}
+          This free <strong>last name generator</strong> (and{" "}
+          <strong>random surname generator</strong>) draws 1 to 20
+          non-repeating real surnames from{" "}
+          <strong>{LAST_NAMES.length}+ family names</strong> across{" "}
           <strong>{Object.keys(ORIGIN_LABELS).length} origins</strong>—complete
-          with etymology and 1-click copy, free with no signup. Pair realistic
+          with etymology and 1-click copy, free with no login. Pair realistic
           surnames with our{" "}
           <a href="/character-name-generator" className={linkClass}>
             Character Name Generator
-          </a>{" "}
-          or{" "}
+          </a>
+          ,{" "}
+          <a href="/middle-name-generator" className={linkClass}>
+            Middle Name Generator
+          </a>
+          , or{" "}
           <a href="/random-name-generator" className={linkClass}>
             Random Full Name Generator
           </a>
@@ -191,12 +202,15 @@ export default function LastNameGeneratorPage() {
         { href: "/random-name-generator", label: "Random full name generator (first + last)" },
         { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
+        { href: "/random-character-generator", label: "Random character generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
+        { href: "/paladin-name-generator", label: "Paladin name generator" },
         { href: "/druid-name-generator", label: "Druid name generator" },
         { href: "/woman-name-generator", label: "Random girl & woman name generator" },
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/username-generator", label: "Username generator" },
+        { href: "/discord-name-generator", label: "Discord name generator" },
         { href: "/random-person-generator", label: "Random person generator" },
         { href: "/french-name-generator", label: "French name generator" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },

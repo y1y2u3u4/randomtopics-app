@@ -116,14 +116,14 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Heads or Tails Coin Flip",
-    titleHooks: ["Heads or Tails", "Coin Flip", "Instant 50/50", "Virtual Coin Toss"],
-    descHooks: ["toss a coin", "flip a coin", "instant 50/50", "heads or tails", "3d spin", "spacebar", "best of 3/5/7", "multi-toss", "no signup"],
+    startsWith: "Toss a Coin:",
+    titleHooks: ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "Free 3D"],
+    descHooks: ["toss a coin", "1 click", "50/50", "3d", "heads or tails flip", "spacebar", "best of 3/5/7", "multi-toss", "no signup"],
     extraCheck: () =>
-      coinSrc.includes('heading={["Heads or Tails Coin Flip:", "Instant 50/50 Virtual Coin Toss"]}') &&
+      coinSrc.includes('heading={["Toss a Coin Online:", "Instant 50/50 3D Heads or Tails Flip"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
       coinSrc.includes("Can I flip a coin or toss heads and tails instantly with no signup?") &&
-      coinSrc.includes('const UPDATED = "2026-12-18"') &&
+      coinSrc.includes('const UPDATED = "2026-12-19"') &&
       coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
 ];

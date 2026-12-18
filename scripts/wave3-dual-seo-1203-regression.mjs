@@ -55,8 +55,8 @@ const pages = [
     path: "/last-name-generator",
     title: lastNameTitle,
     description: lastNameDesc,
-    titleMust: ["Random Last Name Generator", "485+", "Real Surnames", "No Signup"],
-    descMust: ["realistic surnames", "no signup"],
+    titleMust: ["Last Name Generator", "485+", "Real Surnames", "Free"],
+    descMust: ["real surnames", "no login"],
     sitemapToken: "last-name-generator",
   },
   {

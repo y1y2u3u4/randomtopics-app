@@ -76,13 +76,13 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     maxDesc: 152,
-    startsWith: "Random Last Name Generator:",
-    titleHooks: ["485+", "Real Surnames", "No Signup"],
-    descHooks: ["Instant random last name generator", "485+", "22 origins", "Irish, Italian, Japanese", "no signup"],
+    startsWith: "Last Name Generator:",
+    titleHooks: ["485+", "Real Surnames", "by Origin", "Free"],
+    descHooks: ["Free random last name generator", "485+", "22 origins", "Irish, Italian, Japanese", "no login"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Instant Random Last Name Generator:", "485+ Real Surnames & Meanings"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin & Meaning"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
-      lnSrc.includes('updated="2026-12-18"') &&
+      lnSrc.includes('updated="2026-12-19"') &&
       lnSrc.includes("Can I filter random last names by origin and copy them without signing up?"),
   },
   {
@@ -91,12 +91,12 @@ const pages = [
     desc: friendsArticle.metaDescription,
     maxDesc: 152,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["Funny, Deep & Weird"],
-    descHooks: ["70 funny, deep & weird random questions to ask your friends", "instant generator", "1-click next question", "PDF", "no signup"],
+    titleHooks: ["70", "Funny & Deep"],
+    descHooks: ["70 random questions to ask your friends", "instant 1-click picker", "chat copy", "PDF", "no login"],
     extraCheck: () =>
-      friendsArticle.heroTitle === "70 Funny, Deep & Weird Random Questions to Ask Your Friends" &&
-      friendsArticle.heroSubtitle.includes("no signup") &&
-      friendsArticle.lastModified === "2026-12-18" &&
+      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)" &&
+      friendsArticle.heroSubtitle.includes("no login") &&
+      friendsArticle.lastModified === "2026-12-19" &&
       friendsArticle.faq.length >= 9 &&
       friendsArticle.faq.some((f) => f.question.includes("filter these friend questions by vibe and copy")),
   },

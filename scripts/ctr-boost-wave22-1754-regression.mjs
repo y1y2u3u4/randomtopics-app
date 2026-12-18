@@ -66,16 +66,16 @@ const lnTitle = extractConst(lnSrc, "TITLE");
 const lnDesc = extractConst(lnSrc, "DESCRIPTION");
 assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator title ${lnTitle.length}/50-58: ${lnTitle}`);
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
-assert.ok(lnTitle.startsWith("Random Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
+assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.ok(!lnTitle.includes("| RandomTopics"), "/last-name-generator must not append brand suffix");
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Real Surnames", "No Signup"]) {
+for (const h of ["485+", "Real Surnames", "by Origin", "Free"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["instant random last name generator", "1–20", "485+ realistic surnames", "meanings", "22 origins", "free, no signup"]) {
+for (const h of ["free random last name generator", "1–20", "485+ real surnames", "meanings", "22 origins", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Instant Random Last Name Generator:", "485+ Real Surnames & Meanings"]}'), "/last-name-generator H1 aligned");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin & Meaning"]}'), "/last-name-generator H1 aligned");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
 assert.ok(lnSrc.includes("inShort="), "/last-name-generator inShort direct answer present");
 assert.ok(lnSrc.includes("Quick use-case guide"), "/last-name-generator quick use-case guide present");
@@ -96,12 +96,12 @@ assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/rando
 assert.ok(friendsDesc.length >= 140 && friendsDesc.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/140-148: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsTitle}`);
 assert.ok(!friendsTitle.includes("| RandomTopics"), "/topics/random-questions-to-ask-friends must not append brand suffix");
-assert.ok(friendsTitle.includes("Funny, Deep & Weird"), `/topics/random-questions-to-ask-friends title missing Funny, Deep & Weird -> ${friendsTitle}`);
-for (const h of ["instant generator", "70 funny, deep & weird random questions to ask your friends", "6 vibes", "1-click next question", "copy", "pdf", "free, no signup"]) {
+assert.ok(friendsTitle.includes("70 Funny & Deep"), `/topics/random-questions-to-ask-friends title missing 70 Funny & Deep -> ${friendsTitle}`);
+for (const h of ["70 random questions to ask your friends", "6 vibes", "instant 1-click picker", "chat copy", "pdf", "free, no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Funny, Deep & Weird Random Questions to Ask Your Friends");
-assert.equal(friendsArticle.lastModified, "2026-12-18");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)");
+assert.equal(friendsArticle.lastModified, "2026-12-19");
 assert.ok(friendsArticle.faq.length >= 11, `/topics/random-questions-to-ask-friends expected >=11 FAQs, got ${friendsArticle.faq.length}`);
 assert.ok(
   friendsArticle.faq.some((f) => f.question.includes("How do I use this instant generator for funny, deep, and weird questions to ask friends?")),
@@ -141,16 +141,16 @@ const coinTitle = extractConst(coinSrc, "TITLE");
 const coinDesc = extractConst(coinSrc, "DESCRIPTION");
 assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Heads or Tails Coin Flip"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.ok(!coinTitle.includes("| RandomTopics"), "/coin-flip must not append brand suffix");
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
-for (const h of ["Heads or Tails", "Coin Flip", "Instant 50/50", "Virtual Coin Toss"]) {
+for (const h of ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "Free 3D"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
 }
-for (const h of ["toss a coin", "flip a coin", "instant 50/50", "heads or tails flip", "heads and tails", "3d spin", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no signup"]) {
+for (const h of ["toss a coin", "1 click", "50/50", "heads or tails flip", "heads and tails", "3d", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no signup"]) {
   assert.ok(coinDesc.toLowerCase().includes(h), `/coin-flip desc missing "${h}" -> ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Heads or Tails Coin Flip:", "Instant 50/50 Virtual Coin Toss"]}'), "/coin-flip H1 aligned");
+assert.ok(coinSrc.includes('heading={["Toss a Coin Online:", "Instant 50/50 3D Heads or Tails Flip"]}'), "/coin-flip H1 aligned");
 assert.ok(coinSrc.includes("compactHeroOnMobile"), "/coin-flip compactHeroOnMobile intact");
 assert.ok(coinSrc.includes("How does this instant 50/50 virtual coin toss work for Heads or Tails?"), "/coin-flip Wave-22 FAQ present");
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");
