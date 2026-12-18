@@ -151,6 +151,8 @@ export const articleToPages: Record<
       { emoji: "🎲", label: "Truth or Dare", href: "/truth-or-dare" },
       { emoji: "🎉", label: "Friends Wrapped", href: "/friends-wrapped" },
       { emoji: "🎡", label: "Spin the Wheel", href: "/spin-the-wheel" },
+      { emoji: "🎄", label: "Christmas Question of the Day", href: "/question-of-the-day/christmas" },
+      { emoji: "🪙", label: "Toss a Coin (Heads or Tails)", href: "/coin-flip" },
     ],
   },
   "debate-topics-for-middle-school": { modes: ["debate"], categories: ["education"] },

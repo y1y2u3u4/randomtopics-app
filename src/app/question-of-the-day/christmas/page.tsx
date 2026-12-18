@@ -31,6 +31,11 @@ export const metadata: Metadata = {
     siteName: "Random Topics",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: config.metaTitle,
+    description: config.metaDescription,
+  },
 };
 
 export default function ChristmasQuestionOfTheDayPage() {

@@ -95,16 +95,16 @@ const lnTitle = extractConst(lnSrc, "TITLE");
 const lnDesc = extractConst(lnSrc, "DESCRIPTION");
 assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator title ${lnTitle.length}/50-58: ${lnTitle}`);
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
-assert.ok(lnTitle.startsWith("Random Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
-for (const h of ["485+", "Real Surnames", "No Signup"]) {
+assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
+for (const h of ["485+", "Real Surnames", "by Origin", "Free"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["instant random last name generator", "1–20", "485+ realistic surnames", "meanings", "22 origins", "irish, italian, japanese", "free, no signup"]) {
+for (const h of ["free random last name generator", "1–20", "485+ real surnames", "meanings", "22 origins", "irish, italian, japanese", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Instant Random Last Name Generator:", "485+ Real Surnames & Meanings"]}'), "/last-name-generator H1 aligned");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin & Meaning"]}'), "/last-name-generator H1 aligned");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
-assert.ok(lnSrc.includes('updated="2026-12-18"'), "/last-name-generator updated date fresh");
+assert.ok(lnSrc.includes('updated="2026-12-19"'), "/last-name-generator updated date fresh");
 assert.ok(
   lnSrc.includes("Can I copy random last names with their origins and meanings in one click?"),
   "/last-name-generator Wave-19 FAQ present",
@@ -120,14 +120,14 @@ const friendsDesc = friendsArticle.metaDescription;
 assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/random-questions-to-ask-friends title ${friendsTitle.length}/50-58: ${friendsTitle}`);
 assert.ok(friendsDesc.length >= 140 && friendsDesc.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/140-148: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsTitle}`);
-for (const h of ["Funny, Deep & Weird"]) {
+for (const h of ["70", "Funny & Deep"]) {
   assert.ok(friendsTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsTitle}`);
 }
-for (const h of ["instant generator", "70 funny, deep & weird random questions to ask your friends", "6 vibes", "1-click next question", "copy", "pdf", "free, no signup"]) {
+for (const h of ["70 random questions to ask your friends", "6 vibes", "instant 1-click picker", "chat copy", "pdf", "free, no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Funny, Deep & Weird Random Questions to Ask Your Friends");
-assert.equal(friendsArticle.lastModified, "2026-12-18");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)");
+assert.equal(friendsArticle.lastModified, "2026-12-19");
 assert.ok(friendsArticle.faq.length >= 10, `/topics/random-questions-to-ask-friends expected >=10 FAQs, got ${friendsArticle.faq.length}`);
 assert.ok(
   friendsArticle.faq.some((f) => f.question.includes("How does the free random friend question picker work without repeating?")),

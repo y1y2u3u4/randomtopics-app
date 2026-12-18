@@ -10,7 +10,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/coin-flip";
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-19";
 // Old title (rollback, 2026-12-16 #1586, 51 chars): "Flip a Coin Online — Fair 3D Coin Flipper (50/50)"
 // Old desc  (rollback, 2026-12-16 #1586, 136 chars): "Flip a fair 3D coin online with 50/50 Web Crypto odds. Play Best of 3/5/7, batch flip 10–100 coins, or set custom heads & tails choices."
 // Old title (rollback, 2026-12-16 #1625 Wave-5, 54 chars): "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails)"
@@ -23,15 +23,17 @@ const UPDATED = "2026-12-18";
 // Old desc  (rollback, 2026-12-17 #1702 Wave-14, 143 chars): "Flip a coin or toss a coin: instant fair 50/50 heads or tails flip (heads and tails). Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
 // Old title (rollback, 2026-12-18 #1737 Wave-18, 54 chars): "Flip a Coin — Free 3D Heads or Tails Toss (Fair 50/50)"
 // Old desc  (rollback, 2026-12-18 #1737 Wave-18, 145 chars): "Flip a coin or toss a coin for instant fair 50/50 heads or tails—3D spin, Spacebar, Best of 3/5/7, 10–100 multi-toss & custom choices. No signup."
-const TITLE = "Heads or Tails Coin Flip — Instant 50/50 Virtual Coin Toss";
+// Old title (rollback, 2026-12-18 #1754 Wave-22, 58 chars): "Heads or Tails Coin Flip — Instant 50/50 Virtual Coin Toss"
+// Old desc  (rollback, 2026-12-18 #1754 Wave-22, 144 chars): "Toss a coin or flip a coin: instant 50/50 heads or tails flip (heads and tails)—3D spin, Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
+const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (Free 3D)";
 const DESCRIPTION =
-  "Toss a coin or flip a coin: instant 50/50 heads or tails flip (heads and tails)—3D spin, Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup.";
+  "Toss a coin in 1 click: fair 50/50 3D heads or tails flip (heads and tails) with Spacebar, Best of 3/5/7 & 10–100 multi-toss. Free, no signup.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
   title: TITLE,
   description: DESCRIPTION,
-  alt: "Heads or Tails Coin Flip — Instant 50/50 Virtual Coin Toss with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
+  alt: "Toss a Coin: Instant 50/50 Heads or Tails Flip (Free 3D) with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
 });
 
 export const metadata: Metadata = {
@@ -137,6 +139,11 @@ const FAQ = [
     answer:
       "Every Heads or Tails coin flip (heads and tails) runs a local browser Web Crypto draw (window.crypto.getRandomValues) so you can toss a coin or flip a coin with an exact 50/50 split—zero lag, zero signup, plus Spacebar flip, Best of 3/5/7, and 10–100 multi-toss.",
   },
+  {
+    question: "How do I toss a coin online for a fair 50/50 heads or tails flip?",
+    answer:
+      "Click the 3D coin or press Spacebar to toss a coin online right away—every heads or tails flip uses local Web Crypto (window.crypto.getRandomValues) for an exact 50/50 split. Switch between Single Flip, Best of 3/5/7, 10–100 multi-toss, or custom two-choice labels completely free with no signup.",
+  },
 ];
 
 export default function CoinFlipPage() {
@@ -144,20 +151,19 @@ export default function CoinFlipPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Heads or Tails Coin Flip"
-      heading={["Heads or Tails Coin Flip:", "Instant 50/50 Virtual Coin Toss"]}
-      intro="Toss a coin or click for an instant fair 50/50 heads or tails flip (heads and tails)—3D virtual coin toss with Spacebar, Best of 3/5/7, 10–100 multi-toss & custom choices. Free, no signup."
+      name="Toss a Coin — Heads or Tails Flip"
+      heading={["Toss a Coin Online:", "Instant 50/50 3D Heads or Tails Flip"]}
+      intro="Toss a coin in 1 click for a fair 50/50 3D heads or tails flip (heads and tails)—Spacebar toss, Best of 3/5/7, 10–100 multi-toss & custom choices. Free, no signup."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          <strong>Heads or Tails coin flip</strong> &amp;{" "}
-          <strong>virtual coin toss</strong>: <strong>toss a coin</strong> or{" "}
-          <strong>flip a coin</strong> for an instant fair 50/50{" "}
-          <strong>heads or tails flip</strong> (heads and tails) by clicking the 3D coin or pressing{" "}
-          <strong>Spacebar</strong>—powered locally by <code>window.crypto.getRandomValues</code>. Choose{" "}
+          <strong>Toss a coin</strong> &amp;{" "}
+          <strong>heads or tails flip</strong>: click the 3D coin or press{" "}
+          <strong>Spacebar</strong> for an instant fair 50/50{" "}
+          <strong>virtual coin toss</strong> (heads and tails)—powered locally by <code>window.crypto.getRandomValues</code>. Choose{" "}
           <strong>Classic Gold</strong>, <strong>Silver Quarter</strong>, or{" "}
           <strong>Custom Decision</strong> (edit Heads &amp; Tails into any two
           choices like <em>Order Pizza</em> vs <em>Cook at Home</em>), play{" "}
@@ -174,8 +180,12 @@ export default function CoinFlipPage() {
         { href: "/flip-a-coin", label: "Flip a Coin (1–10 Coins)" },
         { href: "/heads-or-tails", label: "Heads or Tails" },
         { href: "/toss-a-coin", label: "Toss a Coin (Cricket)" },
+        { href: "/1-or-2", label: "Pick 1 or 2 Generator" },
+        { href: "/number-randomizer", label: "Random Number Picker" },
         { href: "/decision-maker", label: "Decision Maker" },
         { href: "/yes-or-no-wheel", label: "Yes or No Wheel" },
+        { href: "/magic-8-ball", label: "Magic 8 Ball" },
+        { href: "/spin-the-wheel", label: "Spin the Wheel" },
         { href: "/wheel-of-names", label: "Wheel of Names" },
         { href: "/", label: "Random Topic Generator" },
       ]}
@@ -295,13 +305,29 @@ export default function CoinFlipPage() {
             <a href="/toss-a-coin" className={linkClass}>
               Toss a Coin
             </a>
-            . Deciding between three or more options? Spin the{" "}
+            . Deciding between three or more options? Try{" "}
+            <a href="/1-or-2" className={linkClass}>
+              Pick 1 or 2
+            </a>
+            ,{" "}
+            <a href="/number-randomizer" className={linkClass}>
+              Random Number Picker
+            </a>
+            ,{" "}
+            <a href="/magic-8-ball" className={linkClass}>
+              Magic 8 Ball
+            </a>
+            ,{" "}
             <a href="/decision-maker" className={linkClass}>
               Decision Maker
             </a>
             ,{" "}
             <a href="/yes-or-no-wheel" className={linkClass}>
               Yes or No Wheel
+            </a>
+            ,{" "}
+            <a href="/spin-the-wheel" className={linkClass}>
+              Spin the Wheel
             </a>
             , or{" "}
             <a href="/wheel-of-names" className={linkClass}>
