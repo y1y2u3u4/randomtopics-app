@@ -83,7 +83,7 @@ assert.ok(lnTitle && lnDesc, "/last-name-generator: missing TITLE/DESCRIPTION");
 assert.ok(lnTitle.length >= 45 && lnTitle.length <= 60, `/last-name-generator: title ${lnTitle.length}/60`);
 assert.ok(lnDesc.length >= 135 && lnDesc.length <= 155, `/last-name-generator: desc ${lnDesc.length}/135-155`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), "/last-name-generator: title must front-load main query");
-assert.ok(lnTitle.includes("22 Origins, Free"), "/last-name-generator: title hooks");
+assert.ok(lnTitle.includes("Meanings (Free)"), "/last-name-generator: title hooks");
 assert.ok(
   lnPageSrc.includes("Which nationalities and origins are included in this random last name generator?"),
   "/last-name-generator: missing expanded FAQ item",

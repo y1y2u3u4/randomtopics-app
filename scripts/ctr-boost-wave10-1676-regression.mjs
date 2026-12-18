@@ -63,13 +63,13 @@ assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/rando
 assert.ok(friendsDesc.length >= 135 && friendsDesc.length <= 155, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/135-155: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends"), `/topics/random-questions-to-ask-friends title must front-load exact query: ${friendsTitle}`);
 assert.ok(!friendsTitle.includes("| RandomTopics"), "/topics/random-questions-to-ask-friends must not append brand suffix");
-for (const h of ["70", "6-Vibe", "Picker"]) {
+for (const h of ["70", "Free", "Randomizer"]) {
   assert.ok(friendsTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsTitle}`);
 }
-for (const h of ["70 random questions to ask your friends", "funny, deep, weird", "1-click picker", "group-chat copy", "pdf", "free, no login"]) {
+for (const h of ["70 random questions to ask your friends", "funny, deep, weird", "1-click randomizer", "instant text copy", "pdf", "free, no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (6-Vibe Instant Picker)");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free Randomizer)");
 assert.ok(friendsArticle.heroSubtitle.includes("ask your friends") && friendsArticle.heroSubtitle.includes("no login"), "friends heroSubtitle hook missing");
 assert.equal(friendsArticle.lastModified, "2026-12-18", "friends lastModified must be 2026-12-18");
 assert.ok(friendsArticle.faq.length >= 9, `friends faq expected >= 9, got ${friendsArticle.faq.length}`);
