@@ -106,10 +106,10 @@ const pages = [
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
     maxDesc: 148,
     startsWith: "Random Object Generator:",
-    titleHooks: ["Free Random Thing Picker", "72"],
-    descHooks: ["Free random object & random thing generator", "1–10", "72 items", "6 categories", "Pictionary", "no repeats", "no login"],
+    titleHooks: ["72 Random Things", "Free, No Login"],
+    descHooks: ["Free random object & random thing generator", "1–10", "72 things", "6 categories", "Pictionary", "no repeats", "no login"],
     extraCheck: () =>
-      objectLine.includes('h1:"Random Object Generator: 72 Free Things (Thing Picker)"') &&
+      objectLine.includes('h1:"Random Object Generator: 72 Free Random Things"') &&
       objectLine.includes("Gimme a random object") &&
       objectLine.includes("Can I copy random objects in bulk with no login?"),
   },
@@ -119,12 +119,12 @@ const pages = [
     desc: extractConst(personSrc, "DESCRIPTION", { "JOBS.length": JOBS.length }),
     maxDesc: 152,
     startsWith: "Random Person Generator:",
-    titleHooks: ["Name, Age, Look", `${JOBS.length} Jobs`, "Free"],
-    descHooks: ["Generate a random person", "1–20 people", `${JOBS.length} jobs`, "Filter genre, age & gender", "1-click copy", "no login"],
+    titleHooks: ["1–20 Profiles", `${JOBS.length} Jobs`, "Free"],
+    descHooks: ["Generate a random person", "1–20 profiles", `${JOBS.length} jobs`, "Filter genre, age & gender", "1-click copy", "no login"],
     extraCheck: () =>
-      personSrc.includes('heading={["Random Person Generator:", `Name, Age, Look & ${JOBS.length} Jobs`]}') &&
+      personSrc.includes('heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}') &&
       personSrc.includes("compactHeroOnMobile") &&
-      personSrc.includes('updated="2026-12-18"') &&
+      personSrc.includes('updated="2026-12-19"') &&
       personSrc.includes("Can I copy or share generated random person profiles without signing up?"),
   },
 ];

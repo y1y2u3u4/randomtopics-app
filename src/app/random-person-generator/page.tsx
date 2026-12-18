@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import RandomPersonGenerator from "@/components/generators/RandomPersonGenerator";
 import { JOBS, personGenerator } from "@/lib/generators/randomPerson";
@@ -15,8 +15,10 @@ const PATH = "/random-person-generator";
 // Old desc  (rollback, 2026-12-17 #1641 Wave-7, 149 chars): `Roll 1–20 random people in 1 click! Get name, age, ${JOBS.length} jobs, look, goal & secret across 4 settings for writing, drawing & RPGs. Free, no login.`
 // Old title (rollback, 2026-12-18 #1749 pre-Wave-20, 56 chars): "Random Person Generator: Instant Name, Job & Look (Free)"
 // Old desc  (rollback, 2026-12-18 #1749 pre-Wave-20, 151 chars): `Instant random person generator: roll 1–20 people with name, age, ${JOBS.length} jobs, look & secret. Filter setting, age & gender; 1-click copy. Free, no sign-up.`
-const TITLE = `Random Person Generator: Name, Age, Look & ${JOBS.length} Jobs (Free)`;
-const DESCRIPTION = `Generate a random person (or 1–20 people) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender, 1-click copy. No login.`;
+// Old title (rollback, 2026-12-19 #1789 pre-Wave-30, 56 chars): `Random Person Generator: Name, Age, Look & ${JOBS.length} Jobs (Free)`
+// Old desc  (rollback, 2026-12-19 #1789 pre-Wave-30, 146 chars): `Generate a random person (or 1–20 people) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender, 1-click copy. No login.`
+const TITLE = `Random Person Generator: 1–20 Profiles, ${JOBS.length} Jobs (Free)`;
+const DESCRIPTION = `Generate a random person (1–20 profiles) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender; 1-click copy, no login.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Person Generator — a person with a job, look, goal and secret" });
 
@@ -46,6 +48,7 @@ const FAQ = [
   { question: "Can I generate 10 or 20 random people at once?", answer: "Yes. Choose 1, 5, 10 or 20 results before clicking Generate to populate an entire town, classroom or RPG tavern in one click, then copy individual profiles or the whole batch with no login required." },
   { question: "Can I filter random people by gender, age group or genre?", answer: "Yes. Combine any of four settings (Modern, Historical, Fantasy, Sci-fi), five age groups (Teen to Senior) and gender filters (Male, Female, Gender-neutral) so every name, job and outfit fits your scene." },
   { question: "Can I copy or share generated random person profiles without signing up?", answer: "Yes. Every random person card can be copied individually or as a full batch of up to 20 profiles in one click, and Copy share link generates a URL that reproduces the exact same people for your writing group or RPG table — completely free with no sign-up." },
+  { question: "How can I generate a random person profile for writing, drawing, or RPGs?", answer: `Pick a setting (Modern, Historical, Fantasy, or Sci-fi), optional age group and gender, and choose 1, 5, 10, or 20 results above. Each random person includes a full name, age, one of ${JOBS.length} setting-matched jobs, two visual looks, signature clothing, a personality trait, goal, secret, and habit — ready to copy or share free with no login.` },
   { question: "Are the people real?", answer: "No. Names come from a list of first names and surnames fitted to each setting, and everything else is drawn separately. Any match with a real person is a coincidence." },
 ];
 
@@ -55,11 +58,11 @@ export default function RandomPersonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Person Generator"
-      heading={["Random Person Generator:", `Name, Age, Look & ${JOBS.length} Jobs`]}
-      intro={`Need a random person right now? Roll 1–20 instant random people with full name, age, ${JOBS.length} setting-matched jobs, 2 visual looks, personality, goal & secret — filter by setting, age group & gender and copy in 1 click. Free, no login.`}
+      heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}
+      intro={`Roll 1–20 random people in 1 click: full name, age, ${JOBS.length} setting-matched jobs, 2 visual looks, trait, goal & secret. Filter genre, age & gender — free, no login.`}
       description={DESCRIPTION}
       compactHeroOnMobile
-      updated="2026-12-18"
+      updated="2026-12-19"
       faq={FAQ}
       inShort={
         <>
@@ -78,6 +81,10 @@ export default function RandomPersonGeneratorPage() {
         { href: "/random-superpower-generator", label: "Random superpower generator" },
         { href: "/random-drawing-generator", label: "Random drawing prompt generator" },
         { href: "/random-object-generator", label: "Random object generator" },
+        { href: "/nickname-generator", label: "Nickname generator" },
+        { href: "/random-name-generator", label: "Random name generator" },
+        { href: "/woman-name-generator", label: "Woman & girl name generator" },
+        { href: "/random-place-generator", label: "Random place generator" },
       ]}
       content={
         <>
@@ -86,7 +93,7 @@ export default function RandomPersonGeneratorPage() {
             People search for a <strong>random person generator</strong> for two different jobs. If you are building a character, this page
             is for you: it gives motives, looks and flaws. If you need a fake identity for a form, a spreadsheet or a software test,
             with an address, an email and a country, use the{" "}
-            <Link prefetch={false} href="/fake-person-generator" className={linkClass}>fake person generator</Link>. The two do not overlap.
+            <a href="/fake-person-generator" className={linkClass}>fake person generator</a>. The two do not overlap.
           </p>
           <SectionTitle>What each person gives you</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
@@ -101,9 +108,11 @@ export default function RandomPersonGeneratorPage() {
             fill a town, then connect them by their secrets. Game masters can drop one into a scene when the players talk to a stranger.
             Artists can draw the same person at three ages. Actors can play the goal and conceal the secret. To name the person more freely,
             try the{" "}
-            <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> or the{" "}
-            <Link prefetch={false} href="/oc-name-generator" className={linkClass}>OC name generator</Link>, and add a power from the{" "}
-            <Link prefetch={false} href="/random-superpower-generator" className={linkClass}>random superpower generator</Link> if the
+            <a href="/character-name-generator" className={linkClass}>character name generator</a>,{" "}
+            <a href="/nickname-generator" className={linkClass}>nickname generator</a> or{" "}
+            <a href="/oc-name-generator" className={linkClass}>OC name generator</a>, give them a prop with our{" "}
+            <a href="/random-object-generator" className={linkClass}>random object generator</a>, and add a power from the{" "}
+            <a href="/random-superpower-generator" className={linkClass}>random superpower generator</a> if the
             story needs one.
           </p>
           <SectionTitle>Examples</SectionTitle>

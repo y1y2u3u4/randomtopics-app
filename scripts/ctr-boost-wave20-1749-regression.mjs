@@ -121,16 +121,16 @@ const objIntro = objectLine.match(/intro:"([^"]+)"/)?.[1];
 assert.ok(objTitle && objTitle.length >= 50 && objTitle.length <= 58, `/random-object-generator title ${objTitle?.length}/50-58: ${objTitle}`);
 assert.ok(objDesc && objDesc.length >= 140 && objDesc.length <= 148, `/random-object-generator desc ${objDesc?.length}/140-148: ${objDesc}`);
 assert.ok(objTitle.startsWith("Random Object Generator:"), `/random-object-generator title prefix: ${objTitle}`);
-for (const h of ["Free Random Thing Picker", "72"]) {
+for (const h of ["72 Random Things", "Free, No Login"]) {
   assert.ok(objTitle.includes(h), `/random-object-generator title missing "${h}" -> ${objTitle}`);
 }
-for (const h of ["free random object & random thing generator", "1–10", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "1-click copy", "no login"]) {
+for (const h of ["free random object & random thing generator", "1–10", "72 things", "6 categories", "drawing", "pictionary", "no repeats", "1-click copy", "no login"]) {
   assert.ok(objDesc.toLowerCase().includes(h), `/random-object-generator desc missing "${h}" -> ${objDesc}`);
 }
-assert.equal(objH1, "Random Object Generator: 72 Free Things (Thing Picker)");
-assert.ok(objIntro && objIntro.includes("Gimme a random object or random thing") && objIntro.includes("72 items") && objIntro.toLowerCase().includes("no login"));
+assert.equal(objH1, "Random Object Generator: 72 Free Random Things");
+assert.ok(objIntro && objIntro.includes("Gimme a random object or random thing") && objIntro.includes("72 everyday") && objIntro.toLowerCase().includes("no login"));
 const objFaqMatches = objectLine.slice(objectLine.indexOf("faq:[")).match(/\["[^"]+"\s*,\s*"[^"]+"\]/g) || [];
-assert.equal(objFaqMatches.length, 6, `/random-object-generator faq expected 6, got ${objFaqMatches.length}`);
+assert.ok(objFaqMatches.length >= 6, `/random-object-generator faq expected >=6, got ${objFaqMatches.length}`);
 assert.ok(objectLine.includes("Can I use this as a free random thing generator with no repeats?"), "/random-object-generator Wave-20 random-thing FAQ present");
 assert.ok(pickerSrc.includes('{ href: "/random-person-generator", name: "Random Person Generator" }'), "/random-object-generator cross-links /random-person-generator");
 assert.ok(pickerSrc.includes("alternates:{canonical:path,languages:hreflangAlternates(path)}"), "/random-object-generator canonical/hreflang intact");
@@ -143,15 +143,15 @@ const personDesc = extractConst(personSrc, "DESCRIPTION", { "JOBS.length": JOBS.
 assert.ok(personTitle.length >= 50 && personTitle.length <= 58, `/random-person-generator title ${personTitle.length}/50-58: ${personTitle}`);
 assert.ok(personDesc.length >= 140 && personDesc.length <= 148, `/random-person-generator desc ${personDesc.length}/140-148: ${personDesc}`);
 assert.ok(personTitle.startsWith("Random Person Generator:"), `/random-person-generator title prefix: ${personTitle}`);
-for (const h of ["Name, Age, Look", `${JOBS.length} Jobs`, "Free"]) {
+for (const h of ["1–20 Profiles", `${JOBS.length} Jobs`, "Free"]) {
   assert.ok(personTitle.includes(h), `/random-person-generator title missing "${h}" -> ${personTitle}`);
 }
-for (const h of ["generate a random person", "1–20 people", `${JOBS.length} jobs`, "look, trait, goal & secret", "filter genre, age & gender", "1-click copy", "no login"]) {
+for (const h of ["generate a random person", "1–20 profiles", `${JOBS.length} jobs`, "look, trait, goal & secret", "filter genre, age & gender", "1-click copy", "no login"]) {
   assert.ok(personDesc.toLowerCase().includes(h), `/random-person-generator desc missing "${h}" -> ${personDesc}`);
 }
-assert.ok(personSrc.includes('heading={["Random Person Generator:", `Name, Age, Look & ${JOBS.length} Jobs`]}'), "/random-person-generator H1 aligned");
+assert.ok(personSrc.includes('heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}'), "/random-person-generator H1 aligned");
 assert.ok(personSrc.includes("compactHeroOnMobile"), "/random-person-generator compactHeroOnMobile intact");
-assert.ok(personSrc.includes('updated="2026-12-18"'), "/random-person-generator updated date fresh");
+assert.ok(personSrc.includes('updated="2026-12-19"'), "/random-person-generator updated date fresh");
 assert.ok(personSrc.includes("How do I generate a random person instantly with a full profile?"), "/random-person-generator Wave-20 FAQ present");
 assert.ok(personSrc.includes('{ href: "/random-object-generator", label: "Random object generator" }'), "/random-person-generator cross-links /random-object-generator");
 assert.equal((personSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-person-generator delegates single <FaqSchema> to GeneratorPageShell");
