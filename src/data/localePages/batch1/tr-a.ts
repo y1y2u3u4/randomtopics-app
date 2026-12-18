@@ -315,14 +315,17 @@ export const TR_A: LocalePageConfig[] = [
     // Rollback 2026-12-17 (Item #1678 Wave-11):
     // old metaTitle (55): "O mu Bu mu / Bu mu Şu mu: {n} Eğlenceli Soru (Ücretsiz)"
     // old description (151): "O mu bu mu ve bu mu şu mu oyunu için {n} eğlenceli soru! Yemek, tatil, pop kültür, günlük hayat ve komik seçenekleri tek tıkla rastgele çek. Ücretsiz."
-    metaTitle: "O mu Bu mu? (Bu mu Şu mu) {n} Soru — Ücretsiz Tek Tık Oyna",
+    // Rollback 2026-12-18 (Item #1753 Wave-21):
+    // old metaTitle (57): "O mu Bu mu? (Bu mu Şu mu) {n} Soru — Ücretsiz Tek Tık Oyna"
+    // old description (147): "O mu bu mu ve bu mu şu mu oyunu: yemek, tatil, pop kültür, günlük hayat ve komik 5 kategoride {n} eğlenceli soru. Tek tıkla oyna — ücretsiz, kayıtsız."
+    metaTitle: "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyunu (Ücretsiz)",
     description:
-      "O mu bu mu ve bu mu şu mu oyunu: yemek, tatil, pop kültür, günlük hayat ve komik 5 kategoride {n} eğlenceli soru. Tek tıkla oyna — ücretsiz, kayıtsız.",
-    title: "O mu Bu mu? (Bu mu Şu mu) — 70 Soru & 5 Kategori",
-    lead: "O mu bu mu (bu mu şu mu) oyununu tek tıkla hemen oyna! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} eğlenceli iki seçenekli soru — tekrarsız, ücretsiz ve kayıt olmadan.",
+      "O mu bu mu (bu mu şu mu) oyununu hemen oyna! 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar ve çiftler için tek tıkla, ücretsiz, kayıtsız.",
+    title: "O mu Bu mu? 70 Komik & Eğlenceli Soru (Bu mu Şu mu)",
+    lead: "O mu bu mu (bu mu şu mu) oyununu tek tıkla hemen oyna! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar, çiftler ve sınıf için tekrarsız, ücretsiz ve kayıt olmadan.",
     buttonLabel: "Soru getir",
     mode: "card",
-    sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 eğlenceli seçim sorusu", emoji: "⚖️" },
+    sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli seçim sorusu", emoji: "⚖️" },
     groups: [
       {
         id: "yemek",
@@ -433,19 +436,19 @@ export const TR_A: LocalePageConfig[] = [
     ],
     faq: [
       {
-        question: "Bu mu şu mu oyunu nasıl oynanır?",
+        question: "O mu bu mu (bu mu şu mu) oyunu nasıl oynanır?",
         answer:
-          "Karşına iki seçenek çıkar ve birini seçersin. Arkadaş grubunda herkes aynı anda cevabını söyler ya da sağa-sola geçerek seçimini gösterir. Sebepleri tartışmak oyunu daha eğlenceli yapar.",
+          "Ekranda iki seçenekli bir o mu bu mu sorusu çıkar ve tereddüt etmeden birini seçersin. Arkadaş grubunda üçe kadar sayıp herkes aynı anda cevabını söyler; neden o seçeneği seçtiğini 1 cümleyle anlatmak oyunu anında sohbete çevirir.",
       },
       {
-        question: "Bu mu şu mu soruları kimlere uygun?",
+        question: "O mu bu mu soruları kimlere uygun?",
         answer:
-          "Sorular genel olarak her yaştan oyuncuya uygundur ve temiz tutulmuştur. Sınıfta, aile sofrasında, tanışma etkinliklerinde ve arkadaş buluşmalarında oynanabilir. Yemek ve tatil kategorileri çekingen kişilerle başlamak için iyi bir seçimdir.",
+          "Tüm 70 soru her yaştan oyuncuya uygundur ve temiz tutulmuştur. Arkadaş buluşmalarında, çift sohbetlerinde, aile sofrasında, sınıfta ve tanışma etkinliklerinde güvenle oynanabilir. Yemek ve tatil kategorileri hızlı ısınma için idealdir.",
       },
       {
         question: "O mu bu mu ile bu mu şu mu aynı oyun mu?",
         answer:
-          "Evet, o mu bu mu ve bu mu şu mu aynı seçim oyununun farklı söylenişleridir: iki seçenek arasından anında birini seçersin. Bu sayfada yemekten tatil ve komik ikilemlere kadar 70 soru tek tıkla rastgele gelir.",
+          "Evet, o mu bu mu ve bu mu şu mu aynı iki seçenekli seçim oyununun farklı söylenişleridir. Bu sayfada yemekten tatil, pop kültür, günlük hayat ve komik ikilemlere kadar 70 soru tek tıkla rastgele gelir ve deste bitene kadar tekrar etmez.",
       },
       {
         question: "Sınıfta bu mu şu mu nasıl kullanılır?",

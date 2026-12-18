@@ -10,12 +10,14 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/nickname-generator";
-const UPDATED = "2026-12-17";
+const UPDATED = "2026-12-18";
 // Old title (rollback, 2026-12-14 #1485, 57 chars): "Nickname Generator — Cute, Funny, Gaming & Cool Nicknames"
 // Old desc  (rollback, 2026-12-14 #1485, 152 chars): "Free nickname generator for cute, funny, gaming, cool & best friend nicknames. Enter a name for custom ideas or roll random picks, copy & save favorites."
-const TITLE = "Nickname Generator: Free Cute, Funny & Gaming (No Login)";
+// Old title (rollback, 2026-12-17 #1676 Wave-10, 56 chars): "Nickname Generator: Free Cute, Funny & Gaming (No Login)"
+// Old desc  (rollback, 2026-12-17 #1676 Wave-10, 146 chars): "Free nickname generator with 150+ cute, funny, gaming, cool & BFF nicknames. Enter a name for instant custom ideas, 1-click copy & save — no login."
+const TITLE = "Nickname Generator: 150+ Cute, Funny & Gaming Ideas (Free)";
 const DESCRIPTION =
-  "Free nickname generator with 150+ cute, funny, gaming, cool & BFF nicknames. Enter a name for instant custom ideas, 1-click copy & save — no login.";
+  "Free nickname generator: 150+ cute, funny, gaming, cool & BFF nickname ideas, or enter any name for 50 custom picks. 1-click copy & save — no login.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",
@@ -85,6 +87,11 @@ const FAQ = [
     answer:
       `Yes. Generate unlimited custom nicknames from any name or roll from ${CURATED_NICKNAMES.length} curated cute, funny, gaming, cool, and best friend picks, copy in 1 click, and save favorites locally — 100% free with no login, no signup, and no app download.`,
   },
+  {
+    question: "What makes a good nickname for a friend, partner, or gamer tag?",
+    answer:
+      `Great nicknames are short, easy to say aloud, and tied to a real vibe: pick Cute for sweet two-syllable pet names, Funny for playful inside-joke puns, Gaming for crisp voice-chat callouts, Cool for sleek aliases, or Best Friend for loyal BFF titles — or enter any first name above for 50 instant custom nickname ideas.`,
+  },
 ];
 
 const STYLE_SAMPLES = NICKNAME_STYLES.map((style) => {
@@ -111,16 +118,16 @@ export default function NicknameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Nickname Generator"
-      heading={["Nickname Generator:", "Free Cute, Funny & Gaming"]}
-      intro={`Roll ${CURATED_NICKNAMES.length}+ cute, funny, gaming, cool & BFF nicknames in 1 click, or enter any name for instant custom ideas — copy & save favorites free, no login.`}
+      heading={["Nickname Generator:", "150+ Cute, Funny & Gaming Ideas"]}
+      intro={`Roll ${CURATED_NICKNAMES.length}+ cute, funny, gaming, cool & BFF nickname ideas in 1 click, or enter any name for 50 instant custom nicknames — copy & save favorites free, no login.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          This free nickname generator creates 1–10 nicknames in 1 click across 5 styles ({NICKNAME_STYLES.join(", ")}).
-          Enter an optional first name to generate custom personalized nicknames built from your name, stem, and
+          This free nickname generator creates 1–10 nickname ideas in 1 click across 5 styles ({NICKNAME_STYLES.join(", ")}).
+          Enter an optional first name to unlock 50 custom personalized nicknames built from your name, shortened stem, and
           initial, or leave it blank to roll from {CURATED_NICKNAMES.length} curated nicknames with 1-click copy and
           browser-saved favorites — no login or signup required.
         </>
@@ -132,6 +139,8 @@ export default function NicknameGeneratorPage() {
         { href: "/free-fire-name-generator", label: "Free Fire name generator" },
         { href: "/aesthetic-username-generator", label: "Aesthetic username generator" },
         { href: "/random-name-generator", label: "Random name generator" },
+        { href: "/woman-name-generator", label: "Random girl & woman name generator" },
+        { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/planet-name-generator", label: "Planet name generator" },
         { href: "/xbox-username-generator", label: "Xbox username generator" },

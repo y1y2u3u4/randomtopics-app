@@ -35,4 +35,6 @@ export function jaCopy(englishLabel: string, buttonLabel: string, listHeading = 
 
 export const JA_SIBLINGS = [
   { href: "/ja", label: "ランダムお題ジェネレーター", detail: "話題やお題をワンクリックで" },
+  { href: "/japanese-name-generator", label: "日本の名前ジェネレーター", detail: "漢字・読み・意味つきの名前を自動生成" },
+  { href: "/japanese-name-converter", label: "カタカナ・漢字名前変換", detail: "ローマ字・英語の名前を日本語に変換" },
 ];

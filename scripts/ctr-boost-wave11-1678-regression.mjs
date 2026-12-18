@@ -65,13 +65,13 @@ const trLead = trPage.lead.replaceAll("{n}", String(trTotal));
 assert.ok(trTitle.length >= 45 && trTitle.length <= 58, `/tr/bu-mu-su-mu title ${trTitle.length}/45-58: ${trTitle}`);
 assert.ok(trDesc.length >= 135 && trDesc.length <= 152, `/tr/bu-mu-su-mu desc ${trDesc.length}/135-152: ${trDesc}`);
 assert.ok(trTitle.startsWith("O mu Bu mu?"), `/tr/bu-mu-su-mu title must front-load "O mu Bu mu?": ${trTitle}`);
-for (const h of ["Bu mu Şu mu", "70 Soru", "Ücretsiz", "Tek Tık Oyna"]) {
+for (const h of ["Bu mu Şu mu", "70 Komik Soru", "Ücretsiz", "Oyunu"]) {
   assert.ok(trTitle.includes(h), `/tr/bu-mu-su-mu title missing "${h}" -> ${trTitle}`);
 }
-for (const h of ["o mu bu mu", "bu mu şu mu", "5 kategoride", "70 eğlenceli soru", "tek tıkla oyna", "ücretsiz, kayıtsız"]) {
+for (const h of ["o mu bu mu", "bu mu şu mu", "5 kategoride", "70 komik ve eğlenceli soru", "tek tıkla", "ücretsiz, kayıtsız"]) {
   assert.ok(trDesc.toLowerCase().includes(h), `/tr/bu-mu-su-mu desc missing "${h}" -> ${trDesc}`);
 }
-assert.equal(trPage.title, "O mu Bu mu? (Bu mu Şu mu) — 70 Soru & 5 Kategori");
+assert.equal(trPage.title, "O mu Bu mu? 70 Komik & Eğlenceli Soru (Bu mu Şu mu)");
 assert.ok(trLead.toLowerCase().includes("o mu bu mu") && trLead.includes("5 kategoride 70"), `/tr/bu-mu-su-mu lead: ${trLead}`);
 assert.equal(trPage.faq.length, 8, `/tr/bu-mu-su-mu faq expected 8, got ${trPage.faq.length}`);
 assert.ok(trPage.faq.some((f) => f.question.includes("hangi kategoriler var")), "/tr/bu-mu-su-mu missing categories FAQ");
@@ -140,17 +140,17 @@ const womanTitle = extractConst(womanSrc, "TITLE");
 const womanDesc = extractConst(womanSrc, "DESCRIPTION");
 assert.ok(womanTitle.length >= 50 && womanTitle.length <= 58, `/woman-name-generator title ${womanTitle.length}/50-58: ${womanTitle}`);
 assert.ok(womanDesc.length >= 135 && womanDesc.length <= 152, `/woman-name-generator desc ${womanDesc.length}/135-152: ${womanDesc}`);
-assert.ok(womanTitle.startsWith("Random Girl & Woman Name Generator:"), `/woman-name-generator title must front-load "Random Girl & Woman Name Generator:": ${womanTitle}`);
+assert.ok(womanTitle.startsWith("Random Girl Name Generator:"), `/woman-name-generator title must front-load "Random Girl Name Generator:": ${womanTitle}`);
 assert.ok(!womanTitle.includes("| RandomTopics"), "/woman-name-generator must not append brand suffix");
 assert.match(womanSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/woman-name-generator must use title.absolute");
-for (const h of ["Random Girl", "Woman Name Generator", "237", "Free"]) {
+for (const h of ["Random Girl Name Generator", "237", "Woman Names", "Free"]) {
   assert.ok(womanTitle.includes(h), `/woman-name-generator title missing "${h}" -> ${womanTitle}`);
 }
-for (const h of ["random girl & woman name generator", "237 real female names", "15 cultures", "meanings, surnames", "1-click copy", "no login"]) {
+for (const h of ["random girl name generator", "237 real female & woman names", "15 cultures", "meanings, surnames", "1-click copy", "no login"]) {
   assert.ok(womanDesc.toLowerCase().includes(h), `/woman-name-generator desc missing "${h}" -> ${womanDesc}`);
 }
-assert.ok(womanSrc.includes('heading={["Random Girl & Woman", "Name Generator"]}'), "/woman-name-generator H1 mismatch");
-assert.ok(womanSrc.includes('updated="2026-12-17"'), "/woman-name-generator updated must be 2026-12-17");
+assert.ok(womanSrc.includes('heading={["Random Girl Name Generator:", "237 Female & Woman Names"]}'), "/woman-name-generator H1 mismatch");
+assert.ok(womanSrc.includes('updated="2026-12-18"'), "/woman-name-generator updated must be 2026-12-18");
 assert.ok(womanSrc.includes("How do I use this random girl name generator for characters or stories?"), "/woman-name-generator missing random girl name FAQ");
 assert.ok(womanSrc.includes("Can I copy random girl and woman names in 1 click without logging in?"), "/woman-name-generator missing 1-click copy FAQ");
 assert.ok(womanSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/woman-name-generator canonical/hreflang intact");
