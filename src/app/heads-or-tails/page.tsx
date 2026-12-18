@@ -1,27 +1,33 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import CoinFlip from "@/components/generators/CoinFlip";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/heads-or-tails";
-const TITLE = "Heads or Tails — Free Instant 50/50 Coin Flip (No Login)";
+// Old title (rollback, 2026-12-13 Wave-11, 56 chars): "Heads or Tails — Free Instant 50/50 Coin Flip (No Login)"
+// Old desc  (rollback, 2026-12-13 Wave-11, 143 chars): "Heads or tails? Flip a fair 50/50 coin online in 1 click—call your side, play best of 3, 5 or 7 & track live streaks. Free, instant, no signup."
+const TITLE = "Heads or Tails Flip: Free Instant 50/50 Coin (No Login)";
 const DESCRIPTION =
-  "Heads or tails? Flip a fair 50/50 coin online in 1 click—call your side, play best of 3, 5 or 7 & track live streaks. Free, instant, no signup.";
+  "Heads or tails? Instant 50/50 heads or tails flip in 1 click—call heads and tails, play best of 3, 5 or 7 & track live streaks. Free, no signup.";
 
-const SOCIAL = generatorSocial({ card: "heads-or-tails", title: TITLE, description: DESCRIPTION, alt: "Heads or Tails — a gold coin showing heads" });
+const SOCIAL = generatorSocial({ card: "heads-or-tails", title: TITLE, description: DESCRIPTION, alt: "Heads or Tails Flip — a fair 50/50 gold coin showing heads" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["heads or tails", "heads or tails online", "heads or tails coin flip", "head or tails", "heads or tails game", "heads or tails generator", "coin flip heads or tails"],
+  keywords: ["heads or tails", "heads or tails flip", "heads and tails", "heads or tails online", "heads or tails coin flip", "head or tails", "heads or tails game", "heads or tails generator", "50/50 coin flip", "coin flip heads or tails"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
 };
 
 const FAQ = [
+  {
+    question: "How do I do an instant heads or tails flip online with no login?",
+    answer: "Click Flip above (or press Space) for an unbiased 50/50 heads or tails flip powered by your browser's cryptographic random generator. Call heads or tails first, switch to Best of 3, 5, or 7 for tie-breakers, or copy your live streak and heads-and-tails tally with zero signup.",
+  },
   {
     question: "Is heads or tails really 50/50?",
     answer: "On this page, yes. The result comes from your device's secure random number generator, so heads and tails each have a 50% chance and earlier flips do not matter. A real coin is a hair off 50/50: a large study found it lands on its starting side about 51% of the time.",
@@ -56,14 +62,15 @@ export default function HeadsOrTailsPage() {
   return (
     <GeneratorPageShell
       locale="en"
+      compactHeroOnMobile
       path={PATH}
       name="Heads or Tails"
-      heading={["Heads or", "Tails"]}
-      intro="Heads or tails? Flip the coin, keep score in a best-of series and watch your streaks."
+      heading={["Heads or Tails", "Flip Online (50/50)"]}
+      intro="Flip a fair 50/50 heads or tails coin in 1 click—call heads and tails, run a Best of 3, 5 or 7 series, and track live streaks free with no login."
       description={DESCRIPTION}
-      updated="2026-12-13"
+      updated="2026-12-19"
       faq={FAQ}
-      inShort="Press Flip to get heads or tails from a fair 50/50 coin. Call your side first, play best of 3, 5 or 7, and see heads and tails percentages, streaks and the last 30 flips. Free, with nothing to download."
+      inShort="Press Flip to get an instant 50/50 heads or tails result from a fair coin. Call heads or tails first, play best of 3, 5 or 7, and track heads-and-tails percentages, streaks, and your last 30 flips free with no login."
       related={[
         { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/decision-maker", label: "Decision maker" },
@@ -74,6 +81,9 @@ export default function HeadsOrTailsPage() {
         { href: "/toss-a-coin", label: "Toss a coin" },
         { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
         { href: "/dice-roller", label: "Dice roller" },
+        { href: "/1-or-2", label: "1 or 2 number picker" },
+        { href: "/number-randomizer", label: "Number randomizer" },
+        { href: "/magic-8-ball", label: "Magic 8 ball" },
       ]}
       content={
         <>
@@ -104,9 +114,10 @@ export default function HeadsOrTailsPage() {
           <SectionTitle>Heads or tails for decisions and classrooms</SectionTitle>
           <p>
             Use heads or tails for two-way choices only: who goes first, which film, which route. With three or more options use the{" "}
-            <Link prefetch={false} href="/picker-wheel" className={linkClass}>picker wheel</Link> or the <Link prefetch={false} href="/decision-maker" className={linkClass}>decision maker</Link>.
-            Teachers can flip 10, 50 and 100 times and compare the share of heads each time. For several coins at once, see{" "}
-            <Link prefetch={false} href="/flip-a-coin" className={linkClass}>flip a coin</Link>; for a cricket-style call, use <Link prefetch={false} href="/toss-a-coin" className={linkClass}>toss a coin</Link>.
+            <a href="/picker-wheel" className={linkClass}>picker wheel</a> or the <a href="/decision-maker" className={linkClass}>decision maker</a>.
+            Want a 3D coin animation or a numeric 50/50 tie-breaker? Try our <a href="/coin-flip" className={linkClass}>3D coin flip</a> or{" "}
+            <a href="/1-or-2" className={linkClass}>1 or 2 picker</a>. Teachers can flip 10, 50 and 100 times and compare the share of heads each time. For several coins at once, see{" "}
+            <a href="/flip-a-coin" className={linkClass}>flip a coin</a>; for a cricket-style call, use <a href="/toss-a-coin" className={linkClass}>toss a coin</a>.
           </p>
         </>
       }

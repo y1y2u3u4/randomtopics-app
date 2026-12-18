@@ -78,8 +78,8 @@ assert.ok(
   "/toss-a-coin title must remain untouched",
 );
 assert.ok(
-  read("src/app/heads-or-tails/page.tsx").includes('const TITLE = "Heads or Tails — Free Instant 50/50 Coin Flip (No Login)";'),
-  "/heads-or-tails title must remain untouched",
+  read("src/app/heads-or-tails/page.tsx").includes('const TITLE = "Heads or Tails Flip: Free Instant 50/50 Coin (No Login)";'),
+  "/heads-or-tails title must match Wave-32 CTR title",
 );
 for (const src of [pageSrc, coin3dSrc]) {
   for (const banned of ["popunder", "adsterra", "window.open", "Math.random"]) {

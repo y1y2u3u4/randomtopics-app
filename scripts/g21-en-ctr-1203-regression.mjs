@@ -76,9 +76,9 @@ const pages = [
     path: "/funny-question-of-the-day",
     title: FUNNY_QOTD_CONFIG.metaTitle,
     description: FUNNY_QOTD_CONFIG.metaDescription,
-    expectedTitle: "100 Funny Questions of the Day + Generator (Free)",
+    expectedTitle: "Funny Question of the Day: 100 Free Prompts + Generator",
     expectedDesc:
-      "100 funny questions of the day for kids, students, work & parties. Filter by audience, generate without repeats, copy, share or build a weekly plan.",
+      "Need a funny question of the day? 100 clean daily funny prompts for work, kids, students & parties—1-click picker, copy & weekly plan. No login.",
     sitemapToken: "funny-question-of-the-day",
   },
   {

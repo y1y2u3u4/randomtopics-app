@@ -40,9 +40,9 @@ const pages = [
       description: extractConst(src, "META_DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Pick a Number 1–10 or Any Range — Free RNG (No Signup)",
+    expectedTitle: "Pick a Number: 1–100, 1–10 & 1 or 2 RNG (Free, No Login)",
     expectedDesc:
-      "Pick a number instantly in one click! Free online number randomizer for 1–10, 1–100, dice, or any custom range with no repeats. Try now—no signup.",
+      "Pick a number in 1 click! Free online number generator 1–100, 1–10 RNG, 1 or 2 picker & custom raffle ranges with no repeats or CSV. No signup.",
     inSitemap: "number-randomizer",
   },
   {

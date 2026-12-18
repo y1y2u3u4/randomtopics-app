@@ -1,7 +1,7 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-page links use native <a href> for full-document Mediavine navigation (PR #410) */
 import TryNext from "@/components/TryNext";
 import SubEntryFor from "@/components/subs/SubEntryFor";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -135,7 +135,7 @@ export default function PremiumCollectionPage({ config }: { config: PremiumColle
               <div className="glass-card p-7 sm:p-9">
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{config.intro}</p>
                 <p className="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
-                  Every item follows the site&apos;s published <Link prefetch={false} href="/how-we-curate" className="text-[var(--neon-cyan)] hover:underline">editorial standards</Link>: open-ended, usable without specialist knowledge, safe for the named audience, and paired with a way to keep the discussion moving.
+                  Every item follows the site&apos;s published <a href="/how-we-curate" className="text-[var(--neon-cyan)] hover:underline">editorial standards</a>: open-ended, usable without specialist knowledge, safe for the named audience, and paired with a way to keep the discussion moving.
                 </p>
               </div>
             </section>
