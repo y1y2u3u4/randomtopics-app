@@ -7,7 +7,7 @@ export function frCopy(englishLabel: string, buttonLabel: string, listHeading = 
     currency: "EUR",
     homeHref: "/fr",
     homeLabel: "Accueil",
-    meta: "Gratuit · sans inscription · {n} idées · mis à jour en octobre 2026",
+    meta: "Gratuit · sans inscription · {n} idées · mis à jour en décembre 2026",
     siblingsHeading: "Autres générateurs en français",
     howToHeading: "Comment l'utiliser",
     listHeading,

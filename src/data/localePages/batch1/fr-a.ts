@@ -942,11 +942,14 @@ const P8: LocalePageConfig = {
   path: "/fr/questions-droles",
   enPath: "/funny",
   englishLabel: "Funny Topics",
-  metaTitle: "Questions drôles : {n} questions marrantes à poser entre amis",
+  // Rollback 2026-12-18 (Item #1763 Wave-24):
+  // old metaTitle (61): "Questions drôles : {n} questions marrantes à poser entre amis"
+  // old description (163): "{n} questions drôles et rigolotes à poser entre amis, en famille ou en soirée : hypothèses absurdes, souvenirs gênants, goûts bizarres. Tire une question, gratuit."
+  metaTitle: "Questions Drôles : {n} Questions Marrantes (Amis, Gratuit)",
   description:
-    "{n} questions drôles et rigolotes à poser entre amis, en famille ou en soirée : hypothèses absurdes, souvenirs gênants, goûts bizarres. Tire une question, gratuit.",
-  title: "Questions drôles",
-  lead: "{n} questions drôles, marrantes et rigolotes pour animer un repas, une soirée entre amis ou un trajet en voiture. Tire une question au hasard et prépare-toi à rire.",
+    "Générateur de {n} questions drôles et marrantes en 1 clic : amis, soirée, famille, absurdes et anecdotes. Gratuit, sans répétition ni inscription.",
+  title: "Questions drôles : 58 questions marrantes en 1 clic",
+  lead: "Appuie sur « Tirer une question » pour lancer une question drôle parmi {n} idées marrantes en 5 catégories — absurdes, anecdotes, manies, entre amis et famille. Gratuit, sans répétition ni inscription.",
   buttonLabel: "Tirer une question",
   mode: "card",
   sibling: { label: "Questions drôles", detail: "Pour rire entre amis", emoji: "😂" },
@@ -1048,29 +1051,34 @@ const P8: LocalePageConfig = {
   ],
   faq: [
     {
-      question: "Quelles questions drôles poser entre amis ?",
+      question: "Quelles questions drôles poser entre amis pour lancer une soirée ?",
       answer:
-        "Les hypothèses absurdes, les souvenirs gênants et les petites manies marchent à tous les coups. Elles mettent tout le monde à l'aise et font apparaître des histoires qu'on ne connaissait pas.",
+        "Les hypothèses absurdes, les souvenirs gênants, les petites manies et la catégorie « Entre amis » marchent à tous les coups. Elles mettent vite le groupe à l'aise et font ressortir des anecdotes inattendues.",
     },
     {
-      question: "Comment lancer une soirée avec des questions marrantes ?",
+      question: "Comment animer un repas ou un jeu avec des questions marrantes ?",
       answer:
-        "Pose la première question à voix haute, laisse chacun répondre rapidement, puis enchaîne. Prévois un petit gage ou un point par réponse pour entretenir l'ambiance.",
+        "Appuie sur « Tirer une question », lis-la à voix haute et donne 30 secondes à chacun pour répondre. Ajoute un vote pour la réponse la plus drôle ou une relance rapide pour garder le rythme.",
     },
     {
-      question: "Ces questions sont-elles adaptées à la famille et aux enfants ?",
+      question: "Ces questions drôles conviennent-elles en famille ou avec des enfants ?",
       answer:
-        "Oui, tout reste propre et sans sous-entendus. Pour des plus jeunes, choisis la catégorie « Hypothèses absurdes » ou « Goûts et petites manies », et reformule si besoin.",
+        "Oui, les 58 questions restent tout public et sans sous-entendus. Pour jouer avec des plus jeunes ou en famille, filtre sur « Hypothèses absurdes » ou « Goûts et petites manies ».",
     },
     {
-      question: "Peut-on s'en servir en classe ou en équipe ?",
+      question: "Peut-on utiliser ces questions drôles en classe, en visio ou en équipe ?",
       answer:
-        "Oui, c'est un bon brise-glace pour une rentrée, un séminaire d'équipe ou un cours de langue. Évite les sujets qui pourraient mettre quelqu'un mal à l'aise et laisse chacun libre de passer.",
+        "Oui, c'est un brise-glace rapide pour une rentrée, un atelier d'équipe, une visio ou un cours de langue. La catégorie « Famille, école et boulot » est prête à l'emploi et chacun reste libre de passer.",
     },
     {
-      question: "Comment répondre à une question drôle quand on n'a pas d'idée ?",
+      question: "Les 58 questions se répètent-elles quand on tire plusieurs fois ?",
       answer:
-        "Pars du premier détail qui te vient en tête et exagère-le. Une réponse un peu absurde et sincère fait toujours plus rire qu'une réponse parfaite.",
+        "Non : le générateur mélange la liste de ta catégorie et évite toute répétition jusqu'à ce que l'ensemble des questions ait été tiré. Tu peux jouer gratuitement sans créer de compte.",
+    },
+    {
+      question: "Peut-on copier une question drôle en 1 clic pour WhatsApp ou Discord ?",
+      answer:
+        "Oui. Chaque tirage dispose d'un bouton « Copier » qui copie la question en un clic pour l'envoyer aussitôt dans un groupe WhatsApp, Discord, Teams ou Instagram.",
     },
   ],
 };

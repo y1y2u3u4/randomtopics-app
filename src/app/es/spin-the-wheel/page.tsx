@@ -7,51 +7,69 @@ import Link from "next/link";
 import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import type { Metadata } from "next";
 import RosterWheel from "@/components/subs/RosterWheel";
+import { topics } from "@/data/topics";
+import { CATEGORIES } from "@/data/types";
+
+const TOPIC_COUNT = topics.length;
+const CATEGORY_COUNT = CATEGORIES.length;
+
+// Rollback 2026-12-18 (Item #1763 Wave-24):
+// old title (52): "Ruleta de Temas Aleatorios — Generador Visual Gratis"
+// old description (151): "Generador de temas aleatorios y ruleta gratis con más de 500 ideas en 16 categorías. Gira para conversar, escribir, debatir o practicar en clase. Sin registro."
+const TITLE = `Ruleta de Temas Aleatorios: ${TOPIC_COUNT} Ideas en 1 Clic (Gratis)`;
+const DESCRIPTION = `Gira la ruleta de temas aleatorios en 1 clic: ${TOPIC_COUNT} temas en ${CATEGORY_COUNT} categorías para conversar, debatir, clase o fiestas. Sin repetir ni registro, gratis.`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Ruleta de Temas Aleatorios — Generador Visual Gratis" },
-  description:
-    "Generador de temas aleatorios y ruleta gratis con más de 500 ideas en 16 categorías. Gira para conversar, escribir, debatir o practicar en clase. Sin registro.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
     canonical: "/es/spin-the-wheel",
     languages: hreflangAlternates("/spin-the-wheel"),
   },
   openGraph: {
-    title: "Ruleta de Temas Aleatorios — Generador Visual Gratis",
-    description:
-      "Gira la ruleta para conseguir un tema al azar en 16 categorías. Perfecta para conversaciones, clase, debates y rompehielos. Un clic, sin registro.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${SITE_URL}/es/spin-the-wheel`,
     siteName: "Random Topics",
     locale: "es_ES",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 const FAQ_ITEMS = [
   {
-    question: "¿Qué es la ruleta de temas?",
-    answer:
-      "La ruleta de temas es un selector aleatorio gratuito que gira entre 16 categorías de temas — desde ciencia y tecnología hasta comida, relaciones y lo raro y divertido. Cuando la ruleta se detiene, te entrega un tema real de esa categoría, con puntos de conversación en los que puedes profundizar de inmediato.",
+    question: "¿Qué es la ruleta de temas aleatorios y cuántos temas tiene?",
+    answer: `La ruleta de temas aleatorios gira en 1 clic entre ${CATEGORY_COUNT} categorías — desde ciencia y tecnología hasta comida, relaciones, historia y lo raro y divertido — y elige uno de ${TOPIC_COUNT} temas completos (más de 500 temas) con puntos de conversación listos para usar.`,
   },
   {
-    question: "¿La ruleta es realmente aleatoria?",
+    question: "¿La ruleta gira al azar y evita repetir temas en la misma sesión?",
     answer:
-      "Sí. Cada giro selecciona una categoría con la misma probabilidad y luego elige un tema nuevo de la base de datos seleccionada de esa categoría, al azar. No hay ponderaciones ni registro — solo gira y listo.",
+      "Sí. Cada giro selecciona una categoría con la misma probabilidad y luego saca al azar un tema aún no visto de esa categoría, evitando repeticiones mientras sigues jugando en tu sesión.",
   },
   {
-    question: "¿Para qué puedo usar la ruleta de temas?",
+    question: "¿Para qué sirve la ruleta de temas en clase, fiestas o debates?",
     answer:
-      "Funciona como iniciador de conversación en fiestas y cenas, como pregunta de arranque o disparador de discusión en el aula, como calentamiento para Toastmasters y práctica de oratoria, y como desempate cuando un grupo no se decide de qué hablar.",
+      "Funciona como rompehielos en fiestas y cenas, como pregunta de arranque o actividad de conversación en el aula, como práctica de oratoria improvisada tipo Toastmasters y como desempate cuando un grupo no sabe de qué hablar.",
   },
   {
-    question: "¿En qué se diferencia la ruleta del generador de temas?",
+    question: "¿En qué se diferencia la ruleta del generador de temas aleatorios?",
     answer:
-      "Misma base de datos, distinta sensación. La ruleta añade ese momento de girar y revelar que encanta a los grupos, mientras que el generador clásico te deja filtrar por modo, categoría y profundidad y sacar varios temas a la vez. Usa la ruleta para diversión y sorpresa, y el generador para tener control.",
+      "Usan la misma base de datos de más de 500 temas, pero con distinta dinámica: la ruleta aporta el giro y la sorpresa ideal para grupos, mientras que el generador clásico te deja filtrar por modo, categoría y profundidad y sacar varios temas a la vez.",
   },
   {
-    question: "¿Necesito descargar algo o crear una cuenta?",
+    question: "¿Puedo girar una ruleta de nombres propios o de sí o no?",
     answer:
-      "No. La ruleta de temas funciona por completo en tu navegador, es totalmente gratis y nunca te pide registrarte ni instalar nada.",
+      "Sí. Si necesitas sortear participantes, letras, números o decidir entre sí y no, puedes usar nuestra ruleta de nombres, ruleta sí o no, ruleta de letras o ruleta de números, todas gratis en el navegador.",
+  },
+  {
+    question: "¿Necesito descargar una app o registrarme para girar la ruleta gratis?",
+    answer:
+      "No. La ruleta de temas aleatorios funciona al instante en móvil y ordenador, es 100 % gratis y nunca te pide crear cuenta ni instalar nada.",
   },
 ];
 
@@ -64,8 +82,8 @@ export default function SpinTheWheelPageEs() {
         <Breadcrumb items={[{ label: "Inicio", href: "/es" }, { label: "Ruleta de Temas Aleatorios" }]} />
         <WheelGenerator
           locale="es"
-          title="Ruleta de Temas Aleatorios"
-          subtitle="Gira entre 16 categorías y recibe uno de más de 500 temas al azar para conversar, escribir, debatir o practicar en clase."
+          title={`Ruleta de Temas Aleatorios: ${TOPIC_COUNT} Ideas en 1 Clic`}
+          subtitle={`Gira la ruleta en 1 clic entre ${CATEGORY_COUNT} categorías y recibe al instante un tema completo (de más de 500 temas) para conversar, debatir, clase o fiestas. Gratis y sin registro.`}
         />
         <RosterWheel locale="es" />
 

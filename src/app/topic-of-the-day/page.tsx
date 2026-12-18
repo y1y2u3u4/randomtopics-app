@@ -16,22 +16,26 @@ import { SITE_URL } from "@/i18n/config";
 export const revalidate = 3600;
 
 const path = "/topic-of-the-day";
-const UPDATED = "2026-10-18";
-const title = "Topic of the Day: A New Discussion Topic Every Day";
-const description = `Today's discussion topic with talking points, the same for everyone and new at midnight. Picked from ${topics.length} conversation topics for classes, meetings and family dinners. Free.`;
+const UPDATED = "2026-12-18";
+// Rollback 2026-12-18 (Item #1763 Wave-24):
+// old title (50): "Topic of the Day: A New Discussion Topic Every Day"
+// old description (175): `Today's discussion topic with talking points, the same for everyone and new at midnight. Picked from ${topics.length} conversation topics for classes, meetings and family dinners. Free.`
+const TITLE = "Topic of the Day: Free Daily Discussion + Talking Points";
+const DESCRIPTION = `See today's Topic of the Day with built-in talking points—new at midnight from ${topics.length} topics for class, work & dinners. Free, 1-click copy, no signup.`;
 export const metadata: Metadata = {
-  title: { absolute: title }, description,
+  title: { absolute: TITLE }, description: DESCRIPTION,
   alternates: { canonical: path },
-  openGraph: { title, description, url: `${SITE_URL}${path}`, type: "website", siteName: "Random Topics" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${path}`, type: "website", siteName: "Random Topics" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 const faqs = [
-  { question: "What is the topic of the day?", answer: `One conversation topic, picked each day from ${topics.length} topics written by our editors, with two or three talking points. Everyone who opens the page on the same date sees the same topic, so a class or team can discuss it together.` },
-  { question: "When does the topic change?", answer: "At midnight in your own time zone. The page also lets you step back through previous days if you missed one." },
-  { question: "How is the topic of the day different from the question of the day?", answer: "The question of the day is a single question to answer quickly, often as a warm-up. The topic of the day is a broader subject with talking points, meant for a 5–15 minute discussion, debate or writing prompt." },
-  { question: "How can teachers use it?", answer: "Project the page at the start of class, give students one minute to think, then two minutes in pairs using the talking points, then share with the room. It also works as a daily journal or speaking prompt." },
-  { question: "Can I pick a different topic?", answer: "Yes. For a random topic at any time, use the random topic generator, which lets you filter by category, depth and use (conversation, debate, speech, writing, icebreaker)." },
+  { question: "What is today's topic of the day?", answer: `It is one shared conversation topic chosen for today's date from ${topics.length} editor-written topics across 16 categories, complete with two or three talking points so a class, work team, or family can start discussing right away.` },
+  { question: "When does the topic of the day change?", answer: "A new topic appears automatically at midnight in your local time zone. You can also step back through the archive of previous days right on this page if you missed one." },
+  { question: "How is the topic of the day different from the question of the day?", answer: "A question of the day is a quick single-question warm-up. The topic of the day gives you a broader discussion subject plus talking points, built for a 5–15 minute conversation, classroom debate, or journal entry." },
+  { question: "How can teachers use the topic of the day in class?", answer: "Project today's topic at the start of class, give students one minute to think, then two minutes in pairs using the talking points before sharing with the room. It also works as a daily bell-ringer or speaking prompt." },
+  { question: "How can teams use the topic of the day for work stand-ups or Slack?", answer: "Copy today's topic and talking points in one click and drop them into Slack, Microsoft Teams, or the first five minutes of a stand-up. Everyone sees the same topic on the same date, making it an easy daily team ritual." },
+  { question: "Can I get a different random topic anytime for free?", answer: `Yes. Use our random topic generator to draw anytime from all ${topics.length} topics, with filters by category, depth, and mode (conversation, debate, speech, writing, or icebreaker)—free with no signup.` },
 ];
 
 // Server render time; the page is regenerated hourly (revalidate) and the client corrects to the local date.
@@ -43,9 +47,9 @@ export default function TopicOfTheDayPage() {
   return <><Navbar /><main className="flex-1 mv-content mv-content-topic"><Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Topic of the Day" }]} />
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
       <header className="text-center py-4 sm:py-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Topic of the Day</h1>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">One discussion topic for today, with talking points. The same for everyone, new at midnight.</p>
-        <p className="mt-2 text-xs text-[var(--text-secondary)]">Picked from {topics.length} topics · 16 categories · Talking points included · Free</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Topic of the Day: Today&apos;s Discussion &amp; Talking Points</h1>
+        <p className="mt-3 text-base text-[var(--text-secondary)]">One shared discussion topic for today with ready-made talking points—same for everyone, new at midnight.</p>
+        <p className="mt-2 text-xs text-[var(--text-secondary)]">Today&apos;s pick from {topics.length} topics · 16 categories · 1-click copy · Free, no signup</p>
       </header>
       <TopicOfTheDay topics={topics} initialDay={today} />
       <TryNext path={path} />
@@ -86,7 +90,7 @@ export default function TopicOfTheDayPage() {
       </section>
     </div>
     <FaqSchema items={faqs} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Topic of the Day", url: `${SITE_URL}${path}`, description, applicationCategory: "EducationalApplication", operatingSystem: "Any", isAccessibleForFree: true, dateModified: UPDATED, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Topic of the Day", url: `${SITE_URL}${path}`, description: DESCRIPTION, applicationCategory: "EducationalApplication", operatingSystem: "Any", isAccessibleForFree: true, dateModified: UPDATED, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
     <KeepPlaying path={path} />
   </main><Footer /></>;
 }
