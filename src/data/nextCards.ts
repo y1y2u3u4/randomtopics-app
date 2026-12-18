@@ -287,3 +287,4 @@ NEXT_STEPS["/last-name-generator"] = { next: t("/character-name-generator", "Pai
 NEXT_STEPS["/random-object-generator"] = { next: t("/random-drawing-generator", "Get a random drawing prompt", "✏️"), collection: t("/pictionary-word-generator", "Play Pictionary word generator", "🖍️") };
 NEXT_STEPS["/topics/random-questions-to-ask-friends"] = { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/most-likely-to", "Play Most Likely To with friends", "👉") };
 NEXT_STEPS["/debate/motions"] = { next: t("/debate", "Spin the random debate generator", "⚔️"), collection: t("/pro-and-con-debate-topics", "100 pro and con debate topics", "⚖️") };
+NEXT_STEPS["/mixtape-for-you"] = { next: t("/my-9-songs", "Make a My 9 Songs grid next", "🎵"), collection: t("/random-album-generator", "Discover a random album", "💿") };

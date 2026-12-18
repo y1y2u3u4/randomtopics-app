@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import WomanNameGenerator from "@/components/generators/WomanNameGenerator";
 import { WOMAN_NAMES, WOMAN_ORIGINS, womanGenerator } from "@/lib/generators/womanNames";
@@ -14,9 +14,12 @@ const PATH = "/woman-name-generator";
 // Rollback 2026-12-18 (Item #1753 Wave-21):
 // old title (52): "Random Girl & Woman Name Generator: 237 Names (Free)"
 // old desc  (143): "Free random girl & woman name generator: 237 real female names from 15 cultures with meanings, surnames & 1-click copy. Filter by era. No login."
-const TITLE = "Random Girl Name Generator: 237 Real Woman Names (Free)";
+// Rollback 2026-12-19 (Item #1796 Wave-31):
+// old title (55): "Random Girl Name Generator: 237 Real Woman Names (Free)"
+// old desc  (147): "Free random girl name generator with 237 real female & woman names from 15 cultures, meanings, surnames & 1-click copy. Draw 1–20 by era, no login."
+const TITLE = "Random Girl Name Generator: 237 Woman Names (Free 1-Click)";
 const DESCRIPTION =
-  "Free random girl name generator with 237 real female & woman names from 15 cultures, meanings, surnames & 1-click copy. Draw 1–20 by era, no login.";
+  "Free random girl name generator: draw 1–20 from 237 real female & woman names across 15 cultures with meanings, surnames & 1-click copy. No login.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Girl & Woman Name Generator — female names with origin and meaning" });
 
@@ -45,6 +48,7 @@ const FAQ = [
   { question: "How do I use this random girl name generator for characters or stories?", answer: "Pick one or more of the 15 cultures (English, Spanish, Japanese, Arabic, Nordic, African and more), choose Classic, Modern, Vintage, or Rare era, and roll 1, 5, 10, or 20 random girl and woman names at once — each paired with a surname, origin, and meaning." },
   { question: "Can I copy random girl and woman names in 1 click without logging in?", answer: "Yes. Generate up to 20 random girl or woman names in one click, then hit Copy results to paste your shortlist into story notes, RPG sheets, or character profiles, or Copy share link to save the batch — completely free with no login." },
   { question: "How many random girl and woman name combinations can this generator make?", answer: `The bank pairs ${WOMAN_NAMES.length} real female first names across ${WOMAN_ORIGINS.length} cultures with 10 matching surnames per culture — ${womanGenerator.poolSize({}).toLocaleString()} authentic full-name combinations across Classic, Modern, Vintage, and Rare eras, all with origins and meanings.` },
+  { question: "Can I generate a random girl name with a matching last name and meaning by culture?", answer: `Yes. Every draw pairs one of ${WOMAN_NAMES.length} real girl and woman first names with a matching surname from the same region across ${WOMAN_ORIGINS.length} cultures, displaying both origin and meaning so you can pick believable female character names in one click.` },
 ];
 
 export default function WomanNameGeneratorPage() {
@@ -53,10 +57,10 @@ export default function WomanNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Girl Name Generator"
-      heading={["Random Girl Name Generator:", "237 Female & Woman Names"]}
-      intro={`Generate 1–20 random girl & woman names from ${WOMAN_ORIGINS.length} cultures — ${WOMAN_NAMES.length} real female first names with origins, meanings, matching surnames & 1-click copy. Free, no login.`}
+      heading={["Random Girl Name Generator:", "237 Female & Woman Names (15 Cultures)"]}
+      intro={`Draw 1–20 random girl & woman names in 1 click from ${WOMAN_NAMES.length} real female names across ${WOMAN_ORIGINS.length} cultures — complete with origins, meanings, matching surnames & copy button. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-19"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
@@ -72,7 +76,10 @@ export default function WomanNameGeneratorPage() {
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
+        { href: "/oc-name-generator", label: "OC name generator" },
         { href: "/last-name-generator", label: "Last name generator" },
+        { href: "/surname-generator", label: "Surname generator" },
+        { href: "/english-name-generator", label: "English name generator" },
         { href: "/french-name-generator", label: "French name generator" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },
         { href: "/random-person-generator", label: "Random person generator" },
@@ -96,14 +103,18 @@ export default function WomanNameGeneratorPage() {
           </ul>
           <SectionTitle>Where to use them</SectionTitle>
           <p>
-            For fiction, pick a culture and an era to match a character&apos;s age and background. For forms, mock-ups and test data, the
+            For fiction, pick a culture and an era to match a character&apos;s age and background, or build out a full profile in our{" "}
+            <a href="/random-person-generator" className={linkClass}>random person generator</a> and{" "}
+            <a href="/oc-name-generator" className={linkClass}>OC name generator</a>. For forms, mock-ups and test data, the
             names are plausible full names; for a whole identity with address and email, use the{" "}
-            <Link prefetch={false} href="/fake-name-generator" className={linkClass}>fake name generator</Link>. Looking for any gender or
+            <a href="/fake-name-generator" className={linkClass}>fake name generator</a>. Looking for any gender or
             more variety? Try the{" "}
-            <Link prefetch={false} href="/random-name-generator" className={linkClass}>random name generator</Link>, or give a new surname
-            with the <Link prefetch={false} href="/last-name-generator" className={linkClass}>last name generator</Link>. For fantasy,
+            <a href="/random-name-generator" className={linkClass}>random name generator</a>, add a middle name or pet name via the{" "}
+            <a href="/middle-name-generator" className={linkClass}>middle name generator</a> and{" "}
+            <a href="/nickname-generator" className={linkClass}>nickname generator</a>, or pair a fresh surname
+            with the <a href="/last-name-generator" className={linkClass}>last name generator</a>. For fantasy,
             sci-fi and invented worlds, the{" "}
-            <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> is a better fit.
+            <a href="/character-name-generator" className={linkClass}>character name generator</a> is a better fit.
           </p>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note={"Real output for three searches:"} sets={EXAMPLES} />
