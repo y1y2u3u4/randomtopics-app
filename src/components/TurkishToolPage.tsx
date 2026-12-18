@@ -28,9 +28,29 @@ type Props = {
   faq: Faq[];
   /** Override the sibling cards (the /tr home lists every page). */
   siblings?: { href: string; label: string; detail: string }[];
+  /** Optional above-the-fold quick links to high-frequency Turkish sibling tools. */
+  quickLinks?: { href: string; label: string; emoji?: string }[];
+  /** Optional WebApplication description + updated date metadata. */
+  description?: string;
+  updatedLabel?: string;
+  dateModified?: string;
 };
 
-export default function TurkishToolPage({ path, title, lead, groups, mode, buttonLabel, howTo, faq, siblings = TR_PAGES }: Props) {
+export default function TurkishToolPage({
+  path,
+  title,
+  lead,
+  groups,
+  mode,
+  buttonLabel,
+  howTo,
+  faq,
+  siblings = TR_PAGES,
+  quickLinks,
+  description,
+  updatedLabel = "19 Ekim 2026'da yayımlandı",
+  dateModified,
+}: Props) {
   const total = groups.reduce((n, g) => n + g.topics.length, 0);
   return (
     <>
@@ -46,6 +66,8 @@ export default function TurkishToolPage({ path, title, lead, groups, mode, butto
             inLanguage: "tr",
             applicationCategory: "EducationalApplication",
             operatingSystem: "Any",
+            ...(description ? { description } : {}),
+            ...(dateModified ? { dateModified } : {}),
             offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
           }),
         }}
@@ -53,10 +75,24 @@ export default function TurkishToolPage({ path, title, lead, groups, mode, butto
       <Navbar showLocaleSwitcher={false} />
       <main className={`flex-1 ${getMainSemanticClassName(path)}`}>
         {path === "/tr" ? null : <Breadcrumb items={[{ label: "Rastgele Konu Seçici", href: "/tr" }, { label: title }]} />}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-5 text-center">
           <h1 className="section-heading text-3xl sm:text-4xl text-[var(--text-primary)]">{title}</h1>
-          <p className="mt-4 text-[var(--text-secondary)] leading-relaxed">{lead}</p>
-          <p className="mt-2 text-xs text-[var(--text-muted)]">Ücretsiz · kayıt yok · {total} Türkçe konu · 19 Ekim 2026&apos;da yayımlandı</p>
+          <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">{lead}</p>
+          <p className="mt-2 text-xs text-[var(--text-muted)]">Ücretsiz · kayıt yok · {total} Türkçe konu · {updatedLabel}</p>
+          {quickLinks && quickLinks.length > 0 && (
+            <nav aria-label="Hızlı Türkçe araçlar" className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+              {quickLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+                >
+                  {item.emoji ? <span aria-hidden="true">{item.emoji}</span> : null}
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </nav>
+          )}
         </section>
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">

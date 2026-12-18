@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
+import type { Metadata } from "next";
 import RandomGeneratorsGroup from "@/components/generators/RandomGeneratorsGroup";
 import { SelectedTopicPractice } from "@/components/TopicHandoff";
 import Navbar from "@/components/Navbar";
@@ -12,6 +13,58 @@ import Link from "next/link";
 import { POPULAR_GENERATORS } from "@/data/popularGenerators";
 import { MODES, CATEGORIES } from "@/data/types";
 import { pickFeaturedTopics } from "@/lib/editorial";
+import { SITE_URL, hreflangAlternates } from "@/i18n/config";
+
+// Old title (rollback, 2026-12-18 Wave-26, 66 chars via layout.tsx): "Free Random Topic Generator — Get a Topic Instantly (500+ Ideas)"
+// Old desc  (rollback, 2026-12-18 Wave-26, 185 chars via layout.tsx): "Free random topic generator with 500+ curated topics. Get instant conversation starters, writing prompts, debate topics & icebreakers across 16 categories. No signup needed — just click and go!"
+const HOME_TITLE = "Random Topic Generator: Topic Randomizer (Pick a Topic)";
+const HOME_DESCRIPTION =
+  "Free topic randomizer to pick a random topic in 1 click—500+ ideas for speaking, research, debate, writing & chat across 16 categories. No signup.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  keywords: [
+    "random topic generator",
+    "topic randomizer",
+    "pick a topic",
+    "pick a random topic",
+    "random topic for speaking",
+    "random research topic generator",
+    "topic generator",
+    "random topics",
+    "conversation starters",
+    "writing prompts",
+    "debate topics",
+    "icebreaker questions",
+    "speech topics",
+  ],
+  alternates: {
+    canonical: "/",
+    languages: hreflangAlternates("/"),
+  },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Random Topics",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+};
+
+const HOME_QUICK_LINKS = [
+  { emoji: "🎤", label: "Speaking Topics", href: "/speech" },
+  { emoji: "🔎", label: "Research Topics", href: "/research-topic-generator" },
+  { emoji: "🎡", label: "Topic Wheel", href: "/spin-the-wheel" },
+  { emoji: "⚔️", label: "Debate Topics", href: "/debate" },
+  { emoji: "✍️", label: "Writing Prompts", href: "/writing-topic-generator" },
+  { emoji: "🎲", label: "1 or 2 Picker", href: "/1-or-2" },
+];
 
 export default function Home() {
   return (
@@ -19,7 +72,28 @@ export default function Home() {
       <Navbar />
       <main className="flex-1 mv-content mv-content-home">
         <SelectedTopicPractice returnSource="home" />
-        <TopicGenerator contentSource="homepage" rollOnGenerate />
+        <TopicGenerator
+          contentSource="homepage"
+          rollOnGenerate
+          compactMobileHero
+          title="Random Topic Generator & Topic Randomizer"
+          subtitle="Pick a random topic in 1 click—500+ curated ideas for speaking, research, debate, writing, and conversation across 16 categories. Free, no signup."
+          heroLinks={
+            <nav aria-label="Quick topic tools" className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+              {HOME_QUICK_LINKS.map((item) => (
+                <Link
+                  prefetch={false}
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+                >
+                  <span aria-hidden="true">{item.emoji}</span>
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+            </nav>
+          }
+        />
         <TryNext path="/" tools={HOME_TRY_NEXT} />
         <LazyPracticeDemo />
         <HomeQotdEntry />
@@ -459,13 +533,13 @@ export default function Home() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Random Topic Generator",
+              name: "Random Topic Generator & Topic Randomizer",
               url: "https://randomtopics.app",
               applicationCategory: "UtilityApplication",
               operatingSystem: "Any",
+              dateModified: "2026-12-18",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-              description:
-                "Generate random topics for conversations, writing prompts, debates, speeches, and icebreakers. 500+ curated topics across 15+ categories.",
+              description: HOME_DESCRIPTION,
             }),
           }}
         />
@@ -481,7 +555,7 @@ export default function Home() {
                   name: "What is a random topic generator?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "A random topic generator is an online tool that instantly provides conversation starters, writing prompts, debate topics, speech ideas, and icebreaker questions from a curated database of 500+ topics across 15+ categories.",
+                    text: "A random topic generator (or topic randomizer) is a free online tool that instantly lets you pick a random topic for conversations, writing prompts, debates, speaking practice, and icebreaker questions from 500+ curated topics across 16 categories.",
                   },
                 },
                 {
@@ -490,6 +564,22 @@ export default function Home() {
                   acceptedAnswer: {
                     "@type": "Answer",
                     text: "Select a mode (conversation, writing, debate, speech, or icebreaker), optionally filter by category and depth, choose how many topics you want, and click Generate. The tool draws from a curated collection and shows how many topics match your filters.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Can this topic randomizer pick a random topic for speaking or presentations?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes—switch to Speech mode above to pick a random topic for speaking with talking points, or open our Speech Topic Generator (/speech) and 1-Minute Speech Topics (/1-minute-speech-topics) for a built-in practice timer.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Where can I find a random research topic generator for a paper or school project?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "For research papers, essays, and class projects, open our dedicated Random Research Topic Generator (/research-topic-generator). It generates 96 focused research questions with scope notes filtered by field and difficulty level.",
                   },
                 },
                 {
@@ -513,7 +603,7 @@ export default function Home() {
                   name: "What categories of random topics are available?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "The generator includes 15+ categories: Science & Technology, Philosophy, History, Arts & Culture, Psychology, Society, Nature, Health, Business, Education, Sports, Food, Travel, Relationships, Ethics, and Miscellaneous.",
+                    text: "The generator includes 16 categories: Science & Technology, Philosophy, History, Arts & Culture, Psychology, Society, Nature, Health, Business, Education, Sports, Food, Travel, Relationships, Ethics, and Miscellaneous.",
                   },
                 },
                 {
@@ -778,6 +868,28 @@ export default function Home() {
                     Absolutely. Filter by 15+ categories (science, philosophy, history, etc.) and
                     three depth levels (casual, moderate, deep) to get random topics perfectly
                     suited to your audience and purpose.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-medium text-[var(--text-primary)]">
+                    Can this topic randomizer pick a random topic for speaking or presentations?
+                  </p>
+                  <p>
+                    Yes—switch to Speech mode above to pick a random topic for speaking with talking points, or open our{" "}
+                    <Link prefetch={false} href="/speech" className="text-[var(--neon-cyan)] underline underline-offset-2">Speech Topic Generator</Link>{" "}
+                    and{" "}
+                    <Link prefetch={false} href="/1-minute-speech-topics" className="text-[var(--neon-cyan)] underline underline-offset-2">1-Minute Speech Topics</Link>{" "}
+                    for a built-in practice timer.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-medium text-[var(--text-primary)]">
+                    Where can I find a random research topic generator for a paper or school project?
+                  </p>
+                  <p>
+                    For research papers, essays, and class projects, open our dedicated{" "}
+                    <Link prefetch={false} href="/research-topic-generator" className="text-[var(--neon-cyan)] underline underline-offset-2">Random Research Topic Generator</Link>.
+                    It generates 96 focused research questions with scope notes filtered by field and difficulty level.
                   </p>
                 </div>
                 <div>

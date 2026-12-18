@@ -9,24 +9,51 @@ import { MODE_LABELS, CATEGORY_LABELS } from "@/i18n/dictionaries";
 import { hreflangAlternates } from "@/i18n/config";
 import type { Metadata } from "next";
 
+// Old title (rollback, 2026-12-18 Wave-26, 61 chars): "Generador de Temas Aleatorios: Más de 500 Ideas Gratis (2026)"
+// Old desc  (rollback, 2026-12-18 Wave-26, 162 chars): "Generador de temas aleatorios y al azar gratis con más de 500 ideas. Consigue temas para conversar, escribir, debatir y practicar en 16 categorías. Sin registro."
+const ES_TITLE = "Generador de Temas Aleatorios: 500+ Temas al Azar (Gratis)";
+const ES_DESCRIPTION =
+  "Genera temas aleatorios y temas al azar en 1 clic: 500+ ideas para conversar, debatir, exponer o investigar en 16 categorías. Gratis y sin registro.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Generador de Temas Aleatorios: Más de 500 Ideas Gratis (2026)" },
-  description:
-    "Generador de temas aleatorios y al azar gratis con más de 500 ideas. Consigue temas para conversar, escribir, debatir y practicar en 16 categorías. Sin registro.",
+  title: { absolute: ES_TITLE },
+  description: ES_DESCRIPTION,
+  keywords: [
+    "temas aleatorios",
+    "temas al azar",
+    "generador de temas aleatorios",
+    "generador de temas al azar",
+    "temas para hablar",
+    "temas para exponer",
+    "temas aleatorios para investigar",
+  ],
   alternates: {
     canonical: "/es",
     languages: hreflangAlternates("/"),
   },
   openGraph: {
-    title: "Generador de Temas Aleatorios: Más de 500 Ideas Gratis (2026)",
-    description:
-      "Generador de temas al azar gratis con más de 500 temas. Iniciadores de conversación, ideas para escribir, temas de debate y rompehielos al instante. ¡Sin registro!",
+    title: ES_TITLE,
+    description: ES_DESCRIPTION,
     url: "https://randomtopics.app/es",
     siteName: "Random Topics",
     locale: "es_ES",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: ES_TITLE,
+    description: ES_DESCRIPTION,
+  },
 };
+
+const ES_QUICK_LINKS = [
+  { emoji: "🎡", label: "Ruleta de Temas", href: "/es/spin-the-wheel" },
+  { emoji: "💬", label: "Temas de Conversación", href: "/es/conversation" },
+  { emoji: "🔎", label: "Temas para Investigar", href: "/es/generador-de-temas-para-investigar" },
+  { emoji: "📊", label: "Temas para Exponer", href: "/es/generador-de-temas-para-exponer" },
+  { emoji: "⚔️", label: "Temas de Debate", href: "/es/debate" },
+  { emoji: "👉", label: "Quién Es Más Probable", href: "/es/most-likely-to" },
+];
 
 const COLLECTIONS = [
   { title: "100 Preguntas de Quién Es Más Probable", href: "/es/topics/most-likely-to-questions" },
@@ -73,6 +100,10 @@ const FAQ = [
     q: "¿Puedo usar los temas para actividades en clase?",
     a: "¡Por supuesto! Los profesores usan el generador de temas al azar para debates en clase, práctica de argumentación, temas de redacción y actividades en grupo. Filtra por categoría y nivel de profundidad para adaptarlo al curso y la asignatura de tus estudiantes.",
   },
+  {
+    q: "¿Cómo sacar temas aleatorios o temas al azar para exponer, debatir o investigar?",
+    a: "Pulsa Generar arriba para sacar temas al azar en 1 clic desde más de 500 ideas en 16 categorías, o entra directo en nuestros generadores especializados para exponer (/es/generador-de-temas-para-exponer), investigar (/es/generador-de-temas-para-investigar), debatir (/es/debate) o girar la ruleta de temas (/es/spin-the-wheel).",
+  },
 ];
 
 export default function HomeEs() {
@@ -83,8 +114,24 @@ export default function HomeEs() {
         <TopicGenerator
           locale="es"
           rollOnGenerate
-          title="Generador de Temas Aleatorios"
-          subtitle="Genera temas al azar para conversar, escribir, debatir, practicar discursos o romper el hielo — más de 500 ideas, gratis y sin registro."
+          compactMobileHero
+          title="Generador de Temas Aleatorios y Temas al Azar"
+          subtitle="Saca temas aleatorios y temas al azar en 1 clic — más de 500 ideas para conversar, debatir, exponer, escribir o investigar. 16 categorías, gratis y sin registro."
+          heroLinks={
+            <nav aria-label="Accesos rápidos de herramientas" className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+              {ES_QUICK_LINKS.map((item) => (
+                <Link
+                  prefetch={false}
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+                >
+                  <span aria-hidden="true">{item.emoji}</span>
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+            </nav>
+          }
         />
         <TryNext path="/es" tools={ES_TRY_NEXT} locale="es" />
 
@@ -250,14 +297,14 @@ export default function HomeEs() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Generador de Temas Aleatorios",
+              name: "Generador de Temas Aleatorios y Temas al Azar",
               url: "https://randomtopics.app/es",
               applicationCategory: "UtilityApplication",
               operatingSystem: "Any",
               inLanguage: "es",
+              dateModified: "2026-12-18",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-              description:
-                "Genera temas al azar para conversaciones, ideas para escribir, debates, discursos y rompehielos. Más de 500 temas seleccionados en más de 15 categorías.",
+              description: ES_DESCRIPTION,
             }),
           }}
         />
