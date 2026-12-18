@@ -113,6 +113,7 @@ export default function SurnameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/last-name-generator", label: "Last name generator" },
         { href: "/french-name-generator", label: "French name generator" },
         { href: "/roman-name-generator", label: "Roman name generator" },

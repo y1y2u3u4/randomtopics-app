@@ -46,6 +46,7 @@ export default function PaladinNameGeneratorPage() {
       compactHeroOnMobile
       faq={FAQ}
       related={[
+        { href: "/druid-name-generator", label: "Druid name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/dnd-character-generator", label: "D&D character generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },

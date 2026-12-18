@@ -1342,6 +1342,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "OTP Prompt Generator" },
     detail: { en: "216 Fluff, Angst, Enemies-to-Lovers, AU, Humor & Slow Burn ship prompts" },
   },
+  {
+    href: "/middle-name-generator",
+    emoji: "🪪",
+    label: { en: "Middle Name Generator" },
+    detail: { en: "250+ Girl, Boy & Unisex middle names by syllables, style & last-name initial" },
+  },
+  {
+    href: "/druid-name-generator",
+    emoji: "🌿",
+    label: { en: "Druid Name Generator" },
+    detail: { en: "D&D 5e, WoW, Celtic & Nature druid names + titles, circles & totems" },
+  },
+  {
+    href: "/discord-name-generator",
+    emoji: "💬",
+    label: { en: "Discord Name Generator" },
+    detail: { en: "Aesthetic, Gaming, Funny & Minimal display names + valid @handles" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

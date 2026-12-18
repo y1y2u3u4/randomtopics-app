@@ -88,6 +88,7 @@ export default function ElfNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/druid-name-generator", label: "Druid name generator" },
         { href: "/christmas-name-generator", label: "Christmas name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },

@@ -104,6 +104,10 @@ const FANCY_TEXT = card("/fancy-text-generator", "Fancy Text Generator", "✍️
 const ROBLOX_FONT = card("/roblox-font-generator", "Roblox Font Generator", "🎮");
 const DND_CHARACTER = card("/dnd-character-generator", "D&D Character Generator", "🐉");
 const DND_NAME = card("/dnd-name-generator", "D&D Name Generator", "⚔️");
+const ELF_NAME = card("/elf-name-generator", "Elf Name Generator", "🧝");
+const PALADIN_NAME = card("/paladin-name-generator", "Paladin Name Generator", "🛡️");
+const WESTERN_BABY = card("/western-baby-name-generator", "Baby Name Generator", "👶");
+const NICKNAME_GEN = card("/nickname-generator", "Nickname Generator", "💫");
 const LAST_NAME = card("/last-name-generator", "Last Name Generator", "🏷️");
 const SURNAME_GEN = card("/surname-generator", "Surname Generator", "🏛️");
 const FRENCH_NAME = card("/french-name-generator", "French Name Generator", "🇫🇷");
@@ -214,5 +218,8 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/roman-name-generator": [VIKING_NAME, SURNAME_GEN, CHARACTER_NAME],
   "/fantasy-city-name-generator": [CITY_NAME, FANTASY_WORLD, TOWN_NAME],
   "/otp-prompt-generator": [STORY_PROMPT, SHIP_DYNAMIC, CHARACTER],
+  "/middle-name-generator": [WESTERN_BABY, SURNAME_GEN, RANDOM_NAME],
+  "/druid-name-generator": [DND_NAME, ELF_NAME, PALADIN_NAME],
+  "/discord-name-generator": [USERNAME_GEN, AESTHETIC_USERNAME, NICKNAME_GEN],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };
