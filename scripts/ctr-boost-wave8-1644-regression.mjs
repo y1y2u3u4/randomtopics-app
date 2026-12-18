@@ -64,14 +64,14 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648", "Free Funny Jokes", "Remix", "1-Click"],
-    descHooks: ["free", "yo mama randomizer", "instant funny jokes", "72", "576", "6 themes", "1-click copy", "no signup"],
+    titleHooks: ["648 Jokes", "Free Joke Generator", "1-Tap"],
+    descHooks: ["free", "yo mama randomizer", "instant clean yo mama jokes", "72", "576", "6 themes", "1 tap", "no signup"],
     extraCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Funny Joke Generator</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("Can I filter yo mama jokes by theme and copy them with no signup?") &&
-      ymSrc.includes('dateTime="2026-12-18"') &&
-      ymSrc.includes('dateModified: "2026-12-18"') &&
+      ymSrc.includes('dateTime="2026-12-19"') &&
+      ymSrc.includes('dateModified: "2026-12-19"') &&
       ymSrc.includes("alternates: { canonical: path, languages: hreflangAlternates(path) }") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),
   },
@@ -83,13 +83,13 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Get Your Free", "Clan Name", "Instant"],
-    descHooks: ["wu-tang clan", "wutang name generator", "25,500", "png card", "no signup"],
+    titleHooks: ["Free", "Wu-Tang Clan Name", "1-Click"],
+    descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no signup"],
     extraCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Clan Name"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Wu-Tang Clan Name"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
       wuSrc.includes("Is this Wu-Tang name generator free with no signup?") &&
-      wuSrc.includes('updated="2026-12-18"') &&
+      wuSrc.includes('updated="2026-12-19"') &&
       wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
   {
@@ -100,13 +100,13 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["Free Flag, Capital & Map", "195"],
-    descHooks: ["free", "random country generator", "1 tap", "1–20", "195", "flag, capital, world map & continent filter", "no repeats", "no signup"],
+    titleHooks: ["Pick 1–20", "With Flag & Map", "Free"],
+    descHooks: ["free", "random countries", "1 click", "1–20", "195", "flag, capital, world map link & continent filter", "no repeats", "no signup"],
     extraCheck: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Free Flag, Capital & Map"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 With Flag & Map"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
       countrySrc.includes("Is this random country generator free with no signup?") &&
-      countrySrc.includes('updated="2026-12-18"') &&
+      countrySrc.includes('updated="2026-12-19"') &&
       countrySrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
   {

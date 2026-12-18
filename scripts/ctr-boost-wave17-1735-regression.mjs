@@ -69,12 +69,12 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free", "Instant Spinner", "Spin Now", "No Login"],
+    titleHooks: ["Free", "Random Name Picker", "Spin 200 Names"],
     descHooks: ["free wheel of names", "import csv", "fair random winner", "1 click", "remove winners", "no signup"],
     extra: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Spinner"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&
-      wheelSrc.includes('updated="2026-12-18"') &&
+      wheelSrc.includes('updated="2026-12-19"') &&
       wheelSrc.includes("faq={FAQ}") &&
       (wheelSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       wheelSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&
@@ -107,12 +107,12 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648", "Free Funny Jokes", "Remix", "1-Click"],
-    descHooks: ["free yo mama randomizer", "instant funny jokes", "72", "576", "6 themes", "1-click copy", "no signup"],
+    titleHooks: ["648 Jokes", "Free Joke Generator", "1-Tap"],
+    descHooks: ["free yo mama randomizer", "instant clean yo mama jokes", "72", "576", "6 themes", "1 tap", "no signup"],
     extra: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Funny Joke Generator</h1>") &&
-      ymSrc.includes('dateTime="2026-12-18"') &&
-      ymSrc.includes('dateModified: "2026-12-18"') &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
+      ymSrc.includes('dateTime="2026-12-19"') &&
+      ymSrc.includes('dateModified: "2026-12-19"') &&
       (ymSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.includes("<ToolSidebar") &&
@@ -127,12 +127,12 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Get Your Free", "Clan Name", "Instant"],
-    descHooks: ["wu-tang clan", "wutang name generator", "25,500", "png card", "no signup"],
+    titleHooks: ["Free", "Wu-Tang Clan Name", "1-Click"],
+    descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no signup"],
     extra: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Clan Name"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Wu-Tang Clan Name"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
-      wuSrc.includes('updated="2026-12-18"') &&
+      wuSrc.includes('updated="2026-12-19"') &&
       wuSrc.includes("faq={FAQ}") &&
       (wuSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

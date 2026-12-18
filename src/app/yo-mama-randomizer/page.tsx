@@ -37,10 +37,12 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-16 #1603, 148 chars): `Spin our free Yo Mama randomizer for instant funny jokes! Roll ${YO_MAMA_JOKES.length} clean jokes or ${combinations} absurd remixes in 6 themes. 1-click copy, no repeats, no login.`
 // Old title (rollback, 2026-12-17 #1644, 53 chars): `Yo Mama Randomizer: Free Instant Joke Generator (${totalJokes})`
 // Old desc  (rollback, 2026-12-17 #1644, 144 chars): `1-click free instant Yo Mama randomizer & joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes. Instant copy, no signup.`
+// Old title (rollback, 2026-12-18 #1735 Wave-17, 58 chars): `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes & Remix (1-Click)`
+// Old desc  (rollback, 2026-12-18 #1735 Wave-17, 141 chars): `Tap this free Yo Mama randomizer for instant funny jokes—roll ${YO_MAMA_JOKES.length} clean one-liners or ${combinations} absurd remixes in 6 themes. 1-click copy, no signup.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
 const totalJokes = YO_MAMA_JOKES.length + combinations;
-const title = `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes & Remix (1-Click)`;
-const description = `Tap this free Yo Mama randomizer for instant funny jokes—roll ${YO_MAMA_JOKES.length} clean one-liners or ${combinations} absurd remixes in 6 themes. 1-click copy, no signup.`;
+const title = `Yo Mama Randomizer: Free Joke Generator (${totalJokes} Jokes, 1-Tap)`;
+const description = `Roll instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer & joke generator with ${YO_MAMA_JOKES.length} funny lines + ${combinations} absurd remixes in 6 themes. No signup.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -56,6 +58,7 @@ const faq = [
   ["Is it free, and does it use AI?", "It is free and needs no sign-up. The tool selects and combines this page's written collection in your browser. It does not call a paid model or ask you to enter personal information. Copy joke copies the visible sentence; if automatic copying is blocked, a selectable text box is provided."],
   ["Is a yo momma joke generator a different tool?", "Yo momma and yo mama are spelling variants of the same joke format. Both refer to this single page. Choose Clean jokes for a finished sentence or Absurd remix for a deliberately nonsensical combination."],
   ["Can I filter yo mama jokes by theme and copy them with no signup?", "Yes. Choose any of the 6 themes—Tech trouble, Snack time, Very organized, Big entrance, Game night, or Space nonsense—or pick All themes for cross-theme remixes, then tap Copy joke in 1 click for texting, Discord, or party games. Everything runs free in your browser with no signup."],
+  ["How do I generate a random yo mama joke or remix in 1 tap?", `Tap Another joke right at the top to draw a random clean one-liner from ${YO_MAMA_JOKES.length} authored jokes, or switch to Absurd remix to combine ${YO_MAMA_SETUPS.length} setups and ${YO_MAMA_ENDINGS.length} endings into ${combinations} funny pairs across 6 themes. Every line is 1-click copyable with no repeats and no signup.`],
 ] as const;
 
 export default function Page() {
@@ -65,9 +68,9 @@ export default function Page() {
       <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
           <header className="py-3 sm:py-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Free instant joke generator · {totalJokes} jokes &amp; remixes · 1-click · No signup</p>
-            <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: Free Funny Joke Generator</h1>
-            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Tap for an instant clean yo mama joke ({YO_MAMA_JOKES.length} one-liners) or remix {combinations} absurd pairs in 6 themes — 1-click copy, free &amp; no signup.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Free instant joke generator · {totalJokes} jokes &amp; remixes · 1-tap · No signup</p>
+            <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: Free Joke Generator</h1>
+            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Tap Another joke below for {YO_MAMA_JOKES.length} clean one-liners or switch to Absurd remix ({combinations} combos in 6 themes)—no repeats, 1-click copy, no signup.</p>
           </header>
           <YoMamaRandomizer />
           <div className="mt-2 text-center">
@@ -107,7 +110,7 @@ export default function Page() {
             </section>
 
             <section className="glass-card p-5 sm:p-7"><h2 className="text-xl font-bold">Keep it playful</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">A good round needs people who want to join in. Keep the joke about the imaginary scene, skip personal insecurities, and let anyone pass. For a classroom, workplace or unfamiliar group, a <a href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] underline">funny question of the day</a> may be a better opener.</p>
-              <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-18">December 18, 2026</time>. <a href="/how-we-curate" className="underline">How we curate</a></p>
+              <p className="mt-3 text-xs text-[var(--text-secondary)]">Collection written and reviewed by Random Topics. Updated <time dateTime="2026-12-19">December 19, 2026</time>. <a href="/how-we-curate" className="underline">How we curate</a></p>
             </section>
             <section><h2 className="text-xl font-bold">Questions about the randomizer</h2><div className="mt-4 space-y-4">{faq.map(([question, answer]) => <div key={question} className="glass-card p-5"><h3 className="font-semibold">{question}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{answer}</p></div>)}</div></section>
           </article>
@@ -119,6 +122,8 @@ export default function Page() {
               { href: "/would-you-rather", label: "Would you rather?" },
               { href: "/this-or-that", label: "This or that questions" },
               { href: "/wheel-of-names", label: "Wheel of names" },
+              { href: "/wu-tang-name-generator", label: "Wu-Tang name generator" },
+              { href: "/truth-or-dare", label: "Truth or dare generator" },
             ].map((item) => (
               <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center underline">{item.label}</a>
             ))}
@@ -128,6 +133,6 @@ export default function Page() {
       </div>
       <ToolSidebar path="/yo-mama-randomizer" />
     </div>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Yo Mama Randomizer", url: SITE_URL + path, description, applicationCategory: "EntertainmentApplication", operatingSystem: "Any", inLanguage: "en", isAccessibleForFree: true, dateModified: "2026-12-18", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Yo Mama Randomizer", url: SITE_URL + path, description, applicationCategory: "EntertainmentApplication", operatingSystem: "Any", inLanguage: "en", isAccessibleForFree: true, dateModified: "2026-12-19", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
       </main><Footer /></>;
 }

@@ -53,10 +53,10 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "Clan Name", "Instant"],
-    descHooks: ["Wutang name generator", "Wu-Tang Clan", "25,500", "no signup"],
+    titleHooks: ["Free", "Wu-Tang Clan Name", "1-Click"],
+    descHooks: ["Wu-Tang Clan", "Wutang", "25,500", "no signup"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Clan Name"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Wu-Tang Clan Name"]}') &&
       wuSrc.includes("Wutang name generator"),
   },
   {
@@ -64,10 +64,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648", "Free Funny Jokes", "Remix", "1-Click"],
-    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "6 themes", "1-click copy", "no signup"],
+    titleHooks: ["648 Jokes", "Free Joke Generator", "1-Tap"],
+    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "6 themes", "1 tap", "no signup"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Funny Joke Generator</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
       ymSrc.includes("in 6 themes"),
   },
   {
@@ -75,10 +75,10 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free", "Instant Spinner", "Spin Now", "No Login"],
+    titleHooks: ["Free", "Random Name Picker", "Spin 200 Names"],
     descHooks: ["Wheel of Names", "1 click", "remove winners", "no signup"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Spinner"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker"]}') &&
       wheelSrc.includes("fair random winner"),
   },
   {
