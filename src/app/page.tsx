@@ -153,6 +153,9 @@ export default function Home() {
                 { emoji: "🌌", label: "Star Wars Name Generator", detail: "Unofficial original sci-fi Jedi-style, smuggler & droid names", href: "/star-wars-name-generator" },
                 { emoji: "🏛️", label: "Roman Name Generator", detail: "Authentic Latin Tria Nomina: Senator, Gladiator & Imperial", href: "/roman-name-generator" },
                 { emoji: "🏰", label: "Fantasy City Name Generator", detail: "6 kingdom styles & Village/City/Capital + lore hooks", href: "/fantasy-city-name-generator" },
+                { emoji: "🪪", label: "Middle Name Generator", detail: "250+ classic, vintage & modern middle names by syllables & initial", href: "/middle-name-generator" },
+                { emoji: "🌿", label: "Druid Name Generator", detail: "D&D 5e, WoW, Celtic & Nature druid names + titles & totems", href: "/druid-name-generator" },
+                { emoji: "💬", label: "Discord Name Generator", detail: "Aesthetic, Gaming, Funny & Minimal display names & @handles", href: "/discord-name-generator" },
                 { emoji: "🎟️", label: "Roll a Username Codes", detail: "Working Roblox codes, Luck Tickets & Daily Spins", href: "/roll-a-username-codes", native: true },
               ] },
               { heading: "Party games", tools: [

@@ -83,6 +83,7 @@ export default function AestheticUsernameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/discord-name-generator", label: "Discord name generator" },
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/username-generator", label: "Username generator" },

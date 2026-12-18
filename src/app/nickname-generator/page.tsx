@@ -126,6 +126,7 @@ export default function NicknameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/discord-name-generator", label: "Discord name generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/free-fire-name-generator", label: "Free Fire name generator" },

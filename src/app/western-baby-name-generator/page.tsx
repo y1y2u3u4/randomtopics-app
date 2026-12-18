@@ -45,6 +45,7 @@ export default function WesternBabyNamePage() {
       faq={FAQ}
       inShort={`Pick boy, girl or gender-neutral and a style — Yellowstone-style ranch, cowboy & frontier, country music, vintage Western or Southern — and get random Western baby names from a hand-picked list of ${WESTERN_NAMES.length}, each with a one-line meaning or origin. Save a shortlist with the share link. It is free and needs no signup.`}
       related={[
+        { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/french-name-generator", label: "French name generator" },
         { href: "/last-name-generator", label: "Last name generator" },
         { href: "/fake-name-generator", label: "Fake name generator" },

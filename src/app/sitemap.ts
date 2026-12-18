@@ -275,6 +275,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/roman-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-16" });
   entries.push({ path: "/fantasy-city-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-17" });
   entries.push({ path: "/otp-prompt-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-17" });
+  entries.push({ path: "/middle-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-18" });
+  entries.push({ path: "/druid-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-18" });
+  entries.push({ path: "/discord-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-18" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });

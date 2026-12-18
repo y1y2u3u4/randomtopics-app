@@ -142,6 +142,7 @@ export default function LastNameGeneratorPage() {
       faq={[...FAQ, ...faqForSchema(LASTNAME_BOOST.faq)]}
       afterTool={ANSWER}
       related={[
+        { href: "/middle-name-generator", label: "Middle name generator" },
         { href: "/surname-generator", label: "Surname generator (origin, A–Z & rarity)" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-name-generator", label: "Random full name generator (first + last)" },

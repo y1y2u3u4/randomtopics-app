@@ -284,6 +284,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/roman-name-generator", label: "Roman Name Generator", emoji: "🏛️", blurb: "Historically researched Latin Tria Nomina (Praenomen, Nomen, Cognomen) for Male, Female, Senator, Gladiator & Imperial", groups: ["names", "creative"] },
   { href: "/fantasy-city-name-generator", label: "Fantasy City Name Generator", emoji: "🏰", blurb: "6 kingdom styles & Village/City/Capital root engine with one-sentence lore hooks, landmarks & favorites", groups: ["names", "creative"] },
   { href: "/otp-prompt-generator", label: "OTP Prompt Generator", emoji: "💘", blurb: "216 Fluff, Angst, Enemies-to-Lovers, AU, Humor & Slow Burn ship prompts with live Character A/B names", groups: ["creative", "names"] },
+  { href: "/middle-name-generator", label: "Middle Name Generator", emoji: "🪪", blurb: "250+ Classic, Vintage, Modern, Nature & Literary middle names filtered by gender, syllables & last-name initial", groups: ["names", "creative"] },
+  { href: "/druid-name-generator", label: "Druid Name Generator", emoji: "🌿", blurb: "D&D 5e, WoW, Celtic, Nature & Primal druid names with titles, circles, elements & Wild Shape totems", groups: ["names", "creative"] },
+  { href: "/discord-name-generator", label: "Discord Name Generator", emoji: "💬", blurb: "Aesthetic, Gaming, Funny & Minimal Discord display names & valid @handles with symbols & length presets", groups: ["names", "party"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
