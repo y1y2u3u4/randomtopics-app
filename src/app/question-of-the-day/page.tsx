@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import DirectAnswer from "@/components/DirectAnswer";
 import ClassroomPackCard from "@/components/ClassroomPackCard";
 import Navbar from "@/components/Navbar";
@@ -5,7 +6,6 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import QuestionOfTheDay from "@/components/QuestionOfTheDay";
 import FaqSchema from "@/components/FaqSchema";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
@@ -37,11 +37,13 @@ export const revalidate = 3600;
 // Old desc (rollback, 2026-12-17 pre-holiday-countdown, 146 chars): `Get today's free Question of the Day (QOTD) in 1 click—or spin 120 curated ideas for class, work, kids & chats. Updated daily, free, no signup.`
 // (2026-12-17 holiday-ctr, 48-49 chars): `Question of the Day (${day}): 120 Free QOTD Ideas`
 // Old desc (rollback, 2026-12-17 holiday-ctr, 144 chars): `See today's free Question of the Day (QOTD) right now—or spin 120 instant ideas for classroom, work, kids & group chats. 1-click copy, no login.`
+// (2026-12-18 Wave-18 #1737, 56-57 chars): `Question of the Day (${day}): Free Pick + 120 Ideas`
+// Old desc (rollback, 2026-12-18 Wave-18 #1737, 148 chars): `Get today's Question of the Day (QOTD) + live vote right now—or spin 120 free ideas for classroom, work, kids & group chats. 1-click copy, no login.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day (${day}): Free Pick + 120 Ideas` },
-    description: `Get today's Question of the Day (QOTD) + live vote right now—or spin 120 free ideas for classroom, work, kids & group chats. 1-click copy, no login.`,
+    title: { absolute: `Question of the Day (${day}): 1-Tap QOTD + 120 Ideas` },
+    description: `See today's Question of the Day (QOTD) + live vote now—1-click copy for class, Slack, kids & group chats, or spin 120 instant ideas. Free, no login.`,
     keywords: [
       "question of the day",
       "question of the day ideas",
@@ -96,6 +98,11 @@ const FAQ_ITEMS = [
     answer:
       "Yes. Today's Question of the Day opens right at the top with a 1-tap quick vote (4 answers plus 'Something else'), 1-click copy for Slack, Teams, or class boards, and a Random Question spinner across 120 curated prompts in 5 categories—completely free with no login.",
   },
+  {
+    question: "How do I pick a fresh Question of the Day for morning meetings, Slack, or dinner?",
+    answer:
+      "Open this page for today's auto-updated Question of the Day, choose All, Classroom, Work, Kids, Deep, or Funny, then click Copy for group chat or tap Random Question to draw from 120 no-repeat prompts—free with no login.",
+  },
 ];
 
 // The complete question bank is rendered below for reading and printing.
@@ -133,7 +140,7 @@ export default function QuestionOfTheDayPage() {
                 Question <span className="gradient-text">of the Day</span>
               </h1>
               <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-                Today’s free QOTD &amp; live vote are ready below — 1-click copy for classroom, Slack, kids, or group chat, or spin 120 instant ideas with no login.
+                Today’s free QOTD &amp; live vote are ready below — tap to vote, 1-click copy for classroom, Slack, kids, or group chat, or spin 120 instant ideas with no login.
               </p>
             </section>
 
@@ -149,14 +156,14 @@ export default function QuestionOfTheDayPage() {
           </DirectAnswer>
         </div>
         <TryNext path="/question-of-the-day" />
-        <p className="max-w-3xl mx-auto px-4 py-4"><Link prefetch={false} href="/question-of-the-day/archive" className="text-[var(--neon-cyan)] hover:underline">Browse the daily QOTD archive</Link></p>
+        <p className="max-w-3xl mx-auto px-4 py-4"><a href="/question-of-the-day/archive" className="text-[var(--neon-cyan)] hover:underline">Browse the daily QOTD archive</a></p>
         <QotdReturnPanel />
         <ClassroomPackCard pack="question-of-the-day" page="/question-of-the-day" />
         <p className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 text-sm text-[var(--text-secondary)]">
           Want today&apos;s question on your class site?{" "}
-          <Link prefetch={false} href="/question-of-the-day-widget" className="text-[var(--neon-cyan)] hover:underline">Embed the free question of the day widget</Link>{" "}
+          <a href="/question-of-the-day-widget" className="text-[var(--neon-cyan)] hover:underline">Embed the free question of the day widget</a>{" "}
           in Google Sites, Canvas or Notion — it updates itself every day. Running a server?{" "}
-          <Link prefetch={false} href="/discord-qotd-bot" className="text-[var(--neon-cyan)] hover:underline">Get QOTD ideas for Discord that work as polls</Link>.
+          <a href="/discord-qotd-bot" className="text-[var(--neon-cyan)] hover:underline">Get QOTD ideas for Discord that work as polls</a>.
         </p>
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8">
@@ -169,51 +176,51 @@ export default function QuestionOfTheDayPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">
-              <Link prefetch={false} href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
+              <a href="/question-of-the-day/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-2 text-xs font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors">
                 🎄 Open Christmas QOTD →
-              </Link>
-              <Link prefetch={false} href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+              </a>
+              <a href="/charades/christmas" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 🎅 Christmas Charades
-              </Link>
-              <Link prefetch={false} href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+              </a>
+              <a href="/secret-santa-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 🎁 Secret Santa Generator
-              </Link>
-              <Link prefetch={false} href="/icebreaker-questions" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+              </a>
+              <a href="/icebreaker-questions" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 🧊 Icebreaker Questions
-              </Link>
-              <Link prefetch={false} href="/random-bible-verse-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+              </a>
+              <a href="/random-bible-verse-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 📖 Random Bible Verse
-              </Link>
-              <Link prefetch={false} href="/random-quote-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
+              </a>
+              <a href="/random-quote-generator" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 transition-colors">
                 💬 Random Quote Generator
-              </Link>
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Link prefetch={false} href="/question-of-the-day-for-students" className="glass-card p-6 border-[var(--neon-cyan)]/20 hover:border-[var(--neon-cyan)]/40 transition-colors">
+            <a href="/question-of-the-day-for-students" className="glass-card p-6 border-[var(--neon-cyan)]/20 hover:border-[var(--neon-cyan)]/40 transition-colors">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-cyan)]">For classrooms</p>
               <h2 className="mt-2 text-lg font-bold text-[var(--text-primary)]">Question of the Day for Students</h2>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">180 grade-aware prompts, classroom filters, facilitation notes, and printable five-day plans.</p>
-            </Link>
-            <Link prefetch={false} href="/question-of-the-day-for-work" className="glass-card p-6 border-[var(--neon-pink)]/20 hover:border-[var(--neon-pink)]/40 transition-colors">
+            </a>
+            <a href="/question-of-the-day-for-work" className="glass-card p-6 border-[var(--neon-pink)]/20 hover:border-[var(--neon-pink)]/40 transition-colors">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">For teams</p>
               <h2 className="mt-2 text-lg font-bold text-[var(--text-primary)]">Question of the Day for Work</h2>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">120 professional prompts for remote, hybrid, onboarding, meetings, and retrospectives.</p>
-            </Link>
-            <Link prefetch={false} href="/funny-question-of-the-day" className="glass-card p-6 border-[var(--neon-yellow)]/20 hover:border-[var(--neon-yellow)]/40 transition-colors">
+            </a>
+            <a href="/funny-question-of-the-day" className="glass-card p-6 border-[var(--neon-yellow)]/20 hover:border-[var(--neon-yellow)]/40 transition-colors">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-yellow)]">For an easy laugh</p>
               <h2 className="mt-2 text-lg font-bold text-[var(--text-primary)]">Funny Question of the Day</h2>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">100 audience-safe funny prompts, daily rotation, filters, and printable five-day plans.</p>
-            </Link>
+            </a>
           </div>
           <p className="mt-4 text-center text-sm text-[var(--text-muted)]">
             Seasonal sets:{" "}
-            <Link prefetch={false} href="/question-of-the-day/november" className="text-[var(--neon-cyan)] hover:underline">November question of the day</Link>,{" "}
-            <Link prefetch={false} href="/question-of-the-day/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving</Link>,{" "}
-            <Link prefetch={false} href="/question-of-the-day/december" className="text-[var(--neon-cyan)] hover:underline">December</Link>,{" "}
-            <Link prefetch={false} href="/question-of-the-day/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas</Link>,{" "}
-            <Link prefetch={false} href="/question-of-the-day/new-year" className="text-[var(--neon-cyan)] hover:underline">New Year</Link> and{" "}
-            <Link prefetch={false} href="/question-of-the-day/january" className="text-[var(--neon-cyan)] hover:underline">January</Link>.
+            <a href="/question-of-the-day/november" className="text-[var(--neon-cyan)] hover:underline">November question of the day</a>,{" "}
+            <a href="/question-of-the-day/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving</a>,{" "}
+            <a href="/question-of-the-day/december" className="text-[var(--neon-cyan)] hover:underline">December</a>,{" "}
+            <a href="/question-of-the-day/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas</a>,{" "}
+            <a href="/question-of-the-day/new-year" className="text-[var(--neon-cyan)] hover:underline">New Year</a> and{" "}
+            <a href="/question-of-the-day/january" className="text-[var(--neon-cyan)] hover:underline">January</a>.
           </p>
         </section>
 
@@ -254,7 +261,7 @@ export default function QuestionOfTheDayPage() {
 
         <FactSheet
           heading="Question of the Day at a glance"
-          updated="2026-12-18"
+          updated="2026-12-19"
           rows={[
             ["What it is", `A free daily question for classrooms, teams and families: ${QOTD_QUESTIONS.length} editor-written questions, one shown per day, plus a quick vote.`],
             ["Categories", QOTD_CATEGORIES.map((c) => `${c.label} (${QOTD_QUESTIONS.filter((q) => q.c === c.id).length})`).join(", ")],
@@ -289,19 +296,21 @@ export default function QuestionOfTheDayPage() {
               </p>
               <p>
                 Need more than one a day? Our{" "}
-                <Link prefetch={false} href="/question-generator" className="text-[var(--neon-cyan)] hover:underline">random question generator</Link>{" "}
-                deals unlimited questions, the{" "}
-                <Link prefetch={false} href="/icebreaker" className="text-[var(--neon-cyan)] hover:underline">icebreaker generator</Link>{" "}
+                <a href="/question-generator" className="text-[var(--neon-cyan)] hover:underline">random question generator</a>{" "}
+                deals unlimited questions,{" "}
+                <a href="/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">Would You Rather</a>{" "}
+                sparks instant either/or votes, the{" "}
+                <a href="/icebreaker" className="text-[var(--neon-cyan)] hover:underline">icebreaker generator</a>{" "}
                 is tuned for meetings and events, and{" "}
-                <Link prefetch={false} href="/topics/get-to-know-you-questions-for-adults" className="text-[var(--neon-cyan)] hover:underline">get-to-know-you questions</Link>{" "}
-                go deeper for new groups. Want a debate instead? Try{" "}
-                <Link prefetch={false} href="/topics/ethical-dilemma-questions" className="text-[var(--neon-cyan)] hover:underline">ethical dilemma questions</Link>{" "}
-                or the{" "}
-                <Link prefetch={false} href="/debate" className="text-[var(--neon-cyan)] hover:underline">debate topic generator</Link>. For journaling instead of discussion, use the{" "}
-                <Link prefetch={false} href="/journal-prompts" className="text-[var(--neon-cyan)] hover:underline">journal prompt generator</Link>. Hosting a holiday party? Try our{" "}
-                <Link prefetch={false} href="/christmas-name-generator" className="text-[var(--neon-cyan)] hover:underline">Christmas name generator</Link>{" "}
-                or{" "}
-                <Link prefetch={false} href="/scattergories-list-generator" className="text-[var(--neon-cyan)] hover:underline">Scattergories list generator</Link>.
+                <a href="/topics/get-to-know-you-questions-for-adults" className="text-[var(--neon-cyan)] hover:underline">get-to-know-you questions</a>{" "}
+                go deeper for new groups. Want a debate or timed speech instead? Try{" "}
+                <a href="/topics/ethical-dilemma-questions" className="text-[var(--neon-cyan)] hover:underline">ethical dilemma questions</a>, the{" "}
+                <a href="/debate" className="text-[var(--neon-cyan)] hover:underline">debate topic generator</a>, or our{" "}
+                <a href="/speech" className="text-[var(--neon-cyan)] hover:underline">speech topic generator</a>. For journaling instead of discussion, use the{" "}
+                <a href="/journal-prompts" className="text-[var(--neon-cyan)] hover:underline">journal prompt generator</a>. Hosting a holiday party or game night? Try our{" "}
+                <a href="/christmas-name-generator" className="text-[var(--neon-cyan)] hover:underline">Christmas name generator</a>,{" "}
+                <a href="/my-9-games" className="text-[var(--neon-cyan)] hover:underline">My 9 Games 3×3 grid</a>, or{" "}
+                <a href="/scattergories-list-generator" className="text-[var(--neon-cyan)] hover:underline">Scattergories list generator</a>.
               </p>
 
               <h3
@@ -362,7 +371,7 @@ export default function QuestionOfTheDayPage() {
               Question of the Day vs. Icebreaker Questions
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-              An icebreaker is a one-off opener for a group that is meeting for the first time or starting an event. A question of the day is a repeating ritual: the same slot every day, one question, short answers, building familiarity over weeks. Use the <Link prefetch={false} href="/icebreaker" className="text-[var(--neon-cyan)] hover:underline">icebreaker generator</Link> for kickoffs and workshops, and this page for the daily habit &mdash; or pick a set made for your group: <Link prefetch={false} href="/question-of-the-day-for-work" className="text-[var(--neon-cyan)] hover:underline">work</Link>, <Link prefetch={false} href="/question-of-the-day-for-students" className="text-[var(--neon-cyan)] hover:underline">students</Link>, <Link prefetch={false} href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">funny</Link> or <Link prefetch={false} href="/couples-daily-question" className="text-[var(--neon-cyan)] hover:underline">couples</Link>.
+              An icebreaker is a one-off opener for a group that is meeting for the first time or starting an event. A question of the day is a repeating ritual: the same slot every day, one question, short answers, building familiarity over weeks. Use the <a href="/icebreaker" className="text-[var(--neon-cyan)] hover:underline">icebreaker generator</a> for kickoffs and workshops, and this page for the daily habit &mdash; or pick a set made for your group: <a href="/question-of-the-day-for-work" className="text-[var(--neon-cyan)] hover:underline">work</a>, <a href="/question-of-the-day-for-students" className="text-[var(--neon-cyan)] hover:underline">students</a>, <a href="/funny-question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">funny</a> or <a href="/couples-daily-question" className="text-[var(--neon-cyan)] hover:underline">couples</a>.
             </p>
           </div>
         </section>

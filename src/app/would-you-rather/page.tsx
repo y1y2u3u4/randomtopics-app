@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -6,10 +7,10 @@ import QuestionBank from "@/components/QuestionBank";
 import PartyGameLinks from "@/components/PartyGameLinks";
 import { PartyIllustration } from "@/components/CategoryIllustration";
 import FaqSchema from "@/components/FaqSchema";
-import Link from "next/link";
 import KidsVersionSwitch from "@/components/KidsVersionSwitch";
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/metadata/social";
+import { hreflangAlternates } from "@/i18n/config";
 import { WOULD_YOU_RATHER } from "@/data/partyQuestions";
 import KeepPlaying from "@/components/KeepPlaying";
 import NextListLink from "@/components/NextListLink";
@@ -17,9 +18,11 @@ import HostPassEntry from "@/components/host/HostPassEntry";
 import TryNext from "@/components/TryNext";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 
-const TITLE = "Would You Rather Generator: 60+ Clean Questions (Free)";
+// Old title (rollback, 2026-12-03 G-19, 54 chars): "Would You Rather Generator: 60+ Clean Questions (Free)"
+// Old desc  (rollback, 2026-12-03 G-19, 144 chars): "Generate 60+ clean Would You Rather questions with a no-repeat deck. One click per dilemma for parties, road trips & classrooms. Free, no signup."
+const TITLE = "Would You Rather Generator: 60+ Free Questions (1-Click)";
 const DESCRIPTION =
-  "Generate 60+ clean Would You Rather questions with a no-repeat deck. One click per dilemma for parties, road trips & classrooms. Free, no signup.";
+  "Play 60+ clean Would You Rather questions in 1 click—no-repeat deck for parties, couples, kids, classrooms & road trips. Printable, free, no login.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -32,7 +35,7 @@ export const metadata: Metadata = withSocial({
     "hard would you rather",
     "funny would you rather",
   ],
-  alternates: { canonical: "/would-you-rather" },
+  alternates: { canonical: "/would-you-rather", languages: hreflangAlternates("/would-you-rather") },
 });
 
 const FAQ_ITEMS = [
@@ -61,6 +64,16 @@ const FAQ_ITEMS = [
     answer:
       "This is a dedicated deck of 60+ curated either/or dilemmas with no-repeat cycling. For open-ended prompts, try the random question generator; for arguable propositions with pro/con points, use the debate or argument generators.",
   },
+  {
+    question: "Can I spin random Would You Rather questions in 1 click with no login?",
+    answer:
+      "Yes. Click the button at the top of the page to draw an instant clean Would You Rather dilemma from our 60+ no-repeat deck, copy or share any question in one tap, or print the whole deck—100% free with no login or signup.",
+  },
+  {
+    question: "Do you have Would You Rather questions for kids, couples, or holidays?",
+    answer:
+      "Yes. Use the Kids switch above the generator for our 100-question K–6 kids edition, browse 398 categorized dilemmas (funny, hard, couples, work, and kids), or play our seasonal Thanksgiving, Christmas, and New Year's Eve Would You Rather decks.",
+  },
 ];
 
 export default function WouldYouRatherPage() {
@@ -82,17 +95,18 @@ export default function WouldYouRatherPage() {
             <PartyGenerator
               questions={WOULD_YOU_RATHER}
               title="Would You Rather Generator"
-              subtitle="60+ clean either/or dilemmas — one click per question, no repeats until you've seen the whole deck."
+              subtitle="Click below for an instant clean Would You Rather dilemma — 60+ no-repeat questions for parties, couples, road trips & classrooms. Free, no login."
               emoji="🤔"
             />
             <HostPassEntry generator="would-you-rather" />
             <TryNext path="/would-you-rather" />
             <PartyGameLinks currentPath="/would-you-rather" />
             <p className="max-w-3xl mx-auto px-4 sm:px-6 pb-6 text-center text-sm text-[var(--text-muted)]">
-              Want a full list with a vote screen? Browse the <Link prefetch={false} href="/topics/would-you-rather-questions" className="text-[var(--neon-cyan)] hover:underline">398 would you rather questions by category</Link> or{" "}
-              <Link prefetch={false} href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">spin the wheel</Link> to pick who goes first.
-              For the holidays, play <Link prefetch={false} href="/would-you-rather/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving would you rather</Link> or{" "}
-              <Link prefetch={false} href="/would-you-rather/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas would you rather</Link>.
+              Want a full list with a vote screen? Browse the <a href="/topics/would-you-rather-questions" className="text-[var(--neon-cyan)] hover:underline">398 would you rather questions by category</a> or{" "}
+              <a href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">spin the wheel</a> to pick who goes first.
+              For the holidays, play <a href="/would-you-rather/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving</a>,{" "}
+              <a href="/would-you-rather/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas</a>, or{" "}
+              <a href="/would-you-rather/new-year" className="text-[var(--neon-cyan)] hover:underline">New Year&apos;s Eve would you rather</a>.
             </p>
 
             {/* SEO Content */}
@@ -112,16 +126,17 @@ export default function WouldYouRatherPage() {
                 trade-offs, and impossible food choices — with no repeats until the deck runs out.
               </p>
               <p>
-                Turn it into a daily habit with a <Link prefetch={false} href="/question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">daily question</Link> everyone answers, or get people moving with <Link prefetch={false} href="/charades" className="text-[var(--neon-cyan)] hover:underline">charades words for adults and kids</Link>.
+                Turn it into a daily habit with a <a href="/question-of-the-day" className="text-[var(--neon-cyan)] hover:underline">question of the day</a> everyone answers, warm up a group with the <a href="/speech" className="text-[var(--neon-cyan)] hover:underline">speech topic generator</a>, or get people moving with <a href="/charades" className="text-[var(--neon-cyan)] hover:underline">charades words for adults and kids</a>.
               </p>
               <p>
                 Want a printable list instead? See
-                our <Link prefetch={false} href="/topics/would-you-rather-questions" className="text-[var(--neon-cyan)] hover:underline">80 would you rather questions</Link> collection.
+                our <a href="/topics/would-you-rather-questions" className="text-[var(--neon-cyan)] hover:underline">398 would you rather questions</a> collection.
                 For more party ammunition,
-                try <Link prefetch={false} href="/never-have-i-ever" className="text-[var(--neon-cyan)] hover:underline">Never Have I Ever</Link>,
-                the <Link prefetch={false} href="/question-generator" className="text-[var(--neon-cyan)] hover:underline">random question generator</Link>,
-                or <Link prefetch={false} href="/funny" className="text-[var(--neon-cyan)] hover:underline">funny topics</Link>.
-                Can&apos;t decide what to eat after the game? Let the <Link prefetch={false} href="/random-food-generator" className="text-[var(--neon-cyan)] hover:underline">random food generator</Link> pick, or settle a debate with a <Link prefetch={false} href="/random-animal-generator" className="text-[var(--neon-cyan)] hover:underline">random animal</Link>.
+                try <a href="/truth-or-dare" className="text-[var(--neon-cyan)] hover:underline">Truth or Dare</a>,{" "}
+                <a href="/never-have-i-ever" className="text-[var(--neon-cyan)] hover:underline">Never Have I Ever</a>,
+                the <a href="/question-generator" className="text-[var(--neon-cyan)] hover:underline">random question generator</a>,
+                or <a href="/funny" className="text-[var(--neon-cyan)] hover:underline">funny topics</a>.
+                Can&apos;t decide what to eat after the game? Let the <a href="/random-food-generator" className="text-[var(--neon-cyan)] hover:underline">random food generator</a> pick, build a <a href="/my-9-games" className="text-[var(--neon-cyan)] hover:underline">My 9 Games 3×3 grid</a>, or settle a debate with a <a href="/random-animal-generator" className="text-[var(--neon-cyan)] hover:underline">random animal</a>.
               </p>
 
               <h3
@@ -134,7 +149,7 @@ export default function WouldYouRatherPage() {
                 <li><strong>Classic circle:</strong> everyone answers the same question, then the group grills the most controversial pick.</li>
                 <li><strong>Majority rules:</strong> vote simultaneously on a count of three; the minority must defend their choice for 30 seconds.</li>
                 <li><strong>Predict-your-friend:</strong> guess what the person next to you will pick before they reveal it. Score a point per correct prediction.</li>
-                <li><strong>Classroom debate seed:</strong> use a question as a mini persuasive-writing prompt — one paragraph defending your side. Great with our <Link prefetch={false} href="/debate/middle-school" className="text-[var(--neon-cyan)] hover:underline">middle school debate generator</Link> as a follow-up.</li>
+                <li><strong>Classroom debate seed:</strong> use a question as a mini persuasive-writing prompt — one paragraph defending your side. Great with our <a href="/debate/middle-school" className="text-[var(--neon-cyan)] hover:underline">middle school debate generator</a> as a follow-up.</li>
               </ul>
 
               <h3
