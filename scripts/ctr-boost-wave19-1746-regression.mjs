@@ -67,15 +67,15 @@ const esConvDesc = esConvSrc.match(/description:\s*\n\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación:"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["320 Preguntas", "Generador Gratis"]) {
+for (const h of ["320 Preguntas", "para Hablar", "Gratis"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["generador gratis con 320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "12 con repreguntas", "sin registro"]) {
+for (const h of ["320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "12 con repreguntas", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
 assert.ok(esConvSrc.split(`"${esConvDesc}"`).length - 1 >= 3, "/es/conversation metadata/OG/WebApplication description synced");
-assert.ok(esConvSrc.includes('title="Temas de Conversación: 320 Preguntas (Generador Gratis)"'), "/es/conversation H1 aligned");
+assert.ok(esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"'), "/es/conversation H1 aligned");
 assert.ok(esConvSrc.includes("compactMobileHero"), "/es/conversation compactMobileHero intact");
 assert.ok(
   esConvSrc.split("¿Qué temas de conversación funcionan mejor para romper el hielo por WhatsApp o en persona?").length - 1 >= 2,

@@ -14,8 +14,11 @@ const COMBOS = XMAS_STYLES.reduce((n, s) => n + XMAS_FIRST.filter((f) => f.style
 // Rollback 2026-12-18 (Item #1712 Wave-15):
 // old title (57): "Christmas Name Generator: Free Funny & Secret Santa Names"
 // old desc  (144): "Free instant Christmas name generator: funny, cute, reindeer & Secret Santa codenames plus a birth-month chart for party tags & chats. No signup."
-const TITLE = `Christmas Name Generator: ${COMBOS.toLocaleString("en-US")} Funny & Santa (1-Click)`;
-const DESCRIPTION = `Free 1-click Christmas name generator: ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa codenames + birth-month chart. Instant copy for tags. No login.`;
+// Rollback 2026-12-18 (Item #1766 Wave-25):
+// old title (55): `Christmas Name Generator: ${COMBOS.toLocaleString("en-US")} Funny & Santa (1-Click)`
+// old desc  (145): `Free 1-click Christmas name generator: ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa codenames + birth-month chart. Instant copy for tags. No login.`
+const TITLE = `Christmas Name Generator: Free ${COMBOS.toLocaleString("en-US")} Funny & Secret Santa`;
+const DESCRIPTION = `Free Christmas name generator: roll ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa names in 1 click + birth-month chart for tags & parties. No signup.`;
 const SOCIAL = generatorSocial({ card: "christmas-name-generator", title: TITLE, description: DESCRIPTION, alt: "Christmas Name Generator — funny names, Secret Santa codenames and reindeer names" });
 
 export const metadata: Metadata = {
@@ -59,6 +62,10 @@ const FAQ = [
     question: "Can I copy Christmas & Secret Santa names in 1 click without logging in?",
     answer: `Yes. Roll 1, 5, 10, or 20 of the ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer, and Secret Santa codenames in one click, then hit Copy results for gift tags and party chats or Copy share link to send your batch — 100% free with no login.`,
   },
+  {
+    question: "How do I use this Christmas name generator for an office party, gift tags, or group chat?",
+    answer: "Pick Funny or Secret Santa codename above, draw a batch of 10 or 20 names, and copy them in 1 click for name badges, anonymous gift tags, or December Slack and WhatsApp nicknames — or let guests look up their own name on the first-letter + birth-month chart below.",
+  },
 ];
 
 export default function ChristmasNameGeneratorPage() {
@@ -67,8 +74,8 @@ export default function ChristmasNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Christmas Name Generator"
-      heading={["Christmas Name Generator:", `${COMBOS.toLocaleString("en-US")} Funny & Secret Santa`]}
-      intro={`Roll ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa names in 1 click — plus a birth-month Christmas name chart & instant copy. Free, no login.`}
+      heading={["Christmas Name Generator:", `Free ${COMBOS.toLocaleString("en-US")} Funny & Secret Santa`]}
+      intro={`Roll ${COMBOS.toLocaleString("en-US")} funny, cute, reindeer & Secret Santa names in 1 click — plus a first-letter + birth-month chart & instant copy for gift tags and parties. Free, no signup.`}
       description={DESCRIPTION}
       updated="2026-12-18"
       faq={FAQ}

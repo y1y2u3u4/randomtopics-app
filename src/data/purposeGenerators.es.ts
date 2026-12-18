@@ -112,10 +112,13 @@ export const PURPOSE_GENERATORS_ES: Record<"presentation" | "research" | "study"
     locale: "es",
     name: "Generador de Temas para Estudiar",
     emoji: "🧠",
-    title: "Generador de Temas para Estudiar",
-    metaTitle: "Generador de Temas para Estudiar — Aprende Algo Nuevo",
-    metaDescription: "Elige una materia y genera un tema para estudiar con una pregunta guía. Ideas de ciencia, historia, geografía, lengua y tecnología. Gratis y sin registro.",
-    subtitle: "Escoge una materia y dificultad para recibir una pregunta concreta que puedes estudiar en una sesión corta o convertir en un reto de aprendizaje.",
+    // Rollback 2026-12-18 (Item #1766 Wave-25):
+    // old metaTitle (53): "Generador de Temas para Estudiar — Aprende Algo Nuevo"
+    // old metaDescription (154): "Elige una materia y genera un tema para estudiar con una pregunta guía. Ideas de ciencia, historia, geografía, lengua y tecnología. Gratis y sin registro."
+    title: "Generador de Temas para Estudiar: 6 Materias en 1 Clic",
+    metaTitle: "Generador de Temas para Estudiar: 6 Materias (Gratis)",
+    metaDescription: "Saca 1, 3 o 5 temas para estudiar al azar en 1 clic: 18 preguntas guía en 6 materias y 3 niveles (ciencia, historia, lengua). Gratis sin registro.",
+    subtitle: "Elige entre 6 materias y 3 niveles para sacar 1, 3 o 5 temas para estudiar al azar con pregunta guía y punto de partida al instante. Gratis y sin registro.",
     actionLabel: "Dame un tema para estudiar",
     resultLabel: "Tu tema de estudio",
     applicationCategory: "EducationApplication",
@@ -149,9 +152,11 @@ export const PURPOSE_GENERATORS_ES: Record<"presentation" | "research" | "study"
     steps: ["Selecciona una materia o deja la opción abierta para recibir una sorpresa.", "Ajusta la dificultad al tiempo y conocimientos que tienes.", "Genera uno, tres o cinco temas.", "Usa la pregunta guía como título de tus notas y resume la respuesta sin mirar al final."],
     faq: [
       { question: "¿Qué puedo estudiar cuando no sé por dónde empezar?", answer: "Elige una materia que te resulte útil o deja el filtro abierto. Empieza con nivel Básico y limita la primera sesión a 15 minutos para mantener la curiosidad sin convertirla en una tarea enorme." },
+      { question: "¿Cuántas materias y niveles incluye este generador de temas para estudiar?", answer: "Incluye 18 temas curados con pregunta guía y enfoque práctico en 6 materias (Ciencias, Historia, Geografía, Lengua, Tecnología y Cultura general) y 3 niveles: Básico, Intermedio y Avanzado. Puedes sacar 1, 3 o 5 temas en 1 clic." },
       { question: "¿Cuánto tiempo debería dedicar a cada tema?", answer: "Un tema básico funciona en 10 a 20 minutos. Los intermedios suelen necesitar 30 a 60 minutos y los avanzados pueden dividirse en varias sesiones." },
       { question: "¿Cómo puedo recordar mejor lo estudiado?", answer: "Cierra las fuentes y escribe de memoria tres ideas, explica el tema en voz alta con palabras sencillas y vuelve a repasarlo al día siguiente y una semana después." },
       { question: "¿Los resultados incluyen la respuesta?", answer: "No. Incluyen una pregunta y un enfoque para orientar el aprendizaje. Contrasta varias fuentes fiables y conserva enlaces o referencias cuando el tema sea académico." },
+      { question: "¿Es gratis y sin registro copiar los temas para estudiar en clase o por tu cuenta?", answer: "Sí. El generador es 100 % gratis y sin registro: pulsa el botón para recibir al instante tu tema de estudio con punto de partida y cópialo en 1 clic para tus apuntes, retos en grupo o repasos escolares." },
     ],
     relatedLinks: [
       { emoji: "🔎", label: "Temas para investigar", href: "/es/generador-de-temas-para-investigar" },

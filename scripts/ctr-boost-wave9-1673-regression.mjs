@@ -97,10 +97,10 @@ const pages = [
     title: esConvTitle,
     desc: esConvDesc,
     startsWith: "Temas de Conversación:",
-    titleHooks: ["Generador Gratis", "320 Preguntas"],
-    descHooks: ["generador gratis con 320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
+    titleHooks: ["320 Preguntas", "para Hablar", "Gratis"],
+    descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
     extraCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas (Generador Gratis)"') &&
+      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.split("¿Este generador de temas de conversación es gratis y sin registro?").length - 1 >= 2 &&
