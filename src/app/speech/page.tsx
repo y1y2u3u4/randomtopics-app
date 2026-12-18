@@ -24,9 +24,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-05, 134 chars): "Free speech topic generator with 296 persuasive, informative & impromptu speech topics, talking points, and a practice timer. No signup."
   // Old title (rollback, 2026-12-17 Wave-3, 58 chars): "Speech Topic Generator — Free Instant Topics & 1-Min Timer"
   // Old desc  (rollback, 2026-12-17 Wave-3, 147 chars): "Free instant speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics with talking points & practice timer. No signup."
-  title: { absolute: "Random Speech Topic Generator: 296 Free Topics & Timer" },
+  // Old title (rollback, 2026-12-17 #1684, 54 chars): "Random Speech Topic Generator: 296 Free Topics & Timer"
+  // Old desc  (rollback, 2026-12-17 #1684, 143 chars): "Free random speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics, 3 talking points & practice timer. No login."
+  title: { absolute: "Speech Topic Generator: 296 Free Instant Topics & Timer" },
   description:
-    "Free random speech topic generator: 296 persuasive, informative, impromptu & 1-minute speech topics, 3 talking points & practice timer. No login.",
+    "Free instant speech topic generator: roll 296 persuasive, informative, impromptu & 1-minute topics with 3 talking points & practice timer. No login.",
   keywords: [
     "random speech topic generator",
     "speech topic generator",
@@ -159,7 +161,7 @@ export default function SpeechPage() {
             description: metadata.description,
             applicationCategory: "EducationalApplication",
             operatingSystem: "Any",
-            dateModified: "2026-12-17",
+            dateModified: "2026-12-18",
             offers: {
               "@type": "Offer",
               price: "0",
@@ -187,13 +189,13 @@ export default function SpeechPage() {
         <SelectedTopicPractice locale="en" />
         <TopicGenerator
           initialMode="speech"
-          title="Random Speech Topic Generator"
-          subtitle="Click Generate for an instant random speech topic from 296 prompts with 3 talking points and a built-in 1–5 minute timer—free, no login."
+          title="Speech Topic Generator"
+          subtitle="Tap Generate for an instant free speech topic from 296 prompts with 3 talking points and a built-in 1–5 min practice timer—no signup."
           contentSource="speech_hub"
           compactMobileHero
           speechPractice
           nextActions="speech"
-          directAnswer="Draw a random speech topic in one click from 296 curated prompts across 16 categories—persuasive, informative, impromptu, and Toastmasters Table Topics. Every prompt includes 3 talking points, a 1–5 minute practice timer, and optional 60-second clarity feedback. Free, no login."
+          directAnswer="Roll an instant speech topic in 1 click from 296 curated prompts across 16 categories—persuasive, informative, impromptu, and Toastmasters Table Topics. Every prompt includes 3 talking points, a 1–5 minute practice timer, and optional 60-second clarity feedback. Free, no login."
         />
         <NextGenerator path="/speech" />
 

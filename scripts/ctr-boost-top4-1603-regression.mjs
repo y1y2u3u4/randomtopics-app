@@ -69,12 +69,12 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "1-Click", "Clan Name", "No Signup"],
-    descHooks: ["Wu-Tang Clan", "Wutang name generator", "1-click", "25,500", "PNG card", "No signup"],
+    titleHooks: ["Free", "Clan Name", "Instant"],
+    descHooks: ["Wu-Tang Clan", "Wutang name generator", "25,500", "PNG card", "No signup"],
     atfCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Clan Name Maker"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Clan Name"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
-      wuSrc.includes('updated="2026-12-17"'),
+      wuSrc.includes('updated="2026-12-18"'),
   },
   {
     path: "/yo-mama-randomizer",
@@ -84,10 +84,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648", "Free Instant", "Joke Generator"],
-    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "6 themes", "instant copy", "no signup"],
+    titleHooks: ["648", "Free Funny Jokes", "Remix", "1-Click"],
+    descHooks: ["Yo Mama randomizer", "instant", "72", "576", "6 themes", "1-click copy", "no signup"],
     atfCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Funny Joke Generator</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),
@@ -115,12 +115,12 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free", "1-Click Spinner", "200 Names", "No Login"],
-    descHooks: ["Wheel of Names spinner", "fair winner", "1 click", "200 names", "remove winners", "No login"],
+    titleHooks: ["Free", "Instant Spinner", "Spin Now", "No Login"],
+    descHooks: ["Wheel of Names", "fair random winner", "1 click", "remove winners", "No signup"],
     atfCheck: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Spinner"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Spinner"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&
-      wheelSrc.includes('updated="2026-12-17"'),
+      wheelSrc.includes('updated="2026-12-18"'),
   },
 ];
 

@@ -64,14 +64,14 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["Free Instant", "Joke Generator", "648"],
-    descHooks: ["1-click", "free instant", "yo mama randomizer", "joke generator", "72", "576", "6 themes", "instant copy", "no signup"],
+    titleHooks: ["648", "Free Funny Jokes", "Remix", "1-Click"],
+    descHooks: ["free", "yo mama randomizer", "instant funny jokes", "72", "576", "6 themes", "1-click copy", "no signup"],
     extraCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Funny Joke Generator</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("Can I filter yo mama jokes by theme and copy them with no signup?") &&
-      ymSrc.includes('dateTime="2026-12-17"') &&
-      ymSrc.includes('dateModified: "2026-12-17"') &&
+      ymSrc.includes('dateTime="2026-12-18"') &&
+      ymSrc.includes('dateModified: "2026-12-18"') &&
       ymSrc.includes("alternates: { canonical: path, languages: hreflangAlternates(path) }") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),
   },
@@ -83,13 +83,13 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "1-Click", "Clan Name", "No Signup"],
-    descHooks: ["free instant", "wu-tang clan", "wutang name generator", "1-click", "25,500", "png card", "no signup"],
+    titleHooks: ["Get Your Free", "Clan Name", "Instant"],
+    descHooks: ["wu-tang clan", "wutang name generator", "25,500", "png card", "no signup"],
     extraCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Clan Name Maker"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Clan Name"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
       wuSrc.includes("Is this Wu-Tang name generator free with no signup?") &&
-      wuSrc.includes('updated="2026-12-17"') &&
+      wuSrc.includes('updated="2026-12-18"') &&
       wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
   {
