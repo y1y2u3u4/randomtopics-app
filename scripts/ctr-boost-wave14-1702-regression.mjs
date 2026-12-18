@@ -71,39 +71,42 @@ const pages = [
     src: dateSrc,
     title: extractConst(dateSrc, "TITLE"),
     desc: extractConst(dateSrc, "DESCRIPTION"),
-    titleHooks: ["Random Date Generator", "Any Range", "History", "Writing", "Free"],
-    descHooks: ["random date generator", "1–100 dates", "custom range", "writing, history", "skip weekends", "csv", "no signup"],
+    titleHooks: ["Random Date Generator", "Pick 1–100 Dates", "Any Range", "Free"],
+    descHooks: ["random date generator", "1–100 dates", "between any two dates", "skip weekends", "no repeats", "csv", "no signup"],
     extra: () =>
-      dateSrc.includes('heading={["Random Date Generator:", "Any Range, History & Writing"]}') &&
+      dateSrc.includes('heading={["Random Date Generator:", "Pick 1–100 Dates in Any Range"]}') &&
       dateSrc.includes("Can I generate random historical dates for trivia, classrooms, or fiction writing?") &&
       dateSrc.includes("How do I pick a random date in a custom year range without repeating days?") &&
-      dateSrc.includes('updated="2026-12-17"'),
+      dateSrc.includes('updated="2026-12-18"') &&
+      !dateSrc.includes("next/link"),
   },
   {
     path: "/random-food-generator",
     src: foodSrc,
     title: extractConst(foodSrc, "TITLE"),
     desc: extractConst(foodSrc, "DESCRIPTION", { "FOODS.length": foodsCount, "Object.keys(CUISINES).length": cuisinesCount }),
-    titleHooks: ["What Should I Eat?", "Random Food Generator", "Dinner & Lunch"],
-    descHooks: ["dinner or lunch", "1-click", "random food generator", `${foodsCount}+ dishes`, `${cuisinesCount} cuisines`, "diet filters", "no signup"],
+    titleHooks: ["What Should I Eat?", "Random Food Generator", "Dinner & Meals"],
+    descHooks: ["what should i eat?", "instant", "random food generator", "dinner, lunch & meal ideas", `${foodsCount} dishes`, `${cuisinesCount} cuisines`, "diet filters", "no signup"],
     extra: () =>
-      foodSrc.includes('heading={["What Should I Eat?", "1-Click Random Food Generator"]}') &&
+      foodSrc.includes('heading={["What Should I Eat? Random Food Generator", `Instant Dinner & Meal Ideas (${FOODS.length} Dishes)`]}') &&
       foodSrc.includes("What should I eat for dinner or lunch tonight?") &&
       foodSrc.includes("Can I use this random food generator in 1 click with no signup?") &&
       foodSrc.includes('href: "/food-wheel"') &&
-      foodSrc.includes('updated="2026-12-17"'),
+      foodSrc.includes('updated="2026-12-18"') &&
+      !foodSrc.includes("next/link"),
   },
   {
     path: "/random-number-generator",
     src: numSrc,
     title: extractConst(numSrc, "TITLE"),
     desc: extractConst(numSrc, "DESCRIPTION"),
-    titleHooks: ["Random Number Generator 1-100", "Custom Range", "No Repeats"],
-    descHooks: ["1-click", "number generator 1-100", "custom range", "no repeats", "1–1,000", "sort & copy", "no signup"],
+    titleHooks: ["Random Number Generator", "1–100", "1 or 2", "Custom Range"],
+    descHooks: ["1-click", "number generator 1-100", "1 or 2", "custom range", "no repeats", "1–1,000", "sort & copy", "no signup"],
     extra: () =>
-      numSrc.includes('heading={["Random Number Generator:", "1–100 & Custom Range, No Repeats"]}') &&
+      numSrc.includes('heading={["Random Number Generator:", "1–100, 1 or 2 & Custom Range"]}') &&
       numSrc.includes("Can I pick custom-range numbers 1–100 with no repeats for a raffle or giveaway?") &&
-      numSrc.includes('updated="2026-12-17"'),
+      numSrc.includes('updated="2026-12-18"') &&
+      !numSrc.includes("next/link"),
   },
 ];
 

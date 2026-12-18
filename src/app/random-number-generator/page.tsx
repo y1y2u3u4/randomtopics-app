@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import NumberRandomizer from "@/components/generators/NumberRandomizer";
 import QuickSet, { QuickRow } from "@/components/generators/QuickSet";
@@ -11,11 +11,13 @@ const PATH = "/random-number-generator";
 // Old desc  (rollback, 2026-12-05, 145 chars): "Generate random numbers 1-100 or any custom range instantly. Pick up to 1,000 numbers with no repeats, sort & copy in one click. Free, no signup."
 // Old title (rollback, 2026-12-03 G-14, 57 chars): "Random Number Generator 1-100 — Free, Instant, No Repeats"
 // Old desc  (rollback, 2026-12-03 G-14, 142 chars): "Free online number generator: instant 1–100 & custom range random numbers with no repeats. Pick up to 1,000, sort & copy in 1 click. No signup."
-const TITLE = "Random Number Generator 1-100: Custom Range, No Repeats";
+// Old title (rollback, 2026-12-17 Wave-14, 55 chars): "Random Number Generator 1-100: Custom Range, No Repeats"
+// Old desc  (rollback, 2026-12-17 Wave-14, 147 chars): "Free 1-click number generator 1-100 & custom range with no repeats. Pick 1–1,000 unique numbers for raffles, games or class, sort & copy. No signup."
+const TITLE = "Random Number Generator (1–100, 1 or 2 & Custom Range)";
 const DESCRIPTION =
-  "Free 1-click number generator 1-100 & custom range with no repeats. Pick 1–1,000 unique numbers for raffles, games or class, sort & copy. No signup.";
+  "Free 1-click number generator 1-100, 1 or 2 & custom range (no repeats). Pick 1–1,000 numbers for raffles, class or games, sort & copy. No signup.";
 
-const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator 1-100: Custom Range, No Repeats — numbered tiles" });
+const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator (1–100, 1 or 2 & Custom Range) — numbered tiles" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -23,6 +25,9 @@ export const metadata: Metadata = {
   keywords: [
     "random number generator",
     "number generator 1-100",
+    "1 or 2",
+    "random number 1 or 2",
+    "pick 1 or 2",
     "random number 1-100",
     "random number generator no repeats",
     "custom range random number generator",
@@ -96,6 +101,10 @@ const FAQ = [
     question: "Can I pick custom-range numbers 1–100 with no repeats for a raffle or giveaway?",
     answer: "Yes. Set From and To to 1–100 or any custom range (up to ±1,000,000,000), choose how many winners to draw (up to 1,000), keep No repeats switched on, and click Generate. You can sort the list, copy results in 1 click, or share a link to the exact setup with no signup.",
   },
+  {
+    question: "How do I generate a random number 1 or 2 (50/50)?",
+    answer: "Tap the Coin 1–2 preset above (or type 1 in From and 2 in To) and press Generate. Every draw returns 1 or 2 with an equal 50/50 chance—press Space or Enter to roll again, track past picks in History, or switch to our dedicated 1 or 2 picker for Best-of series.",
+  },
 ];
 
 export default function RandomNumberGeneratorPage() {
@@ -104,15 +113,18 @@ export default function RandomNumberGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Number Generator"
-      heading={["Random Number Generator:", "1–100 & Custom Range, No Repeats"]}
-      intro="Generate instant random numbers from 1–100 or any custom range in 1 click—draw up to 1,000 unique numbers with No Repeats, sort, copy, or share free with no signup."
+      heading={["Random Number Generator:", "1–100, 1 or 2 & Custom Range"]}
+      intro="Generate instant random numbers from 1–100, pick 1 or 2 (50/50), or set any custom range in 1 click—draw up to 1,000 unique numbers with No Repeats, sort, copy, or share free with no signup."
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       compactHeroOnMobile
-      inShort="Use this free 1-click number generator 1–100 or set any custom minimum and maximum to draw up to 1,000 random whole numbers. With No repeats enabled by default, every number appears once for fair raffles, classroom picks, and games; turn it off for dice-style independent rolls, then sort, copy, or share your setup with no signup."
+      inShort="Use this free 1-click random number generator for 1–100, a quick 50/50 1 or 2 pick, or any custom range up to ±1,000,000,000. Draw up to 1,000 unique whole numbers with No repeats enabled by default for fair raffles, classroom picks, and games; turn it off for independent dice-style rolls, then sort, copy, export CSV, or share your setup with no signup."
       related={[
+        { href: "/1-or-2", label: "1 or 2 number picker" },
         { href: "/number-randomizer", label: "Number randomizer" },
+        { href: "/coin-flip", label: "Heads or tails coin flip" },
+        { href: "/random-date-generator", label: "Random date generator" },
         { href: "/percentage-calculator", label: "Percentage calculator" },
         { href: "/spin-the-wheel", label: "Spin the wheel" },
         { href: "/dice-roller", label: "Dice roller" },
@@ -126,7 +138,7 @@ export default function RandomNumberGeneratorPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Raffles and giveaways</strong> — number the entries, set the range and draw winners with No repeats on so nobody wins twice.</li>
             <li><strong>Classroom</strong> — call student number 1–30, pick a question or page, or build a quick maths worksheet from random operands.</li>
-            <li><strong>Board games and tabletop</strong> — use the <em>d20</em> preset for a single roll, or the <Link prefetch={false} href="/dice-roller" className={linkClass}>dice roller</Link> when you need several dice added together.</li>
+            <li><strong>Board games and tabletop</strong> — use the <em>d20</em> preset for a single roll, or the <a href="/dice-roller" className={linkClass}>dice roller</a> when you need several dice added together.</li>
             <li><strong>Lottery-style picks</strong> — ask for 6 unique numbers between 1 and 49 (or whatever your game uses) and sort them.</li>
             <li><strong>Testing and sampling</strong> — pull random row numbers to spot-check a spreadsheet, or random IDs for a quick test.</li>
           </ul>
@@ -148,10 +160,12 @@ export default function RandomNumberGeneratorPage() {
           <QuickRow>
             <QuickSet tool="numbers" id="1-100">Pick a number 1–100</QuickSet>
           </QuickRow>
-          <SectionTitle>Digits, coins and dice</SectionTitle>
+          <SectionTitle>Digits, 1 or 2, coins and dice</SectionTitle>
           <p>
-            0–9 gives a single digit, handy for building a PIN-style practice code or a phone-number game. Coin 1–2 is a two-way pick. d20 rolls the twenty-sided die from
-            tabletop games, and d6 a normal die. For several dice that add up, the <Link prefetch={false} href="/dice-roller" className={linkClass}>dice roller</Link> does the sum for you.
+            Need a quick <strong>1 or 2</strong> decision? Tap Coin 1–2 below for an instant 50/50 two-way pick, or open our dedicated{" "}
+            <a href="/1-or-2" className={linkClass}>1 or 2 picker</a> for Best-of rounds. 0–9 gives a single digit for a practice code or phone-number game, d20 rolls the
+            twenty-sided die from tabletop games, and d6 a normal die. For several dice that add up, the{" "}
+            <a href="/dice-roller" className={linkClass}>dice roller</a> does the sum for you.
           </p>
           <QuickRow>
             <QuickSet tool="numbers" id="0-9">Digit 0–9</QuickSet>
@@ -191,10 +205,12 @@ export default function RandomNumberGeneratorPage() {
             for 20 draws is no more &lsquo;due&rsquo; than any other. If you need numbers spread out, draw more than you need, then pick a spread from the sorted list.
           </p>
           <p>
-            Looking for the original page with the same engine? It lives at <Link prefetch={false} href="/number-randomizer" className={linkClass}>number randomizer</Link>.
-            Need quick discount, tax, or percentage change math alongside random numbers? Try our <Link prefetch={false} href="/percentage-calculator" className={linkClass}>percentage calculator</Link>.
-            To choose between people instead of numbers, use the <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link> or{" "}
-            <Link prefetch={false} href="/spin-the-wheel" className={linkClass}>spin the wheel</Link>.
+            Looking for the original page with the same engine? It lives at <a href="/number-randomizer" className={linkClass}>number randomizer</a>.
+            Need a quick 50/50 toss or calendar date? Try our <a href="/coin-flip" className={linkClass}>heads or tails coin flip</a> or{" "}
+            <a href="/random-date-generator" className={linkClass}>random date generator</a>.
+            Need quick discount, tax, or percentage change math alongside random numbers? Try our <a href="/percentage-calculator" className={linkClass}>percentage calculator</a>.
+            To choose between people instead of numbers, use the <a href="/wheel-of-names" className={linkClass}>wheel of names</a> or{" "}
+            <a href="/spin-the-wheel" className={linkClass}>spin the wheel</a>.
           </p>
         </>
       }

@@ -241,11 +241,14 @@ export const DE_B: LocalePageConfig[] = [
     // Rollback 2026-12-17 (Item #1688 Wave-13):
     // old metaTitle (55): "Frage des Tages: {n} Fragen (Lustig, Nachdenken & Team)"
     // old description (148): "Frage des Tages per 1 Klick ziehen: {n} Fragen (lustig, zum Nachdenken, Alltag & Team) zum Kopieren für Freunde & Schule. Kostenlos & ohne Anmeldung."
-    metaTitle: "Frage des Tages: {n} Fragen per 1 Klick (Ohne Anmeldung)",
+    // Rollback 2026-12-18 (Item #1757 Wave-23):
+    // old metaTitle (56): "Frage des Tages: {n} Fragen per 1 Klick (Ohne Anmeldung)"
+    // old description (150): "Frage des Tages Generator: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) in 1 Klick ziehen & kopieren für Freunde & Schule. Gratis, ohne Anmeldung."
+    metaTitle: "Frage des Tages: {n} Fragen (Lustig & Nachdenken, Gratis)",
     description:
-      "Frage des Tages Generator: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) in 1 Klick ziehen & kopieren für Freunde & Schule. Gratis, ohne Anmeldung.",
-    title: "Frage des Tages: 70 Fragen per 1 Klick (Gratis)",
-    lead: "Tippe unten auf den Button und ziehe sofort deine Frage des Tages aus {n} Fragen (Alltag, Lustig, Nachdenken, Team & Träume) — kopierfertig für Meeting, Schule & WhatsApp. Gratis & ohne Anmeldung.",
+      "Frage des Tages per 1 Klick: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) für Freunde, Schule, Meeting & WhatsApp. Gratis & ohne Anmeldung.",
+    title: "Frage des Tages: 70 Fragen (Lustig, Nachdenken & Team)",
+    lead: "Ziehe deine Frage des Tages per 1 Klick aus {n} Fragen in 5 Kategorien (Alltag, Lustig, Zum Nachdenken, Arbeit & Team, Träume & Ideen) — kopierfertig für Meeting, Schule, Freunde & WhatsApp. Gratis & ohne Anmeldung.",
     buttonLabel: "Frage des Tages ziehen",
     mode: "card",
     sibling: { label: "Frage des Tages", detail: "Jeden Tag eine neue Frage", emoji: "📅" },
@@ -382,6 +385,11 @@ export const DE_B: LocalePageConfig[] = [
         question: "Wiederholen sich die 70 Fragen und ist der Generator ohne Anmeldung kostenlos?",
         answer:
           "Nein, bereits gezogene Fragen wiederholen sich in deiner Sitzung erst, wenn alle 70 Fragen deiner Auswahl einmal dran waren. Der gesamte Frage-des-Tages-Generator ist komplett gratis und funktioniert sofort ohne Anmeldung.",
+      },
+      {
+        question: "Wie finde ich jeden Tag eine neue Frage des Tages für Büro, Schule oder Familie?",
+        answer:
+          "Wähle oben die passende Kategorie — zum Beispiel „Arbeit & Team“ fürs tägliche Stand-up, „Alltag“ für Familie und Unterricht oder „Lustig“ für den Gruppenchat — und tippe auf „Frage des Tages ziehen“. Jede der 70 Fragen lässt sich mit 1 Klick kopieren.",
       },
     ],
   },

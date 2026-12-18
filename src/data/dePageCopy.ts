@@ -7,7 +7,7 @@ export function deCopy(englishLabel: string, buttonLabel: string, listHeading = 
     currency: "EUR",
     homeHref: "/de",
     homeLabel: "Startseite",
-    meta: "Kostenlos · ohne Anmeldung · {n} Einträge · aktualisiert im November 2026",
+    meta: "Kostenlos · ohne Anmeldung · {n} Einträge · aktualisiert im Dezember 2026",
     siblingsHeading: "Weitere Generatoren auf Deutsch",
     howToHeading: "So funktioniert es",
     listHeading,
@@ -35,4 +35,5 @@ export function deCopy(englishLabel: string, buttonLabel: string, listHeading = 
 
 export const DE_SIBLINGS = [
   { href: "/de", label: "Themen-Generator", detail: "Zufälliges Thema per Klick" },
+  { href: "/de/gespraechsthemen", label: "Gesprächsthemen", detail: "Eisbrecher für Freunde, Dates & Team" },
 ];

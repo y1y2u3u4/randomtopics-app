@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import FoodGenerator from "@/components/generators/FoodGenerator";
 import { CUISINES, FOODS } from "@/lib/generators/foods";
@@ -11,10 +11,12 @@ import { foodGenerator } from "@/lib/generators/foods";
 const PATH = "/random-food-generator";
 // Old title (rollback, 2026-12-03 G-20, 48 chars): `Random Food Generator: ${FOODS.length}+ Dishes to Eat (Free)`
 // Old desc  (rollback, 2026-12-03 G-20, 150 chars): `Can't decide what to eat? Pick from ${FOODS.length}+ dishes across ${Object.keys(CUISINES).length} cuisines. Filter by meal, cuisine & vegetarian, vegan or gluten-free. Free, no signup.`
-const TITLE = "What Should I Eat? Random Food Generator (Dinner & Lunch)";
-const DESCRIPTION = `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${FOODS.length}+ dishes (${Object.keys(CUISINES).length} cuisines) & diet filters. Free, no signup.`;
+// Old title (rollback, 2026-12-17 Wave-14, 57 chars): "What Should I Eat? Random Food Generator (Dinner & Lunch)"
+// Old desc  (rollback, 2026-12-17 Wave-14, 147 chars): `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${FOODS.length}+ dishes (${Object.keys(CUISINES).length} cuisines) & diet filters. Free, no signup.`
+const TITLE = "What Should I Eat? Random Food Generator (Dinner & Meals)";
+const DESCRIPTION = `What should I eat? Instant random food generator for dinner, lunch & meal ideas—${FOODS.length} dishes across ${Object.keys(CUISINES).length} cuisines & diet filters. Free, no signup.`;
 
-const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "What Should I Eat? Random Food Generator — dinner and lunch dishes from around the world" });
+const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "What Should I Eat? Random Food Generator — instant dinner and meal ideas from around the world" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -24,6 +26,8 @@ export const metadata: Metadata = {
     "random food generator",
     "what should i eat for dinner",
     "what should i eat for lunch",
+    "instant dinner ideas",
+    "meal ideas generator",
     "what to eat today",
     "random meal generator",
     "random dinner generator",
@@ -46,16 +50,16 @@ const EXAMPLES = [
 const FAQ = [
   {
     question: "What should I eat for dinner or lunch tonight?",
-    answer: `Press Generate above to decide dinner or lunch in 1 click from ${FOODS.length}+ real dishes across ${Object.keys(CUISINES).length} world cuisines. Filter by Dinner, Lunch, Breakfast, Snack, or Dessert, pick cuisines you are craving, and reroll without repeats until something clicks.`,
+    answer: `Press Generate above to decide dinner, lunch, or any meal in 1 click from ${FOODS.length} real dishes across ${Object.keys(CUISINES).length} world cuisines. Filter by Dinner, Lunch, Breakfast, Snack, or Dessert, pick cuisines you are craving, and reroll without repeats until something clicks.`,
   },
   {
     question: "How does the random food generator decide what I should eat?",
-    answer: `It picks at random from ${FOODS.length}+ well-known dishes that match your filters — meal, cuisine and diet. Each result has a one-line description so you know what you're getting. Dishes don't repeat until you've seen everything that matches.`,
+    answer: `It picks at random from ${FOODS.length} well-known dishes that match your filters — meal, cuisine and diet. Each result has a one-line description so you know what you're getting. Dishes don't repeat until you've seen everything that matches.`,
   },
   {
-    question: "Can I get only vegetarian, vegan or gluten-free ideas?",
+    question: "Can I get instant dinner and meal ideas with vegetarian, vegan or gluten-free filters?",
     answer:
-      "Yes. Choose a diet filter to see only dishes that are vegetarian, vegan or gluten-free in their usual recipe. Always check the actual ingredients if you have an allergy — recipes vary between restaurants and cooks.",
+      "Yes. Choose Breakfast, Lunch, Dinner, Snack, or Dessert and add a Vegetarian, Vegan, or Gluten-free diet filter to see only dishes that fit their usual recipe. Always check the actual ingredients if you have an allergy — recipes vary between restaurants and cooks.",
   },
   {
     question: "Can it pick dinner ideas from a specific cuisine?",
@@ -70,7 +74,7 @@ const FAQ = [
   {
     question: "Can I use this random food generator in 1 click with no signup?",
     answer:
-      "Yes. It runs free in your browser on mobile and desktop with no login or account required—tap once for an instant meal idea, lock filters for dinner or lunch, or switch to our Food Wheel to spin your own restaurant shortlist.",
+      "Yes. It runs free in your browser on mobile and desktop with no login or account required—tap once for an instant dinner or meal idea, lock filters by meal or cuisine, or switch to our Food Wheel to spin your own restaurant shortlist.",
   },
 ];
 
@@ -79,24 +83,28 @@ export default function RandomFoodGeneratorPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Random Food Generator"
-      heading={["What Should I Eat?", "1-Click Random Food Generator"]}
-      intro={`Decide dinner, lunch, or takeout in 1 click—pick from ${FOODS.length}+ real dishes across ${Object.keys(CUISINES).length} cuisines with vegetarian, vegan & gluten-free filters. Free, no signup.`}
+      name="What Should I Eat? Random Food Generator"
+      heading={["What Should I Eat? Random Food Generator", `Instant Dinner & Meal Ideas (${FOODS.length} Dishes)`]}
+      intro={`Get instant dinner, lunch, and meal ideas in 1 click—pick from ${FOODS.length} real dishes across ${Object.keys(CUISINES).length} cuisines with vegetarian, vegan & gluten-free filters. Free, no signup.`}
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          Wondering <strong>what should I eat</strong> for dinner or lunch? This 1-click{" "}
-          <strong>random food generator</strong> chooses from {FOODS.length}+ real dishes across{" "}
-          {Object.keys(CUISINES).length} cuisines with instant meal (Breakfast, Lunch, Dinner, Snack, Dessert) and diet
-          (Vegetarian, Vegan, Gluten-free) filters—no repeats until you cycle through your matches, free with no signup.
+          Wondering <strong>what should I eat</strong> tonight? This 1-click{" "}
+          <strong>random food generator</strong> delivers instant dinner, lunch, and meal ideas from {FOODS.length} real
+          dishes across {Object.keys(CUISINES).length} cuisines with Breakfast, Lunch, Dinner, Snack, and Dessert filters
+          plus Vegetarian, Vegan, and Gluten-free options—no repeats until you cycle through your matches, free with no
+          signup.
         </>
       }
       related={[
         { href: "/food-wheel", label: "Food wheel spinner" },
         { href: "/decision-maker", label: "Decision maker" },
+        { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
+        { href: "/spin-the-wheel", label: "Spin the wheel" },
+        { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/this-or-that", label: "This or that questions" },
         { href: "/would-you-rather", label: "Would you rather" },
         { href: "/categories/food-travel", label: "Food & travel topics" },
@@ -106,8 +114,10 @@ export default function RandomFoodGeneratorPage() {
           <SectionTitle>End the &quot;what do you want to eat?&quot; loop</SectionTitle>
           <p>
             Decision fatigue is real, and dinner is where it peaks. This <strong>random food generator</strong> answers &quot;what should I
-            eat today?&quot; with a real dish — pad thai, shakshuka, chicken adobo, a croque monsieur — plus a line on what it is. Not feeling
-            it? Generate again; the same dish won&apos;t come back until you&apos;ve seen them all.
+            eat today?&quot; with one of {FOODS.length} real dishes — pad thai, shakshuka, chicken adobo, a croque monsieur — plus a line on what it is. Not feeling
+            it? Generate again; the same dish won&apos;t come back until you&apos;ve seen them all. Already have a shortlist of local takeout spots? Spin them on the{" "}
+            <a href="/food-wheel" className={linkClass}>food wheel spinner</a> or break a tie with the{" "}
+            <a href="/decision-maker" className={linkClass}>decision maker</a>.
           </p>
           <SectionTitle>Filter to what you can actually have</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
@@ -119,8 +129,8 @@ export default function RandomFoodGeneratorPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Weekly meal plan</strong> — generate seven dinners and shop once.</li>
             <li><strong>Learn to cook</strong> — pick one new dish a week from a cuisine you&apos;ve never tried.</li>
-            <li><strong>Party games</strong> — food rounds of <Link prefetch={false} href="/this-or-that" className={linkClass}>this or that</Link> or{" "}
-              <Link prefetch={false} href="/would-you-rather" className={linkClass}>would you rather</Link>.</li>
+            <li><strong>Party games</strong> — food rounds of <a href="/this-or-that" className={linkClass}>this or that</a> or{" "}
+              <a href="/would-you-rather" className={linkClass}>would you rather</a>.</li>
           </ul>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note={"Three ways people use the filters:"} sets={EXAMPLES} />
