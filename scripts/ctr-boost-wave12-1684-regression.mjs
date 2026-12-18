@@ -110,15 +110,15 @@ assert.ok(mixtapeDesc.length >= 140 && mixtapeDesc.length <= 152, `/mixtape-for-
 assert.ok(mixtapeTitle.startsWith("Mixtape for You:"), `/mixtape-for-you title must front-load "Mixtape for You:": ${mixtapeTitle}`);
 assert.ok(!mixtapeTitle.includes("| RandomTopics"), "/mixtape-for-you must not append brand suffix");
 assert.match(mixtapeSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/mixtape-for-you must use title.absolute");
-for (const h of ["Make & Share", "Cassette", "Free", "No Login"]) {
+for (const h of ["Online Cassette Web App", "Free", "No Login"]) {
   assert.ok(mixtapeTitle.includes(h), `/mixtape-for-you title missing "${h}" -> ${mixtapeTitle}`);
 }
-for (const h of ["make a mixtape for you", "online", "cassette", "6–12 songs", "share link", "png", "free, no login", "unofficial"]) {
+for (const h of ["make a mixtape for you", "6 cassette styles", "6–12 spotify/youtube songs", "share link", "png", "free, no login", "unofficial"]) {
   assert.ok(mixtapeDesc.toLowerCase().includes(h), `/mixtape-for-you desc missing "${h}" -> ${mixtapeDesc}`);
 }
-assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Online Cassette Maker"]}'), "/mixtape-for-you H1 mismatch");
+assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Online Cassette Web App"]}'), "/mixtape-for-you H1 mismatch");
 assert.ok(mixtapeSrc.includes("compactHeroOnMobile"), "/mixtape-for-you must preserve compactHeroOnMobile");
-assert.ok(mixtapeSrc.includes('updated="2026-12-17"'), "/mixtape-for-you updated must be 2026-12-17");
+assert.ok(mixtapeSrc.includes('updated="2026-12-18"'), "/mixtape-for-you updated must be 2026-12-18");
 assert.ok(mixtapeSrc.includes('question: "Can I make a mixtape for you or a friend online with no login?"'), "/mixtape-for-you missing no-login online FAQ");
 assert.ok(mixtapeSrc.includes('question: "How do I share my online cassette mixtape by text, DM, or social bio?"'), "/mixtape-for-you missing share FAQ");
 assert.equal((mixtapeSrc.match(/<FaqSchema\b/g) || []).length, 0, "/mixtape-for-you must rely on GeneratorPageShell FaqSchema (no duplicate)");
@@ -132,16 +132,16 @@ const xmasTitle = CHRISTMAS_QOTD_CONFIG.metaTitle;
 const xmasDesc = CHRISTMAS_QOTD_CONFIG.metaDescription;
 assert.ok(xmasTitle.length >= 50 && xmasTitle.length <= 58, `/question-of-the-day/christmas title ${xmasTitle.length}/50-58: ${xmasTitle}`);
 assert.ok(xmasDesc.length >= 140 && xmasDesc.length <= 152, `/question-of-the-day/christmas desc ${xmasDesc.length}/140-152: ${xmasDesc}`);
-assert.ok(xmasTitle.startsWith("Christmas Question of the Day:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
+assert.ok(xmasTitle.startsWith("Question of the Day: Christmas Edition"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
 assert.ok(!xmasTitle.includes("| RandomTopics"), "/question-of-the-day/christmas must not append brand suffix");
 assert.match(xmasPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/question-of-the-day/christmas must use title.absolute");
-for (const h of ["2026", "Edition", "40 Free"]) {
+for (const h of ["Christmas Edition", "40 Free", "No Login"]) {
   assert.ok(xmasTitle.includes(h), `/question-of-the-day/christmas title missing "${h}" -> ${xmasTitle}`);
 }
-for (const h of ["question of the day: christmas edition", "2026", "40 free printable prompts", "classroom", "parties", "office", "no login"]) {
+for (const h of ["christmas question of the day", "christmas edition", "2026", "40 free printable prompts", "classroom", "parties", "work", "no login"]) {
   assert.ok(xmasDesc.toLowerCase().includes(h), `/question-of-the-day/christmas desc missing "${h}" -> ${xmasDesc}`);
 }
-assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: 2026 Christmas Edition");
+assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Question of the Day: Christmas Edition (40 Free Prompts)");
 assert.ok(CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Countdown"), "/question-of-the-day/christmas eyebrow must highlight Countdown");
 assert.ok(CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 && CHRISTMAS_QOTD_CONFIG.subtitle.toLowerCase().includes("christmas edition"), "/question-of-the-day/christmas subtitle mismatch");
 assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-18", "/question-of-the-day/christmas updated must be 2026-12-18");

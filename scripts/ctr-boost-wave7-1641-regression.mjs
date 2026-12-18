@@ -106,25 +106,25 @@ const pages = [
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
     maxDesc: 148,
     startsWith: "Random Object Generator:",
-    titleHooks: ["72 Things", "1-Click", "No Login"],
-    descHooks: ["Free random object generator", "1–10 things", "72 items", "6 categories", "Pictionary", "no repeats", "No login"],
+    titleHooks: ["Free Random Thing Picker", "72"],
+    descHooks: ["Free random object & random thing generator", "1–10", "72 items", "6 categories", "Pictionary", "no repeats", "no login"],
     extraCheck: () =>
-      objectLine.includes('h1:"Random Object Generator: 72 Things in 1 Click (Free)"') &&
+      objectLine.includes('h1:"Random Object Generator: 72 Free Things (Thing Picker)"') &&
       objectLine.includes("Gimme a random object") &&
       objectLine.includes("Can I copy random objects in bulk with no login?"),
   },
   {
     path: "/random-person-generator",
-    title: extractConst(personSrc, "TITLE"),
+    title: extractConst(personSrc, "TITLE", { "JOBS.length": JOBS.length }),
     desc: extractConst(personSrc, "DESCRIPTION", { "JOBS.length": JOBS.length }),
     maxDesc: 152,
     startsWith: "Random Person Generator:",
-    titleHooks: ["Instant Name, Job & Look", "Free"],
-    descHooks: ["Instant random person generator", "1–20 people", `${JOBS.length} jobs`, "Filter setting, age & gender", "1-click copy", "no sign-up"],
+    titleHooks: ["Name, Age, Look", `${JOBS.length} Jobs`, "Free"],
+    descHooks: ["Generate a random person", "1–20 people", `${JOBS.length} jobs`, "Filter genre, age & gender", "1-click copy", "no login"],
     extraCheck: () =>
-      personSrc.includes('heading={["Random Person Generator:", "Instant Name, Age, Job & Look"]}') &&
+      personSrc.includes('heading={["Random Person Generator:", `Name, Age, Look & ${JOBS.length} Jobs`]}') &&
       personSrc.includes("compactHeroOnMobile") &&
-      personSrc.includes('updated="2026-12-17"') &&
+      personSrc.includes('updated="2026-12-18"') &&
       personSrc.includes("Can I copy or share generated random person profiles without signing up?"),
   },
 ];

@@ -55,9 +55,9 @@ const pages = [
     pageFile: "src/app/random-object-generator/page.tsx",
     getMeta: () => extractObjectPickerMeta(),
     absoluteRe: /pickerMetadata\("object"\)/,
-    expectedTitle: "Random Object Generator: 72 Things, 1-Click (No Login)",
+    expectedTitle: "Random Object Generator: Free Random Thing Picker (72)",
     expectedDesc:
-      "Free random object generator: roll 1–10 things in 1 click from 72 items (6 categories). Copy for drawing, Pictionary & games, no repeats. No login.",
+      "Free random object & random thing generator: roll 1–10 of 72 items (6 categories) for drawing & Pictionary. No repeats, 1-click copy, no login.",
   },
   {
     path: "/random-4-digit-number-generator",

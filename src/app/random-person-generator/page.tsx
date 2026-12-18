@@ -13,8 +13,10 @@ const PATH = "/random-person-generator";
 // Old desc  (rollback, 2026-12-16 #1619, 148 chars): `Generate a random person for stories, drawing or RPGs: name, age, ${JOBS.length} jobs, look, goal, secret & habit. Pick setting and age. Free, no signup.`
 // Old title (rollback, 2026-12-17 #1641 Wave-7, 58 chars): "Random Person Generator: Roll 1–20 People (Free, No Login)"
 // Old desc  (rollback, 2026-12-17 #1641 Wave-7, 149 chars): `Roll 1–20 random people in 1 click! Get name, age, ${JOBS.length} jobs, look, goal & secret across 4 settings for writing, drawing & RPGs. Free, no login.`
-const TITLE = "Random Person Generator: Instant Name, Job & Look (Free)";
-const DESCRIPTION = `Instant random person generator: roll 1–20 people with name, age, ${JOBS.length} jobs, look & secret. Filter setting, age & gender; 1-click copy. Free, no sign-up.`;
+// Old title (rollback, 2026-12-18 #1749 pre-Wave-20, 56 chars): "Random Person Generator: Instant Name, Job & Look (Free)"
+// Old desc  (rollback, 2026-12-18 #1749 pre-Wave-20, 151 chars): `Instant random person generator: roll 1–20 people with name, age, ${JOBS.length} jobs, look & secret. Filter setting, age & gender; 1-click copy. Free, no sign-up.`
+const TITLE = `Random Person Generator: Name, Age, Look & ${JOBS.length} Jobs (Free)`;
+const DESCRIPTION = `Generate a random person (or 1–20 people) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender, 1-click copy. No login.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Person Generator — a person with a job, look, goal and secret" });
 
@@ -34,6 +36,7 @@ const EXAMPLES = [
 ];
 
 const FAQ = [
+  { question: "How do I generate a random person instantly with a full profile?", answer: `Tap Generate above to roll a complete random person in one click—including a full name, exact age, one of ${JOBS.length} setting-matched jobs, two visual details, signature clothing, a personality trait, a goal, a secret, and a habit. Choose 1, 5, 10, or 20 results and copy any profile free with no login.` },
   { question: "What does the random person generator make?", answer: "A person you can write, play or draw: a full name, an age, a job that suits the setting and age, two visual details plus a signature piece of clothing, a personality, a goal, a secret and a habit. It is a character seed, not a data record." },
   { question: "Is this the same as the fake person generator?", answer: "No. This tool is for stories, games, improv and drawing practice, so it gives personality and motives. If you need fake test data such as an address, nationality-based details and CSV or JSON for a form or database, use the fake person generator." },
   { question: "How do I use the result for drawing practice?", answer: "Take the age, the two looks and the clothing, and sketch the person as a portrait or a full figure. The job and habit tell you a pose or prop to add. Generate a new person each day to practice drawing different ages and body types." },
@@ -52,11 +55,11 @@ export default function RandomPersonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Person Generator"
-      heading={["Random Person Generator:", "Instant Name, Age, Job & Look"]}
-      intro={`Generate 1–20 random people instantly with name, age, ${JOBS.length} setting-matched jobs, look, personality, goal & secret. Filter by genre, age & gender and 1-click copy — free, no sign-up.`}
+      heading={["Random Person Generator:", `Name, Age, Look & ${JOBS.length} Jobs`]}
+      intro={`Need a random person right now? Roll 1–20 instant random people with full name, age, ${JOBS.length} setting-matched jobs, 2 visual looks, personality, goal & secret — filter by setting, age group & gender and copy in 1 click. Free, no login.`}
       description={DESCRIPTION}
       compactHeroOnMobile
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       inShort={
         <>
@@ -74,6 +77,7 @@ export default function RandomPersonGeneratorPage() {
         { href: "/oc-name-generator", label: "OC name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },
         { href: "/random-drawing-generator", label: "Random drawing prompt generator" },
+        { href: "/random-object-generator", label: "Random object generator" },
       ]}
       content={
         <>

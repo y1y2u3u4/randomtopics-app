@@ -97,10 +97,10 @@ const pages = [
     title: objectLine.match(/title:"([^"]+)"/)?.[1],
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
     startsWith: "Random Object Generator:",
-    titleHooks: ["72 Things", "1-Click", "No Login"],
-    descHooks: ["1–10 things", "72 items", "6 categories", "Pictionary", "no login"],
+    titleHooks: ["Free Random Thing Picker", "72"],
+    descHooks: ["1–10", "72 items", "6 categories", "Pictionary", "no login"],
     extraCheck: () =>
-      objectLine.includes('h1:"Random Object Generator: 72 Things in 1 Click (Free)"') &&
+      objectLine.includes('h1:"Random Object Generator: 72 Free Things (Thing Picker)"') &&
       objectLine.includes("Can I use this random object generator for drawing, Pictionary, or classroom games?") &&
       objectLine.includes("Which object categories can I filter by?") &&
       pickerSrc.includes("<FaqSchema"),
@@ -109,13 +109,13 @@ const pages = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Christmas Question of the Day",
-    titleHooks: ["2026", "Edition", "40", "Free"],
-    descHooks: ["Question of the Day: Christmas Edition", "40 free printable prompts", "classroom", "parties", "office", "no login"],
+    startsWith: "Question of the Day: Christmas Edition",
+    titleHooks: ["Christmas Edition", "40", "Free", "No Login"],
+    descHooks: ["Christmas question of the day", "Christmas edition", "40 free printable prompts", "classroom", "parties", "work", "no login"],
     extraCheck: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 2026 Christmas Edition" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Question of the Day: Christmas Edition (40 Free Prompts)" &&
       CHRISTMAS_QOTD_CONFIG.updated === "2026-12-18" &&
-      CHRISTMAS_QOTD_CONFIG.faq.length >= 11 &&
+      CHRISTMAS_QOTD_CONFIG.faq.length >= 12 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Christmas Edition")) &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.toLowerCase().includes("printable")) &&
       xmasPageSrc.includes('"question of the day christmas edition"'),
