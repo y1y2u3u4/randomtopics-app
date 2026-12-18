@@ -80,18 +80,18 @@ const speechTitle = speechSrc.match(/title:\s*\{\s*absolute:\s*"([^"]+)"\s*\}/)?
 const speechDesc = speechSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(speechTitle && speechTitle.length >= 50 && speechTitle.length <= 58, `/speech title ${speechTitle?.length}/50-58: ${speechTitle}`);
 assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 152, `/speech desc ${speechDesc?.length}/140-152: ${speechDesc}`);
-assert.ok(speechTitle.startsWith("Random Speech Topic Generator:"), `/speech title must front-load "Random Speech Topic Generator:": ${speechTitle}`);
+assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title must front-load "Speech Topic Generator:": ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech must not put competitor brand in title: ${speechTitle}`);
 assert.ok(!speechTitle.includes("| RandomTopics"), "/speech must not append brand suffix");
-for (const h of ["296", "Free", "Topics", "Timer"]) {
+for (const h of ["296", "Free", "Instant", "Topics", "Timer"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["free random speech topic generator", "296", "persuasive, informative, impromptu & 1-minute speech topics", "3 talking points", "practice timer", "no login"]) {
+for (const h of ["free instant speech topic generator", "296", "persuasive, informative, impromptu & 1-minute topics", "3 talking points", "practice timer", "no login"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
-assert.ok(speechSrc.includes('title="Random Speech Topic Generator"'), "/speech H1 mismatch");
+assert.ok(speechSrc.includes('title="Speech Topic Generator"'), "/speech H1 mismatch");
 assert.ok(speechSrc.includes("compactMobileHero"), "/speech must preserve compactMobileHero");
-assert.ok(speechSrc.includes('dateModified: "2026-12-17"'), "/speech WebApplication dateModified must be 2026-12-17");
+assert.ok(speechSrc.includes('dateModified: "2026-12-18"'), "/speech WebApplication dateModified must be 2026-12-18");
 assert.equal((speechSrc.match(/<FaqSchema\b/g) || []).length, 1, "/speech must mount exactly one <FaqSchema>");
 assert.ok(speechSrc.includes('question: "How does this random speech topic generator work with no login?"'), "/speech missing no-login FAQ");
 assert.ok(speechSrc.includes('question: "Is this Speech Topic Gen (speechtopicgen.com)?"'), "/speech must keep honest speechtopicgen FAQ");
