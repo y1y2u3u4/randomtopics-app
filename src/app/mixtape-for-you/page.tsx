@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import MixtapeMaker from "@/components/generators/MixtapeMaker";
 import { EXAMPLES, STYLES, MAX_TRACKS, sides, styleById } from "@/lib/generators/mixtape";
@@ -11,9 +11,11 @@ const PATH = "/mixtape-for-you";
 // Old desc  (rollback, 2026-12-17 pre-Wave-12, 146 chars): "Make a mixtape for someone in 2 minutes: pick a cassette, add 6–12 songs & a note, then send a share link or PNG. Free, no signup (unofficial tool)."
 // Old title (rollback, 2026-12-18 pre-Wave-20, 56 chars): "Mixtape for You: Make & Share a Cassette Free (No Login)"
 // Old desc  (rollback, 2026-12-18 pre-Wave-20, 146 chars): "Make a mixtape for you or a friend online in 2 min: pick a cassette, add 6–12 songs & a note, send a share link or PNG. Free, no login (unofficial)."
-const TITLE = "Mixtape for You: Online Cassette Web App (Free, No Login)";
+// Old title (rollback, 2026-12-19 pre-Wave-31, 57 chars): "Mixtape for You: Online Cassette Web App (Free, No Login)"
+// Old desc  (rollback, 2026-12-19 pre-Wave-31, 146 chars): "Make a mixtape for you or a friend in 2 min: 6 cassette styles, 6–12 Spotify/YouTube songs & note, share link or PNG. Free, no login (unofficial)."
+const TITLE = "Mixtape for You: Make a Cassette Web App Free (No Login)";
 const DESCRIPTION =
-  "Make a mixtape for you or a friend in 2 min: 6 cassette styles, 6–12 Spotify/YouTube songs & note, share link or PNG. Free, no login (unofficial).";
+  "Make a mixtape for you or a friend in 1 min: 6 cassette styles, 6–12 Spotify/YouTube songs, note, share link & PNG. Free, no login (unofficial).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -68,6 +70,10 @@ const FAQ = [
     question: "How do I share my online cassette mixtape by text, DM, or social bio?",
     answer: "Press Copy share link to send an interactive cassette via iMessage, WhatsApp, Discord, or your social bio—your friend opens it with zero login and can tap YouTube or Spotify on every track. Or press Download PNG for a ready-to-post 1080×1350 vertical cassette card.",
   },
+  {
+    question: "Can I make and open a Mixtape for You cassette on iPhone, Android, or desktop without an app?",
+    answer: "Yes. Everything runs right in Safari, Chrome, or any mobile or desktop browser with no app download and no account. Your friend opens your private share link from a text, TikTok bio, or Instagram DM and can launch every track in Spotify or YouTube immediately.",
+  },
 ];
 
 export default function MixtapeForYouPage() {
@@ -77,10 +83,10 @@ export default function MixtapeForYouPage() {
       compactHeroOnMobile
       path={PATH}
       name="Mixtape for You"
-      heading={["Mixtape for You:", "Free Online Cassette Web App"]}
-      intro={`Make a mixtape for you or a friend right in your browser with no login: pick from ${STYLES.length} cassette styles, add 6–${MAX_TRACKS} Spotify or YouTube songs & a personal note, then copy a private share link or download a 1080×1350 PNG.`}
+      heading={["Mixtape for You:", "Free Online Cassette Maker & Web App"]}
+      intro={`Make a digital cassette for a friend or crush in 1 minute: ${STYLES.length} cassette styles, 6–${MAX_TRACKS} Spotify or YouTube songs & a personal note, plus an instant share link or PNG. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-19"
       faq={FAQ}
       related={[
         { href: "/random-album-generator", label: "Random album generator" },
@@ -89,6 +95,10 @@ export default function MixtapeForYouPage() {
         { href: "/my-9-artists", label: "My 9 artists grid" },
         { href: "/my-9-grid", label: "My 9 grid maker" },
         { href: "/friends-wrapped", label: "Friends wrapped generator" },
+        { href: "/band-name-generator", label: "Band name generator" },
+        { href: "/date-ideas-generator", label: "Date ideas generator" },
+        { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
+        { href: "/my-9-movies", label: "My 9 movies grid" },
       ]}
       inShort={
         <>
@@ -139,13 +149,16 @@ export default function MixtapeForYouPage() {
             <li><strong>What it does not do:</strong> it does not play or host music — each song opens in the music service.</li>
           </ul>
 
-          <SectionTitle>More music grids</SectionTitle>
+          <SectionTitle>More music grids &amp; friend gifts</SectionTitle>
           <p>
             Want to show your taste instead of sending a playlist? Make a{" "}
-            <Link prefetch={false} href="/my-9-songs" className={linkClass}>my 9 songs</Link> grid, a{" "}
-            <Link prefetch={false} href="/my-9-albums" className={linkClass}>my 9 albums</Link> grid or a{" "}
-            <Link prefetch={false} href="/my-9-artists" className={linkClass}>my 9 artists</Link> grid with real cover art, or spin classic records on our{" "}
-            <Link prefetch={false} href="/random-album-generator" className={linkClass}>random album generator</Link>.
+            <a href="/my-9-songs" className={linkClass}>my 9 songs</a> grid, a{" "}
+            <a href="/my-9-albums" className={linkClass}>my 9 albums</a> grid, or a{" "}
+            <a href="/my-9-artists" className={linkClass}>my 9 artists</a> grid with real cover art, spin classic records on our{" "}
+            <a href="/random-album-generator" className={linkClass}>random album generator</a>, build a recap card with{" "}
+            <a href="/friends-wrapped" className={linkClass}>friends wrapped</a>, brainstorm a group moniker in the{" "}
+            <a href="/band-name-generator" className={linkClass}>band name generator</a>, or pair your tape with our{" "}
+            <a href="/date-ideas-generator" className={linkClass}>date ideas generator</a>.
           </p>
         </>
       }

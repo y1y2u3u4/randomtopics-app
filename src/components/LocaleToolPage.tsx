@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -68,7 +67,7 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
           {mainPage && (
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               {mainPage.prefix}{" "}
-              <Link prefetch={false} href={mainPage.href} className="text-[var(--neon-cyan)] underline underline-offset-2">{mainPage.label}</Link>
+              <a href={mainPage.href} className="text-[var(--neon-cyan)] underline underline-offset-2">{mainPage.label}</a>
             </p>
           )}
           <p className="mt-2 text-xs text-[var(--text-muted)]">{copy.meta.replace("{n}", String(total))}</p>
@@ -122,7 +121,7 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
               </div>
             ))}
             <p className="pt-4 text-xs text-[var(--text-muted)]">
-              {copy.englishNote} <Link prefetch={false} href={englishHref} className="text-[var(--neon-cyan)] hover:underline">{copy.englishLabel}</Link>.
+              {copy.englishNote} <a href={englishHref} className="text-[var(--neon-cyan)] hover:underline">{copy.englishLabel}</a>.
             </p>
           </div>
         </article>

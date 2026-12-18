@@ -41,8 +41,11 @@ export const TR_PAGES = [
   { href: "/tr/munazara-konulari", label: "Münazara Konuları", detail: "Sınıf ve kulüp için tartışma" },
   { href: "/tr/sohbet-konulari", label: "Sohbet Konuları", detail: "Konuşmayı başlatan sorular" },
   { href: "/tr/gunun-sorusu", label: "Günün Sorusu", detail: "Her gün yeni bir soru" },
-  { href: "/tr/bu-mu-su-mu", label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli seçim sorusu" },
+  { href: "/tr/bu-mu-su-mu", label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli o mu bu mu sorusu" },
   { href: "/tr/hangisini-tercih-edersin", label: "Hangisini Tercih Edersin?", detail: "İki zor seçenek arasında karar ver" },
+  { href: "/tr/dogruluk-mu-cesaret-mi", label: "Doğruluk mu Cesaret mi?", detail: "Arkadaş grubu için güvenli soru ve görevler" },
+  { href: "/tr/en-cok-kim", label: "En Çok Kim?", detail: "Üç deyince parmakla göster" },
+  { href: "/tr/sevgiliye-sorulacak-sorular", label: "Sevgiliye Sorulacak Sorular", detail: "Çiftler için samimi ve eğlenceli sohbet" },
   { href: "/tr/komik-sorular", label: "Komik Sorular", detail: "Arkadaş ortamı için" },
   { href: "/tr/bugun-ne-yesem", label: "Bugün Ne Yesem?", detail: "Karar veremeyenlere yemek önerisi" },
 ];

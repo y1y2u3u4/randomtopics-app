@@ -68,15 +68,15 @@ assert.ok(mixtapeTitle.length >= 50 && mixtapeTitle.length <= 58, `/mixtape-for-
 assert.ok(mixtapeDesc.length >= 140 && mixtapeDesc.length <= 148, `/mixtape-for-you desc ${mixtapeDesc.length}/140-148: ${mixtapeDesc}`);
 assert.ok(mixtapeTitle.startsWith("Mixtape for You:"), `/mixtape-for-you title prefix: ${mixtapeTitle}`);
 assert.ok(!/replit/i.test(mixtapeTitle), `/mixtape-for-you must not put competitor brand in title: ${mixtapeTitle}`);
-for (const h of ["Online Cassette Web App", "Free", "No Login"]) {
+for (const h of ["Make a Cassette", "Web App", "Free", "No Login"]) {
   assert.ok(mixtapeTitle.includes(h), `/mixtape-for-you title missing "${h}" -> ${mixtapeTitle}`);
 }
 for (const h of ["make a mixtape for you", "6 cassette styles", "6–12 spotify/youtube songs", "share link", "png", "free, no login", "unofficial"]) {
   assert.ok(mixtapeDesc.toLowerCase().includes(h), `/mixtape-for-you desc missing "${h}" -> ${mixtapeDesc}`);
 }
-assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Online Cassette Web App"]}'), "/mixtape-for-you H1 aligned");
+assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Online Cassette Maker & Web App"]}'), "/mixtape-for-you H1 aligned");
 assert.ok(mixtapeSrc.includes("compactHeroOnMobile"), "/mixtape-for-you compactHeroOnMobile intact");
-assert.ok(mixtapeSrc.includes('updated="2026-12-18"'), "/mixtape-for-you updated date fresh");
+assert.ok(mixtapeSrc.includes('updated="2026-12-19"'), "/mixtape-for-you updated date fresh");
 assert.ok(mixtapeSrc.includes('question: "Is this the viral Mixtape for You web app (like the Replit site)?"'), "/mixtape-for-you Wave-20 honest web-app FAQ present");
 assert.ok(mixtapeSrc.includes('href: "/friends-wrapped"'), "/mixtape-for-you cross-links /friends-wrapped");
 assert.equal((mixtapeSrc.match(/<FaqSchema\b/g) || []).length, 0, "/mixtape-for-you delegates single <FaqSchema> to GeneratorPageShell");

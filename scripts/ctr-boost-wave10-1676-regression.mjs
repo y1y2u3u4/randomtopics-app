@@ -124,7 +124,7 @@ assert.ok(gestureDesc.length >= 70 && gestureDesc.length <= 80, `/ja/gesture-gam
 for (const h of ["ジェスチャーゲームのお題154選", "無料ランダム出題", "7ジャンル", "パーティー", "登録不要"]) {
   assert.ok(gestureDesc.includes(h), `/ja/gesture-game-odai desc missing "${h}" -> ${gestureDesc}`);
 }
-assert.equal(gesture.title, "ジェスチャーゲーム お題 154選｜面白い・簡単〜難しい一覧＆無料ランダム出題");
+assert.equal(gesture.title, "ジェスチャーゲーム お題 154選｜面白い・簡単〜難しい一覧【無料ランダム出題】");
 assert.equal(gesture.faq.length, 8, `/ja/gesture-game-odai faq count expected 8, got ${gesture.faq.length}`);
 assert.ok(
   gesture.faq.some((f) => f.question.includes("ジェスチャーゲームのお題を無料でランダム出題できますか")),

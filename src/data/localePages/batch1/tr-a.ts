@@ -318,14 +318,17 @@ export const TR_A: LocalePageConfig[] = [
     // Rollback 2026-12-18 (Item #1753 Wave-21):
     // old metaTitle (57): "O mu Bu mu? (Bu mu Şu mu) {n} Soru — Ücretsiz Tek Tık Oyna"
     // old description (147): "O mu bu mu ve bu mu şu mu oyunu: yemek, tatil, pop kültür, günlük hayat ve komik 5 kategoride {n} eğlenceli soru. Tek tıkla oyna — ücretsiz, kayıtsız."
-    metaTitle: "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyunu (Ücretsiz)",
+    // Rollback 2026-12-19 (Item #1796 Wave-31):
+    // old metaTitle (58): "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyunu (Ücretsiz)"
+    // old description (146): "O mu bu mu (bu mu şu mu) oyununu hemen oyna! 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar ve çiftler için tek tıkla, ücretsiz, kayıtsız."
+    metaTitle: "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyna (Ücretsiz)",
     description:
-      "O mu bu mu (bu mu şu mu) oyununu hemen oyna! 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar ve çiftler için tek tıkla, ücretsiz, kayıtsız.",
-    title: "O mu Bu mu? 70 Komik & Eğlenceli Soru (Bu mu Şu mu)",
-    lead: "O mu bu mu (bu mu şu mu) oyununu tek tıkla hemen oyna! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar, çiftler ve sınıf için tekrarsız, ücretsiz ve kayıt olmadan.",
+      "O mu bu mu soruları (bu mu şu mu oyunu): 5 kategoride {n} komik ve eğlenceli soru! Arkadaşlar ve çiftler için tek tıkla oyna — ücretsiz, kayıtsız.",
+    title: "O mu Bu mu? 70 Komik Soru & Bu mu Şu mu Oyunu",
+    lead: "O mu bu mu (bu mu şu mu) soruları tek tıkla hemen oyna! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar, çiftler ve sınıf için tekrarsız, ücretsiz ve kayıtsız.",
     buttonLabel: "Soru getir",
     mode: "card",
-    sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli seçim sorusu", emoji: "⚖️" },
+    sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli o mu bu mu sorusu", emoji: "⚖️" },
     groups: [
       {
         id: "yemek",
@@ -461,9 +464,9 @@ export const TR_A: LocalePageConfig[] = [
           "Üçe kadar sayıp aynı anda cevabınızı söyleyin; farklı seçenekleri seçtiğinizde kısa bir savunma yapın. Yemek, tatil ve pop kültür kategorileri arkadaş buluşmaları, çift sohbetleri ve yol oyunları için idealdir.",
       },
       {
-        question: "Kendi sorularımı ekleyebilir miyim?",
+        question: "En komik o mu bu mu soruları hangileri? Arkadaş ve çiftler nereden başlamalı?",
         answer:
-          "Sayfa rastgele soru seçtiği için kendi sorularını eklemek için not alıp bir listede tutabilirsin. Kendi grubuna özel seçenekler, örneğin bir diziden iki karakter ya da okuldaki iki sınıf, oyunu daha kişisel yapar.",
+          "Hızlı ısınma için Yemek (lahmacun mu pide mi, çay mı kahve mi) ve Tatil kategorileri en kolay başlangıçtır. Bol kahkaha isteyen arkadaş grupları ve çiftler ise Komik ile Pop kültür kategorilerini seçip her cevapta 1 cümlelik neden sorarak oyunu uzatabilir.",
       },
       {
         question: "O mu bu mu oyununda hangi kategoriler var?",

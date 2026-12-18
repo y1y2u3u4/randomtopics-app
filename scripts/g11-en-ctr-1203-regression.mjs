@@ -76,9 +76,9 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Random Girl Name Generator: 237 Real Woman Names (Free)",
+    expectedTitle: "Random Girl Name Generator: 237 Woman Names (Free 1-Click)",
     expectedDesc:
-      "Free random girl name generator with 237 real female & woman names from 15 cultures, meanings, surnames & 1-click copy. Draw 1–20 by era, no login.",
+      "Free random girl name generator: draw 1–20 from 237 real female & woman names across 15 cultures with meanings, surnames & 1-click copy. No login.",
     inSitemap: "woman-name-generator",
   },
 ];
