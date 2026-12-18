@@ -9,16 +9,18 @@ const PATH = "/mixtape-for-you";
 // Old title (rollback, 2026-12-01, 50 chars): "Mixtape for You — Free Mixtape Maker for a Friend"
 // Old title (rollback, 2026-12-17 pre-Wave-12, 56 chars): "Mixtape for You: Free Cassette Mixtape Maker (No Signup)"
 // Old desc  (rollback, 2026-12-17 pre-Wave-12, 146 chars): "Make a mixtape for someone in 2 minutes: pick a cassette, add 6–12 songs & a note, then send a share link or PNG. Free, no signup (unofficial tool)."
-const TITLE = "Mixtape for You: Make & Share a Cassette Free (No Login)";
+// Old title (rollback, 2026-12-18 pre-Wave-20, 56 chars): "Mixtape for You: Make & Share a Cassette Free (No Login)"
+// Old desc  (rollback, 2026-12-18 pre-Wave-20, 146 chars): "Make a mixtape for you or a friend online in 2 min: pick a cassette, add 6–12 songs & a note, send a share link or PNG. Free, no login (unofficial)."
+const TITLE = "Mixtape for You: Online Cassette Web App (Free, No Login)";
 const DESCRIPTION =
-  "Make a mixtape for you or a friend online in 2 min: pick a cassette, add 6–12 songs & a note, send a share link or PNG. Free, no login (unofficial).";
+  "Make a mixtape for you or a friend in 2 min: 6 cassette styles, 6–12 Spotify/YouTube songs & note, share link or PNG. Free, no login (unofficial).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
-    "mixtape for you", "mixtape-for-you", "make a mixtape for you", "make a mixtape for someone", "mixtape maker", "mixtape for you website", "mixtape for you app",
-    "make a mixtape for your friends", "online mixtape maker", "digital mixtape", "cassette playlist maker", "shareable cassette mixtape", "send a playlist to a friend",
+    "mixtape for you", "mixtape-for-you", "make a mixtape for you", "make a mixtape for someone", "mixtape maker", "mixtape for you website", "mixtape for you app", "mixtape for you web app",
+    "make a mixtape for your friends", "online mixtape maker", "digital mixtape", "digital cassette mixtape maker", "cassette playlist maker", "shareable cassette mixtape", "send a playlist to a friend",
   ],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website" },
@@ -59,6 +61,10 @@ const FAQ = [
     answer: "Yes. Download PNG makes a 1080×1350 portrait image of the cassette with the full tracklist and your note — the right size for an Instagram post or a TikTok photo. Put the share link in your bio or message so friends can open the playlist.",
   },
   {
+    question: "Is this the viral Mixtape for You web app (like the Replit site)?",
+    answer: `No — this is an independent, unofficial Mixtape for You web app on randomtopics.app and is not affiliated with Replit or any other mixtape site. If you want a fast browser cassette maker that works right now with zero signup, you can customize ${STYLES.length} cassette styles, add up to ${MAX_TRACKS} songs with Spotify, YouTube, or Apple Music links, write a note, and share a private link or 1080×1350 PNG for free.`,
+  },
+  {
     question: "How do I share my online cassette mixtape by text, DM, or social bio?",
     answer: "Press Copy share link to send an interactive cassette via iMessage, WhatsApp, Discord, or your social bio—your friend opens it with zero login and can tap YouTube or Spotify on every track. Or press Download PNG for a ready-to-post 1080×1350 vertical cassette card.",
   },
@@ -71,10 +77,10 @@ export default function MixtapeForYouPage() {
       compactHeroOnMobile
       path={PATH}
       name="Mixtape for You"
-      heading={["Mixtape for You:", "Free Online Cassette Maker"]}
-      intro={`Make a mixtape for you or a friend online with no login: pick from ${STYLES.length} cassettes, add 6–${MAX_TRACKS} songs & a note, and copy a private share link or download a 1080×1350 PNG.`}
+      heading={["Mixtape for You:", "Free Online Cassette Web App"]}
+      intro={`Make a mixtape for you or a friend right in your browser with no login: pick from ${STYLES.length} cassette styles, add 6–${MAX_TRACKS} Spotify or YouTube songs & a personal note, then copy a private share link or download a 1080×1350 PNG.`}
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       faq={FAQ}
       related={[
         { href: "/random-album-generator", label: "Random album generator" },
@@ -82,6 +88,7 @@ export default function MixtapeForYouPage() {
         { href: "/my-9-albums", label: "My 9 albums grid" },
         { href: "/my-9-artists", label: "My 9 artists grid" },
         { href: "/my-9-grid", label: "My 9 grid maker" },
+        { href: "/friends-wrapped", label: "Friends wrapped generator" },
       ]}
       inShort={
         <>

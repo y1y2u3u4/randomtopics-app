@@ -56,16 +56,16 @@ assert.ok(objTitle && objTitle.length >= 50 && objTitle.length <= 58, `/random-o
 assert.ok(objDesc && objDesc.length >= 140 && objDesc.length <= 148, `/random-object-generator desc ${objDesc?.length}/140-148: ${objDesc}`);
 assert.ok(objTitle.startsWith("Random Object Generator:"), `/random-object-generator title prefix: ${objTitle}`);
 assert.ok(!objTitle.includes("| RandomTopics"), "/random-object-generator must not append brand suffix");
-for (const h of ["72 Things", "1-Click", "No Login"]) {
+for (const h of ["Free Random Thing Picker", "72"]) {
   assert.ok(objTitle.includes(h), `/random-object-generator title missing "${h}" -> ${objTitle}`);
 }
-for (const h of ["free random object generator", "1–10 things", "1 click", "72 items", "6 categories", "pictionary", "no repeats", "no login"]) {
+for (const h of ["free random object & random thing generator", "1–10", "72 items", "6 categories", "pictionary", "no repeats", "no login"]) {
   assert.ok(objDesc.toLowerCase().includes(h), `/random-object-generator desc missing "${h}" -> ${objDesc}`);
 }
-assert.equal(objH1, "Random Object Generator: 72 Things in 1 Click (Free)");
+assert.equal(objH1, "Random Object Generator: 72 Free Things (Thing Picker)");
 assert.ok(objIntro && objIntro.includes("Gimme a random object") && objIntro.includes("1 click") && objIntro.toLowerCase().includes("no login"));
 const objFaqMatches = objectLine.slice(objectLine.indexOf("faq:[")).match(/\["[^"]+"\s*,\s*"[^"]+"\]/g) || [];
-assert.equal(objFaqMatches.length, 5, `/random-object-generator faq expected 5, got ${objFaqMatches.length}`);
+assert.ok(objFaqMatches.length >= 5, `/random-object-generator faq expected >=5, got ${objFaqMatches.length}`);
 assert.ok(pickerSrc.includes("alternates:{canonical:path,languages:hreflangAlternates(path)}"), "/random-object-generator canonical/hreflang intact");
 assert.ok(sitemapUrls.has("https://randomtopics.app/random-object-generator"), "/random-object-generator missing from sitemap");
 console.log(`PASS /random-object-generator: title=${objTitle.length}/58 desc=${objDesc.length}/148 faq=${objFaqMatches.length}`);

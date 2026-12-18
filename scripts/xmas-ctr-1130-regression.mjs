@@ -47,7 +47,7 @@ const titleChecks = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     description: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Christmas Question of the Day",
+    startsWith: "Question of the Day: Christmas Edition",
   },
   {
     path: "/random-country-generator",
@@ -75,7 +75,7 @@ const titleChecks = [
   },
   {
     path: "/random-person-generator",
-    title: extractConst(read("src/app/random-person-generator/page.tsx"), "TITLE"),
+    title: extractConst(read("src/app/random-person-generator/page.tsx"), "TITLE", { "JOBS.length": counts.jobs }),
     description: extractConst(read("src/app/random-person-generator/page.tsx"), "DESCRIPTION", { "JOBS.length": counts.jobs }),
     startsWith: "Random Person Generator",
   },
