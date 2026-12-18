@@ -2039,17 +2039,19 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaDescription (rollback, 2026-12-17 #1676 Wave-10, 149 chars): "Instant picker + 70 random questions to ask friends: filter funny, deep, weird & this-or-that vibes. 1-click copy or printable PDF — free, no sign-up."
   // Old metaTitle (rollback, 2026-12-18 #1714 Wave-16, 55 chars): "Random Questions to Ask Your Friends (70 Free + Picker)"
   // Old metaDescription (rollback, 2026-12-18 #1714 Wave-16, 146 chars): "70 random questions to ask your friends — funny, deep, weird & this-or-that vibes. 1-click random picker, copy for texting or PDF. Free, no login."
+  // Old metaTitle (rollback, 2026-12-18 #1746 Wave-19, 56 chars): "Random Questions to Ask Your Friends: 70 + 6-Vibe Picker"
+  // Old metaDescription (rollback, 2026-12-18 #1746 Wave-19, 145 chars): "70 random questions to ask your friends across 6 vibes (funny, deep, weird & this-or-that) + 1-click picker, group-chat copy & PDF. Free, no login."
   {
     slug: "random-questions-to-ask-friends",
-    title: "70 Random Questions to Ask Your Friends (6-Vibe Instant Picker)",
-    metaTitle: "Random Questions to Ask Your Friends: 70 + 6-Vibe Picker",
+    title: "70 Random Questions to Ask Your Friends (Free Randomizer)",
+    metaTitle: "Random Questions to Ask Your Friends: 70 Free + Randomizer",
     metaDescription:
-      "70 random questions to ask your friends across 6 vibes (funny, deep, weird & this-or-that) + 1-click picker, group-chat copy & PDF. Free, no login.",
-    heroTitle: "70 Random Questions to Ask Your Friends (6-Vibe Instant Picker)",
+      "70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click randomizer, instant text copy & PDF. Free, no login.",
+    heroTitle: "70 Random Questions to Ask Your Friends (Free Randomizer)",
     heroSubtitle:
-      "Draw 1 of 70 random questions to ask your friends in 1 click — filter 6 vibes (funny, deep, weird & this-or-that), copy for texting or save as PDF. Free, no login.",
+      "Roll 1 of 70 random questions to ask your friends in 1 tap—filter 6 vibes (funny, deep, weird & this-or-that), copy for texting or save as PDF. Free, no login.",
     directAnswer:
-      "Looking for random questions to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Roll the 1-click picker above to filter 6 vibes with no repeats, copy straight to group chat, or browse all 70 below.",
+      "Need random questions to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Tap the free 1-click randomizer above to filter 6 vibes with no repeats, copy straight to group chat, or browse all 70 below.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
     lastModified: "2026-12-18",
@@ -2213,12 +2215,18 @@ export const SEO_ARTICLES: SeoArticle[] = [
         answer:
           "All 70 questions are organized into 6 vibes you can filter in the 1-click picker above: Random Hypotheticals (12), Getting to Know You Better (12), This or That Speed Round (12), Deep Late-Night Questions (12), Funny and Ridiculous Questions (12), and Friendship-Specific Questions (10).",
       },
+      {
+        question: "How does the free random friend question picker work without repeating?",
+        answer:
+          "Tap Give Me a Question at the top to draw one prompt at a time from all 70 friend questions or a single vibe—each question is dealt once until you finish the deck, with 1-click copy for texting or group chats and no login required.",
+      },
     ],
     relatedLinks: [
       { label: "Funny Conversation Topics", href: "/topics/funny-conversation-topics" },
       { label: "Would You Rather Questions", href: "/topics/would-you-rather-questions" },
       { label: "Most Likely To Game", href: "/most-likely-to" },
       { label: "Friends Wrapped Generator", href: "/friends-wrapped" },
+      { label: "Random Question Generator", href: "/question-generator" },
       { label: "This or That Generator", href: "/this-or-that" },
       { label: "Truth or Dare Generator", href: "/truth-or-dare" },
       { label: "Question of the Day", href: "/question-of-the-day" },

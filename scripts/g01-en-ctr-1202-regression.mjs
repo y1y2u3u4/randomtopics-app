@@ -75,7 +75,7 @@ const pages = [
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
     startsWith: "Last Name Generator:",
-    titleMust: ["Real Surnames", "22 Origins, Free"],
+    titleMust: ["Real Surnames", "Meanings", "Free"],
     descStartsWith: "Free random last name generator:",
     descMust: ["22 origins", "meanings", "no login"],
   },

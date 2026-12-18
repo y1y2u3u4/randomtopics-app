@@ -22,9 +22,11 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-17 #1641 Wave-7, 149 chars): "Roll 1–20 random last names in 1 click! 485+ real surnames from 22 origins with meanings for characters, stories & games. Instant copy, free, no login."
 // Old title (rollback, 2026-12-17 pre-holiday-ctr, 55 chars): "Last Name Generator: 485+ Free Surnames (Filter & Copy)"
 // Old desc  (rollback, 2026-12-17 pre-holiday-ctr, 146 chars): "Instant random last name generator: filter 485+ real surnames across 22 origins with meanings. Roll 1–20, 1-click copy & share — free, no sign-up."
-const TITLE = "Last Name Generator: 485+ Real Surnames (22 Origins, Free)";
+// Old title (rollback, 2026-12-18 pre-Wave-19, 58 chars): "Last Name Generator: 485+ Real Surnames (22 Origins, Free)"
+// Old desc  (rollback, 2026-12-18 pre-Wave-19, 148 chars): "Free random last name generator: roll 1–20 real surnames from 485+ across 22 origins with meanings. Filter Irish, Italian, Japanese & more, no login."
+const TITLE = "Last Name Generator: 485+ Real Surnames & Meanings (Free)";
 const DESCRIPTION =
-  "Free random last name generator: roll 1–20 real surnames from 485+ across 22 origins with meanings. Filter Irish, Italian, Japanese & more, no login.";
+  "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese & more). Copy, no login.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — surnames by origin with meanings" });
 
@@ -94,6 +96,10 @@ const FAQ = [
     question: "Which nationalities and origins are included in this random last name generator?",
     answer: `All ${LAST_NAMES.length}+ real surnames span ${Object.keys(ORIGIN_LABELS).length} cultures—including English, Irish, Scottish, Italian, Spanish, French, German, Japanese, Chinese, Korean, Russian, Polish, Greek, Arabic, Indian, and more—each paired with its origin and meaning for instant 1-click copy with no login.`,
   },
+  {
+    question: "Can I copy random last names with their origins and meanings in one click?",
+    answer: `Yes. Choose any of the ${Object.keys(ORIGIN_LABELS).length} origins, generate 1 to 20 non-repeating surnames from all ${LAST_NAMES.length}+ real family names, and hit Copy results or Copy share link to export every surname alongside its origin and meaning — 100% free with no login.`,
+  },
 ];
 
 const ORIGIN_SECTION: BoostSection = {
@@ -134,10 +140,10 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Last Name Generator:", "485+ Real Surnames (22 Origins)"]}
-      intro={`Roll 1–20 real last names in 1 click from ${LAST_NAMES.length}+ surnames across ${Object.keys(ORIGIN_LABELS).length} origins (Irish, Italian, Japanese, English & more) with meanings — free, instant copy, no login.`}
+      heading={["Last Name Generator:", "485+ Real Surnames & Meanings"]}
+      intro={`Roll 1–20 real last names in 1 tap from ${LAST_NAMES.length}+ surnames with meanings across ${Object.keys(ORIGIN_LABELS).length} origins (Irish, Italian, Japanese, English & more) — free instant copy, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-17"
+      updated="2026-12-18"
       compactHeroOnMobile
       faq={[...FAQ, ...faqForSchema(LASTNAME_BOOST.faq)]}
       afterTool={ANSWER}
