@@ -21,9 +21,11 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-16 #1603, 141 chars): "Spin this free Wheel of Names spinner to pick a fair winner in 1 click! Paste up to 200 names, remove winners, set weights & share. No login."
 // Old title (rollback, 2026-12-17 #1673, 58 chars): "Wheel of Names: Free 1-Click Spinner (200 Names, No Login)"
 // Old desc  (rollback, 2026-12-17 #1673, 145 chars): "Free Wheel of Names spinner: paste up to 200 names & spin in 1 click for a fair winner. Remove winners, set weights, import CSV & share—no login."
-const TITLE = "Wheel of Names: Free Instant Spinner (Spin Now, No Login)";
+// Old title (rollback, 2026-12-18 #1735 Wave-17, 57 chars): "Wheel of Names: Free Instant Spinner (Spin Now, No Login)"
+// Old desc  (rollback, 2026-12-18 #1735 Wave-17, 146 chars): "Spin this free Wheel of Names online right now—paste names or import CSV, pick a fair random winner in 1 click, remove winners & share. No signup."
+const TITLE = "Wheel of Names: Free Random Name Picker (Spin 200 Names)";
 const DESCRIPTION =
-  "Spin this free Wheel of Names online right now—paste names or import CSV, pick a fair random winner in 1 click, remove winners & share. No signup.";
+  "Spin this free Wheel of Names now! Paste up to 200 names or import CSV, pick a fair random winner in 1 click, remove winners & share. No signup.";
 
 const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Free Wheel of Names Spinner — a colorful spinning wheel with names" });
 
@@ -79,6 +81,11 @@ const FAQ = [
     answer:
       "Yes. Paste up to 200 names (or import a CSV), spin in 1 click for a fair random winner, remove winners after each draw, set slice weights, and share a link — 100% free with no login, no signup, and no app download.",
   },
+  {
+    question: "How do I pick multiple random winners on Wheel of Names?",
+    answer:
+      "Tick 'Remove the winner after each spin' before you start, then press Spin (or Ctrl+Enter / Cmd+Enter) once for each prize or turn. Every winner is automatically logged in Past winners and removed from the wheel so nobody wins twice—free, no login.",
+  },
 ];
 
 export default function WheelOfNamesPage() {
@@ -87,11 +94,11 @@ export default function WheelOfNamesPage() {
       locale="en"
       path={PATH}
       name="Wheel of Names"
-      heading={["Wheel of Names:", "Free Instant Name Spinner"]}
+      heading={["Wheel of Names:", "Free Random Name Picker"]}
       compactHeroOnMobile
-      intro="Paste names or import a CSV and spin in 1 click for a fair random winner—remove winners, set weights & share a link. Free, instant, no signup."
+      intro="Paste up to 200 names or import a CSV and spin in 1 click for a fair random winner—remove winners, set slice weights & share a link. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-19"
       faq={FAQ}
       afterTool={<WheelFamilyLinks path={PATH} />}
       inShort="Spin this free Wheel of Names online right now—paste up to 200 names (or import a CSV) and press Spin in 1 click for a fair random winner. Remove winners after each draw, set custom slice weights, shuffle or sort, and copy a link that reopens the same wheel—100% free, no signup, and your names stay in your browser."
@@ -100,10 +107,12 @@ export default function WheelOfNamesPage() {
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/random-name-picker", label: "Random name picker" },
         { href: "/spin-the-wheel", label: "Spin the wheel (topics)" },
+        { href: "/raffle-wheel", label: "Raffle wheel" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/decision-maker", label: "Decision maker" },
         { href: "/heads-or-tails", label: "Heads or tails coin flip" },
         { href: "/random-date-generator", label: "Random date generator" },
+        { href: "/random-country-generator", label: "Random country generator" },
         { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
       ]}
       content={
