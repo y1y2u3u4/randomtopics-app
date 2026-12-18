@@ -153,7 +153,6 @@ export default async function RootLayout({
         <AnalyticsPageView />
         <AnalyticsDiagnostics />
         <ClsBeacon />
-        <ClarityReplay />
         {/* Structured data — Organization + WebSite + WebApplication.
             Bing reads these for rich results and entity understanding. */}
         <script
@@ -219,6 +218,7 @@ export default async function RootLayout({
         <div className="relative z-[1] flex-1 flex flex-col">
           <EmbedBreakoutBanner />
           {children}
+          <ClarityReplay />
         </div>
         </AdDocumentBoundary>
       </body>

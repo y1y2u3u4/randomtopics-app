@@ -197,6 +197,10 @@ assert.ok(
   layoutSrc.includes("//scripts.mediavine.com/tags/51520d4c-eae4-4841-abd8-a6bdbba1f11d.js"),
   "Mediavine script tag must remain intact in src/app/layout.tsx",
 );
+assert.ok(
+  layoutSrc.indexOf("<ClarityReplay />") > layoutSrc.indexOf("{children}"),
+  "ClarityReplay must mount after {children} so /speech does not suffer a 0.11+ hydration CLS shift",
+);
 assert.ok(!/adsterra|popunder/i.test(layoutSrc), "No Adsterra/Popunder allowed in layout.tsx");
 assert.ok(!existsSync("public/ads.txt"), "public/ads.txt must stay absent so /ads.txt 301 redirect works");
 const redirects = await load("next.config.ts").default.redirects();
