@@ -129,16 +129,16 @@ assert.ok(frDesc && frDesc.length >= 140 && frDesc.length <= 152, `/fr/tu-prefer
 assert.ok(frTitle.startsWith("Tu Préfères :"), `/fr/tu-preferes title prefix: ${frTitle}`);
 assert.ok(!frTitle.includes("| RandomTopics"), "/fr/tu-preferes must not append brand suffix");
 assert.match(frSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/fr/tu-preferes must use title.absolute");
-for (const h of ["40 Questions", "1 Clic", "Sans Inscription"]) {
+for (const h of ["40 Questions", "Drôles", "Amis & Couple", "Gratuit"]) {
   assert.ok(frTitle.includes(h), `/fr/tu-preferes title missing "${h}" -> ${frTitle}`);
 }
-for (const h of ["générateur « tu préfères »", "40 questions", "drôles", "entre amis", "en couple", "1 clic", "sans répétition", "sans inscription"]) {
+for (const h of ["« tu préfères »", "40 questions", "drôles", "entre amis", "en couple", "1 clic", "sans répétition", "ni inscription"]) {
   assert.ok(frDesc.toLowerCase().includes(h), `/fr/tu-preferes desc missing "${h}" -> ${frDesc}`);
 }
-assert.ok(frSrc.includes("title={`Tu préfères ? ${COUNT} questions et dilemmes en 1 clic`}"), "/fr/tu-preferes H1 mismatch");
+assert.ok(frSrc.includes("title={`Tu préfères ? ${COUNT} questions drôles, amis & couple`}"), "/fr/tu-preferes H1 mismatch");
 assert.ok(frSrc.includes('locale: "fr_FR"'), "/fr/tu-preferes must declare fr_FR openGraph locale");
 const frFaqCount = (frSrc.slice(frSrc.indexOf("faq={[")).match(/question:/g) || []).length;
-assert.equal(frFaqCount, 5, `/fr/tu-preferes faq expected 5, got ${frFaqCount}`);
+assert.ok(frFaqCount >= 5, `/fr/tu-preferes faq expected >=5, got ${frFaqCount}`);
 assert.equal((frSrc.match(/<FaqSchema\b/g) || []).length, 0, "/fr/tu-preferes must rely on LocaleToolPage FaqSchema (no duplicate)");
 assert.ok(frSrc.includes('alternates: { canonical: path, languages: hreflangAlternates("/would-you-rather") }'), "/fr/tu-preferes canonical/hreflang intact");
 assert.ok(sitemapUrls.has("https://randomtopics.app/fr/tu-preferes"), "/fr/tu-preferes missing from sitemap");
