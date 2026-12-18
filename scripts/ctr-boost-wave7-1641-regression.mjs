@@ -76,11 +76,11 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     maxDesc: 152,
-    startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Real Surnames", "Meanings", "Free"],
-    descHooks: ["Free random last name generator", "485+", "22 origins", "Irish, Italian, Japanese", "no login"],
+    startsWith: "Random Last Name Generator:",
+    titleHooks: ["485+", "Real Surnames", "No Signup"],
+    descHooks: ["Instant random last name generator", "485+", "22 origins", "Irish, Italian, Japanese", "no signup"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames & Meanings"]}') &&
+      lnSrc.includes('heading={["Instant Random Last Name Generator:", "485+ Real Surnames & Meanings"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-18"') &&
       lnSrc.includes("Can I filter random last names by origin and copy them without signing up?"),
@@ -91,11 +91,11 @@ const pages = [
     desc: friendsArticle.metaDescription,
     maxDesc: 152,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "Randomizer"],
-    descHooks: ["70 random questions to ask your friends", "funny, deep, weird", "1-click randomizer", "instant text copy", "PDF", "no login"],
+    titleHooks: ["Funny, Deep & Weird"],
+    descHooks: ["70 funny, deep & weird random questions to ask your friends", "instant generator", "1-click next question", "PDF", "no signup"],
     extraCheck: () =>
-      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (Free Randomizer)" &&
-      friendsArticle.heroSubtitle.includes("no login") &&
+      friendsArticle.heroTitle === "70 Funny, Deep & Weird Random Questions to Ask Your Friends" &&
+      friendsArticle.heroSubtitle.includes("no signup") &&
       friendsArticle.lastModified === "2026-12-18" &&
       friendsArticle.faq.length >= 9 &&
       friendsArticle.faq.some((f) => f.question.includes("filter these friend questions by vibe and copy")),

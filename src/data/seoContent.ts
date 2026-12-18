@@ -2041,17 +2041,19 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaDescription (rollback, 2026-12-18 #1714 Wave-16, 146 chars): "70 random questions to ask your friends — funny, deep, weird & this-or-that vibes. 1-click random picker, copy for texting or PDF. Free, no login."
   // Old metaTitle (rollback, 2026-12-18 #1746 Wave-19, 56 chars): "Random Questions to Ask Your Friends: 70 + 6-Vibe Picker"
   // Old metaDescription (rollback, 2026-12-18 #1746 Wave-19, 145 chars): "70 random questions to ask your friends across 6 vibes (funny, deep, weird & this-or-that) + 1-click picker, group-chat copy & PDF. Free, no login."
+  // Old metaTitle (rollback, 2026-12-18 #1746 Wave-19, 58 chars): "Random Questions to Ask Your Friends: 70 Free + Randomizer"
+  // Old metaDescription (rollback, 2026-12-18 #1746 Wave-19, 145 chars): "70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click randomizer, instant text copy & PDF. Free, no login."
   {
     slug: "random-questions-to-ask-friends",
-    title: "70 Random Questions to Ask Your Friends (Free Randomizer)",
-    metaTitle: "Random Questions to Ask Your Friends: 70 Free + Randomizer",
+    title: "70 Funny, Deep & Weird Random Questions to Ask Your Friends",
+    metaTitle: "Random Questions to Ask Your Friends: Funny, Deep & Weird",
     metaDescription:
-      "70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click randomizer, instant text copy & PDF. Free, no login.",
-    heroTitle: "70 Random Questions to Ask Your Friends (Free Randomizer)",
+      "Instant generator: 70 funny, deep & weird random questions to ask your friends across 6 vibes. 1-click next question, copy & PDF—free, no signup.",
+    heroTitle: "70 Funny, Deep & Weird Random Questions to Ask Your Friends",
     heroSubtitle:
-      "Roll 1 of 70 random questions to ask your friends in 1 tap—filter 6 vibes (funny, deep, weird & this-or-that), copy for texting or save as PDF. Free, no login.",
+      "Instant generator with 70 funny, deep, weird & this-or-that questions to ask your friends across 6 vibes — 1-tap next question, group-chat copy & printable PDF. Free, no signup.",
     directAnswer:
-      "Need random questions to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Tap the free 1-click randomizer above to filter 6 vibes with no repeats, copy straight to group chat, or browse all 70 below.",
+      "Need funny, deep, or weird random questions to ask your friends right now? Try \"If you could only eat food from one country for the rest of your life, which cuisine are you picking?\", \"What is the weirdest thing you have ever eaten?\", or \"What is a small act of kindness from a stranger you still remember?\" Tap the instant 1-click generator above to filter 6 vibes with no repeats, copy straight to group chat, or browse all 70 below—free, no signup.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
     lastModified: "2026-12-18",
@@ -2220,11 +2222,22 @@ export const SEO_ARTICLES: SeoArticle[] = [
         answer:
           "Tap Give Me a Question at the top to draw one prompt at a time from all 70 friend questions or a single vibe—each question is dealt once until you finish the deck, with 1-click copy for texting or group chats and no login required.",
       },
+      {
+        question: "How do I use this instant generator for funny, deep, and weird questions to ask friends?",
+        answer:
+          "Pick a vibe in the category selector (Funny and Ridiculous, Deep Late-Night, Random Hypotheticals, This or That, Getting to Know You, or Friendship-Specific) or leave it on All categories, then tap Give Me a Question for instant 1-click shuffling with zero repeats and 1-tap group-chat copy—completely free with no signup.",
+      },
     ],
     relatedLinks: [
       { label: "Funny Conversation Topics", href: "/topics/funny-conversation-topics" },
       { label: "Would You Rather Questions", href: "/topics/would-you-rather-questions" },
       { label: "Most Likely To Game", href: "/most-likely-to" },
+      { label: "Never Have I Ever Generator", href: "/never-have-i-ever" },
+      { label: "21 Questions Game", href: "/21-questions" },
+      { label: "Hot Seat Questions", href: "/hot-seat-questions" },
+      { label: "Paranoia Questions", href: "/paranoia-questions" },
+      { label: "Deep Conversation Questions", href: "/deep-conversation-question-generator" },
+      { label: "Two Truths and a Lie", href: "/two-truths-and-a-lie" },
       { label: "Friends Wrapped Generator", href: "/friends-wrapped" },
       { label: "Random Question Generator", href: "/question-generator" },
       { label: "This or That Generator", href: "/this-or-that" },

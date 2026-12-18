@@ -87,7 +87,7 @@ const friendsTitle = seoTitle(friends.metaTitle);
 assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 60, `friends title ${friendsTitle.length}/50-60: ${friendsTitle}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends"), `friends title prefix: ${friendsTitle}`);
 assert.ok(friends.metaDescription.length >= 135 && friends.metaDescription.length <= 152, `friends desc ${friends.metaDescription.length}`);
-assert.ok(friends.heroTitle.includes("70 Random Questions to Ask Your Friends"), `friends H1: ${friends.heroTitle}`);
+assert.ok(friends.heroTitle.includes("Random Questions to Ask Your Friends") && friends.heroTitle.includes("70"), `friends H1: ${friends.heroTitle}`);
 assert.ok(
   read("src/app/topics/[slug]/page.tsx").includes('article.slug === "random-questions-to-ask-friends"'),
   "/topics/random-questions-to-ask-friends must mount InlineQuestionGenerator for 1-click engagement",

@@ -21,15 +21,17 @@ const UPDATED = "2026-12-18";
 // Old desc  (rollback, 2026-12-17 #1644 Wave-8b, 142 chars): "Toss a coin online in 1 click: free instant 50/50 heads or tails flip. Press Spacebar for Single, Best of 3/5/7 & 10–100 multi-toss. No signup."
 // Old title (rollback, 2026-12-17 #1702 Wave-14, 55 chars): "Flip a Coin / Toss a Coin — Heads or Tails (Fair 50/50)"
 // Old desc  (rollback, 2026-12-17 #1702 Wave-14, 143 chars): "Flip a coin or toss a coin: instant fair 50/50 heads or tails flip (heads and tails). Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
-const TITLE = "Flip a Coin — Free 3D Heads or Tails Toss (Fair 50/50)";
+// Old title (rollback, 2026-12-18 #1737 Wave-18, 54 chars): "Flip a Coin — Free 3D Heads or Tails Toss (Fair 50/50)"
+// Old desc  (rollback, 2026-12-18 #1737 Wave-18, 145 chars): "Flip a coin or toss a coin for instant fair 50/50 heads or tails—3D spin, Spacebar, Best of 3/5/7, 10–100 multi-toss & custom choices. No signup."
+const TITLE = "Heads or Tails Coin Flip — Instant 50/50 Virtual Coin Toss";
 const DESCRIPTION =
-  "Flip a coin or toss a coin for instant fair 50/50 heads or tails—3D spin, Spacebar, Best of 3/5/7, 10–100 multi-toss & custom choices. No signup.";
+  "Toss a coin or flip a coin: instant 50/50 heads or tails flip (heads and tails)—3D spin, Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
   title: TITLE,
   description: DESCRIPTION,
-  alt: "Flip a Coin — Free 3D Heads or Tails Toss (Fair 50/50) with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
+  alt: "Heads or Tails Coin Flip — Instant 50/50 Virtual Coin Toss with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
 });
 
 export const metadata: Metadata = {
@@ -130,6 +132,11 @@ const FAQ = [
     answer:
       "Click the 3D coin or press Spacebar to flip Heads or Tails instantly with exact 50/50 Web Crypto odds—switch between Single Flip, Best of 3/5/7 scoreboard matches, 10–100 multi-coin tosses, or custom two-option labels free with no signup.",
   },
+  {
+    question: "How does this instant 50/50 virtual coin toss work for Heads or Tails?",
+    answer:
+      "Every Heads or Tails coin flip (heads and tails) runs a local browser Web Crypto draw (window.crypto.getRandomValues) so you can toss a coin or flip a coin with an exact 50/50 split—zero lag, zero signup, plus Spacebar flip, Best of 3/5/7, and 10–100 multi-toss.",
+  },
 ];
 
 export default function CoinFlipPage() {
@@ -137,16 +144,18 @@ export default function CoinFlipPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Coin Flip"
-      heading={["Flip a Coin:", "Free 3D Heads or Tails (Fair 50/50)"]}
-      intro="Click the 3D coin or press Spacebar for an instant fair 50/50 heads or tails toss—play Single, Best of 3/5/7, 10–100 multi-toss, or custom choices. Free, no signup."
+      name="Heads or Tails Coin Flip"
+      heading={["Heads or Tails Coin Flip:", "Instant 50/50 Virtual Coin Toss"]}
+      intro="Toss a coin or click for an instant fair 50/50 heads or tails flip (heads and tails)—3D virtual coin toss with Spacebar, Best of 3/5/7, 10–100 multi-toss & custom choices. Free, no signup."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          <strong>Flip a coin</strong> or <strong>toss a coin</strong> for an instant fair 50/50{" "}
+          <strong>Heads or Tails coin flip</strong> &amp;{" "}
+          <strong>virtual coin toss</strong>: <strong>toss a coin</strong> or{" "}
+          <strong>flip a coin</strong> for an instant fair 50/50{" "}
           <strong>heads or tails flip</strong> (heads and tails) by clicking the 3D coin or pressing{" "}
           <strong>Spacebar</strong>—powered locally by <code>window.crypto.getRandomValues</code>. Choose{" "}
           <strong>Classic Gold</strong>, <strong>Silver Quarter</strong>, or{" "}
