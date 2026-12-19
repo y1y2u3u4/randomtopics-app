@@ -945,11 +945,14 @@ const P8: LocalePageConfig = {
   // Rollback 2026-12-18 (Item #1763 Wave-24):
   // old metaTitle (61): "Questions drôles : {n} questions marrantes à poser entre amis"
   // old description (163): "{n} questions drôles et rigolotes à poser entre amis, en famille ou en soirée : hypothèses absurdes, souvenirs gênants, goûts bizarres. Tire une question, gratuit."
-  metaTitle: "Questions Drôles : {n} Questions Marrantes (Amis, Gratuit)",
+  // Rollback 2026-12-19 (Item #1875 pre-Wave-40):
+  // old metaTitle (58): "Questions Drôles : {n} Questions Marrantes (Amis, Gratuit)"
+  // old description (146): "Générateur de {n} questions drôles et marrantes en 1 clic : amis, soirée, famille, absurdes et anecdotes. Gratuit, sans répétition ni inscription."
+  metaTitle: "Questions Drôles à Poser : {n} Idées Marrantes (Gratuit)",
   description:
-    "Générateur de {n} questions drôles et marrantes en 1 clic : amis, soirée, famille, absurdes et anecdotes. Gratuit, sans répétition ni inscription.",
-  title: "Questions drôles : 58 questions marrantes en 1 clic",
-  lead: "Appuie sur « Tirer une question » pour lancer une question drôle parmi {n} idées marrantes en 5 catégories — absurdes, anecdotes, manies, entre amis et famille. Gratuit, sans répétition ni inscription.",
+    "Tire 1 des {n} questions drôles à poser en 1 clic : marrantes entre amis, soirée & famille (5 thèmes). Gratuit, sans répétition ni inscription.",
+  title: "Questions drôles à poser : 58 idées marrantes en 1 clic",
+  lead: "Clique sur « Tirer une question » pour lancer aussitôt 1 question drôle à poser parmi {n} idées marrantes en 5 catégories — absurdes, anecdotes, manies, entre amis et famille. Idéal en soirée ou sur WhatsApp : gratuit, sans répétition ni inscription.",
   buttonLabel: "Tirer une question",
   mode: "card",
   sibling: { label: "Questions drôles", detail: "Pour rire entre amis", emoji: "😂" },

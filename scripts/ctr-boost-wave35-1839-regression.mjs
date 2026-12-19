@@ -126,14 +126,14 @@ const trLead = trPage.lead.replaceAll("{n}", String(trTotal));
 assert.ok(trTitle.length >= 50 && trTitle.length <= 58, `/tr/bu-mu-su-mu title ${trTitle.length}/50-58: ${trTitle}`);
 assert.ok(trDesc.length >= 140 && trDesc.length <= 148, `/tr/bu-mu-su-mu desc ${trDesc.length}/140-148: ${trDesc}`);
 assert.ok(trTitle.startsWith("O mu Bu mu?"), `/tr/bu-mu-su-mu title prefix: ${trTitle}`);
-for (const h of ["70 Komik Soru", "Bu mu Şu mu", "2026 Üyeliksiz"]) {
+for (const h of ["70 Komik Soru Oyna", "Bu mu Şu mu", "Ücretsiz"]) {
   assert.ok(trTitle.includes(h), `/tr/bu-mu-su-mu title missing "${h}" -> ${trTitle}`);
 }
-for (const h of ["o mu bu mu", "bu mu şu mu", "hemen oyna", "5 kategoride", "70 en komik soru", "arkadaşlar, sevgililer", "tek tıkla", "ücretsiz & üyeliksiz"]) {
+for (const h of ["o mu bu mu", "bu mu şu mu", "hemen oyna", "5 kategoride", "70 en komik soru", "arkadaşlar, sevgililer", "tek tıkla", "ücretsiz, üyeliksiz"]) {
   assert.ok(trDesc.toLowerCase().includes(h), `/tr/bu-mu-su-mu desc missing "${h}" -> ${trDesc}`);
 }
-assert.equal(trPage.title, "O mu Bu mu? 70 En Komik Soru — Bu mu Şu mu Oyunu (2026)");
-assert.ok(trLead.startsWith("Butona bas, o mu bu mu") && trLead.includes("üyeliksiz"), `/tr/bu-mu-su-mu lead: ${trLead}`);
+assert.equal(trPage.title, "O mu Bu mu? 70 En Komik Soru Oyna — Bu mu Şu mu (Ücretsiz)");
+assert.ok(trLead.startsWith("Tek tıkla hemen oyna!") && trLead.includes("üyeliksiz"), `/tr/bu-mu-su-mu lead: ${trLead}`);
 assert.equal(trPage.faq.length, 8);
 assert.ok(sitemapUrls.has("https://randomtopics.app/tr/bu-mu-su-mu"), "/tr/bu-mu-su-mu missing from sitemap");
 
@@ -148,14 +148,14 @@ const gestureLead = gesture.lead.replaceAll("{n}", String(gestureTotal));
 assert.ok(gestureTitle.length <= 32, `/ja/gesture-game-odai title ${gestureTitle.length}/32: ${gestureTitle}`);
 assert.ok(gestureDesc.length >= 70 && gestureDesc.length <= 80, `/ja/gesture-game-odai desc ${gestureDesc.length}/70-80: ${gestureDesc}`);
 assert.ok(gestureTitle.startsWith("ジェスチャーゲーム お題 154選"), `/ja/gesture-game-odai title prefix: ${gestureTitle}`);
-for (const h of ["【2026】", "面白いランダム出題"]) {
+for (const h of ["【無料】", "面白い一覧＆ランダム"]) {
   assert.ok(gestureTitle.includes(h), `/ja/gesture-game-odai title missing "${h}" -> ${gestureTitle}`);
 }
-for (const h of ["ジェスチャーゲームのお題154選", "1タップ無料ランダム出題", "全7ジャンル一覧", "面白い・簡単〜難しい上級", "忘年会・クリスマス会", "登録不要"]) {
+for (const h of ["ジェスチャーゲームのお題154選", "無料1タップランダム出題", "全7ジャンル一覧", "面白い・簡単〜難しい上級", "忘年会・飲み会", "登録不要"]) {
   assert.ok(gestureDesc.includes(h), `/ja/gesture-game-odai desc missing "${h}" -> ${gestureDesc}`);
 }
-assert.equal(gesture.title, "ジェスチャーゲーム お題 154選【2026】面白い・簡単〜難しい一覧＆無料ランダム出題");
-assert.ok(gestureLead.startsWith("「お題を出す」を押すだけで1タップ無料ランダム出題") && gestureLead.includes("忘年会・クリスマス会"), `/ja/gesture-game-odai lead: ${gestureLead}`);
+assert.equal(gesture.title, "ジェスチャーゲーム お題 154選【無料】面白い・簡単〜難しい一覧＆1タップランダム出題");
+assert.ok(gestureLead.startsWith("「お題を出す」を1タップするだけで今すぐ無料ランダム出題") && gestureLead.includes("忘年会・飲み会"), `/ja/gesture-game-odai lead: ${gestureLead}`);
 assert.equal(gesture.faq.length, 8);
 assert.ok(sitemapUrls.has("https://randomtopics.app/ja/gesture-game-odai"), "/ja/gesture-game-odai missing from sitemap");
 

@@ -92,15 +92,15 @@ const frQdDesc = frQd.description.replaceAll("{n}", String(frQdTotal));
 const frQdLead = frQd.lead.replaceAll("{n}", String(frQdTotal));
 assert.ok(frQdTitle.length >= 50 && frQdTitle.length <= 58, `/fr/questions-droles title ${frQdTitle.length}/50-58: ${frQdTitle}`);
 assert.ok(frQdDesc.length >= 140 && frQdDesc.length <= 148, `/fr/questions-droles desc ${frQdDesc.length}/140-148: ${frQdDesc}`);
-assert.ok(frQdTitle.startsWith("Questions Drôles :"), `/fr/questions-droles title prefix: ${frQdTitle}`);
+assert.ok(frQdTitle.startsWith("Questions Drôles à Poser :"), `/fr/questions-droles title prefix: ${frQdTitle}`);
 assert.ok(!frQdTitle.includes("| RandomTopics"), "/fr/questions-droles must not append brand suffix");
-for (const h of ["58 Questions Marrantes", "Amis", "Gratuit"]) {
+for (const h of ["58 Idées Marrantes", "Gratuit"]) {
   assert.ok(frQdTitle.includes(h), `/fr/questions-droles title missing "${h}" -> ${frQdTitle}`);
 }
-for (const h of ["58 questions drôles", "marrantes", "1 clic", "amis", "soirée", "famille", "gratuit", "sans répétition", "inscription"]) {
+for (const h of ["58 questions drôles à poser", "marrantes", "1 clic", "amis", "soirée", "famille", "gratuit", "sans répétition", "inscription"]) {
   assert.ok(frQdDesc.toLowerCase().includes(h), `/fr/questions-droles desc missing "${h}" -> ${frQdDesc}`);
 }
-assert.equal(frQd.title, "Questions drôles : 58 questions marrantes en 1 clic");
+assert.equal(frQd.title, "Questions drôles à poser : 58 idées marrantes en 1 clic");
 assert.ok(frQdLead.includes("58 idées marrantes") && frQdLead.includes("5 catégories") && frQdLead.toLowerCase().includes("sans répétition"));
 assert.equal(frQd.faq.length, 6, `/fr/questions-droles expected 6 FAQs, got ${frQd.faq.length}`);
 assert.ok(frCopy("Funny Topics", "Tirer une question").meta.includes("décembre 2026"), "frPageCopy meta date must be décembre 2026");
