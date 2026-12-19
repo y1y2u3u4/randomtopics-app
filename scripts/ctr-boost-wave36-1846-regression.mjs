@@ -118,15 +118,15 @@ const objH1 = objectLine.match(/h1:"([^"]+)"/)?.[1];
 const objIntro = objectLine.match(/intro:"([^"]+)"/)?.[1];
 assert.ok(objTitle && objTitle.length >= 50 && objTitle.length <= 58, `/random-object-generator title ${objTitle?.length}/50-58: ${objTitle}`);
 assert.ok(objDesc && objDesc.length >= 140 && objDesc.length <= 148, `/random-object-generator desc ${objDesc?.length}/140-148: ${objDesc}`);
-assert.ok(objTitle.startsWith("Random Object & Thing Generator:"), `/random-object-generator title prefix: ${objTitle}`);
-for (const h of ["Random Object & Thing Generator", "72 Free Items", "No Login"]) {
+assert.ok(objTitle.startsWith("Random Object & Random Thing Generator:"), `/random-object-generator title prefix: ${objTitle}`);
+for (const h of ["Random Object & Random Thing Generator", "72 Items", "Free"]) {
   assert.ok(objTitle.includes(h), `/random-object-generator title missing "${h}" -> ${objTitle}`);
 }
-for (const h of ["free random object & thing generator", "1–10 random things", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"]) {
+for (const h of ["free random thing & object generator", "1–10 random things", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"]) {
   assert.ok(objDesc.toLowerCase().includes(h), `/random-object-generator desc missing "${h}" -> ${objDesc}`);
 }
-assert.equal(objH1, "Random Object & Thing Generator (72 Everyday Items)");
-assert.ok(objIntro && objIntro.length <= 165 && objIntro.includes("Gimme a random object or random thing in 1 click!"), "/random-object-generator ATF intro mismatch");
+assert.equal(objH1, "Random Object & Random Thing Generator: 1-Click 72 Items");
+assert.ok(objIntro && objIntro.length <= 165 && objIntro.includes("Tap Pick to gimme a random object or random thing in 1 click!"), "/random-object-generator ATF intro mismatch");
 assert.ok(!pickerSrc.includes("next/link"), "RandomPickerPage must use native <a href>");
 assert.ok(sitemapUrls.has("https://randomtopics.app/random-object-generator"), "/random-object-generator missing from sitemap");
 
@@ -136,16 +136,16 @@ const womanTitle = extractConst(womanSrc, "TITLE");
 const womanDesc = extractConst(womanSrc, "DESCRIPTION");
 assert.ok(womanTitle.length >= 50 && womanTitle.length <= 58, `/woman-name-generator title ${womanTitle.length}/50-58: ${womanTitle}`);
 assert.ok(womanDesc.length >= 140 && womanDesc.length <= 148, `/woman-name-generator desc ${womanDesc.length}/140-148: ${womanDesc}`);
-assert.ok(womanTitle.startsWith("Random Girl & Woman Name Generator:"), `/woman-name-generator title prefix: ${womanTitle}`);
+assert.ok(womanTitle.startsWith("Random Girl Name Generator:"), `/woman-name-generator title prefix: ${womanTitle}`);
 assert.match(womanSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/woman-name-generator must use title.absolute");
-for (const h of ["Random Girl & Woman Name Generator", "237 Names", "Meanings"]) {
+for (const h of ["Random Girl Name Generator", "237 Woman Names", "Meanings"]) {
   assert.ok(womanTitle.includes(h), `/woman-name-generator title missing "${h}" -> ${womanTitle}`);
 }
-for (const h of ["free random girl & woman name generator", "draw 1–20", "237 real female names", "15 cultures", "meanings, surnames", "1-click copy", "no login"]) {
+for (const h of ["free random girl name generator", "roll 1–20", "237 real female & woman names", "15 cultures", "meanings, surnames", "1-click copy", "no login"]) {
   assert.ok(womanDesc.toLowerCase().includes(h), `/woman-name-generator desc missing "${h}" -> ${womanDesc}`);
 }
-assert.ok(womanSrc.includes('heading={["Random Girl & Woman Name Generator:", "237 Real Names Across 15 Cultures"]}'), "/woman-name-generator H1 mismatch");
-assert.ok(womanSrc.includes("Generate 1–20 random girl & woman names in 1 click from ${WOMAN_NAMES.length} real female names"), "/woman-name-generator ATF hook mismatch");
+assert.ok(womanSrc.includes('heading={["Random Girl Name Generator:", "237 Real Woman Names & Meanings (15 Cultures)"]}'), "/woman-name-generator H1 mismatch");
+assert.ok(womanSrc.includes("Tap Generate to roll 1–20 random girl & woman names in 1 click from ${WOMAN_NAMES.length} real female names"), "/woman-name-generator ATF hook mismatch");
 assert.ok(womanSrc.includes("compactHeroOnMobile"), "/woman-name-generator compactHeroOnMobile intact");
 assert.equal((womanSrc.match(/<FaqSchema\b/g) || []).length, 0, "/woman-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!womanSrc.includes("next/link"), "/woman-name-generator must use native <a href>");

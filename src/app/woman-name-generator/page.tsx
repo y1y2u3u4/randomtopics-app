@@ -20,11 +20,14 @@ const PATH = "/woman-name-generator";
 // Rollback 2026-12-19 (Item #1814 Wave-33):
 // old title (58): "Random Girl Name Generator: 237 Woman Names (Free 1-Click)"
 // old desc  (146): "Free random girl name generator: draw 1–20 from 237 real female & woman names across 15 cultures with meanings, surnames & 1-click copy. No login."
-const TITLE = "Random Girl & Woman Name Generator: 237 Names & Meanings";
+// Rollback 2026-12-19 (Item #1875 pre-Wave-40):
+// old title (56): "Random Girl & Woman Name Generator: 237 Names & Meanings"
+// old desc  (146): "Free random girl & woman name generator: draw 1–20 of 237 real female names across 15 cultures with meanings, surnames & 1-click copy. No login."
+const TITLE = "Random Girl Name Generator: 237 Woman Names & Meanings";
 const DESCRIPTION =
-  "Free random girl & woman name generator: draw 1–20 of 237 real female names across 15 cultures with meanings, surnames & 1-click copy. No login.";
+  "Free random girl name generator: roll 1–20 of 237 real female & woman names across 15 cultures with meanings, surnames & 1-click copy. No login.";
 
-const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Girl & Woman Name Generator — female names with origin and meaning" });
+const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Girl Name Generator — 237 real woman names with origin and meaning" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -60,8 +63,8 @@ export default function WomanNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Girl & Woman Name Generator"
-      heading={["Random Girl & Woman Name Generator:", "237 Real Names Across 15 Cultures"]}
-      intro={`Generate 1–20 random girl & woman names in 1 click from ${WOMAN_NAMES.length} real female names across ${WOMAN_ORIGINS.length} cultures—each paired with its origin, meaning, and a matching surname. Filter by Classic, Modern, Vintage, or Rare era and copy instantly, free with no login.`}
+      heading={["Random Girl Name Generator:", "237 Real Woman Names & Meanings (15 Cultures)"]}
+      intro={`Tap Generate to roll 1–20 random girl & woman names in 1 click from ${WOMAN_NAMES.length} real female names across ${WOMAN_ORIGINS.length} cultures—each paired with its origin, meaning, and a matching surname. Filter by Classic, Modern, Vintage, or Rare era and copy free, no login.`}
       description={DESCRIPTION}
       updated="2026-12-19"
       faq={FAQ}

@@ -69,14 +69,14 @@ assert.ok(trTitle.length >= 50 && trTitle.length <= 58, `/tr/bu-mu-su-mu title $
 assert.ok(trDesc.length >= 140 && trDesc.length <= 148, `/tr/bu-mu-su-mu desc ${trDesc.length}/140-148: ${trDesc}`);
 assert.ok(trTitle.startsWith("O mu Bu mu?"), `/tr/bu-mu-su-mu title prefix: ${trTitle}`);
 assert.ok(!trTitle.includes("| RandomTopics"), "/tr/bu-mu-su-mu must not append brand suffix");
-for (const h of ["70 Komik Soru", "Bu mu Şu mu", "2026 Üyeliksiz"]) {
+for (const h of ["70 Komik Soru Oyna", "Bu mu Şu mu", "Ücretsiz"]) {
   assert.ok(trTitle.includes(h), `/tr/bu-mu-su-mu title missing "${h}" -> ${trTitle}`);
 }
-for (const h of ["o mu bu mu", "bu mu şu mu", "5 kategoride", "70 en komik soru", "arkadaşlar, sevgililer", "tek tıkla", "ücretsiz & üyeliksiz"]) {
+for (const h of ["o mu bu mu", "bu mu şu mu", "5 kategoride", "70 en komik soru", "arkadaşlar, sevgililer", "tek tıkla", "ücretsiz, üyeliksiz"]) {
   assert.ok(trDesc.toLowerCase().includes(h), `/tr/bu-mu-su-mu desc missing "${h}" -> ${trDesc}`);
 }
-assert.equal(trPage.title, "O mu Bu mu? 70 En Komik Soru — Bu mu Şu mu Oyunu (2026)");
-assert.ok(trLead.toLowerCase().includes("o mu bu mu") && trLead.includes("5 kategoride 70 komik"), `/tr/bu-mu-su-mu lead: ${trLead}`);
+assert.equal(trPage.title, "O mu Bu mu? 70 En Komik Soru Oyna — Bu mu Şu mu (Ücretsiz)");
+assert.ok(trLead.toLowerCase().includes("o mu bu mu") && trLead.includes("5 kategoride 70 en komik"), `/tr/bu-mu-su-mu lead: ${trLead}`);
 assert.equal(trPage.faq.length, 8, `/tr/bu-mu-su-mu faq expected 8, got ${trPage.faq.length}`);
 assert.ok(trPage.faq.some((f) => f.question.includes("O mu bu mu (bu mu şu mu) oyunu nasıl oynanır?")), "/tr/bu-mu-su-mu missing upgraded how-to-play FAQ");
 assert.ok(trCopy("This or That", "Soru getir").meta.includes("Aralık 2026"), "trCopy meta must reflect Aralık 2026");
@@ -125,15 +125,15 @@ const gestureDesc = gesture.description.replaceAll("{n}", String(gestureTotal));
 const gestureLead = gesture.lead.replaceAll("{n}", String(gestureTotal));
 assert.ok(gestureTitle.length <= 32, `/ja/gesture-game-odai title ${gestureTitle.length}/32: ${gestureTitle}`);
 assert.ok(gestureTitle.startsWith("ジェスチャーゲーム お題 154選"), `/ja/gesture-game-odai title prefix: ${gestureTitle}`);
-for (const h of ["【2026】", "面白いランダム出題"]) {
+for (const h of ["【無料】", "面白い一覧＆ランダム"]) {
   assert.ok(gestureTitle.includes(h), `/ja/gesture-game-odai title missing "${h}" -> ${gestureTitle}`);
 }
 assert.ok(gestureDesc.length >= 70 && gestureDesc.length <= 80, `/ja/gesture-game-odai desc ${gestureDesc.length}/70-80: ${gestureDesc}`);
-for (const h of ["ジェスチャーゲームのお題154選", "面白い・簡単〜難しい上級", "全7ジャンル一覧", "無料ランダム出題", "忘年会・クリスマス会", "登録不要"]) {
+for (const h of ["ジェスチャーゲームのお題154選", "面白い・簡単〜難しい上級", "全7ジャンル一覧", "無料1タップランダム出題", "忘年会・飲み会", "登録不要"]) {
   assert.ok(gestureDesc.includes(h), `/ja/gesture-game-odai desc missing "${h}" -> ${gestureDesc}`);
 }
-assert.equal(gesture.title, "ジェスチャーゲーム お題 154選【2026】面白い・簡単〜難しい一覧＆無料ランダム出題");
-assert.ok(gestureLead.includes("154個を7ジャンル収録") && gestureLead.includes("簡単系"), `/ja/gesture-game-odai lead: ${gestureLead}`);
+assert.equal(gesture.title, "ジェスチャーゲーム お題 154選【無料】面白い・簡単〜難しい一覧＆1タップランダム出題");
+assert.ok(gestureLead.includes("154選を全7ジャンル収録") && gestureLead.includes("簡単系"), `/ja/gesture-game-odai lead: ${gestureLead}`);
 assert.equal(gesture.faq.length, 8, `/ja/gesture-game-odai faq expected 8, got ${gesture.faq.length}`);
 assert.ok(gesture.faq.some((f) => f.question.includes("忘年会・クリスマス会")), "/ja/gesture-game-odai missing seasonal party FAQ");
 assert.ok(gesture.faq.some((f) => f.question.includes("簡単なお題と難しいお題")), "/ja/gesture-game-odai missing easy/hard FAQ");
@@ -151,16 +151,16 @@ const womanTitle = extractConst(womanSrc, "TITLE");
 const womanDesc = extractConst(womanSrc, "DESCRIPTION");
 assert.ok(womanTitle.length >= 50 && womanTitle.length <= 58, `/woman-name-generator title ${womanTitle.length}/50-58: ${womanTitle}`);
 assert.ok(womanDesc.length >= 140 && womanDesc.length <= 148, `/woman-name-generator desc ${womanDesc.length}/140-148: ${womanDesc}`);
-assert.ok(womanTitle.startsWith("Random Girl & Woman Name Generator:"), `/woman-name-generator title must front-load exact query: ${womanTitle}`);
+assert.ok(womanTitle.startsWith("Random Girl Name Generator:"), `/woman-name-generator title must front-load exact query: ${womanTitle}`);
 assert.ok(!womanTitle.includes("| RandomTopics"), "/woman-name-generator must not append brand suffix");
 assert.match(womanSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/woman-name-generator must use title.absolute");
-for (const h of ["Random Girl & Woman Name Generator", "237", "Names", "Meanings"]) {
+for (const h of ["Random Girl Name Generator", "237", "Woman Names", "Meanings"]) {
   assert.ok(womanTitle.includes(h), `/woman-name-generator title missing "${h}" -> ${womanTitle}`);
 }
-for (const h of ["free random girl & woman name generator", "237 real female names", "15 cultures", "meanings, surnames", "1-click copy", "draw 1–20", "no login"]) {
+for (const h of ["free random girl name generator", "237 real female & woman names", "15 cultures", "meanings, surnames", "1-click copy", "roll 1–20", "no login"]) {
   assert.ok(womanDesc.toLowerCase().includes(h), `/woman-name-generator desc missing "${h}" -> ${womanDesc}`);
 }
-assert.ok(womanSrc.includes('heading={["Random Girl & Woman Name Generator:", "237 Real Names Across 15 Cultures"]}'), "/woman-name-generator H1 mismatch");
+assert.ok(womanSrc.includes('heading={["Random Girl Name Generator:", "237 Real Woman Names & Meanings (15 Cultures)"]}'), "/woman-name-generator H1 mismatch");
 assert.ok(womanSrc.includes('updated="2026-12-19"'), "/woman-name-generator updated must be 2026-12-19");
 assert.ok(womanSrc.includes("compactHeroOnMobile"), "/woman-name-generator must enable compactHeroOnMobile");
 assert.ok(womanSrc.includes("How many random girl and woman name combinations can this generator make?"), "/woman-name-generator missing Wave-21 pool-size FAQ");

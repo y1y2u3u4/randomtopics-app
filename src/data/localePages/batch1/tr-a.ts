@@ -324,11 +324,14 @@ export const TR_A: LocalePageConfig[] = [
     // Rollback 2026-12-19 (Item #1839 pre-Wave-35):
     // old metaTitle (56): "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyna (Ücretsiz)"
     // old description (148): "O mu bu mu soruları (bu mu şu mu oyunu): 5 kategoride {n} komik ve eğlenceli soru! Arkadaşlar ve çiftler için tek tıkla oyna — ücretsiz, kayıtsız."
-    metaTitle: "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu (2026 Üyeliksiz)",
+    // Rollback 2026-12-19 (Item #1875 pre-Wave-40):
+    // old metaTitle (56): "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu (2026 Üyeliksiz)"
+    // old description (146): "O mu bu mu ve bu mu şu mu oyununu hemen oyna! 5 kategoride {n} en komik soru—arkadaşlar, sevgililer ve sınıf için tek tıkla, ücretsiz & üyeliksiz."
+    metaTitle: "O mu Bu mu? {n} Komik Soru Oyna — Bu mu Şu mu (Ücretsiz)",
     description:
-      "O mu bu mu ve bu mu şu mu oyununu hemen oyna! 5 kategoride {n} en komik soru—arkadaşlar, sevgililer ve sınıf için tek tıkla, ücretsiz & üyeliksiz.",
-    title: "O mu Bu mu? 70 En Komik Soru — Bu mu Şu mu Oyunu (2026)",
-    lead: "Butona bas, o mu bu mu (bu mu şu mu) sorusunu tek tıkla hemen çek! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar, sevgililer ve sınıf için tekrarsız, ücretsiz ve üyeliksiz.",
+      "O mu bu mu ve bu mu şu mu oyununu tek tıkla hemen oyna! 5 kategoride {n} en komik soru—arkadaşlar, sevgililer & sınıf için ücretsiz, üyeliksiz.",
+    title: "O mu Bu mu? 70 En Komik Soru Oyna — Bu mu Şu mu (Ücretsiz)",
+    lead: "Tek tıkla hemen oyna! «Soru getir» butonuna bas, yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} en komik o mu bu mu (bu mu şu mu) sorusunu tekrarsız çek—arkadaşlar, sevgililer ve sınıf için ücretsiz ve üyeliksiz.",
     buttonLabel: "Soru getir",
     mode: "card",
     sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli o mu bu mu sorusu", emoji: "⚖️" },

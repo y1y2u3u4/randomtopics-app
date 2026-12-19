@@ -120,15 +120,15 @@ const objH1 = objectLine.match(/h1:"([^"]+)"/)?.[1];
 const objIntro = objectLine.match(/intro:"([^"]+)"/)?.[1];
 assert.ok(objTitle && objTitle.length >= 50 && objTitle.length <= 58, `/random-object-generator title ${objTitle?.length}/50-58: ${objTitle}`);
 assert.ok(objDesc && objDesc.length >= 140 && objDesc.length <= 148, `/random-object-generator desc ${objDesc?.length}/140-148: ${objDesc}`);
-assert.ok(objTitle.startsWith("Random Object & Thing Generator:"), `/random-object-generator title prefix: ${objTitle}`);
-for (const h of ["72 Free Items", "No Login"]) {
+assert.ok(objTitle.startsWith("Random Object & Random Thing Generator:"), `/random-object-generator title prefix: ${objTitle}`);
+for (const h of ["72 Items", "Free"]) {
   assert.ok(objTitle.includes(h), `/random-object-generator title missing "${h}" -> ${objTitle}`);
 }
-for (const h of ["free random object & thing generator", "1–10", "random things", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"]) {
+for (const h of ["free random thing & object generator", "1–10", "random things", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"]) {
   assert.ok(objDesc.toLowerCase().includes(h), `/random-object-generator desc missing "${h}" -> ${objDesc}`);
 }
-assert.equal(objH1, "Random Object & Thing Generator (72 Everyday Items)");
-assert.ok(objIntro && objIntro.includes("Gimme a random object or random thing") && objIntro.includes("72 everyday") && objIntro.toLowerCase().includes("no login"));
+assert.equal(objH1, "Random Object & Random Thing Generator: 1-Click 72 Items");
+assert.ok(objIntro && objIntro.includes("gimme a random object or random thing") && objIntro.includes("72 everyday") && objIntro.toLowerCase().includes("no login"));
 const objFaqMatches = objectLine.slice(objectLine.indexOf("faq:[")).match(/\["[^"]+"\s*,\s*"[^"]+"\]/g) || [];
 assert.ok(objFaqMatches.length >= 6, `/random-object-generator faq expected >=6, got ${objFaqMatches.length}`);
 assert.ok(objectLine.includes("Can I use this as a free random thing generator with no repeats?"), "/random-object-generator Wave-20 random-thing FAQ present");
