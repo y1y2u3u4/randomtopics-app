@@ -86,12 +86,12 @@ const pages = [
     usesShell: false,
     title: speechTitle,
     desc: speechDesc,
-    startsWith: "Speech Topic Generator:",
-    titleHooks: ["296", "Free", "Topics", "Outline", "Timer"],
-    descHooks: ["1–10 free speech topics", "296", "persuasive, informative & impromptu prompts", "3-point outline", "1–5 min timer", "no login"],
+    startsWith: "Free Speech Topic Generator:",
+    titleHooks: ["Free Speech Topic Generator", "Instant Topics", "Timer", "296"],
+    descHooks: ["free speech topic generator", "instant topics in 1 click", "296", "persuasive, informative & impromptu prompts", "3-point outline", "timer", "no login"],
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
-      speechSrc.includes('title="Speech Topic Generator"') &&
+      speechSrc.includes('title="Free Speech Topic Generator"') &&
       speechSrc.includes("compactMobileHero") &&
       speechSrc.includes('dateModified: "2026-12-19"') &&
       (speechSrc.match(/<FaqSchema\b/g) || []).length === 1 &&

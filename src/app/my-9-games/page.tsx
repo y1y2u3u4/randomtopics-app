@@ -24,9 +24,11 @@ const PATH = "/my-9-games";
 // Old desc  (rollback, 2026-12-18 Wave-18 #1737, 147 chars): "Build your My 9 Games (#my9games) 3x3 template: search games to auto-fill box art, drag to rank & export HD PNG or Story. No watermark, no login."
 // Old title (rollback, 2026-12-19 Wave-28 #1777, 58 chars): "My 9 Games: Free 3x3 Grid Maker (1-Click HD PNG, No Login)"
 // Old desc  (rollback, 2026-12-19 Wave-28 #1777, 147 chars): "Make your My 9 Games (#my9games) 3x3 grid in 60s: auto-fill box art, drag to rank & export crisp 1080×1080 HD PNG or Story. No watermark, no login."
-const TITLE = "My 9 Games: 3x3 Grid Maker — Free 1-Click HD PNG, No Login";
+// Old title (rollback, 2026-12-19 Wave-32 #1802, 58 chars): "My 9 Games: 3x3 Grid Maker — Free 1-Click HD PNG, No Login"
+// Old desc  (rollback, 2026-12-19 Wave-32 #1802, 147 chars): "Make your My 9 Games (#my9games) 3x3 grid in 60s: auto-fill box art, drag to rank & export 1080×1080 HD PNG or Story—no watermark, free, no login."
+const TITLE = "My 9 Games: Instant 3x3 Grid Maker — Free HD PNG (1-Click)";
 const DESCRIPTION =
-  "Make your My 9 Games (#my9games) 3x3 grid in 60s: auto-fill box art, drag to rank & export 1080×1080 HD PNG or Story—no watermark, free, no login.";
+  "Build your 3x3 My 9 Games (#my9games) grid in seconds: tap to auto-fill box art, drag to rank & get an instant HD PNG—no watermark, free, no login.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
@@ -66,8 +68,8 @@ export default function MyNineGamesPage() {
       compactHeroOnMobile
       path={PATH}
       name="My 9 Games"
-      heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}
-      intro="Type any game title below to auto-fill box art into your 3×3 grid (My 9 Games / 9 Games That Shaped Me)—drag to rank & 1-click export watermark-free HD PNG or Story. No login."
+      heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}
+      intro="Tap any 9 video games below to auto-fill box art into your 3×3 My 9 Games grid (or 9 Games That Shaped Me). Drag to rank and export a watermark-free 1080×1080 HD PNG or Story image in 1 click—free, no login."
       description={DESCRIPTION}
       updated="2026-12-19"
       faq={FAQ}

@@ -120,14 +120,14 @@ const objH1 = objectLine.match(/h1:"([^"]+)"/)?.[1];
 const objIntro = objectLine.match(/intro:"([^"]+)"/)?.[1];
 assert.ok(objTitle && objTitle.length >= 50 && objTitle.length <= 58, `/random-object-generator title ${objTitle?.length}/50-58: ${objTitle}`);
 assert.ok(objDesc && objDesc.length >= 140 && objDesc.length <= 148, `/random-object-generator desc ${objDesc?.length}/140-148: ${objDesc}`);
-assert.ok(objTitle.startsWith("Random Object Generator:"), `/random-object-generator title prefix: ${objTitle}`);
-for (const h of ["72 Random Things", "Free, No Login"]) {
+assert.ok(objTitle.startsWith("Random Object & Thing Generator:"), `/random-object-generator title prefix: ${objTitle}`);
+for (const h of ["72 Free Items", "No Login"]) {
   assert.ok(objTitle.includes(h), `/random-object-generator title missing "${h}" -> ${objTitle}`);
 }
-for (const h of ["free random object & random thing generator", "1–10", "72 things", "6 categories", "drawing", "pictionary", "no repeats", "1-click copy", "no login"]) {
+for (const h of ["free random object & thing generator", "1–10", "random things", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"]) {
   assert.ok(objDesc.toLowerCase().includes(h), `/random-object-generator desc missing "${h}" -> ${objDesc}`);
 }
-assert.equal(objH1, "Random Object Generator: 72 Free Random Things");
+assert.equal(objH1, "Random Object & Thing Generator (72 Everyday Items)");
 assert.ok(objIntro && objIntro.includes("Gimme a random object or random thing") && objIntro.includes("72 everyday") && objIntro.toLowerCase().includes("no login"));
 const objFaqMatches = objectLine.slice(objectLine.indexOf("faq:[")).match(/\["[^"]+"\s*,\s*"[^"]+"\]/g) || [];
 assert.ok(objFaqMatches.length >= 6, `/random-object-generator faq expected >=6, got ${objFaqMatches.length}`);
