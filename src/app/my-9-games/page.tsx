@@ -22,9 +22,11 @@ const PATH = "/my-9-games";
 // Old desc  (rollback, 2026-12-17 Wave-12 #1684, 148 chars): "Make your My 9 Games (#my9games) 3x3 grid in 1 min: auto-search box art, drag to rank & 1-click export HD PNG or share link. No watermark, no login."
 // Old title (rollback, 2026-12-18 Wave-18 #1737, 54 chars): "My 9 Games: Free 3x3 Template — Auto Box Art, No Login"
 // Old desc  (rollback, 2026-12-18 Wave-18 #1737, 147 chars): "Build your My 9 Games (#my9games) 3x3 template: search games to auto-fill box art, drag to rank & export HD PNG or Story. No watermark, no login."
-const TITLE = "My 9 Games: Free 3x3 Grid Maker (1-Click HD PNG, No Login)";
+// Old title (rollback, 2026-12-19 Wave-28 #1777, 58 chars): "My 9 Games: Free 3x3 Grid Maker (1-Click HD PNG, No Login)"
+// Old desc  (rollback, 2026-12-19 Wave-28 #1777, 147 chars): "Make your My 9 Games (#my9games) 3x3 grid in 60s: auto-fill box art, drag to rank & export crisp 1080×1080 HD PNG or Story. No watermark, no login."
+const TITLE = "My 9 Games: 3x3 Grid Maker — Free 1-Click HD PNG, No Login";
 const DESCRIPTION =
-  "Make your My 9 Games (#my9games) 3x3 grid in 60s: auto-fill box art, drag to rank & export crisp 1080×1080 HD PNG or Story. No watermark, no login.";
+  "Make your My 9 Games (#my9games) 3x3 grid in 60s: auto-fill box art, drag to rank & export 1080×1080 HD PNG or Story—no watermark, free, no login.";
 
 const SOCIAL = generatorSocial({ card: "my-9-games", title: TITLE, description: DESCRIPTION, alt: "My 9 Games template — a 3×3 grid of video game covers" });
 
@@ -54,6 +56,7 @@ const FAQ = [
   { question: "My 9 Games or My 9 grid — which should I use?", answer: "Use this My 9 Games template when your picks are video games: it searches games and adds the box art for you. Use the My 9 grid maker when you want to fill the squares with your own photos or screenshots — anything at all." },
   { question: "Does this My 9 Games template auto-fill video game box art for free?", answer: "Yes. Search any game title above the 3×3 grid and tap a match to auto-fill its box art into the next square—covering Nintendo, PlayStation, Xbox, PC, indie, and retro titles—or upload your own image for any square. Export a watermark-free 1080×1080 HD PNG, Story, or share link with no login." },
   { question: "How do I download my My 9 Games 3×3 grid as an HD PNG without a watermark?", answer: "Fill all nine squares by searching game titles (or uploading your own cover), drag or tap two squares to set your order, then click Download PNG for a crisp 1080×1080 square—or tick Story size for 1080×1920. Every export is 100% watermark-free with no login or signup." },
+  { question: "Can I make a Top 9 Games or My 9 Games 3×3 grid in 60 seconds with no login?", answer: "Yes. Type nine video game titles into the search box above to auto-fill box art into your 3×3 grid, drag or tap squares to rank them, and export a crisp 1080×1080 HD PNG, 1080×1920 Story, or shareable link in 1 click—100% free, no watermark, and no login." },
 ];
 
 export default function MyNineGamesPage() {
@@ -64,7 +67,7 @@ export default function MyNineGamesPage() {
       path={PATH}
       name="My 9 Games"
       heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}
-      intro="Start typing a game title below to auto-fill box art into your 3×3 grid (9 Games That Shaped Me)—drag to rank & 1-click export HD PNG or Story. Free, no login."
+      intro="Type any game title below to auto-fill box art into your 3×3 grid (My 9 Games / 9 Games That Shaped Me)—drag to rank & 1-click export watermark-free HD PNG or Story. No login."
       description={DESCRIPTION}
       updated="2026-12-19"
       faq={FAQ}

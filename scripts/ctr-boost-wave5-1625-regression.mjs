@@ -31,7 +31,7 @@ assert.ok(/50\/50/.test(coinTitle), `/coin-flip title missing 50/50: ${coinTitle
 for (const hook of ["toss a coin", "1 click", "50/50", "heads or tails flip", "3d", "spacebar", "best of 3/5/7", "multi-toss", "no signup"]) {
   assert.ok(coinDesc.toLowerCase().includes(hook), `/coin-flip desc missing "${hook}": ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Toss a Coin Online:", "Instant 50/50 3D Heads or Tails Flip"]}'), "/coin-flip: upgraded H1 missing");
+assert.ok(coinSrc.includes('heading={["Toss a Coin Online:", "50/50 3D Heads or Tails Flip & 1 or 2"]}'), "/coin-flip: upgraded H1 missing");
 assert.ok(coinSrc.includes("compactHeroOnMobile"), "/coin-flip: compactHeroOnMobile must stay enabled");
 assert.ok(coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/coin-flip: canonical/hreflang must stay intact");
 console.log(`PASS /coin-flip: title=${coinTitle.length}/58 desc=${coinDesc.length}/148`);

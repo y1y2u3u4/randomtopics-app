@@ -258,7 +258,7 @@ assert.ok(
 );
 assert.ok(
   read("src/app/coin-flip/page.tsx").includes(
-    'const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (Free 3D)";',
+    'const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (1 or 2)";',
   ),
   "Existing /coin-flip title must match Item #1784 Wave-29 CTR-optimized title",
 );

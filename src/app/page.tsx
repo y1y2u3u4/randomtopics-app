@@ -59,7 +59,7 @@ export const metadata: Metadata = {
 
 const HOME_QUICK_LINKS = [
   { emoji: "🎤", label: "Speaking Topics", href: "/speech" },
-  { emoji: "🔎", label: "Research Topics", href: "/research-topic-generator" },
+  { emoji: "🔎", label: "Research Topics", href: "/research-topic-generator", native: true },
   { emoji: "🎡", label: "Topic Wheel", href: "/spin-the-wheel" },
   { emoji: "⚔️", label: "Debate Topics", href: "/debate" },
   { emoji: "✍️", label: "Writing Prompts", href: "/writing-topic-generator" },
@@ -79,19 +79,41 @@ export default function Home() {
           title="Random Topic Generator & Topic Randomizer"
           subtitle="Pick a random topic in 1 click—500+ curated ideas for speaking, research, debate, writing, and conversation across 16 categories. Free, no signup."
           heroLinks={
-            <nav aria-label="Quick topic tools" className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
-              {HOME_QUICK_LINKS.map((item) => (
-                <Link
-                  prefetch={false}
-                  key={item.href}
-                  href={item.href}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+            <>
+              <nav aria-label="Quick topic tools" className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+                {HOME_QUICK_LINKS.map((item) =>
+                  "native" in item && item.native ? (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/35 bg-white/[0.04] px-3.5 py-1.5 text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/60 hover:text-[var(--neon-cyan)] transition-colors"
+                    >
+                      <span aria-hidden="true">{item.emoji}</span>
+                      <span>{item.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      prefetch={false}
+                      key={item.href}
+                      href={item.href}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+                    >
+                      <span aria-hidden="true">{item.emoji}</span>
+                      <span>{item.label}</span>
+                    </Link>
+                  )
+                )}
+              </nav>
+              <p className="mt-2.5 text-center text-xs sm:text-sm text-[var(--text-muted)]">
+                Need a paper or project topic? Open our dedicated{" "}
+                <a
+                  href="/research-topic-generator"
+                  className="font-semibold text-[var(--neon-cyan)] underline underline-offset-4 hover:opacity-90"
                 >
-                  <span aria-hidden="true">{item.emoji}</span>
-                  <span>{item.label}</span>
-                </Link>
-              ))}
-            </nav>
+                  Random Research Topic Generator →
+                </a>
+              </p>
+            </>
           }
         />
         <TryNext path="/" tools={HOME_TRY_NEXT} />
@@ -169,12 +191,12 @@ export default function Home() {
                 Generate a focused research question with a scope note across 96 topics by field and difficulty.
               </p>
             </div>
-            <Link prefetch={false}
+            <a
               href="/research-topic-generator"
               className="text-sm font-semibold text-[var(--neon-cyan)] whitespace-nowrap hover:underline"
             >
               Random Research Topic Generator →
-            </Link>
+            </a>
           </div>
           <div className="glass-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-[var(--neon-pink)]/20">
             <div>
@@ -204,7 +226,7 @@ export default function Home() {
                 { emoji: "📄", label: "Random Paragraph Generator", detail: "210+ original paragraphs + HTML <p>", href: "/random-paragraph-generator" },
                 { emoji: "✨", label: "Random Adjective Generator", detail: "260 adjectives by mood, A–Z & syllables", href: "/random-adjective-generator" },
                 { emoji: "🎤", label: "Speech Practice", detail: "Topics + a practice timer", href: "/speech" },
-                { emoji: "🔎", label: "Random Research Topic Generator", detail: "96 research questions + scope notes", href: "/research-topic-generator" },
+                { emoji: "🔎", label: "Random Research Topic Generator", detail: "96 research questions + scope notes", href: "/research-topic-generator", native: true },
                 { emoji: "📊", label: "Present It", detail: "Audience + slide angle", href: "/presentation-topic-generator" },
                 { emoji: "⏱️", label: "1-Minute Speech Topics", detail: "Quick topics + 60s timer", href: "/1-minute-speech-topics" },
               ] },
