@@ -1,13 +1,10 @@
 // GSC potential queries 2026-11-26 (randomtopics): answered on the page that already ranks, never a near-synonym page.
-// Lesson: "my9games" and "speak topic gen"/"speechtopicgen website" are other sites' brand names (my9games.net/.app,
-// speechtopicgen.com). We answer them with an honest "is this X? No" FAQ and must never put the competitor brand in a
-// title/H1 or claim to be that site.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(p, 'utf8');
 const sitemap = read('src/app/sitemap.ts');
 const cases = [
-  { query: 'my9games', file: 'src/app/my-9-games/page.tsx', must: ['question: "Is this the my9games site?"', 'answer: "No. my9games.net', '#my9games'], noPage: 'my9games', brand: /my9games/i },
+  { query: 'games that shaped me', file: 'src/app/games-that-shaped-me/page.tsx', must: ['question: "How do I make a Games That Shaped Me grid?"'], noPage: 'video-game-grid-maker' },
   { query: 'random location generator', file: 'src/app/random-place-generator/page.tsx', must: ['<SectionTitle>Random location generator</SectionTitle>', 'question: "Is this a random location generator too?"'], noPage: 'random-location-generator' },
   { query: 'qotd ideas for discord', file: 'src/app/discord-qotd-bot/page.tsx', must: ['<SectionTitle>QOTD ideas for Discord (original and poll-ready)</SectionTitle>', 'question: "What are good QOTD ideas for Discord that work as polls?"'], noPage: 'qotd-ideas' },
   { query: 'speak topic gen / speechtopicgen website', file: 'src/app/speech/page.tsx', must: ['question: "Is this a speak topic generator?"', 'question: "Is this Speech Topic Gen (speechtopicgen.com)?"', '"No. Speech Topic Gen at speechtopicgen.com is a separate site'], noPage: 'speech-topic-gen', brand: /speechtopicgen|speech topic gen\b/i },

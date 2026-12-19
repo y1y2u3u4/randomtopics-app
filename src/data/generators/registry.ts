@@ -483,9 +483,9 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
-    href: "/my-9-games",
+    href: "/games-that-shaped-me",
     emoji: "🎮",
-    label: { en: "My 9 Games" },
+    label: { en: "Games That Shaped Me" },
     detail: { en: "3×3 favorite games grid" },
     crossLinkOnly: true,
   },

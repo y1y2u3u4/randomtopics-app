@@ -127,7 +127,7 @@ export default function WuTangNameGeneratorPage() {
         { href: "/viking-name-generator", label: "Viking name generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/yo-mama-randomizer", label: "Yo Mama randomizer" },
-        { href: "/my-9-games", label: "My 9 Games template" },
+        { href: "/games-that-shaped-me", label: "Games That Shaped Me template" },
         { href: "/band-name-generator", label: "Band name generator" },
         { href: "/mixtape-for-you", label: "Mixtape for You maker" },
       ]}

@@ -2,7 +2,7 @@
 // 1) All 4 pages verified for title <=58 chars (absolute, no template suffix), core search term + Free/Instant front-loaded,
 //    meta description <=148 chars (140-148, no truncation), and search-aligned H1:
 //    - /charades
-//    - /my-9-games
+//    - /games-that-shaped-me
 //    - /cursed-text-generator
 //    - /wheel-of-names
 // 2) Guardrails: Mediavine tag & semantic containers intact, /ads.txt 301 intact (public/ads.txt absent), 0 new pages added.
@@ -17,7 +17,7 @@ const charadesCount = charadesData.CHARADES_WORDS.length;
 const charadesCats = charadesData.CHARADES_CATEGORIES.length;
 
 const charadesSrc = read("src/app/charades/page.tsx");
-const my9Src = read("src/app/my-9-games/page.tsx");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const cursedPageSrc = read("src/app/cursed-text-generator/page.tsx");
 const textToolsSrc = read("src/data/textToolPages.tsx");
 const wheelSrc = read("src/app/wheel-of-names/page.tsx");
@@ -28,7 +28,7 @@ const cursedBlock = textToolsSrc.slice(
 );
 
 assert.match(charadesSrc, /title:\s*\{\s*absolute:\s*`[^`]+`\s*\}/, "/charades: must use title.absolute");
-assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games: must use title.absolute");
+assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/games-that-shaped-me: must use title.absolute");
 assert.match(cursedPageSrc, /title:\s*\{\s*absolute:\s*P\.title\s*\}/, "/cursed-text-generator: must use title.absolute");
 assert.match(wheelSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wheel-of-names: must use title.absolute");
 
@@ -60,13 +60,13 @@ const pages = [
     h1Check: () => charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words'),
   },
   {
-    path: "/my-9-games",
+    path: "/games-that-shaped-me",
     title: my9Title,
     desc: my9Desc,
-    startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "1-Click"],
-    descHooks: ["3x3 My 9 Games (#my9games)", "box art", "HD PNG", "no watermark", "no login"],
-    h1Check: () => my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}'),
+    startsWith: "Games That Shaped Me",
+    titleHooks: ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"],
+    descHooks: ["9 video games that shaped you", "box art", "HD PNG", "no watermark", "no login"],
+    h1Check: () => my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}'),
   },
   {
     path: "/cursed-text-generator",

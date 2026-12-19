@@ -101,7 +101,7 @@ export default function MixtapeForYouPage() {
         { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/my-9-movies", label: "My 9 movies grid" },
-        { href: "/my-9-games", label: "My 9 games grid" },
+        { href: "/games-that-shaped-me", label: "Games That Shaped Me grid" },
         { href: "/wu-tang-name-generator", label: "Wu-Tang name generator" },
       ]}
       inShort={

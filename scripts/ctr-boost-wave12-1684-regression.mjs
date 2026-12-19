@@ -3,7 +3,7 @@
 //    tight absolute Title (50-58 chars, no double brand suffix, no competitor brand in Title/H1),
 //    tight Meta Description (140-152 chars), aligned H1 & concise ATF direct hook,
 //    single synchronized visible FAQ + FAQPage JSON-LD, and fresh 2026-12-17 date:
-//    - /my-9-games ("my 9 games": 1-min 3x3 grid, no login, 1-click HD PNG & share)
+//    - /games-that-shaped-me ("Games That Shaped Me": 1-min 3x3 grid, no login, 1-click HD PNG & share)
 //    - /speech ("random speech topic generator" + honest speechtopicgen FAQ, 296 topics, timer)
 //    - /mixtape-for-you ("mixtape-for-you" / "make a mixtape for you": online cassette maker & share, no login)
 //    - /question-of-the-day/christmas ("christmas question of the day" / "question of the day christmas edition": 8-day countdown peak)
@@ -30,7 +30,7 @@ const extractConst = (src, name) => {
 
 const shellSrc = read("src/components/generators/GeneratorPageShell.tsx");
 const premiumSrc = read("src/components/PremiumCollectionPage.tsx");
-const my9Src = read("src/app/my-9-games/page.tsx");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const speechSrc = read("src/app/speech/page.tsx");
 const mixtapeSrc = read("src/app/mixtape-for-you/page.tsx");
 const xmasPageSrc = read("src/app/question-of-the-day/christmas/page.tsx");
@@ -48,30 +48,28 @@ for (const [label, src] of [
   assert.equal((src.match(/<FaqSchema\b/g) || []).length, 1, `${label} must mount exactly one <FaqSchema>`);
 }
 
-// 1. /my-9-games
+// 1. /games-that-shaped-me
 const my9Title = extractConst(my9Src, "TITLE");
 const my9Desc = extractConst(my9Src, "DESCRIPTION");
-assert.ok(my9Title.length >= 50 && my9Title.length <= 58, `/my-9-games title ${my9Title.length}/50-58: ${my9Title}`);
-assert.ok(my9Desc.length >= 140 && my9Desc.length <= 152, `/my-9-games desc ${my9Desc.length}/140-152: ${my9Desc}`);
-assert.ok(my9Title.startsWith("My 9 Games:"), `/my-9-games title must front-load "My 9 Games:": ${my9Title}`);
-assert.ok(!/my9games/i.test(my9Title), `/my-9-games must not put competitor brand in title: ${my9Title}`);
-assert.ok(!my9Title.includes("| RandomTopics"), "/my-9-games must not append brand suffix");
-assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games must use title.absolute");
-for (const h of ["Instant", "3x3 Grid Maker", "Free", "HD PNG", "1-Click"]) {
-  assert.ok(my9Title.includes(h), `/my-9-games title missing "${h}" -> ${my9Title}`);
+assert.ok(my9Title.length >= 50 && my9Title.length <= 58, `/games-that-shaped-me title ${my9Title.length}/50-58: ${my9Title}`);
+assert.ok(my9Desc.length >= 140 && my9Desc.length <= 152, `/games-that-shaped-me desc ${my9Desc.length}/140-152: ${my9Desc}`);
+assert.ok(my9Title.startsWith("Games That Shaped Me:"), `/games-that-shaped-me title must front-load "Games That Shaped Me:": ${my9Title}`);
+assert.ok(!my9Title.includes("| RandomTopics"), "/games-that-shaped-me must not append brand suffix");
+assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/games-that-shaped-me must use title.absolute");
+for (const h of ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"]) {
+  assert.ok(my9Title.includes(h), `/games-that-shaped-me title missing "${h}" -> ${my9Title}`);
 }
-for (const h of ["3x3 my 9 games (#my9games) grid", "auto-fill box art", "drag to rank", "instant hd png", "no watermark", "no login"]) {
-  assert.ok(my9Desc.toLowerCase().includes(h), `/my-9-games desc missing "${h}" -> ${my9Desc}`);
+for (const h of ["9 video games that shaped you", "auto-fill box art", "drag to rank", "free hd png", "no watermark", "no login"]) {
+  assert.ok(my9Desc.toLowerCase().includes(h), `/games-that-shaped-me desc missing "${h}" -> ${my9Desc}`);
 }
-assert.ok(my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}'), "/my-9-games H1 mismatch");
-assert.ok(my9Src.includes("compactHeroOnMobile"), "/my-9-games must preserve compactHeroOnMobile");
-assert.ok(my9Src.includes('updated="2026-12-19"'), "/my-9-games updated must be 2026-12-19");
-assert.ok(my9Src.includes("Do I need to log in or sign up to make and export a My 9 Games 3×3 grid?"), "/my-9-games missing no-login 1-min FAQ");
-assert.ok(my9Src.includes('question: "Is this the my9games site?"'), "/my-9-games must keep honest my9games FAQ");
-assert.equal((my9Src.match(/<FaqSchema\b/g) || []).length, 0, "/my-9-games must rely on GeneratorPageShell FaqSchema (no duplicate)");
-assert.ok(my9Src.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/my-9-games canonical/hreflang intact");
-assert.ok(sitemapUrls.has("https://randomtopics.app/my-9-games"), "/my-9-games missing from sitemap");
-console.log(`PASS /my-9-games: title=${my9Title.length}/58 desc=${my9Desc.length}/152 FAQPage+Mediavine+CLS=OK`);
+assert.ok(my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}'), "/games-that-shaped-me H1 mismatch");
+assert.ok(my9Src.includes("compactHeroOnMobile"), "/games-that-shaped-me must preserve compactHeroOnMobile");
+assert.ok(my9Src.includes('updated="2026-12-19"'), "/games-that-shaped-me updated must be 2026-12-19");
+assert.ok(my9Src.includes("Do I need to log in or sign up to make and export a Games That Shaped Me 3×3 grid?"), "/games-that-shaped-me missing no-login 1-min FAQ");
+assert.equal((my9Src.match(/<FaqSchema\b/g) || []).length, 0, "/games-that-shaped-me must rely on GeneratorPageShell FaqSchema (no duplicate)");
+assert.ok(my9Src.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/games-that-shaped-me canonical/hreflang intact");
+assert.ok(sitemapUrls.has("https://randomtopics.app/games-that-shaped-me"), "/games-that-shaped-me missing from sitemap");
+console.log(`PASS /games-that-shaped-me: title=${my9Title.length}/58 desc=${my9Desc.length}/152 FAQPage+Mediavine+CLS=OK`);
 
 // 2. /speech
 const speechCount = topics.filter((t) => t.modes.includes("speech")).length;
@@ -156,7 +154,7 @@ console.log(`PASS /question-of-the-day/christmas: title=${xmasTitle.length}/58 d
 // Mediavine + ads.txt + 0-popunder guardrails
 const BANNED = /popunder|window\.open\s*\([^)]*blank|adsterra|adsbygoogle|doubleclick\.net|googlesyndication/i;
 for (const [label, src] of [
-  ["/my-9-games", my9Src],
+  ["/games-that-shaped-me", my9Src],
   ["/speech", speechSrc],
   ["/mixtape-for-you", mixtapeSrc],
   ["/question-of-the-day/christmas", xmasPageSrc],

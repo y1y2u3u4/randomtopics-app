@@ -2,7 +2,7 @@
 // 1) All 5 pages verified for title <=58 chars (absolute, no template suffix), core search term front-loaded,
 //    concrete number/Free/Instant/2026 hook, meta description 140-155 chars (no truncation), and concise H1/intro:
 //    - /headcanon-generator
-//    - /my-9-games
+//    - /games-that-shaped-me
 //    - /last-name-generator
 //    - /random-movie-generator
 //    - /question-of-the-day/christmas
@@ -33,13 +33,13 @@ const extractConst = (src, name, vars = {}) => {
 };
 
 const hcSrc = read("src/app/headcanon-generator/page.tsx");
-const my9Src = read("src/app/my-9-games/page.tsx");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const lnSrc = read("src/app/last-name-generator/page.tsx");
 const mvSrc = read("src/app/random-movie-generator/page.tsx");
 const xmasPageSrc = read("src/app/question-of-the-day/christmas/page.tsx");
 
 assert.match(hcSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/headcanon-generator: must use title.absolute");
-assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games: must use title.absolute");
+assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/games-that-shaped-me: must use title.absolute");
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator: must use title.absolute");
 assert.match(mvSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-movie-generator: must use title.absolute");
 assert.match(xmasPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/question-of-the-day/christmas: must use title.absolute");
@@ -54,12 +54,12 @@ const pages = [
     h1Check: () => hcSrc.includes('heading={["Free Headcanon", "Generator"]}'),
   },
   {
-    path: "/my-9-games",
+    path: "/games-that-shaped-me",
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
-    startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "1-Click"],
-    h1Check: () => my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}'),
+    startsWith: "Games That Shaped Me",
+    titleHooks: ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"],
+    h1Check: () => my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}'),
   },
   {
     path: "/last-name-generator",

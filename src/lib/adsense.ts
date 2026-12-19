@@ -35,7 +35,7 @@ export const ADSENSE_RESULT_PATHS = [
   "/my-9-albums",
   "/random-food-generator",
   "/charades",
-  "/my-9-games",
+  "/games-that-shaped-me",
   "/would-you-rather",
   "/research-topic-generator",
   "/japanese-name-generator",

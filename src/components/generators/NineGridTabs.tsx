@@ -6,7 +6,7 @@ export const NINE_GRID_PAGES: { kind: GridKind; href: string; label: string }[] 
   { kind: "albums", href: "/my-9-albums", label: "💿 Albums" },
   { kind: "songs", href: "/my-9-songs", label: "🎵 Songs" },
   { kind: "artists", href: "/my-9-artists", label: "🎤 Artists" },
-  { kind: "games", href: "/my-9-games", label: "🎮 Games" },
+  { kind: "games", href: "/games-that-shaped-me", label: "🎮 Games That Shaped Me" },
   { kind: "movies", href: "/my-9-movies", label: "🎬 Movies" },
   { kind: "shows", href: "/my-9-shows", label: "📺 Shows" },
   { kind: "anime", href: "/my-9-anime", label: "🌸 Anime" },

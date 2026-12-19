@@ -68,7 +68,7 @@ export default function FourCharactersPage() {
       related={[
         { href: "/my-9-characters", label: "My 9 Characters (3×3)" },
         { href: "/my-9-anime", label: "My 9 Anime" },
-        { href: "/my-9-games", label: "My 9 Games" },
+        { href: "/games-that-shaped-me", label: "Games That Shaped Me" },
         { href: "/my-9-shows", label: "My 9 Shows" },
         { href: "/ship-dynamic-template", label: "Ship Dynamic Template" },
       ]}
@@ -113,7 +113,7 @@ export default function FourCharactersPage() {
           <p>
             Four squares leave room for a reason under every pick, which is what makes this format a conversation starter. If you would rather show nine favorites
             at a glance, use <Link prefetch={false} href="/my-9-characters" className={linkClass}>My 9 Characters</Link>, or the series grids for{" "}
-            <Link prefetch={false} href="/my-9-anime" className={linkClass}>anime</Link>, <Link prefetch={false} href="/my-9-games" className={linkClass}>games</Link> and{" "}
+            <Link prefetch={false} href="/my-9-anime" className={linkClass}>anime</Link>, <Link prefetch={false} href="/games-that-shaped-me" className={linkClass}>Games That Shaped Me</Link> and{" "}
             <Link prefetch={false} href="/my-9-shows" className={linkClass}>TV shows</Link>.
           </p>
         </>

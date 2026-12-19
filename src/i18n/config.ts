@@ -324,7 +324,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/random-color-generator",
   "/fantasy-map-maker",
   "/my-9-albums",
-  "/my-9-games",
+  "/games-that-shaped-me",
   "/my-9-anime",
   "/my-9-movies",
   "/my-9-books",

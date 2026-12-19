@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const FAQ = [
   { question: "How does the 3×3 grid maker work?", answer: "Choose up to nine pictures from your phone or computer. They fill the squares in order; tap two squares to swap them, then press Download PNG." },
   { question: "Are my pictures uploaded?", answer: "No. The grid is drawn in your browser and the pictures never leave your device." },
-  { question: "Is there a template for albums, games, movies, anime or books?", answer: "Yes — use the tabs above the tool to search covers instead of uploading them. For video games, the My 9 Games template finds the box art for you; this page is for grids of your own pictures." },
+  { question: "Is there a template for albums, games, movies, anime or books?", answer: "Yes — use the tabs above the tool to search covers instead of uploading them. For video games, the Games That Shaped Me template finds the box art for you; this page is for grids of your own pictures." },
   { question: "What size is the image?", answer: "1080×1080 pixels by default — the square size Instagram, X and Threads show best. Tick Story size for a 1080×1920 image for Instagram or TikTok stories. There is no watermark." },
 ];
 
@@ -40,12 +40,12 @@ export default function MyNineGridPage() {
       description={DESCRIPTION}
       updated="2026-10-12"
       faq={FAQ}
-      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-games", label: "My 9 Games" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/random-food-generator", label: "Random food generator" }]}
+      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/games-that-shaped-me", label: "Games That Shaped Me" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/random-food-generator", label: "Random food generator" }]}
       inShort="A free 3x3 maker (also called a 3x3 grid maker or 3x3 generator): choose up to nine pictures from your device, reorder them by tapping two squares, give the grid a title and download a 1080×1080 PNG or a story-size image. Everything happens in your browser — your pictures are never uploaded."
       content={
         <>
           <SectionTitle>Any topic, nine pictures</SectionTitle>
-          <p dangerouslySetInnerHTML={{ __html: "The My 9 trend works for anything: K-pop groups, characters, foods, cities, TV shows. Add your nine pictures, give the grid a title like “My 9 Comfort Foods”, and download it. Ranking video games? The <a href=\"/my-9-games\" class=\"text-[var(--neon-cyan)] hover:underline\">My 9 Games template</a> searches games and adds the box art for you." }} />
+          <p dangerouslySetInnerHTML={{ __html: "The My 9 trend works for anything: K-pop groups, characters, foods, cities, TV shows. Add your nine pictures, give the grid a title like “My 9 Comfort Foods”, and download it. Ranking video games? The <a href=\"/games-that-shaped-me\" class=\"text-[var(--neon-cyan)] hover:underline\">Games That Shaped Me template</a> searches games and adds the box art for you." }} />
           <SectionTitle>How We See Each Other (2-Person Template)</SectionTitle>
           <p>Switch to the <strong>How We See Each Other (2-Person)</strong> mode above for the viral couple or best-friend 9-grid challenge. Customize the 9 prompts (Animal, Place, Color, Food, Season, Drink, Vibe, Object, Song / Hobby), let Person A fill and lock their grid without spoilers, pass the device to Person B, then reveal and download one HD side-by-side comparison PNG.</p>
           <SectionTitle>Tips</SectionTitle>

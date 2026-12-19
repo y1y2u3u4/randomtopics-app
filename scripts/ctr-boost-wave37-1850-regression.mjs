@@ -100,7 +100,7 @@ assert.ok(wuSrc.includes("What's your Wu-Tang name? Type any name below (or tap 
 assert.ok(wuSrc.includes("compactHeroOnMobile"), "/wu-tang-name-generator compactHeroOnMobile intact");
 assert.equal((wuSrc.match(/<FaqSchema\b/g) || []).length, 0, "/wu-tang-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!wuSrc.includes("next/link"), "/wu-tang-name-generator must use native <a href>");
-for (const href of ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/my-9-games", "/band-name-generator", "/mixtape-for-you"]) {
+for (const href of ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/games-that-shaped-me", "/band-name-generator", "/mixtape-for-you"]) {
   assert.ok(wuSrc.includes(`href: "${href}"`), `/wu-tang-name-generator missing cross-link ${href}`);
   assert.ok(sitemapUrls.has(`https://randomtopics.app${href}`), `/wu-tang-name-generator cross-link ${href} missing from sitemap`);
 }
@@ -126,7 +126,7 @@ assert.ok(mxSrc.includes("Make a Mixtape for You cassette for a friend, partner,
 assert.ok(mxSrc.includes("compactHeroOnMobile"), "/mixtape-for-you compactHeroOnMobile intact");
 assert.equal((mxSrc.match(/<FaqSchema\b/g) || []).length, 0, "/mixtape-for-you delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!mxSrc.includes("next/link"), "/mixtape-for-you must use native <a href>");
-for (const href of ["/random-album-generator", "/my-9-songs", "/my-9-albums", "/my-9-artists", "/my-9-grid", "/friends-wrapped", "/band-name-generator", "/date-ideas-generator", "/aesthetic-bio-maker", "/my-9-movies", "/my-9-games", "/wu-tang-name-generator"]) {
+for (const href of ["/random-album-generator", "/my-9-songs", "/my-9-albums", "/my-9-artists", "/my-9-grid", "/friends-wrapped", "/band-name-generator", "/date-ideas-generator", "/aesthetic-bio-maker", "/my-9-movies", "/games-that-shaped-me", "/wu-tang-name-generator"]) {
   assert.ok(mxSrc.includes(`href: "${href}"`), `/mixtape-for-you missing cross-link ${href}`);
   assert.ok(sitemapUrls.has(`https://randomtopics.app${href}`), `/mixtape-for-you cross-link ${href} missing from sitemap`);
 }

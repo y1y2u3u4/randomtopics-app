@@ -88,7 +88,7 @@ const pages = [
     startsWith: "Wu-Tang Name Generator:",
     titleHooks: ["Free", "Wu-Tang Clan Rap Name"],
     descHooks: ["free wu-tang clan & wutang generator", "instant rap alias", "25,500 combos", "png card", "no login"],
-    relatedHrefs: ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/my-9-games"],
+    relatedHrefs: ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/games-that-shaped-me"],
     extra: () =>
       wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Wu-Tang Clan Rap Name"]}') &&
       wuSrc.includes("Can I generate Wu-Tang Clan names for friends, groups, or playlists?") &&

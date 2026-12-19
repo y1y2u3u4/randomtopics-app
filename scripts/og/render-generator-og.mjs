@@ -42,7 +42,7 @@ const CARDS = [
   { id: "color", slug: "random-color-generator", title: "Random Color Generator", line: "HEX, RGB & HSL palettes — lock & copy", chips: ["#F98743", "#39ABBC", "#AADE68"], swatches: true },
   // My 9 pages: no illustration, a code-drawn 3×3 mosaic (real covers are not site art).
   { id: "my9", slug: "my-9-albums", title: "My 9 Albums", line: "Your 3×3 album grid — free, no watermark", chips: ["Search any album", "Tap 9 covers", "Download PNG"], mosaic: true },
-  { id: "my9", slug: "my-9-games", title: "My 9 Games", line: "Your 3×3 favorite games grid — free", chips: ["Console, PC & retro", "Tap 9 covers", "Download PNG"], mosaic: true },
+  { id: "games-that-shaped-me", slug: "games-that-shaped-me", title: "Games That Shaped Me", line: "Your 3×3 favorite games grid — free", chips: ["Console, PC & retro", "Tap 9 covers", "Download PNG"], heading: ["Games That", "Shaped Me"] },
   { id: "my9", slug: "my-9-movies", title: "My 9 Movies", line: "Your 3×3 favorite movies grid — free", chips: ["Search any film", "Tap 9 posters", "Square or story PNG"], mosaic: true },
   { id: "my9", slug: "my-9-books", title: "My 9 Books", line: "Your 3×3 favorite books grid — free", chips: ["Search any book", "Tap 9 covers", "Square or story PNG"], mosaic: true },
   { id: "my9", slug: "my-9-anime", title: "My 9 Anime", line: "Your 3×3 favorite anime grid — free", chips: ["Series & films", "Tap 9 posters", "Download PNG"], mosaic: true },
