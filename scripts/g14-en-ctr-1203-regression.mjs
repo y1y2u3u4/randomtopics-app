@@ -24,9 +24,9 @@ const pages = [
   {
     path: "/random-number-generator",
     pageFile: "src/app/random-number-generator/page.tsx",
-    expectedTitle: "Random Number Generator (1–100, 1 or 2 & Custom Range)",
+    expectedTitle: "Random Number Generator 1-100: 1 or 2 & Any Range (Free)",
     expectedDesc:
-      "Free 1-click number generator 1-100, 1 or 2 & custom range (no repeats). Pick 1–1,000 numbers for raffles, class or games, sort & copy. No signup.",
+      "Free 1-click random number generator 1-100, 1 or 2 (50/50) & custom range! Draw 1–1,000 unique numbers (no repeats), sort, copy or CSV. No login.",
     inSitemap: "random-number-generator",
   },
   {

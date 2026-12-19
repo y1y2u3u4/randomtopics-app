@@ -69,8 +69,8 @@ check(
   "/charades/christmas links to /classroom-packs#christmas-hangman",
 );
 check(
-  charadesPage.includes("const TITLE = `Christmas Charades: ${COUNT} Free Words, Generator & Timer`;"),
-  "/charades/christmas title unchanged",
+  charadesPage.includes("const TITLE = `Christmas Charades Generator: ${COUNT} Free Words + Timer`;"),
+  "/charades/christmas title matches Wave-37 CTR title",
 );
 
 console.log(`PASS ${checks} Christmas Hangman classroom pack assertions.`);

@@ -41,10 +41,12 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-18 #1735 Wave-17, 141 chars): `Tap this free Yo Mama randomizer for instant funny jokes—roll ${YO_MAMA_JOKES.length} clean one-liners or ${combinations} absurd remixes in 6 themes. 1-click copy, no signup.`
 // Old title (rollback, 2026-12-19 #1772 Wave-27, 58 chars): `Yo Mama Randomizer: Free Joke Generator (${totalJokes} Jokes, 1-Tap)`
 // Old desc  (rollback, 2026-12-19 #1772 Wave-27, 154 chars): `Roll instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer & joke generator with ${YO_MAMA_JOKES.length} funny lines + ${combinations} absurd remixes in 6 themes. No signup.`
+// Old title (rollback, 2026-12-19 #1850 pre-Wave-37, 57 chars): `Yo Mama Randomizer: Free Joke Generator — ${totalJokes} Jokes, Fast`
+// Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 148 chars): `Get instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer with ${YO_MAMA_JOKES.length} funny lines & ${combinations} absurd remixes in 6 themes—no repeats, no signup.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
 const totalJokes = YO_MAMA_JOKES.length + combinations;
-const title = `Yo Mama Randomizer: Free Joke Generator — ${totalJokes} Jokes, Fast`;
-const description = `Get instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer with ${YO_MAMA_JOKES.length} funny lines & ${combinations} absurd remixes in 6 themes—no repeats, no signup.`;
+const title = `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes (1-Click Remix)`;
+const description = `Spin this free Yo Mama randomizer & joke generator in 1 click! Roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, no login.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -71,9 +73,9 @@ export default function Page() {
       <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
           <header className="py-3 sm:py-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Free instant joke generator · {totalJokes} jokes &amp; remixes · 1-click · No login</p>
-            <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: {totalJokes} Instant Funny Jokes</h1>
-            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Click Another joke below for {YO_MAMA_JOKES.length} clean funny one-liners or remix {combinations} absurd pairs in 6 themes—1-click copy, no repeats, no login.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Free instant joke generator · {totalJokes} funny jokes &amp; remixes · 1-click · No login</p>
+            <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: {totalJokes} Free Funny Jokes &amp; Remixes</h1>
+            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Tap Another joke below for an instant clean Yo Mama joke from {YO_MAMA_JOKES.length} funny lines, or remix {combinations} absurd pairs in 6 themes—1-click copy, no repeats.</p>
           </header>
           <YoMamaRandomizer />
           <div className="mt-2 text-center">
@@ -127,6 +129,8 @@ export default function Page() {
               { href: "/wheel-of-names", label: "Wheel of names" },
               { href: "/wu-tang-name-generator", label: "Wu-Tang name generator" },
               { href: "/truth-or-dare", label: "Truth or dare generator" },
+              { href: "/most-likely-to", label: "Most likely to questions" },
+              { href: "/hot-seat-questions", label: "Hot seat questions" },
             ].map((item) => (
               <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center underline">{item.label}</a>
             ))}

@@ -64,10 +64,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648 Jokes", "Free Joke Generator", "Fast"],
-    descHooks: ["free", "yo mama randomizer", "yo mama joke", "72", "576", "6 themes", "1 tap", "no signup"],
+    titleHooks: ["648 Free Funny Jokes", "1-Click Remix"],
+    descHooks: ["free", "yo mama randomizer", "joke generator", "72", "576", "6 themes", "1 click", "no login"],
     extraCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: {totalJokes} Instant Funny Jokes</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: {totalJokes} Free Funny Jokes &amp; Remixes</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("Can I filter yo mama jokes by theme and copy them with no signup?") &&
       ymSrc.includes('dateTime="2026-12-19"') &&
@@ -83,10 +83,10 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Wu-Tang Clan Name", "1-Click"],
-    descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no signup"],
+    titleHooks: ["Free", "Wu-Tang Clan Rap Name"],
+    descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no login"],
     extraCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Instant Clan Name"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Wu-Tang Clan Rap Name"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
       wuSrc.includes("Is this Wu-Tang name generator free with no signup?") &&
       wuSrc.includes('updated="2026-12-19"') &&

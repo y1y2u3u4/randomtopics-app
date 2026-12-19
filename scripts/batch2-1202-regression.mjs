@@ -54,8 +54,8 @@ const pages = [
       totalJokes: ym.YO_MAMA_JOKES.length + ym.YO_MAMA_SETUPS.length * ym.YO_MAMA_ENDINGS.length,
     },
     startsWith: "Yo Mama Randomizer",
-    titleMust: ["Free", "Joke Generator", "648 Jokes"],
-    descMust: ["yo mama", "1 tap", "no signup"],
+    titleMust: ["648 Free Funny Jokes", "1-Click Remix"],
+    descMust: ["yo mama", "joke generator", "1 click", "no login"],
   },
   {
     path: "/my-9-albums",

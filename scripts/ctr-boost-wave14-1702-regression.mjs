@@ -100,12 +100,12 @@ const pages = [
     src: numSrc,
     title: extractConst(numSrc, "TITLE"),
     desc: extractConst(numSrc, "DESCRIPTION"),
-    titleHooks: ["Random Number Generator", "1–100", "1 or 2", "Custom Range"],
-    descHooks: ["1-click", "number generator 1-100", "1 or 2", "custom range", "no repeats", "1–1,000", "sort & copy", "no signup"],
+    titleHooks: ["Random Number Generator 1-100", "1 or 2", "Any Range", "Free"],
+    descHooks: ["1-click", "number generator 1-100", "1 or 2", "custom range", "no repeats", "1–1,000", "sort, copy", "no login"],
     extra: () =>
-      numSrc.includes('heading={["Random Number Generator:", "1–100, 1 or 2 & Custom Range"]}') &&
+      numSrc.includes('heading={["Random Number Generator 1-100:", "1 or 2 & Custom Range"]}') &&
       numSrc.includes("Can I pick custom-range numbers 1–100 with no repeats for a raffle or giveaway?") &&
-      numSrc.includes('updated="2026-12-18"') &&
+      numSrc.includes('updated="2026-12-19"') &&
       !numSrc.includes("next/link"),
   },
 ];

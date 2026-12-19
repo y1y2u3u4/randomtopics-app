@@ -13,9 +13,11 @@ const PATH = "/mixtape-for-you";
 // Old desc  (rollback, 2026-12-18 pre-Wave-20, 146 chars): "Make a mixtape for you or a friend online in 2 min: pick a cassette, add 6–12 songs & a note, send a share link or PNG. Free, no login (unofficial)."
 // Old title (rollback, 2026-12-19 pre-Wave-31, 57 chars): "Mixtape for You: Online Cassette Web App (Free, No Login)"
 // Old desc  (rollback, 2026-12-19 pre-Wave-31, 146 chars): "Make a mixtape for you or a friend in 2 min: 6 cassette styles, 6–12 Spotify/YouTube songs & note, share link or PNG. Free, no login (unofficial)."
-const TITLE = "Mixtape for You: Make a Cassette Web App Free (No Login)";
+// Old title (rollback, 2026-12-19 #1850 pre-Wave-37, 56 chars): "Mixtape for You: Make a Cassette Web App Free (No Login)"
+// Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 144 chars): "Make a mixtape for you or a friend in 1 min: 6 cassette styles, 6–12 Spotify/YouTube songs, note, share link & PNG. Free, no login (unofficial)."
+const TITLE = "Mixtape for You: Free Cassette Playlist Maker (No Login)";
 const DESCRIPTION =
-  "Make a mixtape for you or a friend in 1 min: 6 cassette styles, 6–12 Spotify/YouTube songs, note, share link & PNG. Free, no login (unofficial).";
+  "Make a Mixtape for You cassette in 1 min: 6 styles, 6–12 Spotify/YouTube songs & a note, instant share link or PNG. Free, no login (unofficial).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -83,8 +85,8 @@ export default function MixtapeForYouPage() {
       compactHeroOnMobile
       path={PATH}
       name="Mixtape for You"
-      heading={["Mixtape for You:", "Free Online Cassette Maker & Web App"]}
-      intro={`Make a digital cassette for a friend or crush in 1 minute: ${STYLES.length} cassette styles, 6–${MAX_TRACKS} Spotify or YouTube songs & a personal note, plus an instant share link or PNG. Free, no login.`}
+      heading={["Mixtape for You:", "Free Digital Cassette Playlist Maker"]}
+      intro={`Make a Mixtape for You cassette for a friend, partner, or crush in 1 minute: choose ${STYLES.length} retro styles, add 6–${MAX_TRACKS} Spotify or YouTube songs & a note, then copy a private link or 1080×1350 PNG—free, no login.`}
       description={DESCRIPTION}
       updated="2026-12-19"
       faq={FAQ}
@@ -99,6 +101,8 @@ export default function MixtapeForYouPage() {
         { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/my-9-movies", label: "My 9 movies grid" },
+        { href: "/my-9-games", label: "My 9 games grid" },
+        { href: "/wu-tang-name-generator", label: "Wu-Tang name generator" },
       ]}
       inShort={
         <>

@@ -110,13 +110,13 @@ assert.ok(mixtapeDesc.length >= 140 && mixtapeDesc.length <= 152, `/mixtape-for-
 assert.ok(mixtapeTitle.startsWith("Mixtape for You:"), `/mixtape-for-you title must front-load "Mixtape for You:": ${mixtapeTitle}`);
 assert.ok(!mixtapeTitle.includes("| RandomTopics"), "/mixtape-for-you must not append brand suffix");
 assert.match(mixtapeSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/mixtape-for-you must use title.absolute");
-for (const h of ["Make a Cassette", "Web App", "Free", "No Login"]) {
+for (const h of ["Free Cassette Playlist Maker", "No Login"]) {
   assert.ok(mixtapeTitle.includes(h), `/mixtape-for-you title missing "${h}" -> ${mixtapeTitle}`);
 }
-for (const h of ["make a mixtape for you", "6 cassette styles", "6–12 spotify/youtube songs", "share link", "png", "free, no login", "unofficial"]) {
+for (const h of ["make a mixtape for you", "6 styles", "6–12 spotify/youtube songs", "share link", "png", "free, no login", "unofficial"]) {
   assert.ok(mixtapeDesc.toLowerCase().includes(h), `/mixtape-for-you desc missing "${h}" -> ${mixtapeDesc}`);
 }
-assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Online Cassette Maker & Web App"]}'), "/mixtape-for-you H1 mismatch");
+assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Digital Cassette Playlist Maker"]}'), "/mixtape-for-you H1 mismatch");
 assert.ok(mixtapeSrc.includes("compactHeroOnMobile"), "/mixtape-for-you must preserve compactHeroOnMobile");
 assert.ok(mixtapeSrc.includes('updated="2026-12-19"'), "/mixtape-for-you updated must be 2026-12-19");
 assert.ok(mixtapeSrc.includes('question: "Can I make a mixtape for you or a friend online with no login?"'), "/mixtape-for-you missing no-login online FAQ");

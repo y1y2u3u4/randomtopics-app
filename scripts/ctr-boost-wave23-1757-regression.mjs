@@ -124,17 +124,17 @@ const numTitle = extractConst(numSrc, "TITLE");
 const numDesc = extractConst(numSrc, "DESCRIPTION");
 assert.ok(numTitle.length >= 50 && numTitle.length <= 58, `/random-number-generator title ${numTitle.length}/50-58: ${numTitle}`);
 assert.ok(numDesc.length >= 140 && numDesc.length <= 148, `/random-number-generator desc ${numDesc.length}/140-148: ${numDesc}`);
-assert.equal(numTitle, "Random Number Generator (1–100, 1 or 2 & Custom Range)", `/random-number-generator exact Wave-23 title: ${numTitle}`);
+assert.equal(numTitle, "Random Number Generator 1-100: 1 or 2 & Any Range (Free)", `/random-number-generator exact title: ${numTitle}`);
 assert.ok(!numTitle.includes("| RandomTopics"), "/random-number-generator must not append brand suffix");
 assert.match(numSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-number-generator must use title.absolute");
-for (const h of ["1-click", "number generator 1-100", "1 or 2", "custom range", "no repeats", "1–1,000", "sort & copy", "no signup"]) {
+for (const h of ["1-click", "number generator 1-100", "1 or 2", "custom range", "no repeats", "1–1,000", "sort, copy", "no login"]) {
   assert.ok(numDesc.toLowerCase().includes(h), `/random-number-generator desc missing "${h}" -> ${numDesc}`);
 }
-assert.ok(numSrc.includes('heading={["Random Number Generator:", "1–100, 1 or 2 & Custom Range"]}'), "/random-number-generator H1 aligned");
+assert.ok(numSrc.includes('heading={["Random Number Generator 1-100:", "1 or 2 & Custom Range"]}'), "/random-number-generator H1 aligned");
 assert.ok(numSrc.includes("compactHeroOnMobile"), "/random-number-generator compactHeroOnMobile intact");
 assert.ok(numSrc.includes("inShort="), "/random-number-generator inShort direct answer present");
 assert.ok(numSrc.includes("How do I generate a random number 1 or 2 (50/50)?"), "/random-number-generator Wave-23 1-or-2 FAQ present");
-assert.ok(numSrc.includes('updated="2026-12-18"'), "/random-number-generator updated date fresh");
+assert.ok(numSrc.includes('updated="2026-12-19"'), "/random-number-generator updated date fresh");
 assert.ok(!numSrc.includes("next/link"), "/random-number-generator must use native <a href> for Mediavine full-document loads");
 assert.equal((numSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-number-generator delegates single <FaqSchema> to GeneratorPageShell");
 for (const href of ["/1-or-2", "/number-randomizer", "/coin-flip", "/random-date-generator", "/percentage-calculator", "/spin-the-wheel", "/dice-roller", "/flip-a-coin", "/random-letter-generator", "/wheel-of-names"]) {
