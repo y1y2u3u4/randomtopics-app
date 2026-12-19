@@ -25,8 +25,11 @@ const PATH = "/es/generador-de-palabras-aleatorias";
 // Rollback 2026-12-18 (Item #1754 Wave-22):
 // old TITLE (53): `Generador de Palabras Aleatorias Online Gratis (${WORDS.es.length})`
 // old DESCRIPTION (147): `Generador de palabras aleatorias online gratis: 1–50 de ${WORDS.es.length} en español (1 clic): sustantivo, verbo, adjetivo, letra, Basta o mímica. Sin registro.`
-const TITLE = `Palabras Aleatorias: Generador Online Gratis, 1–50 (${WORDS.es.length})`;
-const DESCRIPTION = `Palabras aleatorias online gratis: genera 1–50 de ${WORDS.es.length} en español (1 clic) por sustantivo, verbo, adjetivo, letra, Basta o mímica. Sin registro.`;
+// Rollback 2026-12-19 (Item #1835 pre-Wave-34):
+// old TITLE (57): `Palabras Aleatorias: Generador Online Gratis, 1–50 (${WORDS.es.length})`
+// old DESCRIPTION (153): `Palabras aleatorias online gratis: genera 1–50 de ${WORDS.es.length} en español (1 clic) por sustantivo, verbo, adjetivo, letra, Basta o mímica. Sin registro.`
+const TITLE = `Palabras Aleatorias: 1–50 en 1 Clic y Copia Gratis (${WORDS.es.length})`;
+const DESCRIPTION = `Genera y copia 1–50 palabras aleatorias en 1 clic (${WORDS.es.length} en español): sustantivo, verbo, adjetivo, letra, Basta o mímica. Gratis y sin registro.`;
 
 const SOCIAL = generatorSocial({ card: "es-generador-de-palabras-aleatorias", title: TITLE, description: DESCRIPTION, alt: "Generador de palabras aleatorias — diccionario con tarjetas de palabras" });
 
@@ -96,10 +99,10 @@ export default function GeneradorDePalabrasPage() {
       locale="es"
       path={PATH}
       name="Palabras Aleatorias: Generador Online Gratis"
-      heading={["Palabras Aleatorias:", `Generador Online Gratis (${WORDS.es.length})`]}
-      intro={`Genera de 1 a 50 palabras aleatorias online gratis en 1 clic (${WORDS.es.length} en español): filtra por sustantivo, verbo, adjetivo, letra A–Z/Ñ, freestyle, Basta o mímica. Sin registro.`}
+      heading={["Palabras Aleatorias:", `Genera y Copia 1–50 Gratis (${WORDS.es.length})`]}
+      intro={`Genera y copia de 1 a 50 palabras aleatorias en 1 clic entre ${WORDS.es.length} en español sin repetir. Filtra por sustantivo, verbo, adjetivo, letra A–Z/Ñ, freestyle, Basta o mímica — gratis y sin registro.`}
       compactHeroOnMobile
-      inShort={`Generador de palabras aleatorias online gratis en español con ${WORDS.es.length} palabras reales: saca de 1 a 50 en 1 clic sin repetir, filtra por sustantivo, verbo, adjetivo, dificultad, letra inicial (A–Z y Ñ), freestyle, Basta o modo Pictionary/mímica, y copia la lista al instante sin registro.`}
+      inShort={`Generador de palabras aleatorias online gratis en español con ${WORDS.es.length} palabras reales: saca y copia de 1 a 50 en 1 clic sin repetir, filtra por sustantivo, verbo, adjetivo, dificultad, letra inicial (A–Z y Ñ), freestyle, Basta o modo Pictionary/mímica — 100 % gratis y sin registro.`}
       description={DESCRIPTION}
       updated="2026-12-19"
       faq={FAQ}

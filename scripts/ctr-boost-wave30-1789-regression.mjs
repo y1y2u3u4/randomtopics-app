@@ -106,8 +106,8 @@ const pages = [
     title: extractConst(nickSrc, "TITLE"),
     desc: extractConst(nickSrc, "DESCRIPTION"),
     startsWith: "Nickname Generator:",
-    titleHooks: ["150+", "Cute, Funny, Cool & Custom", "Free"],
-    descHooks: ["free nickname generator", "150+ cute, funny, cool, gaming & bff nicknames", "50 custom picks", "1-click copy & save", "no login"],
+    titleHooks: ["150+", "Free Ideas & Custom Maker", "1-Tap"],
+    descHooks: ["generate & copy nickname ideas", "150+ cute, funny, cool, gaming & bff picks", "50 custom nicknames", "1 click", "no signup"],
     linkTargets: [
       "/discord-name-generator",
       "/username-generator",
@@ -127,7 +127,7 @@ const pages = [
     checkLinks: (href) => nickSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(nickSrc) &&
-      nickSrc.includes('heading={["Nickname Generator:", "150+ Cute, Funny, Cool & Custom Nicknames"]}') &&
+      nickSrc.includes('heading={["Nickname Generator:", "150+ Free Ideas & 1-Click Custom Maker"]}') &&
       nickSrc.includes("compactHeroOnMobile") &&
       nickSrc.includes('const UPDATED = "2026-12-19"') &&
       nickSrc.includes("How do I find a catchy nickname for myself, a friend, or a social bio?") &&
@@ -174,8 +174,8 @@ const pages = [
     title: extractConst(esWordsSrc, "TITLE", { "WORDS.es.length": WORDS.es.length }),
     desc: extractConst(esWordsSrc, "DESCRIPTION", { "WORDS.es.length": WORDS.es.length }),
     startsWith: "Palabras Aleatorias:",
-    titleHooks: ["Palabras Aleatorias:", "Generador Online Gratis", "1–50", String(WORDS.es.length)],
-    descHooks: ["palabras aleatorias online gratis", "1–50", String(WORDS.es.length), "1 clic", "sustantivo", "verbo", "adjetivo", "letra", "basta", "mímica", "sin registro"],
+    titleHooks: ["Palabras Aleatorias:", "1–50", "Copia Gratis", String(WORDS.es.length)],
+    descHooks: ["genera y copia 1–50 palabras aleatorias", "1–50", String(WORDS.es.length), "1 clic", "sustantivo", "verbo", "adjetivo", "letra", "basta", "mímica", "sin registro"],
     linkTargets: [
       "/es/palabras-para-pictionary",
       "/es/ruleta-de-letras",
@@ -196,7 +196,7 @@ const pages = [
     checkLinks: (href) => esWordsSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(esWordsSrc) &&
-      esWordsSrc.includes('heading={["Palabras Aleatorias:", `Generador Online Gratis (${WORDS.es.length})`]}') &&
+      esWordsSrc.includes('heading={["Palabras Aleatorias:", `Genera y Copia 1–50 Gratis (${WORDS.es.length})`]}') &&
       esWordsSrc.includes("compactHeroOnMobile") &&
       esWordsSrc.includes('updated="2026-12-19"') &&
       esWordsSrc.includes("¿Cómo sacar palabras aleatorias en español rápido para juegos, clase o escritura?") &&

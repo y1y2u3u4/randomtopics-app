@@ -70,10 +70,10 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Real Surnames", "by Origin", "Free"],
-    descHooks: ["random last name generator", "485+", "22 origins", "meanings", "no login"],
+    titleHooks: ["485+", "Real Surnames", "1 Click", "Free"],
+    descHooks: ["random last names", "485+", "22 origins", "meanings", "no signup"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "485+ Real Surnames by Origin & Meaning"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "1-Click 485+ Real Surnames & Meanings"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-19"') &&
       lnSrc.includes("Can I generate a full first and last name together?"),
@@ -83,8 +83,8 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Funny & Deep"],
-    descHooks: ["70 random questions to ask your friends", "instant 1-click picker", "PDF", "no login"],
+    titleHooks: ["70", "Free", "1-Click"],
+    descHooks: ["70 random questions to ask your friends", "1-click picker", "PDF", "no signup"],
     extraCheck: () =>
       friendsArticle.heroTitle.includes("Random Questions to Ask Your Friends") &&
       friendsArticle.heroTitle.includes("70") &&

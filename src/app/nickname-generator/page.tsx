@@ -17,9 +17,11 @@ const UPDATED = "2026-12-19";
 // Old desc  (rollback, 2026-12-17 #1676 Wave-10, 146 chars): "Free nickname generator with 150+ cute, funny, gaming, cool & BFF nicknames. Enter a name for instant custom ideas, 1-click copy & save — no login."
 // Old title (rollback, 2026-12-18 #1753 Wave-21, 58 chars): "Nickname Generator: 150+ Cute, Funny & Gaming Ideas (Free)"
 // Old desc  (rollback, 2026-12-18 #1753 Wave-21, 147 chars): "Free nickname generator: 150+ cute, funny, gaming, cool & BFF nickname ideas, or enter any name for 50 custom picks. 1-click copy & save — no login."
-const TITLE = "Nickname Generator: 150+ Cute, Funny, Cool & Custom (Free)";
+// Old title (rollback, 2026-12-19 #1835 pre-Wave-34, 58 chars): "Nickname Generator: 150+ Cute, Funny, Cool & Custom (Free)"
+// Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 147 chars): "Free nickname generator: roll 150+ cute, funny, cool, gaming & BFF nicknames, or enter any name for 50 custom picks. 1-click copy & save, no login."
+const TITLE = "Nickname Generator: 150+ Free Ideas & Custom Maker (1-Tap)";
 const DESCRIPTION =
-  "Free nickname generator: roll 150+ cute, funny, cool, gaming & BFF nicknames, or enter any name for 50 custom picks. 1-click copy & save, no login.";
+  "Generate & copy nickname ideas in 1 click: 150+ cute, funny, cool, gaming & BFF picks or type a name for 50 custom nicknames. Free, no signup.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",
@@ -125,8 +127,8 @@ export default function NicknameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Nickname Generator"
-      heading={["Nickname Generator:", "150+ Cute, Funny, Cool & Custom Nicknames"]}
-      intro={`Roll ${CURATED_NICKNAMES.length}+ cute, funny, cool, gaming & BFF nicknames in 1 click, or enter any name for 50 instant custom picks — 1-click copy & save free, no login.`}
+      heading={["Nickname Generator:", "150+ Free Ideas & 1-Click Custom Maker"]}
+      intro={`Generate & copy nickname ideas in 1 click—roll ${CURATED_NICKNAMES.length}+ cute, funny, cool, gaming & BFF picks or enter any name for 50 custom nicknames. 100% free, no signup.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}

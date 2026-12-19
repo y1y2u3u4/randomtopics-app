@@ -28,9 +28,11 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-18 #1746 Wave-19, 147 chars): "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese & more). Copy, no login."
 // Old title (rollback, 2026-12-18 #1754 Wave-22, 58 chars): "Random Last Name Generator: 485+ Real Surnames (No Signup)"
 // Old desc  (rollback, 2026-12-18 #1754 Wave-22, 146 chars): "Instant random last name generator: roll 1–20 of 485+ realistic surnames with meanings across 22 origins (Irish, Italian, Japanese)—free, no signup."
-const TITLE = "Last Name Generator: 485+ Real Surnames by Origin (Free)";
+// Old title (rollback, 2026-12-19 #1835 pre-Wave-34, 56 chars): "Last Name Generator: 485+ Real Surnames by Origin (Free)"
+// Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 146 chars): "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese)—1-click copy, no login."
+const TITLE = "Last Name Generator: 485+ Real Surnames in 1 Click (Free)";
 const DESCRIPTION =
-  "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese)—1-click copy, no login.";
+  "Generate & copy 1–20 random last names in 1 click: 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese). Free, no signup.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — 485+ real surnames by origin and meaning" });
 
@@ -159,8 +161,8 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Last Name Generator:", "485+ Real Surnames by Origin & Meaning"]}
-      intro={`Generate 1–20 random last names in 1 click from ${LAST_NAMES.length}+ real surnames with meanings across ${Object.keys(ORIGIN_LABELS).length} origins for stories, characters & RPGs — free, no login.`}
+      heading={["Last Name Generator:", "1-Click 485+ Real Surnames & Meanings"]}
+      intro={`Generate & copy 1–20 random last names in 1 click from ${LAST_NAMES.length}+ real surnames across ${Object.keys(ORIGIN_LABELS).length} origins—complete with etymology & share links. 100% free, no signup.`}
       description={DESCRIPTION}
       updated="2026-12-19"
       compactHeroOnMobile

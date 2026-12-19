@@ -37,9 +37,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-18 #1714 Wave-16, 146 chars): "Generador de temas de conversación gratis: saca 320 preguntas en 1 clic (16 categorías) para pareja, amigos, citas o WhatsApp. Copia sin registro."
   // Old title (rollback, 2026-12-18 #1766 Wave-25, 55 chars): "Temas de Conversación: 320 Preguntas | Generador Gratis"
   // Old desc  (rollback, 2026-12-18 #1766 Wave-25, 145 chars): "Generador gratis con 320 temas de conversación en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp + 12 con repreguntas. Sin registro."
-  title: { absolute: "Temas de Conversación: 320 Preguntas para Hablar (Gratis)" },
+  // Old title (rollback, 2026-12-19 #1835 pre-Wave-34, 57 chars): "Temas de Conversación: 320 Preguntas para Hablar (Gratis)"
+  // Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 145 chars): "Genera 320 temas de conversación para hablar en 1 clic: pareja, amigos, citas o WhatsApp (16 categorías) + 12 con repreguntas. Gratis sin registro."
+  title: { absolute: "Temas de Conversación: 320 Ideas Gratis (1 Clic y Copiar)" },
   description:
-    "Genera 320 temas de conversación para hablar en 1 clic: pareja, amigos, citas o WhatsApp (16 categorías) + 12 con repreguntas. Gratis sin registro.",
+    "Saca y copia 320 temas de conversación en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp + 12 con repreguntas. Gratis, sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -59,9 +61,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación: 320 Preguntas para Hablar (Gratis)",
+    title: "Temas de Conversación: 320 Ideas Gratis (1 Clic y Copiar)",
     description:
-      "Genera 320 temas de conversación para hablar en 1 clic: pareja, amigos, citas o WhatsApp (16 categorías) + 12 con repreguntas. Gratis sin registro.",
+      "Saca y copia 320 temas de conversación en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp + 12 con repreguntas. Gratis, sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -150,8 +152,8 @@ export default function ConversationPageEs() {
           initialMode="conversation"
           locale="es"
           compactMobileHero
-          title="Temas de Conversación: 320 Preguntas para Hablar Gratis"
-          subtitle="¿Sin tema para hablar? Genera 320 temas de conversación al azar en 1 clic (16 categorías para pareja, amigos, citas o WhatsApp) + 12 con repreguntas y copia al instante. Gratis y sin registro."
+          title="Temas de Conversación: 320 Ideas Gratis en 1 Clic"
+          subtitle="¿No sabes de qué hablar? Genera al instante entre 320 temas de conversación en 16 categorías (pareja, amigos, citas o WhatsApp) y copia en 1 clic — gratis y sin registro."
           heroLinks={
             <nav aria-label="Empieza a conversar" className="mt-3 flex flex-wrap justify-center gap-3 text-sm">
               <a href="#preguntas-para-conversar" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--neon-cyan)] hover:underline">Ver 12 preguntas y repreguntas</a>
@@ -389,12 +391,12 @@ export default function ConversationPageEs() {
             name: "Temas de Conversación",
             url: `${SITE_URL}/es/conversation`,
             description:
-              "Genera 320 temas de conversación para hablar en 1 clic: pareja, amigos, citas o WhatsApp (16 categorías) + 12 con repreguntas. Gratis sin registro.",
+              "Saca y copia 320 temas de conversación en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp + 12 con repreguntas. Gratis, sin registro.",
             applicationCategory: "UtilitiesApplication",
             operatingSystem: "Any",
             inLanguage: "es",
             isAccessibleForFree: true,
-            dateModified: "2026-12-18",
+            dateModified: "2026-12-19",
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           }),
         }}

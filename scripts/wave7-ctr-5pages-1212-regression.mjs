@@ -129,11 +129,11 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320 Preguntas", "para Hablar", "Gratis"],
-    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "gratis sin registro"],
+    titleHooks: ["320 Ideas Gratis", "1 Clic y Copiar"],
+    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "gratis, sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"') &&
-      esConvSrc.includes("Genera 320 temas de conversación al azar en 1 clic"),
+      esConvSrc.includes('title="Temas de Conversación: 320 Ideas Gratis en 1 Clic"') &&
+      esConvSrc.includes("Genera al instante entre 320 temas de conversación"),
   },
 ];
 
