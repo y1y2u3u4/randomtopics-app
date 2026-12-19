@@ -19,9 +19,11 @@ const UPDATED = "2026-12-19";
 // Old desc  (rollback, 2026-12-18 #1753 Wave-21, 147 chars): "Free nickname generator: 150+ cute, funny, gaming, cool & BFF nickname ideas, or enter any name for 50 custom picks. 1-click copy & save — no login."
 // Old title (rollback, 2026-12-19 #1835 pre-Wave-34, 58 chars): "Nickname Generator: 150+ Cute, Funny, Cool & Custom (Free)"
 // Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 147 chars): "Free nickname generator: roll 150+ cute, funny, cool, gaming & BFF nicknames, or enter any name for 50 custom picks. 1-click copy & save, no login."
-const TITLE = "Nickname Generator: 150+ Free Ideas & Custom Maker (1-Tap)";
+// Old title (rollback, 2026-12-19 #1835 Wave-34, 58 chars): "Nickname Generator: 150+ Free Ideas & Custom Maker (1-Tap)"
+// Old desc  (rollback, 2026-12-19 #1835 Wave-34, 143 chars): "Generate & copy nickname ideas in 1 click: 150+ cute, funny, cool, gaming & BFF picks or type a name for 50 custom nicknames. Free, no signup."
+const TITLE = "Nickname Generator: Cute, Cool, Gaming & Couple Nicknames";
 const DESCRIPTION =
-  "Generate & copy nickname ideas in 1 click: 150+ cute, funny, cool, gaming & BFF picks or type a name for 50 custom nicknames. Free, no signup.";
+  "1-click nickname generator for cute, cool, funny, gaming & couple nicknames: roll 150+ ideas or enter a name for 50 custom picks. Free, no login.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",
@@ -127,8 +129,8 @@ export default function NicknameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Nickname Generator"
-      heading={["Nickname Generator:", "150+ Free Ideas & 1-Click Custom Maker"]}
-      intro={`Generate & copy nickname ideas in 1 click—roll ${CURATED_NICKNAMES.length}+ cute, funny, cool, gaming & BFF picks or enter any name for 50 custom nicknames. 100% free, no signup.`}
+      heading={["Nickname Generator:", "Cute, Cool, Gaming & Couple Nicknames (1-Click)"]}
+      intro={`Pick a style below (Cute, Cool, Funny, Gaming or Best Friend) for instant couple, friend & gamer nicknames—roll ${CURATED_NICKNAMES.length}+ ideas or type any name for 50 custom picks in 1 click. Free, no login.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}

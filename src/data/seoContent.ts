@@ -2047,17 +2047,19 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaDescription (rollback, 2026-12-18 #1754 Wave-22, 144 chars): "Instant generator: 70 funny, deep & weird random questions to ask your friends across 6 vibes. 1-click next question, copy & PDF—free, no signup."
   // Old metaTitle (rollback, 2026-12-19 #1835 pre-Wave-34, 51 chars): "Random Questions to Ask Your Friends: 70 Funny & Deep"
   // Old metaDescription (rollback, 2026-12-19 #1835 pre-Wave-34, 144 chars): "70 random questions to ask your friends—funny, deep, weird & this-or-that across 6 vibes. Instant 1-click picker, chat copy & PDF. Free, no login."
+  // Old metaTitle (rollback, 2026-12-19 #1835 Wave-34, 55 chars): "Random Questions to Ask Your Friends: 70 Free (1-Click)"
+  // Old metaDescription (rollback, 2026-12-19 #1835 Wave-34, 144 chars): "Generate 70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click picker, chat copy & PDF. Free, no signup."
   {
     slug: "random-questions-to-ask-friends",
     title: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
-    metaTitle: "Random Questions to Ask Your Friends: 70 Free (1-Click)",
+    metaTitle: "Random Questions to Ask Your Friends: 70 Funny, Deep & 2AM",
     metaDescription:
-      "Generate 70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click picker, chat copy & PDF. Free, no signup.",
-    heroTitle: "70 Random Questions to Ask Your Friends (1-Click Generator)",
+      "Draw 70 random questions to ask your friends in 1 click—funny, deep & late-night vibes to end awkward silences. Copy for chat or PDF, no login.",
+    heroTitle: "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night",
     heroSubtitle:
-      "Generate & copy 70 funny, deep, weird & this-or-that random questions to ask your friends in 1 tap across 6 vibes — no repeats, instant group-chat copy & printable PDF. Free, no signup.",
+      "Skip awkward silences—tap once below to draw from 70 funny, deep, weird & late-night random questions to ask your friends across 6 vibes. Instant chat copy & PDF, free with no login.",
     directAnswer:
-      "Want instant random questions to ask your friends without scrolling? Tap the 1-click generator above to roll 70 funny, deep, weird & this-or-that questions across 6 vibes with no repeats, copy straight to group chat, or save as PDF — 100% free, no signup.",
+      "Need random questions to ask your friends right now? Tap Give Me a Question above to draw 70 funny, deep, weird & late-night prompts across 6 vibes with zero repeats—copy to group chat or save as PDF, 100% free with no login.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
     lastModified: "2026-12-19",

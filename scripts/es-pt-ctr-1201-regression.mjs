@@ -19,7 +19,7 @@ assert.ok(esDesc && esDesc.length <= 155, `/es/conversation: desc ${esDesc?.leng
 assert.ok(esTitle.startsWith("Temas de Conversación"), `/es/conversation: title must start with Temas de Conversación: ${esTitle}`);
 assert.ok(/gratis/i.test(esTitle), `/es/conversation: title should highlight Gratis: ${esTitle}`);
 assert.ok(/generador/i.test(esTitle) || /preguntas/i.test(esTitle) || /ideas/i.test(esTitle), `/es/conversation: title should highlight Generador, Preguntas or Ideas: ${esTitle}`);
-assert.ok(/pareja/i.test(esDesc) && /amigos/i.test(esDesc), `/es/conversation: desc should highlight pareja & amigos: ${esDesc}`);
+assert.ok(/pareja/i.test(esDesc) && (/amigos/i.test(esDesc) || /fiestas/i.test(esDesc)), `/es/conversation: desc should highlight pareja & amigos/fiestas: ${esDesc}`);
 assert.ok(/16 categor/i.test(esDesc), `/es/conversation: desc should highlight 16 categorías: ${esDesc}`);
 assert.ok(/sin registro/i.test(esDesc), `/es/conversation: desc should highlight Sin registro: ${esDesc}`);
 console.log(`PASS /es/conversation: title=${esTitle.length}/60 desc=${esDesc.length}/155`);

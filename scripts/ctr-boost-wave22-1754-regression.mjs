@@ -69,13 +69,13 @@ assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator de
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.ok(!lnTitle.includes("| RandomTopics"), "/last-name-generator must not append brand suffix");
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Real Surnames", "1 Click", "Free"]) {
+for (const h of ["485+", "Surnames", "Filter & Batch Copy"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["generate & copy", "1–20", "485+ real surnames", "meanings", "22 origins", "no signup"]) {
+for (const h of ["filter 485+ real last names", "1–20", "meanings", "22 origins & style", "batch copy", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Last Name Generator:", "1-Click 485+ Real Surnames & Meanings"]}'), "/last-name-generator H1 aligned");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}'), "/last-name-generator H1 aligned");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
 assert.ok(lnSrc.includes("inShort="), "/last-name-generator inShort direct answer present");
 assert.ok(lnSrc.includes("Quick use-case guide"), "/last-name-generator quick use-case guide present");
@@ -96,11 +96,11 @@ assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/rando
 assert.ok(friendsDesc.length >= 140 && friendsDesc.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/140-148: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsTitle}`);
 assert.ok(!friendsTitle.includes("| RandomTopics"), "/topics/random-questions-to-ask-friends must not append brand suffix");
-assert.ok(friendsTitle.includes("70 Free (1-Click)"), `/topics/random-questions-to-ask-friends title missing 70 Free (1-Click) -> ${friendsTitle}`);
-for (const h of ["70 random questions to ask your friends", "6 vibes", "1-click picker", "chat copy", "pdf", "free, no signup"]) {
+assert.ok(friendsTitle.includes("70 Funny, Deep & 2AM"), `/topics/random-questions-to-ask-friends title missing 70 Funny, Deep & 2AM -> ${friendsTitle}`);
+for (const h of ["70 random questions to ask your friends", "1 click", "funny, deep & late-night", "chat or pdf", "no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (1-Click Generator)");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night");
 assert.equal(friendsArticle.lastModified, "2026-12-19");
 assert.ok(friendsArticle.faq.length >= 11, `/topics/random-questions-to-ask-friends expected >=11 FAQs, got ${friendsArticle.faq.length}`);
 assert.ok(
@@ -122,10 +122,10 @@ assert.ok(esWordsTitle.length >= 50 && esWordsTitle.length <= 58, `/es/generador
 assert.ok(esWordsDesc.length >= 140 && esWordsDesc.length <= 148, `/es/generador-de-palabras-aleatorias desc ${esWordsDesc.length}/140-148: ${esWordsDesc}`);
 assert.ok(esWordsTitle.startsWith("Palabras Aleatorias:"), `/es/generador-de-palabras-aleatorias title prefix: ${esWordsTitle}`);
 assert.ok(esWordsTitle.includes(String(WORDS.es.length)), `/es/generador-de-palabras-aleatorias title missing count: ${esWordsTitle}`);
-for (const h of ["genera y copia 1–50 palabras aleatorias", "1–50", String(WORDS.es.length), "1 clic", "sustantivo", "verbo", "adjetivo", "letra", "basta", "mímica", "sin registro"]) {
+for (const h of ["genera y copia 1–50 palabras aleatorias", "1–50", String(WORDS.es.length), "longitud", "categoría", "letra", "juegos y escribir", "sin registro"]) {
   assert.ok(esWordsDesc.toLowerCase().includes(h), `/es/generador-de-palabras-aleatorias desc missing "${h}" -> ${esWordsDesc}`);
 }
-assert.ok(esWordsSrc.includes('heading={["Palabras Aleatorias:", `Genera y Copia 1–50 Gratis (${WORDS.es.length})`]}'), "/es/generador-de-palabras-aleatorias H1 aligned");
+assert.ok(esWordsSrc.includes('heading={["Palabras Aleatorias:", `Filtra por Longitud y Tipo (${WORDS.es.length} Gratis)`]}'), "/es/generador-de-palabras-aleatorias H1 aligned");
 assert.ok(esWordsSrc.includes("compactHeroOnMobile"), "/es/generador-de-palabras-aleatorias compactHeroOnMobile intact");
 assert.ok(esWordsSrc.includes("¿Cómo usar este generador de palabras aleatorias online gratis sin instalar nada?"), "/es/generador-de-palabras-aleatorias Wave-22 FAQ present");
 for (const href of ["/es/palabras-para-pictionary", "/es/ruleta-de-letras", "/es/charades", "/es/ideas-para-dibujar", "/es/ideas-para-escribir-historias", "/es/conversation", "/es/writing", "/es/question-generator", "/es/ruleta-de-nombres", "/es/ruleta-si-o-no", "/es/adivinanzas-para-ninos"]) {

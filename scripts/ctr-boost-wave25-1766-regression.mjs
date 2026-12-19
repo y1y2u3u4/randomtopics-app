@@ -82,17 +82,17 @@ const esConvTitle = esConvSrc.match(/title:\s*\{\s*absolute:\s*"([^"]+)"\s*\}/)?
 const esConvDesc = esConvSrc.match(/description:\s*\n\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
-assert.ok(esConvTitle.startsWith("Temas de Conversación:"), `/es/conversation title prefix: ${esConvTitle}`);
+assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
 assert.ok(!esConvTitle.includes("| RandomTopics"), "/es/conversation must not append brand suffix");
-for (const h of ["320 Ideas Gratis", "1 Clic y Copiar"]) {
+for (const h of ["al Azar", "320 Ideas Gratis", "1 Clic"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["320 temas de conversación", "1 clic", "pareja", "amigos", "citas", "whatsapp", "16 categorías", "12 con repreguntas", "gratis, sin registro"]) {
+for (const h of ["320 temas de conversación", "1 clic", "romper el hielo", "fiestas", "pareja", "whatsapp", "16 categorías", "copia gratis, sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
 assert.ok(esConvSrc.split(`"${esConvDesc}"`).length - 1 >= 3, "/es/conversation metadata/OG/WebApplication description synced");
-assert.ok(esConvSrc.includes('title="Temas de Conversación: 320 Ideas Gratis en 1 Clic"'), "/es/conversation H1 aligned");
+assert.ok(esConvSrc.includes('title="Temas de Conversación al Azar: 320 Ideas Gratis en 1 Clic"'), "/es/conversation H1 aligned");
 assert.ok(esConvSrc.includes("compactMobileHero"), "/es/conversation compactMobileHero intact");
 assert.ok(esConvSrc.includes("Las profundidades sin temas están desactivadas"), "/es/conversation seo-audit token intact");
 assert.equal((esConvSrc.match(/<FaqSchema\b/g) || []).length, 1, "/es/conversation must mount exactly one <FaqSchema>");

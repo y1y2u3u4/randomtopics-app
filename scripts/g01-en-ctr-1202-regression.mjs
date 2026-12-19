@@ -75,9 +75,9 @@ const pages = [
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
     startsWith: "Last Name Generator:",
-    titleMust: ["Real Surnames", "485+", "Free"],
-    descStartsWith: "Generate & copy 1–20 random last names",
-    descMust: ["22 origins", "meanings", "no signup"],
+    titleMust: ["Surnames", "485+", "Filter & Batch Copy"],
+    descStartsWith: "Filter 485+ real last names",
+    descMust: ["22 origins", "meanings", "no login"],
   },
   {
     path: "/japanese-name-generator",

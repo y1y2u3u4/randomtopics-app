@@ -66,9 +66,9 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator",
-    titleHooks: [`${lastNamesCount}+`, "Real", "Surnames", "Free"],
-    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "no signup"],
-    h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "1-Click 485+ Real Surnames & Meanings"]}'),
+    titleHooks: [`${lastNamesCount}+`, "Surnames", "Filter & Batch Copy"],
+    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "no login"],
+    h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}'),
   },
   {
     path: "/random-movie-generator",
