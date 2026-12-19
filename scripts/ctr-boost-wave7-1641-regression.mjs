@@ -77,10 +77,10 @@ const pages = [
     desc: extractConst(lnSrc, "DESCRIPTION"),
     maxDesc: 152,
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Real Surnames", "1 Click", "Free"],
-    descHooks: ["Generate & copy 1–20 random last names", "485+", "22 origins", "Irish, Italian, Japanese", "no signup"],
+    titleHooks: ["485+", "Surnames", "Filter & Batch Copy"],
+    descHooks: ["Filter 485+ real last names", "485+", "22 origins", "batch copy", "no login"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "1-Click 485+ Real Surnames & Meanings"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-19"') &&
       lnSrc.includes("Can I filter random last names by origin and copy them without signing up?"),
@@ -91,11 +91,11 @@ const pages = [
     desc: friendsArticle.metaDescription,
     maxDesc: 152,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "1-Click"],
-    descHooks: ["70 random questions to ask your friends", "1-click picker", "chat copy", "PDF", "no signup"],
+    titleHooks: ["70", "Funny", "Deep", "2AM"],
+    descHooks: ["70 random questions to ask your friends", "1 click", "chat or PDF", "no login"],
     extraCheck: () =>
-      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (1-Click Generator)" &&
-      friendsArticle.heroSubtitle.includes("no signup") &&
+      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night" &&
+      friendsArticle.heroSubtitle.includes("no login") &&
       friendsArticle.lastModified === "2026-12-19" &&
       friendsArticle.faq.length >= 9 &&
       friendsArticle.faq.some((f) => f.question.includes("filter these friend questions by vibe and copy")),

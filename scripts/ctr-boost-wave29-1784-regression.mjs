@@ -89,13 +89,13 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Real Surnames", "1 Click", "Free"],
-    descHooks: ["generate & copy", "1–20", "485+ real surnames with meanings", "22 origins", "irish, italian, japanese", "1 click", "no signup"],
+    titleHooks: ["485+", "Surnames", "Filter & Batch Copy"],
+    descHooks: ["filter 485+ real last names", "1–20", "22 origins & style", "batch copy with meanings", "1 click", "no login"],
     linkTargets: ["/surname-generator", "/random-name-generator", "/middle-name-generator", "/character-name-generator", "/random-character-generator", "/fantasy-name-generator", "/dnd-name-generator", "/paladin-name-generator", "/discord-name-generator"],
     checkLinks: (href) => lnSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(lnSrc) &&
-      lnSrc.includes('heading={["Last Name Generator:", "1-Click 485+ Real Surnames & Meanings"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
       lnSrc.includes('updated="2026-12-19"') &&
       lnSrc.includes("What makes this free last name generator better for writers and RPG characters?") &&
@@ -133,12 +133,12 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends:",
-    titleHooks: ["Random Questions to Ask Your Friends", "70", "Free", "1-Click"],
-    descHooks: ["70 random questions to ask your friends", "funny, deep, weird & this-or-that", "6 vibes", "1-click picker", "chat copy", "pdf", "free, no signup"],
+    titleHooks: ["Random Questions to Ask Your Friends", "70", "Funny", "Deep", "2AM"],
+    descHooks: ["70 random questions to ask your friends", "1 click", "funny, deep & late-night", "end awkward silences", "chat or pdf", "no login"],
     linkTargets: ["/topics/questions-to-ask-at-a-party", "/question-of-the-day/christmas", "/wheel-of-names", "/coin-flip", "/most-likely-to", "/friends-wrapped", "/question-generator", "/this-or-that", "/truth-or-dare"],
     checkLinks: (href) => friendsArticle.relatedLinks.some((l) => l.href === href),
     extra: () =>
-      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (1-Click Generator)" &&
+      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night" &&
       friendsArticle.heroSubtitle.includes("random questions to ask your friends") &&
       friendsArticle.lastModified === "2026-12-19" &&
       friendsArticle.faq.length >= 12 &&

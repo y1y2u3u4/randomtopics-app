@@ -95,13 +95,13 @@ assert.ok(nickDesc.length >= 140 && nickDesc.length <= 148, `/nickname-generator
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title prefix: ${nickTitle}`);
 assert.ok(!nickTitle.includes("| RandomTopics"), "/nickname-generator must not append brand suffix");
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["150+", "Free Ideas & Custom Maker", "1-Tap"]) {
+for (const h of ["Cute", "Cool", "Gaming", "Couple Nicknames"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["generate & copy nickname ideas", "150+", "cute, funny, cool, gaming & bff picks", "50 custom nicknames", "1 click", "no signup"]) {
+for (const h of ["1-click nickname generator", "150+", "cute, cool, funny, gaming & couple nicknames", "50 custom picks", "free, no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
-assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Free Ideas & 1-Click Custom Maker"]}'), "/nickname-generator H1 mismatch");
+assert.ok(nickSrc.includes('heading={["Nickname Generator:", "Cute, Cool, Gaming & Couple Nicknames (1-Click)"]}'), "/nickname-generator H1 mismatch");
 assert.ok(nickSrc.includes('const UPDATED = "2026-12-19";'), "/nickname-generator UPDATED must be 2026-12-19");
 assert.ok(nickSrc.includes("compactHeroOnMobile"), "/nickname-generator must keep compactHeroOnMobile");
 assert.ok(nickSrc.includes("What makes a good nickname for a friend, partner, or gamer tag?"), "/nickname-generator missing Wave-21 FAQ");
