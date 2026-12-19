@@ -69,12 +69,12 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "Wu-Tang Clan Rap Name"],
+    titleHooks: ["Free", "Wu-Tang Clan Name", "1 Sec"],
     descHooks: ["Wu-Tang Clan", "Wutang", "25,500", "PNG card", "No login"],
     atfCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Wu-Tang Clan Rap Name"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
-      wuSrc.includes('updated="2026-12-19"'),
+      wuSrc.includes('updated="2026-12-20"'),
   },
   {
     path: "/yo-mama-randomizer",
@@ -84,10 +84,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648 Free Funny Jokes", "1-Click Remix"],
-    descHooks: ["Yo Mama randomizer", "joke generator", "72", "576", "6 themes", "1 click", "no login"],
+    titleHooks: ["Free Yo Mama Joke Generator", "(648)"],
+    descHooks: ["Yo Mama randomizer", "Yo Mama joke generator", "72", "576", "6 themes", "easy copy", "no login"],
     atfCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: {totalJokes} Free Funny Jokes &amp; Remixes</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),

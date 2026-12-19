@@ -121,17 +121,17 @@ const pages = [
     src: speechSrc,
     title: speechTitle,
     desc: speechDesc,
-    startsWith: "Free Speech Topic Generator:",
-    titleHooks: ["Free Speech Topic Generator", "Instant Topics", "Timer", "296"],
-    descHooks: ["free speech topic generator", "instant topics in 1 click", "296 persuasive, informative & impromptu prompts", "3-point outline", "timer", "no login"],
+    startsWith: "Speech Topic Generator:",
+    titleHooks: ["Speech Topic Generator", "Free Instant Topics", "1-Min Timer"],
+    descHooks: ["free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
     linkTargets: ["/speech/informative", "/speech/persuasive", "/table-topics-generator", "/1-minute-speech-topics", "/5-minute-speech-topics", "/impromptu-speech-topics", "/debate", "/question-of-the-day", "/would-you-rather"],
     linkAttr: "href",
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
-      speechSrc.includes('title="Free Speech Topic Generator"') &&
-      speechSrc.includes("Get an instant speech topic in 1 click from 296 persuasive") &&
+      speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"') &&
+      speechSrc.includes("Tap Generate for an instant random speech topic from 296 impromptu") &&
       speechSrc.includes("compactMobileHero") &&
-      speechSrc.includes('dateModified: "2026-12-19"') &&
+      speechSrc.includes('dateModified: "2026-12-20"') &&
       (speechSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       speechSrc.includes('question: "Is this Speech Topic Gen (speechtopicgen.com)?"') &&
       speechSrc.includes('question: "Does every generated speech topic include an outline and practice timer?"') &&

@@ -132,13 +132,13 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Toss a Coin:",
-    titleHooks: ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1-Click"],
-    descHooks: ["toss a coin", "1 click", "50/50", "3d", "heads or tails flip", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
+    startsWith: "Coin Flip & Toss a Coin:",
+    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"],
+    descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
     extra: () =>
-      coinSrc.includes('heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}') &&
+      coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
-      coinSrc.includes('const UPDATED = "2026-12-19"') &&
+      coinSrc.includes('const UPDATED = "2026-12-20"') &&
       coinSrc.includes("faq={FAQ}") &&
       coinSrc.includes("How do I play Heads or Tails online with a fair 50/50 coin toss?") &&
       (coinSrc.match(/<FaqSchema\b/g) || []).length === 0 &&

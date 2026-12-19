@@ -15,11 +15,13 @@ const PATH = "/random-number-generator";
 // Old desc  (rollback, 2026-12-17 Wave-14, 147 chars): "Free 1-click number generator 1-100 & custom range with no repeats. Pick 1–1,000 unique numbers for raffles, games or class, sort & copy. No signup."
 // Old title (rollback, 2026-12-19 #1850 pre-Wave-37, 54 chars): "Random Number Generator (1–100, 1 or 2 & Custom Range)"
 // Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 145 chars): "Free 1-click number generator 1-100, 1 or 2 & custom range (no repeats). Pick 1–1,000 numbers for raffles, class or games, sort & copy. No signup."
-const TITLE = "Random Number Generator 1-100: 1 or 2 & Any Range (Free)";
+// Old title (rollback, 2026-12-19 #1850 Wave-37, 56 chars): "Random Number Generator 1-100: 1 or 2 & Any Range (Free)"
+// Old desc  (rollback, 2026-12-19 #1850 Wave-37, 145 chars): "Free 1-click random number generator 1-100, 1 or 2 (50/50) & custom range! Draw 1–1,000 unique numbers (no repeats), sort, copy or CSV. No login."
+const TITLE = "Random Number Generator 1-100: Free 1-Click (No Repeats)";
 const DESCRIPTION =
-  "Free 1-click random number generator 1-100, 1 or 2 (50/50) & custom range! Draw 1–1,000 unique numbers (no repeats), sort, copy or CSV. No login.";
+  "Free 1-click random number generator 1-100 & any custom range (plus 1 or 2). Draw 1–1,000 unique numbers with No Repeats, sort, copy, CSV. No login.";
 
-const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator 1-100: 1 or 2 & Any Range — numbered tiles" });
+const SOCIAL = generatorSocial({ card: "random-number-generator", title: TITLE, description: DESCRIPTION, alt: "Random Number Generator 1-100: Free 1-Click (No Repeats) — numbered tiles" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -115,10 +117,10 @@ export default function RandomNumberGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Number Generator"
-      heading={["Random Number Generator 1-100:", "1 or 2 & Custom Range"]}
-      intro="Click Generate for an instant random number 1-100, tap Coin 1–2 for a 50/50 1 or 2 pick, or set any custom range—draw up to 1,000 unique numbers with No Repeats, sort, copy & CSV, free with no login."
+      heading={["Random Number Generator 1-100:", "Free 1-Click & Any Range"]}
+      intro="Press Generate for an instant random number 1-100, or set any custom range (including 1 or 2). Draw up to 1,000 unique numbers with No Repeats on, then sort, copy, or export CSV—free, no login."
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-20"
       faq={FAQ}
       compactHeroOnMobile
       inShort="Use this free 1-click random number generator for 1–100, a quick 50/50 1 or 2 pick, or any custom range up to ±1,000,000,000. Draw up to 1,000 unique whole numbers with No repeats enabled by default for fair raffles, classroom picks, and games; turn it off for independent dice-style rolls, then sort, copy, export CSV, or share your setup with no signup."

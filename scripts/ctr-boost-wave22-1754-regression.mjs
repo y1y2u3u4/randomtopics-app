@@ -141,16 +141,16 @@ const coinTitle = extractConst(coinSrc, "TITLE");
 const coinDesc = extractConst(coinSrc, "DESCRIPTION");
 assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Coin Flip & Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.ok(!coinTitle.includes("| RandomTopics"), "/coin-flip must not append brand suffix");
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
-for (const h of ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1-Click"]) {
+for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
 }
-for (const h of ["toss a coin", "1 click", "50/50", "heads or tails flip", "3d", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"]) {
+for (const h of ["coin flip", "toss a coin", "1-click", "50/50", "heads or tails", "3d", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"]) {
   assert.ok(coinDesc.toLowerCase().includes(h), `/coin-flip desc missing "${h}" -> ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}'), "/coin-flip H1 aligned");
+assert.ok(coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}'), "/coin-flip H1 aligned");
 assert.ok(coinSrc.includes("compactHeroOnMobile"), "/coin-flip compactHeroOnMobile intact");
 assert.ok(coinSrc.includes("How does this instant 50/50 virtual coin toss work for Heads or Tails?"), "/coin-flip Wave-22 FAQ present");
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");

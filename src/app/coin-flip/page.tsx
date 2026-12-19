@@ -10,7 +10,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/coin-flip";
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 // Old title (rollback, 2026-12-16 #1586, 51 chars): "Flip a Coin Online — Fair 3D Coin Flipper (50/50)"
 // Old desc  (rollback, 2026-12-16 #1586, 136 chars): "Flip a fair 3D coin online with 50/50 Web Crypto odds. Play Best of 3/5/7, batch flip 10–100 coins, or set custom heads & tails choices."
 // Old title (rollback, 2026-12-16 #1625 Wave-5, 54 chars): "Flip a Coin — Free Online 3D Coin Toss (Heads or Tails)"
@@ -29,15 +29,17 @@ const UPDATED = "2026-12-19";
 // Old desc  (rollback, 2026-12-19 #1796 Wave-31, 142 chars): "Toss a coin in 1 click: fair 50/50 3D heads or tails flip (heads and tails) with Spacebar, Best of 3/5/7 & 10–100 multi-toss. Free, no signup."
 // Old title (rollback, 2026-12-19 #1814 Wave-33, 55 chars): "Toss a Coin: Instant 50/50 Heads or Tails Flip (1 or 2)"
 // Old desc  (rollback, 2026-12-19 #1814 Wave-33, 147 chars): "Toss a coin or pick 1 or 2 in 1 click: fair 50/50 3D heads or tails flip (heads and tails), Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
-const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click)";
+// Old title (rollback, 2026-12-19 #1846 Wave-36, 56 chars): "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click)"
+// Old desc  (rollback, 2026-12-19 #1846 Wave-36, 145 chars): "Toss a coin or flip a coin in 1 click: free fair 50/50 3D heads or tails flip with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login."
+const TITLE = "Coin Flip & Toss a Coin: 50/50 Heads or Tails (1-Click)";
 const DESCRIPTION =
-  "Toss a coin or flip a coin in 1 click: free fair 50/50 3D heads or tails flip with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login.";
+  "Free 1-click coin flip & toss a coin online: instant 50/50 3D heads or tails with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
   title: TITLE,
   description: DESCRIPTION,
-  alt: "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click) with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
+  alt: "Coin Flip & Toss a Coin: 50/50 Heads or Tails (1-Click) with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
 });
 
 export const metadata: Metadata = {
@@ -163,9 +165,9 @@ export default function CoinFlipPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Toss a Coin — Heads or Tails Flip"
-      heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}
-      intro="Click the 3D coin or press Spacebar to toss a coin right now for a fair 50/50 heads or tails flip. Switch to Best of 3/5/7, 10–100 multi-toss, or custom choices—free, no login."
+      name="Coin Flip & Toss a Coin — Heads or Tails"
+      heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}
+      intro="Tap the 3D coin or hit Spacebar to flip or toss a coin right now for an exact 50/50 heads or tails result. Run Best of 3/5/7, 10–100 multi-flips, or custom choices—free, no login."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}

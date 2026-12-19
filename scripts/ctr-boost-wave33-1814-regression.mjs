@@ -42,13 +42,13 @@ assert.ok(ymTitle.length >= 50 && ymTitle.length <= 58, `/yo-mama-randomizer tit
 assert.ok(ymDesc.length >= 140 && ymDesc.length <= 148, `/yo-mama-randomizer desc ${ymDesc.length}/140-148: ${ymDesc}`);
 assert.ok(ymTitle.startsWith("Yo Mama Randomizer:"), `/yo-mama-randomizer title prefix: ${ymTitle}`);
 assert.match(ymSrc, /title:\s*\{\s*absolute:\s*title\s*\}/, "/yo-mama-randomizer must use title.absolute");
-for (const h of ["648 Free Funny Jokes", "1-Click Remix"]) {
+for (const h of ["Free Yo Mama Joke Generator", "(648)"]) {
   assert.ok(ymTitle.includes(h), `/yo-mama-randomizer title missing "${h}" -> ${ymTitle}`);
 }
-for (const h of ["free yo mama randomizer & joke generator", "1 click", "72", "576", "6 themes", "no login"]) {
+for (const h of ["free yo mama randomizer & yo mama joke generator", "72", "576", "6 themes", "easy copy", "no login"]) {
   assert.ok(ymDesc.toLowerCase().includes(h), `/yo-mama-randomizer desc missing "${h}" -> ${ymDesc}`);
 }
-assert.ok(ymSrc.includes(">Yo Mama Randomizer: {totalJokes} Free Funny Jokes &amp; Remixes</h1>"), "/yo-mama-randomizer H1 mismatch");
+assert.ok(ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>"), "/yo-mama-randomizer H1 mismatch");
 assert.ok(ymSrc.includes("Can I get instant clean Yo Mama jokes with no login or repeats?"), "/yo-mama-randomizer missing Wave-33 FAQ");
 assert.equal((ymSrc.match(/<FaqSchema\b/g) || []).length, 1, "/yo-mama-randomizer must mount single <FaqSchema>");
 assert.ok(ymSrc.includes("mv-content-yo-mama-randomizer") && ymSrc.includes("xl:max-w-[calc(100%-332px)]"), "/yo-mama-randomizer Mediavine/CLS intact");
@@ -63,13 +63,13 @@ assert.ok(wuTitle.length >= 50 && wuTitle.length <= 58, `/wu-tang-name-generator
 assert.ok(wuDesc.length >= 140 && wuDesc.length <= 148, `/wu-tang-name-generator desc ${wuDesc.length}/140-148: ${wuDesc}`);
 assert.ok(wuTitle.startsWith("Wu-Tang Name Generator:"), `/wu-tang-name-generator title prefix: ${wuTitle}`);
 assert.match(wuSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wu-tang-name-generator must use title.absolute");
-for (const h of ["Your Wu-Tang Clan Rap Name", "Free"]) {
+for (const h of ["Wu-Tang Clan Name", "1 Sec", "Free"]) {
   assert.ok(wuTitle.includes(h), `/wu-tang-name-generator title missing "${h}" -> ${wuTitle}`);
 }
-for (const h of ["free wu-tang clan & wutang generator", "instant rap alias", "25,500 combos", "png card", "no login"]) {
+for (const h of ["free wu-tang & wutang name generator", "25,500 rap aliases", "png card", "no login"]) {
   assert.ok(wuDesc.toLowerCase().includes(h), `/wu-tang-name-generator desc missing "${h}" -> ${wuDesc}`);
 }
-assert.ok(wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Wu-Tang Clan Rap Name"]}'), "/wu-tang-name-generator H1 mismatch");
+assert.ok(wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}'), "/wu-tang-name-generator H1 mismatch");
 assert.ok(wuSrc.includes("How do I get my Wu-Tang Clan name in 1 tap with no login?"), "/wu-tang-name-generator missing Wave-33 FAQ");
 assert.equal((wuSrc.match(/<FaqSchema\b/g) || []).length, 0, "/wu-tang-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!wuSrc.includes("next/link"), "/wu-tang-name-generator must use native <a href>");
@@ -81,15 +81,15 @@ const coinTitle = extractConst(coinSrc, "TITLE");
 const coinDesc = extractConst(coinSrc, "DESCRIPTION");
 assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Coin Flip & Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
-for (const h of ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1-Click"]) {
+for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
 }
-for (const h of ["toss a coin or flip a coin in 1 click", "50/50", "heads or tails flip", "10–100 multi-toss", "no login"]) {
+for (const h of ["free 1-click coin flip & toss a coin online", "50/50", "heads or tails", "10–100 multi-toss", "no login"]) {
   assert.ok(coinDesc.toLowerCase().includes(h), `/coin-flip desc missing "${h}" -> ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}'), "/coin-flip H1 mismatch");
+assert.ok(coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}'), "/coin-flip H1 mismatch");
 assert.ok(coinSrc.includes("Can I use this heads or tails flip to pick 1 or 2?"), "/coin-flip missing Wave-33 1-or-2 FAQ");
 assert.equal((coinSrc.match(/<FaqSchema\b/g) || []).length, 0, "/coin-flip delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");

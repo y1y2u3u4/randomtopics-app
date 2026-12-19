@@ -58,12 +58,12 @@ const pages = [
     src: coinSrc,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    titleHooks: ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1-Click"],
-    descHooks: ["toss a coin", "1 click", "50/50", "3d", "heads or tails flip", "best of 3/5/7", "multi-toss", "no login"],
+    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"],
+    descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "best of 3/5/7", "multi-toss", "no login"],
     extra: () =>
-      coinSrc.includes('heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}') &&
+      coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
       coinSrc.includes("Can I flip a coin or toss heads and tails instantly with no signup?") &&
-      coinSrc.includes('const UPDATED = "2026-12-19"') &&
+      coinSrc.includes('const UPDATED = "2026-12-20"') &&
       !coinSrc.includes("next/link"),
   },
   {
@@ -100,12 +100,12 @@ const pages = [
     src: numSrc,
     title: extractConst(numSrc, "TITLE"),
     desc: extractConst(numSrc, "DESCRIPTION"),
-    titleHooks: ["Random Number Generator 1-100", "1 or 2", "Any Range", "Free"],
+    titleHooks: ["Random Number Generator 1-100", "Free 1-Click", "No Repeats"],
     descHooks: ["1-click", "number generator 1-100", "1 or 2", "custom range", "no repeats", "1–1,000", "sort, copy", "no login"],
     extra: () =>
-      numSrc.includes('heading={["Random Number Generator 1-100:", "1 or 2 & Custom Range"]}') &&
+      numSrc.includes('heading={["Random Number Generator 1-100:", "Free 1-Click & Any Range"]}') &&
       numSrc.includes("Can I pick custom-range numbers 1–100 with no repeats for a raffle or giveaway?") &&
-      numSrc.includes('updated="2026-12-19"') &&
+      numSrc.includes('updated="2026-12-20"') &&
       !numSrc.includes("next/link"),
   },
 ];

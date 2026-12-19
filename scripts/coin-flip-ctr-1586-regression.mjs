@@ -23,10 +23,10 @@ assert.ok(
   title.length >= 53 && title.length <= 59,
   `/coin-flip title length ${title.length} outside 53-59: ${title}`,
 );
-assert.ok(title.startsWith("Toss a Coin:"), `/coin-flip title must front-load Toss a Coin:: ${title}`);
+assert.ok(title.startsWith("Coin Flip & Toss a Coin:"), `/coin-flip title must front-load Coin Flip & Toss a Coin:: ${title}`);
 assert.ok(/heads or tails/i.test(title), `/coin-flip title must cover heads or tails: ${title}`);
 assert.ok(/50\/50/.test(title), `/coin-flip title must cover 50/50: ${title}`);
-assert.ok(/heads or tails flip/i.test(title), `/coin-flip title must cover heads or tails flip: ${title}`);
+assert.ok(/toss a coin/i.test(title), `/coin-flip title must cover toss a coin: ${title}`);
 
 const desc = pageSrc.match(/const DESCRIPTION\s*=\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(desc, "/coin-flip: missing DESCRIPTION");
@@ -34,16 +34,16 @@ assert.ok(
   desc.length >= 140 && desc.length <= 148,
   `/coin-flip description length ${desc.length} outside 140-148: ${desc}`,
 );
-for (const hook of [/toss a coin/i, /1 click/i, /50\/50/, /heads or tails flip/i, /3d/i, /best of 3\/5/i, /multi-toss/i, /no login/i]) {
+for (const hook of [/coin flip/i, /toss a coin/i, /1-click/i, /50\/50/, /heads or tails/i, /3d/i, /best of 3\/5/i, /multi-toss/i, /no login/i]) {
   assert.match(desc, hook, `/coin-flip description missing ${hook}: ${desc}`);
 }
 
 // 2. H1, intro & FAQPage JSON-LD coverage (rendered via GeneratorPageShell -> FaqSchema)
 assert.ok(
-  pageSrc.includes('heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}'),
+  pageSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}'),
   "/coin-flip: missing upgraded H1 heading",
 );
-assert.match(pageSrc, /intro="Click the 3D coin or press Spacebar to toss a coin right now for a fair 50\/50 heads or tails/, "/coin-flip: missing upgraded intro promise");
+assert.match(pageSrc, /intro="Tap the 3D coin or hit Spacebar to flip or toss a coin right now for an exact 50\/50 heads or tails/, "/coin-flip: missing upgraded intro promise");
 assert.ok(pageSrc.includes("faq={FAQ}"), "/coin-flip: must pass FAQ to GeneratorPageShell (renders FAQPage JSON-LD)");
 assert.ok(shellSrc.includes("<FaqSchema items={faq} />"), "GeneratorPageShell must render FaqSchema JSON-LD");
 assert.match(pageSrc, /How fair is an online coin toss\?/, "/coin-flip FAQ missing fairness question");
