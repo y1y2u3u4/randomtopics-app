@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
+// FROZEN (2026-12-19): owner hold — do NOT edit this page (title, meta, H1, FAQ, copy) in batch SEO/CTR work.
+// Owner approval required; guarded by scripts/my-9-games-freeze-regression.mjs.
 import type { Metadata } from "next";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import NineGridMaker from "@/components/generators/NineGridMaker";
