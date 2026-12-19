@@ -1360,6 +1360,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Discord Name Generator" },
     detail: { en: "Aesthetic, Gaming, Funny & Minimal display names + valid @handles" },
   },
+  {
+    href: "/fantasy-world-name-generator",
+    emoji: "🗺️",
+    label: { en: "Fantasy World Name Generator" },
+    detail: { en: "6 styles, 6 region scales & syllable lengths + epithets & lore hooks" },
+  },
+  {
+    href: "/demon-name-generator",
+    emoji: "😈",
+    label: { en: "Demon Name Generator" },
+    detail: { en: "Abyssal, Infernal, D&D Fiend & Gothic demon names + faction titles" },
+  },
+  {
+    href: "/art-prompt-generator",
+    emoji: "🎨",
+    label: { en: "Art Prompt Generator" },
+    detail: { en: "Drawing & illustration prompts by theme, medium, lighting & difficulty" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

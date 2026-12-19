@@ -287,6 +287,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/middle-name-generator", label: "Middle Name Generator", emoji: "🪪", blurb: "250+ Classic, Vintage, Modern, Nature & Literary middle names filtered by gender, syllables & last-name initial", groups: ["names", "creative"] },
   { href: "/druid-name-generator", label: "Druid Name Generator", emoji: "🌿", blurb: "D&D 5e, WoW, Celtic, Nature & Primal druid names with titles, circles, elements & Wild Shape totems", groups: ["names", "creative"] },
   { href: "/discord-name-generator", label: "Discord Name Generator", emoji: "💬", blurb: "Aesthetic, Gaming, Funny & Minimal Discord display names & valid @handles with symbols & length presets", groups: ["names", "party"] },
+  { href: "/fantasy-world-name-generator", label: "Fantasy World Name Generator", emoji: "🗺️", blurb: "High Fantasy, Dark, Mythic, Celestial, Norse & Arcane world, continent & kingdom names with epithets & lore hooks", groups: ["names", "creative"] },
+  { href: "/demon-name-generator", label: "Demon Name Generator", emoji: "😈", blurb: "Abyssal, Infernal, D&D Fiend, Gothic, Ancient & Shadow demon names with faction titles & domains", groups: ["names", "creative"] },
+  { href: "/art-prompt-generator", label: "Art Prompt Generator", emoji: "🎨", blurb: "Structured drawing & illustration prompts by theme, medium, lighting & difficulty with palettes & composition tips", groups: ["creative", "party"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

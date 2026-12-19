@@ -252,6 +252,9 @@ export default function Home() {
                 { emoji: "🪪", label: "Middle Name Generator", detail: "250+ classic, vintage & modern middle names by syllables & initial", href: "/middle-name-generator" },
                 { emoji: "🌿", label: "Druid Name Generator", detail: "D&D 5e, WoW, Celtic & Nature druid names + titles & totems", href: "/druid-name-generator" },
                 { emoji: "💬", label: "Discord Name Generator", detail: "Aesthetic, Gaming, Funny & Minimal display names & @handles", href: "/discord-name-generator" },
+                { emoji: "🗺️", label: "Fantasy World Name Generator", detail: "Worlds, continents & kingdoms by style, region & syllables", href: "/fantasy-world-name-generator" },
+                { emoji: "😈", label: "Demon Name Generator", detail: "Abyssal, Infernal & D&D demon names + faction titles", href: "/demon-name-generator" },
+                { emoji: "🎨", label: "Art Prompt Generator", detail: "Drawing & illustration prompts by theme, medium & lighting", href: "/art-prompt-generator" },
                 { emoji: "🎟️", label: "Roll a Username Codes", detail: "Working Roblox codes, Luck Tickets & Daily Spins", href: "/roll-a-username-codes", native: true },
               ] },
               { heading: "Party games", tools: [

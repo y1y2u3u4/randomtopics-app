@@ -136,6 +136,7 @@ export default function OtpPromptGeneratorPage() {
         </>
       }
       related={[
+        { href: "/art-prompt-generator", label: "Art prompt generator" },
         { href: "/story-prompt-generator", label: "Story prompt generator" },
         { href: "/ship-dynamic-template", label: "Ship dynamic template" },
         { href: "/ship-tier-list", label: "Ship tier list maker" },

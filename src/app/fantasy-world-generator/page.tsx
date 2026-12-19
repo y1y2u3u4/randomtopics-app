@@ -80,6 +80,7 @@ export default function FantasyWorldGeneratorPage() {
         </>
       }
       related={[
+        { href: "/fantasy-world-name-generator", label: "Fantasy world name generator" },
         { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/planet-name-generator", label: "Planet name generator" },
         { href: "/fantasy-map-maker", label: "Fantasy map maker" },

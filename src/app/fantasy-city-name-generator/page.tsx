@@ -148,6 +148,7 @@ export default function FantasyCityNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/fantasy-world-name-generator", label: "Fantasy world name generator" },
         { href: "/city-name-generator", label: "City name generator" },
         { href: "/town-name-generator", label: "Town name generator" },
         { href: "/village-name-generator", label: "Village name generator" },
