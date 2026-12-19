@@ -124,9 +124,9 @@ const gestureTitle = gesture.metaTitle.replaceAll("{n}", String(gestureTotal));
 const gestureDesc = gesture.description.replaceAll("{n}", String(gestureTotal));
 assert.ok(gestureTitle.length <= 32, `/ja/gesture-game-odai title ${gestureTitle.length}/32: ${gestureTitle}`);
 assert.ok(gestureTitle.startsWith("ジェスチャーゲーム お題 154選"), `/ja/gesture-game-odai title prefix: ${gestureTitle}`);
-for (const h of ["面白い", "一覧", "無料", "ランダム"]) assert.ok(gestureTitle.includes(h), `/ja/gesture-game-odai title missing "${h}"`);
+for (const h of ["【2026】", "面白い", "ランダム出題"]) assert.ok(gestureTitle.includes(h), `/ja/gesture-game-odai title missing "${h}"`);
 assert.ok(gestureDesc.length >= 60 && gestureDesc.length <= 80, `/ja/gesture-game-odai desc ${gestureDesc.length}/60-80: ${gestureDesc}`);
-for (const h of ["154選", "7ジャンル", "無料ランダム出題", "パーティー", "登録不要"]) {
+for (const h of ["154選", "7ジャンル", "無料ランダム出題", "忘年会・クリスマス会", "登録不要"]) {
   assert.ok(gestureDesc.includes(h), `/ja/gesture-game-odai desc missing "${h}"`);
 }
 assert.ok(gesture.title.includes("154選") && gesture.title.includes("面白い") && gesture.title.includes("無料ランダム出題"), `/ja/gesture-game-odai H1: ${gesture.title}`);

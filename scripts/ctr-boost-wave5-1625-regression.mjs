@@ -73,10 +73,10 @@ const trLead = trPage.lead.replaceAll("{n}", String(trTotal));
 assert.ok(trTitle.length >= 45 && trTitle.length <= 58, `/tr/bu-mu-su-mu title ${trTitle.length}/45-58: ${trTitle}`);
 assert.ok(trDesc.length >= 135 && trDesc.length <= 152, `/tr/bu-mu-su-mu desc ${trDesc.length}/135-152: ${trDesc}`);
 assert.ok(trTitle.startsWith("O mu Bu mu"), `/tr/bu-mu-su-mu title must front-load "O mu Bu mu": ${trTitle}`);
-for (const hook of ["Bu mu Şu mu", "70", "Ücretsiz"]) {
+for (const hook of ["Bu mu Şu mu", "70", "2026 Üyeliksiz"]) {
   assert.ok(trTitle.includes(hook), `/tr/bu-mu-su-mu title missing "${hook}": ${trTitle}`);
 }
-for (const hook of ["o mu bu mu", "bu mu şu mu", "70 komik ve eğlenceli soru", "ücretsiz"]) {
+for (const hook of ["o mu bu mu", "bu mu şu mu", "70 en komik soru", "ücretsiz"]) {
   assert.ok(trDesc.toLowerCase().includes(hook), `/tr/bu-mu-su-mu desc missing "${hook}": ${trDesc}`);
 }
 assert.ok(trPage.title.startsWith("O mu Bu mu?") && trPage.title.includes("Bu mu Şu mu") && !/[{}]/.test(trPage.title), `/tr/bu-mu-su-mu H1: ${trPage.title}`);
