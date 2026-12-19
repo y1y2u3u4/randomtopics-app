@@ -83,13 +83,13 @@ assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
 assert.ok(coinTitle.startsWith("Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
-for (const h of ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1 or 2"]) {
+for (const h of ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1-Click"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
 }
-for (const h of ["toss a coin or pick 1 or 2 in 1 click", "50/50", "heads or tails flip", "heads and tails", "10–100 multi-toss", "no signup"]) {
+for (const h of ["toss a coin or flip a coin in 1 click", "50/50", "heads or tails flip", "10–100 multi-toss", "no login"]) {
   assert.ok(coinDesc.toLowerCase().includes(h), `/coin-flip desc missing "${h}" -> ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Toss a Coin Online:", "50/50 3D Heads or Tails Flip & 1 or 2"]}'), "/coin-flip H1 mismatch");
+assert.ok(coinSrc.includes('heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}'), "/coin-flip H1 mismatch");
 assert.ok(coinSrc.includes("Can I use this heads or tails flip to pick 1 or 2?"), "/coin-flip missing Wave-33 1-or-2 FAQ");
 assert.equal((coinSrc.match(/<FaqSchema\b/g) || []).length, 0, "/coin-flip delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");
@@ -104,13 +104,13 @@ assert.ok(my9Desc.length >= 140 && my9Desc.length <= 148, `/my-9-games desc ${my
 assert.ok(my9Title.startsWith("My 9 Games:"), `/my-9-games title prefix: ${my9Title}`);
 assert.ok(!/my9games/i.test(my9Title), `/my-9-games title must not contain my9games: ${my9Title}`);
 assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games must use title.absolute");
-for (const h of ["3x3 Grid Maker", "Free", "1-Click", "HD PNG", "No Login"]) {
+for (const h of ["Instant", "3x3 Grid Maker", "Free", "HD PNG", "1-Click"]) {
   assert.ok(my9Title.includes(h), `/my-9-games title missing "${h}" -> ${my9Title}`);
 }
-for (const h of ["make your my 9 games (#my9games)", "3x3 grid", "auto-fill box art", "drag to rank", "1080×1080 hd png or story", "no watermark", "no login"]) {
+for (const h of ["3x3 my 9 games (#my9games) grid", "auto-fill box art", "drag to rank", "instant hd png", "no watermark", "no login"]) {
   assert.ok(my9Desc.toLowerCase().includes(h), `/my-9-games desc missing "${h}" -> ${my9Desc}`);
 }
-assert.ok(my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}'), "/my-9-games H1 mismatch");
+assert.ok(my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}'), "/my-9-games H1 mismatch");
 assert.ok(my9Src.includes("Can I make a Top 9 Games or My 9 Games 3×3 grid in 60 seconds with no login?"), "/my-9-games missing Wave-33 FAQ");
 assert.ok(my9Src.includes("<NineGridTabs current=\"games\" />") && my9Src.includes("<NineGridMaker kind=\"games\" />"), "/my-9-games interactive components intact");
 assert.equal((my9Src.match(/<FaqSchema\b/g) || []).length, 0, "/my-9-games delegates <FaqSchema> to GeneratorPageShell");

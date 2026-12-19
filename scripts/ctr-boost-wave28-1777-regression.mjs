@@ -78,14 +78,14 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games:",
-    titleHooks: ["Free", "3x3 Grid Maker", "1-Click", "HD PNG", "No Login"],
-    descHooks: ["my 9 games (#my9games)", "3x3 grid", "auto-fill box art", "drag to rank", "1080×1080 hd png or story", "no watermark", "no login"],
+    titleHooks: ["Instant", "3x3 Grid Maker", "Free", "HD PNG", "1-Click"],
+    descHooks: ["3x3 my 9 games (#my9games) grid", "auto-fill box art", "drag to rank", "instant hd png", "no watermark", "no login"],
     linkTargets: ["/my-9-albums", "/my-9-movies", "/my-9-characters", "/my-9-anime", "/my-9-books", "/my-9-grid", "/4-characters-i-like", "/roll-a-username-codes", "/would-you-rather", "/question-of-the-day"],
     linkAttr: "href:",
     extra: () =>
       !/my9games/i.test(extractConst(my9Src, "TITLE")) &&
-      my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}') &&
-      my9Src.includes("Type any game title below to auto-fill box art") &&
+      my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}') &&
+      my9Src.includes("Tap any 9 video games below to auto-fill box art") &&
       my9Src.includes("compactHeroOnMobile") &&
       my9Src.includes('updated="2026-12-19"') &&
       my9Src.includes("faq={FAQ}") &&
@@ -122,15 +122,15 @@ const pages = [
     src: speechSrc,
     title: speechTitle,
     desc: speechDesc,
-    startsWith: "Speech Topic Generator:",
-    titleHooks: ["296", "Free", "Topics", "Outline", "Timer"],
-    descHooks: ["1–10 free speech topics", "1 click", "296 persuasive, informative & impromptu prompts", "3-point outline", "1–5 min timer", "no login"],
+    startsWith: "Free Speech Topic Generator:",
+    titleHooks: ["Free Speech Topic Generator", "Instant Topics", "Timer", "296"],
+    descHooks: ["free speech topic generator", "instant topics in 1 click", "296 persuasive, informative & impromptu prompts", "3-point outline", "timer", "no login"],
     linkTargets: ["/speech/informative", "/speech/persuasive", "/table-topics-generator", "/1-minute-speech-topics", "/5-minute-speech-topics", "/impromptu-speech-topics", "/debate", "/question-of-the-day", "/would-you-rather"],
     linkAttr: "href",
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
-      speechSrc.includes('title="Speech Topic Generator"') &&
-      speechSrc.includes("Click Generate below for 1–10 free speech topics from 296 prompts") &&
+      speechSrc.includes('title="Free Speech Topic Generator"') &&
+      speechSrc.includes("Get an instant speech topic in 1 click from 296 persuasive") &&
       speechSrc.includes("compactMobileHero") &&
       speechSrc.includes('dateModified: "2026-12-19"') &&
       (speechSrc.match(/<FaqSchema\b/g) || []).length === 1 &&

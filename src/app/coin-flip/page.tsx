@@ -27,15 +27,17 @@ const UPDATED = "2026-12-19";
 // Old desc  (rollback, 2026-12-18 #1754 Wave-22, 144 chars): "Toss a coin or flip a coin: instant 50/50 heads or tails flip (heads and tails)—3D spin, Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
 // Old title (rollback, 2026-12-19 #1796 Wave-31, 56 chars): "Toss a Coin: Instant 50/50 Heads or Tails Flip (Free 3D)"
 // Old desc  (rollback, 2026-12-19 #1796 Wave-31, 142 chars): "Toss a coin in 1 click: fair 50/50 3D heads or tails flip (heads and tails) with Spacebar, Best of 3/5/7 & 10–100 multi-toss. Free, no signup."
-const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (1 or 2)";
+// Old title (rollback, 2026-12-19 #1814 Wave-33, 55 chars): "Toss a Coin: Instant 50/50 Heads or Tails Flip (1 or 2)"
+// Old desc  (rollback, 2026-12-19 #1814 Wave-33, 147 chars): "Toss a coin or pick 1 or 2 in 1 click: fair 50/50 3D heads or tails flip (heads and tails), Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
+const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click)";
 const DESCRIPTION =
-  "Toss a coin or pick 1 or 2 in 1 click: fair 50/50 3D heads or tails flip (heads and tails), Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup.";
+  "Toss a coin or flip a coin in 1 click: free fair 50/50 3D heads or tails flip with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
   title: TITLE,
   description: DESCRIPTION,
-  alt: "Toss a Coin: Instant 50/50 Heads or Tails Flip (1 or 2) with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
+  alt: "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click) with Web Crypto odds, Best of 3/5/7, and 10–100 multi-toss",
 });
 
 export const metadata: Metadata = {
@@ -161,9 +163,9 @@ export default function CoinFlipPage() {
     <GeneratorPageShell
       locale="en"
       path={PATH}
-      name="Toss a Coin — Heads or Tails Flip & 1 or 2"
-      heading={["Toss a Coin Online:", "50/50 3D Heads or Tails Flip & 1 or 2"]}
-      intro="Toss a coin or pick 1 or 2 in 1 click: fair 50/50 3D heads or tails flip (heads and tails) with Spacebar, Best of 3/5/7, 10–100 multi-toss & custom choices. Free, no login."
+      name="Toss a Coin — Heads or Tails Flip"
+      heading={["Toss a Coin:", "Instant 50/50 Heads or Tails Flip"]}
+      intro="Click the 3D coin or press Spacebar to toss a coin right now for a fair 50/50 heads or tails flip. Switch to Best of 3/5/7, 10–100 multi-toss, or custom choices—free, no login."
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}

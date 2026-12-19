@@ -110,10 +110,10 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "No Login"],
-    descHooks: ["Make your My 9 Games (#my9games)", "3x3 grid", "box art", "HD PNG", "no watermark", "no login"],
+    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "1-Click"],
+    descHooks: ["3x3 My 9 Games (#my9games)", "grid", "box art", "HD PNG", "no watermark", "no login"],
     atfCheck: () =>
-      my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}') &&
+      my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}') &&
       my9Src.includes("compactHeroOnMobile") &&
       my9Src.includes('updated="2026-12-19"'),
   },

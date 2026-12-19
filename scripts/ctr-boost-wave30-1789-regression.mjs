@@ -76,9 +76,9 @@ const pages = [
     src: pickerSrc,
     title: objTitle,
     desc: objDesc,
-    startsWith: "Random Object Generator:",
-    titleHooks: ["Random Object Generator:", "72 Random Things", "Free, No Login"],
-    descHooks: ["free random object & random thing generator", "1–10", "72 things", "6 categories", "drawing", "pictionary", "no repeats", "1-click copy", "no login"],
+    startsWith: "Random Object & Thing Generator:",
+    titleHooks: ["Random Object & Thing Generator:", "72 Free Items", "No Login"],
+    descHooks: ["free random object & thing generator", "1–10", "random things", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"],
     linkTargets: [
       "/random-drawing-generator",
       "/pictionary-word-generator",
@@ -93,7 +93,7 @@ const pages = [
     ],
     checkLinks: (href) => pickerSrc.includes(`"${href}"`),
     extra: () =>
-      objH1 === "Random Object Generator: 72 Free Random Things" &&
+      objH1 === "Random Object & Thing Generator (72 Everyday Items)" &&
       Boolean(objIntro && objIntro.length <= 165 && objIntro.includes("random object or random thing") && objIntro.includes("72 everyday")) &&
       objFaqMatches.length === 7 &&
       objectLine.includes("What is the difference between a random object generator and a random thing generator?") &&

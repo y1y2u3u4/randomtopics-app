@@ -140,16 +140,16 @@ const womanTitle = extractConst(womanSrc, "TITLE");
 const womanDesc = extractConst(womanSrc, "DESCRIPTION");
 assert.ok(womanTitle.length >= 50 && womanTitle.length <= 58, `/woman-name-generator title ${womanTitle.length}/50-58: ${womanTitle}`);
 assert.ok(womanDesc.length >= 135 && womanDesc.length <= 152, `/woman-name-generator desc ${womanDesc.length}/135-152: ${womanDesc}`);
-assert.ok(womanTitle.startsWith("Random Girl Name Generator:"), `/woman-name-generator title must front-load "Random Girl Name Generator:": ${womanTitle}`);
+assert.ok(womanTitle.startsWith("Random Girl & Woman Name Generator:"), `/woman-name-generator title must front-load "Random Girl & Woman Name Generator:": ${womanTitle}`);
 assert.ok(!womanTitle.includes("| RandomTopics"), "/woman-name-generator must not append brand suffix");
 assert.match(womanSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/woman-name-generator must use title.absolute");
-for (const h of ["Random Girl Name Generator", "237", "Woman Names", "Free"]) {
+for (const h of ["Random Girl & Woman Name Generator", "237", "Names", "Meanings"]) {
   assert.ok(womanTitle.includes(h), `/woman-name-generator title missing "${h}" -> ${womanTitle}`);
 }
-for (const h of ["random girl name generator", "237 real female & woman names", "15 cultures", "meanings, surnames", "1-click copy", "no login"]) {
+for (const h of ["random girl & woman name generator", "237 real female names", "15 cultures", "meanings, surnames", "1-click copy", "no login"]) {
   assert.ok(womanDesc.toLowerCase().includes(h), `/woman-name-generator desc missing "${h}" -> ${womanDesc}`);
 }
-assert.ok(womanSrc.includes('heading={["Random Girl Name Generator:", "237 Female & Woman Names (15 Cultures)"]}'), "/woman-name-generator H1 mismatch");
+assert.ok(womanSrc.includes('heading={["Random Girl & Woman Name Generator:", "237 Real Names Across 15 Cultures"]}'), "/woman-name-generator H1 mismatch");
 assert.ok(womanSrc.includes('updated="2026-12-19"'), "/woman-name-generator updated must be 2026-12-19");
 assert.ok(womanSrc.includes("How do I use this random girl name generator for characters or stories?"), "/woman-name-generator missing random girl name FAQ");
 assert.ok(womanSrc.includes("Can I copy random girl and woman names in 1 click without logging in?"), "/woman-name-generator missing 1-click copy FAQ");

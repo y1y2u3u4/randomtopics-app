@@ -322,9 +322,9 @@ for (const peer of [
 }
 assert.ok(
   read("src/app/coin-flip/page.tsx").includes(
-    'const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (1 or 2)";',
+    'const TITLE = "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click)";',
   ),
-  "Existing /coin-flip title must match Item #1814 Wave-33 CTR-optimized title",
+  "Existing /coin-flip title must match Item #1846 Wave-36 CTR-optimized title",
 );
 assert.ok(
   read("src/app/classroom-timer/page.tsx").includes(

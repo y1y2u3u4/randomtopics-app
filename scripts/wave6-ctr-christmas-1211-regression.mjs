@@ -58,8 +58,8 @@ const pages = [
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
     startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "No Login"],
-    h1Check: () => my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}'),
+    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "1-Click"],
+    h1Check: () => my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}'),
   },
   {
     path: "/last-name-generator",
