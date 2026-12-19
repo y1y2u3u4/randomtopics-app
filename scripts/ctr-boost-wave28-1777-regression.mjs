@@ -85,7 +85,7 @@ const pages = [
     extra: () =>
       !/my9games/i.test(extractConst(my9Src, "TITLE")) &&
       my9Src.includes('heading={["My 9 Games:", "3×3 Grid (9 Games That Shaped Me)"]}') &&
-      my9Src.includes("Start typing a game title below to auto-fill box art") &&
+      my9Src.includes("Type any game title below to auto-fill box art") &&
       my9Src.includes("compactHeroOnMobile") &&
       my9Src.includes('updated="2026-12-19"') &&
       my9Src.includes("faq={FAQ}") &&

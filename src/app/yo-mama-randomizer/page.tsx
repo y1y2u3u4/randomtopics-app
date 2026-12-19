@@ -39,10 +39,12 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-17 #1644, 144 chars): `1-click free instant Yo Mama randomizer & joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes. Instant copy, no signup.`
 // Old title (rollback, 2026-12-18 #1735 Wave-17, 58 chars): `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes & Remix (1-Click)`
 // Old desc  (rollback, 2026-12-18 #1735 Wave-17, 141 chars): `Tap this free Yo Mama randomizer for instant funny jokes—roll ${YO_MAMA_JOKES.length} clean one-liners or ${combinations} absurd remixes in 6 themes. 1-click copy, no signup.`
+// Old title (rollback, 2026-12-19 #1772 Wave-27, 58 chars): `Yo Mama Randomizer: Free Joke Generator (${totalJokes} Jokes, 1-Tap)`
+// Old desc  (rollback, 2026-12-19 #1772 Wave-27, 154 chars): `Roll instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer & joke generator with ${YO_MAMA_JOKES.length} funny lines + ${combinations} absurd remixes in 6 themes. No signup.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
 const totalJokes = YO_MAMA_JOKES.length + combinations;
-const title = `Yo Mama Randomizer: Free Joke Generator (${totalJokes} Jokes, 1-Tap)`;
-const description = `Roll instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer & joke generator with ${YO_MAMA_JOKES.length} funny lines + ${combinations} absurd remixes in 6 themes. No signup.`;
+const title = `Yo Mama Randomizer: Free Joke Generator — ${totalJokes} Jokes, Fast`;
+const description = `Get instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer with ${YO_MAMA_JOKES.length} funny lines & ${combinations} absurd remixes in 6 themes—no repeats, no signup.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -59,6 +61,7 @@ const faq = [
   ["Is a yo momma joke generator a different tool?", "Yo momma and yo mama are spelling variants of the same joke format. Both refer to this single page. Choose Clean jokes for a finished sentence or Absurd remix for a deliberately nonsensical combination."],
   ["Can I filter yo mama jokes by theme and copy them with no signup?", "Yes. Choose any of the 6 themes—Tech trouble, Snack time, Very organized, Big entrance, Game night, or Space nonsense—or pick All themes for cross-theme remixes, then tap Copy joke in 1 click for texting, Discord, or party games. Everything runs free in your browser with no signup."],
   ["How do I generate a random yo mama joke or remix in 1 tap?", `Tap Another joke right at the top to draw a random clean one-liner from ${YO_MAMA_JOKES.length} authored jokes, or switch to Absurd remix to combine ${YO_MAMA_SETUPS.length} setups and ${YO_MAMA_ENDINGS.length} endings into ${combinations} funny pairs across 6 themes. Every line is 1-click copyable with no repeats and no signup.`],
+  ["Can I get instant clean Yo Mama jokes with no login or repeats?", `Yes. Click Another joke at the top for instant clean Yo Mama jokes from ${YO_MAMA_JOKES.length} original one-liners, or switch to Absurd remix for ${combinations} setup-and-ending combos across 6 themes. Every result has 1-click copy, zero repeats in your round, and no login.`],
 ] as const;
 
 export default function Page() {
@@ -68,9 +71,9 @@ export default function Page() {
       <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
           <header className="py-3 sm:py-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Free instant joke generator · {totalJokes} jokes &amp; remixes · 1-tap · No signup</p>
-            <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: Free Joke Generator</h1>
-            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Tap Another joke below for {YO_MAMA_JOKES.length} clean one-liners or switch to Absurd remix ({combinations} combos in 6 themes)—no repeats, 1-click copy, no signup.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Free instant joke generator · {totalJokes} jokes &amp; remixes · 1-click · No login</p>
+            <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: {totalJokes} Instant Funny Jokes</h1>
+            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Click Another joke below for {YO_MAMA_JOKES.length} clean funny one-liners or remix {combinations} absurd pairs in 6 themes—1-click copy, no repeats, no login.</p>
           </header>
           <YoMamaRandomizer />
           <div className="mt-2 text-center">

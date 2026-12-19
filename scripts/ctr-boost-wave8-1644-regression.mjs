@@ -64,10 +64,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648 Jokes", "Free Joke Generator", "1-Tap"],
-    descHooks: ["free", "yo mama randomizer", "instant clean yo mama jokes", "72", "576", "6 themes", "1 tap", "no signup"],
+    titleHooks: ["648 Jokes", "Free Joke Generator", "Fast"],
+    descHooks: ["free", "yo mama randomizer", "yo mama joke", "72", "576", "6 themes", "1 tap", "no signup"],
     extraCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Joke Generator</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: {totalJokes} Instant Funny Jokes</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("Can I filter yo mama jokes by theme and copy them with no signup?") &&
       ymSrc.includes('dateTime="2026-12-19"') &&
@@ -86,7 +86,7 @@ const pages = [
     titleHooks: ["Free", "Wu-Tang Clan Name", "1-Click"],
     descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no signup"],
     extraCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Free Wu-Tang Clan Name"]}') &&
+      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Instant Clan Name"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
       wuSrc.includes("Is this Wu-Tang name generator free with no signup?") &&
       wuSrc.includes('updated="2026-12-19"') &&
@@ -117,10 +117,10 @@ const pages = [
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
     startsWith: "Toss a Coin:",
-    titleHooks: ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "Free 3D"],
+    titleHooks: ["Toss a Coin", "Instant 50/50", "Heads or Tails Flip", "1 or 2"],
     descHooks: ["toss a coin", "1 click", "50/50", "3d", "heads or tails flip", "spacebar", "best of 3/5/7", "multi-toss", "no signup"],
     extraCheck: () =>
-      coinSrc.includes('heading={["Toss a Coin Online:", "Instant 50/50 3D Heads or Tails Flip"]}') &&
+      coinSrc.includes('heading={["Toss a Coin Online:", "50/50 3D Heads or Tails Flip & 1 or 2"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
       coinSrc.includes("Can I flip a coin or toss heads and tails instantly with no signup?") &&
       coinSrc.includes('const UPDATED = "2026-12-19"') &&
