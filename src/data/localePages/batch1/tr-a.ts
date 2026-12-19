@@ -321,11 +321,14 @@ export const TR_A: LocalePageConfig[] = [
     // Rollback 2026-12-19 (Item #1796 Wave-31):
     // old metaTitle (58): "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyunu (Ücretsiz)"
     // old description (146): "O mu bu mu (bu mu şu mu) oyununu hemen oyna! 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar ve çiftler için tek tıkla, ücretsiz, kayıtsız."
-    metaTitle: "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyna (Ücretsiz)",
+    // Rollback 2026-12-19 (Item #1839 pre-Wave-35):
+    // old metaTitle (56): "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu Oyna (Ücretsiz)"
+    // old description (148): "O mu bu mu soruları (bu mu şu mu oyunu): 5 kategoride {n} komik ve eğlenceli soru! Arkadaşlar ve çiftler için tek tıkla oyna — ücretsiz, kayıtsız."
+    metaTitle: "O mu Bu mu? {n} Komik Soru — Bu mu Şu mu (2026 Üyeliksiz)",
     description:
-      "O mu bu mu soruları (bu mu şu mu oyunu): 5 kategoride {n} komik ve eğlenceli soru! Arkadaşlar ve çiftler için tek tıkla oyna — ücretsiz, kayıtsız.",
-    title: "O mu Bu mu? 70 Komik Soru & Bu mu Şu mu Oyunu",
-    lead: "O mu bu mu (bu mu şu mu) soruları tek tıkla hemen oyna! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar, çiftler ve sınıf için tekrarsız, ücretsiz ve kayıtsız.",
+      "O mu bu mu ve bu mu şu mu oyununu hemen oyna! 5 kategoride {n} en komik soru—arkadaşlar, sevgililer ve sınıf için tek tıkla, ücretsiz & üyeliksiz.",
+    title: "O mu Bu mu? 70 En Komik Soru — Bu mu Şu mu Oyunu (2026)",
+    lead: "Butona bas, o mu bu mu (bu mu şu mu) sorusunu tek tıkla hemen çek! Yemek, günlük hayat, tatil, pop kültür ve komik 5 kategoride {n} komik ve eğlenceli soru — arkadaşlar, sevgililer ve sınıf için tekrarsız, ücretsiz ve üyeliksiz.",
     buttonLabel: "Soru getir",
     mode: "card",
     sibling: { label: "O mu Bu mu? (Bu mu Şu mu)", detail: "70 komik & eğlenceli o mu bu mu sorusu", emoji: "⚖️" },
@@ -476,7 +479,7 @@ export const TR_A: LocalePageConfig[] = [
       {
         question: "O mu bu mu oyunu ücretsiz mi, kayıt veya uygulama gerekir mi?",
         answer:
-          "Tamamen ücretsizdir; kayıt, giriş veya uygulama indirme gerektirmez. Telefon ve bilgisayarda doğrudan tarayıcıdan açıp tek tıkla rastgele soru çekebilirsin, deste bitene kadar aynı soru tekrar çıkmaz.",
+          "Evet, 2026 güncel soru havuzuyla tamamen ücretsiz ve üyeliksizdir; kayıt, giriş veya uygulama indirme gerektirmez. Telefon ve bilgisayarda doğrudan tarayıcıdan açıp tek tıkla rastgele soru çekebilirsin, deste bitene kadar aynı soru tekrar çıkmaz.",
       },
     ],
   },

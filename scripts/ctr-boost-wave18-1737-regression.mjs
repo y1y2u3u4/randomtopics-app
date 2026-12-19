@@ -74,10 +74,10 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["Pick 1–20", "With Flag & Map", "Free"],
-    descHooks: ["pick 1–20 random countries", "195 un nations", "1 click", "flag, capital, world map link & continent filter", "no repeats", "no signup"],
+    titleHooks: ["195 Flags & Map", "No Login", "2026"],
+    descHooks: ["pick 1–20 of 195 un nations", "1 click", "flag, capital, world map & continent filter", "no repeats", "no login"],
     extra: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 With Flag & Map"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "195 Flags, Capitals & Map (2026)"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
       countrySrc.includes('updated="2026-12-19"') &&
       countrySrc.includes("faq={FAQ}") &&

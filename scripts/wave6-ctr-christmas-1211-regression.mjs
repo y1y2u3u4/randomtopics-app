@@ -83,9 +83,9 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Question of the Day Christmas Edition",
-    titleHooks: [String(CHRISTMAS_QOTD_CONFIG.items.length), "Free", "Christmas Edition", "Printable"],
+    titleHooks: ["2026", "Free", "Christmas Edition", "Printable"],
     h1Check: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Question of the Day Christmas Edition (40 Free Prompts)" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Question of the Day Christmas Edition: 40 Free Printable (2026)" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,
   },
 ];

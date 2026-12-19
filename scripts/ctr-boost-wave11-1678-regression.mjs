@@ -65,13 +65,13 @@ const trLead = trPage.lead.replaceAll("{n}", String(trTotal));
 assert.ok(trTitle.length >= 45 && trTitle.length <= 58, `/tr/bu-mu-su-mu title ${trTitle.length}/45-58: ${trTitle}`);
 assert.ok(trDesc.length >= 135 && trDesc.length <= 152, `/tr/bu-mu-su-mu desc ${trDesc.length}/135-152: ${trDesc}`);
 assert.ok(trTitle.startsWith("O mu Bu mu?"), `/tr/bu-mu-su-mu title must front-load "O mu Bu mu?": ${trTitle}`);
-for (const h of ["Bu mu Şu mu", "70 Komik Soru", "Ücretsiz", "Oyna"]) {
+for (const h of ["Bu mu Şu mu", "70 Komik Soru", "2026 Üyeliksiz"]) {
   assert.ok(trTitle.includes(h), `/tr/bu-mu-su-mu title missing "${h}" -> ${trTitle}`);
 }
-for (const h of ["o mu bu mu", "bu mu şu mu", "5 kategoride", "70 komik ve eğlenceli soru", "tek tıkla", "ücretsiz, kayıtsız"]) {
+for (const h of ["o mu bu mu", "bu mu şu mu", "5 kategoride", "70 en komik soru", "tek tıkla", "ücretsiz & üyeliksiz"]) {
   assert.ok(trDesc.toLowerCase().includes(h), `/tr/bu-mu-su-mu desc missing "${h}" -> ${trDesc}`);
 }
-assert.equal(trPage.title, "O mu Bu mu? 70 Komik Soru & Bu mu Şu mu Oyunu");
+assert.equal(trPage.title, "O mu Bu mu? 70 En Komik Soru — Bu mu Şu mu Oyunu (2026)");
 assert.ok(trLead.toLowerCase().includes("o mu bu mu") && trLead.includes("5 kategoride 70"), `/tr/bu-mu-su-mu lead: ${trLead}`);
 assert.equal(trPage.faq.length, 8, `/tr/bu-mu-su-mu faq expected 8, got ${trPage.faq.length}`);
 assert.ok(trPage.faq.some((f) => f.question.includes("hangi kategoriler var")), "/tr/bu-mu-su-mu missing categories FAQ");

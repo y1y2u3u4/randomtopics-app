@@ -105,11 +105,11 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free", "Random Name Picker", "Spin 200 Names"],
-    descHooks: ["free wheel of names", "200 names", "import csv", "fair random winner", "1 click", "remove winners", "no signup"],
+    titleHooks: ["Free", "1-Click Name Picker", "No Login", "2026"],
+    descHooks: ["free 2026 wheel of names", "200 names", "import csv", "fair random winner", "1 click", "remove winners", "no login"],
     relatedHrefs: ["/instagram-giveaway-picker", "/secret-santa-generator", "/random-name-picker", "/spin-the-wheel", "/raffle-wheel", "/random-team-generator", "/decision-maker", "/heads-or-tails", "/random-date-generator", "/random-country-generator", "/yes-or-no-wheel"],
     extra: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Name Picker (2026)"]}') &&
       wheelSrc.includes("How do I pick multiple random winners on Wheel of Names?") &&
       wheelSrc.includes("compactHeroOnMobile") &&
       wheelSrc.includes('updated="2026-12-19"') &&
@@ -124,11 +124,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["Pick 1–20", "With Flag & Map", "Free"],
-    descHooks: ["pick 1–20 random countries", "1 click", "195 un nations", "flag, capital, world map link & continent filter", "no repeats", "free, no signup"],
+    titleHooks: ["195 Flags & Map", "No Login", "2026"],
+    descHooks: ["pick 1–20 of 195 un nations", "1 click", "flag, capital, world map & continent filter", "no repeats", "no login"],
     relatedHrefs: ["/random-city-generator", "/random-state-generator", "/random-date-generator", "/wheel-of-names", "/spin-the-wheel", "/question-of-the-day", "/scattergories-list-generator", "/country-name-generator", "/random-food-generator", "/speech"],
     extra: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 With Flag & Map"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "195 Flags, Capitals & Map (2026)"]}') &&
       countrySrc.includes("Can I pick a random country from Europe, Asia, or Africa only?") &&
       countrySrc.includes("compactHeroOnMobile") &&
       countrySrc.includes('updated="2026-12-19"') &&

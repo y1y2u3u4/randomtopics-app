@@ -108,10 +108,10 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["Pick 1–20", "With Flag & Map", "Free"],
-    descHooks: ["random countries", "flag, capital, world map link & continent filter", "195", "1–20", "no repeats", "no signup"],
+    titleHooks: ["195 Flags & Map", "No Login", "2026"],
+    descHooks: ["random country generator", "flag, capital, world map & continent filter", "195", "1–20", "no repeats", "no login"],
     h1Check: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 With Flag & Map"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "195 Flags, Capitals & Map (2026)"]}') &&
       countrySrc.includes("continent filter"),
   },
   {
@@ -136,10 +136,10 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free", "Random Name Picker", "Spin 200 Names"],
-    descHooks: ["free Wheel of Names", "fair random winner", "1 click", "remove winners", "No signup"],
+    titleHooks: ["Free", "1-Click Name Picker", "No Login", "2026"],
+    descHooks: ["free 2026 Wheel of Names", "fair random winner", "1 click", "remove winners", "no login"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Name Picker (2026)"]}') &&
       wheelSrc.includes("fair random winner"),
   },
   {
