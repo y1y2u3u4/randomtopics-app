@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import CharadesGenerator from "@/components/CharadesGenerator";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
@@ -7,8 +7,10 @@ import { CHRISTMAS_CHARADES_WORDS, CHRISTMAS_CHARADES_CATEGORIES } from "@/data/
 
 const PATH = "/charades/christmas";
 const COUNT = CHRISTMAS_CHARADES_WORDS.length;
-const TITLE = `Christmas Charades: ${COUNT} Free Words, Generator & Timer`;
-const DESCRIPTION = `Play Christmas charades free: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes, easy to hard. Random generator, timer, team scores & printable cards.`;
+// Old title (rollback, 2026-12-19 #1850 pre-Wave-37, 53 chars): `Christmas Charades: ${COUNT} Free Words, Generator & Timer`
+// Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 152 chars): `Play Christmas charades free: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes, easy to hard. Random generator, timer, team scores & printable cards.`
+const TITLE = `Christmas Charades Generator: ${COUNT} Free Words + Timer`;
+const DESCRIPTION = `Free Christmas charades generator: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes (easy–hard). 1-click draw, timer, scores & print. No login.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -57,10 +59,11 @@ export default function ChristmasCharadesPage() {
       locale="en"
       path={PATH}
       name="Christmas Charades"
-      heading={["Christmas", "Charades"]}
-      intro={`Free Christmas charades generator with ${COUNT} holiday words, movies, songs and winter actions. Tap for a random word, start the timer and act it out — no signup.`}
+      heading={["Christmas Charades Generator:", `${COUNT} Free Holiday Words`]}
+      compactHeroOnMobile
+      intro={`Tap below for an instant Christmas charades word from ${COUNT} family-safe holiday actions, movies & songs across ${CHRISTMAS_CHARADES_CATEGORIES.length} themes—with timer, team scoreboard & printable cards, free with no login.`}
       description={DESCRIPTION}
-      updated="2026-11-30"
+      updated="2026-12-19"
       faq={FAQ}
       related={[
         { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },
@@ -71,6 +74,8 @@ export default function ChristmasCharadesPage() {
         { href: "/secret-santa-generator", label: "Secret Santa generator" },
         { href: "/classroom-packs#christmas-hangman", label: "Christmas hangman words (classroom pack)" },
         { href: "/charades", label: "Charades generator (all words)" },
+        { href: "/charades/kids", label: "Kids charades generator" },
+        { href: "/pictionary-words", label: "Pictionary words generator" },
       ]}
       afterTool={
         <section id="christmas-charades-list" className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 scroll-mt-24">
@@ -121,13 +126,13 @@ export default function ChristmasCharadesPage() {
             <li>For a printed game, print a deck and draw the cards from a stocking.</li>
           </ul>
           <p>
-            Between rounds, start the night with today&apos;s <Link prefetch={false} href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</Link>,
-            switch to <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> with the same teams,
-            play rapid-fire <Link prefetch={false} href="/this-or-that/christmas" className={linkClass}>Christmas this or that</Link> or{" "}
-            <Link prefetch={false} href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</Link>, pick festive party tags with our{" "}
-            <Link prefetch={false} href="/christmas-name-generator" className={linkClass}>Christmas name generator</Link>, draw gift names with the{" "}
-            <Link prefetch={false} href="/secret-santa-generator" className={linkClass}>Secret Santa generator</Link>, or open the full year-round{" "}
-            <Link prefetch={false} href="/charades" className={linkClass}>charades generator</Link> once the holiday deck is used up.
+            Between rounds, start the night with today&apos;s <a href="/question-of-the-day/christmas" className={linkClass}>Christmas question of the day</a>,
+            switch to <a href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</a> with the same teams,
+            play rapid-fire <a href="/this-or-that/christmas" className={linkClass}>Christmas this or that</a> or{" "}
+            <a href="/would-you-rather/christmas" className={linkClass}>Christmas would you rather</a>, pick festive party tags with our{" "}
+            <a href="/christmas-name-generator" className={linkClass}>Christmas name generator</a>, draw gift names with the{" "}
+            <a href="/secret-santa-generator" className={linkClass}>Secret Santa generator</a>, or open the full year-round{" "}
+            <a href="/charades" className={linkClass}>charades generator</a> once the holiday deck is used up.
           </p>
         </>
       }
