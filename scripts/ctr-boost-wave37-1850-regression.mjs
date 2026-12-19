@@ -63,14 +63,14 @@ assert.ok(ymTitle.length >= 50 && ymTitle.length <= 58, `/yo-mama-randomizer tit
 assert.ok(ymDesc.length >= 140 && ymDesc.length <= 148, `/yo-mama-randomizer desc ${ymDesc.length}/140-148: ${ymDesc}`);
 assert.ok(ymTitle.startsWith("Yo Mama Randomizer:"), `/yo-mama-randomizer title prefix: ${ymTitle}`);
 assert.match(ymSrc, /title:\s*\{\s*absolute:\s*title\s*\}/, "/yo-mama-randomizer must use title.absolute");
-for (const h of ["Yo Mama Randomizer:", "648 Free Funny Jokes", "1-Click Remix"]) {
+for (const h of ["Yo Mama Randomizer:", "Free Yo Mama Joke Generator", "(648)"]) {
   assert.ok(ymTitle.includes(h), `/yo-mama-randomizer title missing "${h}" -> ${ymTitle}`);
 }
-for (const h of ["free yo mama randomizer & joke generator", "1 click", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "no login"]) {
+for (const h of ["free yo mama randomizer & yo mama joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "easy copy", "no login"]) {
   assert.ok(ymDesc.toLowerCase().includes(h), `/yo-mama-randomizer desc missing "${h}" -> ${ymDesc}`);
 }
-assert.ok(ymSrc.includes(">Yo Mama Randomizer: {totalJokes} Free Funny Jokes &amp; Remixes</h1>"), "/yo-mama-randomizer H1 mismatch");
-assert.ok(ymSrc.includes("Tap Another joke below for an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
+assert.ok(ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>"), "/yo-mama-randomizer H1 mismatch");
+assert.ok(ymSrc.includes("Press Another joke below for an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
 assert.ok(ymSrc.includes("mv-content-yo-mama-randomizer"), "/yo-mama-randomizer mv-content class intact");
 assert.ok(ymSrc.includes("<ToolSidebar") && ymSrc.includes("xl:max-w-[calc(100%-332px)]"), "/yo-mama-randomizer CLS reservation intact");
 assert.equal((ymSrc.match(/<FaqSchema\b/g) || []).length, 1, "/yo-mama-randomizer must mount single <FaqSchema>");
@@ -89,14 +89,14 @@ assert.ok(wuTitle.length >= 50 && wuTitle.length <= 58, `/wu-tang-name-generator
 assert.ok(wuDesc.length >= 140 && wuDesc.length <= 148, `/wu-tang-name-generator desc ${wuDesc.length}/140-148: ${wuDesc}`);
 assert.ok(wuTitle.startsWith("Wu-Tang Name Generator:"), `/wu-tang-name-generator title prefix: ${wuTitle}`);
 assert.match(wuSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wu-tang-name-generator must use title.absolute");
-for (const h of ["Wu-Tang Name Generator:", "Your Wu-Tang Clan Rap Name", "(Free)"]) {
+for (const h of ["Wu-Tang Name Generator:", "Wu-Tang Clan Name", "1 Sec", "(Free)"]) {
   assert.ok(wuTitle.includes(h), `/wu-tang-name-generator title missing "${h}" -> ${wuTitle}`);
 }
-for (const h of ["what's your wu-tang name?", "free wu-tang clan & wutang generator", "instant rap alias", "25,500 combos", "png card", "no login"]) {
+for (const h of ["find your wu-tang clan name in 1 second!", "free wu-tang & wutang name generator", "25,500 rap aliases", "png card", "no login"]) {
   assert.ok(wuDesc.toLowerCase().includes(h), `/wu-tang-name-generator desc missing "${h}" -> ${wuDesc}`);
 }
-assert.ok(wuSrc.includes('heading={["Wu-Tang Name Generator:", "Get Your Free Wu-Tang Clan Rap Name"]}'), "/wu-tang-name-generator H1 mismatch");
-assert.ok(wuSrc.includes("What's your Wu-Tang name? Type any name below (or tap Random) for an instant Wu-Tang Clan & Wutang rap alias"), "/wu-tang-name-generator ATF hook mismatch");
+assert.ok(wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}'), "/wu-tang-name-generator H1 mismatch");
+assert.ok(wuSrc.includes("Enter your name (or tap Random) to unlock your fixed Wu-Tang Clan & Wutang alias"), "/wu-tang-name-generator ATF hook mismatch");
 assert.ok(wuSrc.includes("compactHeroOnMobile"), "/wu-tang-name-generator compactHeroOnMobile intact");
 assert.equal((wuSrc.match(/<FaqSchema\b/g) || []).length, 0, "/wu-tang-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!wuSrc.includes("next/link"), "/wu-tang-name-generator must use native <a href>");
@@ -166,16 +166,16 @@ assert.ok(rngTitle.length >= 50 && rngTitle.length <= 58, `/random-number-genera
 assert.ok(rngDesc.length >= 140 && rngDesc.length <= 148, `/random-number-generator desc ${rngDesc.length}/140-148: ${rngDesc}`);
 assert.ok(rngTitle.startsWith("Random Number Generator 1-100:"), `/random-number-generator title prefix: ${rngTitle}`);
 assert.match(rngSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-number-generator must use title.absolute");
-for (const h of ["Random Number Generator 1-100:", "1 or 2", "Any Range", "(Free)"]) {
+for (const h of ["Random Number Generator 1-100:", "Free 1-Click", "(No Repeats)"]) {
   assert.ok(rngTitle.includes(h), `/random-number-generator title missing "${h}" -> ${rngTitle}`);
 }
-for (const h of ["free 1-click random number generator 1-100", "1 or 2 (50/50)", "custom range", "1–1,000 unique numbers", "no repeats", "sort, copy or csv", "no login"]) {
+for (const h of ["free 1-click random number generator 1-100", "any custom range", "1 or 2", "1–1,000 unique numbers", "no repeats", "sort, copy, csv", "no login"]) {
   assert.ok(rngDesc.toLowerCase().includes(h), `/random-number-generator desc missing "${h}" -> ${rngDesc}`);
 }
-assert.ok(rngSrc.includes('heading={["Random Number Generator 1-100:", "1 or 2 & Custom Range"]}'), "/random-number-generator H1 mismatch");
-assert.ok(rngSrc.includes("Click Generate for an instant random number 1-100, tap Coin 1–2 for a 50/50 1 or 2 pick"), "/random-number-generator ATF hook mismatch");
+assert.ok(rngSrc.includes('heading={["Random Number Generator 1-100:", "Free 1-Click & Any Range"]}'), "/random-number-generator H1 mismatch");
+assert.ok(rngSrc.includes("Press Generate for an instant random number 1-100, or set any custom range (including 1 or 2)."), "/random-number-generator ATF hook mismatch");
 assert.ok(rngSrc.includes("compactHeroOnMobile"), "/random-number-generator compactHeroOnMobile intact");
-assert.ok(rngSrc.includes('updated="2026-12-19"'), "/random-number-generator updated must be 2026-12-19");
+assert.ok(rngSrc.includes('updated="2026-12-20"'), "/random-number-generator updated must be 2026-12-20");
 assert.equal((rngSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-number-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!rngSrc.includes("next/link"), "/random-number-generator must use native <a href>");
 for (const href of ["/1-or-2", "/number-randomizer", "/coin-flip", "/random-date-generator", "/percentage-calculator", "/spin-the-wheel", "/dice-roller", "/flip-a-coin", "/random-letter-generator", "/wheel-of-names", "/heads-or-tails", "/yes-or-no-wheel"]) {
