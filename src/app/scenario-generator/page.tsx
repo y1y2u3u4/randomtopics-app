@@ -7,8 +7,11 @@ import { CASTS, GENRES, MODES, SCENARIOS, TONES, TWISTS, countBy, exampleRoll, r
 
 const PATH = "/scenario-generator";
 const N = SCENARIOS.length;
-const TITLE = `Random Scenario Generator: ${N} OC, RP & Writing Ideas`;
-const DESCRIPTION = `Free random scenario generator with ${N} original OC, roleplay & writing prompts. Filter by genre, tone & cast, add names & a twist, then copy.`;
+// Rollback 2026-12-20 (Item #1876 pre-Wave-41):
+// old title (55): `Random Scenario Generator: ${N} OC, RP & Writing Ideas`
+// old desc  (146): `Free random scenario generator with ${N} original OC, roleplay & writing prompts. Filter by genre, tone & cast, add names & a twist, then copy.`
+const TITLE = `Random Scenario Generator: ${N} Writing, RP & Team Ideas`;
+const DESCRIPTION = `Free random scenario generator: roll ${N} writing, RP, OC & team-building prompts in 1 click. Filter genre, tone & group size, add twists—no login.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -78,13 +81,13 @@ export default function ScenarioGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Scenario Generator"
-      heading={["Random Scenario", "Generator"]}
-      intro={`${N} original scenarios for OCs, roleplay and writing. Pick a type, filter by genre, tone and people, add names and a twist.`}
+      heading={["Random Scenario Generator:", `${N} Writing, RP & Team Prompts`]}
+      intro={`Tap to draw from ${N} original scenarios for writing, roleplay, OCs & team-building—filter by genre, tone & cast (solo, duo, group), add names & a twist. Free, no login.`}
       description={DESCRIPTION}
       compactHeroOnMobile
-      updated="2026-11-16"
+      updated="2026-12-20"
       faq={FAQ}
-      inShort={`This random scenario generator draws from ${N} hand-written scenarios: ${PER_MODE} OC scenarios, ${PER_MODE} roleplay scenarios and ${PER_MODE} writing scenarios across ${GENRES.length} genres and ${TONES.length} tones, for one, two or three or more characters. Each comes with an opening line or question, plus one of ${TWISTS.length} optional twists. Names you type are written into the scenario.`}
+      inShort={`Draw a random scenario in 1 click from ${N} original prompts (${PER_MODE} OC, ${PER_MODE} roleplay & ${PER_MODE} writing) across ${GENRES.length} genres and ${TONES.length} tones—for solo, duo, or group & team-building sessions. Add custom names and one of ${TWISTS.length} optional twists, then copy or share free with no login.`}
       related={[
         { href: "/story-prompt-generator", label: "Story prompt generator" },
         { href: "/headcanon-generator", label: "Headcanon generator" },

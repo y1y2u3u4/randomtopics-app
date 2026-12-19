@@ -73,8 +73,8 @@ const pages = [
     path: "/scenario-generator",
     title: scenarioTitle,
     description: scenarioDesc,
-    expectedTitle: `Random Scenario Generator: ${scenarioCount} OC, RP & Writing Ideas`,
-    expectedDesc: `Free random scenario generator with ${scenarioCount} original OC, roleplay & writing prompts. Filter by genre, tone & cast, add names & a twist, then copy.`,
+    expectedTitle: `Random Scenario Generator: ${scenarioCount} Writing, RP & Team Ideas`,
+    expectedDesc: `Free random scenario generator: roll ${scenarioCount} writing, RP, OC & team-building prompts in 1 click. Filter genre, tone & group size, add twists—no login.`,
     sitemapToken: "scenario-generator",
   },
   {

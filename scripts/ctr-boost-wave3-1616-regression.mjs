@@ -110,12 +110,12 @@ const pages = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Question of the Day Christmas Edition",
-    titleHooks: ["Christmas Edition", "2026", "Free", "Printable"],
-    descHooks: ["Christmas question of the day", "Christmas edition", "40 free printable prompts", "classroom", "parties", "work", "no login"],
+    startsWith: "Christmas Question of the Day",
+    titleHooks: ["Work & Classroom", "40 Free"],
+    descHooks: ["Christmas question of the day", "Christmas edition", "40 free icebreakers", "work", "classroom", "parties", "no login"],
     extraCheck: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Question of the Day Christmas Edition: 40 Free Printable (2026)" &&
-      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-19" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (Work & Classroom)" &&
+      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-20" &&
       CHRISTMAS_QOTD_CONFIG.faq.length >= 12 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Christmas Edition")) &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.toLowerCase().includes("printable")) &&

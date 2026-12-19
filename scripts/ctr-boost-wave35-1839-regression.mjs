@@ -56,16 +56,16 @@ assert.ok(wheelTitle.length >= 50 && wheelTitle.length <= 58, `/wheel-of-names t
 assert.ok(wheelDesc.length >= 140 && wheelDesc.length <= 148, `/wheel-of-names desc ${wheelDesc.length}/140-148: ${wheelDesc}`);
 assert.ok(wheelTitle.startsWith("Wheel of Names:"), `/wheel-of-names title prefix: ${wheelTitle}`);
 assert.match(wheelSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wheel-of-names must use title.absolute");
-for (const h of ["Free", "1-Click Name Picker", "No Login", "2026"]) {
+for (const h of ["Free Online Custom Spinner", "No Login"]) {
   assert.ok(wheelTitle.includes(h), `/wheel-of-names title missing "${h}" -> ${wheelTitle}`);
 }
-for (const h of ["free 2026 wheel of names", "200 names", "import csv", "fair random winner", "1 click", "remove winners", "no login"]) {
+for (const h of ["free online wheel of names spinner", "200 names", "csv", "fair winner", "1-click", "remove winners", "no login"]) {
   assert.ok(wheelDesc.toLowerCase().includes(h), `/wheel-of-names desc missing "${h}" -> ${wheelDesc}`);
 }
-assert.ok(wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Name Picker (2026)"]}'), "/wheel-of-names H1 mismatch");
-assert.ok(wheelSrc.includes("Spin now in 1 click"), "/wheel-of-names ATF hook mismatch");
+assert.ok(wheelSrc.includes('heading={["Wheel of Names:", "Free Online Custom Spinner (1-Click, No Login)"]}'), "/wheel-of-names H1 mismatch");
+assert.ok(wheelSrc.includes("Paste your custom list (up to 200 names)"), "/wheel-of-names ATF hook mismatch");
 assert.ok(wheelSrc.includes("compactHeroOnMobile"), "/wheel-of-names compactHeroOnMobile intact");
-assert.ok(wheelSrc.includes('updated="2026-12-19"'), "/wheel-of-names updated date mismatch");
+assert.ok(wheelSrc.includes('updated="2026-12-20"'), "/wheel-of-names updated date mismatch");
 assert.equal((wheelSrc.match(/<FaqSchema\b/g) || []).length, 0, "/wheel-of-names delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!wheelSrc.includes("next/link"), "/wheel-of-names must use native <a href>");
 assert.ok(sitemapUrls.has("https://randomtopics.app/wheel-of-names"), "/wheel-of-names missing from sitemap");
@@ -78,16 +78,16 @@ assert.ok(countryTitle.length >= 50 && countryTitle.length <= 58, `/random-count
 assert.ok(countryDesc.length >= 140 && countryDesc.length <= 148, `/random-country-generator desc ${countryDesc.length}/140-148: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Random Country Generator:"), `/random-country-generator title prefix: ${countryTitle}`);
 assert.match(countrySrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-country-generator must use title.absolute");
-for (const h of ["195 Flags & Map", "No Login", "2026"]) {
+for (const h of ["195 Countries", "Continent Filter"]) {
   assert.ok(countryTitle.includes(h), `/random-country-generator title missing "${h}" -> ${countryTitle}`);
 }
-for (const h of ["free 2026 random country generator", "pick 1–20 of 195 un nations", "1 click", "flag, capital, world map & continent filter", "no repeats", "no login"]) {
+for (const h of ["free instant random country generator", "pick 1–20 of all 195 nations", "1 click", "filter by continent", "flag, capital & map", "no repeats", "no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(h), `/random-country-generator desc missing "${h}" -> ${countryDesc}`);
 }
-assert.ok(countrySrc.includes('heading={["Random Country Generator:", "195 Flags, Capitals & Map (2026)"]}'), "/random-country-generator H1 mismatch");
-assert.ok(countrySrc.includes("Pick 1–20 random countries in 1 click"), "/random-country-generator ATF hook mismatch");
+assert.ok(countrySrc.includes('heading={["Random Country Generator:", "195 Countries, Continent Filter & Flags"]}'), "/random-country-generator H1 mismatch");
+assert.ok(countrySrc.includes("Tap Generate for an instant random country"), "/random-country-generator ATF hook mismatch");
 assert.ok(countrySrc.includes("compactHeroOnMobile"), "/random-country-generator compactHeroOnMobile intact");
-assert.ok(countrySrc.includes('updated="2026-12-19"'), "/random-country-generator updated date mismatch");
+assert.ok(countrySrc.includes('updated="2026-12-20"'), "/random-country-generator updated date mismatch");
 assert.equal((countrySrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-country-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!countrySrc.includes("next/link"), "/random-country-generator must use native <a href>");
 assert.ok(sitemapUrls.has("https://randomtopics.app/random-country-generator"), "/random-country-generator missing from sitemap");
@@ -98,18 +98,18 @@ const xmasTitle = CHRISTMAS_QOTD_CONFIG.metaTitle;
 const xmasDesc = CHRISTMAS_QOTD_CONFIG.metaDescription;
 assert.ok(xmasTitle.length >= 50 && xmasTitle.length <= 58, `/question-of-the-day/christmas title ${xmasTitle.length}/50-58: ${xmasTitle}`);
 assert.ok(xmasDesc.length >= 140 && xmasDesc.length <= 148, `/question-of-the-day/christmas desc ${xmasDesc.length}/140-148: ${xmasDesc}`);
-assert.ok(xmasTitle.startsWith("Question of the Day Christmas Edition:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
+assert.ok(xmasTitle.startsWith("Christmas Question of the Day:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
 assert.match(xmasPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/question-of-the-day/christmas must use title.absolute");
-for (const h of ["Christmas Edition", "2026", "Free Printable"]) {
+for (const h of ["Work & Classroom", "40 Free"]) {
   assert.ok(xmasTitle.includes(h), `/question-of-the-day/christmas title missing "${h}" -> ${xmasTitle}`);
 }
-for (const h of ["today's 2026 christmas question of the day", "christmas edition", "40 free printable prompts", "classroom, parties & work", "5-day planner", "no login"]) {
+for (const h of ["today's christmas question of the day", "christmas edition", "40 free icebreakers", "work, classroom & parties", "5-day plan", "no login"]) {
   assert.ok(xmasDesc.toLowerCase().includes(h), `/question-of-the-day/christmas desc missing "${h}" -> ${xmasDesc}`);
 }
-assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Question of the Day Christmas Edition: 40 Free Printable (2026)");
+assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: Christmas Edition (Work & Classroom)");
 assert.ok(CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Live Countdown"), "/question-of-the-day/christmas eyebrow mismatch");
-assert.ok(CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 && CHRISTMAS_QOTD_CONFIG.subtitle.includes("Today's 2026 Christmas question of the day"), "/question-of-the-day/christmas subtitle mismatch");
-assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-19");
+assert.ok(CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 && CHRISTMAS_QOTD_CONFIG.subtitle.includes("Christmas question of the day (Christmas edition)"), "/question-of-the-day/christmas subtitle mismatch");
+assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-20");
 assert.equal(CHRISTMAS_QOTD_CONFIG.faqSchema, true);
 assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 13);
 assert.equal((xmasPageSrc.match(/<FaqSchema\b/g) || []).length, 0, "/question-of-the-day/christmas delegates <FaqSchema> to PremiumCollectionPage");

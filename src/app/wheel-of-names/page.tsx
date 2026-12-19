@@ -25,9 +25,11 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-18 #1735 Wave-17, 146 chars): "Spin this free Wheel of Names online right now—paste names or import CSV, pick a fair random winner in 1 click, remove winners & share. No signup."
 // Old title (rollback, 2026-12-19 #1839 pre-Wave-35, 56 chars): "Wheel of Names: Free Random Name Picker (Spin 200 Names)"
 // Old desc  (rollback, 2026-12-19 #1839 pre-Wave-35, 144 chars): "Spin this free Wheel of Names now! Paste up to 200 names or import CSV, pick a fair random winner in 1 click, remove winners & share. No signup."
-const TITLE = "Wheel of Names: Free 1-Click Name Picker (No Login, 2026)";
+// Old title (rollback, 2026-12-20 #1876 pre-Wave-41, 57 chars): "Wheel of Names: Free 1-Click Name Picker (No Login, 2026)"
+// Old desc  (rollback, 2026-12-20 #1876 pre-Wave-41, 145 chars): "Spin this free 2026 Wheel of Names now! Paste up to 200 names or import CSV for a fair random winner in 1 click—remove winners & share, no login."
+const TITLE = "Wheel of Names: Free Online Custom Spinner (No Login)";
 const DESCRIPTION =
-  "Spin this free 2026 Wheel of Names now! Paste up to 200 names or import CSV for a fair random winner in 1 click—remove winners & share, no login.";
+  "Free online Wheel of Names spinner: paste a custom list (up to 200 names) or CSV, spin 1-click for a fair winner, remove winners & share—no login.";
 
 const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Free Wheel of Names Spinner — a colorful spinning wheel with names" });
 
@@ -96,14 +98,14 @@ export default function WheelOfNamesPage() {
       locale="en"
       path={PATH}
       name="Wheel of Names"
-      heading={["Wheel of Names:", "Free 1-Click Name Picker (2026)"]}
+      heading={["Wheel of Names:", "Free Online Custom Spinner (1-Click, No Login)"]}
       compactHeroOnMobile
-      intro="Spin now in 1 click—paste up to 200 names or import a CSV for a fair random winner, remove winners, set slice weights & share a link. 100% free, no login."
+      intro="Paste your custom list (up to 200 names) or import CSV and spin in 1 click for a fair random winner—remove winners, set weights & share free, no login."
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-20"
       faq={FAQ}
       afterTool={<WheelFamilyLinks path={PATH} />}
-      inShort="Spin this free 2026 Wheel of Names online right now—paste up to 200 names (or import a CSV) and press Spin in 1 click for a fair random winner. Remove winners after each draw, set custom slice weights, shuffle or sort, and copy a link that reopens the same wheel—100% free, no login, and your names stay in your browser."
+      inShort="Spin this free online Wheel of Names right now—paste a custom list of up to 200 names (or import a CSV) and press Spin in 1 click for a fair random winner. Remove winners after each draw, set custom slice weights, shuffle or sort, and copy a link that reopens the same wheel—100% free, no login, and your names stay in your browser."
       related={[
         { href: "/instagram-giveaway-picker", label: "Instagram giveaway picker" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },

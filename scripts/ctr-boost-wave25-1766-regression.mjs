@@ -112,16 +112,16 @@ const esStudyTitle = study.metaTitle;
 const esStudyDesc = study.metaDescription;
 assert.ok(esStudyTitle.length >= 50 && esStudyTitle.length <= 58, `/es/generador-de-temas-para-estudiar title ${esStudyTitle.length}/50-58: ${esStudyTitle}`);
 assert.ok(esStudyDesc.length >= 140 && esStudyDesc.length <= 148, `/es/generador-de-temas-para-estudiar desc ${esStudyDesc.length}/140-148: ${esStudyDesc}`);
-assert.ok(esStudyTitle.startsWith("Generador de Temas para Estudiar:"), `/es/generador-de-temas-para-estudiar title prefix: ${esStudyTitle}`);
+assert.ok(esStudyTitle.startsWith("Generador de Temas para Estudiar"), `/es/generador-de-temas-para-estudiar title prefix: ${esStudyTitle}`);
 assert.ok(!esStudyTitle.includes("| RandomTopics"), "/es/generador-de-temas-para-estudiar must not append brand suffix");
-for (const h of ["Generador de Temas para Estudiar", "6 Materias", "Gratis"]) {
+for (const h of ["Generador de Temas para Estudiar", "al Azar", "Ideas Gratis"]) {
   assert.ok(esStudyTitle.includes(h), `/es/generador-de-temas-para-estudiar title missing "${h}" -> ${esStudyTitle}`);
 }
-for (const h of ["1, 3 o 5", "temas para estudiar", "1 clic", "18 preguntas guía", "6 materias", "3 niveles", "gratis sin registro"]) {
+for (const h of ["¿no sabes qué estudiar hoy?", "temas para estudiar al azar", "6 materias", "3 niveles", "pregunta guía", "gratis y sin registro"]) {
   assert.ok(esStudyDesc.toLowerCase().includes(h), `/es/generador-de-temas-para-estudiar desc missing "${h}" -> ${esStudyDesc}`);
 }
-assert.equal(study.title, "Generador de Temas para Estudiar: 6 Materias en 1 Clic");
-assert.ok(study.subtitle.includes("6 materias") && study.subtitle.includes("3 niveles") && study.subtitle.toLowerCase().includes("gratis y sin registro"));
+assert.equal(study.title, "Generador de Temas para Estudiar al Azar por Materia y Nivel");
+assert.ok(study.subtitle.startsWith("¿No sabes qué estudiar hoy?") && study.subtitle.includes("pregunta guía") && study.subtitle.toLowerCase().includes("gratis y sin registro"));
 assert.equal(study.actionLabel, "Dame un tema para estudiar", "/es/generador-de-temas-para-estudiar seo-audit CTA intact");
 assert.equal(study.faq.length, 6, `/es/generador-de-temas-para-estudiar expected 6 FAQs, got ${study.faq.length}`);
 assert.match(esStudyPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/es/generador-de-temas-para-estudiar must use title.absolute");
