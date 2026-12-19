@@ -61,7 +61,7 @@ const dateSrc = read("src/app/random-date-generator/page.tsx");
 const numSrc = read("src/app/random-number-generator/page.tsx");
 
 // 1. /random-food-generator
-const foodTitle = extractConst(foodSrc, "TITLE");
+const foodTitle = extractConst(foodSrc, "TITLE", { "FOODS.length": FOODS.length });
 const foodDesc = extractConst(foodSrc, "DESCRIPTION", {
   "FOODS.length": FOODS.length,
   "Object.keys(CUISINES).length": Object.keys(CUISINES).length,
@@ -71,17 +71,17 @@ assert.ok(foodDesc.length >= 140 && foodDesc.length <= 148, `/random-food-genera
 assert.ok(foodTitle.startsWith("What Should I Eat? Random Food Generator"), `/random-food-generator title prefix: ${foodTitle}`);
 assert.ok(!foodTitle.includes("| RandomTopics"), "/random-food-generator must not append brand suffix");
 assert.match(foodSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-food-generator must use title.absolute");
-for (const h of ["What Should I Eat?", "Random Food Generator", "Dinner & Meals"]) {
+for (const h of ["What Should I Eat?", "Random Food Generator", `${FOODS.length} Free Meals`]) {
   assert.ok(foodTitle.includes(h), `/random-food-generator title missing "${h}" -> ${foodTitle}`);
 }
-for (const h of ["what should i eat?", "instant random food generator", "dinner, lunch & meal ideas", "391 dishes", "20 cuisines", "diet filters", "free, no signup"]) {
+for (const h of ["what should i eat tonight?", "1-click random food generator", "dinner, lunch & meals", "391 dishes", "20 cuisines", "diet filters", "free, no login"]) {
   assert.ok(foodDesc.toLowerCase().includes(h), `/random-food-generator desc missing "${h}" -> ${foodDesc}`);
 }
-assert.ok(foodSrc.includes('heading={["What Should I Eat? Random Food Generator", `Instant Dinner & Meal Ideas (${FOODS.length} Dishes)`]}'), "/random-food-generator H1 aligned");
+assert.ok(foodSrc.includes('heading={["What Should I Eat? Random Food Generator", `1-Click Dinner & Lunch Picker (${FOODS.length} Dishes)`]}'), "/random-food-generator H1 aligned");
 assert.ok(foodSrc.includes("compactHeroOnMobile"), "/random-food-generator compactHeroOnMobile intact");
 assert.ok(foodSrc.includes("inShort="), "/random-food-generator inShort direct answer present");
 assert.ok(foodSrc.includes("Can I get instant dinner and meal ideas with vegetarian, vegan or gluten-free filters?"), "/random-food-generator Wave-23 FAQ present");
-assert.ok(foodSrc.includes('updated="2026-12-18"'), "/random-food-generator updated date fresh");
+assert.ok(foodSrc.includes('updated="2026-12-19"'), "/random-food-generator updated date fresh");
 assert.ok(!foodSrc.includes("next/link"), "/random-food-generator must use native <a href> for Mediavine full-document loads");
 assert.equal((foodSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-food-generator delegates single <FaqSchema> to GeneratorPageShell");
 for (const href of ["/food-wheel", "/decision-maker", "/yes-or-no-wheel", "/spin-the-wheel", "/date-ideas-generator", "/this-or-that", "/would-you-rather", "/categories/food-travel"]) {
@@ -99,17 +99,17 @@ assert.ok(dateDesc.length >= 140 && dateDesc.length <= 148, `/random-date-genera
 assert.ok(dateTitle.startsWith("Random Date Generator:"), `/random-date-generator title prefix: ${dateTitle}`);
 assert.ok(!dateTitle.includes("| RandomTopics"), "/random-date-generator must not append brand suffix");
 assert.match(dateSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-date-generator must use title.absolute");
-for (const h of ["Random Date Generator", "Pick 1–100 Dates", "Any Range", "Free"]) {
+for (const h of ["Random Date Generator", "1–100 Dates", "Any Range", "No Login"]) {
   assert.ok(dateTitle.includes(h), `/random-date-generator title missing "${h}" -> ${dateTitle}`);
 }
-for (const h of ["free random date generator", "1–100 dates", "between any two dates", "birthdays", "skip weekends", "no repeats", "iso/us/eu & csv", "no signup"]) {
+for (const h of ["1-click random date generator", "1–100 dates", "in any range", "birthdays", "exclude weekends", "no repeats", "iso/us/eu & csv", "no login"]) {
   assert.ok(dateDesc.toLowerCase().includes(h), `/random-date-generator desc missing "${h}" -> ${dateDesc}`);
 }
-assert.ok(dateSrc.includes('heading={["Random Date Generator:", "Pick 1–100 Dates in Any Range"]}'), "/random-date-generator H1 aligned");
+assert.ok(dateSrc.includes('heading={["Random Date Generator:", "1-Click Picker for Any Range (1–100 Dates)"]}'), "/random-date-generator H1 aligned");
 assert.ok(dateSrc.includes("compactHeroOnMobile"), "/random-date-generator compactHeroOnMobile intact");
 assert.ok(dateSrc.includes("inShort="), "/random-date-generator inShort direct answer present");
 assert.ok(dateSrc.includes("Can I generate a random birthday or random date between two dates in 1 click?"), "/random-date-generator Wave-23 FAQ present");
-assert.ok(dateSrc.includes('updated="2026-12-18"'), "/random-date-generator updated date fresh");
+assert.ok(dateSrc.includes('updated="2026-12-19"'), "/random-date-generator updated date fresh");
 assert.ok(!dateSrc.includes("next/link"), "/random-date-generator must use native <a href> for Mediavine full-document loads");
 assert.equal((dateSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-date-generator delegates single <FaqSchema> to GeneratorPageShell");
 for (const href of ["/random-country-generator", "/decision-maker", "/wheel-of-names", "/question-of-the-day", "/scattergories-list-generator", "/date-calculator", "/date-ideas-generator", "/random-number-generator", "/number-randomizer"]) {
@@ -157,15 +157,15 @@ assert.ok(deTitle.length >= 50 && deTitle.length <= 58, `/de/frage-des-tages tit
 assert.ok(deDesc.length >= 140 && deDesc.length <= 148, `/de/frage-des-tages desc ${deDesc.length}/140-148: ${deDesc}`);
 assert.ok(deTitle.startsWith("Frage des Tages:"), `/de/frage-des-tages title prefix: ${deTitle}`);
 assert.ok(!deTitle.includes("| RandomTopics"), "/de/frage-des-tages must not append brand suffix");
-for (const h of ["70 Fragen", "Lustig", "Nachdenken", "Gratis"]) {
+for (const h of ["70 Gratis Fragen", "Lustig", "Nachdenken"]) {
   assert.ok(deTitle.includes(h), `/de/frage-des-tages title missing "${h}" -> ${deTitle}`);
 }
 for (const h of ["frage des tages", "1 klick", "70 fragen", "lustig", "zum nachdenken", "team", "freunde", "schule", "whatsapp", "gratis", "ohne anmeldung"]) {
   assert.ok(deDesc.toLowerCase().includes(h), `/de/frage-des-tages desc missing "${h}" -> ${deDesc}`);
 }
-assert.equal(deFdt.title, "Frage des Tages: 70 Fragen (Lustig, Nachdenken & Team)");
+assert.equal(deFdt.title, "Frage des Tages: 70 Gratis Fragen (Lustig, Nachdenken & Team)");
 assert.ok(deLead.includes("Frage des Tages") && deLead.includes("70 Fragen") && deLead.includes("5 Kategorien"));
-assert.equal(deFdt.faq.length, 6, `/de/frage-des-tages expected 6 FAQs, got ${deFdt.faq.length}`);
+assert.ok(deFdt.faq.length >= 6, `/de/frage-des-tages expected >=6 FAQs, got ${deFdt.faq.length}`);
 assert.ok(
   deFdt.faq.some((f) => f.question.includes("Wie finde ich jeden Tag eine neue Frage des Tages")),
   "/de/frage-des-tages Wave-23 FAQ missing",

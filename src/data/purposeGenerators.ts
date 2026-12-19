@@ -177,16 +177,19 @@ export const PURPOSE_GENERATORS = {
     slug: "research-topic-generator",
     name: "Research Topic Generator",
     emoji: "🔎",
-    title: "Research Topic Generator",
-    metaTitle: "Research Topic Generator: 96 Research Topics & Questions by Field",
+    // Rollback 2026-12-19 (Wave-39 Item #1871):
+    // old metaTitle (65): "Research Topic Generator: 96 Research Topics & Questions by Field"
+    // old metaDescription (170): "Generate a research topic by field and level, or browse all 96 research questions in psychology, business, history, education, health and science, each with a scope note."
+    title: "Random Research Topic Generator: 96 Ideas by Field",
+    metaTitle: "Random Research Topic Generator: 96 Ideas by Field (Free)",
     metaDescription:
-      "Generate a research topic by field and level, or browse all 96 research questions in psychology, business, history, education, health and science, each with a scope note.",
+      "Free random research topic generator: pick from 96 research questions in 8 fields with scope notes for college & school papers. 1-click, no login.",
     subtitle:
-      "Generate a researchable question by field and difficulty, with a scope note that helps you turn the idea into a realistic paper or project.",
+      "Roll a random research topic in 1 click from 96 questions across 8 fields—each paired with a scope note and difficulty level to turn it into a paper or thesis fast. Free, no login.",
     actionLabel: "Generate Research Ideas",
     resultLabel: "Your research question",
     applicationCategory: "EducationApplication",
-    keywords: ["research topic generator", "research topics", "research topics for students", "research paper topics", "random topic generator for research", "random research topics", "research question generator", "research paper topic generator", "interesting topics to research", "interesting research topics", "fun topics to research"],
+    keywords: ["random research topic generator", "research topic generator", "research topics", "research topics for students", "research paper topics", "random topic generator for research", "random research topics", "research question generator", "research paper topic generator", "interesting topics to research", "interesting research topics", "fun topics to research"],
     prompts: [
       { text: "How accurately can wearable devices detect changes in sleep quality?", category: "Science & Technology", level: "Beginner", angle: "Compare one consumer device with a sleep diary over a small, clearly defined sample." },
       { text: "How does generative AI change the time students spend on different writing stages?", category: "Science & Technology", level: "Intermediate", angle: "Measure planning, drafting, revising, and fact-checking separately rather than total time alone." },
@@ -307,6 +310,7 @@ export const PURPOSE_GENERATORS = {
       { question: "How do I turn a topic into a research question?", answer: "Name the relationship you want to test or explain, then make sure it can be answered with evidence rather than opinion. Start with how, why, to what extent or what is the relationship between, and avoid yes/no questions unless you will measure the size of the effect." },
       { question: "Where can I get random topics to research?", answer: "Press Generate above for a random research topic with a ready research question and a scope note, or filter by field and difficulty first. If you just want something interesting to read about tonight rather than a paper topic, the Random Learning Topic Generator picks a subject to learn with a starting angle, and the Random Historical Event Generator gives an event, year and region to dig into." },
       { question: "Does this generator provide sources?", answer: "No. It generates editor-written research questions and scope notes. Use your library databases, primary records, scholarly search tools, and your instructor's source requirements to build the evidence base." },
+      { question: "How does this random research topic generator pick a paper-ready question?", answer: "Choose any of the 8 academic fields (Science & Technology, Psychology & Behavior, Business & Economics, Education, History & Politics, Society & Work, Environment & Health, or Arts, Media & Culture) plus Beginner, Intermediate, or Advanced difficulty, then press Generate Research Ideas. Every roll pairs a testable research question with a concrete scope note—100% free with no login." },
     ],
     relatedLinks: [
       { label: "APA Citation Generator", href: "/apa-citation-generator", emoji: "📝" },

@@ -244,11 +244,14 @@ export const DE_B: LocalePageConfig[] = [
     // Rollback 2026-12-18 (Item #1757 Wave-23):
     // old metaTitle (56): "Frage des Tages: {n} Fragen per 1 Klick (Ohne Anmeldung)"
     // old description (150): "Frage des Tages Generator: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) in 1 Klick ziehen & kopieren für Freunde & Schule. Gratis, ohne Anmeldung."
-    metaTitle: "Frage des Tages: {n} Fragen (Lustig & Nachdenken, Gratis)",
+    // Rollback 2026-12-19 (Item #1871 Wave-39):
+    // old metaTitle (56): "Frage des Tages: {n} Fragen (Lustig & Nachdenken, Gratis)"
+    // old description (145): "Frage des Tages per 1 Klick: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) für Freunde, Schule, Meeting & WhatsApp. Gratis & ohne Anmeldung."
+    metaTitle: "Frage des Tages: {n} Gratis Fragen – Lustig & Nachdenken",
     description:
-      "Frage des Tages per 1 Klick: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) für Freunde, Schule, Meeting & WhatsApp. Gratis & ohne Anmeldung.",
-    title: "Frage des Tages: 70 Fragen (Lustig, Nachdenken & Team)",
-    lead: "Ziehe deine Frage des Tages per 1 Klick aus {n} Fragen in 5 Kategorien (Alltag, Lustig, Zum Nachdenken, Arbeit & Team, Träume & Ideen) — kopierfertig für Meeting, Schule, Freunde & WhatsApp. Gratis & ohne Anmeldung.",
+      "Frage des Tages sofort per 1 Klick: {n} Fragen (lustig, zum Nachdenken, Team & Alltag) für Schule, Freunde & WhatsApp. Gratis & ohne Anmeldung.",
+    title: "Frage des Tages: 70 Gratis Fragen (Lustig, Nachdenken & Team)",
+    lead: "Sofort per 1 Klick ziehen: Deine Frage des Tages aus {n} Fragen in 5 Kategorien (Alltag, Lustig, Zum Nachdenken, Arbeit & Team, Träume & Ideen) — kopierfertig für Schule, Meeting, Freunde & WhatsApp. Gratis & ohne Anmeldung.",
     buttonLabel: "Frage des Tages ziehen",
     mode: "card",
     sibling: { label: "Frage des Tages", detail: "Jeden Tag eine neue Frage", emoji: "📅" },
@@ -390,6 +393,11 @@ export const DE_B: LocalePageConfig[] = [
         question: "Wie finde ich jeden Tag eine neue Frage des Tages für Büro, Schule oder Familie?",
         answer:
           "Wähle oben die passende Kategorie — zum Beispiel „Arbeit & Team“ fürs tägliche Stand-up, „Alltag“ für Familie und Unterricht oder „Lustig“ für den Gruppenchat — und tippe auf „Frage des Tages ziehen“. Jede der 70 Fragen lässt sich mit 1 Klick kopieren.",
+      },
+      {
+        question: "Was macht eine gute Frage des Tages zum Einstieg in den Tag oder Gruppenchat aus?",
+        answer:
+          "Eine gute Frage des Tages ist offen formuliert, braucht keine lange Vorbereitung und lässt sich in 30 Sekunden beantworten. Unsere 70 kuratierten Fragen kombinieren humorvolle Eisbrecher, tiefgründige Impulse zum Nachdenken und alltagstaugliche Teamfragen—sofort gratis ohne Anmeldung startklar.",
       },
     ],
   },

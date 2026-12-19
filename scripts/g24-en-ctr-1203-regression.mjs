@@ -50,9 +50,9 @@ const pages = [
     path: "/random-date-generator",
     title: dateTitle,
     description: dateDesc,
-    expectedTitle: "Random Date Generator: Pick 1–100 Dates, Any Range (Free)",
+    expectedTitle: "Random Date Generator: 1–100 Dates, Any Range (No Login)",
     expectedDesc:
-      "Free random date generator: pick 1–100 dates between any two dates (birthdays, QA, history). Skip weekends, no repeats, ISO/US/EU & CSV. No signup.",
+      "1-click random date generator: pick 1–100 dates in any range for QA, birthdays or history. Exclude weekends, no repeats, ISO/US/EU & CSV. No login.",
     sitemapToken: "random-date-generator",
   },
   {

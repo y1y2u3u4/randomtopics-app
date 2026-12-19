@@ -10,9 +10,11 @@ const PATH = "/random-date-generator";
 // Old desc  (rollback, 2026-12-13 Wave-11, 142 chars): "Free instant random date generator: pick 1–100 dates in any range, exclude weekends, choose ISO/US/EU format & export CSV. No signup required."
 // Old title (rollback, 2026-12-17 Wave-14, 58 chars): "Random Date Generator: Any Range, History & Writing (Free)"
 // Old desc  (rollback, 2026-12-17 Wave-14, 141 chars): "Free instant random date generator: pick 1–100 dates in any custom range for writing, history, or QA. Skip weekends, ISO/US/EU & CSV. No signup."
-const TITLE = "Random Date Generator: Pick 1–100 Dates, Any Range (Free)";
+// Old title (rollback, 2026-12-18 Wave-23, 57 chars): "Random Date Generator: Pick 1–100 Dates, Any Range (Free)"
+// Old desc  (rollback, 2026-12-18 Wave-23, 147 chars): "Free random date generator: pick 1–100 dates between any two dates (birthdays, QA, history). Skip weekends, no repeats, ISO/US/EU & CSV. No signup."
+const TITLE = "Random Date Generator: 1–100 Dates, Any Range (No Login)";
 const DESCRIPTION =
-  "Free random date generator: pick 1–100 dates between any two dates (birthdays, QA, history). Skip weekends, no repeats, ISO/US/EU & CSV. No signup.";
+  "1-click random date generator: pick 1–100 dates in any range for QA, birthdays or history. Exclude weekends, no repeats, ISO/US/EU & CSV. No login.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -69,6 +71,10 @@ const FAQ = [
     question: "Can I generate a random birthday or random date between two dates in 1 click?",
     answer: "Yes. Set From and To to any birth-year window (such as 1990–2005) or tap a quick range preset like This year (2026), Next 30 days, Q1 2027, or 1990–2026 to draw 1–100 fair calendar dates immediately with no signup. Looking for romantic date-night activities instead of calendar dates? Try our Date Ideas Generator linked below.",
   },
+  {
+    question: "How does this free random date generator pick dates between two years without bias?",
+    answer: "Every eligible calendar day between your From and To dates—including leap days—is indexed as a whole day and sampled uniformly in your browser. Turn on Exclude weekends for business days only, No repeats for unique draws, and export ISO, US, or EU CSV in 1 click with no login.",
+  },
 ];
 
 const COMPARE = [
@@ -86,10 +92,10 @@ export default function RandomDateGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Date Generator"
-      heading={["Random Date Generator:", "Pick 1–100 Dates in Any Range"]}
-      intro="Generate 1–100 random calendar dates between any two days in 1 click—for QA testing, random birthdays, history trivia, or writing. Exclude weekends, prevent repeats, choose ISO/US/EU format & export CSV free with no signup."
+      heading={["Random Date Generator:", "1-Click Picker for Any Range (1–100 Dates)"]}
+      intro="Pick 1–100 fair random calendar dates between any two dates in 1 click—built for QA test data, random birthdays, history trivia & writing. Skip weekends, block repeats, pick ISO/US/EU format & download CSV free with no login."
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-19"
       faq={FAQ}
       compactHeroOnMobile
       inShort={

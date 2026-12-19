@@ -13,8 +13,10 @@ const PATH = "/random-food-generator";
 // Old desc  (rollback, 2026-12-03 G-20, 150 chars): `Can't decide what to eat? Pick from ${FOODS.length}+ dishes across ${Object.keys(CUISINES).length} cuisines. Filter by meal, cuisine & vegetarian, vegan or gluten-free. Free, no signup.`
 // Old title (rollback, 2026-12-17 Wave-14, 57 chars): "What Should I Eat? Random Food Generator (Dinner & Lunch)"
 // Old desc  (rollback, 2026-12-17 Wave-14, 147 chars): `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${FOODS.length}+ dishes (${Object.keys(CUISINES).length} cuisines) & diet filters. Free, no signup.`
-const TITLE = "What Should I Eat? Random Food Generator (Dinner & Meals)";
-const DESCRIPTION = `What should I eat? Instant random food generator for dinner, lunch & meal ideas—${FOODS.length} dishes across ${Object.keys(CUISINES).length} cuisines & diet filters. Free, no signup.`;
+// Old title (rollback, 2026-12-18 Wave-23, 57 chars): "What Should I Eat? Random Food Generator (Dinner & Meals)"
+// Old desc  (rollback, 2026-12-18 Wave-23, 148 chars): `What should I eat? Instant random food generator for dinner, lunch & meal ideas—${FOODS.length} dishes across ${Object.keys(CUISINES).length} cuisines & diet filters. Free, no signup.`
+const TITLE = `What Should I Eat? Random Food Generator: ${FOODS.length} Free Meals`;
+const DESCRIPTION = `What should I eat tonight? 1-click random food generator picks dinner, lunch & meals from ${FOODS.length} dishes (${Object.keys(CUISINES).length} cuisines) + diet filters. Free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "What Should I Eat? Random Food Generator — instant dinner and meal ideas from around the world" });
 
@@ -76,6 +78,10 @@ const FAQ = [
     answer:
       "Yes. It runs free in your browser on mobile and desktop with no login or account required—tap once for an instant dinner or meal idea, lock filters by meal or cuisine, or switch to our Food Wheel to spin your own restaurant shortlist.",
   },
+  {
+    question: "How do I decide what I should eat right now when nothing sounds good?",
+    answer: `Pick your meal (Dinner, Lunch, Breakfast, or Snack), optionally lock a diet filter, and roll 3 random dishes from our ${FOODS.length}-dish pool. Eliminate two and commit to the survivor—or paste your local takeout picks into our Food Wheel to break the tie in one spin.`,
+  },
 ];
 
 export default function RandomFoodGeneratorPage() {
@@ -84,10 +90,10 @@ export default function RandomFoodGeneratorPage() {
       locale="en"
       path={PATH}
       name="What Should I Eat? Random Food Generator"
-      heading={["What Should I Eat? Random Food Generator", `Instant Dinner & Meal Ideas (${FOODS.length} Dishes)`]}
-      intro={`Get instant dinner, lunch, and meal ideas in 1 click—pick from ${FOODS.length} real dishes across ${Object.keys(CUISINES).length} cuisines with vegetarian, vegan & gluten-free filters. Free, no signup.`}
+      heading={["What Should I Eat? Random Food Generator", `1-Click Dinner & Lunch Picker (${FOODS.length} Dishes)`]}
+      intro={`Can't decide what to eat? Tap Generate for instant dinner, lunch, breakfast, or snack ideas from ${FOODS.length} real dishes across ${Object.keys(CUISINES).length} cuisines with vegetarian, vegan & gluten-free filters—no repeats, free & no login.`}
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-19"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
