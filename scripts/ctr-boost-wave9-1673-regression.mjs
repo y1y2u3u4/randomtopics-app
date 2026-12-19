@@ -97,14 +97,14 @@ const pages = [
     title: esConvTitle,
     desc: esConvDesc,
     startsWith: "Temas de Conversación:",
-    titleHooks: ["320 Preguntas", "para Hablar", "Gratis"],
+    titleHooks: ["320 Ideas Gratis", "1 Clic y Copiar"],
     descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
     extraCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"') &&
+      esConvSrc.includes('title="Temas de Conversación: 320 Ideas Gratis en 1 Clic"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.split("¿Este generador de temas de conversación es gratis y sin registro?").length - 1 >= 2 &&
-      esConvSrc.includes('dateModified: "2026-12-18"') &&
+      esConvSrc.includes('dateModified: "2026-12-19"') &&
       esConvSrc.includes('canonical: "/es/conversation"') &&
       esConvSrc.includes('languages: hreflangAlternates("/conversation")'),
   },
@@ -134,10 +134,10 @@ const pages = [
     title: extractConst(esWordsSrc, "TITLE", { "WORDS.es.length": esWordsCount }),
     desc: extractConst(esWordsSrc, "DESCRIPTION", { "WORDS.es.length": esWordsCount }),
     startsWith: "Palabras Aleatorias:",
-    titleHooks: ["Generador Online Gratis", String(esWordsCount)],
-    descHooks: ["palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"],
+    titleHooks: ["1–50", "Copia Gratis", String(esWordsCount)],
+    descHooks: ["genera y copia 1–50 palabras aleatorias", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"],
     extraCheck: () =>
-      esWordsSrc.includes('heading={["Palabras Aleatorias:", `Generador Online Gratis (${WORDS.es.length})`]}') &&
+      esWordsSrc.includes('heading={["Palabras Aleatorias:", `Genera y Copia 1–50 Gratis (${WORDS.es.length})`]}') &&
       esWordsSrc.includes("compactHeroOnMobile") &&
       esWordsSrc.includes("¿Este generador de palabras aleatorias en español es gratis y sin registro?") &&
       esWordsSrc.includes('updated="2026-12-19"') &&

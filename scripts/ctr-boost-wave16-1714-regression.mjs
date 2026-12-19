@@ -75,7 +75,7 @@ const esConvDesc = esConvSrc.match(/description:\s*\n\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación:"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["320 Preguntas", "para Hablar", "Gratis"]) {
+for (const h of ["320 Ideas Gratis", "1 Clic y Copiar"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
 for (const h of ["320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
@@ -83,11 +83,11 @@ for (const h of ["320 temas de conversación", "en 1 clic", "16 categorías", "p
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
 assert.ok(esConvSrc.split(`"${esConvDesc}"`).length - 1 >= 3, "/es/conversation metadata/OG/WebApplication description synced");
-assert.ok(esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"'), "/es/conversation H1 aligned");
+assert.ok(esConvSrc.includes('title="Temas de Conversación: 320 Ideas Gratis en 1 Clic"'), "/es/conversation H1 aligned");
 assert.ok(esConvSrc.includes("compactMobileHero"), "/es/conversation compactMobileHero intact");
 assert.ok(esConvSrc.split("¿Cómo usar el generador de temas de conversación para WhatsApp, amigos o una cita?").length - 1 >= 2, "/es/conversation new FAQ synced in schema + visible HTML");
 assert.ok(esConvSrc.includes('href="/es/generador-de-palabras-aleatorias"'), "/es/conversation cross-links /es/generador-de-palabras-aleatorias");
-assert.ok(esConvSrc.includes('dateModified: "2026-12-18"'), "/es/conversation dateModified updated");
+assert.ok(esConvSrc.includes('dateModified: "2026-12-19"'), "/es/conversation dateModified updated");
 assert.ok(!esConvSrc.includes("next/link"), "/es/conversation must use native <a href>");
 assert.ok(esConvSrc.includes('canonical: "/es/conversation"') && esConvSrc.includes('hreflangAlternates("/conversation")'), "/es/conversation canonical/hreflang intact");
 assert.ok(sitemapUrls.has("https://randomtopics.app/es/conversation"), "/es/conversation missing from sitemap");
@@ -99,13 +99,13 @@ const esWordsDesc = extractConst(esWordsSrc, "DESCRIPTION", { "WORDS.es.length":
 assert.ok(esWordsTitle.length >= 50 && esWordsTitle.length <= 58, `/es/generador-de-palabras-aleatorias title ${esWordsTitle.length}/50-58: ${esWordsTitle}`);
 assert.ok(esWordsDesc.length >= 140 && esWordsDesc.length <= 148, `/es/generador-de-palabras-aleatorias desc ${esWordsDesc.length}/140-148: ${esWordsDesc}`);
 assert.ok(esWordsTitle.startsWith("Palabras Aleatorias:"), `/es/generador-de-palabras-aleatorias title prefix: ${esWordsTitle}`);
-for (const h of ["Generador Online Gratis", String(esWordsCount)]) {
+for (const h of ["1–50", "Copia Gratis", String(esWordsCount)]) {
   assert.ok(esWordsTitle.includes(h), `/es/generador-de-palabras-aleatorias title missing "${h}" -> ${esWordsTitle}`);
 }
-for (const h of ["palabras aleatorias online gratis", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"]) {
+for (const h of ["genera y copia 1–50 palabras aleatorias", "1–50", "1 clic", String(esWordsCount), "sustantivo", "verbo", "adjetivo", "basta", "mímica", "sin registro"]) {
   assert.ok(esWordsDesc.toLowerCase().includes(h), `/es/generador-de-palabras-aleatorias desc missing "${h}" -> ${esWordsDesc}`);
 }
-assert.ok(esWordsSrc.includes('heading={["Palabras Aleatorias:", `Generador Online Gratis (${WORDS.es.length})`]}'), "/es/generador-de-palabras-aleatorias H1 aligned");
+assert.ok(esWordsSrc.includes('heading={["Palabras Aleatorias:", `Genera y Copia 1–50 Gratis (${WORDS.es.length})`]}'), "/es/generador-de-palabras-aleatorias H1 aligned");
 assert.ok(esWordsSrc.includes("compactHeroOnMobile"), "/es/generador-de-palabras-aleatorias compactHeroOnMobile intact");
 assert.ok(esWordsSrc.includes("¿Sirve este generador de palabras aleatorias para freestyle, clase o juegos de mesa?"), "/es/generador-de-palabras-aleatorias new FAQ present");
 assert.ok(esWordsSrc.includes('href: "/es/conversation"') && esWordsSrc.includes('href="/es/conversation"'), "/es/generador-de-palabras-aleatorias cross-links /es/conversation");
@@ -121,13 +121,13 @@ const friendsDesc = friendsArticle.metaDescription;
 assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/random-questions-to-ask-friends title ${friendsTitle.length}/50-58: ${friendsTitle}`);
 assert.ok(friendsDesc.length >= 140 && friendsDesc.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/140-148: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsTitle}`);
-for (const h of ["70", "Funny & Deep"]) {
+for (const h of ["70", "Free", "1-Click"]) {
   assert.ok(friendsTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsTitle}`);
 }
-for (const h of ["70 random questions to ask your friends", "6 vibes", "instant 1-click picker", "chat copy", "pdf", "free, no login"]) {
+for (const h of ["70 random questions to ask your friends", "6 vibes", "1-click picker", "chat copy", "pdf", "free, no signup"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (1-Click Generator)");
 assert.equal(friendsArticle.lastModified, "2026-12-19");
 assert.ok(friendsArticle.faq.length >= 9, `/topics/random-questions-to-ask-friends expected >=9 FAQs, got ${friendsArticle.faq.length}`);
 assert.ok(

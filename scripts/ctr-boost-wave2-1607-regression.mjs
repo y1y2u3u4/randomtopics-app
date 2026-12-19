@@ -92,14 +92,14 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320 Preguntas", "para Hablar", "Gratis"],
+    titleHooks: ["320 Ideas Gratis", "1 Clic y Copiar"],
     descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "pareja", "amigos", "WhatsApp", "sin registro"],
     atfCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación: 320 Preguntas para Hablar Gratis"') &&
+      esConvSrc.includes('title="Temas de Conversación: 320 Ideas Gratis en 1 Clic"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.includes('"@type": "WebApplication"') &&
-      esConvSrc.includes('dateModified: "2026-12-18"') &&
+      esConvSrc.includes('dateModified: "2026-12-19"') &&
       esConvSrc.includes("mv-content-conversation"),
   },
   {
