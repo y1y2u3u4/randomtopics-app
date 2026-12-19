@@ -81,13 +81,13 @@ const deLead = deFdt.lead.replaceAll("{n}", String(deTotal));
 assert.ok(deTitle.length >= 50 && deTitle.length <= 58, `/de/frage-des-tages title ${deTitle.length}/50-58: ${deTitle}`);
 assert.ok(deDesc.length >= 140 && deDesc.length <= 152, `/de/frage-des-tages desc ${deDesc.length}/140-152: ${deDesc}`);
 assert.ok(deTitle.startsWith("Frage des Tages:"), `/de/frage-des-tages title prefix: ${deTitle}`);
-for (const h of ["70 Fragen", "Lustig", "Nachdenken", "Gratis"]) {
+for (const h of ["70 Gratis Fragen", "Lustig", "Nachdenken"]) {
   assert.ok(deTitle.includes(h), `/de/frage-des-tages title missing "${h}" -> ${deTitle}`);
 }
 for (const h of ["frage des tages", "70 fragen", "lustig", "zum nachdenken", "1 klick", "gratis", "ohne anmeldung"]) {
   assert.ok(deDesc.toLowerCase().includes(h), `/de/frage-des-tages desc missing "${h}" -> ${deDesc}`);
 }
-assert.equal(deFdt.title, "Frage des Tages: 70 Fragen (Lustig, Nachdenken & Team)");
+assert.equal(deFdt.title, "Frage des Tages: 70 Gratis Fragen (Lustig, Nachdenken & Team)");
 assert.ok(deLead.toLowerCase().includes("frage des tages") && deLead.includes("70 Fragen") && deLead.toLowerCase().includes("ohne anmeldung"));
 assert.ok(deFdt.faq.length >= 5, `/de/frage-des-tages faq expected >=5, got ${deFdt.faq.length}`);
 assert.ok(sitemapUrls.has("https://randomtopics.app/de/frage-des-tages"), "/de/frage-des-tages missing from sitemap");

@@ -71,28 +71,28 @@ const pages = [
     src: dateSrc,
     title: extractConst(dateSrc, "TITLE"),
     desc: extractConst(dateSrc, "DESCRIPTION"),
-    titleHooks: ["Random Date Generator", "Pick 1–100 Dates", "Any Range", "Free"],
-    descHooks: ["random date generator", "1–100 dates", "between any two dates", "skip weekends", "no repeats", "csv", "no signup"],
+    titleHooks: ["Random Date Generator", "1–100 Dates", "Any Range", "No Login"],
+    descHooks: ["random date generator", "1–100 dates", "in any range", "exclude weekends", "no repeats", "csv", "no login"],
     extra: () =>
-      dateSrc.includes('heading={["Random Date Generator:", "Pick 1–100 Dates in Any Range"]}') &&
+      dateSrc.includes('heading={["Random Date Generator:", "1-Click Picker for Any Range (1–100 Dates)"]}') &&
       dateSrc.includes("Can I generate random historical dates for trivia, classrooms, or fiction writing?") &&
       dateSrc.includes("How do I pick a random date in a custom year range without repeating days?") &&
-      dateSrc.includes('updated="2026-12-18"') &&
+      dateSrc.includes('updated="2026-12-19"') &&
       !dateSrc.includes("next/link"),
   },
   {
     path: "/random-food-generator",
     src: foodSrc,
-    title: extractConst(foodSrc, "TITLE"),
+    title: extractConst(foodSrc, "TITLE", { "FOODS.length": foodsCount }),
     desc: extractConst(foodSrc, "DESCRIPTION", { "FOODS.length": foodsCount, "Object.keys(CUISINES).length": cuisinesCount }),
-    titleHooks: ["What Should I Eat?", "Random Food Generator", "Dinner & Meals"],
-    descHooks: ["what should i eat?", "instant", "random food generator", "dinner, lunch & meal ideas", `${foodsCount} dishes`, `${cuisinesCount} cuisines`, "diet filters", "no signup"],
+    titleHooks: ["What Should I Eat?", "Random Food Generator", `${foodsCount} Free Meals`],
+    descHooks: ["what should i eat tonight?", "1-click", "random food generator", "dinner, lunch & meals", `${foodsCount} dishes`, `${cuisinesCount} cuisines`, "diet filters", "no login"],
     extra: () =>
-      foodSrc.includes('heading={["What Should I Eat? Random Food Generator", `Instant Dinner & Meal Ideas (${FOODS.length} Dishes)`]}') &&
+      foodSrc.includes('heading={["What Should I Eat? Random Food Generator", `1-Click Dinner & Lunch Picker (${FOODS.length} Dishes)`]}') &&
       foodSrc.includes("What should I eat for dinner or lunch tonight?") &&
       foodSrc.includes("Can I use this random food generator in 1 click with no signup?") &&
       foodSrc.includes('href: "/food-wheel"') &&
-      foodSrc.includes('updated="2026-12-18"') &&
+      foodSrc.includes('updated="2026-12-19"') &&
       !foodSrc.includes("next/link"),
   },
   {

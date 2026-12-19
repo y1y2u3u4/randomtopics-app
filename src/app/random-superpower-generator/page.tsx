@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import SuperpowerGenerator from "@/components/generators/SuperpowerGenerator";
 import { POWERS, superpowerGenerator } from "@/lib/generators/superpower";
@@ -9,8 +9,10 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-superpower-generator";
 // Old title (rollback, 2026-11-30, 71 chars): `Random Superpower Generator — ${POWERS.length} Powers with Weaknesses & Power Levels`
-const TITLE = `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses (Free)`;
-const DESCRIPTION = `Roll from ${POWERS.length} random superpowers with plain explanations, power levels & weaknesses. Filter elemental, mind, body, cosmic or funny. Free, no signup.`;
+// Old title (rollback, 2026-12-19 Wave-39, 61 chars): `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses (Free)`
+// Old desc  (rollback, 2026-12-19 Wave-39, 151 chars): `Roll from ${POWERS.length} random superpowers with plain explanations, power levels & weaknesses. Filter elemental, mind, body, cosmic or funny. Free, no signup.`
+const TITLE = `Random Superpower Generator: ${POWERS.length} Powers, Weaknesses (Free)`;
+const DESCRIPTION = `Roll 10 random superpowers in 1 click from ${POWERS.length} abilities with power levels & weaknesses. Filter elemental, mind, cosmic or funny. Free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Superpower Generator — powers, levels and weaknesses" });
 
@@ -66,6 +68,11 @@ const FAQ = [
     answer:
       "Yes. Writers use it to build heroes and villains, teachers use it for creative writing, and friends use it for \"would you rather\" rounds: generate two powers each and argue who wins. You can copy one result or the whole list.",
   },
+  {
+    question: "Can I roll 10 random superpowers with weaknesses in 1 click with no login?",
+    answer:
+      `Yes. Tap Generate above to draw 10 non-repeating abilities at once from ${POWERS.length} superpowers across elemental, mind, body, cosmic, and weird & funny categories, complete with street-to-world power levels and toggleable weaknesses—100% free with no login.`,
+  },
 ];
 
 export default function RandomSuperpowerGeneratorPage() {
@@ -74,16 +81,17 @@ export default function RandomSuperpowerGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Superpower Generator"
-      heading={["Random Superpower", "Generator"]}
-      intro={`A superpower generator that gives you a random superpower from ${POWERS.length}, each with what it does, a power level and a weakness. Filter by category, then generate 10 at a time — free, no sign-up.`}
+      heading={["Random Superpower Generator:", `${POWERS.length} Powers, Levels & Weaknesses`]}
+      intro={`Roll 10 random superpowers or abilities in 1 click from ${POWERS.length} hand-written powers—each with a plain explanation, street-to-world power level & optional weakness. Filter 5 categories free, no login.`}
       description={DESCRIPTION}
-      updated="2026-11-30"
+      updated="2026-12-19"
       faq={FAQ}
+      compactHeroOnMobile
       inShort={
         <>
-          A random superpower generator picks a superpower for you. This one gives 10 at a time from {POWERS.length} powers in five
-          categories (elemental, mind, body, cosmic, weird &amp; funny), explains each in one line, rates it street, city or world level and
-          can add a random weakness, like &quot;only works in the dark&quot;. Free, no sign-up.
+          This 1-click <strong>random superpower generator</strong> draws 10 non-repeating abilities at a time from {POWERS.length} hand-written
+          powers across five categories (elemental, mind, body, cosmic, weird &amp; funny), explains each in one line, rates it street, city or world
+          level, and optionally pairs a random weakness like &quot;only works in the dark&quot;. Free, no login.
         </>
       }
       related={[
@@ -118,10 +126,10 @@ export default function RandomSuperpowerGeneratorPage() {
           </p>
           <SectionTitle>Ways to play with it</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
-            <li><strong>Make a hero:</strong> roll one city-level power with a weakness, then give them a name with the <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link>.</li>
+            <li><strong>Make a hero:</strong> roll one city-level power with a weakness, then give them a name with the <a href="/character-name-generator" className={linkClass}>character name generator</a>.</li>
             <li><strong>Superpower battle:</strong> each player rolls three powers and picks one; the group votes on who would win.</li>
             <li><strong>Writing prompt:</strong> roll a weird power and write a scene where it saves the day.</li>
-            <li><strong>Fantasy crossover:</strong> give a power to a mage from the <Link prefetch={false} href="/fantasy-name-generator" className={linkClass}>fantasy name generator</Link>, or turn it into a gamer tag with the <Link prefetch={false} href="/username-generator" className={linkClass}>username generator</Link>.</li>
+            <li><strong>Fantasy crossover:</strong> give a power to a mage from the <a href="/fantasy-name-generator" className={linkClass}>fantasy name generator</a>, or turn it into a gamer tag with the <a href="/username-generator" className={linkClass}>username generator</a>.</li>
           </ul>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note={"Real output from three filters:"} sets={EXAMPLES} />

@@ -80,13 +80,13 @@ const deFdtLead = deFdt.lead.replaceAll("{n}", String(deFdtTotal));
 assert.ok(deFdtTitle.length >= 45 && deFdtTitle.length <= 58, `/de/frage-des-tages title ${deFdtTitle.length}/45-58: ${deFdtTitle}`);
 assert.ok(deFdtDesc.length >= 135 && deFdtDesc.length <= 152, `/de/frage-des-tages desc ${deFdtDesc.length}/135-152: ${deFdtDesc}`);
 assert.ok(deFdtTitle.startsWith("Frage des Tages:"), `/de/frage-des-tages title prefix: ${deFdtTitle}`);
-for (const hook of ["70 Fragen", "Lustig", "Nachdenken", "Gratis"]) {
+for (const hook of ["70 Gratis Fragen", "Lustig", "Nachdenken"]) {
   assert.ok(deFdtTitle.includes(hook), `/de/frage-des-tages title missing "${hook}": ${deFdtTitle}`);
 }
 for (const hook of ["frage des tages", "1 klick", "70 fragen", "lustig", "zum nachdenken", "gratis", "ohne anmeldung"]) {
   assert.ok(deFdtDesc.toLowerCase().includes(hook), `/de/frage-des-tages desc missing "${hook}": ${deFdtDesc}`);
 }
-assert.ok(deFdt.title.startsWith("Frage des Tages:") && deFdt.title.includes("70 Fragen") && !/[{}]/.test(deFdt.title), `/de/frage-des-tages H1: ${deFdt.title}`);
+assert.ok(deFdt.title.startsWith("Frage des Tages:") && deFdt.title.includes("70 Gratis Fragen") && !/[{}]/.test(deFdt.title), `/de/frage-des-tages H1: ${deFdt.title}`);
 assert.ok(deFdtLead.toLowerCase().includes("frage des tages") && deFdtLead.length >= 90 && deFdtLead.length <= 240, `/de/frage-des-tages lead: ${deFdtLead}`);
 assert.ok(deFdt.faq.length >= 5, `/de/frage-des-tages faq should be >=5, got ${deFdt.faq.length}`);
 assert.ok(deFdt.faq.some((f) => /whatsapp|freunde/i.test(f.question)), "/de/frage-des-tages missing Freunde/WhatsApp FAQ");
