@@ -69,6 +69,7 @@ export default function DndNameGeneratorPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/demon-name-generator", label: "Demon name generator" },
         { href: "/druid-name-generator", label: "Druid name generator" },
         { href: "/dnd-loot-generator", label: "D&D loot generator" },
         { href: "/paladin-name-generator", label: "Paladin name generator" },

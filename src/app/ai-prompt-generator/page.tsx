@@ -82,6 +82,7 @@ export default function AiPromptGeneratorPage() {
       updated="2026-11-07"
       faq={FAQ}
       related={[
+        { href: "/art-prompt-generator", label: "Art prompt generator" },
         { href: "/story-prompt-generator", label: "Story prompt generator" },
         { href: "/minimax-h3-prompt-generator", label: "MiniMax H3 prompt generator" },
         { href: "/writing", label: "Writing prompt generator" },

@@ -120,6 +120,10 @@ const SHIP_DYNAMIC = card("/ship-dynamic-template", "Ship Dynamic Template", "�
 const RANDOM_IDEA = card("/random-idea-generator", "Random Idea Generator", "💡");
 const RANDOM_LEARN = card("/random-learning-topic-generator", "Random Learning Topics", "🧠");
 const RANDOM_OBJECT = card("/random-object-generator", "Random Object Generator", "🎲");
+const FANTASY_CITY = card("/fantasy-city-name-generator", "Fantasy City Names", "🏰");
+const VAMPIRE_NAME = card("/vampire-name-generator", "Vampire Name Generator", "🧛");
+const DRAGON_NAME = card("/dragon-name-generator", "Dragon Name Generator", "🐲");
+const OTP_PROMPT = card("/otp-prompt-generator", "OTP Prompt Generator", "💘");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -221,5 +225,8 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/middle-name-generator": [WESTERN_BABY, SURNAME_GEN, RANDOM_NAME],
   "/druid-name-generator": [DND_NAME, ELF_NAME, PALADIN_NAME],
   "/discord-name-generator": [USERNAME_GEN, AESTHETIC_USERNAME, NICKNAME_GEN],
+  "/fantasy-world-name-generator": [FANTASY_WORLD, FANTASY_CITY, PLANET_NAME],
+  "/demon-name-generator": [DND_NAME, VAMPIRE_NAME, DRAGON_NAME],
+  "/art-prompt-generator": [RANDOM_DRAWING, STORY_PROMPT, OTP_PROMPT],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };

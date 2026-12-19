@@ -109,6 +109,7 @@ export default function PlanetNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/fantasy-world-name-generator", label: "Fantasy world name generator" },
         { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/fantasy-world-generator", label: "Fantasy world generator" },
         { href: "/star-wars-name-generator", label: "Star Wars name generator" },

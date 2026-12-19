@@ -11,6 +11,7 @@ const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 
 const expected = [
   "/age-calculator",
+  "/art-prompt-generator",
   "/auto-loan-calculator",
   "/bingo-card-generator",
   "/bmi-calculator",
@@ -28,6 +29,7 @@ const expected = [
   "/date-calculator",
   "/debate",
   "/decision-maker",
+  "/demon-name-generator",
   "/discord-name-generator",
   "/discount-calculator",
   "/dnd-loot-generator",
@@ -36,6 +38,7 @@ const expected = [
   "/es/topics/most-likely-to-questions",
   "/family-feud-game-maker",
   "/fantasy-city-name-generator",
+  "/fantasy-world-name-generator",
   "/fraction-calculator",
   "/freaky-font-generator",
   "/free-fire-name-generator",

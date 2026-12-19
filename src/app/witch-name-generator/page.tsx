@@ -106,6 +106,7 @@ export default function WitchNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/demon-name-generator", label: "Demon name generator" },
         { href: "/wizard-name-generator", label: "Wizard name generator" },
         { href: "/vampire-name-generator", label: "Vampire name generator" },
         { href: "/village-name-generator", label: "Village name generator" },
