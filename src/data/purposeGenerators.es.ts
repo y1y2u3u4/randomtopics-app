@@ -115,10 +115,13 @@ export const PURPOSE_GENERATORS_ES: Record<"presentation" | "research" | "study"
     // Rollback 2026-12-18 (Item #1766 Wave-25):
     // old metaTitle (53): "Generador de Temas para Estudiar — Aprende Algo Nuevo"
     // old metaDescription (154): "Elige una materia y genera un tema para estudiar con una pregunta guía. Ideas de ciencia, historia, geografía, lengua y tecnología. Gratis y sin registro."
-    title: "Generador de Temas para Estudiar: 6 Materias en 1 Clic",
-    metaTitle: "Generador de Temas para Estudiar: 6 Materias (Gratis)",
-    metaDescription: "Saca 1, 3 o 5 temas para estudiar al azar en 1 clic: 18 preguntas guía en 6 materias y 3 niveles (ciencia, historia, lengua). Gratis sin registro.",
-    subtitle: "Elige entre 6 materias y 3 niveles para sacar 1, 3 o 5 temas para estudiar al azar con pregunta guía y punto de partida al instante. Gratis y sin registro.",
+    // Rollback 2026-12-20 (Item #1876 pre-Wave-41):
+    // old metaTitle (53): "Generador de Temas para Estudiar: 6 Materias (Gratis)"
+    // old metaDescription (146): "Saca 1, 3 o 5 temas para estudiar al azar en 1 clic: 18 preguntas guía en 6 materias y 3 niveles (ciencia, historia, lengua). Gratis sin registro."
+    title: "Generador de Temas para Estudiar al Azar por Materia y Nivel",
+    metaTitle: "Generador de Temas para Estudiar al Azar: Ideas Gratis",
+    metaDescription: "¿No sabes qué estudiar hoy? Genera temas para estudiar al azar en 6 materias y 3 niveles con pregunta guía al instante. Gratis y sin registro.",
+    subtitle: "¿No sabes qué estudiar hoy? Elige materia y nivel, pulsa el botón y recibe al instante un tema concreto con pregunta guía para empezar. Gratis y sin registro.",
     actionLabel: "Dame un tema para estudiar",
     resultLabel: "Tu tema de estudio",
     applicationCategory: "EducationApplication",

@@ -100,12 +100,12 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Flags & Map", "No Login", "2026"],
-    descHooks: ["random country generator", "1–20", "195", "flag, capital, world map & continent filter", "no repeats", "no login"],
+    titleHooks: ["195 Countries", "Continent Filter"],
+    descHooks: ["random country generator", "1–20", "195", "filter by continent", "flag, capital & map", "no repeats", "no login"],
     atfCheck: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "195 Flags, Capitals & Map (2026)"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "195 Countries, Continent Filter & Flags"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
-      countrySrc.includes('updated="2026-12-19"'),
+      countrySrc.includes('updated="2026-12-20"'),
   },
   {
     path: "/wheel-of-names",
@@ -115,12 +115,12 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free", "1-Click Name Picker", "No Login", "2026"],
-    descHooks: ["Wheel of Names", "fair random winner", "1 click", "remove winners", "no login"],
+    titleHooks: ["Free Online Custom Spinner", "No Login"],
+    descHooks: ["Wheel of Names", "fair winner", "1-click", "remove winners", "no login"],
     atfCheck: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free 1-Click Name Picker (2026)"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Online Custom Spinner (1-Click, No Login)"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&
-      wheelSrc.includes('updated="2026-12-19"'),
+      wheelSrc.includes('updated="2026-12-20"'),
   },
 ];
 

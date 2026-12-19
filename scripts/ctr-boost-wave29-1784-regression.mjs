@@ -108,18 +108,18 @@ const pages = [
     src: `${xmasPageSrc}\n${CHRISTMAS_QOTD_CONFIG.metaTitle}\n${CHRISTMAS_QOTD_CONFIG.metaDescription}\n${CHRISTMAS_QOTD_CONFIG.intro}`,
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Question of the Day Christmas Edition:",
-    titleHooks: ["Question of the Day Christmas Edition", "2026 Free Printable"],
-    descHooks: ["today's 2026 christmas question of the day", "christmas edition", "40 free printable prompts", "classroom, parties & work", "5-day planner", "no login"],
+    startsWith: "Christmas Question of the Day:",
+    titleHooks: ["Christmas Question of the Day", "Work & Classroom", "40 Free"],
+    descHooks: ["today's christmas question of the day", "christmas edition", "40 free icebreakers", "work, classroom & parties", "5-day plan", "no login"],
     linkTargets: ["/charades/christmas", "/christmas-name-generator", "/trivia-questions/christmas", "/would-you-rather/christmas", "/this-or-that/christmas", "/secret-santa-generator", "/classroom-noise-monitor/christmas", "/funny-question-of-the-day", "/question-of-the-day/december"],
     checkLinks: (href) => CHRISTMAS_QOTD_CONFIG.relatedLinks.some((l) => l.href === href),
     extra: () =>
       /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/.test(xmasPageSrc) &&
       xmasPageSrc.includes("twitter:") &&
-      CHRISTMAS_QOTD_CONFIG.title === "Question of the Day Christmas Edition: 40 Free Printable (2026)" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (Work & Classroom)" &&
       CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Countdown") &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 &&
-      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-19" &&
+      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-20" &&
       CHRISTMAS_QOTD_CONFIG.faqSchema === true &&
       CHRISTMAS_QOTD_CONFIG.faq.length >= 13 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Question of the Day Christmas Edition for December 19–25")) &&

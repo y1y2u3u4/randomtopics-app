@@ -82,10 +82,10 @@ const pages = [
     path: "/question-of-the-day/christmas",
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
-    startsWith: "Question of the Day Christmas Edition",
-    titleHooks: ["2026", "Free", "Christmas Edition", "Printable"],
+    startsWith: "Christmas Question of the Day",
+    titleHooks: ["Work & Classroom", "40 Free"],
     h1Check: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Question of the Day Christmas Edition: 40 Free Printable (2026)" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (Work & Classroom)" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,
   },
 ];
