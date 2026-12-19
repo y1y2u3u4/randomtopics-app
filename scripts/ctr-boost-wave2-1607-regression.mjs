@@ -3,7 +3,7 @@
 //    with strong action/instant/no-login hooks, <=155 char meta description, aligned H1,
 //    above-the-fold compact hero / immediate clickability without scrolling, and FAQPage + WebApplication JSON-LD:
 //    - /es/conversation (temas de conversacion / temas de conversación, idiomatic Spanish)
-//    - /my-9-games (my 9 games)
+//    - /games-that-shaped-me (Games That Shaped Me)
 //    - /charades (charades generator)
 //    - /cursed-text-generator (zalgo text / zalgo text generator / cursed text)
 // 2) Guardrails: 0 new routes, Mediavine tag + 3-piece + PR #419 CLS reservation + semantic classes intact,
@@ -28,7 +28,7 @@ const extractConst = (src, name) => {
 
 const esConvSrc = read("src/app/es/conversation/page.tsx");
 const topicGenSrc = read("src/components/TopicGenerator.tsx");
-const my9Src = read("src/app/my-9-games/page.tsx");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const nineGridSrc = read("src/components/generators/NineGridMaker.tsx");
 const charadesSrc = read("src/app/charades/page.tsx");
 const charadesCompSrc = read("src/components/CharadesGenerator.tsx");
@@ -103,17 +103,17 @@ const pages = [
       esConvSrc.includes("mv-content-conversation"),
   },
   {
-    path: "/my-9-games",
-    file: "src/app/my-9-games/page.tsx",
+    path: "/games-that-shaped-me",
+    file: "src/app/games-that-shaped-me/page.tsx",
     src: my9Src,
     usesShell: true,
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
-    startsWith: "My 9 Games",
-    titleHooks: ["Free", "3x3 Grid Maker", "HD PNG", "1-Click"],
-    descHooks: ["3x3 My 9 Games (#my9games)", "grid", "box art", "HD PNG", "no watermark", "no login"],
+    startsWith: "Games That Shaped Me",
+    titleHooks: ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"],
+    descHooks: ["9 video games that shaped you", "grid", "box art", "HD PNG", "no watermark", "no login"],
     atfCheck: () =>
-      my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}') &&
+      my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}') &&
       my9Src.includes("compactHeroOnMobile") &&
       my9Src.includes('updated="2026-12-19"'),
   },

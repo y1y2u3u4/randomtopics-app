@@ -6,7 +6,7 @@
 // 2) D+7 orphan link repair: /roll-a-username-codes linked via native SSR <a href> from / and
 //    strongly related game/naming generator pages without disturbing PR #431 ATF spacing or CLS=0.0000.
 // 3) Guardrails: 0 new pages/routes, Mediavine tag + CLS reservation intact, /ads.txt 301 intact,
-//    0 popunder/Adsterra, Wave-8 4 pages and /my-9-games untouched.
+//    0 popunder/Adsterra, Wave-8 4 pages and /games-that-shaped-me untouched.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";

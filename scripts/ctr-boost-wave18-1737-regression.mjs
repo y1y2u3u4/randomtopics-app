@@ -5,7 +5,7 @@
 //    concise above-the-fold H1 & interactive intro hook, single synchronized visible FAQ +
 //    FAQPage JSON-LD, and fresh 2026-12-18 date:
 //    - /random-country-generator (4,016 impr / 0.6% CTR / pos 7.7 / +136.6 potential)
-//    - /my-9-games (2,236 impr / 0.6% CTR / pos 4.6 / +132.3 potential)
+//    - /games-that-shaped-me (2,236 impr / 0.6% CTR / pos 4.6 / +132.3 potential)
 //    - /question-of-the-day (5,560 impr / 1.7% CTR / pos 7.2 / +125.4 potential, all UTC dates 2024-2032)
 //    - /coin-flip (5,096 impr / 0.1% CTR / pos 9.3 / +122.4 potential + Bing exclusive "heads or tails" 545 impr)
 // 2) Guardrails: strict 0 new pages, Mediavine tag + PR #419 CLS reservation
@@ -41,7 +41,7 @@ assert.ok(shellSrc.includes("getMainSemanticClassName"), "GeneratorPageShell mis
 assert.equal((shellSrc.match(/<FaqSchema\b/g) || []).length, 1, "GeneratorPageShell must mount exactly one <FaqSchema>");
 
 const countrySrc = read("src/app/random-country-generator/page.tsx");
-const my9Src = read("src/app/my-9-games/page.tsx");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const qotdSrc = read("src/app/question-of-the-day/page.tsx");
 const coinSrc = read("src/app/coin-flip/page.tsx");
 
@@ -87,21 +87,20 @@ const pages = [
       !countrySrc.includes("next/link"),
   },
   {
-    path: "/my-9-games",
+    path: "/games-that-shaped-me",
     src: my9Src,
     usesShell: true,
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
-    startsWith: "My 9 Games:",
-    titleHooks: ["Instant", "3x3 Grid Maker", "Free", "HD PNG", "1-Click"],
-    descHooks: ["3x3 my 9 games (#my9games) grid", "auto-fill box art", "drag to rank", "instant hd png", "no watermark", "no login"],
+    startsWith: "Games That Shaped Me:",
+    titleHooks: ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"],
+    descHooks: ["9 video games that shaped you", "auto-fill box art", "drag to rank", "free hd png", "no watermark", "no login"],
     extra: () =>
-      !/my9games/i.test(extractConst(my9Src, "TITLE")) &&
-      my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}') &&
+      my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}') &&
       my9Src.includes("compactHeroOnMobile") &&
       my9Src.includes('updated="2026-12-19"') &&
       my9Src.includes("faq={FAQ}") &&
-      my9Src.includes("Does this My 9 Games template auto-fill video game box art for free?") &&
+      my9Src.includes("Does this Games That Shaped Me template auto-fill video game box art for free?") &&
       (my9Src.match(/<FaqSchema\b/g) || []).length === 0 &&
       my9Src.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&
       !my9Src.includes("next/link"),

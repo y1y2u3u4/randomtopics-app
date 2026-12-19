@@ -50,7 +50,7 @@ export default function MyNineMangaPage() {
         { href: "/my-9-anime", label: "My 9 Anime" },
         { href: "/my-9-characters", label: "My 9 Characters" },
         { href: "/my-9-books", label: "My 9 Books" },
-        { href: "/my-9-games", label: "My 9 Games" },
+        { href: "/games-that-shaped-me", label: "Games That Shaped Me" },
         { href: "/my-9-grid", label: "My 9 grid from your own pictures" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/question-of-the-day", label: "Question of the Day" },

@@ -309,7 +309,7 @@ export default function QuestionOfTheDayPage() {
                 <a href="/speech" className="text-[var(--neon-cyan)] hover:underline">speech topic generator</a>. For journaling instead of discussion, use the{" "}
                 <a href="/journal-prompts" className="text-[var(--neon-cyan)] hover:underline">journal prompt generator</a>. Hosting a holiday party or game night? Try our{" "}
                 <a href="/christmas-name-generator" className="text-[var(--neon-cyan)] hover:underline">Christmas name generator</a>,{" "}
-                <a href="/my-9-games" className="text-[var(--neon-cyan)] hover:underline">My 9 Games 3×3 grid</a>, or{" "}
+                <a href="/games-that-shaped-me" className="text-[var(--neon-cyan)] hover:underline">Games That Shaped Me 3×3 grid</a>, or{" "}
                 <a href="/scattergories-list-generator" className="text-[var(--neon-cyan)] hover:underline">Scattergories list generator</a>.
               </p>
 

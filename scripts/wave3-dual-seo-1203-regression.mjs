@@ -4,7 +4,7 @@
 //   - /last-name-generator
 //   - /speech (+ persuasive speech topics FAQ & internal link)
 //   - /cursed-text-generator
-//   - /my-9-games
+//   - /games-that-shaped-me
 //   - /es/generador-de-palabras-aleatorias
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -36,8 +36,8 @@ const cursedBlock = textToolsSrc.slice(
 const cursedTitle = cursedBlock.match(/title:\s*"([^"]+)"/)?.[1];
 const cursedDesc = cursedBlock.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 
-const my9Src = read("src/app/my-9-games/page.tsx");
-assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games: must use title.absolute");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
+assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/games-that-shaped-me: must use title.absolute");
 const my9Title = my9Src.match(/const TITLE =\s*"([^"]+)";/)?.[1];
 const my9Desc = my9Src.match(/const DESCRIPTION =\s*\n?\s*"([^"]+)";/)?.[1];
 
@@ -76,12 +76,12 @@ const pages = [
     sitemapToken: "cursed-text-generator",
   },
   {
-    path: "/my-9-games",
+    path: "/games-that-shaped-me",
     title: my9Title,
     description: my9Desc,
-    titleMust: ["My 9 Games", "3x3 Grid Maker", "HD PNG", "1-Click"],
-    descMust: ["3x3 My 9 Games (#my9games) grid", "no login"],
-    sitemapToken: "my-9-games",
+    titleMust: ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"],
+    descMust: ["9 video games that shaped you", "no login"],
+    sitemapToken: "games-that-shaped-me",
   },
   {
     path: "/es/generador-de-palabras-aleatorias",

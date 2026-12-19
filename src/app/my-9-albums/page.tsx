@@ -52,7 +52,7 @@ export default function MyNineAlbumsPage() {
       description={DESCRIPTION}
       updated="2026-12-02"
       faq={FAQ}
-      related={[{ href: "/random-album-generator", label: "Random Album Generator" }, { href: "/my-9-songs", label: "My 9 Songs" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-games", label: "My 9 Games" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/friends-wrapped", label: "Friends Wrapped ideas" }]}
+      related={[{ href: "/random-album-generator", label: "Random Album Generator" }, { href: "/my-9-songs", label: "My 9 Songs" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/games-that-shaped-me", label: "Games That Shaped Me" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/friends-wrapped", label: "Friends Wrapped ideas" }]}
       inShort="Search any album, tap nine covers into the 3×3 top 9 albums grid, reorder by tapping two squares, and download a 1080×1080 PNG or 1080×1920 story image in one click. Free, no account, no watermark — real album art loads straight from Deezer's and Apple's catalogs in your browser."
       afterTool={<NineGridExamples kind="albums" path={PATH} examples={EXAMPLES.albums} />}
       content={

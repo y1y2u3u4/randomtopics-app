@@ -116,6 +116,11 @@ const nextConfig: NextConfig = {
         destination: "https://randomtopics.app/:path*",
         permanent: true,
       },
+      {
+        source: "/my-9-games",
+        destination: "/games-that-shaped-me",
+        statusCode: 301,
+      },
       // Legacy internal links pointed at /article/<slug>; canonical route is /topics/<slug>
       {
         source: "/article/:slug",

@@ -43,7 +43,7 @@ export default function MyNineArtistsPage() {
       description={DESCRIPTION}
       updated="2026-11-03"
       faq={FAQ}
-      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-songs", label: "My 9 Songs" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-games", label: "My 9 Games" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
+      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-songs", label: "My 9 Songs" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/games-that-shaped-me", label: "Games That Shaped Me" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
       inShort="Search any singer, band, rapper or DJ, tap nine photos into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Photos come from each artist's Wikipedia article; upload a picture for anyone missing."
       afterTool={<NineGridExamples kind="artists" path={PATH} examples={EXAMPLES.artists} />}
       content={

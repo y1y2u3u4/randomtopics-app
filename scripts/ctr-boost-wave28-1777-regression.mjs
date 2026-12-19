@@ -4,7 +4,7 @@
 //    brand in Title/H1), tight Meta Description (140-148 chars, <=155), concise above-the-fold
 //    H1 & instant playable hook, single synchronized visible FAQ + FAQPage JSON-LD, native <a>
 //    cross-links (0 next/link soft-routing), canonical + hreflangAlternates, and fresh 2026-12-19 date:
-//    - /my-9-games (2,236 impr / 13 clicks / 0.6% CTR / +132.3 weekly click potential)
+//    - /games-that-shaped-me (2,236 impr / 13 clicks / 0.6% CTR / +132.3 weekly click potential)
 //    - /question-of-the-day (5,560 impr / 97 clicks / 1.7% CTR / +125.4 weekly click potential, all UTC dates 2024-2032)
 //    - /speech (8,429+2,138+1,189 impr / 6.5x surge / +82.0+ weekly click potential)
 //    - /would-you-rather (top-20 flagship EN party tool page, untouched since Wave-20~27; restores reciprocal hreflang & native <a> links)
@@ -42,7 +42,7 @@ assert.ok(shellSrc.includes("xl:max-w-[calc(100%-332px)]"), "GeneratorPageShell 
 assert.ok(shellSrc.includes("getMainSemanticClassName"), "GeneratorPageShell missing Mediavine semantic main class");
 assert.equal((shellSrc.match(/<FaqSchema\b/g) || []).length, 1, "GeneratorPageShell must mount exactly one <FaqSchema>");
 
-const my9Src = read("src/app/my-9-games/page.tsx");
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const qotdSrc = read("src/app/question-of-the-day/page.tsx");
 const speechSrc = read("src/app/speech/page.tsx");
 const wyrSrc = read("src/app/would-you-rather/page.tsx");
@@ -73,23 +73,22 @@ const speechDesc = speechSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 
 const pages = [
   {
-    path: "/my-9-games",
+    path: "/games-that-shaped-me",
     src: my9Src,
     title: extractConst(my9Src, "TITLE"),
     desc: extractConst(my9Src, "DESCRIPTION"),
-    startsWith: "My 9 Games:",
-    titleHooks: ["Instant", "3x3 Grid Maker", "Free", "HD PNG", "1-Click"],
-    descHooks: ["3x3 my 9 games (#my9games) grid", "auto-fill box art", "drag to rank", "instant hd png", "no watermark", "no login"],
+    startsWith: "Games That Shaped Me:",
+    titleHooks: ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"],
+    descHooks: ["9 video games that shaped you", "auto-fill box art", "drag to rank", "free hd png", "no watermark", "no login"],
     linkTargets: ["/my-9-albums", "/my-9-movies", "/my-9-characters", "/my-9-anime", "/my-9-books", "/my-9-grid", "/4-characters-i-like", "/roll-a-username-codes", "/would-you-rather", "/question-of-the-day"],
     linkAttr: "href:",
     extra: () =>
-      !/my9games/i.test(extractConst(my9Src, "TITLE")) &&
-      my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}') &&
-      my9Src.includes("Tap any 9 video games below to auto-fill box art") &&
+      my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}') &&
+      my9Src.includes("Search for nine video games and tap each match to auto-fill box art") &&
       my9Src.includes("compactHeroOnMobile") &&
       my9Src.includes('updated="2026-12-19"') &&
       my9Src.includes("faq={FAQ}") &&
-      my9Src.includes("How do I download my My 9 Games 3×3 grid as an HD PNG without a watermark?") &&
+      my9Src.includes("How do I download my Games That Shaped Me 3×3 grid as an HD PNG without a watermark?") &&
       (my9Src.match(/<FaqSchema\b/g) || []).length === 0 &&
       my9Src.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&
       !my9Src.includes("next/link"),
@@ -102,7 +101,7 @@ const pages = [
     startsWith: "Question of the Day (",
     titleHooks: ["1-Tap QOTD", "120 Ideas"],
     descHooks: ["today's question of the day (qotd)", "live vote", "1-click copy", "class, slack, kids & group chats", "120 instant ideas", "free, no login"],
-    linkTargets: ["/question-of-the-day/archive", "/question-of-the-day/christmas", "/question-of-the-day-for-students", "/question-of-the-day-for-work", "/funny-question-of-the-day", "/would-you-rather", "/speech", "/my-9-games"],
+    linkTargets: ["/question-of-the-day/archive", "/question-of-the-day/christmas", "/question-of-the-day-for-students", "/question-of-the-day-for-work", "/funny-question-of-the-day", "/would-you-rather", "/speech", "/games-that-shaped-me"],
     linkAttr: "href=",
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
@@ -149,7 +148,7 @@ const pages = [
     startsWith: "Would You Rather Generator:",
     titleHooks: ["60+", "Free", "Questions", "1-Click"],
     descHooks: ["play 60+ clean would you rather questions", "1 click", "no-repeat deck", "parties, couples, kids, classrooms & road trips", "printable", "no login"],
-    linkTargets: ["/topics/would-you-rather-questions", "/spin-the-wheel", "/would-you-rather/christmas", "/would-you-rather/new-year", "/question-of-the-day", "/speech", "/truth-or-dare", "/my-9-games"],
+    linkTargets: ["/topics/would-you-rather-questions", "/spin-the-wheel", "/would-you-rather/christmas", "/would-you-rather/new-year", "/question-of-the-day", "/speech", "/truth-or-dare", "/games-that-shaped-me"],
     linkAttr: "href=",
     extra: () =>
       wyrSrc.includes('title="Would You Rather Generator"') &&

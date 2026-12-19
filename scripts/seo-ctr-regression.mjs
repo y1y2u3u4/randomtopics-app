@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const read = (path) => readFileSync(path, 'utf8');
-const slugs = ['random-animal-generator', 'japanese-name-generator', 'last-name-generator', 'random-name-generator', 'random-letter-generator', 'wingding-translator', 'my-9-games', 'decision-maker'];
+const slugs = ['random-animal-generator', 'japanese-name-generator', 'last-name-generator', 'random-name-generator', 'random-letter-generator', 'wingding-translator', 'games-that-shaped-me', 'decision-maker'];
 const entries = slugs.map((slug) => {
   const source = read(`src/app/${slug}/page.tsx`);
   const value = (name) => {
@@ -15,14 +15,14 @@ const entries = slugs.map((slug) => {
   assert.match(source, /intro=/);
   return { path: `/${slug}`, title: value('TITLE'), description: value('DESCRIPTION') };
 });
-const my9 = read('src/app/my-9-games/page.tsx');
-const shapedMe = '9 Games That Shaped Me';
-assert.ok(entries.find((entry) => entry.path === '/my-9-games').title.includes('My 9 Games'), 'my-9-games: title must include My 9 Games');
-assert.ok(my9.includes(`heading={["My 9 Games:", "Instant 3×3 Grid Maker (${shapedMe})"]}`), 'my-9-games: H1 must include the shaped-me phrase');
-assert.ok(my9.includes(`<SectionTitle>${shapedMe}</SectionTitle>`), 'my-9-games: H2 must be the shaped-me phrase');
-assert.ok(my9.includes(`question: "How do I make a ${shapedMe} grid?"`), 'my-9-games: FAQ must answer the shaped-me phrase');
-for (const phrase of ['9 Games That Shaped Who I Am', 'top 9 games maker', 'How to make your My 9 Games grid', 'my nine games', 'href: "/my-9-books"']) {
-  assert.ok(my9.includes(phrase), `my-9-games: must keep GSC phrasing "${phrase}" (GSC 2026-10-24..11-19)`);
+const my9 = read('src/app/games-that-shaped-me/page.tsx');
+const shapedMe = 'Games That Shaped Me';
+assert.ok(entries.find((entry) => entry.path === '/games-that-shaped-me').title.includes('Games That Shaped Me'), 'games-that-shaped-me: title must include Games That Shaped Me');
+assert.ok(my9.includes(`heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}`), 'games-that-shaped-me: H1 must include the shaped-me phrase');
+assert.ok(my9.includes(`<SectionTitle>What is ${shapedMe}?</SectionTitle>`), 'games-that-shaped-me: H2 must be the shaped-me phrase');
+assert.ok(my9.includes(`question: "How do I make a ${shapedMe} grid?"`), 'games-that-shaped-me: FAQ must answer the shaped-me phrase');
+for (const phrase of ['9 Games That Shaped Who I Am', 'top 9 games maker', 'How to make your Games That Shaped Me grid', 'Games That Shaped Me template', 'href: "/my-9-books"']) {
+  assert.ok(my9.includes(phrase), `games-that-shaped-me: must keep GSC phrasing "${phrase}" (GSC 2026-10-24..11-19)`);
 }
 const decision = read('src/app/decision-maker/page.tsx');
 const decider = 'Decider Machine';
@@ -70,4 +70,4 @@ assert.throws(() => validate([{ title: 'ok', description: 'x'.repeat(156) }]));
 assert.throws(() => validate([{ title: 'Same', description: 'ok' }, { title: 'same', description: 'ok' }]));
 for (const entry of entries) console.log(`PASS ${entry.path}: title=${entry.title.length}/60 description=${entry.description.length}/155`);
 console.log('PASS negative fixtures: long title, long description, duplicate title rejected');
-console.log('PASS 10 scoped pages; my-9-games shaped-me title/H1/H2/FAQ: unique titles; QOTD date lengths 2024–2032; archive links and sitemap');
+console.log('PASS 10 scoped pages; games-that-shaped-me shaped-me title/H1/H2/FAQ: unique titles; QOTD date lengths 2024–2032; archive links and sitemap');

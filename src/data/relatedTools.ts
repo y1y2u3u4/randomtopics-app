@@ -179,7 +179,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/country-name-generator", label: "Country Name Generator", emoji: "🏳️", blurb: "Fictional nations", groups: ["names", "creative"] },
   { href: "/ai-metadata-remover", label: "AI Metadata Remover", emoji: "🧹", blurb: "Strip EXIF, GPS and prompts", groups: ["creative", "my9"] },
   { href: "/my-9-albums", label: "My 9 Albums", emoji: "💿", blurb: "3×3 album cover grid", groups: ["my9"] },
-  { href: "/my-9-games", label: "My 9 Games", emoji: "🎮", blurb: "3×3 favorite games", groups: ["my9"] },
+  { href: "/games-that-shaped-me", label: "Games That Shaped Me", emoji: "🎮", blurb: "3×3 favorite games", groups: ["my9"] },
   { href: "/my-9-movies", label: "My 9 Movies", emoji: "🎬", blurb: "3×3 favorite movies", groups: ["my9"] },
   { href: "/my-9-anime", label: "My 9 Anime", emoji: "🌸", blurb: "3×3 favorite anime", groups: ["my9"] },
   { href: "/my-9-books", label: "My 9 Books", emoji: "📚", blurb: "3×3 favorite books", groups: ["my9"] },

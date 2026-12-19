@@ -4,7 +4,7 @@
 //    - /yo-mama-randomizer (GSC 7,382 imp / CTR 1.1% / pos 4.4 / +398 clicks)
 //    - /wu-tang-name-generator (GSC 4,012 imp / CTR 0.5% / +142 clicks)
 //    - /coin-flip (GSC 5,096 imp / CTR 0.1% / +122 clicks + Bing rising: heads or tails 545, heads or tails flip 188, 1 or 2 285)
-//    - /my-9-games (GSC 2,115 imp / CTR 0.8% / pos 4.6 / +121 clicks — copy/meta only, zero component/data changes)
+//    - /games-that-shaped-me (GSC 2,115 imp / CTR 0.8% / pos 4.6 / +121 clicks — copy/meta only, zero component/data changes)
 // 2) Verifies homepage / native SSR <a href="/research-topic-generator"> routing for mismatched query
 //    "random research topic generator" (125 imp / 41 clicks / pos 3.0).
 // 3) Guardrails: strict 0 new pages, Mediavine semantic classes + CLS reservation intact, single FAQPage JSON-LD,
@@ -95,27 +95,26 @@ assert.equal((coinSrc.match(/<FaqSchema\b/g) || []).length, 0, "/coin-flip deleg
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");
 assert.ok(sitemapUrls.has("https://randomtopics.app/coin-flip"), "/coin-flip missing from sitemap");
 
-// 4. /my-9-games (copy/meta only — components & game data untouched)
-const my9Src = read("src/app/my-9-games/page.tsx");
+// 4. /games-that-shaped-me (copy/meta only — components & game data untouched)
+const my9Src = read("src/app/games-that-shaped-me/page.tsx");
 const my9Title = extractConst(my9Src, "TITLE");
 const my9Desc = extractConst(my9Src, "DESCRIPTION");
-assert.ok(my9Title.length >= 50 && my9Title.length <= 58, `/my-9-games title ${my9Title.length}/50-58: ${my9Title}`);
-assert.ok(my9Desc.length >= 140 && my9Desc.length <= 148, `/my-9-games desc ${my9Desc.length}/140-148: ${my9Desc}`);
-assert.ok(my9Title.startsWith("My 9 Games:"), `/my-9-games title prefix: ${my9Title}`);
-assert.ok(!/my9games/i.test(my9Title), `/my-9-games title must not contain my9games: ${my9Title}`);
-assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/my-9-games must use title.absolute");
-for (const h of ["Instant", "3x3 Grid Maker", "Free", "HD PNG", "1-Click"]) {
-  assert.ok(my9Title.includes(h), `/my-9-games title missing "${h}" -> ${my9Title}`);
+assert.ok(my9Title.length >= 50 && my9Title.length <= 58, `/games-that-shaped-me title ${my9Title.length}/50-58: ${my9Title}`);
+assert.ok(my9Desc.length >= 140 && my9Desc.length <= 148, `/games-that-shaped-me desc ${my9Desc.length}/140-148: ${my9Desc}`);
+assert.ok(my9Title.startsWith("Games That Shaped Me:"), `/games-that-shaped-me title prefix: ${my9Title}`);
+assert.match(my9Src, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/games-that-shaped-me must use title.absolute");
+for (const h of ["Games That Shaped Me", "Free", "3x3 Video Game Grid Maker"]) {
+  assert.ok(my9Title.includes(h), `/games-that-shaped-me title missing "${h}" -> ${my9Title}`);
 }
-for (const h of ["3x3 my 9 games (#my9games) grid", "auto-fill box art", "drag to rank", "instant hd png", "no watermark", "no login"]) {
-  assert.ok(my9Desc.toLowerCase().includes(h), `/my-9-games desc missing "${h}" -> ${my9Desc}`);
+for (const h of ["9 video games that shaped you", "auto-fill box art", "drag to rank", "free hd png", "no watermark", "no login"]) {
+  assert.ok(my9Desc.toLowerCase().includes(h), `/games-that-shaped-me desc missing "${h}" -> ${my9Desc}`);
 }
-assert.ok(my9Src.includes('heading={["My 9 Games:", "Instant 3×3 Grid Maker (9 Games That Shaped Me)"]}'), "/my-9-games H1 mismatch");
-assert.ok(my9Src.includes("Can I make a Top 9 Games or My 9 Games 3×3 grid in 60 seconds with no login?"), "/my-9-games missing Wave-33 FAQ");
-assert.ok(my9Src.includes("<NineGridTabs current=\"games\" />") && my9Src.includes("<NineGridMaker kind=\"games\" />"), "/my-9-games interactive components intact");
-assert.equal((my9Src.match(/<FaqSchema\b/g) || []).length, 0, "/my-9-games delegates <FaqSchema> to GeneratorPageShell");
-assert.ok(!my9Src.includes("next/link"), "/my-9-games must use native <a href>");
-assert.ok(sitemapUrls.has("https://randomtopics.app/my-9-games"), "/my-9-games missing from sitemap");
+assert.ok(my9Src.includes('heading={["Games That Shaped Me:", "Free 3×3 Video Game Grid Maker"]}'), "/games-that-shaped-me H1 mismatch");
+assert.ok(my9Src.includes("Can I make a Top 9 Games or Games That Shaped Me 3×3 grid in 60 seconds with no login?"), "/games-that-shaped-me missing Wave-33 FAQ");
+assert.ok(my9Src.includes("<NineGridTabs current=\"games\" />") && my9Src.includes("<NineGridMaker kind=\"games\" />"), "/games-that-shaped-me interactive components intact");
+assert.equal((my9Src.match(/<FaqSchema\b/g) || []).length, 0, "/games-that-shaped-me delegates <FaqSchema> to GeneratorPageShell");
+assert.ok(!my9Src.includes("next/link"), "/games-that-shaped-me must use native <a href>");
+assert.ok(sitemapUrls.has("https://randomtopics.app/games-that-shaped-me"), "/games-that-shaped-me missing from sitemap");
 
 // 5. Homepage / native SSR <a href="/research-topic-generator"> routing
 const homeSrc = read("src/app/page.tsx");
@@ -138,12 +137,12 @@ for (const [label, src] of [
   ["/yo-mama-randomizer", ymSrc],
   ["/wu-tang-name-generator", wuSrc],
   ["/coin-flip", coinSrc],
-  ["/my-9-games", my9Src],
+  ["/games-that-shaped-me", my9Src],
   ["/", homeSrc],
 ]) {
   assert.doesNotMatch(src, BANNED, `${label}: forbidden ad pattern`);
 }
 
 console.log(
-  `PASS Wave-33 (#1814): /yo-mama-randomizer (${ymTitle.length}/${ymDesc.length}), /wu-tang-name-generator (${wuTitle.length}/${wuDesc.length}), /coin-flip (${coinTitle.length}/${coinDesc.length}), /my-9-games (${my9Title.length}/${my9Desc.length}), / native SSR <a href="/research-topic-generator"> OK`,
+  `PASS Wave-33 (#1814): /yo-mama-randomizer (${ymTitle.length}/${ymDesc.length}), /wu-tang-name-generator (${wuTitle.length}/${wuDesc.length}), /coin-flip (${coinTitle.length}/${coinDesc.length}), /games-that-shaped-me (${my9Title.length}/${my9Desc.length}), / native SSR <a href="/research-topic-generator"> OK`,
 );

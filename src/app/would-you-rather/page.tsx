@@ -136,7 +136,7 @@ export default function WouldYouRatherPage() {
                 <a href="/never-have-i-ever" className="text-[var(--neon-cyan)] hover:underline">Never Have I Ever</a>,
                 the <a href="/question-generator" className="text-[var(--neon-cyan)] hover:underline">random question generator</a>,
                 or <a href="/funny" className="text-[var(--neon-cyan)] hover:underline">funny topics</a>.
-                Can&apos;t decide what to eat after the game? Let the <a href="/random-food-generator" className="text-[var(--neon-cyan)] hover:underline">random food generator</a> pick, build a <a href="/my-9-games" className="text-[var(--neon-cyan)] hover:underline">My 9 Games 3×3 grid</a>, or settle a debate with a <a href="/random-animal-generator" className="text-[var(--neon-cyan)] hover:underline">random animal</a>.
+                Can&apos;t decide what to eat after the game? Let the <a href="/random-food-generator" className="text-[var(--neon-cyan)] hover:underline">random food generator</a> pick, build a <a href="/games-that-shaped-me" className="text-[var(--neon-cyan)] hover:underline">Games That Shaped Me 3×3 grid</a>, or settle a debate with a <a href="/random-animal-generator" className="text-[var(--neon-cyan)] hover:underline">random animal</a>.
               </p>
 
               <h3

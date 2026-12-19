@@ -212,7 +212,7 @@ Free 3×3 "My 9" grid makers: search, tap nine pictures, download a 1080×1080 P
 - [My 9 Albums](https://randomtopics.app/my-9-albums): album covers from the iTunes catalog.
 - [My 9 Songs](https://randomtopics.app/my-9-songs): single tracks with song-title captions, cover art from iTunes.
 - [My 9 Artists](https://randomtopics.app/my-9-artists): singers, bands and rappers, photos from Wikipedia.
-- [My 9 Games](https://randomtopics.app/my-9-games): video game covers.
+- [Games That Shaped Me](https://randomtopics.app/games-that-shaped-me): video game covers.
 - [My 9 Movies](https://randomtopics.app/my-9-movies): film posters.
 - [My 9 Shows](https://randomtopics.app/my-9-shows): TV series posters from TVmaze.
 - [My 9 Anime](https://randomtopics.app/my-9-anime): anime posters from AniList.

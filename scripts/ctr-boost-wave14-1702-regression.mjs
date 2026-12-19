@@ -157,7 +157,7 @@ for (const file of [
   "src/app/random-name-generator/page.tsx",
   "src/app/aesthetic-username-generator/page.tsx",
   "src/app/roblox-font-generator/page.tsx",
-  "src/app/my-9-games/page.tsx",
+  "src/app/games-that-shaped-me/page.tsx",
 ]) {
   assert.ok(read(file).includes('"/roll-a-username-codes"'), `${file}: missing link to /roll-a-username-codes`);
 }

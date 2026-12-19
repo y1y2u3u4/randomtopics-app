@@ -31,7 +31,7 @@ export interface KindConfig {
 
 export const KINDS: Record<GridKind, KindConfig> = {
   albums: { noun: "album", defaultTitle: "My 9 Albums", placeholder: "Search an album or artist…", aspect: 1, toolType: "my_9_albums", source: { label: "Deezer and iTunes", href: "https://www.deezer.com/" } },
-  games: { noun: "game", defaultTitle: "My 9 Games", placeholder: "Search a video game…", aspect: 4 / 3, toolType: "my_9_games", source: { label: "Wikipedia", href: "https://en.wikipedia.org/" } },
+  games: { noun: "game", defaultTitle: "Games That Shaped Me", placeholder: "Search a video game…", aspect: 4 / 3, toolType: "my_9_games", source: { label: "Wikipedia", href: "https://en.wikipedia.org/" } },
   movies: { noun: "movie", defaultTitle: "My 9 Movies", placeholder: "Search a movie…", aspect: 4 / 3, toolType: "my_9_movies", source: { label: "Wikipedia", href: "https://en.wikipedia.org/" } },
   anime: { noun: "anime", defaultTitle: "My 9 Anime", placeholder: "Search an anime…", aspect: 4 / 3, toolType: "my_9_anime", source: { label: "AniList", href: "https://anilist.co/" } },
   books: { noun: "book", defaultTitle: "My 9 Books", placeholder: "Search a book or author…", aspect: 4 / 3, toolType: "my_9_books", source: { label: "Wikipedia", href: "https://en.wikipedia.org/" } },
