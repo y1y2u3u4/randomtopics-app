@@ -82,9 +82,9 @@ const pages = [
     title: wheelTitle,
     desc: wheelDesc,
     startsWith: "Wheel of Names",
-    titleHooks: ["Free Online Custom Spinner", "No Login"],
-    descHooks: ["free online Wheel of Names spinner", "1-click", "remove winners", "no login"],
-    h1Check: () => wheelSrc.includes('heading={["Wheel of Names:", "Free Online Custom Spinner (1-Click, No Login)"]}'),
+    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
+    descHooks: ["Spin this free Wheel of Names right now", "1 click", "remove winners", "no login"],
+    h1Check: () => wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}'),
   },
 ];
 

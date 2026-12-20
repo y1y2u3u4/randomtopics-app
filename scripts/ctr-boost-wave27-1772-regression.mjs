@@ -105,11 +105,11 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free Online Custom Spinner", "No Login"],
-    descHooks: ["free online wheel of names spinner", "200 names", "csv", "fair winner", "1-click", "remove winners", "no login"],
+    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
+    descHooks: ["spin this free wheel of names right now", "200 names", "csv", "fair winner", "1 click", "remove winners", "no login"],
     relatedHrefs: ["/instagram-giveaway-picker", "/secret-santa-generator", "/random-name-picker", "/spin-the-wheel", "/raffle-wheel", "/random-team-generator", "/decision-maker", "/heads-or-tails", "/random-date-generator", "/random-country-generator", "/yes-or-no-wheel"],
     extra: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Online Custom Spinner (1-Click, No Login)"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
       wheelSrc.includes("How do I pick multiple random winners on Wheel of Names?") &&
       wheelSrc.includes("compactHeroOnMobile") &&
       wheelSrc.includes('updated="2026-12-20"') &&
@@ -124,11 +124,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["195 Countries", "Continent Filter"],
-    descHooks: ["pick 1–20 of all 195 nations", "1 click", "filter by continent", "flag, capital & map", "no repeats", "no login"],
+    titleHooks: ["195 Flags & Map", "Free, No Login"],
+    descHooks: ["195 un nations", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"],
     relatedHrefs: ["/random-city-generator", "/random-state-generator", "/random-date-generator", "/wheel-of-names", "/spin-the-wheel", "/question-of-the-day", "/scattergories-list-generator", "/country-name-generator", "/random-food-generator", "/speech"],
     extra: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "195 Countries, Continent Filter & Flags"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}') &&
       countrySrc.includes("Can I pick a random country from Europe, Asia, or Africa only?") &&
       countrySrc.includes("compactHeroOnMobile") &&
       countrySrc.includes('updated="2026-12-20"') &&

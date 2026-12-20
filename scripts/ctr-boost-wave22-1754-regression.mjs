@@ -69,13 +69,13 @@ assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator de
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.ok(!lnTitle.includes("| RandomTopics"), "/last-name-generator must not append brand suffix");
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Surnames", "Filter & Batch Copy"]) {
+for (const h of ["485+", "Surnames", "Free Instant"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["filter 485+ real last names", "1–20", "meanings", "22 origins & style", "batch copy", "no login"]) {
+for (const h of ["generate 1–20 random last names", "1–20", "meanings", "22 origins with meanings", "22 origins", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}'), "/last-name-generator H1 aligned");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}'), "/last-name-generator H1 aligned");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
 assert.ok(lnSrc.includes("inShort="), "/last-name-generator inShort direct answer present");
 assert.ok(lnSrc.includes("Quick use-case guide"), "/last-name-generator quick use-case guide present");
@@ -96,12 +96,12 @@ assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/rando
 assert.ok(friendsDesc.length >= 140 && friendsDesc.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/140-148: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsTitle}`);
 assert.ok(!friendsTitle.includes("| RandomTopics"), "/topics/random-questions-to-ask-friends must not append brand suffix");
-assert.ok(friendsTitle.includes("70 Funny, Deep & 2AM"), `/topics/random-questions-to-ask-friends title missing 70 Funny, Deep & 2AM -> ${friendsTitle}`);
-for (const h of ["70 random questions to ask your friends", "1 click", "funny, deep & late-night", "chat or pdf", "no login"]) {
+assert.ok(friendsTitle.includes("70 Free (No Login)"), `/topics/random-questions-to-ask-friends title missing 70 Free (No Login) -> ${friendsTitle}`);
+for (const h of ["70 random questions to ask your friends", "1-click", "funny, deep, weird & 2am", "free copy/pdf", "no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night");
-assert.equal(friendsArticle.lastModified, "2026-12-19");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free Instant Picker)");
+assert.equal(friendsArticle.lastModified, "2026-12-20");
 assert.ok(friendsArticle.faq.length >= 11, `/topics/random-questions-to-ask-friends expected >=11 FAQs, got ${friendsArticle.faq.length}`);
 assert.ok(
   friendsArticle.faq.some((f) => f.question.includes("How do I use this instant generator for funny, deep, and weird questions to ask friends?")),

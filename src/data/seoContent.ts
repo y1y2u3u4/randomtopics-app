@@ -2049,20 +2049,22 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaDescription (rollback, 2026-12-19 #1835 pre-Wave-34, 144 chars): "70 random questions to ask your friends—funny, deep, weird & this-or-that across 6 vibes. Instant 1-click picker, chat copy & PDF. Free, no login."
   // Old metaTitle (rollback, 2026-12-19 #1835 Wave-34, 55 chars): "Random Questions to Ask Your Friends: 70 Free (1-Click)"
   // Old metaDescription (rollback, 2026-12-19 #1835 Wave-34, 144 chars): "Generate 70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click picker, chat copy & PDF. Free, no signup."
+  // Old metaTitle (rollback, 2026-12-19 #1859 Wave-38, 58 chars): "Random Questions to Ask Your Friends: 70 Funny, Deep & 2AM"
+  // Old metaDescription (rollback, 2026-12-19 #1859 Wave-38, 143 chars): "Draw 70 random questions to ask your friends in 1 click—funny, deep & late-night vibes to end awkward silences. Copy for chat or PDF, no login."
   {
     slug: "random-questions-to-ask-friends",
     title: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
-    metaTitle: "Random Questions to Ask Your Friends: 70 Funny, Deep & 2AM",
+    metaTitle: "Random Questions to Ask Your Friends: 70 Free (No Login)",
     metaDescription:
-      "Draw 70 random questions to ask your friends in 1 click—funny, deep & late-night vibes to end awkward silences. Copy for chat or PDF, no login.",
-    heroTitle: "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night",
+      "Instant 1-click picker + 70 random questions to ask your friends: funny, deep, weird & 2AM vibes for texting or hangouts. Free copy/PDF, no login.",
+    heroTitle: "70 Random Questions to Ask Your Friends (Free Instant Picker)",
     heroSubtitle:
-      "Skip awkward silences—tap once below to draw from 70 funny, deep, weird & late-night random questions to ask your friends across 6 vibes. Instant chat copy & PDF, free with no login.",
+      "Tap once below to shuffle 70 funny, deep, weird & late-night random questions to ask your friends across 6 vibes—no repeats, 1-click chat copy & PDF. Free, no login.",
     directAnswer:
-      "Need random questions to ask your friends right now? Tap Give Me a Question above to draw 70 funny, deep, weird & late-night prompts across 6 vibes with zero repeats—copy to group chat or save as PDF, 100% free with no login.",
+      "Want random questions to ask your friends right now? Tap Give Me a Question above to spin all 70 funny, deep, weird & 2AM prompts across 6 vibes with zero repeats—1-click copy for texting or save as PDF, 100% free with no login.",
     intro: "The best friendships are the ones where you can talk about anything and everything -- from the most absurd hypothetical scenarios to the deepest questions about life. But even the closest friends sometimes hit a lull in conversation, especially when you have been hanging out for hours or chatting over text. These 70 random questions are designed to reignite the conversation, spark unexpected stories, and help you discover new things about the people you already know best. Pull one out during road trips, sleepovers, group dinners, or lazy afternoons.",
     publishDate: "2026-04-02",
-    lastModified: "2026-12-19",
+    lastModified: "2026-12-20",
     sections: [
       {
         heading: "Random Hypotheticals",
@@ -2258,6 +2260,10 @@ export const SEO_ARTICLES: SeoArticle[] = [
       { label: "Wheel of Names Picker", href: "/wheel-of-names" },
       { label: "Toss a Coin (Heads or Tails)", href: "/coin-flip" },
       { label: "Question of the Day", href: "/question-of-the-day" },
+      { label: "Hypothetical Questions", href: "/hypothetical-questions" },
+      { label: "Icebreaker Questions", href: "/icebreaker-questions" },
+      { label: "Trivia Questions", href: "/trivia-questions" },
+      { label: "Christmas Charades", href: "/charades/christmas" },
       { label: "Conversation Starters for Couples", href: "/topics/conversation-starters-for-couples" },
       { label: "Browse Conversation Topics", href: "/conversation" },
       { label: "Random Topics to Talk About With Friends", href: "/topics/random-topics-to-talk-about-with-friends" },

@@ -32,9 +32,11 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 146 chars): "Free random last name generator: roll 1–20 of 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese)—1-click copy, no login."
 // Old title (rollback, 2026-12-19 #1835 Wave-34, 57 chars): "Last Name Generator: 485+ Real Surnames in 1 Click (Free)"
 // Old desc  (rollback, 2026-12-19 #1835 Wave-34, 146 chars): "Generate & copy 1–20 random last names in 1 click: 485+ real surnames with meanings across 22 origins (Irish, Italian, Japanese). Free, no signup."
-const TITLE = "Last Name Generator: 485+ Surnames (Filter & Batch Copy)";
+// Old title (rollback, 2026-12-19 #1859 Wave-38, 56 chars): "Last Name Generator: 485+ Surnames (Filter & Batch Copy)"
+// Old desc  (rollback, 2026-12-19 #1859 Wave-38, 144 chars): "Filter 485+ real last names by 22 origins & style, roll 1–20 for writing or characters, and batch copy with meanings in 1 click. Free, no login."
+const TITLE = "Last Name Generator: Free Instant 485+ Surnames (No Login)";
 const DESCRIPTION =
-  "Filter 485+ real last names by 22 origins & style, roll 1–20 for writing or characters, and batch copy with meanings in 1 click. Free, no login.";
+  "Generate 1–20 random last names in 1 click from 485+ real surnames across 22 origins with meanings—ideal for stories, RPGs & characters. No login.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — 485+ real surnames by origin and meaning" });
 
@@ -163,10 +165,10 @@ export default function LastNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Last Name Generator"
-      heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}
-      intro={`Pick any of ${Object.keys(ORIGIN_LABELS).length} origins & styles below to roll 1–20 real last names from ${LAST_NAMES.length}+ surnames for writing, stories & characters—1-click batch copy with meanings, free & no login.`}
+      heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}
+      intro={`Roll 1–20 real last names in 1 click from ${LAST_NAMES.length}+ surnames across ${Object.keys(ORIGIN_LABELS).length} origins—filter by culture, view meanings & batch copy for stories, RPGs or characters. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-20"
       compactHeroOnMobile
       inShort={
         <>
@@ -217,11 +219,15 @@ export default function LastNameGeneratorPage() {
         { href: "/discord-name-generator", label: "Discord name generator" },
         { href: "/random-person-generator", label: "Random person generator" },
         { href: "/french-name-generator", label: "French name generator" },
+        { href: "/italian-name-generator", label: "Italian name generator" },
         { href: "/japanese-name-generator", label: "Japanese name generator" },
         { href: "/chinese-name-generator", label: "Chinese name generator" },
         { href: "/korean-name-generator", label: "Korean name generator" },
         { href: "/german-name-generator", label: "German name generator" },
         { href: "/english-name-generator", label: "English name generator" },
+        { href: "/roman-name-generator", label: "Roman name generator" },
+        { href: "/viking-name-generator", label: "Viking name generator" },
+        { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/western-baby-name-generator", label: "Western baby name generator" },
         { href: "/fake-name-generator", label: "Fake name generator" },
         { href: "/writing", label: "Writing prompt generator" },

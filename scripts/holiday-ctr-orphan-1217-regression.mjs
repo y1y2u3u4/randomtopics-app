@@ -39,8 +39,8 @@ assert.ok(
   `/question-of-the-day/christmas: desc ${CHRISTMAS_QOTD_CONFIG.metaDescription.length}/135-155`,
 );
 assert.ok(CHRISTMAS_QOTD_CONFIG.metaTitle.startsWith("Christmas Question of the Day:"), "christmas title must front-load main query");
-assert.ok(CHRISTMAS_QOTD_CONFIG.metaTitle.includes("Work & Classroom") && CHRISTMAS_QOTD_CONFIG.metaTitle.includes("40 Free"), "christmas title hooks");
-for (const hook of ["christmas question of the day", "christmas edition", "parties", "classroom", "work", "no login"]) {
+assert.ok(CHRISTMAS_QOTD_CONFIG.metaTitle.includes("40 Free Printable") && CHRISTMAS_QOTD_CONFIG.metaTitle.includes("No Login"), "christmas title hooks");
+for (const hook of ["christmas question of the day", "40 printable prompts", "parties", "class", "work", "no login"]) {
   assert.ok(CHRISTMAS_QOTD_CONFIG.metaDescription.toLowerCase().includes(hook), `/question-of-the-day/christmas: desc missing "${hook}"`);
 }
 assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 11, "/question-of-the-day/christmas: expected >=11 FAQ items");
@@ -83,7 +83,7 @@ assert.ok(lnTitle && lnDesc, "/last-name-generator: missing TITLE/DESCRIPTION");
 assert.ok(lnTitle.length >= 45 && lnTitle.length <= 60, `/last-name-generator: title ${lnTitle.length}/60`);
 assert.ok(lnDesc.length >= 135 && lnDesc.length <= 155, `/last-name-generator: desc ${lnDesc.length}/135-155`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), "/last-name-generator: title must front-load main query");
-assert.ok(lnTitle.includes("485+ Surnames (Filter & Batch Copy)"), "/last-name-generator: title hooks");
+assert.ok(lnTitle.includes("Free Instant 485+ Surnames (No Login)"), "/last-name-generator: title hooks");
 assert.ok(
   lnPageSrc.includes("Which nationalities and origins are included in this random last name generator?"),
   "/last-name-generator: missing expanded FAQ item",

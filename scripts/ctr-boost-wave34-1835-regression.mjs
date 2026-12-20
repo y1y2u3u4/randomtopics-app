@@ -85,14 +85,14 @@ assert.equal(friendsCount, 70, "random-questions-to-ask-friends count must remai
 assert.ok(friendsArticle.metaTitle.length >= 50 && friendsArticle.metaTitle.length <= 58, `/topics/random-questions-to-ask-friends title ${friendsArticle.metaTitle.length}/50-58: ${friendsArticle.metaTitle}`);
 assert.ok(friendsArticle.metaDescription.length >= 140 && friendsArticle.metaDescription.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsArticle.metaDescription.length}/140-148: ${friendsArticle.metaDescription}`);
 assert.ok(friendsArticle.metaTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsArticle.metaTitle}`);
-for (const h of ["70", "Funny", "Deep", "2AM"]) {
+for (const h of ["70", "Free", "No Login"]) {
   assert.ok(friendsArticle.metaTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsArticle.metaTitle}`);
 }
-for (const h of ["draw 70 random questions to ask your friends", "1 click", "funny, deep & late-night", "end awkward silences", "chat or pdf", "no login"]) {
+for (const h of ["instant 1-click picker + 70 random questions to ask your friends", "1-click", "funny, deep, weird & 2am", "texting or hangouts", "free copy/pdf", "no login"]) {
   assert.ok(friendsArticle.metaDescription.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsArticle.metaDescription}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night", "/topics/random-questions-to-ask-friends H1 mismatch");
-assert.ok(friendsArticle.heroSubtitle.includes("Skip awkward silences") && friendsArticle.heroSubtitle.includes("free with no login"), "/topics/random-questions-to-ask-friends heroSubtitle mismatch");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free Instant Picker)", "/topics/random-questions-to-ask-friends H1 mismatch");
+assert.ok(friendsArticle.heroSubtitle.includes("Tap once below to shuffle 70") && friendsArticle.heroSubtitle.includes("Free, no login"), "/topics/random-questions-to-ask-friends heroSubtitle mismatch");
 assert.ok(friendsArticle.directAnswer?.includes("Tap Give Me a Question above") && friendsArticle.directAnswer?.includes("100% free with no login"), "/topics/random-questions-to-ask-friends directAnswer mismatch");
 assert.ok(sitemapUrls.has("https://randomtopics.app/topics/random-questions-to-ask-friends"), "/topics/random-questions-to-ask-friends missing from sitemap");
 
@@ -124,13 +124,13 @@ assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator ti
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Surnames", "Filter & Batch Copy"]) {
+for (const h of ["485+", "Surnames", "Free Instant"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["filter 485+ real last names", "22 origins & style", "1–20", "batch copy with meanings", "1 click", "free, no login"]) {
+for (const h of ["generate 1–20 random last names", "22 origins with meanings", "1–20", "stories, rpgs & characters", "1 click", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}'), "/last-name-generator H1 mismatch");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}'), "/last-name-generator H1 mismatch");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
 assert.equal((lnSrc.match(/<FaqSchema\b/g) || []).length, 0, "/last-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!lnSrc.includes("next/link"), "/last-name-generator must use native <a href>");
