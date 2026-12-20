@@ -111,7 +111,7 @@ assert.match(mixtapeSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/mixtape-for-y
 for (const h of ["Free Cassette Playlist Maker", "No Login"]) {
   assert.ok(mixtapeTitle.includes(h), `/mixtape-for-you title missing "${h}" -> ${mixtapeTitle}`);
 }
-for (const h of ["make a mixtape for you", "6 styles", "6–12 spotify/youtube songs", "share link", "png", "free, no login", "unofficial"]) {
+for (const h of ["make a mixtape for you", "6 styles", "6–12 spotify/youtube songs", "share link", "png", "no login", "unofficial"]) {
   assert.ok(mixtapeDesc.toLowerCase().includes(h), `/mixtape-for-you desc missing "${h}" -> ${mixtapeDesc}`);
 }
 assert.ok(mixtapeSrc.includes('heading={["Mixtape for You:", "Free Digital Cassette Playlist Maker"]}'), "/mixtape-for-you H1 mismatch");
@@ -133,13 +133,13 @@ assert.ok(xmasDesc.length >= 140 && xmasDesc.length <= 152, `/question-of-the-da
 assert.ok(xmasTitle.startsWith("Christmas Question of the Day:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
 assert.ok(!xmasTitle.includes("| RandomTopics"), "/question-of-the-day/christmas must not append brand suffix");
 assert.match(xmasPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/question-of-the-day/christmas must use title.absolute");
-for (const h of ["Work & Classroom", "40 Free"]) {
+for (const h of ["40 Free Printable", "No Login"]) {
   assert.ok(xmasTitle.includes(h), `/question-of-the-day/christmas title missing "${h}" -> ${xmasTitle}`);
 }
-for (const h of ["christmas question of the day", "christmas edition", "40 free icebreakers", "work", "classroom", "parties", "no login"]) {
+for (const h of ["christmas question of the day", "40 printable prompts", "40 printable prompts", "work", "class", "parties", "no login"]) {
   assert.ok(xmasDesc.toLowerCase().includes(h), `/question-of-the-day/christmas desc missing "${h}" -> ${xmasDesc}`);
 }
-assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: Christmas Edition (Work & Classroom)");
+assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: 40 Free Printable Prompts");
 assert.ok(CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Countdown"), "/question-of-the-day/christmas eyebrow must highlight Countdown");
 assert.ok(CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 && CHRISTMAS_QOTD_CONFIG.subtitle.toLowerCase().includes("christmas question of the day"), "/question-of-the-day/christmas subtitle mismatch");
 assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-20", "/question-of-the-day/christmas updated must be 2026-12-20");

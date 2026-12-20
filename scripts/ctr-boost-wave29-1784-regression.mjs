@@ -89,15 +89,15 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Filter & Batch Copy"],
-    descHooks: ["filter 485+ real last names", "1–20", "22 origins & style", "batch copy with meanings", "1 click", "no login"],
+    titleHooks: ["485+", "Surnames", "Free Instant"],
+    descHooks: ["generate 1–20 random last names", "1–20", "22 origins with meanings", "stories, rpgs & characters", "1 click", "no login"],
     linkTargets: ["/surname-generator", "/random-name-generator", "/middle-name-generator", "/character-name-generator", "/random-character-generator", "/fantasy-name-generator", "/dnd-name-generator", "/paladin-name-generator", "/discord-name-generator"],
     checkLinks: (href) => lnSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(lnSrc) &&
-      lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
-      lnSrc.includes('updated="2026-12-19"') &&
+      lnSrc.includes('updated="2026-12-20"') &&
       lnSrc.includes("What makes this free last name generator better for writers and RPG characters?") &&
       (lnSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       lnSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&
@@ -109,14 +109,14 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day:",
-    titleHooks: ["Christmas Question of the Day", "Work & Classroom", "40 Free"],
-    descHooks: ["today's christmas question of the day", "christmas edition", "40 free icebreakers", "work, classroom & parties", "5-day plan", "no login"],
+    titleHooks: ["Christmas Question of the Day", "40 Free Printable", "No Login"],
+    descHooks: ["get today's free christmas question of the day", "40 printable prompts", "40 printable prompts", "class, work, kids & parties", "5-day plan", "no login"],
     linkTargets: ["/charades/christmas", "/christmas-name-generator", "/trivia-questions/christmas", "/would-you-rather/christmas", "/this-or-that/christmas", "/secret-santa-generator", "/classroom-noise-monitor/christmas", "/funny-question-of-the-day", "/question-of-the-day/december"],
     checkLinks: (href) => CHRISTMAS_QOTD_CONFIG.relatedLinks.some((l) => l.href === href),
     extra: () =>
       /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/.test(xmasPageSrc) &&
       xmasPageSrc.includes("twitter:") &&
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (Work & Classroom)" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 40 Free Printable Prompts" &&
       CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Countdown") &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 &&
       CHRISTMAS_QOTD_CONFIG.updated === "2026-12-20" &&
@@ -133,14 +133,14 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends:",
-    titleHooks: ["Random Questions to Ask Your Friends", "70", "Funny", "Deep", "2AM"],
-    descHooks: ["70 random questions to ask your friends", "1 click", "funny, deep & late-night", "end awkward silences", "chat or pdf", "no login"],
+    titleHooks: ["Random Questions to Ask Your Friends", "70", "Free", "No Login"],
+    descHooks: ["70 random questions to ask your friends", "1-click", "funny, deep, weird & 2am", "texting or hangouts", "free copy/pdf", "no login"],
     linkTargets: ["/topics/questions-to-ask-at-a-party", "/question-of-the-day/christmas", "/wheel-of-names", "/coin-flip", "/most-likely-to", "/friends-wrapped", "/question-generator", "/this-or-that", "/truth-or-dare"],
     checkLinks: (href) => friendsArticle.relatedLinks.some((l) => l.href === href),
     extra: () =>
-      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night" &&
+      friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (Free Instant Picker)" &&
       friendsArticle.heroSubtitle.includes("random questions to ask your friends") &&
-      friendsArticle.lastModified === "2026-12-19" &&
+      friendsArticle.lastModified === "2026-12-20" &&
       friendsArticle.faq.length >= 12 &&
       friendsArticle.faq.some((f) => f.question.includes("funniest and deepest random questions to ask your friends")) &&
       articleToPages["random-questions-to-ask-friends"].tools.some((t) => t.href === "/question-of-the-day/christmas") &&

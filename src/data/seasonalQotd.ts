@@ -518,7 +518,7 @@ export const THANKSGIVING_QOTD_CONFIG = config({
 
 export const CHRISTMAS_QOTD_CONFIG = config({
   slug: "christmas",
-  title: "Christmas Question of the Day: Christmas Edition (Work & Classroom)",
+  title: "Christmas Question of the Day: 40 Free Printable Prompts",
   // Old metaTitle (rollback, 2026-12-11, 56 chars): "Christmas Question of the Day: 40 Free QOTD Ideas (2026)"
   // Old metaDescription (rollback, 2026-12-11, 151 chars): "Today's free Christmas question of the day plus 40 holiday QOTD ideas for kids, class, family and work. Filter by age & time, copy or print. No signup."
   // Old metaTitle (rollback, 2026-12-16 #1616, 57 chars): "Christmas Question of the Day: 40 Free Instant Ideas 2026"
@@ -537,11 +537,13 @@ export const CHRISTMAS_QOTD_CONFIG = config({
   // Old metaDescription (rollback, 2026-12-19 #1839 pre-Wave-35, 142 chars): "Christmas question of the day (Christmas edition 2026): 40 free printable prompts for kids, classroom, parties & work. 5-day planner, no login."
   // Old metaTitle (rollback, 2026-12-20 #1876 pre-Wave-41, 58 chars): "Question of the Day Christmas Edition: 2026 Free Printable"
   // Old metaDescription (rollback, 2026-12-20 #1876 pre-Wave-41, 144 chars): "Today's 2026 Christmas question of the day (Christmas edition): 40 free printable prompts for classroom, parties & work. 5-day planner, no login."
-  metaTitle: "Christmas Question of the Day: Work & Classroom (40 Free)",
-  metaDescription: "Today's Christmas question of the day (Christmas edition): 40 free icebreakers for work, classroom & parties—copy, print & 5-day plan, no login.",
-  eyebrow: "Christmas Week 2026 · Dec 20–25 Live Countdown · 40 Free Icebreakers",
-  subtitle: "Today's free Christmas question of the day (Christmas edition) + 40 printable work, classroom & party icebreakers—1-click copy, no login.",
-  intro: "Kick off Christmas Week (December 20–25, 2026) with today's free Christmas Question of the Day (Christmas Edition)—an instant holiday icebreaker ready right now for work Slack/Teams channels, classroom morning meetings, holiday parties, and family dinner tables. All 40 original printable prompts cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults, or work. Everyone sees the same daily question; copy or print in one click, or build a 5-day Christmas countdown plan completely free with no login.",
+  // Old metaTitle (rollback, 2026-12-20 #1876 Wave-41, 57 chars): "Christmas Question of the Day: Work & Classroom (40 Free)"
+  // Old metaDescription (rollback, 2026-12-20 #1876 Wave-41, 144 chars): "Today's Christmas question of the day (Christmas edition): 40 free icebreakers for work, classroom & parties—copy, print & 5-day plan, no login."
+  metaTitle: "Christmas Question of the Day: 40 Free Printable, No Login",
+  metaDescription: "Get today's free Christmas question of the day right now: 40 printable prompts for class, work, kids & parties—1-click copy, 5-day plan, no login.",
+  eyebrow: "Final 5-Day Christmas Countdown (Dec 20–25) · 40 Free Printable Prompts",
+  subtitle: "Today's free Christmas question of the day (Christmas edition) + 40 printable prompts for class, work, kids & parties—1-click copy, no login.",
+  intro: "Celebrate the final 5 days before Christmas (December 20–25, 2026) with today's free Christmas Question of the Day (Christmas Edition)—an instant holiday icebreaker ready right now for classroom morning meetings, work Slack/Teams channels, holiday parties, and family dinner tables. All 40 original printable prompts cover traditions, gifts and giving, winter fun and imagination, each tagged for kids, classrooms, teens and adults, or work. Everyone sees the same daily question; copy or print in one click, or build a 5-day Christmas countdown plan completely free with no login.",
   categories: ["Traditions", "Gifts & Giving", "Winter Fun", "Imagination"],
   items: CHRISTMAS_QUESTIONS,
   season: "Christmas",
@@ -626,6 +628,10 @@ CHRISTMAS_QOTD_CONFIG.relatedLinks = [
   { label: "Secret Santa generator", href: "/secret-santa-generator", description: "Draw gift-exchange names with exclusions and private links." },
   { label: "Christmas classroom noise monitor", href: "/classroom-noise-monitor/christmas", description: "Holiday-themed projector noise meter for December classrooms." },
   { label: "Funny question of the day", href: "/funny-question-of-the-day", description: "100 clean, laugh-out-loud daily prompts for class, work & parties." },
+  { label: "Wheel of names", href: "/wheel-of-names", description: "Spin a free custom wheel to pick who answers today's Christmas question first." },
+  { label: "Morning meeting questions", href: "/morning-meeting-questions", description: "Classroom-ready daily warm-ups for December and all school year." },
+  { label: "Icebreaker questions", href: "/icebreaker-questions", description: "Clean group icebreakers for office teams, parties and family gatherings." },
+  { label: "Random questions to ask friends", href: "/topics/random-questions-to-ask-friends", description: "70 funny, deep and late-night prompts with a 1-click picker." },
   { label: "December question of the day", href: "/question-of-the-day/december", description: "40 holiday-neutral winter, kindness and year-in-review prompts." },
   ...CHRISTMAS_QOTD_CONFIG.relatedLinks,
 ];

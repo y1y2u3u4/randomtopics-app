@@ -70,12 +70,12 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Filter & Batch Copy"],
-    descHooks: ["real last names", "485+", "22 origins", "meanings", "no login"],
+    titleHooks: ["485+", "Surnames", "Free Instant"],
+    descHooks: ["random last names", "485+", "22 origins", "meanings", "no login"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
-      lnSrc.includes('updated="2026-12-19"') &&
+      lnSrc.includes('updated="2026-12-20"') &&
       lnSrc.includes("Can I generate a full first and last name together?"),
   },
   {
@@ -83,13 +83,13 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Funny", "Deep", "2AM"],
-    descHooks: ["70 random questions to ask your friends", "1 click", "PDF", "no login"],
+    titleHooks: ["70", "Free", "No Login"],
+    descHooks: ["70 random questions to ask your friends", "1-click", "PDF", "no login"],
     extraCheck: () =>
       friendsArticle.heroTitle.includes("Random Questions to Ask Your Friends") &&
       friendsArticle.heroTitle.includes("70") &&
       Boolean(friendsArticle.directAnswer && friendsArticle.directAnswer.length > 80) &&
-      friendsArticle.lastModified === "2026-12-19" &&
+      friendsArticle.lastModified === "2026-12-20" &&
       friendsArticle.faq.length >= 9 &&
       topicsPageSrc.includes('"random-questions-to-ask-friends": {'),
   },
@@ -111,10 +111,10 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: ["Work & Classroom", "40 Free"],
-    descHooks: ["Christmas question of the day", "Christmas edition", "40 free icebreakers", "work", "classroom", "parties", "no login"],
+    titleHooks: ["40 Free Printable", "No Login"],
+    descHooks: ["Christmas question of the day", "40 printable prompts", "work", "class", "parties", "no login"],
     extraCheck: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (Work & Classroom)" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 40 Free Printable Prompts" &&
       CHRISTMAS_QOTD_CONFIG.updated === "2026-12-20" &&
       CHRISTMAS_QOTD_CONFIG.faq.length >= 12 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Christmas Edition")) &&

@@ -75,10 +75,10 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free Online Custom Spinner", "No Login"],
-    descHooks: ["Wheel of Names", "1-click", "remove winners", "no login"],
+    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
+    descHooks: ["Wheel of Names", "1 click", "remove winners", "no login"],
     h1Check: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Online Custom Spinner (1-Click, No Login)"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
       wheelSrc.includes("fair random winner"),
   },
   {

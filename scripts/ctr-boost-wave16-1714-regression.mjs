@@ -121,14 +121,14 @@ const friendsDesc = friendsArticle.metaDescription;
 assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/random-questions-to-ask-friends title ${friendsTitle.length}/50-58: ${friendsTitle}`);
 assert.ok(friendsDesc.length >= 140 && friendsDesc.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/140-148: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsTitle}`);
-for (const h of ["70", "Funny", "Deep", "2AM"]) {
+for (const h of ["70", "Free", "No Login"]) {
   assert.ok(friendsTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsTitle}`);
 }
-for (const h of ["70 random questions to ask your friends", "1 click", "funny, deep & late-night", "chat or pdf", "no login"]) {
+for (const h of ["70 random questions to ask your friends", "1-click", "funny, deep, weird & 2am", "free copy/pdf", "no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
-assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends: Funny, Deep & Late-Night");
-assert.equal(friendsArticle.lastModified, "2026-12-19");
+assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free Instant Picker)");
+assert.equal(friendsArticle.lastModified, "2026-12-20");
 assert.ok(friendsArticle.faq.length >= 9, `/topics/random-questions-to-ask-friends expected >=9 FAQs, got ${friendsArticle.faq.length}`);
 assert.ok(
   friendsArticle.faq.some((f) => f.question.includes("What categories are included in these 70 random questions")),
@@ -145,13 +145,13 @@ const xmasDesc = CHRISTMAS_QOTD_CONFIG.metaDescription;
 assert.ok(xmasTitle.length >= 50 && xmasTitle.length <= 58, `/question-of-the-day/christmas title ${xmasTitle.length}/50-58: ${xmasTitle}`);
 assert.ok(xmasDesc.length >= 140 && xmasDesc.length <= 148, `/question-of-the-day/christmas desc ${xmasDesc.length}/140-148: ${xmasDesc}`);
 assert.ok(xmasTitle.startsWith("Christmas Question of the Day:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
-for (const h of ["Work & Classroom", "40 Free"]) {
+for (const h of ["40 Free Printable", "No Login"]) {
   assert.ok(xmasTitle.includes(h), `/question-of-the-day/christmas title missing "${h}" -> ${xmasTitle}`);
 }
-for (const h of ["christmas question of the day", "christmas edition", "40 free icebreakers", "work", "classroom", "parties", "no login"]) {
+for (const h of ["christmas question of the day", "40 printable prompts", "40 printable prompts", "work", "class", "parties", "no login"]) {
   assert.ok(xmasDesc.toLowerCase().includes(h), `/question-of-the-day/christmas desc missing "${h}" -> ${xmasDesc}`);
 }
-assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: Christmas Edition (Work & Classroom)");
+assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: 40 Free Printable Prompts");
 assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-20");
 assert.equal(CHRISTMAS_QOTD_CONFIG.faqSchema, true);
 assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 11, `/question-of-the-day/christmas expected >=11 FAQs, got ${CHRISTMAS_QOTD_CONFIG.faq.length}`);

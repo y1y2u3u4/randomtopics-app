@@ -66,9 +66,9 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator",
-    titleHooks: [`${lastNamesCount}+`, "Surnames", "Filter & Batch Copy"],
-    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "no login"],
-    h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "Filter 22 Origins & Batch Copy 485+ Surnames"]}'),
+    titleHooks: [`${lastNamesCount}+`, "Surnames", "Free Instant"],
+    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "No login"],
+    h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}'),
   },
   {
     path: "/random-movie-generator",
@@ -83,9 +83,9 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: ["Work & Classroom", "40 Free"],
+    titleHooks: ["40 Free Printable", "No Login"],
     h1Check: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (Work & Classroom)" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 40 Free Printable Prompts" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,
   },
 ];

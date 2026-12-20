@@ -32,9 +32,11 @@ const PATH = "/random-country-generator";
 // Old desc  (rollback, 2026-12-19 #1839 pre-Wave-35, 148 chars): "Pick 1–20 random countries in 1 click from all 195 UN nations—instant flag, capital, world map link & continent filter. No repeats, free, no signup."
 // Old title (rollback, 2026-12-20 #1876 pre-Wave-41, 58 chars): "Random Country Generator: 195 Flags & Map (No Login, 2026)"
 // Old desc  (rollback, 2026-12-20 #1876 pre-Wave-41, 145 chars): "Free 2026 random country generator: pick 1–20 of 195 UN nations in 1 click with flag, capital, world map & continent filter. No repeats, no login."
-const TITLE = "Random Country Generator: 195 Countries + Continent Filter";
+// Old title (rollback, 2026-12-20 #1876 Wave-41, 58 chars): "Random Country Generator: 195 Countries + Continent Filter"
+// Old desc  (rollback, 2026-12-20 #1876 Wave-41, 145 chars): "Free instant random country generator: pick 1–20 of all 195 nations in 1 click—filter by continent with flag, capital & map. No repeats, no login."
+const TITLE = "Random Country Generator: 195 Flags & Map (Free, No Login)";
 const DESCRIPTION =
-  "Free instant random country generator: pick 1–20 of all 195 nations in 1 click—filter by continent with flag, capital & map. No repeats, no login.";
+  "Pick 1–20 random countries in 1 click from all 195 UN nations—instant flag, capital, world map & continent filter. No repeats, free, no login.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator With Flag & Map — world flags" });
 
@@ -103,9 +105,9 @@ export default function RandomCountryGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Country Generator"
-      heading={["Random Country Generator:", "195 Countries, Continent Filter & Flags"]}
+      heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}
       compactHeroOnMobile
-      intro="Tap Generate for an instant random country from all 195 UN nations—filter by continent or size, pick 1–20 with flag, capital & 1-tap map. Free, no login."
+      intro="Press Generate below for an instant random country from all 195 UN nations—filter by continent or size, pick 1–20 with flag, capital & 1-tap world map. Free, no login."
       description={DESCRIPTION}
       updated="2026-12-20"
       faq={FAQ}
@@ -116,9 +118,13 @@ export default function RandomCountryGeneratorPage() {
         { href: "/random-date-generator", label: "Random date generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/spin-the-wheel", label: "Spin the wheel" },
+        { href: "/random-number-generator", label: "Random number generator" },
+        { href: "/last-name-generator", label: "Last name generator" },
+        { href: "/trivia-questions", label: "Trivia questions" },
         { href: "/question-of-the-day", label: "Question of the Day" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
         { href: "/country-name-generator", label: "Fictional country names" },
+        { href: "/fantasy-city-name-generator", label: "Fantasy city name generator" },
         { href: "/random-food-generator", label: "Random food generator" },
         { href: "/speech", label: "Speech topic generator" },
       ]}
@@ -145,8 +151,10 @@ export default function RandomCountryGeneratorPage() {
           <SectionTitle>Real countries or invented ones?</SectionTitle>
           <p>
             This page draws from the world as it is. For made-up nations, kingdoms and republics, use the <a href="/country-name-generator" className={linkClass}>country name generator</a>.
-            To pick a town instead, try the <a href="/random-city-generator" className={linkClass}>random city generator</a>, or stay within the United States with the
-            {" "}<a href="/random-state-generator" className={linkClass}>random state generator</a>.
+            To pick a town instead, try the <a href="/random-city-generator" className={linkClass}>random city generator</a>, stay within the United States with the
+            {" "}<a href="/random-state-generator" className={linkClass}>random state generator</a>, turn picks into a quiz round with our{" "}
+            <a href="/trivia-questions" className={linkClass}>trivia questions</a>, or spin custom country lists on the{" "}
+            <a href="/wheel-of-names" className={linkClass}>wheel of names</a>.
           </p>
           <SectionTitle>{`All ${COUNTRIES.length} countries in the generator, by continent`}</SectionTitle>
           <p>Every country the generator can pick, with its capital. Handy as an answer key for quizzes or to see what is in the pool.</p>
