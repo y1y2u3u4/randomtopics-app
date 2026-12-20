@@ -97,14 +97,14 @@ const pages = [
     title: esConvTitle,
     desc: esConvDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["al Azar", "320 Ideas Gratis", "1 Clic"],
-    descHooks: ["320 temas de conversación", "en 1 clic", "16 categorías", "fiestas", "pareja", "whatsapp", "sin registro"],
+    titleHooks: ["¿De Qué Hablar?", "320 Ideas Gratis"],
+    descHooks: ["320 temas de conversación", "al instante", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
     extraCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación al Azar: 320 Ideas Gratis en 1 Clic"') &&
+      esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.split("¿Este generador de temas de conversación es gratis y sin registro?").length - 1 >= 2 &&
-      esConvSrc.includes('dateModified: "2026-12-19"') &&
+      esConvSrc.includes('dateModified: "2026-12-20"') &&
       esConvSrc.includes('canonical: "/es/conversation"') &&
       esConvSrc.includes('languages: hreflangAlternates("/conversation")'),
   },

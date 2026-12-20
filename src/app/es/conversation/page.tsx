@@ -41,9 +41,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 145 chars): "Genera 320 temas de conversación para hablar en 1 clic: pareja, amigos, citas o WhatsApp (16 categorías) + 12 con repreguntas. Gratis sin registro."
   // Old title (rollback, 2026-12-19 #1835 Wave-34, 57 chars): "Temas de Conversación: 320 Ideas Gratis (1 Clic y Copiar)"
   // Old desc  (rollback, 2026-12-19 #1835 Wave-34, 144 chars): "Saca y copia 320 temas de conversación en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp + 12 con repreguntas. Gratis, sin registro."
-  title: { absolute: "Temas de Conversación al Azar: 320 Ideas Gratis (1 Clic)" },
+  // Old title (rollback, 2026-12-19 #1859 Wave-38, 56 chars): "Temas de Conversación al Azar: 320 Ideas Gratis (1 Clic)"
+  // Old desc  (rollback, 2026-12-19 #1859 Wave-38, 143 chars): "Genera 320 temas de conversación al azar en 1 clic: 16 categorías para romper el hielo, fiestas, pareja o WhatsApp. Copia gratis, sin registro."
+  title: { absolute: "Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis" },
   description:
-    "Genera 320 temas de conversación al azar en 1 clic: 16 categorías para romper el hielo, fiestas, pareja o WhatsApp. Copia gratis, sin registro.",
+    "¿Sin tema para hablar? Genera 320 temas de conversación al instante (16 categorías) para pareja, amigos, citas o WhatsApp. Gratis y sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -63,9 +65,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación al Azar: 320 Ideas Gratis (1 Clic)",
+    title: "Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis",
     description:
-      "Genera 320 temas de conversación al azar en 1 clic: 16 categorías para romper el hielo, fiestas, pareja o WhatsApp. Copia gratis, sin registro.",
+      "¿Sin tema para hablar? Genera 320 temas de conversación al instante (16 categorías) para pareja, amigos, citas o WhatsApp. Gratis y sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -154,8 +156,8 @@ export default function ConversationPageEs() {
           initialMode="conversation"
           locale="es"
           compactMobileHero
-          title="Temas de Conversación al Azar: 320 Ideas Gratis en 1 Clic"
-          subtitle="Pulsa Generar y saca 1 de 320 temas de conversación al azar en 16 categorías (rompehielos, fiestas, pareja, amigos o WhatsApp) — copia en 1 clic, gratis y sin registro."
+          title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"
+          subtitle="¿Sin tema para hablar? Pulsa Generar y saca 1 de 320 temas de conversación al instante en 16 categorías (pareja, amigos, citas, fiestas o WhatsApp) — copia en 1 clic, gratis y sin registro."
           heroLinks={
             <nav aria-label="Empieza a conversar" className="mt-3 flex flex-wrap justify-center gap-3 text-sm">
               <a href="#preguntas-para-conversar" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--neon-cyan)] hover:underline">Ver 12 preguntas y repreguntas</a>
@@ -393,12 +395,12 @@ export default function ConversationPageEs() {
             name: "Temas de Conversación",
             url: `${SITE_URL}/es/conversation`,
             description:
-              "Genera 320 temas de conversación al azar en 1 clic: 16 categorías para romper el hielo, fiestas, pareja o WhatsApp. Copia gratis, sin registro.",
+              "¿Sin tema para hablar? Genera 320 temas de conversación al instante (16 categorías) para pareja, amigos, citas o WhatsApp. Gratis y sin registro.",
             applicationCategory: "UtilitiesApplication",
             operatingSystem: "Any",
             inLanguage: "es",
             isAccessibleForFree: true,
-            dateModified: "2026-12-19",
+            dateModified: "2026-12-20",
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           }),
         }}

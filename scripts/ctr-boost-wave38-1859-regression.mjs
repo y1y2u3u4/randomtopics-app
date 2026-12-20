@@ -44,16 +44,16 @@ const esConvDesc = esConvSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["al Azar", "320 Ideas Gratis", "1 Clic"]) {
+for (const h of ["¿De Qué Hablar?", "320 Ideas Gratis"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["genera 320 temas de conversación al azar", "1 clic", "16 categorías", "romper el hielo", "fiestas", "pareja", "whatsapp", "copia gratis", "sin registro"]) {
+for (const h of ["genera 320 temas de conversación al instante", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "gratis y sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title must match metadata title");
 assert.ok(esConvSrc.includes(`"${esConvDesc}"`), "/es/conversation openGraph/JSON-LD description must match metadata description");
-assert.ok(esConvSrc.includes('title="Temas de Conversación al Azar: 320 Ideas Gratis en 1 Clic"'), "/es/conversation H1 mismatch");
-assert.ok(esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al azar"), "/es/conversation ATF hook mismatch");
+assert.ok(esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"'), "/es/conversation H1 mismatch");
+assert.ok(esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al instante"), "/es/conversation ATF hook mismatch");
 assert.equal((esConvSrc.match(/<FaqSchema\b/g) || []).length, 1, "/es/conversation must mount single <FaqSchema>");
 assert.ok(esConvSrc.includes("mv-content-conversation") && esConvSrc.includes("xl:max-w-[calc(100%-332px)]"), "/es/conversation Mediavine/CLS intact");
 assert.ok(!esConvSrc.includes("next/link"), "/es/conversation must use native <a href>");
@@ -88,14 +88,14 @@ assert.ok(nickTitle.length >= 50 && nickTitle.length <= 58, `/nickname-generator
 assert.ok(nickDesc.length >= 140 && nickDesc.length <= 148, `/nickname-generator desc ${nickDesc.length}/140-148: ${nickDesc}`);
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title prefix: ${nickTitle}`);
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["Cute", "Cool", "Gaming", "Couple Nicknames"]) {
+for (const h of ["Cool", "Cute", "Gaming", "Nicknames", "(Free)"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["1-click nickname generator", "cute, cool, funny, gaming & couple nicknames", "150+ ideas", "50 custom picks", "free, no login"]) {
+for (const h of ["free instant nickname generator", "cool, cute, gaming & funny nicknames", "150+", "50 custom picks", "1-click copy, no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
-assert.ok(nickSrc.includes('heading={["Nickname Generator:", "Cute, Cool, Gaming & Couple Nicknames (1-Click)"]}'), "/nickname-generator H1 mismatch");
-assert.ok(nickSrc.includes("for instant couple, friend & gamer nicknames"), "/nickname-generator ATF hook mismatch");
+assert.ok(nickSrc.includes('heading={["Nickname Generator:", "Free Instant Cool, Cute & Gaming Nicknames"]}'), "/nickname-generator H1 mismatch");
+assert.ok(nickSrc.includes("Generate cool, cute, gaming, funny & BFF nicknames instantly"), "/nickname-generator ATF hook mismatch");
 assert.ok(nickSrc.includes("compactHeroOnMobile"), "/nickname-generator compactHeroOnMobile intact");
 assert.equal((nickSrc.match(/<FaqSchema\b/g) || []).length, 0, "/nickname-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!nickSrc.includes("next/link"), "/nickname-generator must use native <a href>");

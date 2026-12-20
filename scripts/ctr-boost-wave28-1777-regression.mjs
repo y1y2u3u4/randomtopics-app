@@ -99,14 +99,14 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 19, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day (",
-    titleHooks: ["1-Tap QOTD", "120 Ideas"],
-    descHooks: ["today's question of the day (qotd)", "live vote", "1-click copy", "class, slack, kids & group chats", "120 instant ideas", "free, no login"],
+    titleHooks: ["QOTD", "Class & Work"],
+    descHooks: ["today's free question of the day (qotd)", "live vote", "1-click copy", "classrooms, teams, slack & friends", "120 daily prompts", "no login"],
     linkTargets: ["/question-of-the-day/archive", "/question-of-the-day/christmas", "/question-of-the-day-for-students", "/question-of-the-day-for-work", "/funny-question-of-the-day", "/would-you-rather", "/speech", "/games-that-shaped-me"],
     linkAttr: "href=",
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free QOTD &amp; live vote are ready below — tap to vote") &&
-      qotdSrc.includes('updated="2026-12-19"') &&
+      qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below") &&
+      qotdSrc.includes('updated="2026-12-20"') &&
       (qotdSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       qotdSrc.includes("How do I pick a fresh Question of the Day for morning meetings, Slack, or dinner?") &&
       qotdSrc.includes("mv-content-question-of-the-day") &&

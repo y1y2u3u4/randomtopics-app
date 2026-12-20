@@ -106,8 +106,8 @@ const pages = [
     title: extractConst(nickSrc, "TITLE"),
     desc: extractConst(nickSrc, "DESCRIPTION"),
     startsWith: "Nickname Generator:",
-    titleHooks: ["Cute", "Cool", "Gaming", "Couple Nicknames"],
-    descHooks: ["1-click nickname generator", "cute, cool, funny, gaming & couple nicknames", "150+ ideas", "50 custom picks", "free, no login"],
+    titleHooks: ["Cool", "Cute", "Gaming", "Nicknames", "(Free)"],
+    descHooks: ["free instant nickname generator", "cool, cute, gaming & funny nicknames", "150+", "50 custom picks", "1-click copy, no login"],
     linkTargets: [
       "/discord-name-generator",
       "/username-generator",
@@ -127,9 +127,9 @@ const pages = [
     checkLinks: (href) => nickSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(nickSrc) &&
-      nickSrc.includes('heading={["Nickname Generator:", "Cute, Cool, Gaming & Couple Nicknames (1-Click)"]}') &&
+      nickSrc.includes('heading={["Nickname Generator:", "Free Instant Cool, Cute & Gaming Nicknames"]}') &&
       nickSrc.includes("compactHeroOnMobile") &&
-      nickSrc.includes('const UPDATED = "2026-12-19"') &&
+      nickSrc.includes('const UPDATED = "2026-12-20"') &&
       nickSrc.includes("How do I find a catchy nickname for myself, a friend, or a social bio?") &&
       (nickSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       nickSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

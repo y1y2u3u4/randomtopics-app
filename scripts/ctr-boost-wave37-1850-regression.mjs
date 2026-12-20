@@ -138,18 +138,18 @@ const ccTitle = extractConst(ccSrc, "TITLE", { COUNT: 272 });
 const ccDesc = extractConst(ccSrc, "DESCRIPTION", { COUNT: 272, "CHRISTMAS_CHARADES_CATEGORIES.length": 6 });
 assert.ok(ccTitle.length >= 50 && ccTitle.length <= 58, `/charades/christmas title ${ccTitle.length}/50-58: ${ccTitle}`);
 assert.ok(ccDesc.length >= 140 && ccDesc.length <= 148, `/charades/christmas desc ${ccDesc.length}/140-148: ${ccDesc}`);
-assert.ok(ccTitle.startsWith("Christmas Charades Generator:"), `/charades/christmas title prefix: ${ccTitle}`);
+assert.ok(ccTitle.startsWith("Christmas Charades:"), `/charades/christmas title prefix: ${ccTitle}`);
 assert.match(ccSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/charades/christmas must use title.absolute");
-for (const h of ["Christmas Charades Generator:", "272 Free Words", "Timer"]) {
+for (const h of ["Christmas Charades:", "272 Free Words", "1-Tap Draw + Timer"]) {
   assert.ok(ccTitle.includes(h), `/charades/christmas title missing "${h}" -> ${ccTitle}`);
 }
-for (const h of ["free christmas charades generator", "272 holiday words, movies & songs", "6 themes", "1-click draw", "timer", "scores", "print", "no login"]) {
+for (const h of ["play christmas charades free", "272 holiday words, movies & songs", "6 themes", "1-click draw", "built-in timer", "scores", "print", "no login"]) {
   assert.ok(ccDesc.toLowerCase().includes(h), `/charades/christmas desc missing "${h}" -> ${ccDesc}`);
 }
-assert.ok(ccSrc.includes('heading={["Christmas Charades Generator:", `${COUNT} Free Holiday Words`]}'), "/charades/christmas H1 mismatch");
+assert.ok(ccSrc.includes('heading={["Christmas Charades:", `${COUNT} Free Words, 1-Tap Draw & Timer`]}'), "/charades/christmas H1 mismatch");
 assert.ok(ccSrc.includes("Tap below for an instant Christmas charades word from ${COUNT} family-safe holiday actions"), "/charades/christmas ATF hook mismatch");
 assert.ok(ccSrc.includes("compactHeroOnMobile"), "/charades/christmas compactHeroOnMobile enabled");
-assert.ok(ccSrc.includes('updated="2026-12-19"'), "/charades/christmas updated must be 2026-12-19");
+assert.ok(ccSrc.includes('updated="2026-12-20"'), "/charades/christmas updated must be 2026-12-20");
 assert.equal((ccSrc.match(/<FaqSchema\b/g) || []).length, 0, "/charades/christmas delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!ccSrc.includes("next/link"), "/charades/christmas must use native <a href>");
 for (const href of ["/question-of-the-day/christmas", "/christmas-name-generator", "/trivia-questions/christmas", "/this-or-that/christmas", "/would-you-rather/christmas", "/secret-santa-generator", "/charades", "/charades/kids", "/pictionary-words"]) {

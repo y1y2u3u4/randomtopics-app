@@ -10,7 +10,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/nickname-generator";
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-20";
 // Old title (rollback, 2026-12-14 #1485, 57 chars): "Nickname Generator — Cute, Funny, Gaming & Cool Nicknames"
 // Old desc  (rollback, 2026-12-14 #1485, 152 chars): "Free nickname generator for cute, funny, gaming, cool & best friend nicknames. Enter a name for custom ideas or roll random picks, copy & save favorites."
 // Old title (rollback, 2026-12-17 #1676 Wave-10, 56 chars): "Nickname Generator: Free Cute, Funny & Gaming (No Login)"
@@ -21,9 +21,11 @@ const UPDATED = "2026-12-19";
 // Old desc  (rollback, 2026-12-19 #1835 pre-Wave-34, 147 chars): "Free nickname generator: roll 150+ cute, funny, cool, gaming & BFF nicknames, or enter any name for 50 custom picks. 1-click copy & save, no login."
 // Old title (rollback, 2026-12-19 #1835 Wave-34, 58 chars): "Nickname Generator: 150+ Free Ideas & Custom Maker (1-Tap)"
 // Old desc  (rollback, 2026-12-19 #1835 Wave-34, 143 chars): "Generate & copy nickname ideas in 1 click: 150+ cute, funny, cool, gaming & BFF picks or type a name for 50 custom nicknames. Free, no signup."
-const TITLE = "Nickname Generator: Cute, Cool, Gaming & Couple Nicknames";
+// Old title (rollback, 2026-12-19 #1859 Wave-38, 57 chars): "Nickname Generator: Cute, Cool, Gaming & Couple Nicknames"
+// Old desc  (rollback, 2026-12-19 #1859 Wave-38, 145 chars): "1-click nickname generator for cute, cool, funny, gaming & couple nicknames: roll 150+ ideas or enter a name for 50 custom picks. Free, no login."
+const TITLE = "Nickname Generator: Cool, Cute & Gaming Nicknames (Free)";
 const DESCRIPTION =
-  "1-click nickname generator for cute, cool, funny, gaming & couple nicknames: roll 150+ ideas or enter a name for 50 custom picks. Free, no login.";
+  "Free instant nickname generator: roll 150+ cool, cute, gaming & funny nicknames, or type any name for 50 custom picks. 1-click copy, no login.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",
@@ -129,8 +131,8 @@ export default function NicknameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Nickname Generator"
-      heading={["Nickname Generator:", "Cute, Cool, Gaming & Couple Nicknames (1-Click)"]}
-      intro={`Pick a style below (Cute, Cool, Funny, Gaming or Best Friend) for instant couple, friend & gamer nicknames—roll ${CURATED_NICKNAMES.length}+ ideas or type any name for 50 custom picks in 1 click. Free, no login.`}
+      heading={["Nickname Generator:", "Free Instant Cool, Cute & Gaming Nicknames"]}
+      intro={`Generate cool, cute, gaming, funny & BFF nicknames instantly — roll ${CURATED_NICKNAMES.length}+ free ideas below or enter any name for 50 custom picks with 1-click copy and no login.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
