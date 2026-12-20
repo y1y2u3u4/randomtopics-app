@@ -255,6 +255,9 @@ export default function Home() {
                 { emoji: "🗺️", label: "Fantasy World Name Generator", detail: "Worlds, continents & kingdoms by style, region & syllables", href: "/fantasy-world-name-generator" },
                 { emoji: "😈", label: "Demon Name Generator", detail: "Abyssal, Infernal & D&D demon names + faction titles", href: "/demon-name-generator" },
                 { emoji: "🎨", label: "Art Prompt Generator", detail: "Drawing & illustration prompts by theme, medium & lighting", href: "/art-prompt-generator" },
+                { emoji: "👑", label: "Drag Name Generator", detail: "Drag Queen, King & Royalty names: Camp, Glamour, Punny & Edgy", href: "/drag-name-generator" },
+                { emoji: "🇮🇹", label: "Italian Name Generator", detail: "Male, female, neutral & authentic Italian surnames + meanings", href: "/italian-name-generator" },
+                { emoji: "🎲", label: "Random Thing Generator", detail: "Everyday, Weird, Drawing, Writing & Party things + twists", href: "/random-thing-generator" },
                 { emoji: "🎟️", label: "Roll a Username Codes", detail: "Working Roblox codes, Luck Tickets & Daily Spins", href: "/roll-a-username-codes", native: true },
               ] },
               { heading: "Party games", tools: [

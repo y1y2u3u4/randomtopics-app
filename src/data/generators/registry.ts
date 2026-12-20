@@ -1378,6 +1378,24 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Art Prompt Generator" },
     detail: { en: "Drawing & illustration prompts by theme, medium, lighting & difficulty" },
   },
+  {
+    href: "/drag-name-generator",
+    emoji: "👑",
+    label: { en: "Drag Name Generator" },
+    detail: { en: "Drag Queen, King & Royalty stage names across Camp, Glamour, Punny & Edgy" },
+  },
+  {
+    href: "/italian-name-generator",
+    emoji: "🇮🇹",
+    label: { en: "Italian Name Generator" },
+    detail: { en: "Male, female, neutral & authentic Italian surnames with meanings & regions" },
+  },
+  {
+    href: "/random-thing-generator",
+    emoji: "🎲",
+    label: { en: "Random Thing Generator" },
+    detail: { en: "Everyday Objects, Weird, Drawing, Writing & Party things with prompt twists" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

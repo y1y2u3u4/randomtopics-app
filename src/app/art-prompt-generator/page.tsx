@@ -142,6 +142,7 @@ export default function ArtPromptGeneratorPage() {
         </>
       }
       related={[
+        { href: "/random-thing-generator", label: "Random thing generator" },
         { href: "/random-drawing-generator", label: "Random drawing generator" },
         { href: "/story-prompt-generator", label: "Story prompt generator" },
         { href: "/otp-prompt-generator", label: "OTP prompt generator" },

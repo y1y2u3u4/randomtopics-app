@@ -120,6 +120,7 @@ export default function FrenchNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/italian-name-generator", label: "Italian name generator" },
         { href: "/surname-generator", label: "Surname generator" },
         { href: "/roman-name-generator", label: "Roman name generator" },
         { href: "/last-name-generator", label: "Last name generator" },

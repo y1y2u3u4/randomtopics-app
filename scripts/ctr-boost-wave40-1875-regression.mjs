@@ -29,12 +29,11 @@ const extractConst = (src, name) => {
   return m[1] ?? m[2];
 };
 
-// Strict 0 new URLs guardrail
+// Strict 0 new URLs guardrail (note: /random-thing-generator launched later in Item #1899)
 for (const forbidden of [
   "src/app/tr/bu-mu-su-mu",
   "src/app/ja/gesture-game-odai",
   "src/app/fr/questions-droles",
-  "src/app/random-thing-generator",
   "src/app/random-girl-name-generator",
 ]) {
   assert.ok(!existsSync(forbidden), `Strict 0 new pages: ${forbidden} must not exist`);

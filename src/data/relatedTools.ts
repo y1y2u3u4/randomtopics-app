@@ -290,6 +290,9 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/fantasy-world-name-generator", label: "Fantasy World Name Generator", emoji: "🗺️", blurb: "High Fantasy, Dark, Mythic, Celestial, Norse & Arcane world, continent & kingdom names with epithets & lore hooks", groups: ["names", "creative"] },
   { href: "/demon-name-generator", label: "Demon Name Generator", emoji: "😈", blurb: "Abyssal, Infernal, D&D Fiend, Gothic, Ancient & Shadow demon names with faction titles & domains", groups: ["names", "creative"] },
   { href: "/art-prompt-generator", label: "Art Prompt Generator", emoji: "🎨", blurb: "Structured drawing & illustration prompts by theme, medium, lighting & difficulty with palettes & composition tips", groups: ["creative", "party"] },
+  { href: "/drag-name-generator", label: "Drag Name Generator", emoji: "👑", blurb: "Drag Queen, King & Royalty names across Camp, Glamour, Punny, Edgy & Pageant styles with Haus names & saves", groups: ["names", "party"] },
+  { href: "/italian-name-generator", label: "Italian Name Generator", emoji: "🇮🇹", blurb: "Authentic Male, Female & Neutral Italian names + surnames by Classic, Modern, Regional & Aristocratic styles", groups: ["names", "creative"] },
+  { href: "/random-thing-generator", label: "Random Thing Generator", emoji: "🎲", blurb: "250 Everyday Objects, Weird, Drawing, Writing & Party random things with batch rolls, twists & favorites", groups: ["creative", "party"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
