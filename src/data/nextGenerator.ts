@@ -228,5 +228,8 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/fantasy-world-name-generator": [FANTASY_WORLD, FANTASY_CITY, PLANET_NAME],
   "/demon-name-generator": [DND_NAME, VAMPIRE_NAME, DRAGON_NAME],
   "/art-prompt-generator": [RANDOM_DRAWING, STORY_PROMPT, OTP_PROMPT],
+  "/drag-name-generator": [NICKNAME_GEN, CHARACTER_NAME, RANDOM_NAME],
+  "/italian-name-generator": [FRENCH_NAME, SURNAME_GEN, RANDOM_NAME],
+  "/random-thing-generator": [RANDOM_OBJECT, RANDOM_IDEA, STORY_PROMPT],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };
