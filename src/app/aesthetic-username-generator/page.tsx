@@ -9,8 +9,12 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/aesthetic-username-generator";
 const COUNT = AESTHETIC_HANDLES.length.toLocaleString("en-US");
-const TITLE = `Aesthetic Username Generator: ${COUNT} Cute Handles (Free)`;
-const DESCRIPTION = `Generate aesthetic usernames from ${COUNT} handles in ${AESTHETIC_VIBES.length} vibes: soft, dark academia, kawaii & Y2K. Checked for Instagram, TikTok & Discord. Free.`;
+// Rollback 2026-12-20 (G-54 Item #1921): reverted from G-19 (6fcaaa2) toward pre-G19 high-CTR original (b9d1147), kept <=58/<=152.
+// G-19 title (55): `Aesthetic Username Generator: ${COUNT} Cute Handles (Free)`
+// G-19 desc  (151): `Generate aesthetic usernames from ${COUNT} handles in ${AESTHETIC_VIBES.length} vibes: soft, dark academia, kawaii & Y2K. Checked for Instagram, TikTok & Discord. Free.`
+// Orig title (61): `Aesthetic Username Generator — ${COUNT} Soft, Dark & Y2K Handles`
+const TITLE = `Aesthetic Username Generator — ${COUNT} Soft, Dark & Y2K`;
+const DESCRIPTION = `Free aesthetic username generator: ${COUNT} handles in ${AESTHETIC_VIBES.length} vibes (cottagecore, dark academia, kawaii, Y2K, grunge). Fits Instagram, TikTok & Discord.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Aesthetic Username Generator — handles checked for Instagram, TikTok, Pinterest and Discord" });
 
