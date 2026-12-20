@@ -45,8 +45,8 @@ const pages = [
     path: "/aesthetic-username-generator",
     title: aestheticTitle,
     description: aestheticDesc,
-    expectedTitle: `Aesthetic Username Generator: ${aestheticCount} Cute Handles (Free)`,
-    expectedDesc: `Generate aesthetic usernames from ${aestheticCount} handles in ${aestheticVibesCount} vibes: soft, dark academia, kawaii & Y2K. Checked for Instagram, TikTok & Discord. Free.`,
+    expectedTitle: `Aesthetic Username Generator — ${aestheticCount} Soft, Dark & Y2K`,
+    expectedDesc: `Free aesthetic username generator: ${aestheticCount} handles in ${aestheticVibesCount} vibes (cottagecore, dark academia, kawaii, Y2K, grunge). Fits Instagram, TikTok & Discord.`,
     sitemapToken: "aesthetic-username-generator",
   },
   {

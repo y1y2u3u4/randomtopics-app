@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool New Year's Eve links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -153,6 +154,16 @@ export default function ChristmasNameGeneratorPage() {
 
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note="Real output for each style:" sets={EXAMPLES} />
+          <aside className="mt-6 rounded-xl border border-white/10 p-4 not-prose" aria-label="New Year's Eve party links">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)] mb-2">
+              Planning New Year&apos;s Eve?
+            </p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <a href="/new-years-resolution-generator" className={linkClass}>New Year&apos;s resolution generator</a>
+              <a href="/trivia-questions/new-year" className={linkClass}>New Year&apos;s trivia questions</a>
+              <a href="/would-you-rather/new-year" className={linkClass}>New Year&apos;s would you rather</a>
+            </div>
+          </aside>
         </>
       }
     >
