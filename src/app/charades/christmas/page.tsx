@@ -9,8 +9,10 @@ const PATH = "/charades/christmas";
 const COUNT = CHRISTMAS_CHARADES_WORDS.length;
 // Old title (rollback, 2026-12-19 #1850 pre-Wave-37, 53 chars): `Christmas Charades: ${COUNT} Free Words, Generator & Timer`
 // Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 152 chars): `Play Christmas charades free: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes, easy to hard. Random generator, timer, team scores & printable cards.`
-const TITLE = `Christmas Charades Generator: ${COUNT} Free Words + Timer`;
-const DESCRIPTION = `Free Christmas charades generator: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes (easy–hard). 1-click draw, timer, scores & print. No login.`;
+// Old title (rollback, 2026-12-19 #1850 Wave-37, 57 chars): `Christmas Charades Generator: ${COUNT} Free Words + Timer`
+// Old desc  (rollback, 2026-12-19 #1850 Wave-37, 148 chars): `Free Christmas charades generator: ${COUNT} holiday words, movies & songs in ${CHRISTMAS_CHARADES_CATEGORIES.length} themes (easy–hard). 1-click draw, timer, scores & print. No login.`
+const TITLE = `Christmas Charades: ${COUNT} Free Words, 1-Tap Draw + Timer`;
+const DESCRIPTION = `Play Christmas charades free: ${COUNT} holiday words, movies & songs (${CHRISTMAS_CHARADES_CATEGORIES.length} themes, easy–hard). 1-click draw, built-in timer, scores & print. No login.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -59,11 +61,11 @@ export default function ChristmasCharadesPage() {
       locale="en"
       path={PATH}
       name="Christmas Charades"
-      heading={["Christmas Charades Generator:", `${COUNT} Free Holiday Words`]}
+      heading={["Christmas Charades:", `${COUNT} Free Words, 1-Tap Draw & Timer`]}
       compactHeroOnMobile
-      intro={`Tap below for an instant Christmas charades word from ${COUNT} family-safe holiday actions, movies & songs across ${CHRISTMAS_CHARADES_CATEGORIES.length} themes—with timer, team scoreboard & printable cards, free with no login.`}
+      intro={`Tap below for an instant Christmas charades word from ${COUNT} family-safe holiday actions, movies & songs across ${CHRISTMAS_CHARADES_CATEGORIES.length} themes—with built-in timer, team scoreboard & printable cards, free with no login.`}
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-20"
       faq={FAQ}
       related={[
         { href: "/question-of-the-day/christmas", label: "Christmas question of the day" },

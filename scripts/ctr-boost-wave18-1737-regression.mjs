@@ -112,12 +112,12 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 18, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day (",
-    titleHooks: ["1-Tap QOTD", "120 Ideas"],
-    descHooks: ["today's question of the day (qotd)", "live vote", "120 instant ideas", "class, slack, kids & group chats", "1-click copy", "no login"],
+    titleHooks: ["QOTD", "Class & Work"],
+    descHooks: ["today's free question of the day (qotd)", "live vote", "120 daily prompts", "classrooms, teams, slack & friends", "1-click copy", "no login"],
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free QOTD &amp; live vote are ready below") &&
-      qotdSrc.includes('updated="2026-12-19"') &&
+      qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below") &&
+      qotdSrc.includes('updated="2026-12-20"') &&
       (qotdSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       qotdSrc.includes("Can I vote on today's question of the day or spin a random one for class, work, or kids?") &&
       qotdSrc.includes("mv-content-question-of-the-day") &&

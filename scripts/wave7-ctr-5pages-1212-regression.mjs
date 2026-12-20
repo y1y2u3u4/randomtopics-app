@@ -105,11 +105,11 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 12, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day",
-    titleHooks: ["1-Tap QOTD", "120 Ideas"],
-    descHooks: ["QOTD", "live vote", "120 instant ideas", "1-click copy", "no login"],
+    titleHooks: ["QOTD", "Class & Work"],
+    descHooks: ["QOTD", "live vote", "120 daily prompts", "1-click copy", "no login"],
     h1Check: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free QOTD &amp; live vote are ready below") &&
+      qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below") &&
       qotdSrc.includes('<DirectAnswer question="What is today\'s question of the day?">'),
   },
   {
@@ -129,11 +129,11 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["al Azar", "320 Ideas Gratis", "1 Clic"],
-    descHooks: ["320 temas de conversación", "16 categorías", "fiestas", "pareja", "copia gratis, sin registro"],
+    titleHooks: ["¿De Qué Hablar?", "320 Ideas Gratis"],
+    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "gratis y sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación al Azar: 320 Ideas Gratis en 1 Clic"') &&
-      esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al azar"),
+      esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"') &&
+      esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al instante"),
   },
 ];
 
