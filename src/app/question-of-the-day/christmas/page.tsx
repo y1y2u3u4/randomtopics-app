@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   keywords: [
     "christmas question of the day",
     "question of the day christmas edition",
+    "christmas themed question of the day",
     "christmas countdown question of the day",
     "christmas questions of the day",
     "2026 christmas question of the day",

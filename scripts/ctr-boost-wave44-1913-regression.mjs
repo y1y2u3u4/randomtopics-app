@@ -171,21 +171,21 @@ assert.ok(xmasTitle.length >= 50 && xmasTitle.length <= 58, `/question-of-the-da
 assert.ok(xmasDesc.length >= 140 && xmasDesc.length <= 148, `/question-of-the-day/christmas desc ${xmasDesc.length}/140-148: ${xmasDesc}`);
 assert.ok(xmasTitle.startsWith("Christmas Question of the Day:"), `/question-of-the-day/christmas title prefix: ${xmasTitle}`);
 assert.match(xmasPageSrc, /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/, "/question-of-the-day/christmas must use title.absolute");
-for (const h of ["40 Free Printable", "No Login"]) {
+for (const h of ["Christmas Edition", "40 Free"]) {
   assert.ok(xmasTitle.includes(h), `/question-of-the-day/christmas title missing "${h}" -> ${xmasTitle}`);
 }
-for (const h of ["get today's free christmas question of the day right now", "40 printable prompts", "class, work, kids & parties", "1-click copy", "5-day plan", "no login"]) {
+for (const h of ["today's christmas themed question of the day", "40 free printable prompts", "class, work, kids & parties", "1-click copy", "no login"]) {
   assert.ok(xmasDesc.toLowerCase().includes(h), `/question-of-the-day/christmas desc missing "${h}" -> ${xmasDesc}`);
 }
-assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: 40 Free Printable Prompts");
-assert.ok(CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Final 5-Day Christmas Countdown"), "/question-of-the-day/christmas eyebrow mismatch");
+assert.equal(CHRISTMAS_QOTD_CONFIG.title, "Christmas Question of the Day: Christmas Edition (40 Free)");
+assert.ok(CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Christmas Themed Question of the Day"), "/question-of-the-day/christmas eyebrow mismatch");
 assert.ok(
   CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 &&
-    CHRISTMAS_QOTD_CONFIG.subtitle.includes("Christmas question of the day (Christmas edition)") &&
+    CHRISTMAS_QOTD_CONFIG.subtitle.includes("Christmas themed question of the day (Christmas edition)") &&
     CHRISTMAS_QOTD_CONFIG.subtitle.includes("no login"),
   "/question-of-the-day/christmas subtitle mismatch",
 );
-assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-20");
+assert.equal(CHRISTMAS_QOTD_CONFIG.updated, "2026-12-22");
 assert.equal(CHRISTMAS_QOTD_CONFIG.faqSchema, true);
 assert.ok(CHRISTMAS_QOTD_CONFIG.faq.length >= 13);
 for (const href of ["/wheel-of-names", "/morning-meeting-questions", "/icebreaker-questions", "/topics/random-questions-to-ask-friends"]) {

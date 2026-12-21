@@ -109,17 +109,17 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day:",
-    titleHooks: ["Christmas Question of the Day", "40 Free Printable", "No Login"],
-    descHooks: ["get today's free christmas question of the day", "40 printable prompts", "40 printable prompts", "class, work, kids & parties", "5-day plan", "no login"],
+    titleHooks: ["Christmas Question of the Day", "Christmas Edition", "40 Free"],
+    descHooks: ["today's christmas themed question of the day", "40 free printable prompts", "class, work, kids & parties", "1-click copy", "no login"],
     linkTargets: ["/charades/christmas", "/christmas-name-generator", "/trivia-questions/christmas", "/would-you-rather/christmas", "/this-or-that/christmas", "/secret-santa-generator", "/classroom-noise-monitor/christmas", "/funny-question-of-the-day", "/question-of-the-day/december"],
     checkLinks: (href) => CHRISTMAS_QOTD_CONFIG.relatedLinks.some((l) => l.href === href),
     extra: () =>
       /title:\s*\{\s*absolute:\s*config\.metaTitle\s*\}/.test(xmasPageSrc) &&
       xmasPageSrc.includes("twitter:") &&
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 40 Free Printable Prompts" &&
-      CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Countdown") &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (40 Free)" &&
+      CHRISTMAS_QOTD_CONFIG.eyebrow.includes("Christmas Themed Question of the Day") &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150 &&
-      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-20" &&
+      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-22" &&
       CHRISTMAS_QOTD_CONFIG.faqSchema === true &&
       CHRISTMAS_QOTD_CONFIG.faq.length >= 13 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Question of the Day Christmas Edition for December 19–25")) &&

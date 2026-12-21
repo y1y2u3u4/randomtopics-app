@@ -112,13 +112,13 @@ const pages = [
     title: extractConst(wordSrc, "TITLE", { "WORDS.en.length": wordsEn }),
     desc: extractConst(wordSrc, "DESCRIPTION", { "WORDS.en.length": wordsEn }),
     startsWith: "Random Word Generator:",
-    titleHooks: ["Random Word Generator", "1–50", String(wordsEn), "No Login"],
-    descHooks: ["1-click", "random word generator", "1–50 words", String(wordsEn), "no repeats", "instant copy", "no login"],
+    titleHooks: ["Random Word Generator", "1–50", "Nouns, Verbs, A–Z"],
+    descHooks: ["random word generator", "1–50", String(wordsEn), "pictionary", "instant copy", "no login"],
     minFaq: 6,
     extra: () =>
-      wordSrc.includes('heading={["Random Word Generator:", `1–50 of ${WORDS.en.length} Words (1-Click)`]}') &&
+      wordSrc.includes('heading={["Random Word Generator:", "Free 1–50 Words by Type & Letter"]}') &&
       wordSrc.includes("Is this random word generator free with instant copy and no login?") &&
-      wordSrc.includes('updated="2026-12-18"'),
+      wordSrc.includes('updated="2026-12-22"'),
   },
 ];
 

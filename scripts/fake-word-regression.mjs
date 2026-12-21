@@ -55,7 +55,7 @@ test('page metadata and canonical', () => {
 });
 test('PR #284 / Wave-15 guardrail: random-word-generator keeps CTR title and fake-word inlink', () => {
   const p = read('src/app/random-word-generator/page.tsx');
-  assert.match(p, /const TITLE = `Random Word Generator: 1–50 Free Words \(\$\{WORDS\.en\.length\}, No Login\)`;/);
+  assert.match(p, /const TITLE = "Random Word Generator: Free 1–50 Words \(Nouns, Verbs, A–Z\)";/);
   assert.match(p, /href: "\/fake-word-generator"/);
 });
 console.log(`${checks} checks passed`);

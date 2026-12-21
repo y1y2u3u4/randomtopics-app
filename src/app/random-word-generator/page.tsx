@@ -14,8 +14,11 @@ const PATH = "/random-word-generator";
 // Rollback 2026-12-18 (Item #1712 Wave-15):
 // old title (57): `Random Word Generator — Free 1–50 Words (${WORDS.en.length}+ & Filters)`
 // old desc  (151): `Get 1–50 random words in 1 click from ${WORDS.en.length}+ real words. Filter by noun, verb, adjective, letter or Pictionary—no repeats, 1-tap copy, free & no signup.`
-const TITLE = `Random Word Generator: 1–50 Free Words (${WORDS.en.length}, No Login)`;
-const DESCRIPTION = `Free 1-click random word generator: draw 1–50 words from ${WORDS.en.length} nouns, verbs, adjectives & Pictionary picks. No repeats, instant copy, no login.`;
+// Rollback 2026-12-22 (Item #1978 Wave-48):
+// Old title (rollback, 2026-12-22, 55 chars): `Random Word Generator: 1–50 Free Words (${WORDS.en.length}, No Login)`
+// Old desc  (rollback, 2026-12-22, 148 chars): `Free 1-click random word generator: draw 1–50 words from ${WORDS.en.length} nouns, verbs, adjectives & Pictionary picks. No repeats, instant copy, no login.`
+const TITLE = "Random Word Generator: Free 1–50 Words (Nouns, Verbs, A–Z)";
+const DESCRIPTION = `Free random word generator: roll 1–50 of ${WORDS.en.length} real English words by noun, verb, adjective, letter, length or Pictionary. Instant copy, no login.`;
 
 const SOCIAL = generatorSocial({ card: "random-word-generator", title: TITLE, description: DESCRIPTION, alt: "Random Word Generator — dictionary with word cards" });
 
@@ -74,10 +77,10 @@ export default function RandomWordGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Word Generator"
-      heading={["Random Word Generator:", `1–50 of ${WORDS.en.length} Words (1-Click)`]}
-      intro={`Draw 1–50 random words in 1 click from ${WORDS.en.length} hand-checked English words — filter by noun, verb, adjective, letter or Pictionary with no repeats & instant copy. Free, no login.`}
+      heading={["Random Word Generator:", "Free 1–50 Words by Type & Letter"]}
+      intro={`Roll 1–50 random words in 1 click from ${WORDS.en.length} hand-checked English words — filter by noun, verb, adjective, starting letter (A–Z), length, difficulty, or drawable Pictionary words. No repeats, instant copy, free with no login.`}
       description={DESCRIPTION}
-      updated="2026-12-18"
+      updated="2026-12-22"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
