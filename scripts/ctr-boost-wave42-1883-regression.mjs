@@ -91,18 +91,18 @@ const wuTitle = extractConst(wuSrc, "TITLE");
 const wuDesc = extractConst(wuSrc, "DESCRIPTION");
 assert.ok(wuTitle.length >= 50 && wuTitle.length <= 58, `/wu-tang-name-generator title ${wuTitle.length}/50-58: ${wuTitle}`);
 assert.ok(wuDesc.length >= 140 && wuDesc.length <= 148, `/wu-tang-name-generator desc ${wuDesc.length}/140-148: ${wuDesc}`);
-assert.ok(wuTitle.startsWith("Wu-Tang Name Generator:"), `/wu-tang-name-generator title prefix: ${wuTitle}`);
+assert.ok(wuTitle.startsWith("Wu Tang Name Generator:"), `/wu-tang-name-generator title prefix: ${wuTitle}`);
 assert.match(wuSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wu-tang-name-generator must use title.absolute");
-for (const h of ["Wu-Tang Name Generator:", "Get Your Clan Name", "25,500", "Free"]) {
+for (const h of ["Wu Tang Name Generator:", "Classic Wu-Tang Clan Name", "Classic", "Free"]) {
   assert.ok(wuTitle.includes(h), `/wu-tang-name-generator title missing "${h}" -> ${wuTitle}`);
 }
-for (const h of ["free wu-tang name generator", "free wu-tang name generator", "25,500 rap combos", "png card", "no login"]) {
+for (const h of ["free instant wu tang clan name generator", "free instant wu tang clan name generator", "25,500 combos", "png card", "no login"]) {
   assert.ok(wuDesc.toLowerCase().includes(h), `/wu-tang-name-generator desc missing "${h}" -> ${wuDesc}`);
 }
-assert.ok(wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}'), "/wu-tang-name-generator H1 mismatch");
-assert.ok(wuSrc.includes("Enter your name (or tap Random) to unlock your fixed Wu-Tang Clan & Wutang alias"), "/wu-tang-name-generator ATF hook mismatch");
+assert.ok(wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}'), "/wu-tang-name-generator H1 mismatch");
+assert.ok(wuSrc.includes("Type your name (or tap Random) in this free instant Wu Tang Clan name generator"), "/wu-tang-name-generator ATF hook mismatch");
 assert.ok(wuSrc.includes("compactHeroOnMobile"), "/wu-tang-name-generator compactHeroOnMobile intact");
-assert.ok(wuSrc.includes('updated="2026-12-20"'), "/wu-tang-name-generator updated date mismatch");
+assert.ok(wuSrc.includes('updated="2026-12-21"'), "/wu-tang-name-generator updated date mismatch");
 assert.equal((wuSrc.match(/<FaqSchema\b/g) || []).length, 0, "/wu-tang-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!wuSrc.includes("next/link"), "/wu-tang-name-generator must use native <a href>");
 assert.ok(wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/wu-tang-name-generator canonical/hreflang intact");

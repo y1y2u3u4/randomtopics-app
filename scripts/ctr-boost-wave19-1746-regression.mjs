@@ -67,15 +67,15 @@ const esConvDesc = esConvSrc.match(/description:\s*\n\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["¿De Qué Hablar?", "320 Ideas Gratis"]) {
+for (const h of ["320 Ideas", "320 Ideas"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["320 temas de conversación", "al instante", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["temas de conversación gratis: 320 preguntas", "en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
 assert.ok(esConvSrc.split(`"${esConvDesc}"`).length - 1 >= 3, "/es/conversation metadata/OG/WebApplication description synced");
-assert.ok(esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"'), "/es/conversation H1 aligned");
+assert.ok(esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"'), "/es/conversation H1 aligned");
 assert.ok(esConvSrc.includes("compactMobileHero"), "/es/conversation compactMobileHero intact");
 assert.ok(
   esConvSrc.split("¿Qué temas de conversación funcionan mejor para romper el hielo por WhatsApp o en persona?").length - 1 >= 2,
@@ -84,7 +84,7 @@ assert.ok(
 assert.ok(esConvSrc.includes('href="/es/21-preguntas-para-conocer-a-alguien"'), "/es/conversation cross-links /es/21-preguntas-para-conocer-a-alguien");
 assert.ok(esConvSrc.includes('href="/es/generador-de-palabras-aleatorias"'), "/es/conversation cross-links /es/generador-de-palabras-aleatorias");
 assert.ok(esConvSrc.includes("xl:max-w-[calc(100%-332px)]"), "/es/conversation CLS reservation intact");
-assert.ok(esConvSrc.includes('dateModified: "2026-12-20"'), "/es/conversation dateModified fresh");
+assert.ok(esConvSrc.includes('dateModified: "2026-12-21"'), "/es/conversation dateModified fresh");
 assert.ok(!esConvSrc.includes("next/link"), "/es/conversation must use native <a href>");
 assert.ok(esConvSrc.includes('canonical: "/es/conversation"') && esConvSrc.includes('hreflangAlternates("/conversation")'), "/es/conversation canonical/hreflang intact");
 assert.ok(sitemapUrls.has("https://randomtopics.app/es/conversation"), "/es/conversation missing from sitemap");
@@ -96,15 +96,15 @@ const lnDesc = extractConst(lnSrc, "DESCRIPTION");
 assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator title ${lnTitle.length}/50-58: ${lnTitle}`);
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
-for (const h of ["485+", "Surnames", "Free Instant"]) {
+for (const h of ["485+", "Surnames", "Free 485+"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["generate 1–20 random last names", "1–20", "meanings", "22 origins with meanings", "22 origins", "no login"]) {
+for (const h of ["free last name generator: roll 1–20", "1–20", "meanings", "22 origins with meanings", "22 origins", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}'), "/last-name-generator H1 aligned");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 aligned");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
-assert.ok(lnSrc.includes('updated="2026-12-20"'), "/last-name-generator updated date fresh");
+assert.ok(lnSrc.includes('updated="2026-12-21"'), "/last-name-generator updated date fresh");
 assert.ok(
   lnSrc.includes("Can I copy random last names with their origins and meanings in one click?"),
   "/last-name-generator Wave-19 FAQ present",

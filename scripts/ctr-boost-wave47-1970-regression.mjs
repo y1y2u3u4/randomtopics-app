@@ -1,0 +1,142 @@
+// 2026-12-21 Item #1970 Wave-47: 0-new-page high-impression low-CTR Wave 2
+// (+791.8 weekly potential clicks from bing-diff/2026-12-21.md §5 & §7) +
+// in-place enhancement on /bracket-maker (printable & random bracket generator).
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { load } from "./lib/load-typescript.mjs";
+
+const read = (p) => readFileSync(p, "utf8");
+const { CHARADES_WORDS, CHARADES_CATEGORIES } = load("src/data/charades.ts");
+const sitemap = load("src/app/sitemap.ts").default;
+const sitemapUrls = new Set(sitemap().map((e) => e.url));
+
+const PAGES = [
+  {
+    route: "/wu-tang-name-generator",
+    file: "src/app/wu-tang-name-generator/page.tsx",
+    expectedTitle: "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)",
+    expectedDesc:
+      "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.",
+    needles: [
+      'heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}',
+      "Can I copy my classic Wu Tang Clan name in 1 click for free?",
+      'updated="2026-12-21"',
+    ],
+  },
+  {
+    route: "/charades",
+    file: "src/app/charades/page.tsx",
+    expectedTitle: `Charades Generator: ${CHARADES_WORDS.length} Free Random Words (No Popups)`,
+    expectedDesc: `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
+    needles: [
+      'Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words',
+      "clean, popup-free screen. No login.",
+      'dateModified: "2026-12-21"',
+    ],
+  },
+  {
+    route: "/last-name-generator",
+    file: "src/app/last-name-generator/page.tsx",
+    expectedTitle: "Last Name Generator: Free 485+ Random Surnames (1-Click)",
+    expectedDesc:
+      "Free last name generator: roll 1–20 of 485+ real random surnames across 22 origins with meanings & 1-click copy for stories & RPGs. No login.",
+    needles: [
+      'heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}',
+      "Roll 1–20 real random last names in 1 click",
+      'updated="2026-12-21"',
+    ],
+  },
+  {
+    route: "/nickname-generator",
+    file: "src/app/nickname-generator/page.tsx",
+    expectedTitle: "Nickname Generator: 150+ Free Nickname Ideas & Maker",
+    expectedDesc:
+      "Free instant nickname generator & nickname ideas: roll 150+ cute, cool, funny & gaming picks or enter a name for 50 custom nicknames. No login.",
+    needles: [
+      'heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}',
+      "Find a catchy nickname fast",
+      'const UPDATED = "2026-12-21";',
+    ],
+  },
+  {
+    route: "/random-country-generator",
+    file: "src/app/random-country-generator/page.tsx",
+    expectedTitle: "Random Country Generator: Free 195 Countries, Flags & Map",
+    expectedDesc:
+      "Free random country generator: pick 1–20 of all 195 UN countries in 1 click with flag, capital, world map & continent filter. No repeats, no login.",
+    needles: [
+      'heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}',
+      "Pick 1 to 20 random countries in 1 click from all 195 UN nations",
+      'updated="2026-12-21"',
+    ],
+  },
+  {
+    route: "/es/conversation",
+    file: "src/app/es/conversation/page.tsx",
+    expectedTitle: "Temas de Conversación Gratis: 320 Ideas (Pareja y Amigos)",
+    expectedDesc:
+      "Generador de temas de conversación gratis: 320 preguntas en 16 categorías para pareja, amigos, citas o WhatsApp. Copia en 1 clic, sin registro.",
+    needles: [
+      'title="Temas de Conversación Gratis: 320 Ideas para Hablar"',
+      "Elige entre 320 temas de conversación al azar en 16 categorías",
+      'dateModified: "2026-12-21"',
+    ],
+  },
+  {
+    route: "/bracket-maker",
+    file: "src/app/bracket-maker/page.tsx",
+    expectedTitle: "Bracket Maker: Free Printable & Random Bracket Generator",
+    expectedDesc:
+      "Free printable & random bracket generator for 2–64 teams: single-elimination seeding, auto byes, 1-click Print/PDF & live share link. No signup.",
+    needles: [
+      'heading={["Bracket Maker:", "Free Printable & Random Bracket Generator"]}',
+      "Printable bracket generator (1-click Print &amp; Save as PDF)",
+      "Random bracket generator: single vs. double elimination",
+      "How do I use this as a printable bracket generator or save a bracket as PDF?",
+      "Does it support single elimination and double elimination?",
+      'updated="2026-12-21"',
+    ],
+  },
+];
+
+// Strict 0 new pages guardrail
+for (const forbidden of [
+  "src/app/printable-bracket-generator",
+  "src/app/random-bracket-generator",
+  "src/app/wu-tang-clan-name-generator",
+  "src/app/charades-word-generator",
+]) {
+  assert.ok(!existsSync(forbidden), `Strict 0 new pages: ${forbidden} must not exist`);
+}
+
+const BANNED_NAME = /my-9-games|my\s*(?:9|nine)\s*games|my9games/i;
+const BANNED_YMYL = /\b(medical advice|diagnose|prescription|tax advice|legal advice|investment advice)\b/i;
+const BANNED_AD = /popunder|adsterra|adsbygoogle|doubleclick\.net|googlesyndication/i;
+
+for (const page of PAGES) {
+  const src = read(page.file);
+  const mod = load(page.file);
+  const title = mod.metadata?.title?.absolute;
+  const desc = mod.metadata?.description;
+  assert.equal(title, page.expectedTitle, `${page.route} title mismatch`);
+  assert.equal(desc, page.expectedDesc, `${page.route} description mismatch`);
+  assert.ok(title.length >= 50 && title.length <= 58, `${page.route} title length ${title.length} out of 50-58`);
+  assert.ok(desc.length >= 140 && desc.length <= 148, `${page.route} desc length ${desc.length} out of 140-148`);
+  assert.ok(!title.includes("| RandomTopics") && !title.includes("| Random Topics"), `${page.route} title must not append brand suffix`);
+  assert.ok(src.includes("rollback"), `${page.route} missing rollback comment`);
+  for (const needle of page.needles) {
+    assert.ok(src.includes(needle), `${page.route} missing "${needle}"`);
+  }
+  assert.doesNotMatch(src, BANNED_NAME, `${page.route} contains banned My 9 Games reference`);
+  assert.doesNotMatch(src, BANNED_YMYL, `${page.route} contains banned YMYL copy`);
+  assert.doesNotMatch(src, BANNED_AD, `${page.route} contains banned ad pattern`);
+  assert.ok(sitemapUrls.has(`https://randomtopics.app${page.route}`), `${page.route} missing from sitemap`);
+  console.log(`Wave-47 OK: ${page.route} (${title.length}/${desc.length})`);
+}
+
+// Mediavine + ads.txt guardrails intact
+const layoutSrc = read("src/app/layout.tsx");
+assert.ok(layoutSrc.includes("51520d4c-eae4-4841-abd8-a6bdbba1f11d.js"), "Mediavine tag missing from layout.tsx");
+assert.ok(!existsSync("public/ads.txt"), "public/ads.txt must stay absent");
+
+console.log("PASS Wave-47 Item #1970 regression OK (7 CTR/enhanced pages)");

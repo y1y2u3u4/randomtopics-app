@@ -82,14 +82,14 @@ const pages = [
     usesShell: true,
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
-    descHooks: ["wu-tang clan", "Wu-Tang Clan", "25,500", "png card", "no login"],
+    startsWith: "Wu Tang Name Generator:",
+    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
+    descHooks: ["wu tang clan", "Wu Tang Clan", "25,500", "png card", "no login"],
     extraCheck: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
+      wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
       wuSrc.includes("Is this Wu-Tang name generator free with no signup?") &&
-      wuSrc.includes('updated="2026-12-20"') &&
+      wuSrc.includes('updated="2026-12-21"') &&
       wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
   {
@@ -100,13 +100,13 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["195 Flags & Map", "Free, No Login"],
-    descHooks: ["instant flag", "random countries", "1 click", "1–20", "195", "continent filter", "flag, capital, world map", "no repeats", "no login"],
+    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    descHooks: ["flag, capital", "random country generator", "1 click", "1–20", "195", "continent filter", "flag, capital, world map", "no repeats", "no login"],
     extraCheck: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
       countrySrc.includes("compactHeroOnMobile") &&
       countrySrc.includes("Is this random country generator free with no signup?") &&
-      countrySrc.includes('updated="2026-12-20"') &&
+      countrySrc.includes('updated="2026-12-21"') &&
       countrySrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
   {

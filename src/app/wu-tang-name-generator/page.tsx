@@ -36,9 +36,11 @@ const PATH = "/wu-tang-name-generator";
 // Old desc  (rollback, 2026-12-19 #1850 Wave-37, 148 chars): "What's your Wu-Tang name? Enter your name in our free Wu-Tang Clan & Wutang generator for an instant rap alias (25,500 combos) & PNG card. No login."
 // Old title (rollback, 2026-12-20 pre-Wave-45, 57 chars): "Wu-Tang Name Generator: Wu-Tang Clan Name in 1 Sec (Free)"
 // Old desc  (rollback, 2026-12-20 pre-Wave-45, 143 chars): "Find your Wu-Tang Clan name in 1 second! Free Wu-Tang & Wutang name generator turns any name into 1 of 25,500 rap aliases + PNG card. No login."
-const TITLE = "Wu-Tang Name Generator: Get Your Clan Name Free (25,500)";
+// Old title (rollback, 2026-12-21 #1930 Wave-45, 56 chars): "Wu-Tang Name Generator: Get Your Clan Name Free (25,500)"
+// Old desc  (rollback, 2026-12-21 #1930 Wave-45, 141 chars): "Free Wu-Tang name generator: type any name to reveal your Wu-Tang Clan alias from 25,500 rap combos, plus origin legend & PNG card. No login."
+const TITLE = "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)";
 const DESCRIPTION =
-  "Free Wu-Tang name generator: type any name to reveal your Wu-Tang Clan alias from 25,500 rap combos, plus origin legend & PNG card. No login.";
+  "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Clan Name Generator — a bold black and gold name card" });
 
@@ -107,6 +109,10 @@ const FAQ = [
     question: "How do I get my Wu-Tang Clan name in 1 tap with no login?",
     answer: `Type your first name, full name, or nickname above and tap "Get my Wu name" to reveal your fixed two-word Wu-Tang Clan alias from ${COMBOS} combinations, complete with an origin legend and downloadable PNG card—100% free with no login.`,
   },
+  {
+    question: "Can I copy my classic Wu Tang Clan name in 1 click for free?",
+    answer: `Yes. This instant, free Wu Tang name generator (and Wu Tang Clan name generator) builds a classic 90s kung-fu style two-word rap alias from ${COMBOS} combinations—hit "Copy name" for 1-click clipboard copy, grab a share link, or download the square PNG card with no login.`,
+  },
 ];
 
 export default function WuTangNameGeneratorPage() {
@@ -115,11 +121,11 @@ export default function WuTangNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Wu-Tang Name Generator"
-      heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}
+      heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}
       compactHeroOnMobile
-      intro="Enter your name (or tap Random) to unlock your fixed Wu-Tang Clan & Wutang alias from 25,500 combos—complete with a kung-fu origin legend & free PNG card, no login."
+      intro="Type your name (or tap Random) in this free instant Wu Tang Clan name generator—get a classic 90s kung-fu alias from 25,500 combos with 1-click copy & PNG card, no login."
       description={DESCRIPTION}
-      updated="2026-12-20"
+      updated="2026-12-21"
       faq={FAQ}
       related={[
         { href: "/character-name-generator", label: "Character name generator" },

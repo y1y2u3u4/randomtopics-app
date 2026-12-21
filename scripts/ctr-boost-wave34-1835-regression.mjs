@@ -42,15 +42,15 @@ const esConvDesc = esConvSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["¿De Qué Hablar?", "320 Ideas Gratis"]) {
+for (const h of ["320 Ideas", "320 Ideas"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["genera 320 temas de conversación al instante", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "gratis y sin registro"]) {
+for (const h of ["generador de temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title must match metadata title");
 assert.ok(esConvSrc.includes(`"${esConvDesc}"`), "/es/conversation openGraph/JSON-LD description must match metadata description");
-assert.ok(esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"'), "/es/conversation H1 mismatch");
+assert.ok(esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"'), "/es/conversation H1 mismatch");
 assert.ok(esConvSrc.includes("copia en 1 clic, gratis y sin registro."), "/es/conversation above-the-fold hook mismatch");
 assert.equal((esConvSrc.match(/<FaqSchema\b/g) || []).length, 1, "/es/conversation must mount single <FaqSchema>");
 assert.ok(esConvSrc.includes("mv-content-conversation") && esConvSrc.includes("xl:max-w-[calc(100%-332px)]"), "/es/conversation Mediavine/CLS intact");
@@ -104,13 +104,13 @@ assert.ok(nickTitle.length >= 50 && nickTitle.length <= 58, `/nickname-generator
 assert.ok(nickDesc.length >= 140 && nickDesc.length <= 148, `/nickname-generator desc ${nickDesc.length}/140-148: ${nickDesc}`);
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title prefix: ${nickTitle}`);
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["Cool", "Cute", "Gaming", "Nicknames", "(Free)"]) {
+for (const h of ["150+", "Free", "Nickname Ideas", "Maker"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["free instant nickname generator", "cool, cute, gaming & funny nicknames", "150+", "50 custom picks", "1-click copy, no login"]) {
+for (const h of ["free instant nickname generator", "cute, cool, funny & gaming picks", "150+", "50 custom nicknames", "no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
-assert.ok(nickSrc.includes('heading={["Nickname Generator:", "Free Instant Cool, Cute & Gaming Nicknames"]}'), "/nickname-generator H1 mismatch");
+assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}'), "/nickname-generator H1 mismatch");
 assert.ok(nickSrc.includes("compactHeroOnMobile"), "/nickname-generator compactHeroOnMobile intact");
 assert.equal((nickSrc.match(/<FaqSchema\b/g) || []).length, 0, "/nickname-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!nickSrc.includes("next/link"), "/nickname-generator must use native <a href>");
@@ -124,13 +124,13 @@ assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator ti
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Surnames", "Free Instant"]) {
+for (const h of ["485+", "Surnames", "Free 485+"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["generate 1–20 random last names", "22 origins with meanings", "1–20", "stories, rpgs & characters", "1 click", "no login"]) {
+for (const h of ["free last name generator: roll 1–20", "22 origins with meanings", "1–20", "stories & rpgs", "1-click copy", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}'), "/last-name-generator H1 mismatch");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 mismatch");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
 assert.equal((lnSrc.match(/<FaqSchema\b/g) || []).length, 0, "/last-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!lnSrc.includes("next/link"), "/last-name-generator must use native <a href>");

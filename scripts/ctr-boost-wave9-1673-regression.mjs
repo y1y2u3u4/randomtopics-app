@@ -97,14 +97,14 @@ const pages = [
     title: esConvTitle,
     desc: esConvDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["¿De Qué Hablar?", "320 Ideas Gratis"],
-    descHooks: ["320 temas de conversación", "al instante", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
+    titleHooks: ["320 Ideas", "320 Ideas"],
+    descHooks: ["temas de conversación gratis: 320 preguntas", "en 1 clic", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
     extraCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"') &&
+      esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.split("¿Este generador de temas de conversación es gratis y sin registro?").length - 1 >= 2 &&
-      esConvSrc.includes('dateModified: "2026-12-20"') &&
+      esConvSrc.includes('dateModified: "2026-12-21"') &&
       esConvSrc.includes('canonical: "/es/conversation"') &&
       esConvSrc.includes('languages: hreflangAlternates("/conversation")'),
   },
@@ -116,14 +116,14 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator:",
-    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
-    descHooks: ["free charades generator", "1-tap deal", `${charadesCount} actable words`, `${charadesCats} categories`, "kids–adults", "hide-word timer", "team scores", "no signup"],
+    titleHooks: ["Free", `${charadesCount} Free Random Words`, "No Popups"],
+    descHooks: ["free charades generator", "random actable words", `${charadesCount} random actable words`, `${charadesCats} category`, "easy–hard filters", "hide-word timer", "popup-free play", "no login"],
     extraCheck: () =>
-      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words') &&
+      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words') &&
       charadesSrc.includes("<FaqSchema") &&
       charadesSrc.includes("Is this charades word generator free with no signup or app download?") &&
-      charadesSrc.includes('updated="2026-12-17"') &&
-      charadesSrc.includes('dateModified: "2026-12-17"') &&
+      charadesSrc.includes('updated="2026-12-21"') &&
+      charadesSrc.includes('dateModified: "2026-12-21"') &&
       charadesSrc.includes('alternates: { canonical: "/charades", languages: hreflangAlternates("/charades") }'),
   },
   {

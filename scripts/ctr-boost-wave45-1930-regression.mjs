@@ -35,9 +35,9 @@ const PAGES = [
   {
     route: "/wu-tang-name-generator",
     file: "src/app/wu-tang-name-generator/page.tsx",
-    expectedTitle: "Wu-Tang Name Generator: Get Your Clan Name Free (25,500)",
+    expectedTitle: "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)",
     expectedDesc:
-      "Free Wu-Tang name generator: type any name to reveal your Wu-Tang Clan alias from 25,500 rap combos, plus origin legend & PNG card. No login.",
+      "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.",
   },
 ];
 

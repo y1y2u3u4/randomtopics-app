@@ -6,15 +6,32 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/bracket-maker";
-const TITLE = "Bracket Maker — Free Tournament Bracket Generator (4 to 64)";
-const DESCRIPTION = "Free bracket maker: type your teams, players or options and get a single-elimination tournament bracket for 2 to 64 entries with random seeding and automatic byes. Click to advance winners, then print or share the live bracket. No sign-up.";
+// Old title (rollback, 2026-12-05, 59 chars): "Bracket Maker — Free Tournament Bracket Generator (4 to 64)"
+// Old desc  (rollback, 2026-12-05, 231 chars): "Free bracket maker: type your teams, players or options and get a single-elimination tournament bracket for 2 to 64 entries with random seeding and automatic byes. Click to advance winners, then print or share the live bracket. No sign-up."
+const TITLE = "Bracket Maker: Free Printable & Random Bracket Generator";
+const DESCRIPTION =
+  "Free printable & random bracket generator for 2–64 teams: single-elimination seeding, auto byes, 1-click Print/PDF & live share link. No signup.";
 
-const SOCIAL = generatorSocial({ card: "random-team-generator", title: TITLE, description: DESCRIPTION, alt: "Bracket Maker — tournament bracket generator" });
+const SOCIAL = generatorSocial({ card: "random-team-generator", title: TITLE, description: DESCRIPTION, alt: "Bracket Maker — free printable and random tournament bracket generator" });
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["bracket maker", "tournament bracket maker", "bracket generator", "tournament bracket generator", "random bracket generator", "printable bracket", "bracket maker free", "single elimination bracket", "8 team bracket", "16 team bracket"],
+  keywords: [
+    "bracket maker",
+    "printable bracket generator",
+    "random bracket generator",
+    "tournament bracket maker",
+    "bracket generator",
+    "tournament bracket generator",
+    "printable bracket",
+    "print bracket pdf",
+    "bracket maker free",
+    "single elimination bracket",
+    "double elimination bracket",
+    "8 team bracket",
+    "16 team bracket",
+  ],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, siteName: "Random Topics", type: "website", images: SOCIAL.images },
   twitter: SOCIAL.twitter,
@@ -42,8 +59,16 @@ const FAQ = [
     answer: "Yes. Brackets are popular for \"best snack\", \"best movie\" or \"best song\" debates in class, at parties and on stream. Try a sample bracket above to see how it works.",
   },
   {
-    question: "Does it support double elimination?",
-    answer: "Not yet. This bracket maker does single elimination: lose once and you are out. For groups or round-robin play, split players with the random team generator first.",
+    question: "How do I use this as a printable bracket generator or save a bracket as PDF?",
+    answer: "Enter 2 to 64 teams (or pick a sample) and press Make bracket, then click Print above the board. The page automatically hides controls for a clean, ink-friendly sheet that you can send straight to a printer or save as a PDF in 1 click—completely free with no signup.",
+  },
+  {
+    question: "How does the random bracket generator shuffle teams and handle odd numbers?",
+    answer: "Keep Random seeding checked and click Make bracket to shuffle all 2 to 64 entries fairly in 1 click. When the count isn't a power of two (like 6, 10, or 14 teams), automatic byes are placed evenly so two byes never meet in round 1.",
+  },
+  {
+    question: "Does it support single elimination and double elimination?",
+    answer: "Single elimination for 2 to 64 teams is built in (plus Single-Round Cup Draw and 12-Team CFP Seeded presets). Native combined double-elimination trees aren't built into one board yet, but you can easily run a double-elimination tournament free with no signup by opening two tabs—one for the Winners Bracket and a second bracket for the Losers Bracket—or split groups first with our random team generator.",
   },
 ];
 
@@ -53,16 +78,17 @@ export default function BracketMakerPage() {
       locale="en"
       path={PATH}
       name="Bracket Maker"
-      heading={["Bracket", "Maker"]}
-      intro="Make a tournament bracket for 2 to 64 teams, players or options. Random seeding, automatic byes, click to advance winners, then print or share it. Free, no sign-up."
+      heading={["Bracket Maker:", "Free Printable & Random Bracket Generator"]}
+      compactHeroOnMobile
+      intro="Build a random or seeded tournament bracket for 2–64 teams with automatic byes—click winners live, print to PDF in 1 click, or share the link. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-12-05"
+      updated="2026-12-21"
       faq={FAQ}
       inShort={
         <>
-          A bracket maker turns a list of entries into a tournament bracket. This one builds a single-elimination bracket of 4, 8, 16, 32 or 64
-          slots, shuffles the seeding, places byes so no match is bye vs bye, and lets you tap winners through to the final. The link updates
-          as you play, so you can share the live bracket or print it.
+          This free <strong>printable bracket generator</strong> and <strong>random bracket generator</strong> turns 2 to 64 teams, players, or
+          debate topics into a single-elimination tournament bracket (4, 8, 16, 32, or 64 slots) in 1 click—complete with fair random seeding,
+          balanced automatic byes, clickable winners, live share links, and 1-click Print / Save as PDF with no signup.
         </>
       }
       related={[
@@ -101,6 +127,21 @@ export default function BracketMakerPage() {
             Advancement stays fixed with no reseeding: Quarterfinals pair Seed 1 vs winner(8/9), Seed 4 vs winner(5/12), Seed 2 vs winner(7/10) and
             Seed 3 vs winner(6/11), feeding the 1/4 side into Semifinal 1 and the 2/3 side into Semifinal 2 across all 11 games. Changing any earlier
             game automatically clears affected downstream picks, and your custom teams and picks travel in the share link and print view.
+          </p>
+          <SectionTitle>Printable bracket generator (1-click Print &amp; Save as PDF)</SectionTitle>
+          <p>
+            Need paper sheets for a gym, classroom, office pool, or game night? Click <strong>Print</strong> above any generated bracket to switch
+            automatically into a clean, print-ready layout (menus and inputs stay hidden). Send it straight to your printer or choose{" "}
+            <strong>Save as PDF</strong> in your browser&apos;s print dialog to export a blank or filled bracket PDF in 1 click—no account,
+            no watermark, and no signup.
+          </p>
+          <SectionTitle>Random bracket generator: single vs. double elimination</SectionTitle>
+          <p>
+            Leave <strong>Random seeding</strong> checked to shuffle 2 to 64 entries fairly in 1 click, or uncheck it to preserve ranked seeds.
+            The core board runs <strong>single elimination</strong> (lose once and you are out) with balanced byes for any odd team count. Running a{" "}
+            <strong>double-elimination</strong> event? Open a second bracket tab for your Losers Bracket so eliminated round-1 and round-2 teams
+            keep playing toward a grand final—or create balanced groups first with the{" "}
+            <Link prefetch={false} href="/random-team-generator" className={linkClass}>random team generator</Link>.
           </p>
           <SectionTitle>Bracket sizes</SectionTitle>
           <p>

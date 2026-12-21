@@ -67,11 +67,11 @@ const pages = [
     usesShell: true,
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
-    descHooks: ["Wu-Tang Clan", "Wu-Tang Clan", "25,500", "No login"],
+    startsWith: "Wu Tang Name Generator",
+    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
+    descHooks: ["Wu Tang Clan", "Wu Tang Clan", "25,500", "No login"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
+      wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("Wutang name generator") &&
       wuSrc.includes("25,500 combos"),
   },
@@ -97,11 +97,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Flags & Map", "Free, No Login"],
-    descHooks: ["random countries", "continent filter", "flag, capital, world map", "195", "1–20", "no repeats", "no login"],
+    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    descHooks: ["random country generator", "continent filter", "flag, capital, world map", "195", "1–20", "no repeats", "no login"],
     h1Check: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}') &&
-      countrySrc.includes("filter by continent or size") &&
+      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
+      countrySrc.includes("filter by continent or population") &&
       countryCompSrc.includes("View on Map"),
   },
   {
@@ -112,11 +112,11 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
-    descHooks: ["Free charades generator", String(charadesCount), "actable words", "hide-word timer", "no signup"],
+    titleHooks: ["Free", `${charadesCount} Free Random Words`, "No Popups"],
+    descHooks: ["Free charades generator", String(charadesCount), "actable words", "hide-word timer", "no login"],
     h1Check: () =>
-      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words') &&
-      charadesSrc.includes("1-tap deal from"),
+      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words') &&
+      charadesSrc.includes("Deal free random charades words in 1 tap"),
   },
   {
     path: "/wheel-of-names",

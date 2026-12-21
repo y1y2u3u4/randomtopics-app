@@ -34,9 +34,11 @@ const PATH = "/random-country-generator";
 // Old desc  (rollback, 2026-12-20 #1876 pre-Wave-41, 145 chars): "Free 2026 random country generator: pick 1–20 of 195 UN nations in 1 click with flag, capital, world map & continent filter. No repeats, no login."
 // Old title (rollback, 2026-12-20 #1876 Wave-41, 58 chars): "Random Country Generator: 195 Countries + Continent Filter"
 // Old desc  (rollback, 2026-12-20 #1876 Wave-41, 145 chars): "Free instant random country generator: pick 1–20 of all 195 nations in 1 click—filter by continent with flag, capital & map. No repeats, no login."
-const TITLE = "Random Country Generator: 195 Flags & Map (Free, No Login)";
+// Old title (rollback, 2026-12-20 #1913 Wave-44, 58 chars): "Random Country Generator: 195 Flags & Map (Free, No Login)"
+// Old desc  (rollback, 2026-12-20 #1913 Wave-44, 143 chars): "Pick 1–20 random countries in 1 click from all 195 UN nations—instant flag, capital, world map & continent filter. No repeats, free, no login."
+const TITLE = "Random Country Generator: Free 195 Countries, Flags & Map";
 const DESCRIPTION =
-  "Pick 1–20 random countries in 1 click from all 195 UN nations—instant flag, capital, world map & continent filter. No repeats, free, no login.";
+  "Free random country generator: pick 1–20 of all 195 UN countries in 1 click with flag, capital, world map & continent filter. No repeats, no login.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator With Flag & Map — world flags" });
 
@@ -105,11 +107,11 @@ export default function RandomCountryGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Country Generator"
-      heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}
+      heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}
       compactHeroOnMobile
-      intro="Press Generate below for an instant random country from all 195 UN nations—filter by continent or size, pick 1–20 with flag, capital & 1-tap world map. Free, no login."
+      intro="Pick 1 to 20 random countries in 1 click from all 195 UN nations—filter by continent or population, see each flag, capital & 1-tap world map with no repeats. Free, no login."
       description={DESCRIPTION}
-      updated="2026-12-20"
+      updated="2026-12-21"
       faq={FAQ}
       inShort="Pick 1, 5, 10, or 20 random real countries in 1 click from all 195 UN nations—filter by continent (Africa, Asia, Europe, North America, South America, Oceania) or population band, complete with instant flag, capital, and a 1-tap View on Map link. No repeats, 100% free, no login."
       related={[

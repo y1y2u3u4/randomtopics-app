@@ -36,9 +36,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-15 #1486, 153 chars): `Free instant charades word generator (2026): ${CHARADES_WORDS.length} fresh actable words in ${CHARADES_CATEGORIES.length} categories, hide-word timer & team scores. Tap to play, no signup.`
   // Old title (rollback, 2026-12-16 #1607, 54 chars): `Charades Generator — ${CHARADES_WORDS.length} Free Words & Timer (No Login)`
   // Old desc  (rollback, 2026-12-16 #1607, 150 chars): `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`
-  title: { absolute: `Charades Generator: Free ${CHARADES_WORDS.length} Words + Timer (No Signup)` },
+  // Old title (rollback, 2026-12-17 #1673, 55 chars): `Charades Generator: Free ${CHARADES_WORDS.length} Words + Timer (No Signup)`
+  // Old desc  (rollback, 2026-12-17 #1673, 148 chars): `Free charades generator: 1-tap deal ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (kids–adults) with hide-word timer, team scores & cards. No signup.`
+  title: { absolute: `Charades Generator: ${CHARADES_WORDS.length} Free Random Words (No Popups)` },
   description:
-    `Free charades generator: 1-tap deal ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (kids–adults) with hide-word timer, team scores & cards. No signup.`,
+    `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
   keywords: [
     "free charades word generator",
     "charades generator",
@@ -320,10 +322,10 @@ export default function CharadesPage() {
                 className="section-heading text-3xl sm:text-5xl font-extrabold mb-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words
+                Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words
               </h1>
               <p className="text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto">
-                1-tap deal from {CHARADES_WORDS.length} actable charades words across {CHARADES_CATEGORIES.length} categories (kids–adults) — hide-word timer, team scores &amp; printable cards. Free, no signup.
+                Deal free random charades words in 1 tap from {CHARADES_WORDS.length} actable prompts—filter by {CHARADES_CATEGORIES.length} categories &amp; easy–hard difficulty with a hide-word timer and clean, popup-free screen. No login.
               </p>
             </header>
 
@@ -412,7 +414,7 @@ export default function CharadesPage() {
 
         <FactSheet
           heading="Charades generator at a glance"
-          updated="2026-12-17"
+          updated="2026-12-21"
           rows={[
             ["Word list", `${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories, written and checked by our editors.`],
             ["Difficulty", `Easy ${CHARADES_WORDS.filter((w) => w.d === 1).length} \u00b7 Medium ${CHARADES_WORDS.filter((w) => w.d === 2).length} \u00b7 Hard ${CHARADES_WORDS.filter((w) => w.d === 3).length}`],
@@ -563,12 +565,12 @@ export default function CharadesPage() {
               "@type": "WebApplication",
               name: "Charades Generator",
               url: `${SITE_URL}/charades`,
-              description: `Free charades generator: 1-tap deal ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (kids–adults) with hide-word timer, team scores & cards. No signup.`,
+              description: `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
               applicationCategory: "GameApplication",
               operatingSystem: "Any",
               inLanguage: "en",
               isAccessibleForFree: true,
-              dateModified: "2026-12-17",
+              dateModified: "2026-12-21",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             }),
           }}

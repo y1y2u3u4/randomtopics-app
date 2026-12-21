@@ -70,12 +70,12 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Free Instant"],
-    descHooks: ["random last names", "485+", "22 origins", "meanings", "no login"],
+    titleHooks: ["485+", "Surnames", "Free 485+"],
+    descHooks: ["real random surnames", "485+", "22 origins", "meanings", "no login"],
     extraCheck: () =>
-      lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
-      lnSrc.includes('updated="2026-12-20"') &&
+      lnSrc.includes('updated="2026-12-21"') &&
       lnSrc.includes("Can I generate a full first and last name together?"),
   },
   {

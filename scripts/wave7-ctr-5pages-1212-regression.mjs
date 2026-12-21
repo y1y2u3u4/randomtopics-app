@@ -80,11 +80,11 @@ const pages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
-    descHooks: ["Wu-Tang Clan", "Wu-Tang Clan", "25,500", "No login"],
+    startsWith: "Wu Tang Name Generator",
+    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
+    descHooks: ["Wu Tang Clan", "Wu Tang Clan", "25,500", "No login"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
+      wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("25,500 combos") &&
       wuSrc.includes("inShort={"),
   },
@@ -117,11 +117,11 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Flags & Map", "Free, No Login"],
-    descHooks: ["1–20", "instant flag", "195", "continent filter", "flag, capital, world map", "no login"],
+    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    descHooks: ["1–20", "flag, capital", "195", "continent filter", "flag, capital, world map", "no login"],
     h1Check: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}') &&
-      countrySrc.includes("filter by continent or size") &&
+      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
+      countrySrc.includes("filter by continent or population") &&
       countrySrc.includes("inShort="),
   },
   {
@@ -129,11 +129,11 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["¿De Qué Hablar?", "320 Ideas Gratis"],
-    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "gratis y sin registro"],
+    titleHooks: ["320 Ideas", "320 Ideas"],
+    descHooks: ["temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"') &&
-      esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al instante"),
+      esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
+      esConvSrc.includes("Elige entre 320 temas de conversación al azar en 16 categorías"),
   },
 ];
 

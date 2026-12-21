@@ -78,16 +78,16 @@ assert.ok(countryTitle.length >= 50 && countryTitle.length <= 58, `/random-count
 assert.ok(countryDesc.length >= 140 && countryDesc.length <= 148, `/random-country-generator desc ${countryDesc.length}/140-148: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Random Country Generator:"), `/random-country-generator title prefix: ${countryTitle}`);
 assert.match(countrySrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-country-generator must use title.absolute");
-for (const h of ["195 Flags & Map", "Free, No Login"]) {
+for (const h of ["195 Countries, Flags & Map", "Free 195 Countries"]) {
   assert.ok(countryTitle.includes(h), `/random-country-generator title missing "${h}" -> ${countryTitle}`);
 }
-for (const h of ["pick 1–20 random countries in 1 click", "195 un nations", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"]) {
+for (const h of ["pick 1–20 of all 195 un countries in 1 click", "195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(h), `/random-country-generator desc missing "${h}" -> ${countryDesc}`);
 }
-assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}'), "/random-country-generator H1 mismatch");
-assert.ok(countrySrc.includes("Press Generate below for an instant random country"), "/random-country-generator ATF hook mismatch");
+assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}'), "/random-country-generator H1 mismatch");
+assert.ok(countrySrc.includes("Pick 1 to 20 random countries in 1 click"), "/random-country-generator ATF hook mismatch");
 assert.ok(countrySrc.includes("compactHeroOnMobile"), "/random-country-generator compactHeroOnMobile intact");
-assert.ok(countrySrc.includes('updated="2026-12-20"'), "/random-country-generator updated date mismatch");
+assert.ok(countrySrc.includes('updated="2026-12-21"'), "/random-country-generator updated date mismatch");
 assert.equal((countrySrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-country-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!countrySrc.includes("next/link"), "/random-country-generator must use native <a href>");
 assert.ok(sitemapUrls.has("https://randomtopics.app/random-country-generator"), "/random-country-generator missing from sitemap");
