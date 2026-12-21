@@ -70,6 +70,7 @@ export default function CharacterNameGeneratorPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/hunger-games-name-generator", label: "Hunger Games name generator" },
         { href: "/drag-name-generator", label: "Drag name generator" },
         { href: "/italian-name-generator", label: "Italian name generator" },
         { href: "/otp-prompt-generator", label: "OTP prompt generator" },

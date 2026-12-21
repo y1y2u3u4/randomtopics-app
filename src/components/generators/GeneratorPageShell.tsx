@@ -24,9 +24,12 @@ interface Props {
   /** H1 in two parts so the second can carry the gradient. */
   heading: [string, string];
   intro: string;
+  renderHero?: (content: Pick<Props, "heading" | "intro"> & { breadcrumb: React.ReactNode }) => React.ReactNode;
   description: string;
   updated: string;
   faq: FaqItem[];
+  faqHeading?: string;
+  disclaimer?: string;
   children: React.ReactNode;
   /** The long-form explainer under the tool. */
   content: React.ReactNode;
@@ -61,6 +64,7 @@ export default function GeneratorPageShell(props: Props) {
   const ui = UI[locale];
   const shellLocale = locale === "es" ? "es" : "en";
   const others = locale === "id" ? [] : generatorsFor(shellLocale, { crossLinks: true }).filter((g) => g.href !== path);
+  const breadcrumb = <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />;
   const showHero = Boolean(hero && heroFileExists(hero.src));
   const appSchema = {
     "@context": "https://schema.org",
@@ -84,22 +88,24 @@ export default function GeneratorPageShell(props: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <Navbar locale={shellLocale} showLocaleSwitcher={locale !== "id"} />
       <main className={`flex-1 ${getMainSemanticClassName(path)}`} {...(locale !== "en" ? { lang: locale } : {})}>
-        <Breadcrumb items={[{ label: ui.home, href: locale === "es" ? "/es" : "/" }, { label: name }]} />
+        {!props.renderHero && breadcrumb}
         <div className={TOOL_DESKTOP_SHELL_CLASS}>
           <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             {/* Semantic <header> (not <section>) keeps Hero + Tool coupled above the fold so Mediavine's section-based in-content model places ads below the tool instead of between H1 and Generate. */}
-            <header className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-8 sm:pb-5" : heroHideOnShort ? "pt-4 sm:pt-6 pb-3" : "pt-5 pb-4 sm:pt-8 sm:pb-5"} text-center`}>
-              {showHero && hero && (
-                // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
-                <img src={hero.src} alt={hero.alt} decoding="async"
-                  {...(hero.width && hero.height ? { width: hero.width, height: hero.height } : (heroSizes as Record<string, { width: number; height: number }>)[hero.src])}
-                  className={`${hero.className ?? "mx-auto mb-4 h-24 sm:h-36 w-auto rounded-2xl"}${heroHideOnShort ? " [@media(max-height:900px)]:hidden" : ""}`} />
-              )}
-              <h1 className={`section-heading ${compactHeroOnMobile ? "text-3xl mb-2 sm:mb-3" : "text-3xl sm:text-5xl mb-3"} font-extrabold`} style={{ fontFamily: "var(--font-display)" }}>
-                {heading[0]} <span className="gradient-text">{heading[1]}</span>
-              </h1>
-              <p className={`text-[var(--text-muted)] max-w-xl mx-auto${compactHeroOnMobile ? " text-sm sm:text-base" : " text-sm sm:text-base"}`}>{intro}</p>
-            </header>
+            {props.renderHero ? props.renderHero({ breadcrumb, heading, intro }) : (
+              <header className={`max-w-3xl mx-auto px-4 sm:px-6 ${compactHeroOnMobile ? "pt-3 pb-3 sm:pt-8 sm:pb-5" : heroHideOnShort ? "pt-4 sm:pt-6 pb-3" : "pt-5 pb-4 sm:pt-8 sm:pb-5"} text-center`}>
+                {showHero && hero && (
+                  // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP, no optimizer needed
+                  <img src={hero.src} alt={hero.alt} decoding="async"
+                    {...(hero.width && hero.height ? { width: hero.width, height: hero.height } : (heroSizes as Record<string, { width: number; height: number }>)[hero.src])}
+                    className={`${hero.className ?? "mx-auto mb-4 h-24 sm:h-36 w-auto rounded-2xl"}${heroHideOnShort ? " [@media(max-height:900px)]:hidden" : ""}`} />
+                )}
+                <h1 className={`section-heading ${compactHeroOnMobile ? "text-3xl mb-2 sm:mb-3" : "text-3xl sm:text-5xl mb-3"} font-extrabold`} style={{ fontFamily: "var(--font-display)" }}>
+                  {heading[0]} <span className="gradient-text">{heading[1]}</span>
+                </h1>
+                <p className={`text-[var(--text-muted)] max-w-xl mx-auto${compactHeroOnMobile ? " text-sm sm:text-base" : " text-sm sm:text-base"}`}>{intro}</p>
+              </header>
+            )}
 
             {children}
             {NEXT_GENERATORS[path] && <NextGenerator path={path} />}
@@ -120,7 +126,7 @@ export default function GeneratorPageShell(props: Props) {
                     </div>
                   )}
                   {content}
-                  <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-5" style={{ fontFamily: "var(--font-display)" }}>{ui.faq}</h2>
+                  <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-5" style={{ fontFamily: "var(--font-display)" }}>{props.faqHeading ?? ui.faq}</h2>
                   {faq.map((item) => (
                     <div key={item.question} className="space-y-2 pt-2">
                       <h3 className="text-base font-semibold text-[var(--text-primary)]">{item.question}</h3>
@@ -165,6 +171,7 @@ export default function GeneratorPageShell(props: Props) {
           <ToolSidebar path={path} locale={locale} />
         </div>
       </main>
+      {props.disclaimer && <p className="mx-auto max-w-3xl px-4 pb-6 text-center text-xs text-[var(--text-muted)]">{props.disclaimer}</p>}
       <Footer locale={shellLocale} />
     </>
   );

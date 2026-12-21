@@ -61,6 +61,7 @@ export default function OcNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/hunger-games-name-generator", label: "Hunger Games name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
