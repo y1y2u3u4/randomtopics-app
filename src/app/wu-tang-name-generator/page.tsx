@@ -34,9 +34,11 @@ const PATH = "/wu-tang-name-generator";
 // Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 141 chars): "Enter your name for an instant Wu-Tang Clan & Wutang rap name in 1 tap! 25,500 kung-fu aliases, origin legend & shareable PNG card. No signup."
 // Old title (rollback, 2026-12-19 #1850 Wave-37, 57 chars): "Wu-Tang Name Generator: Your Wu-Tang Clan Rap Name (Free)"
 // Old desc  (rollback, 2026-12-19 #1850 Wave-37, 148 chars): "What's your Wu-Tang name? Enter your name in our free Wu-Tang Clan & Wutang generator for an instant rap alias (25,500 combos) & PNG card. No login."
-const TITLE = "Wu-Tang Name Generator: Wu-Tang Clan Name in 1 Sec (Free)";
+// Old title (rollback, 2026-12-20 pre-Wave-45, 57 chars): "Wu-Tang Name Generator: Wu-Tang Clan Name in 1 Sec (Free)"
+// Old desc  (rollback, 2026-12-20 pre-Wave-45, 143 chars): "Find your Wu-Tang Clan name in 1 second! Free Wu-Tang & Wutang name generator turns any name into 1 of 25,500 rap aliases + PNG card. No login."
+const TITLE = "Wu-Tang Name Generator: Get Your Clan Name Free (25,500)";
 const DESCRIPTION =
-  "Find your Wu-Tang Clan name in 1 second! Free Wu-Tang & Wutang name generator turns any name into 1 of 25,500 rap aliases + PNG card. No login.";
+  "Free Wu-Tang name generator: type any name to reveal your Wu-Tang Clan alias from 25,500 rap combos, plus origin legend & PNG card. No login.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Clan Name Generator — a bold black and gold name card" });
 

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -66,6 +67,7 @@ export default function GeneradorDeEquiposPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
         { href: "/es/icebreaker", label: "Preguntas rompehielos" },
         { href: "/es/debate", label: "Generador de temas de debate" },
         { href: "/es/spin-the-wheel", label: "Ruleta de temas" },
@@ -100,7 +102,7 @@ export default function GeneradorDeEquiposPage() {
             <li>Trabajo en grupo, debates y juegos de repaso — combínalo con el <Link prefetch={false} href="/es/debate" className={linkClass}>generador de temas de debate</Link>.</li>
             <li>Educación física, fútbol sala, baloncesto y jornadas deportivas de empresa.</li>
             <li>Noches de trivia, escape rooms y juegos de fiesta como <Link prefetch={false} href="/es/two-truths-and-a-lie" className={linkClass}>dos verdades y una mentira</Link>.</li>
-            <li>Salas para grupos en reuniones online y mesas de taller.</li>
+            <li>Salas para grupos en reuniones online, mesas de taller y escuadras de juego (si necesitas apodos con símbolos, prueba <a href="/es/nombres-de-free-fire" className={linkClass}>nombres para Free Fire</a>).</li>
           </ul>
         </>
       }

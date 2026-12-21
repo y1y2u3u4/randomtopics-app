@@ -132,8 +132,8 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Coin Flip & Toss a Coin:",
-    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"],
+    startsWith: "Toss a Coin Online:",
+    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
     descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
     extra: () =>
       coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&

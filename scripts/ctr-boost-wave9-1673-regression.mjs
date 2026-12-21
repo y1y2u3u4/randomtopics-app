@@ -80,8 +80,8 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
-    descHooks: ["spin this free wheel of names right now", "1 click", "fair winner", "remove winners", "csv", "no login"],
+    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
+    descHooks: ["free wheel of names spinner", "1 click", "fair winner", "remove winners", "csv", "no login"],
     extraCheck: () =>
       wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&

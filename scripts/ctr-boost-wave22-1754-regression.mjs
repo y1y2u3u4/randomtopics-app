@@ -141,10 +141,10 @@ const coinTitle = extractConst(coinSrc, "TITLE");
 const coinDesc = extractConst(coinSrc, "DESCRIPTION");
 assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Coin Flip & Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Toss a Coin Online:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.ok(!coinTitle.includes("| RandomTopics"), "/coin-flip must not append brand suffix");
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
-for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"]) {
+for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
 }
 for (const h of ["coin flip", "toss a coin", "1-click", "50/50", "heads or tails", "3d", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"]) {

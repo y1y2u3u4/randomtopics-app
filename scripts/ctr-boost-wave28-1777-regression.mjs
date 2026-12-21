@@ -122,8 +122,8 @@ const pages = [
     title: speechTitle,
     desc: speechDesc,
     startsWith: "Speech Topic Generator:",
-    titleHooks: ["Speech Topic Generator", "Free Instant Topics", "1-Min Timer"],
-    descHooks: ["free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
+    titleHooks: ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"],
+    descHooks: ["free speech topic generator", "1 click", "296 persuasive, informative & impromptu topics", "3-point outlines", "timer", "no login"],
     linkTargets: ["/speech/informative", "/speech/persuasive", "/table-topics-generator", "/1-minute-speech-topics", "/5-minute-speech-topics", "/impromptu-speech-topics", "/debate", "/question-of-the-day", "/would-you-rather"],
     linkAttr: "href",
     extra: () =>

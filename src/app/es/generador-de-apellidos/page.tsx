@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -60,6 +61,7 @@ export default function GeneradorDeApellidosPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
         { href: "/es/writing", label: "Generador de temas para escribir" },
         { href: "/es/generador-de-equipos-aleatorios", label: "Generador de equipos" },
         { href: "/es/generador-de-animales-aleatorios", label: "Generador de animales" },
@@ -81,7 +83,7 @@ export default function GeneradorDeApellidosPage() {
           <SectionTitle>¿Para qué sirve un generador de apellidos?</SectionTitle>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Escritores</strong> que necesitan nombrar a su reparto — combínalo con el <Link prefetch={false} href="/es/writing" className={linkClass}>generador de temas para escribir</Link>.</li>
-            <li><strong>Jugadores de rol y videojuegos</strong> que buscan nombres creíbles para ambientaciones modernas o históricas.</li>
+            <li><strong>Jugadores de rol y videojuegos</strong> que buscan nombres creíbles para ambientaciones modernas o históricas — o apodos con símbolos en el <a href="/es/nombres-de-free-fire" className={linkClass}>generador de nombres para Free Fire</a>.</li>
             <li><strong>Docentes</strong> que preparan nombres de ejemplo para fichas, problemas y juicios simulados.</li>
             <li><strong>Curiosos</strong> que quieren saber qué significan los apellidos más comunes.</li>
           </ul>
