@@ -118,6 +118,7 @@ export default function RandomAnimalGeneratorPage() {
       faq={[...FAQ, ...faqForSchema(ANIMAL_BOOST.faq)]}
       afterTool={ANSWER}
       related={[
+        { href: "/random-bird-generator", label: "Random bird generator" },
         { href: "/charades", label: "Charades generator" },
         { href: "/question-of-the-day-for-students", label: "Question of the day for students" },
         { href: "/topics/writing-prompts-for-kids", label: "Writing prompts for kids" },

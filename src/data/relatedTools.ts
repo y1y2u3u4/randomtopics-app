@@ -293,6 +293,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/drag-name-generator", label: "Drag Name Generator", emoji: "👑", blurb: "Drag Queen, King & Royalty names across Camp, Glamour, Punny, Edgy & Pageant styles with Haus names & saves", groups: ["names", "party"] },
   { href: "/italian-name-generator", label: "Italian Name Generator", emoji: "🇮🇹", blurb: "Authentic Male, Female & Neutral Italian names + surnames by Classic, Modern, Regional & Aristocratic styles", groups: ["names", "creative"] },
   { href: "/random-thing-generator", label: "Random Thing Generator", emoji: "🎲", blurb: "250 Everyday Objects, Weird, Drawing, Writing & Party random things with batch rolls, twists & favorites", groups: ["creative", "party"] },
+  { href: "/random-bird-generator", label: "Random Bird Generator", emoji: "🦜", blurb: "120 real bird species across 6 categories & 7 habitats with plumage, wingspan, fun habits & favorites", groups: ["creative", "party"] },
+  { href: "/podcast-name-generator", label: "Podcast Name Generator", emoji: "🎙️", blurb: "No-AI podcast title & tagline generator across 10 niches, 5 styles, length tiers & custom keywords", groups: ["names", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

@@ -68,6 +68,8 @@ export default function RandomNameGeneratorPage() {
       faq={FAQ}
       inShort="Press Generate for random first and last names that fit together, such as Niamh Kelly or Mateo Herrera. Narrow them by gender and by country of origin, show only first or last names, and copy the whole list or a link that reproduces it. Each surname comes with its meaning."
       related={[
+        { href: "/podcast-name-generator", label: "Podcast name generator" },
+        { href: "/random-bird-generator", label: "Random bird generator" },
         { href: "/drag-name-generator", label: "Drag name generator" },
         { href: "/italian-name-generator", label: "Italian name generator" },
         { href: "/random-thing-generator", label: "Random thing generator" },
