@@ -64,14 +64,14 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648 Free Funny Jokes", "648"],
+    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
     descHooks: ["free", "yo mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     extraCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("Can I filter yo mama jokes by theme and copy them with no signup?") &&
-      ymSrc.includes('dateTime="2026-12-20"') &&
-      ymSrc.includes('dateModified: "2026-12-20"') &&
+      ymSrc.includes('dateTime="2026-12-21"') &&
+      ymSrc.includes('dateModified: "2026-12-21"') &&
       ymSrc.includes("alternates: { canonical: path, languages: hreflangAlternates(path) }") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),
   },
@@ -116,14 +116,14 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Toss a Coin Online:",
+    startsWith: "Toss a Coin:",
     titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
     descHooks: ["coin flip", "toss a coin", "50/50", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "multi-toss", "no login"],
     extraCheck: () =>
-      coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
+      coinSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
       coinSrc.includes("Can I flip a coin or toss heads and tails instantly with no signup?") &&
-      coinSrc.includes('const UPDATED = "2026-12-20"') &&
+      coinSrc.includes('const UPDATED = "2026-12-21"') &&
       coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"),
   },
 ];

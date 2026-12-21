@@ -54,7 +54,7 @@ const pages = [
       totalJokes: ym.YO_MAMA_JOKES.length + ym.YO_MAMA_SETUPS.length * ym.YO_MAMA_ENDINGS.length,
     },
     startsWith: "Yo Mama Randomizer",
-    titleMust: ["648 Free Funny Jokes", "648"],
+    titleMust: ["Spin 648 Funny Jokes Free", "648"],
     descMust: ["yo mama", "joke generator", "1-click copy", "no login"],
   },
   {

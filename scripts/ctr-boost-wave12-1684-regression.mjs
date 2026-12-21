@@ -81,15 +81,15 @@ assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 152, `/
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title must front-load "Speech Topic Generator:": ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech must not put competitor brand in title: ${speechTitle}`);
 assert.ok(!speechTitle.includes("| RandomTopics"), "/speech must not append brand suffix");
-for (const h of ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"]) {
+for (const h of ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["free speech topic generator", "1 click", "296", "persuasive, informative & impromptu topics", "3-point outlines", "timer", "no login"]) {
+for (const h of ["instant free speech topic generator", "1 click", "296", "impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
-assert.ok(speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"'), "/speech H1 mismatch");
+assert.ok(speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"'), "/speech H1 mismatch");
 assert.ok(speechSrc.includes("compactMobileHero"), "/speech must preserve compactMobileHero");
-assert.ok(speechSrc.includes('dateModified: "2026-12-20"'), "/speech WebApplication dateModified must be 2026-12-20");
+assert.ok(speechSrc.includes('dateModified: "2026-12-21"'), "/speech WebApplication dateModified must be 2026-12-20");
 assert.equal((speechSrc.match(/<FaqSchema\b/g) || []).length, 1, "/speech must mount exactly one <FaqSchema>");
 assert.ok(speechSrc.includes('question: "How does this random speech topic generator work with no login?"'), "/speech missing no-login FAQ");
 assert.ok(speechSrc.includes('question: "Is this Speech Topic Gen (speechtopicgen.com)?"'), "/speech must keep honest speechtopicgen FAQ");

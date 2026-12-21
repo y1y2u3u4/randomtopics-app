@@ -112,12 +112,12 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 18, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day (",
-    titleHooks: ["QOTD", "Class & Work"],
-    descHooks: ["today's free question of the day (qotd)", "live vote", "120 daily prompts", "classrooms, teams, slack & friends", "1-click copy", "no login"],
+    titleHooks: ["QOTD", "Today's QOTD + Vote"],
+    descHooks: ["see today's question of the day (qotd)", "vote live", "120 daily ideas", "class, slack, teams, kids & friends", "1-click copy", "no login"],
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below") &&
-      qotdSrc.includes('updated="2026-12-20"') &&
+      qotdSrc.includes("Today’s free Question of the Day (QOTD) is ready below") &&
+      qotdSrc.includes('updated="2026-12-21"') &&
       (qotdSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       qotdSrc.includes("Can I vote on today's question of the day or spin a random one for class, work, or kids?") &&
       qotdSrc.includes("mv-content-question-of-the-day") &&
@@ -132,13 +132,13 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Toss a Coin Online:",
+    startsWith: "Toss a Coin:",
     titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
     descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
     extra: () =>
-      coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
+      coinSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
-      coinSrc.includes('const UPDATED = "2026-12-20"') &&
+      coinSrc.includes('const UPDATED = "2026-12-21"') &&
       coinSrc.includes("faq={FAQ}") &&
       coinSrc.includes("How do I play Heads or Tails online with a fair 50/50 coin toss?") &&
       (coinSrc.match(/<FaqSchema\b/g) || []).length === 0 &&

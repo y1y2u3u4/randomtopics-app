@@ -23,7 +23,7 @@ assert.ok(
   title.length >= 53 && title.length <= 59,
   `/coin-flip title length ${title.length} outside 53-59: ${title}`,
 );
-assert.ok(title.startsWith("Toss a Coin Online:"), `/coin-flip title must front-load Toss a Coin Online:: ${title}`);
+assert.ok(title.startsWith("Toss a Coin:"), `/coin-flip title must front-load Toss a Coin:: ${title}`);
 assert.ok(/heads or tails/i.test(title), `/coin-flip title must cover heads or tails: ${title}`);
 assert.ok(/50\/50/.test(title), `/coin-flip title must cover 50/50: ${title}`);
 assert.ok(/toss a coin/i.test(title), `/coin-flip title must cover toss a coin: ${title}`);
@@ -40,10 +40,10 @@ for (const hook of [/coin flip/i, /toss a coin/i, /1-click/i, /50\/50/, /heads o
 
 // 2. H1, intro & FAQPage JSON-LD coverage (rendered via GeneratorPageShell -> FaqSchema)
 assert.ok(
-  pageSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}'),
+  pageSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}'),
   "/coin-flip: missing upgraded H1 heading",
 );
-assert.match(pageSrc, /intro="Tap the 3D coin or hit Spacebar to flip or toss a coin right now for an exact 50\/50 heads or tails/, "/coin-flip: missing upgraded intro promise");
+assert.match(pageSrc, /intro="Click the 3D coin or press Spacebar to toss a coin right now for an exact 50\/50 heads or tails/, "/coin-flip: missing upgraded intro promise");
 assert.ok(pageSrc.includes("faq={FAQ}"), "/coin-flip: must pass FAQ to GeneratorPageShell (renders FAQPage JSON-LD)");
 assert.ok(shellSrc.includes("<FaqSchema items={faq} />"), "GeneratorPageShell must render FaqSchema JSON-LD");
 assert.match(pageSrc, /How fair is an online coin toss\?/, "/coin-flip FAQ missing fairness question");

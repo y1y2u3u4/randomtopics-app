@@ -65,14 +65,14 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648 Free Funny Jokes", "648"],
-    descHooks: ["free yo mama randomizer & joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
+    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
+    descHooks: ["spin this free yo mama randomizer & joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     relatedHrefs: ["/funny", "/funny-question-of-the-day", "/roast-me-in-one-sentence", "/would-you-rather", "/this-or-that", "/wheel-of-names", "/wu-tang-name-generator", "/truth-or-dare"],
     extra: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
       ymSrc.includes("How do I generate a random yo mama joke or remix in 1 tap?") &&
-      ymSrc.includes('dateTime="2026-12-20"') &&
-      ymSrc.includes('dateModified: "2026-12-20"') &&
+      ymSrc.includes('dateTime="2026-12-21"') &&
+      ymSrc.includes('dateModified: "2026-12-21"') &&
       (ymSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.includes("<ToolSidebar") &&
@@ -105,14 +105,14 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
-    descHooks: ["free wheel of names spinner", "200 names", "csv", "fair winner", "1 click", "remove winners", "no login"],
+    titleHooks: ["Free Random Name Picker", "1 Click"],
+    descHooks: ["spin this free wheel of names random name picker", "200 names", "csv", "set weights", "1 click", "remove winners", "no login"],
     relatedHrefs: ["/instagram-giveaway-picker", "/secret-santa-generator", "/random-name-picker", "/spin-the-wheel", "/raffle-wheel", "/random-team-generator", "/decision-maker", "/heads-or-tails", "/random-date-generator", "/random-country-generator", "/yes-or-no-wheel"],
     extra: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker (Spin in 1 Click)"]}') &&
       wheelSrc.includes("How do I pick multiple random winners on Wheel of Names?") &&
       wheelSrc.includes("compactHeroOnMobile") &&
-      wheelSrc.includes('updated="2026-12-20"') &&
+      wheelSrc.includes('updated="2026-12-21"') &&
       wheelSrc.includes("faq={FAQ}") &&
       (wheelSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       wheelSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

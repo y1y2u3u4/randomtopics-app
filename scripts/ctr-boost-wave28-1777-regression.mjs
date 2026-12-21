@@ -99,14 +99,14 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 19, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day (",
-    titleHooks: ["QOTD", "Class & Work"],
-    descHooks: ["today's free question of the day (qotd)", "live vote", "1-click copy", "classrooms, teams, slack & friends", "120 daily prompts", "no login"],
+    titleHooks: ["QOTD", "Today's QOTD + Vote"],
+    descHooks: ["see today's question of the day (qotd)", "vote live", "1-click copy", "class, slack, teams, kids & friends", "120 daily ideas", "no login"],
     linkTargets: ["/question-of-the-day/archive", "/question-of-the-day/christmas", "/question-of-the-day-for-students", "/question-of-the-day-for-work", "/funny-question-of-the-day", "/would-you-rather", "/speech", "/games-that-shaped-me"],
     linkAttr: "href=",
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below") &&
-      qotdSrc.includes('updated="2026-12-20"') &&
+      qotdSrc.includes("Today’s free Question of the Day (QOTD) is ready below") &&
+      qotdSrc.includes('updated="2026-12-21"') &&
       (qotdSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       qotdSrc.includes("How do I pick a fresh Question of the Day for morning meetings, Slack, or dinner?") &&
       qotdSrc.includes("mv-content-question-of-the-day") &&
@@ -122,16 +122,16 @@ const pages = [
     title: speechTitle,
     desc: speechDesc,
     startsWith: "Speech Topic Generator:",
-    titleHooks: ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"],
-    descHooks: ["free speech topic generator", "1 click", "296 persuasive, informative & impromptu topics", "3-point outlines", "timer", "no login"],
+    titleHooks: ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"],
+    descHooks: ["instant free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
     linkTargets: ["/speech/informative", "/speech/persuasive", "/table-topics-generator", "/1-minute-speech-topics", "/5-minute-speech-topics", "/impromptu-speech-topics", "/debate", "/question-of-the-day", "/would-you-rather"],
     linkAttr: "href",
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
-      speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"') &&
-      speechSrc.includes("Tap Generate for an instant random speech topic from 296 impromptu") &&
+      speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"') &&
+      speechSrc.includes("Click Generate for an instant speech topic from 296 impromptu") &&
       speechSrc.includes("compactMobileHero") &&
-      speechSrc.includes('dateModified: "2026-12-20"') &&
+      speechSrc.includes('dateModified: "2026-12-21"') &&
       (speechSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       speechSrc.includes('question: "Is this Speech Topic Gen (speechtopicgen.com)?"') &&
       speechSrc.includes('question: "Does every generated speech topic include an outline and practice timer?"') &&

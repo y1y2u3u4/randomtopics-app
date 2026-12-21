@@ -7,30 +7,30 @@ const PAGES = [
   {
     route: "/yo-mama-randomizer",
     file: "src/app/yo-mama-randomizer/page.tsx",
-    expectedTitle: "Yo Mama Randomizer: 648 Free Funny Jokes (No Login)",
+    expectedTitle: "Yo Mama Randomizer: Spin 648 Funny Jokes Free (1-Click)",
     expectedDesc:
-      "Free yo mama randomizer & joke generator: roll 72 clean funny jokes or 576 absurd remixes across 6 themes—1-click copy, no repeats & no login.",
+      "Spin this free yo mama randomizer & joke generator: 72 clean funny jokes or 576 absurd remixes in 6 themes—1-click copy, no repeats, no login.",
   },
   {
     route: "/wheel-of-names",
     file: "src/app/wheel-of-names/page.tsx",
-    expectedTitle: "Wheel of Names: Free Spinner — Pick a Winner in 1 Click",
+    expectedTitle: "Wheel of Names: Free Random Name Picker (Spin in 1 Click)",
     expectedDesc:
-      "Free Wheel of Names spinner: paste 200 names or import CSV, spin for a fair winner in 1 click, remove winners, set weights & share—free, no login.",
+      "Spin this free Wheel of Names random name picker in 1 click: paste 200 names or CSV, remove winners, set weights & share—100% free, no login.",
   },
   {
     route: "/speech",
     file: "src/app/speech/page.tsx",
-    expectedTitle: "Speech Topic Generator: 296 Free Topics + Outline & Timer",
+    expectedTitle: "Speech Topic Generator: 296 Free Instant Topics + Timer",
     expectedDesc:
-      "Free speech topic generator: draw 1–10 of 296 persuasive, informative & impromptu topics in 1 click with 3-point outlines & 1–5 min timer. No login.",
+      "Instant free speech topic generator: get 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & timer. No login.",
   },
   {
     route: "/coin-flip",
     file: "src/app/coin-flip/page.tsx",
-    expectedTitle: "Toss a Coin Online: Free 50/50 Heads or Tails Coin Flip",
+    expectedTitle: "Toss a Coin: 3D Heads or Tails Coin Flip (50/50 & 100x)",
     expectedDesc:
-      "Toss a coin online with a free 1-click coin flip: fair 50/50 3D heads or tails, Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login.",
+      "Toss a coin online with a 1-click 3D coin flip: fair 50/50 heads or tails, Spacebar, Best of 3/5/7, 10–100 multi-toss & custom labels. No login.",
   },
   {
     route: "/wu-tang-name-generator",

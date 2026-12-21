@@ -69,12 +69,12 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
-    descHooks: ["free wheel of names spinner", "csv", "fair winner", "1 click", "remove winners", "no login"],
+    titleHooks: ["Free Random Name Picker", "1 Click"],
+    descHooks: ["spin this free wheel of names random name picker", "csv", "set weights", "1 click", "remove winners", "no login"],
     extra: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker (Spin in 1 Click)"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&
-      wheelSrc.includes('updated="2026-12-20"') &&
+      wheelSrc.includes('updated="2026-12-21"') &&
       wheelSrc.includes("faq={FAQ}") &&
       (wheelSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       wheelSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&
@@ -87,13 +87,13 @@ const pages = [
     title: speechTitle,
     desc: speechDesc,
     startsWith: "Speech Topic Generator:",
-    titleHooks: ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"],
-    descHooks: ["free speech topic generator", "1 click", "296", "persuasive, informative & impromptu topics", "3-point outlines", "timer", "no login"],
+    titleHooks: ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"],
+    descHooks: ["instant free speech topic generator", "1 click", "296", "impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
-      speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"') &&
+      speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"') &&
       speechSrc.includes("compactMobileHero") &&
-      speechSrc.includes('dateModified: "2026-12-20"') &&
+      speechSrc.includes('dateModified: "2026-12-21"') &&
       (speechSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       speechSrc.includes('question: "Is this Speech Topic Gen (speechtopicgen.com)?"') &&
       speechSrc.includes("mv-content-speech") &&
@@ -107,12 +107,12 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["648 Free Funny Jokes", "648"],
+    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
     descHooks: ["free yo mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     extra: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
-      ymSrc.includes('dateTime="2026-12-20"') &&
-      ymSrc.includes('dateModified: "2026-12-20"') &&
+      ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
+      ymSrc.includes('dateTime="2026-12-21"') &&
+      ymSrc.includes('dateModified: "2026-12-21"') &&
       (ymSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.includes("<ToolSidebar") &&
