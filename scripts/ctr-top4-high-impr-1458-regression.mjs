@@ -52,11 +52,11 @@ const pages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
-    descHooks: ["Wu-Tang Clan", "Wu-Tang Clan", "25,500", "no login"],
+    startsWith: "Wu Tang Name Generator",
+    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
+    descHooks: ["Wu Tang Clan", "Wu Tang Clan", "25,500", "no login"],
     h1Check: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
+      wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("Wutang name generator"),
   },
   {
@@ -85,12 +85,12 @@ const pages = [
     path: "/es/conversation",
     title: esTitle,
     desc: esDesc,
-    startsWith: "Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis",
-    titleHooks: ["¿De Qué Hablar?", "320 Ideas Gratis"],
-    descHooks: ["320 temas de conversación", "16 categorías", "pareja", "amigos", "citas", "sin registro"],
+    startsWith: "Temas de Conversación Gratis: 320 Ideas (Pareja y Amigos)",
+    titleHooks: ["320 Ideas", "320 Ideas"],
+    descHooks: ["temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "sin registro"],
     h1Check: () =>
-      esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"') &&
-      esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al instante"),
+      esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
+      esConvSrc.includes("Elige entre 320 temas de conversación al azar en 16 categorías"),
   },
 ];
 

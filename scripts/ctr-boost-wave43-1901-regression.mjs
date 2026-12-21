@@ -50,16 +50,16 @@ assert.ok(nickTitle.length >= 50 && nickTitle.length <= 58, `/nickname-generator
 assert.ok(nickDesc.length >= 140 && nickDesc.length <= 148, `/nickname-generator desc ${nickDesc.length}/140-148: ${nickDesc}`);
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title prefix: ${nickTitle}`);
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["Nickname Generator:", "Cool", "Cute", "Gaming", "Nicknames", "(Free)"]) {
+for (const h of ["Nickname Generator:", "150+", "Free", "Nickname Ideas", "Maker"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["free instant nickname generator", "150+", "cool, cute, gaming & funny nicknames", "50 custom picks", "1-click copy, no login"]) {
+for (const h of ["free instant nickname generator", "150+", "cute, cool, funny & gaming picks", "50 custom nicknames", "no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
-assert.ok(nickSrc.includes('heading={["Nickname Generator:", "Free Instant Cool, Cute & Gaming Nicknames"]}'), "/nickname-generator H1 mismatch");
-assert.ok(nickSrc.includes("Generate cool, cute, gaming, funny & BFF nicknames instantly"), "/nickname-generator ATF hook mismatch");
+assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}'), "/nickname-generator H1 mismatch");
+assert.ok(nickSrc.includes("Find a catchy nickname fast"), "/nickname-generator ATF hook mismatch");
 assert.ok(nickSrc.includes("compactHeroOnMobile"), "/nickname-generator compactHeroOnMobile intact");
-assert.ok(nickSrc.includes('const UPDATED = "2026-12-20";'), "/nickname-generator UPDATED must be 2026-12-20");
+assert.ok(nickSrc.includes('const UPDATED = "2026-12-21";'), "/nickname-generator UPDATED must be 2026-12-20");
 assert.equal((nickSrc.match(/<FaqSchema\b/g) || []).length, 0, "/nickname-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!nickSrc.includes("next/link"), "/nickname-generator must use native <a href>");
 assert.ok(nickSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/nickname-generator canonical/hreflang intact");
@@ -131,19 +131,19 @@ const esConvTitle = esConvSrc.match(/title:\s*\{\s*absolute:\s*"([^"]+)"\s*\}/)?
 const esConvDesc = esConvSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
-assert.ok(esConvTitle.startsWith("Temas de Conversación:"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["¿De Qué Hablar?", "320 Ideas Gratis"]) {
+assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
+for (const h of ["320 Ideas", "320 Ideas"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["genera 320 temas de conversación al instante", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "gratis y sin registro"]) {
+for (const h of ["generador de temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
 assert.ok(esConvSrc.split(`"${esConvDesc}"`).length - 1 >= 3, "/es/conversation metadata/OG/WebApplication description synced");
-assert.ok(esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"'), "/es/conversation H1 mismatch");
-assert.ok(esConvSrc.includes("Pulsa Generar y saca 1 de 320 temas de conversación al instante"), "/es/conversation ATF hook mismatch");
+assert.ok(esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"'), "/es/conversation H1 mismatch");
+assert.ok(esConvSrc.includes("Elige entre 320 temas de conversación al azar en 16 categorías"), "/es/conversation ATF hook mismatch");
 assert.ok(esConvSrc.includes("compactMobileHero"), "/es/conversation compactMobileHero intact");
-assert.ok(esConvSrc.includes('dateModified: "2026-12-20"'), "/es/conversation dateModified must be 2026-12-20");
+assert.ok(esConvSrc.includes('dateModified: "2026-12-21"'), "/es/conversation dateModified must be 2026-12-20");
 assert.equal((esConvSrc.match(/<FaqSchema\b/g) || []).length, 1, "/es/conversation must mount single <FaqSchema>");
 assert.ok(esConvSrc.includes("mv-content-conversation") && esConvSrc.includes("xl:max-w-[calc(100%-332px)]"), "/es/conversation Mediavine/CLS intact");
 assert.ok(!esConvSrc.includes("next/link"), "/es/conversation must use native <a href>");

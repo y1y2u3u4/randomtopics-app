@@ -92,16 +92,16 @@ assert.ok(countryTitle.length >= 50 && countryTitle.length <= 58, `/random-count
 assert.ok(countryDesc.length >= 140 && countryDesc.length <= 148, `/random-country-generator desc ${countryDesc.length}/140-148: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Random Country Generator:"), `/random-country-generator title prefix: ${countryTitle}`);
 assert.match(countrySrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-country-generator must use title.absolute");
-for (const h of ["195 Flags & Map", "Free, No Login"]) {
+for (const h of ["195 Countries, Flags & Map", "Free 195 Countries"]) {
   assert.ok(countryTitle.includes(h), `/random-country-generator title missing "${h}" -> ${countryTitle}`);
 }
-for (const h of ["pick 1–20 random countries in 1 click", "195 un nations", "instant flag, capital, world map & continent filter", "no repeats", "free, no login"]) {
+for (const h of ["pick 1–20 of all 195 un countries in 1 click", "195 un countries", "flag, capital, world map & continent filter", "no repeats", "no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(h), `/random-country-generator desc missing "${h}" -> ${countryDesc}`);
 }
-assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}'), "/random-country-generator H1 mismatch");
-assert.ok(countrySrc.includes("Press Generate below for an instant random country from all 195 UN nations"), "/random-country-generator ATF hook mismatch");
+assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}'), "/random-country-generator H1 mismatch");
+assert.ok(countrySrc.includes("Pick 1 to 20 random countries in 1 click from all 195 UN nations"), "/random-country-generator ATF hook mismatch");
 assert.ok(countrySrc.includes("compactHeroOnMobile"), "/random-country-generator compactHeroOnMobile intact");
-assert.ok(countrySrc.includes('updated="2026-12-20"'), "/random-country-generator updated date mismatch");
+assert.ok(countrySrc.includes('updated="2026-12-21"'), "/random-country-generator updated date mismatch");
 for (const href of ["/random-number-generator", "/last-name-generator", "/trivia-questions", "/fantasy-city-name-generator"]) {
   assert.ok(countrySrc.includes(`href: "${href}"`), `/random-country-generator missing cross-link ${href}`);
 }
@@ -118,16 +118,16 @@ assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator ti
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["Free Instant", "485+ Surnames", "No Login"]) {
+for (const h of ["Free 485+", "485+ Random Surnames", "(1-Click)"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["generate 1–20 random last names in 1 click", "485+ real surnames", "22 origins with meanings", "stories, rpgs & characters", "no login"]) {
+for (const h of ["free last name generator: roll 1–20 of 485+ real random surnames", "485+ real random surnames", "22 origins with meanings", "stories & rpgs", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
-assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}'), "/last-name-generator H1 mismatch");
-assert.ok(lnSrc.includes("Roll 1–20 real last names in 1 click"), "/last-name-generator ATF hook mismatch");
+assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 mismatch");
+assert.ok(lnSrc.includes("Roll 1–20 real random last names in 1 click"), "/last-name-generator ATF hook mismatch");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
-assert.ok(lnSrc.includes('updated="2026-12-20"'), "/last-name-generator updated date mismatch");
+assert.ok(lnSrc.includes('updated="2026-12-21"'), "/last-name-generator updated date mismatch");
 for (const href of ["/italian-name-generator", "/roman-name-generator", "/viking-name-generator", "/wheel-of-names"]) {
   assert.ok(lnSrc.includes(`href: "${href}"`), `/last-name-generator missing cross-link ${href}`);
 }

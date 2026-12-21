@@ -85,15 +85,15 @@ const pages = [
     src: wuSrc,
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
-    descHooks: ["free wu-tang name generator", "25,500 rap combos", "png card", "no login"],
+    startsWith: "Wu Tang Name Generator:",
+    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
+    descHooks: ["free instant wu tang clan name generator", "25,500 combos", "png card", "no login"],
     relatedHrefs: ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/games-that-shaped-me"],
     extra: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
+      wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("Can I generate Wu-Tang Clan names for friends, groups, or playlists?") &&
       wuSrc.includes("compactHeroOnMobile") &&
-      wuSrc.includes('updated="2026-12-20"') &&
+      wuSrc.includes('updated="2026-12-21"') &&
       wuSrc.includes("faq={FAQ}") &&
       (wuSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&
@@ -124,14 +124,14 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["195 Flags & Map", "Free, No Login"],
-    descHooks: ["195 un nations", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"],
+    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    descHooks: ["195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"],
     relatedHrefs: ["/random-city-generator", "/random-state-generator", "/random-date-generator", "/wheel-of-names", "/spin-the-wheel", "/question-of-the-day", "/scattergories-list-generator", "/country-name-generator", "/random-food-generator", "/speech"],
     extra: () =>
-      countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}') &&
+      countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
       countrySrc.includes("Can I pick a random country from Europe, Asia, or Africa only?") &&
       countrySrc.includes("compactHeroOnMobile") &&
-      countrySrc.includes('updated="2026-12-20"') &&
+      countrySrc.includes('updated="2026-12-21"') &&
       countrySrc.includes("faq={FAQ}") &&
       (countrySrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       countrySrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

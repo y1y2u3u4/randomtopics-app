@@ -83,7 +83,7 @@ const ctrPages = [
     path: "/wu-tang-name-generator",
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator",
+    startsWith: "Wu Tang Name Generator",
   },
 ];
 

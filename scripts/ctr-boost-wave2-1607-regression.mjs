@@ -92,14 +92,14 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["¿De Qué Hablar?", "320 Ideas Gratis"],
-    descHooks: ["320 temas de conversación", "al instante", "16 categorías", "pareja", "amigos", "WhatsApp", "sin registro"],
+    titleHooks: ["320 Ideas", "320 Ideas"],
+    descHooks: ["temas de conversación gratis: 320 preguntas", "en 1 clic", "16 categorías", "pareja", "amigos", "WhatsApp", "sin registro"],
     atfCheck: () =>
-      esConvSrc.includes('title="Temas de Conversación: ¿De Qué Hablar? 320 Ideas Gratis"') &&
+      esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("compactMobileHero") &&
       esConvSrc.includes("<FaqSchema") &&
       esConvSrc.includes('"@type": "WebApplication"') &&
-      esConvSrc.includes('dateModified: "2026-12-20"') &&
+      esConvSrc.includes('dateModified: "2026-12-21"') &&
       esConvSrc.includes("mv-content-conversation"),
   },
   {
@@ -125,13 +125,13 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
-    descHooks: ["Free charades generator", "1-tap deal", String(charadesCount), "hide-word timer", "team scores", "no signup"],
+    titleHooks: ["Free", `${charadesCount} Free Random Words`, "No Popups"],
+    descHooks: ["Free charades generator", "random actable words", String(charadesCount), "hide-word timer", "popup-free play", "no login"],
     atfCheck: () =>
-      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words') &&
+      charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words') &&
       charadesSrc.includes("<FaqSchema") &&
       charadesSrc.includes('"@type": "WebApplication"') &&
-      charadesSrc.includes('dateModified: "2026-12-17"') &&
+      charadesSrc.includes('dateModified: "2026-12-21"') &&
       charadesSrc.includes("mv-content-charades"),
   },
   {

@@ -95,16 +95,16 @@ assert.ok(countryTitle.length >= 50 && countryTitle.length <= 58, `/random-count
 assert.ok(countryDesc.length >= 140 && countryDesc.length <= 148, `/random-country-generator desc ${countryDesc.length}/140-148: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Random Country Generator:"), `/random-country-generator title prefix: ${countryTitle}`);
 assert.match(countrySrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-country-generator must use title.absolute");
-for (const h of ["195 Flags & Map", "Free, No Login"]) {
+for (const h of ["195 Countries, Flags & Map", "Free 195 Countries"]) {
   assert.ok(countryTitle.includes(h), `/random-country-generator title missing "${h}" -> ${countryTitle}`);
 }
-for (const h of ["pick 1–20 random countries in 1 click", "195 un nations", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"]) {
+for (const h of ["pick 1–20 of all 195 un countries in 1 click", "195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(h), `/random-country-generator desc missing "${h}" -> ${countryDesc}`);
 }
-assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Free 1-Click Picker (195 Flags & Map)"]}'), "/random-country-generator H1 mismatch");
-assert.ok(countrySrc.includes("Press Generate below for an instant random country from all 195 UN nations"), "/random-country-generator ATF hook mismatch");
+assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}'), "/random-country-generator H1 mismatch");
+assert.ok(countrySrc.includes("Pick 1 to 20 random countries in 1 click from all 195 UN nations"), "/random-country-generator ATF hook mismatch");
 assert.ok(countrySrc.includes("compactHeroOnMobile"), "/random-country-generator compactHeroOnMobile intact");
-assert.ok(countrySrc.includes('updated="2026-12-20"'), "/random-country-generator updated date mismatch");
+assert.ok(countrySrc.includes('updated="2026-12-21"'), "/random-country-generator updated date mismatch");
 assert.equal((countrySrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-country-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!countrySrc.includes("next/link"), "/random-country-generator must use native <a href>");
 assert.ok(countrySrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/random-country-generator canonical/hreflang intact");
@@ -154,14 +154,14 @@ assert.ok(esStudyTitle.startsWith("Generador de Temas para Estudiar"), `/es/gene
 for (const h of ["al Azar", "Ideas Gratis"]) {
   assert.ok(esStudyTitle.includes(h), `/es/generador-de-temas-para-estudiar title missing "${h}" -> ${esStudyTitle}`);
 }
-for (const h of ["¿no sabes qué estudiar hoy?", "temas para estudiar al azar", "6 materias", "3 niveles", "pregunta guía", "gratis y sin registro"]) {
+for (const h of ["¿no sabes qué estudiar hoy?", "temas para estudiar al azar", "6 materias", "3 niveles", "pregunta guía", "sin registro"]) {
   assert.ok(esStudyDesc.toLowerCase().includes(h), `/es/generador-de-temas-para-estudiar desc missing "${h}" -> ${esStudyDesc}`);
 }
 assert.equal(study.title, "Generador de Temas para Estudiar al Azar por Materia y Nivel");
 assert.ok(
   study.subtitle.startsWith("¿No sabes qué estudiar hoy?") &&
     study.subtitle.includes("pregunta guía") &&
-    study.subtitle.toLowerCase().includes("gratis y sin registro"),
+    study.subtitle.toLowerCase().includes("sin registro"),
   `/es/generador-de-temas-para-estudiar subtitle: ${study.subtitle}`,
 );
 assert.equal(study.actionLabel, "Dame un tema para estudiar", "/es/generador-de-temas-para-estudiar seo-audit CTA intact");

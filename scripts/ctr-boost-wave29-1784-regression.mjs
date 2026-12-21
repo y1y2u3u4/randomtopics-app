@@ -89,15 +89,15 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Free Instant"],
-    descHooks: ["generate 1–20 random last names", "1–20", "22 origins with meanings", "stories, rpgs & characters", "1 click", "no login"],
+    titleHooks: ["485+", "Surnames", "Free 485+"],
+    descHooks: ["free last name generator: roll 1–20", "1–20", "22 origins with meanings", "stories & rpgs", "1-click copy", "no login"],
     linkTargets: ["/surname-generator", "/random-name-generator", "/middle-name-generator", "/character-name-generator", "/random-character-generator", "/fantasy-name-generator", "/dnd-name-generator", "/paladin-name-generator", "/discord-name-generator"],
     checkLinks: (href) => lnSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(lnSrc) &&
-      lnSrc.includes('heading={["Last Name Generator:", "Free Instant 485+ Real Surnames (22 Origins)"]}') &&
+      lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
-      lnSrc.includes('updated="2026-12-20"') &&
+      lnSrc.includes('updated="2026-12-21"') &&
       lnSrc.includes("What makes this free last name generator better for writers and RPG characters?") &&
       (lnSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       lnSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

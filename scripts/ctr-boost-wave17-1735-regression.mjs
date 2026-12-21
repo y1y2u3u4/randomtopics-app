@@ -126,13 +126,13 @@ const pages = [
     usesShell: true,
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
-    startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
-    descHooks: ["wu-tang clan", "Wu-Tang Clan", "25,500", "png card", "no login"],
+    startsWith: "Wu Tang Name Generator:",
+    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
+    descHooks: ["wu tang clan", "Wu Tang Clan", "25,500", "png card", "no login"],
     extra: () =>
-      wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
+      wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
-      wuSrc.includes('updated="2026-12-20"') &&
+      wuSrc.includes('updated="2026-12-21"') &&
       wuSrc.includes("faq={FAQ}") &&
       (wuSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       wuSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

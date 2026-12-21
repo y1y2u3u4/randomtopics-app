@@ -55,9 +55,9 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: ["Free", `${charadesCount} Words`, "Timer", "No Signup"],
-    descHooks: ["Free charades generator", String(charadesCount), "hide-word timer", "no signup"],
-    h1Check: () => charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Words'),
+    titleHooks: ["Free", `${charadesCount} Free Random Words`, "No Popups"],
+    descHooks: ["Free charades generator", String(charadesCount), "hide-word timer", "no login"],
+    h1Check: () => charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words'),
   },
   {
     path: "/games-that-shaped-me",
