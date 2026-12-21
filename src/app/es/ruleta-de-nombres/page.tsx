@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
@@ -50,6 +51,7 @@ export default function RuletaDeNombresPage() {
         { href: "/es/ruleta-de-numeros", label: "Ruleta de números" },
         { href: "/es/spin-the-wheel", label: "Ruleta de temas" },
         { href: "/es/generador-de-equipos-aleatorios", label: "Generador de equipos" },
+        { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
       ]}
       content={
         <>
@@ -70,6 +72,7 @@ export default function RuletaDeNombresPage() {
             ¿Necesitas un tema y no una persona? Usa la <Link prefetch={false} href="/es/spin-the-wheel" className={linkClass}>ruleta de temas</Link>.
             Para un sí o un no, la <Link prefetch={false} href="/es/ruleta-si-o-no" className={linkClass}>ruleta sí o no</Link>.
             Para el abecedario, la <Link prefetch={false} href="/es/ruleta-de-letras" className={linkClass}>ruleta de letras</Link>.
+            Para apodos de videojuegos con símbolos, el <a href="/es/nombres-de-free-fire" className={linkClass}>generador de nombres para Free Fire</a>.
           </p>
         </>
       }

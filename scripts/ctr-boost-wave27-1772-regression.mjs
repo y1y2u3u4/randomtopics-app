@@ -65,8 +65,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["Free Yo Mama Joke Generator", "(648)"],
-    descHooks: ["free yo mama randomizer & yo mama joke generator", "72", "576", "6 themes", "easy copy", "no login"],
+    titleHooks: ["648 Free Funny Jokes", "648"],
+    descHooks: ["free yo mama randomizer & joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     relatedHrefs: ["/funny", "/funny-question-of-the-day", "/roast-me-in-one-sentence", "/would-you-rather", "/this-or-that", "/wheel-of-names", "/wu-tang-name-generator", "/truth-or-dare"],
     extra: () =>
       ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
@@ -86,8 +86,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Wu-Tang Clan Name", "1 Sec"],
-    descHooks: ["free wu-tang & wutang name generator", "25,500 rap aliases", "png card", "no login"],
+    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
+    descHooks: ["free wu-tang name generator", "25,500 rap combos", "png card", "no login"],
     relatedHrefs: ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/games-that-shaped-me"],
     extra: () =>
       wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
@@ -105,8 +105,8 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
-    descHooks: ["spin this free wheel of names right now", "200 names", "csv", "fair winner", "1 click", "remove winners", "no login"],
+    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
+    descHooks: ["free wheel of names spinner", "200 names", "csv", "fair winner", "1 click", "remove winners", "no login"],
     relatedHrefs: ["/instagram-giveaway-picker", "/secret-santa-generator", "/random-name-picker", "/spin-the-wheel", "/raffle-wheel", "/random-team-generator", "/decision-maker", "/heads-or-tails", "/random-date-generator", "/random-country-generator", "/yes-or-no-wheel"],
     extra: () =>
       wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&

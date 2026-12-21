@@ -56,10 +56,10 @@ assert.ok(wheelTitle.length >= 50 && wheelTitle.length <= 58, `/wheel-of-names t
 assert.ok(wheelDesc.length >= 140 && wheelDesc.length <= 148, `/wheel-of-names desc ${wheelDesc.length}/140-148: ${wheelDesc}`);
 assert.ok(wheelTitle.startsWith("Wheel of Names:"), `/wheel-of-names title prefix: ${wheelTitle}`);
 assert.match(wheelSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wheel-of-names must use title.absolute");
-for (const h of ["Free Instant Name Picker Wheel", "No Login"]) {
+for (const h of ["Free Spinner — Pick a Winner", "1 Click"]) {
   assert.ok(wheelTitle.includes(h), `/wheel-of-names title missing "${h}" -> ${wheelTitle}`);
 }
-for (const h of ["spin this free wheel of names right now", "200 names", "csv", "fair winner", "1 click", "remove winners", "no login"]) {
+for (const h of ["free wheel of names spinner", "200 names", "csv", "fair winner", "1 click", "remove winners", "no login"]) {
   assert.ok(wheelDesc.toLowerCase().includes(h), `/wheel-of-names desc missing "${h}" -> ${wheelDesc}`);
 }
 assert.ok(wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}'), "/wheel-of-names H1 mismatch");

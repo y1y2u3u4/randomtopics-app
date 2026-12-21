@@ -64,8 +64,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["Free Yo Mama Joke Generator", "(648)"],
-    descHooks: ["free", "yo mama randomizer", "yo mama joke generator", "72", "576", "6 themes", "easy copy", "no login"],
+    titleHooks: ["648 Free Funny Jokes", "648"],
+    descHooks: ["free", "yo mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     extraCheck: () =>
       ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
       ymSrc.includes("<FaqSchema") &&
@@ -83,8 +83,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Wu-Tang Clan Name", "1 Sec"],
-    descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no login"],
+    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
+    descHooks: ["wu-tang clan", "Wu-Tang Clan", "25,500", "png card", "no login"],
     extraCheck: () =>
       wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
@@ -116,9 +116,9 @@ const pages = [
     usesShell: true,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Coin Flip & Toss a Coin:",
-    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"],
-    descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "multi-toss", "no login"],
+    startsWith: "Toss a Coin Online:",
+    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
+    descHooks: ["coin flip", "toss a coin", "50/50", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "multi-toss", "no login"],
     extraCheck: () =>
       coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&

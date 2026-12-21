@@ -53,8 +53,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator",
-    titleHooks: ["Free", "Wu-Tang Clan Name", "1 Sec"],
-    descHooks: ["Wu-Tang Clan", "Wutang", "25,500", "no login"],
+    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
+    descHooks: ["Wu-Tang Clan", "Wu-Tang Clan", "25,500", "no login"],
     h1Check: () =>
       wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
       wuSrc.includes("Wutang name generator"),
@@ -64,8 +64,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["Free Yo Mama Joke Generator", "(648)"],
-    descHooks: ["Yo Mama randomizer", "Yo Mama joke generator", "72", "576", "6 themes", "easy copy", "no login"],
+    titleHooks: ["648 Free Funny Jokes", "648"],
+    descHooks: ["Yo Mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     h1Check: () =>
       ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
       ymSrc.includes("in 6 themes"),
@@ -75,7 +75,7 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
+    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
     descHooks: ["Wheel of Names", "1 click", "remove winners", "no login"],
     h1Check: () =>
       wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&

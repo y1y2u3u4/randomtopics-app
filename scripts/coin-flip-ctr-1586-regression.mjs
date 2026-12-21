@@ -23,7 +23,7 @@ assert.ok(
   title.length >= 53 && title.length <= 59,
   `/coin-flip title length ${title.length} outside 53-59: ${title}`,
 );
-assert.ok(title.startsWith("Coin Flip & Toss a Coin:"), `/coin-flip title must front-load Coin Flip & Toss a Coin:: ${title}`);
+assert.ok(title.startsWith("Toss a Coin Online:"), `/coin-flip title must front-load Toss a Coin Online:: ${title}`);
 assert.ok(/heads or tails/i.test(title), `/coin-flip title must cover heads or tails: ${title}`);
 assert.ok(/50\/50/.test(title), `/coin-flip title must cover 50/50: ${title}`);
 assert.ok(/toss a coin/i.test(title), `/coin-flip title must cover toss a coin: ${title}`);

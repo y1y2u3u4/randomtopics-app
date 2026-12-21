@@ -111,6 +111,7 @@ export default function GeneradorDePalabrasPage() {
       faq={FAQ}
       related={[
         { href: "/es/palabras-para-pictionary", label: "Palabras para Pictionary" },
+        { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
         { href: "/es/ruleta-de-letras", label: "Ruleta de letras (Basta/Stop)" },
         { href: "/es/charades", label: "Palabras para mímica" },
         { href: "/es/ideas-para-dibujar", label: "Ideas para dibujar" },

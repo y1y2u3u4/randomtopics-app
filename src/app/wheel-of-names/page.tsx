@@ -29,9 +29,11 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-20 #1876 pre-Wave-41, 145 chars): "Spin this free 2026 Wheel of Names now! Paste up to 200 names or import CSV for a fair random winner in 1 click—remove winners & share, no login."
 // Old title (rollback, 2026-12-20 #1876 Wave-41, 53 chars): "Wheel of Names: Free Online Custom Spinner (No Login)"
 // Old desc  (rollback, 2026-12-20 #1876 Wave-41, 145 chars): "Free online Wheel of Names spinner: paste a custom list (up to 200 names) or CSV, spin 1-click for a fair winner, remove winners & share—no login."
-const TITLE = "Wheel of Names: Free Instant Name Picker Wheel (No Login)";
+// Old title (rollback, 2026-12-20 Wave-44, 57 chars): "Wheel of Names: Free Instant Name Picker Wheel (No Login)"
+// Old desc  (rollback, 2026-12-20 Wave-44, 147 chars): "Spin this free Wheel of Names right now: paste up to 200 names or CSV, pick a fair winner in 1 click, remove winners, set weights & share—no login."
+const TITLE = "Wheel of Names: Free Spinner — Pick a Winner in 1 Click";
 const DESCRIPTION =
-  "Spin this free Wheel of Names right now: paste up to 200 names or CSV, pick a fair winner in 1 click, remove winners, set weights & share—no login.";
+  "Free Wheel of Names spinner: paste 200 names or import CSV, spin for a fair winner in 1 click, remove winners, set weights & share—free, no login.";
 
 const SOCIAL = generatorSocial({ card: "wheel-of-names", title: TITLE, description: DESCRIPTION, alt: "Free Wheel of Names Spinner — a colorful spinning wheel with names" });
 

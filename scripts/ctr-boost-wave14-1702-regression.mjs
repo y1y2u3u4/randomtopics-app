@@ -58,7 +58,7 @@ const pages = [
     src: coinSrc,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"],
+    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
     descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "best of 3/5/7", "multi-toss", "no login"],
     extra: () =>
       coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&

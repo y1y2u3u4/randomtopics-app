@@ -69,8 +69,8 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names:",
-    titleHooks: ["Free Instant Name Picker Wheel", "No Login"],
-    descHooks: ["spin this free wheel of names right now", "csv", "fair winner", "1 click", "remove winners", "no login"],
+    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
+    descHooks: ["free wheel of names spinner", "csv", "fair winner", "1 click", "remove winners", "no login"],
     extra: () =>
       wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&
@@ -87,8 +87,8 @@ const pages = [
     title: speechTitle,
     desc: speechDesc,
     startsWith: "Speech Topic Generator:",
-    titleHooks: ["Speech Topic Generator", "Free Instant Topics", "1-Min Timer"],
-    descHooks: ["free speech topic generator", "1 click", "296", "impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
+    titleHooks: ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"],
+    descHooks: ["free speech topic generator", "1 click", "296", "persuasive, informative & impromptu topics", "3-point outlines", "timer", "no login"],
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
       speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"') &&
@@ -107,8 +107,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["Free Yo Mama Joke Generator", "(648)"],
-    descHooks: ["free yo mama randomizer", "yo mama joke generator", "72", "576", "6 themes", "easy copy", "no login"],
+    titleHooks: ["648 Free Funny Jokes", "648"],
+    descHooks: ["free yo mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     extra: () =>
       ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
       ymSrc.includes('dateTime="2026-12-20"') &&
@@ -127,8 +127,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu-Tang Name Generator:",
-    titleHooks: ["Free", "Wu-Tang Clan Name", "1 Sec"],
-    descHooks: ["wu-tang clan", "wutang", "25,500", "png card", "no login"],
+    titleHooks: ["Free", "Get Your Clan Name", "25,500"],
+    descHooks: ["wu-tang clan", "Wu-Tang Clan", "25,500", "png card", "no login"],
     extra: () =>
       wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&

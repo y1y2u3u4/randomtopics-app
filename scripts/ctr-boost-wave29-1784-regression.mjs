@@ -68,9 +68,9 @@ const pages = [
     src: coinSrc,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Coin Flip & Toss a Coin:",
-    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "1-Click"],
-    descHooks: ["free 1-click coin flip & toss a coin online", "instant 50/50 3d heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
+    startsWith: "Toss a Coin Online:",
+    titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
+    descHooks: ["toss a coin online with a free 1-click coin flip", "fair 50/50 3d heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
     linkTargets: ["/1-or-2", "/number-randomizer", "/magic-8-ball", "/spin-the-wheel", "/decision-maker", "/yes-or-no-wheel", "/wheel-of-names", "/dice-roller", "/flip-a-coin", "/heads-or-tails", "/toss-a-coin"],
     checkLinks: (href) => coinSrc.includes(`"${href}"`),
     extra: () =>

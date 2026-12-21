@@ -63,10 +63,10 @@ assert.ok(ymTitle.length >= 50 && ymTitle.length <= 58, `/yo-mama-randomizer tit
 assert.ok(ymDesc.length >= 140 && ymDesc.length <= 148, `/yo-mama-randomizer desc ${ymDesc.length}/140-148: ${ymDesc}`);
 assert.ok(ymTitle.startsWith("Yo Mama Randomizer:"), `/yo-mama-randomizer title prefix: ${ymTitle}`);
 assert.match(ymSrc, /title:\s*\{\s*absolute:\s*title\s*\}/, "/yo-mama-randomizer must use title.absolute");
-for (const h of ["Yo Mama Randomizer:", "Free Yo Mama Joke Generator", "(648)"]) {
+for (const h of ["Yo Mama Randomizer:", "648 Free Funny Jokes", "648"]) {
   assert.ok(ymTitle.includes(h), `/yo-mama-randomizer title missing "${h}" -> ${ymTitle}`);
 }
-for (const h of ["free yo mama randomizer & yo mama joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "easy copy", "no login"]) {
+for (const h of ["free yo mama randomizer & joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "1-click copy", "no login"]) {
   assert.ok(ymDesc.toLowerCase().includes(h), `/yo-mama-randomizer desc missing "${h}" -> ${ymDesc}`);
 }
 assert.ok(ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>"), "/yo-mama-randomizer H1 mismatch");
@@ -89,10 +89,10 @@ assert.ok(wuTitle.length >= 50 && wuTitle.length <= 58, `/wu-tang-name-generator
 assert.ok(wuDesc.length >= 140 && wuDesc.length <= 148, `/wu-tang-name-generator desc ${wuDesc.length}/140-148: ${wuDesc}`);
 assert.ok(wuTitle.startsWith("Wu-Tang Name Generator:"), `/wu-tang-name-generator title prefix: ${wuTitle}`);
 assert.match(wuSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wu-tang-name-generator must use title.absolute");
-for (const h of ["Wu-Tang Name Generator:", "Wu-Tang Clan Name", "1 Sec", "(Free)"]) {
+for (const h of ["Wu-Tang Name Generator:", "Get Your Clan Name", "25,500", "Free"]) {
   assert.ok(wuTitle.includes(h), `/wu-tang-name-generator title missing "${h}" -> ${wuTitle}`);
 }
-for (const h of ["find your wu-tang clan name in 1 second!", "free wu-tang & wutang name generator", "25,500 rap aliases", "png card", "no login"]) {
+for (const h of ["free wu-tang name generator", "free wu-tang name generator", "25,500 rap combos", "png card", "no login"]) {
   assert.ok(wuDesc.toLowerCase().includes(h), `/wu-tang-name-generator desc missing "${h}" -> ${wuDesc}`);
 }
 assert.ok(wuSrc.includes('heading={["Wu-Tang Name Generator:", "Find Your Wu-Tang Clan Name in 1 Second"]}'), "/wu-tang-name-generator H1 mismatch");

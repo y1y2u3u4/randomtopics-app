@@ -32,9 +32,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-19 Wave-29 #1784, 146 chars): "Roll 1–10 free speech topics in 1 click from 296 persuasive, informative & impromptu prompts—each with a 3-point outline & 1–5 min timer. No login."
   // Old title (rollback, 2026-12-19 Wave-36 #1846, 57 chars): "Free Speech Topic Generator: Instant Topics & Timer (296)"
   // Old desc  (rollback, 2026-12-19 Wave-36 #1846, 146 chars): "Free speech topic generator: get instant topics in 1 click from 296 persuasive, informative & impromptu prompts, 3-point outline & timer. No login."
-  title: { absolute: "Speech Topic Generator: Free Instant Topics + 1-Min Timer" },
+  // Old title (rollback, 2026-12-20 pre-Wave-45, 57 chars): "Speech Topic Generator: Free Instant Topics + 1-Min Timer"
+  // Old desc  (rollback, 2026-12-20 pre-Wave-45, 148 chars): "Free speech topic generator: draw 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & 1–5 min timer. No login."
+  title: { absolute: "Speech Topic Generator: 296 Free Topics + Outline & Timer" },
   description:
-    "Free speech topic generator: draw 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & 1–5 min timer. No login.",
+    "Free speech topic generator: draw 1–10 of 296 persuasive, informative & impromptu topics in 1 click with 3-point outlines & 1–5 min timer. No login.",
   keywords: [
     "free speech topic generator",
     "speech topic gen",

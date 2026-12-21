@@ -45,10 +45,12 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-19 #1850 pre-Wave-37, 148 chars): `Get instant clean Yo Mama jokes in 1 tap! Free Yo Mama randomizer with ${YO_MAMA_JOKES.length} funny lines & ${combinations} absurd remixes in 6 themes—no repeats, no signup.`
 // Old title (rollback, 2026-12-19 #1850 Wave-37, 56 chars): `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes (1-Click Remix)`
 // Old desc  (rollback, 2026-12-19 #1850 Wave-37, 146 chars): `Spin this free Yo Mama randomizer & joke generator in 1 click! Roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, no login.`
+// Old title (rollback, 2026-12-20 Wave-44 pre-Wave-45, 53 chars): `Yo Mama Randomizer: Free Yo Mama Joke Generator (${totalJokes})`
+// Old desc  (rollback, 2026-12-20 Wave-44 pre-Wave-45, 142 chars): `Free Yo Mama randomizer & Yo Mama joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, easy copy, no login.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
 const totalJokes = YO_MAMA_JOKES.length + combinations;
-const title = `Yo Mama Randomizer: Free Yo Mama Joke Generator (${totalJokes})`;
-const description = `Free Yo Mama randomizer & Yo Mama joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, easy copy, no login.`;
+const title = `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes (No Login)`;
+const description = `Free yo mama randomizer & joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes across 6 themes—1-click copy, no repeats & no login.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },

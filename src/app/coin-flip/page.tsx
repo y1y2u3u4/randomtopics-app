@@ -31,9 +31,11 @@ const UPDATED = "2026-12-20";
 // Old desc  (rollback, 2026-12-19 #1814 Wave-33, 147 chars): "Toss a coin or pick 1 or 2 in 1 click: fair 50/50 3D heads or tails flip (heads and tails), Spacebar, Best of 3/5/7 & 10–100 multi-toss. No signup."
 // Old title (rollback, 2026-12-19 #1846 Wave-36, 56 chars): "Toss a Coin: Instant 50/50 Heads or Tails Flip (1-Click)"
 // Old desc  (rollback, 2026-12-19 #1846 Wave-36, 145 chars): "Toss a coin or flip a coin in 1 click: free fair 50/50 3D heads or tails flip with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login."
-const TITLE = "Coin Flip & Toss a Coin: 50/50 Heads or Tails (1-Click)";
+// Old title (rollback, 2026-12-20 pre-Wave-45, 55 chars): "Coin Flip & Toss a Coin: 50/50 Heads or Tails (1-Click)"
+// Old desc  (rollback, 2026-12-20 pre-Wave-45, 143 chars): "Free 1-click coin flip & toss a coin online: instant 50/50 3D heads or tails with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login."
+const TITLE = "Toss a Coin Online: Free 50/50 Heads or Tails Coin Flip";
 const DESCRIPTION =
-  "Free 1-click coin flip & toss a coin online: instant 50/50 3D heads or tails with Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login.";
+  "Toss a coin online with a free 1-click coin flip: fair 50/50 3D heads or tails, Spacebar, Best of 3/5/7, 10–100 multi-toss & sound. No login.";
 
 const SOCIAL = generatorSocial({
   card: "flip-a-coin",
