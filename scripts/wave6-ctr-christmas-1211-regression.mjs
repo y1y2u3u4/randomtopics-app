@@ -50,8 +50,8 @@ const pages = [
     title: extractConst(hcSrc, "TITLE", { "HEADCANONS.length": headcanonsCount }),
     desc: extractConst(hcSrc, "DESCRIPTION", { "HEADCANONS.length": headcanonsCount }),
     startsWith: "Headcanon Generator",
-    titleHooks: [String(headcanonsCount), "Free", "Instant"],
-    h1Check: () => hcSrc.includes('heading={["Free Headcanon", "Generator"]}'),
+    titleHooks: [String(headcanonsCount), "Free", "No Login"],
+    h1Check: () => hcSrc.includes('heading={["Headcanon Generator:", `${HEADCANONS.length} Free Character & OC Ideas`]}'),
   },
   {
     path: "/games-that-shaped-me",
@@ -83,9 +83,9 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: ["40 Free Printable", "No Login"],
+    titleHooks: ["Christmas Edition", "40 Free"],
     h1Check: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 40 Free Printable Prompts" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (40 Free)" &&
       CHRISTMAS_QOTD_CONFIG.subtitle.length <= 150,
   },
 ];

@@ -111,11 +111,11 @@ const pages = [
     title: CHRISTMAS_QOTD_CONFIG.metaTitle,
     desc: CHRISTMAS_QOTD_CONFIG.metaDescription,
     startsWith: "Christmas Question of the Day",
-    titleHooks: ["40 Free Printable", "No Login"],
-    descHooks: ["Christmas question of the day", "40 printable prompts", "work", "class", "parties", "no login"],
+    titleHooks: ["Christmas Edition", "40 Free"],
+    descHooks: ["Christmas themed question of the day", "40 free printable prompts", "work", "class", "parties", "no login"],
     extraCheck: () =>
-      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: 40 Free Printable Prompts" &&
-      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-20" &&
+      CHRISTMAS_QOTD_CONFIG.title === "Christmas Question of the Day: Christmas Edition (40 Free)" &&
+      CHRISTMAS_QOTD_CONFIG.updated === "2026-12-22" &&
       CHRISTMAS_QOTD_CONFIG.faq.length >= 12 &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.includes("Christmas Edition")) &&
       CHRISTMAS_QOTD_CONFIG.faq.some((f) => f.question.toLowerCase().includes("printable")) &&

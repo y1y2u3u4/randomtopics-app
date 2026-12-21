@@ -13,10 +13,13 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-website-generator";
-const UPDATED = "2026-12-15";
-const TITLE = "Random Website Generator — Safe Fun, Science & Art Sites";
+const UPDATED = "2026-12-22";
+// Rollback 2026-12-22 (Item #1978 Wave-48):
+// Old title (rollback, 2026-12-22, 56 chars): "Random Website Generator — Safe Fun, Science & Art Sites"
+// Old desc  (rollback, 2026-12-22, 148 chars): "Discover 75 hand-picked safe websites across Fun, Science, Art, Games & Relax. Roll a random site, preview its description first, then visit. 100% SFW."
+const TITLE = "Random Website Generator: 75 Safe, Fun Sites (No Popups)";
 const DESCRIPTION =
-  "Discover 75 hand-picked safe websites across Fun, Science, Art, Games & Relax. Roll a random site, preview its description first, then visit. 100% SFW.";
+  "Free random website generator: roll 75 hand-picked fun, science, art & game sites. Preview each random website first—100% safe, no popups, no login.";
 
 const SOCIAL = generatorSocial({
   card: "decision-maker",
@@ -29,7 +32,10 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
+    "random website",
     "random website generator",
+    "find a random website",
+    "random websites to visit",
     "random fun websites",
     "interesting websites to visit when bored",
     "cool websites generator",
@@ -81,6 +87,10 @@ const FAQ = [
     answer:
       "Every URL in our whitelist is verified for active HTTPS availability and clean editorial standards, focusing on enduring internet classics like NASA APOD, Neal.fun, Radio Garden, Chrome Music Lab, PhET Simulations, and Monterey Bay Aquarium Live Cams.",
   },
+  {
+    question: "What is the safest way to find a random website when bored?",
+    answer: `Use a preview-first random website generator backed by a verified HTTPS whitelist. Here you can roll any of ${CURATED_WEBSITES.length} hand-picked Fun, Science, Art, Games, and Relax sites, read what each random website does first, and open it in a new tab only when you want to—100% SFW with no popups or blind redirects.`,
+  },
 ];
 
 const CATEGORY_PREVIEW = WEBSITE_CATEGORIES.map((category) => {
@@ -98,16 +108,16 @@ export default function RandomWebsiteGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Website Generator"
-      heading={["Random Website", "Generator"]}
-      intro={`Beat boredom safely with ${CURATED_WEBSITES.length} hand-reviewed HTTPS websites across ${WEBSITE_CATEGORIES.join(", ")}. Roll a random pick, read what makes it great first, then open it when you are ready — 100% SFW and zero blind redirects.`}
+      heading={["Random Website Generator:", `${CURATED_WEBSITES.length} Safe, Fun Sites to Visit`]}
+      intro={`Find a random website safely in 1 click: roll from ${CURATED_WEBSITES.length} hand-reviewed HTTPS sites across ${WEBSITE_CATEGORIES.join(", ")}. Preview each random website's description before opening — 100% SFW, zero popups, zero blind redirects.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          This safe random website generator curates {CURATED_WEBSITES.length} verified HTTPS websites
-          across 5 moods ({WEBSITE_CATEGORIES.join(", ")}). Each click reveals a full preview card with
+          This free random website generator curates {CURATED_WEBSITES.length} verified HTTPS websites
+          across 5 moods ({WEBSITE_CATEGORIES.join(", ")}). Each click deals a random website preview card with
           the site&apos;s domain, summary, and session length before you choose to visit — 100% SFW,
           no popups, no blind redirects, and browser-saved bookmarks.
         </>

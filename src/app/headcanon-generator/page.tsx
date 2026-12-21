@@ -12,8 +12,11 @@ const PATH = "/headcanon-generator";
 // Old title (rollback, 2026-12-11, 57 chars): `Character Headcanon Generator — ${HEADCANONS.length} Free Ideas (Any Name)`
 // Old description (rollback, 2026-12-05, 147 chars): `Free headcanon generator with ${HEADCANONS.length} original character headcanons for OCs, ships & fandoms. Type any name across 6 moods — copy or reroll. No signup.`
 // Old description (rollback, 2026-12-11, 151 chars): `Type any name to roll ${HEADCANONS.length} original character headcanons across 6 moods—wholesome, funny, angsty & more for OCs, ships & fandoms. Free, no signup.`
-const TITLE = `Headcanon Generator: ${HEADCANONS.length} Free Character Ideas (Instant)`;
-const DESCRIPTION = `Free instant headcanon generator with ${HEADCANONS.length} original character ideas across 6 moods for OCs, ships & fandoms. Type any name, copy 1–10. No signup.`;
+// Rollback 2026-12-22 (Item #1978 Wave-48):
+// Old title (rollback, 2026-12-22, 55 chars): `Headcanon Generator: ${HEADCANONS.length} Free Character Ideas (Instant)`
+// Old description (rollback, 2026-12-22, 153 chars): `Free instant headcanon generator with ${HEADCANONS.length} original character ideas across 6 moods for OCs, ships & fandoms. Type any name, copy 1–10. No signup.`
+const TITLE = `Headcanon Generator: Type Any Name (${HEADCANONS.length} Free, No Login)`;
+const DESCRIPTION = `Free headcanon generator: type any name to roll 1–10 of ${HEADCANONS.length} original OC, ship & fandom headcanons across 6 moods. 1-click copy, free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "headcanon-generator", title: TITLE, description: DESCRIPTION, alt: "Headcanon Generator — headcanons for any character" });
 
@@ -48,6 +51,7 @@ const FAQ = [
   { question: "How do I use headcanons for D&D, TTRPG or OC character sheets?", answer: "A quick three-line character sheet formula is one Habits & quirks roll for everyday texture, one Wholesome or Found family roll for party bonds, and one Angsty-lite roll for a quiet flaw or backstory hook." },
   { question: "Can I combine multiple headcanon categories in one roll?", answer: "Yes. Tap two or more category chips to mix only the moods you want (for example Funny + Modern AU), or leave All selected to draw across all six categories in batches of 1, 3, 5 or 10." },
   { question: "Do they mention specific shows or books?", answer: "No. They are fandom-neutral, so they fit any character from any series or one you invented." },
+  { question: "Is this headcanon generator free to use with any character name and no login?", answer: `Yes. Type any OC, ship, or fandom character name (or leave the box blank) to roll 1, 3, 5, or 10 original ideas from ${HEADCANONS.length} headcanons across 6 moods, with 1-click copy and no login or sign-up.` },
 ];
 
 export default function HeadcanonGeneratorPage() {
@@ -56,10 +60,10 @@ export default function HeadcanonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Headcanon Generator"
-      heading={["Free Headcanon", "Generator"]}
-      intro={`Roll ${HEADCANONS.length} free character headcanons across 6 moods — type any name for instant OC, ship & fandom ideas. No signup.`}
+      heading={["Headcanon Generator:", `${HEADCANONS.length} Free Character & OC Ideas`]}
+      intro={`Type any character name (or leave blank) to roll 1–10 of ${HEADCANONS.length} original character headcanons across 6 moods — wholesome, funny, angsty-lite, habits, found family & modern AU. 1-click copy, free with no login.`}
       description={DESCRIPTION}
-      updated="2026-12-11"
+      updated="2026-12-22"
       faq={FAQ}
       inShort={
         <>

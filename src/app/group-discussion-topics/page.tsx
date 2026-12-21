@@ -12,9 +12,12 @@ import { GROUP_DISCUSSION_BOOST } from "@/data/rankBoost";
 export const metadata: Metadata = withSocial({
   // Old title (rollback, 2026-11-06): "GD Topics 2026: 100+ Current Group Discussion Topics"
   // Old title (2026-11-23, 73 chars > 70): "GD Topics 2026: 110+ Current Group Discussion Topics for Placements & MBA"
-  title: { absolute: "GD Topics 2026: 110+ Group Discussion Topics for Placements" },
+  // Rollback 2026-12-22 (Item #1978 Wave-48):
+  // Old title (rollback, 2026-12-22, 59 chars): "GD Topics 2026: 110+ Group Discussion Topics for Placements"
+  // Old description (rollback, 2026-12-22, 215 chars): "110+ group discussion topics (GD topics) for 2026, ready to copy: current affairs, situation-based, abstract, AI, business and education topics for campus placements, MBA admissions, classrooms and clubs. Free, with prep tips."
+  title: { absolute: "Group Discussion Topics: 110+ GD Topics & Prep Tips (2026)" },
   description:
-    "110+ group discussion topics (GD topics) for 2026, ready to copy: current affairs, situation-based, abstract, AI, business and education topics for campus placements, MBA admissions, classrooms and clubs. Free, with prep tips.",
+    "Browse 110+ group discussion topics (GD topics) for 2026: current affairs, AI, abstract & situation prompts for students, MBA & placements. Free.",
   keywords: [
     "group discussion topics",
     "gd topics",
@@ -245,6 +248,11 @@ const FAQ_ITEMS = [
     answer:
       "State the objective first, identify the affected stakeholders, name the two biggest constraints, and propose a decision rule before choosing an option. Then test your recommendation against one likely downside. Panels are looking for structured judgment and collaboration, not a perfect answer.",
   },
+  {
+    question: "What are the best group discussion topics for students, classrooms, and clubs?",
+    answer:
+      "Start with approachable, high-participation group discussion topics where everyone has lived experience—such as AI tutors vs. human teachers, smartphones in class, homework vs. project work, or specialist vs. generalist careers. For placement or MBA rounds, mix in current affairs, business, abstract, and situation-based GD topics from the sections above.",
+  },
 ];
 
 export default function GroupDiscussionTopicsPage() {
@@ -266,13 +274,13 @@ export default function GroupDiscussionTopicsPage() {
             className="text-3xl sm:text-5xl font-bold mb-4 text-[var(--text-primary)]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            110+ Group Discussion <span className="gradient-text">Topics</span>
+            Group Discussion <span className="gradient-text">Topics</span>: 110+ GD Topics (2026)
           </h1>
           <p className="text-[var(--text-muted)] text-base sm:text-lg max-w-2xl mx-auto">
-            Common GD topics for placement rounds, MBA admissions, classrooms and clubs — the full list is below,
-            organized by theme (current affairs, situation-based, abstract and more), current for 2026, with prep tips on how panels score a GD. Free, no sign-up.
+            Browse 110+ current group discussion topics (GD topics) for students, classrooms, clubs, campus placements, and MBA
+            admissions — organized across 8 themes (current affairs, AI, situation-based, abstract &amp; more) with scoring and prep tips. Free, no sign-up.
           </p>
-          <p className="text-xs text-[var(--text-muted)] mt-3">Updated August 15, 2026</p>
+          <p className="text-xs text-[var(--text-muted)] mt-3">Updated December 22, 2026</p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <Link prefetch={false} href="/debate" className="btn-generate inline-flex items-center gap-2 text-sm px-6 py-3">
               <span>🎲</span> Random Debate Topic Generator
