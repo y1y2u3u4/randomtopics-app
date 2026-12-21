@@ -27,6 +27,8 @@ interface Props {
   description: string;
   updated: string;
   faq: FaqItem[];
+  faqHeading?: string;
+  disclaimer?: string;
   children: React.ReactNode;
   /** The long-form explainer under the tool. */
   content: React.ReactNode;
@@ -120,7 +122,7 @@ export default function GeneratorPageShell(props: Props) {
                     </div>
                   )}
                   {content}
-                  <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-5" style={{ fontFamily: "var(--font-display)" }}>{ui.faq}</h2>
+                  <h2 className="text-xl font-semibold text-[var(--text-primary)] pt-5" style={{ fontFamily: "var(--font-display)" }}>{props.faqHeading ?? ui.faq}</h2>
                   {faq.map((item) => (
                     <div key={item.question} className="space-y-2 pt-2">
                       <h3 className="text-base font-semibold text-[var(--text-primary)]">{item.question}</h3>
@@ -165,6 +167,7 @@ export default function GeneratorPageShell(props: Props) {
           <ToolSidebar path={path} locale={locale} />
         </div>
       </main>
+      {props.disclaimer && <p className="mx-auto max-w-3xl px-4 pb-6 text-center text-xs text-[var(--text-muted)]">{props.disclaimer}</p>}
       <Footer locale={shellLocale} />
     </>
   );

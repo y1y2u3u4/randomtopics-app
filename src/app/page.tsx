@@ -260,6 +260,7 @@ export default function Home() {
                 { emoji: "🎲", label: "Random Thing Generator", detail: "Everyday, Weird, Drawing, Writing & Party things + twists", href: "/random-thing-generator" },
                 { emoji: "🦜", label: "Random Bird Generator", detail: "120 real bird species: habitats, plumage, wingspan & habits", href: "/random-bird-generator" },
                 { emoji: "🎙️", label: "Podcast Name Generator", detail: "No-AI podcast titles & taglines by topic, style & keyword", href: "/podcast-name-generator" },
+                { emoji: "🎟️", label: "Hunger Games Name Generator", detail: "Original Panem names by district, gender & style", href: "/hunger-games-name-generator" },
                 { emoji: "🎟️", label: "Roll a Username Codes", detail: "Working Roblox codes, Luck Tickets & Daily Spins", href: "/roll-a-username-codes", native: true },
               ] },
               { heading: "Party games", tools: [

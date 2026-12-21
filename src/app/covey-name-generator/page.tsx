@@ -68,6 +68,7 @@ export default function CoveyNameGeneratorPage() {
       updated="2026-12-14"
       faq={FAQ}
       related={[
+        { href: "/hunger-games-name-generator", label: "Hunger Games name generator" },
         { href: "/warrior-cat-name-generator", label: "Warrior Cat name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/dragon-name-generator", label: "Dragon name generator" },
