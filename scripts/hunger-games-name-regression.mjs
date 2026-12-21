@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { load } from "./lib/load-typescript.mjs";
 
-const { districts, surnames, capitol, generateBatch, seededRandom } = load("src/data/hungerGamesNames.ts");
+const { districts, surnames, capitol, generateBatch, generateReaping, formatReaping, seededRandom } = load("src/data/hungerGamesNames.ts");
 const blocked = new Set(`
   Katniss Peeta Gale Primrose Prim Haymitch Effie Cinna Rue Thresh Clove Cato Glimmer Marvel
   Finnick Johanna Snow Coriolanus Coin Plutarch Caesar Seneca Lucy Gray Sejanus Tigris Beetee
@@ -71,6 +71,27 @@ for (let district = 0; district <= 13; district++) {
 }
 console.log(`PASS raw pools, seeded batches, district, gender, style, uniqueness and blacklist (${count} names)`);
 
+assert.deepEqual(generateReaping(seededRandom(19)), generateReaping(seededRandom(19)));
+for (let seed = 0; seed < 200; seed++) {
+  const roster = generateReaping(seededRandom(seed));
+  assert.equal(roster.length, 24);
+  assert.equal(new Set(roster.map(t => t.name.toLowerCase())).size, 24);
+  const lines = formatReaping(roster).split("\n");
+  assert.equal(lines.length, 24);
+  roster.forEach(({ district, gender, name, setting }, i) => {
+    assert.equal(district, Math.floor(i / 2) + 1);
+    assert.equal(gender, i % 2 === 0 ? "Female" : "Male");
+    checkWords(name);
+    const [first, last] = name.split(" ");
+    const home = districts[district - 1];
+    assert.ok(first.length <= 5 && home[gender].includes(first));
+    assert.ok(surnames.includes(last));
+    assert.ok(home.skills.some(skill => setting === `District ${district} · ${home.industry} · Skill: ${skill}`));
+    assert.equal(lines[i], `District ${district} — ${name} (${gender[0]})`);
+  });
+}
+console.log("PASS 200 reapings: 24 unique names, Districts 1–12 F/M pairs, blacklist, bios and simulator lines");
+
 const path = "/hunger-games-name-generator";
 for (const file of [
   "public/llms.txt", "src/app/sitemap.ts", "src/app/page.tsx", "src/data/adPublicPaths.json",
@@ -82,11 +103,12 @@ assert.equal(page.metadata.title.absolute, "Hunger Games Name Generator: Distric
 assert.equal(page.metadata.alternates.canonical, path);
 assert.equal(page.metadata.openGraph.images[0].url, `/images${path}/og.webp`);
 const html = renderToStaticMarkup(createElement(page.default));
-const headings = Array.from(html.matchAll(/<h[12]\b[^>]*>(.*?)<\/h[12]>/g), m => m[1].replace(/<[^>]+>/g, ""));
-assert.deepEqual(headings.slice(0, 6), [
+const headings = Array.from(html.matchAll(/<h[12]\b[^>]*>(.*?)<\/h[12]>/g), m => m[1].replace(/<[^>]+>/g, "").replaceAll("&amp;", "&"));
+assert.deepEqual(headings.slice(0, 7), [
   "Hunger Games Name Generator", "District Name Generator", "Capitol Name Generator",
-  "Tribute Name Generator", "How to Pick a Name for Your Hunger Games OC / Fanfic", "FAQ",
+  "Tribute Name Generator", "Victor & Mentor Names", "How to Pick a Name for Your Hunger Games OC / Fanfic", "FAQ",
 ]);
+assert.ok(html.includes("Reaping mode (24 tributes)"));
 assert.equal(html.match(/<th scope="row"/g)?.length, 13);
 assert.equal(html.match(/aria-label="Favorite /g)?.length, 10);
 const schemas = Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g), m => JSON.parse(m[1]));

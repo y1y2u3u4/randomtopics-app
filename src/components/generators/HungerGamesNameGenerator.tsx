@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { districts, generateBatch, seededRandom, type Filters, type Ticket } from "@/data/hungerGamesNames";
+import { districts, formatReaping, generateBatch, generateReaping, seededRandom, type Filters } from "@/data/hungerGamesNames";
 import { track } from "@/lib/track";
 
 const storageKey = "rt_hunger_games_favorites_v1";
@@ -64,7 +64,8 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
 
 export default function HungerGamesNameGenerator() {
   const [filters, setFilters] = useState(defaults);
-  const [tickets, setTickets] = useState<Ticket[]>(initial);
+  const [{ tickets, reaping }, setBatch] = useState({ tickets: initial, reaping: false });
+  const simulatorText = reaping ? formatReaping(tickets) : "";
   const [temporary, setTemporary] = useState<string[] | null>(null);
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
   const favorites = temporary ?? readNames(saved);
@@ -81,12 +82,15 @@ export default function HungerGamesNameGenerator() {
     }
   }
 
-  function generate() {
-    const batch = generateBatch(filters);
-    setTickets(batch);
+  function generate(isReaping: boolean) {
+    const batch = isReaping ? generateReaping() : generateBatch(filters);
+    setBatch({ tickets: batch, reaping: isReaping });
     results.current?.focus({ preventScroll: true });
     results.current?.scrollIntoView({ block: "start" });
-    track("generate_success", { tool_type, ...filters, count: batch.length });
+    track("generate_success", {
+      tool_type, count: batch.length,
+      ...(isReaping ? { mode: "reaping", style: "Tribute" } : { mode: "standard", ...filters }),
+    });
   }
 
   return (
@@ -111,15 +115,26 @@ export default function HungerGamesNameGenerator() {
           </select>
         </label>
       </div>
-      <button className={primary} onClick={generate}>Generate 10 names</button>
+      <div className="grid grid-cols-2 gap-3 text-sm sm:text-base">
+        <button className={primary} onClick={() => generate(false)}>Generate 10 names</button>
+        <button className="rounded-lg border border-[#ff863e] px-2 py-2 font-bold hover:bg-white/10" onClick={() => generate(true)}>
+          Reaping mode (24 tributes)
+        </button>
+      </div>
       <div ref={results} tabIndex={-1} aria-label="Generated names" role="region" className="my-5 grid scroll-mt-24 gap-3 sm:grid-cols-2">
-        {tickets.map(({ name, district, setting }) => (
+        {reaping && (
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
+            <p className="text-sm">Districts 1–12 · One female and one male per district</p>
+            <CopyButton key={simulatorText} text={simulatorText} label="Copy all 24 for a Hunger Games simulator" />
+          </div>
+        )}
+        {tickets.map(({ name, district, setting, gender }) => (
           <div key={name} className="relative rounded-md bg-[#f5e4bc] p-4 text-[#29211a] [mask:radial-gradient(circle_at_0_50%,transparent_6px,black_7px)_left/51%_100%_no-repeat,radial-gradient(circle_at_100%_50%,transparent_6px,black_7px)_right/51%_100%_no-repeat]">
             <div className="flex items-center gap-3">
               <span aria-label={`District ${district}`} className="-rotate-12 rounded-full border-4 border-double border-[#983916] p-2 font-mono text-lg font-bold leading-6 text-[#983916]">
                 {String(district).padStart(2, "0")}
               </span>
-              <strong className="flex-1 font-serif text-2xl leading-tight">{name}</strong>
+              <strong className="flex-1 font-serif text-2xl leading-tight">{name}{reaping && <small className="text-base"> ({gender[0]})</small>}</strong>
               <button aria-label={`Favorite ${name}`} aria-pressed={favorites.includes(name)} className="size-11 text-3xl text-[#983916]" onClick={() => toggle(name)}>
                 {favorites.includes(name) ? "★" : "☆"}
               </button>
@@ -131,7 +146,7 @@ export default function HungerGamesNameGenerator() {
           </div>
         ))}
       </div>
-      <button className={primary} onClick={generate}>Generate another batch</button>
+      <button className={primary} onClick={() => generate(reaping)}>Generate another batch</button>
       <div className="mt-6 flex items-center justify-between">
         <strong className="text-lg">Favorites</strong>
         {favorites.length > 0 && <CopyButton key={favorites.join()} text={favorites.join("\n")} label="Copy all" />}

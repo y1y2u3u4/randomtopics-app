@@ -89,31 +89,50 @@ export const capitol = {
 
 export type Gender = "Any" | "Female" | "Male";
 export type Style = "District" | "Tribute" | "Capitol";
-export type Ticket = { name: string; district: number; setting: string };
+export type Ticket = { gender: Exclude<Gender, "Any">; name: string; district: number; setting: string };
 export type Filters = { district: number; gender: Gender; style: Style };
 
-export function generateBatch(filters: Filters, random = Math.random): Ticket[] {
+function createDraw(style: Style, random: () => number) {
   const index = (size: number) => Math.floor(random() * size);
   function pick<T>(items: T[]) { return items[index(items.length)]; }
-  const ornate = filters.style === "Capitol";
+  const ornate = style === "Capitol";
   const used = new Set<string>();
   const remaining = [...(ornate ? capitol.surnames : surnames)];
 
-  return Array.from({ length: 10 }, () => {
+  return (filters: Pick<Filters, "district" | "gender">): Ticket => {
     const number = filters.district || index(districts.length) + 1;
     const home = districts[number - 1];
     const gender = filters.gender === "Any" ? (random() < 0.5 ? "Female" : "Male") : filters.gender;
     const names = (ornate ? capitol : home)[gender];
-    const first = pick(names.filter(n => !used.has(n) && (filters.style !== "Tribute" || n.length <= 5)));
+    const eligible = style === "Tribute" ? names.filter(n => n.length <= 5) : names;
+    const fresh = eligible.filter(n => !used.has(n));
+    const first = pick(fresh.length ? fresh : eligible);
     used.add(first);
     const [last] = remaining.splice(index(remaining.length), 1);
     const name = first + " " + last;
     if (ornate) {
       const [role, ...traits] = pick(capitol.roles);
-      return { name, district: number, setting: `The Capitol · ${role} · Known for: ${pick(traits)}` };
+      return { name, gender, district: number, setting: `The Capitol · ${role} · Known for: ${pick(traits)}` };
     }
-    return { name, district: number, setting: `District ${number} · ${home.industry} · Skill: ${pick(home.skills)}` };
-  });
+    return { name, gender, district: number, setting: `District ${number} · ${home.industry} · Skill: ${pick(home.skills)}` };
+  };
+}
+
+export function generateBatch(filters: Filters, random = Math.random): Ticket[] {
+  const draw = createDraw(filters.style, random);
+  return Array.from({ length: 10 }, () => draw(filters));
+}
+
+export function generateReaping(random = Math.random): Ticket[] {
+  const draw = createDraw("Tribute", random);
+  return Array.from({ length: 12 }, (_, i) => [
+    draw({ district: i + 1, gender: "Female" }),
+    draw({ district: i + 1, gender: "Male" }),
+  ]).flat();
+}
+
+export function formatReaping(roster: Ticket[]) {
+  return roster.map(t => `District ${t.district} — ${t.name} (${t.gender[0]})`).join("\n");
 }
 
 export function seededRandom(seed: number) {

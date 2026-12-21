@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
 import HungerGamesNameGenerator from "@/components/generators/HungerGamesNameGenerator";
-import { districts, surnames } from "@/data/hungerGamesNames";
+import { capitol, districts, surnames } from "@/data/hungerGamesNames";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/hunger-games-name-generator";
@@ -100,6 +100,18 @@ export default function HungerGamesNamePage() {
             Tribute mode draws short first names from the same district lists. Picture a teammate
             shouting “Skiff!” across a river. A skill like reading tides gives you a reason for
             the team to wait for Skiff before crossing.
+          </p>
+          <p>
+            For a simulator, choose Reaping mode. It skips the filters and draws one female and
+            one male tribute from each of Districts 1–12. Copy all 24 to get one entry per line.
+          </p>
+          <SectionTitle>Victor &amp; Mentor Names</SectionTitle>
+          <p>
+            Give a victor a district name for home and a Capitol name for the cameras.
+            In District 4, <strong>{districts[3].Female[1]} {surnames[3]}</strong> teaches
+            new tributes to read a current by watching which way the reeds bend.
+            On the interview stage she goes by <strong>{capitol.Female[0]} {capitol.surnames[1]}</strong>.
+            Only her students know why she always wears a reed pin.
           </p>
           <SectionTitle>How to Pick a Name for Your Hunger Games OC / Fanfic</SectionTitle>
           <ol className="list-decimal space-y-2 pl-5">
