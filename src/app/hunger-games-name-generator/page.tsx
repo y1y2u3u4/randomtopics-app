@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
 import HungerGamesNameGenerator from "@/components/generators/HungerGamesNameGenerator";
 import { capitol, districts, surnames } from "@/data/hungerGamesNames";
@@ -54,8 +55,28 @@ export default function HungerGamesNamePage() {
       intro="Pick a district, gender and style. Get 10 Panem-ready names, each with a one-line backstory."
       description={DESCRIPTION}
       updated="2026-12-21"
-      hero={{ src: "/images/hunger-games-name-generator/hero.webp", alt: "", className: "hidden sm:block mx-auto mb-4 h-36 w-auto rounded-2xl" }}
-      compactHeroOnMobile
+      renderHero={({ breadcrumb, heading, intro }) => (
+        <header className="relative isolate mx-auto min-h-[180px] max-w-4xl overflow-hidden bg-[#141110] sm:min-h-[220px] sm:rounded-t-2xl">
+          <Image
+            src="/images/hunger-games-name-generator/hero.webp"
+            alt=""
+            fill
+            unoptimized
+            loading="eager"
+            className="object-cover object-right opacity-100"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_right,#141110_0%,#141110e6_38%,transparent_100%)]" />
+          <div className="relative pb-4 sm:pb-6 [&_nav]:pt-3 sm:[&_nav]:pt-6 [&_nav_ol]:text-[#CDBFA6] [&_nav_span]:text-[#F3E3C3]">
+            {breadcrumb}
+            <div className="mt-3 px-4 sm:mt-5 sm:px-6">
+              <h1 className="section-heading text-[1.75rem] leading-[1.05] font-extrabold text-[#F3E3C3] sm:text-5xl">
+                {heading[0]} <span className="block text-[#FF7A2F]">{heading[1]}</span>
+              </h1>
+              <p className="mt-3 max-w-[75%] text-sm leading-5 text-[#CDBFA6] sm:max-w-md sm:text-base">{intro}</p>
+            </div>
+          </div>
+        </header>
+      )}
       faqHeading="FAQ"
       faq={FAQ}
       disclaimer="Unofficial fan-made tool. Not affiliated with or endorsed by Lionsgate, Scholastic or Suzanne Collins. The Hunger Games is a trademark of its respective owners."

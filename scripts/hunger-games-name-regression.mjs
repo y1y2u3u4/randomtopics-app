@@ -103,6 +103,21 @@ assert.equal(page.metadata.title.absolute, "Hunger Games Name Generator: Distric
 assert.equal(page.metadata.alternates.canonical, path);
 assert.equal(page.metadata.openGraph.images[0].url, `/images${path}/og.webp`);
 const html = renderToStaticMarkup(createElement(page.default));
+const band = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/g)?.find(h => h.includes("<h1"));
+assert.ok(band, "Missing hero header");
+const hero = band.match(/<img\b[^>]*src="\/images\/hunger-games-name-generator\/hero\.webp"[^>]*>/)?.[0];
+assert.ok(hero, "Missing hero image");
+assert.match(hero, /\bopacity-100\b/);
+assert.doesNotMatch(hero, /\bhidden\b|\binvisible\b|opacity:\s*0/);
+assert.match(hero, /\bobject-cover\b/);
+assert.match(hero, /\bobject-right\b/);
+assert.ok(band.includes('aria-label="Breadcrumb"'));
+const h1 = band.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
+assert.ok(h1);
+assert.doesNotMatch(h1, /gradient-text/);
+assert.ok(h1.includes("text-[#F3E3C3]") && h1.includes("text-[#FF7A2F]"));
+assert.ok(band.includes("text-[#CDBFA6]"));
+console.log("PASS SSR visible right-aligned hero, breadcrumb, wheat/ember H1 and subtitle");
 const headings = Array.from(html.matchAll(/<h[12]\b[^>]*>(.*?)<\/h[12]>/g), m => m[1].replace(/<[^>]+>/g, "").replaceAll("&amp;", "&"));
 assert.deepEqual(headings.slice(0, 7), [
   "Hunger Games Name Generator", "District Name Generator", "Capitol Name Generator",
