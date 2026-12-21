@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Mediavine requires full-document loads for cross-tool links */
 import NextGenerator from "@/components/NextGenerator";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import { IMPROMPTU_COLLECTIONS } from "@/data/impromptuCollections";
 import { SelectedTopicPractice } from "@/components/TopicHandoff";
 import Navbar from "@/components/Navbar";
@@ -212,6 +213,7 @@ export default function SpeechPage() {
           nextActions="speech"
           directAnswer="Click Generate to pull an instant speech topic in 1 tap from 296 prompts across 16 categories—built for 1-minute drills, impromptu practice, persuasive/informative speeches, and Toastmasters. Includes 3 talking points, a 1–5 min timer, and optional 60-second clarity feedback—free, no login."
         />
+        <TryOneMoreBar path="/speech" />
         <NextGenerator path="/speech" />
 
         <DirectAnswer question="What is a speech topic generator?">

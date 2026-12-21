@@ -18,6 +18,7 @@ import { QOTD_OCCASIONS } from "@/data/qotdOccasions";
 import FactSheet from "@/components/FactSheet";
 import HostPassEntry from "@/components/host/HostPassEntry";
 import NextGenerator from "@/components/NextGenerator";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 
 // ISR: regenerate hourly so the server-rendered "today's question" (UTC) stays
@@ -147,6 +148,7 @@ export default function QuestionOfTheDayPage() {
             </section>
 
             <QuestionOfTheDay initialIdx={initialIdx} initialDateLabel={initialDateLabel} />
+            <TryOneMoreBar path="/question-of-the-day" />
             <NextGenerator path="/question-of-the-day" />
             <HostPassEntry generator="question-of-the-day" />
         <p className="mt-6 px-4 text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed text-center">
