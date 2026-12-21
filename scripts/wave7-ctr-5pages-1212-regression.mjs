@@ -93,11 +93,11 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648 Free Funny Jokes", "648"],
+    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
     descHooks: ["Yo Mama randomizer", "joke generator", "72", "576", "1-click copy", "no login"],
     h1Check: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
-      ymSrc.includes("Free instant joke generator") &&
+      ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
+      ymSrc.includes("Instant 1-click yo mama randomizer") &&
       ymSrc.includes("1-click copy"),
   },
   {
@@ -105,11 +105,11 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 12, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day",
-    titleHooks: ["QOTD", "Class & Work"],
-    descHooks: ["QOTD", "live vote", "120 daily prompts", "1-click copy", "no login"],
+    titleHooks: ["QOTD", "Today's QOTD + Vote"],
+    descHooks: ["QOTD", "vote live", "120 daily ideas", "1-click copy", "no login"],
     h1Check: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
-      qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below") &&
+      qotdSrc.includes("Today’s free Question of the Day (QOTD) is ready below") &&
       qotdSrc.includes('<DirectAnswer question="What is today\'s question of the day?">'),
   },
   {

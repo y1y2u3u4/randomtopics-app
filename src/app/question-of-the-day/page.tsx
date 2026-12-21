@@ -42,11 +42,13 @@ export const revalidate = 3600;
 // Old desc (rollback, 2026-12-18 Wave-18 #1737, 148 chars): `Get today's Question of the Day (QOTD) + live vote right now—or spin 120 free ideas for classroom, work, kids & group chats. 1-click copy, no login.`
 // (2026-12-19 Wave-34 #1835, 56-57 chars): `Question of the Day (${day}): 1-Tap QOTD + 120 Ideas`
 // Old desc (rollback, 2026-12-19 Wave-34 #1835, 148 chars): `See today's Question of the Day (QOTD) + live vote now—1-click copy for class, Slack, kids & group chats, or spin 120 instant ideas. Free, no login.`
+// (2026-12-20 Wave-43 #1901, 50-51 chars): `Question of the Day (${day}): QOTD for Class & Work`
+// Old desc (rollback, 2026-12-20 Wave-43 #1901, 141 chars): `Today's free Question of the Day (QOTD) + live vote for classrooms, teams, Slack & friends—1-click copy or spin 120 daily prompts. No login.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day (${day}): QOTD for Class & Work` },
-    description: `Today's free Question of the Day (QOTD) + live vote for classrooms, teams, Slack & friends—1-click copy or spin 120 daily prompts. No login.`,
+    title: { absolute: `Question of the Day (${day}): Today's QOTD + Vote` },
+    description: `See today's Question of the Day (QOTD) & vote live—1-click copy for class, Slack, Teams, kids & friends, or spin 120 daily ideas. Free, no login.`,
     keywords: [
       "question of the day",
       "question of the day ideas",
@@ -136,14 +138,17 @@ export default function QuestionOfTheDayPage() {
           <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
             {/* Hero */}
             <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-4 text-center">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-cyan)] mb-2">
+                Updated daily at midnight · Live vote · 120 curated QOTD ideas · Free, no login
+              </p>
               <h1
-                className="section-heading text-4xl sm:text-6xl font-extrabold mb-4"
+                className="section-heading text-3xl sm:text-5xl font-extrabold mb-3"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Question <span className="gradient-text">of the Day</span>
+                Question <span className="gradient-text">of the Day</span> (QOTD)
               </h1>
               <p className="text-[var(--text-muted)] max-w-xl mx-auto">
-                Today’s free Question of the Day (QOTD) &amp; live vote are ready below — 1-click copy for classrooms, work teams, Slack &amp; friends, or spin 120 daily ideas with no login.
+                Today’s free Question of the Day (QOTD) is ready below—cast a 1-tap vote, copy in 1 click for class, Slack, Teams or group chats, or spin 120 fresh daily prompts.
               </p>
             </section>
 
@@ -265,7 +270,7 @@ export default function QuestionOfTheDayPage() {
 
         <FactSheet
           heading="Question of the Day at a glance"
-          updated="2026-12-20"
+          updated="2026-12-21"
           rows={[
             ["What it is", `A free daily question for classrooms, teams and families: ${QOTD_QUESTIONS.length} editor-written questions, one shown per day, plus a quick vote.`],
             ["Categories", QOTD_CATEGORIES.map((c) => `${c.label} (${QOTD_QUESTIONS.filter((q) => q.c === c.id).length})`).join(", ")],

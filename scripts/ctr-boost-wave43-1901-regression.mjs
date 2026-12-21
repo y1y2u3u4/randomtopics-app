@@ -87,15 +87,15 @@ for (let m = 0; m < 12; m++) {
 const qotdTitleSample = qotdTitleTpl.replace("${day}", "Dec 20, 2026");
 assert.ok(qotdDesc.length >= 140 && qotdDesc.length <= 148, `/question-of-the-day desc ${qotdDesc.length}/140-148: ${qotdDesc}`);
 assert.ok(qotdTitleSample.startsWith("Question of the Day ("), `/question-of-the-day title prefix: ${qotdTitleSample}`);
-for (const h of ["Question of the Day", "QOTD", "Class & Work"]) {
+for (const h of ["Question of the Day", "QOTD", "Today's QOTD + Vote"]) {
   assert.ok(qotdTitleSample.includes(h), `/question-of-the-day title missing "${h}" -> ${qotdTitleSample}`);
 }
-for (const h of ["today's free question of the day (qotd)", "live vote", "classrooms, teams, slack & friends", "1-click copy", "120 daily prompts", "no login"]) {
+for (const h of ["see today's question of the day (qotd)", "vote live", "class, slack, teams, kids & friends", "1-click copy", "120 daily ideas", "no login"]) {
   assert.ok(qotdDesc.toLowerCase().includes(h), `/question-of-the-day desc missing "${h}" -> ${qotdDesc}`);
 }
 assert.ok(qotdSrc.includes('Question <span className="gradient-text">of the Day</span>'), "/question-of-the-day H1 intact");
-assert.ok(qotdSrc.includes("Today’s free Question of the Day (QOTD) &amp; live vote are ready below"), "/question-of-the-day ATF hook mismatch");
-assert.ok(qotdSrc.includes('updated="2026-12-20"'), "/question-of-the-day updated must be 2026-12-20");
+assert.ok(qotdSrc.includes("Today’s free Question of the Day (QOTD) is ready below"), "/question-of-the-day ATF hook mismatch");
+assert.ok(qotdSrc.includes('updated="2026-12-21"'), "/question-of-the-day updated must be 2026-12-20");
 assert.equal((qotdSrc.match(/<FaqSchema\b/g) || []).length, 1, "/question-of-the-day must mount single <FaqSchema>");
 assert.ok(qotdSrc.includes("mv-content-question-of-the-day") && qotdSrc.includes("xl:max-w-[calc(100%-332px)]"), "/question-of-the-day Mediavine/CLS intact");
 assert.ok(!qotdSrc.includes("next/link"), "/question-of-the-day must use native <a href>");

@@ -70,15 +70,15 @@ assert.ok(ymTitle.length >= 50 && ymTitle.length <= 58, `/yo-mama-randomizer tit
 assert.ok(ymDesc.length >= 140 && ymDesc.length <= 148, `/yo-mama-randomizer desc ${ymDesc.length}/140-148: ${ymDesc}`);
 assert.ok(ymTitle.startsWith("Yo Mama Randomizer:"), `/yo-mama-randomizer title prefix: ${ymTitle}`);
 assert.match(ymSrc, /title:\s*\{\s*absolute:\s*title\s*\}/, "/yo-mama-randomizer must use title.absolute");
-for (const h of ["Yo Mama Randomizer:", "648 Free Funny Jokes", "648"]) {
+for (const h of ["Yo Mama Randomizer:", "Spin 648 Funny Jokes Free", "648"]) {
   assert.ok(ymTitle.includes(h), `/yo-mama-randomizer title missing "${h}" -> ${ymTitle}`);
 }
-for (const h of ["free yo mama randomizer & joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "1-click copy", "no login"]) {
+for (const h of ["spin this free yo mama randomizer & joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "1-click copy", "no login"]) {
   assert.ok(ymDesc.toLowerCase().includes(h), `/yo-mama-randomizer desc missing "${h}" -> ${ymDesc}`);
 }
-assert.ok(ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>"), "/yo-mama-randomizer H1 mismatch");
-assert.ok(ymSrc.includes("Press Another joke below for an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
-assert.ok(ymSrc.includes('dateTime="2026-12-20"') && ymSrc.includes('dateModified: "2026-12-20"'), "/yo-mama-randomizer updated date mismatch");
+assert.ok(ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>"), "/yo-mama-randomizer H1 mismatch");
+assert.ok(ymSrc.includes("Tap Another joke below to spin an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
+assert.ok(ymSrc.includes('dateTime="2026-12-21"') && ymSrc.includes('dateModified: "2026-12-21"'), "/yo-mama-randomizer updated date mismatch");
 assert.ok(ymSrc.includes("mv-content-yo-mama-randomizer") && ymSrc.includes("xl:max-w-[calc(100%-332px)]"), "/yo-mama-randomizer Mediavine/CLS intact");
 assert.equal((ymSrc.match(/<FaqSchema\b/g) || []).length, 1, "/yo-mama-randomizer must mount single <FaqSchema>");
 assert.ok(!ymSrc.includes("next/link"), "/yo-mama-randomizer must use native <a href>");
@@ -114,18 +114,18 @@ const coinTitle = extractConst(coinSrc, "TITLE");
 const coinDesc = extractConst(coinSrc, "DESCRIPTION");
 assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Toss a Coin Online:"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
 for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
 }
-for (const h of ["toss a coin online with a free 1-click coin flip", "fair 50/50 3d heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"]) {
+for (const h of ["toss a coin online with a 1-click 3d coin flip", "fair 50/50 heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"]) {
   assert.ok(coinDesc.toLowerCase().includes(h), `/coin-flip desc missing "${h}" -> ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}'), "/coin-flip H1 mismatch");
-assert.ok(coinSrc.includes("Tap the 3D coin or hit Spacebar to flip or toss a coin right now for an exact 50/50 heads or tails result."), "/coin-flip ATF hook mismatch");
+assert.ok(coinSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}'), "/coin-flip H1 mismatch");
+assert.ok(coinSrc.includes("Click the 3D coin or press Spacebar to toss a coin right now for an exact 50/50 heads or tails result"), "/coin-flip ATF hook mismatch");
 assert.ok(coinSrc.includes("compactHeroOnMobile"), "/coin-flip compactHeroOnMobile intact");
-assert.ok(coinSrc.includes('const UPDATED = "2026-12-20"'), "/coin-flip updated date mismatch");
+assert.ok(coinSrc.includes('const UPDATED = "2026-12-21"'), "/coin-flip updated date mismatch");
 assert.equal((coinSrc.match(/<FaqSchema\b/g) || []).length, 0, "/coin-flip delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");
 assert.ok(coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/coin-flip canonical/hreflang intact");
@@ -139,16 +139,16 @@ assert.ok(speechTitle && speechTitle.length >= 50 && speechTitle.length <= 58, `
 assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 148, `/speech desc ${speechDesc?.length}/140-148: ${speechDesc}`);
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title prefix: ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech title must not contain competitor brand: ${speechTitle}`);
-for (const h of ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"]) {
+for (const h of ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["free speech topic generator", "1 click", "296 persuasive, informative & impromptu topics", "3-point outlines", "1–5 min timer", "no login"]) {
+for (const h of ["instant free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "3-point outlines & timer", "no login"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
-assert.ok(speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"'), "/speech H1 mismatch");
-assert.ok(speechSrc.includes("Tap Generate for an instant random speech topic from 296 impromptu, persuasive, and informative prompts"), "/speech ATF subtitle mismatch");
+assert.ok(speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"'), "/speech H1 mismatch");
+assert.ok(speechSrc.includes("Click Generate for an instant speech topic from 296 impromptu, persuasive & informative prompts"), "/speech ATF subtitle mismatch");
 assert.ok(speechSrc.includes("compactMobileHero"), "/speech compactMobileHero intact");
-assert.ok(speechSrc.includes('dateModified: "2026-12-20"'), "/speech dateModified mismatch");
+assert.ok(speechSrc.includes('dateModified: "2026-12-21"'), "/speech dateModified mismatch");
 assert.equal((speechSrc.match(/<FaqSchema\b/g) || []).length, 1, "/speech must mount single <FaqSchema>");
 assert.ok(speechSrc.includes("mv-content-speech"), "/speech mv-content-speech intact");
 assert.ok(!speechSrc.includes("next/link"), "/speech must use native <a href>");

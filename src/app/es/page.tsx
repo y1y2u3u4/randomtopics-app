@@ -53,6 +53,7 @@ const ES_QUICK_LINKS = [
   { emoji: "📊", label: "Temas para Exponer", href: "/es/generador-de-temas-para-exponer" },
   { emoji: "⚔️", label: "Temas de Debate", href: "/es/debate" },
   { emoji: "👉", label: "Quién Es Más Probable", href: "/es/most-likely-to" },
+  { emoji: "🔥", label: "Nombres Free Fire", href: "/es/nombres-de-free-fire" },
 ];
 
 const COLLECTIONS = [

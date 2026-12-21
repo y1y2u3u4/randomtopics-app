@@ -68,16 +68,16 @@ const pages = [
     src: coinSrc,
     title: extractConst(coinSrc, "TITLE"),
     desc: extractConst(coinSrc, "DESCRIPTION"),
-    startsWith: "Toss a Coin Online:",
+    startsWith: "Toss a Coin:",
     titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
-    descHooks: ["toss a coin online with a free 1-click coin flip", "fair 50/50 3d heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
+    descHooks: ["toss a coin online with a 1-click 3d coin flip", "fair 50/50 heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"],
     linkTargets: ["/1-or-2", "/number-randomizer", "/magic-8-ball", "/spin-the-wheel", "/decision-maker", "/yes-or-no-wheel", "/wheel-of-names", "/dice-roller", "/flip-a-coin", "/heads-or-tails", "/toss-a-coin"],
     checkLinks: (href) => coinSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(coinSrc) &&
-      coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
+      coinSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}') &&
       coinSrc.includes("compactHeroOnMobile") &&
-      coinSrc.includes('const UPDATED = "2026-12-20"') &&
+      coinSrc.includes('const UPDATED = "2026-12-21"') &&
       coinSrc.includes("How do I toss a coin online for a fair 50/50 heads or tails flip?") &&
       (coinSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       coinSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

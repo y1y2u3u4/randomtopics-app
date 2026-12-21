@@ -15,6 +15,10 @@ const LOCALE_HOMES: { href: string; lang: string; label: string }[] = [
   { href: "/ja", lang: "ja", label: "日本語" },
 ];
 
+const ES_FEATURED_LINKS: { href: string; label: string }[] = [
+  { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
+];
+
 const ID_NAME_LINKS: { href: string; label: string }[] = [
   { href: "/id/generator-nama-china", label: "Nama China" },
   { href: "/id/generator-nama-jepang", label: "Nama Jepang" },
@@ -168,6 +172,9 @@ export default function Footer({ locale = defaultLocale }: { locale?: Locale }) 
             <span aria-hidden>🌐</span>
             {LOCALE_HOMES.map((l) => (
               <Link key={l.href} prefetch={false} href={l.href} hrefLang={l.lang} className={linkClass}>{l.label}</Link>
+            ))}
+            {ES_FEATURED_LINKS.map((l) => (
+              <Link key={l.href} prefetch={false} href={l.href} hrefLang="es" className={linkClass}>{l.label}</Link>
             ))}
             {allLocaleSiblings("ja").filter((l) => l.href !== "/ja").map((l) => (
               <Link key={l.href} prefetch={false} href={l.href} hrefLang="ja" className={linkClass}>{l.label}</Link>

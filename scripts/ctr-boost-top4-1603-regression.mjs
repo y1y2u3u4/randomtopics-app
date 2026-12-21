@@ -84,10 +84,10 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["648 Free Funny Jokes", "648"],
+    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
     descHooks: ["Yo Mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
     atfCheck: () =>
-      ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>") &&
+      ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
       ymSrc.includes("<FaqSchema") &&
       ymSrc.includes("mv-content-yo-mama-randomizer") &&
       ymSrc.indexOf("<YoMamaRandomizer />") < ymSrc.indexOf('href="#joke-collection"'),
@@ -115,12 +115,12 @@ const pages = [
     title: extractConst(wheelSrc, "TITLE"),
     desc: extractConst(wheelSrc, "DESCRIPTION"),
     startsWith: "Wheel of Names",
-    titleHooks: ["Free Spinner — Pick a Winner", "1 Click"],
-    descHooks: ["Wheel of Names", "fair winner", "1 click", "remove winners", "no login"],
+    titleHooks: ["Free Random Name Picker", "1 Click"],
+    descHooks: ["Wheel of Names", "set weights", "1 click", "remove winners", "no login"],
     atfCheck: () =>
-      wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}') &&
+      wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker (Spin in 1 Click)"]}') &&
       wheelSrc.includes("compactHeroOnMobile") &&
-      wheelSrc.includes('updated="2026-12-20"'),
+      wheelSrc.includes('updated="2026-12-21"'),
   },
 ];
 

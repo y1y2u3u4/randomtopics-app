@@ -61,9 +61,9 @@ const pages = [
     titleHooks: ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"],
     descHooks: ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "best of 3/5/7", "multi-toss", "no login"],
     extra: () =>
-      coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}') &&
+      coinSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}') &&
       coinSrc.includes("Can I flip a coin or toss heads and tails instantly with no signup?") &&
-      coinSrc.includes('const UPDATED = "2026-12-20"') &&
+      coinSrc.includes('const UPDATED = "2026-12-21"') &&
       !coinSrc.includes("next/link"),
   },
   {

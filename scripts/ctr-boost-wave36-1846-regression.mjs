@@ -50,7 +50,7 @@ const coinTitle = extractConst(coinSrc, "TITLE");
 const coinDesc = extractConst(coinSrc, "DESCRIPTION");
 assert.ok(coinTitle.length >= 50 && coinTitle.length <= 58, `/coin-flip title ${coinTitle.length}/50-58: ${coinTitle}`);
 assert.ok(coinDesc.length >= 140 && coinDesc.length <= 148, `/coin-flip desc ${coinDesc.length}/140-148: ${coinDesc}`);
-assert.ok(coinTitle.startsWith("Toss a Coin Online:"), `/coin-flip title prefix: ${coinTitle}`);
+assert.ok(coinTitle.startsWith("Toss a Coin:"), `/coin-flip title prefix: ${coinTitle}`);
 assert.match(coinSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/coin-flip must use title.absolute");
 for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"]) {
   assert.ok(coinTitle.includes(h), `/coin-flip title missing "${h}" -> ${coinTitle}`);
@@ -58,8 +58,8 @@ for (const h of ["Coin Flip", "Toss a Coin", "50/50", "Heads or Tails", "50/50"]
 for (const h of ["coin flip", "toss a coin", "1-click", "50/50", "3d", "heads or tails", "spacebar", "best of 3/5/7", "10–100 multi-toss", "no login"]) {
   assert.ok(coinDesc.toLowerCase().includes(h), `/coin-flip desc missing "${h}" -> ${coinDesc}`);
 }
-assert.ok(coinSrc.includes('heading={["Coin Flip & Toss a Coin:", "Instant 50/50 Heads or Tails"]}'), "/coin-flip H1 mismatch");
-assert.ok(coinSrc.includes("Tap the 3D coin or hit Spacebar to flip or toss a coin right now for an exact 50/50 heads or tails result."), "/coin-flip ATF hook mismatch");
+assert.ok(coinSrc.includes('heading={["Toss a Coin Online:", "Free 3D Heads or Tails Coin Flip (50/50)"]}'), "/coin-flip H1 mismatch");
+assert.ok(coinSrc.includes("Click the 3D coin or press Spacebar to toss a coin right now for an exact 50/50 heads or tails result"), "/coin-flip ATF hook mismatch");
 assert.ok(coinSrc.includes("compactHeroOnMobile"), "/coin-flip compactHeroOnMobile intact");
 assert.equal((coinSrc.match(/<FaqSchema\b/g) || []).length, 0, "/coin-flip delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!coinSrc.includes("next/link"), "/coin-flip must use native <a href>");
@@ -94,14 +94,14 @@ assert.ok(speechTitle && speechTitle.length >= 50 && speechTitle.length <= 58, `
 assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 148, `/speech desc ${speechDesc?.length}/140-148: ${speechDesc}`);
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title prefix: ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech title must not contain competitor brand: ${speechTitle}`);
-for (const h of ["Speech Topic Generator", "296 Free Topics", "Outline & Timer"]) {
+for (const h of ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["free speech topic generator", "1 click", "296 persuasive, informative & impromptu topics", "3-point outlines", "timer", "no login"]) {
+for (const h of ["instant free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
-assert.ok(speechSrc.includes('title="Speech Topic Generator: Instant Topics & 1-Min Timer"'), "/speech H1 mismatch");
-assert.ok(speechSrc.includes("Tap Generate for an instant random speech topic from 296 impromptu, persuasive, and informative prompts"), "/speech ATF subtitle mismatch");
+assert.ok(speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"'), "/speech H1 mismatch");
+assert.ok(speechSrc.includes("Click Generate for an instant speech topic from 296 impromptu, persuasive & informative prompts"), "/speech ATF subtitle mismatch");
 assert.ok(speechSrc.includes("compactMobileHero"), "/speech compactMobileHero intact");
 assert.equal((speechSrc.match(/<FaqSchema\b/g) || []).length, 1, "/speech must mount single <FaqSchema>");
 assert.ok(speechSrc.includes("mv-content-speech"), "/speech mv-content-speech intact");

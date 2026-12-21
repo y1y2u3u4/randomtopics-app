@@ -66,16 +66,16 @@ assert.ok(wheelTitle.length >= 50 && wheelTitle.length <= 58, `/wheel-of-names t
 assert.ok(wheelDesc.length >= 140 && wheelDesc.length <= 148, `/wheel-of-names desc ${wheelDesc.length}/140-148: ${wheelDesc}`);
 assert.ok(wheelTitle.startsWith("Wheel of Names:"), `/wheel-of-names title prefix: ${wheelTitle}`);
 assert.match(wheelSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wheel-of-names must use title.absolute");
-for (const h of ["Free Spinner", "Pick a Winner", "1 Click"]) {
+for (const h of ["Free Random Name Picker", "Spin in 1 Click", "1 Click"]) {
   assert.ok(wheelTitle.includes(h), `/wheel-of-names title missing "${h}" -> ${wheelTitle}`);
 }
-for (const h of ["free wheel of names spinner", "200 names or import csv", "fair winner in 1 click", "remove winners", "set weights", "no login"]) {
+for (const h of ["spin this free wheel of names random name picker", "200 names or csv", "remove winners", "remove winners", "set weights", "no login"]) {
   assert.ok(wheelDesc.toLowerCase().includes(h), `/wheel-of-names desc missing "${h}" -> ${wheelDesc}`);
 }
-assert.ok(wheelSrc.includes('heading={["Wheel of Names:", "Free Instant Name Picker Wheel (No Login)"]}'), "/wheel-of-names H1 mismatch");
-assert.ok(wheelSrc.includes("Paste up to 200 names (or import CSV)"), "/wheel-of-names ATF hook mismatch");
+assert.ok(wheelSrc.includes('heading={["Wheel of Names:", "Free Random Name Picker (Spin in 1 Click)"]}'), "/wheel-of-names H1 mismatch");
+assert.ok(wheelSrc.includes("Paste up to 200 names (or import a CSV)"), "/wheel-of-names ATF hook mismatch");
 assert.ok(wheelSrc.includes("compactHeroOnMobile"), "/wheel-of-names compactHeroOnMobile intact");
-assert.ok(wheelSrc.includes('updated="2026-12-20"'), "/wheel-of-names updated date mismatch");
+assert.ok(wheelSrc.includes('updated="2026-12-21"'), "/wheel-of-names updated date mismatch");
 for (const href of ["/classroom-name-picker-wheel", "/random-group-generator", "/random-number-generator", "/christmas-name-generator"]) {
   assert.ok(wheelSrc.includes(`href: "${href}"`), `/wheel-of-names missing cross-link ${href}`);
 }

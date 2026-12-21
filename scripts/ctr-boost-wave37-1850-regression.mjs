@@ -63,14 +63,14 @@ assert.ok(ymTitle.length >= 50 && ymTitle.length <= 58, `/yo-mama-randomizer tit
 assert.ok(ymDesc.length >= 140 && ymDesc.length <= 148, `/yo-mama-randomizer desc ${ymDesc.length}/140-148: ${ymDesc}`);
 assert.ok(ymTitle.startsWith("Yo Mama Randomizer:"), `/yo-mama-randomizer title prefix: ${ymTitle}`);
 assert.match(ymSrc, /title:\s*\{\s*absolute:\s*title\s*\}/, "/yo-mama-randomizer must use title.absolute");
-for (const h of ["Yo Mama Randomizer:", "648 Free Funny Jokes", "648"]) {
+for (const h of ["Yo Mama Randomizer:", "Spin 648 Funny Jokes Free", "648"]) {
   assert.ok(ymTitle.includes(h), `/yo-mama-randomizer title missing "${h}" -> ${ymTitle}`);
 }
-for (const h of ["free yo mama randomizer & joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "1-click copy", "no login"]) {
+for (const h of ["spin this free yo mama randomizer & joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "1-click copy", "no login"]) {
   assert.ok(ymDesc.toLowerCase().includes(h), `/yo-mama-randomizer desc missing "${h}" -> ${ymDesc}`);
 }
-assert.ok(ymSrc.includes(">Yo Mama Randomizer: Free Yo Mama Joke Generator ({totalJokes})</h1>"), "/yo-mama-randomizer H1 mismatch");
-assert.ok(ymSrc.includes("Press Another joke below for an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
+assert.ok(ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>"), "/yo-mama-randomizer H1 mismatch");
+assert.ok(ymSrc.includes("Tap Another joke below to spin an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
 assert.ok(ymSrc.includes("mv-content-yo-mama-randomizer"), "/yo-mama-randomizer mv-content class intact");
 assert.ok(ymSrc.includes("<ToolSidebar") && ymSrc.includes("xl:max-w-[calc(100%-332px)]"), "/yo-mama-randomizer CLS reservation intact");
 assert.equal((ymSrc.match(/<FaqSchema\b/g) || []).length, 1, "/yo-mama-randomizer must mount single <FaqSchema>");

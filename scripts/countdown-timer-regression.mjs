@@ -322,7 +322,7 @@ for (const peer of [
 }
 assert.ok(
   read("src/app/coin-flip/page.tsx").includes(
-    'const TITLE = "Toss a Coin Online: Free 50/50 Heads or Tails Coin Flip";',
+    'const TITLE = "Toss a Coin: 3D Heads or Tails Coin Flip (50/50 & 100x)";',
   ),
   "Existing /coin-flip title must match Item #1883 Wave-42 CTR-optimized title",
 );
