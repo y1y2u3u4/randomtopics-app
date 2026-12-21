@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { districts, formatReaping, generateBatch, generateReaping, seededRandom, type Filters } from "@/data/hungerGamesNames";
 import { track } from "@/lib/track";
 
@@ -13,10 +13,13 @@ const primary = "w-full rounded-lg bg-[#ff863e] py-3 font-bold text-[#221d19] ho
 const select = "mt-1 block w-full rounded-md border border-[#756959] bg-[#302e2b] px-2 py-2 text-base text-white";
 
 function subscribe(refresh: () => void) {
-  window.addEventListener("storage", refresh);
+  function onStorage(event: StorageEvent) {
+    if (event.key === null || event.key === storageKey) refresh();
+  }
+  window.addEventListener("storage", onStorage);
   window.addEventListener(storageChange, refresh);
   return () => {
-    window.removeEventListener("storage", refresh);
+    window.removeEventListener("storage", onStorage);
     window.removeEventListener(storageChange, refresh);
   };
 }
@@ -66,20 +69,28 @@ export default function HungerGamesNameGenerator() {
   const [filters, setFilters] = useState(defaults);
   const [{ tickets, reaping }, setBatch] = useState({ tickets: initial, reaping: false });
   const simulatorText = reaping ? formatReaping(tickets) : "";
-  const [temporary, setTemporary] = useState<string[] | null>(null);
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const favorites = temporary ?? readNames(saved);
+  const [pending, setFavorites] = useState<string[] | null>(null);
+  const favorites = pending ?? readNames(saved);
   const results = useRef<HTMLDivElement>(null);
 
-  function toggle(name: string) {
-    const next = favorites.includes(name) ? favorites.filter(n => n !== name) : [...favorites, name];
+  useLayoutEffect(() => {
+    if (!pending) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
-      window.dispatchEvent(new Event(storageChange));
-      setTemporary(null);
+      localStorage.setItem(storageKey, JSON.stringify(pending));
     } catch {
-      setTemporary(next);
+      return;
     }
+    window.dispatchEvent(new Event(storageChange));
+  }, [pending]);
+
+  useEffect(() => subscribe(() => setFavorites(null)), []);
+
+  function toggle(name: string) {
+    setFavorites(prev => {
+      const names = prev ?? readNames(saved);
+      return names.includes(name) ? names.filter(n => n !== name) : [...names, name];
+    });
   }
 
   function generate(isReaping: boolean) {
@@ -151,7 +162,7 @@ export default function HungerGamesNameGenerator() {
         <strong className="text-lg">Favorites</strong>
         {favorites.length > 0 && <CopyButton key={favorites.join()} text={favorites.join("\n")} label="Copy all" />}
       </div>
-      {temporary && <p role="status">Storage unavailable. Favorites last until you leave this page.</p>}
+      {pending && <p role="status">Storage unavailable. Favorites last until you leave this page.</p>}
       {!favorites.length && <p className="text-sm">Star a name to save it here.</p>}
       {favorites.map(name => (
         <div className="flex items-center justify-between border-b border-white/20 py-2" key={name}>

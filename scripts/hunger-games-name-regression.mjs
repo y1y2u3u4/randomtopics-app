@@ -137,3 +137,64 @@ for (const peer of ["character", "covey", "oc"]) {
   assert.ok(html.includes(`href="/${peer}-name-generator"`));
 }
 console.log("PASS metadata, SSR H1/H2, 13 rows, 10 tickets, FAQPage x5, SoftwareApplication, registrations and 3 peer links");
+
+const { Window } = await import("happy-dom");
+const window = new Window({ url: "https://randomtopics.app" + path });
+Object.assign(globalThis, {
+  window, document: window.document, localStorage: window.localStorage,
+  Event: window.Event, IS_REACT_ACT_ENVIRONMENT: true,
+});
+const { createRoot } = await import("react-dom/client");
+const { act, StrictMode } = await import("react");
+const Generator = load("src/components/generators/HungerGamesNameGenerator.tsx").default;
+const host = document.createElement("div");
+document.body.append(host);
+const root = createRoot(host);
+const storageKey = "rt_hunger_games_favorites_v1";
+const render = key => act(async () => root.render(createElement(StrictMode, { key }, createElement(Generator))));
+const buttons = action => [...host.querySelectorAll(`button[aria-label^="${action} "]`)];
+function assertFavorites(expected) {
+  assert.deepEqual(buttons("Remove").map(b => b.getAttribute("aria-label").slice(7)), expected);
+  assert.deepEqual(JSON.parse(localStorage.getItem(storageKey)), expected);
+}
+try {
+  await render(1);
+  const [first, second] = buttons("Favorite");
+  const names = [first, second].map(b => b.getAttribute("aria-label").slice(9));
+  assert.notEqual(names[0], names[1]);
+  await act(async () => {
+    first.click();
+    second.click();
+  });
+  assertFavorites(names);
+  await render(2);
+  assertFavorites(names);
+  assert.equal(buttons("Favorite").filter(b => b.getAttribute("aria-pressed") === "true").length, 2);
+  assert.ok(!host.textContent.includes("Storage unavailable"));
+  console.log("PASS synchronous star clicks retain both favorites in DOM and localStorage after remount");
+
+  const [removeFirst, , addThird] = buttons("Favorite");
+  const third = addThird.getAttribute("aria-label").slice(9);
+  await act(async () => {
+    removeFirst.click();
+    addThird.click();
+  });
+  assertFavorites([names[1], third]);
+
+  globalThis.localStorage = {
+    getItem: key => window.localStorage.getItem(key),
+    setItem() { throw new Error("Storage unavailable"); },
+  };
+  const [addFirst, removeSecond] = buttons("Favorite");
+  await act(async () => {
+    addFirst.click();
+    removeSecond.click();
+  });
+  assert.ok(host.textContent.includes("Storage unavailable"));
+  assert.deepEqual(buttons("Remove").map(b => b.getAttribute("aria-label").slice(7)), [third, names[0]]);
+  assert.deepEqual(JSON.parse(window.localStorage.getItem(storageKey)), [names[1], third]);
+  console.log("PASS batched add/remove and in-memory favorites when storage rejects writes");
+} finally {
+  await act(async () => root.unmount());
+  await window.happyDOM.close();
+}
