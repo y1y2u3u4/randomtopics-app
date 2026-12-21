@@ -4,6 +4,7 @@ import NextStepRow from "@/components/NextStepRow";
 import PlayNextCards from "@/components/PlayNextCards";
 import { keepPlaying, type RelatedTool } from "@/data/relatedTools";
 import { EXTRA_CATEGORY_FAMILIES, esNext, localeOfPath, sceneNext } from "@/data/nextCards";
+import { TRY_ONE_MORE } from "@/data/tryOneMore";
 
 type TryNextTool = Pick<RelatedTool, "href" | "label" | "emoji">;
 
@@ -170,7 +171,7 @@ export default function TryNext({ path, tools: fixed, locale: given, placement =
   const mid = placement === "mid";
   // End row (right under the result): the first three picks become large "Play next" cards;
   // any further picks stay as chips. The compact mid-article copy keeps chips only.
-  const cards = mid ? [] : allTools.slice(0, 3);
+  const cards = mid || (!mid && TRY_ONE_MORE[path]) ? [] : allTools.slice(0, 3);
   const tools = mid ? allTools : allTools.slice(3);
   if (!tools.length && !switches.length && !cards.length) return null;
   const title = TRY_NEXT_TITLE[locale];

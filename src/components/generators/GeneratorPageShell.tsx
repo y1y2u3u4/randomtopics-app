@@ -11,6 +11,7 @@ import heroSizes from "@/data/generators/heroImages.json";
 import KeepPlaying from "@/components/KeepPlaying";
 import NextGenerator from "@/components/NextGenerator";
 import TryNext from "@/components/TryNext";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import { NEXT_GENERATORS } from "@/data/nextGenerator";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
@@ -108,6 +109,7 @@ export default function GeneratorPageShell(props: Props) {
             )}
 
             {children}
+            <TryOneMoreBar path={path} />
             {NEXT_GENERATORS[path] && <NextGenerator path={path} />}
             <SubEntryFor path={path} />
 

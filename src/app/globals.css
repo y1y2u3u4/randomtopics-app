@@ -508,6 +508,10 @@ footer {
 /* The post-result "Play another generator" row replaces the static "Play next" cards. */
 main:has([data-next-generator]) [data-play-next] { display: none; }
 
+/* On focus pages with the static SSR "Try One More" bar, suppress duplicate card rows (0 CLS). */
+main:has([data-try-one-more]) [data-next-generator],
+main:has([data-try-one-more]) [data-play-next] { display: none; }
+
 /* ── Trivia Printable Quiz Sheet + Separate Answer Key ────────────── */
 @media print {
   @page {

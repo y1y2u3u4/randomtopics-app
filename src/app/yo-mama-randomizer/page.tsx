@@ -9,6 +9,7 @@ import { YO_MAMA_JOKES, YO_MAMA_THEMES, YO_MAMA_SETUPS, YO_MAMA_ENDINGS } from "
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 
 const path = "/yo-mama-randomizer";
@@ -82,6 +83,7 @@ export default function Page() {
             <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Press Another joke below for an instant clean Yo Mama joke from {YO_MAMA_JOKES.length} funny one-liners, or remix {combinations} absurd pairs in 6 themes—1-click copy, zero repeats, no login.</p>
           </header>
           <YoMamaRandomizer />
+          <TryOneMoreBar path="/yo-mama-randomizer" />
           <div className="mt-2 text-center">
             <a href="#joke-collection" className="inline-flex min-h-11 items-center text-xs text-[var(--neon-cyan)] underline underline-offset-4">Browse all {YO_MAMA_JOKES.length} clean jokes and the remix parts ↓</a>
           </div>

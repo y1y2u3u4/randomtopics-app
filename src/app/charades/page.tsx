@@ -12,6 +12,7 @@ import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import { CHARADES_WORDS, CHARADES_CATEGORIES } from "@/data/charades";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import FactSheet from "@/components/FactSheet";
 import HostPassEntry from "@/components/host/HostPassEntry";
@@ -327,6 +328,7 @@ export default function CharadesPage() {
             </header>
 
             <CharadesGenerator />
+            <TryOneMoreBar path="/charades" />
             <HostPassEntry generator="charades" />
 
             <div className="pt-6">
