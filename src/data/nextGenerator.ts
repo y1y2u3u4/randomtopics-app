@@ -231,5 +231,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/drag-name-generator": [NICKNAME_GEN, CHARACTER_NAME, RANDOM_NAME],
   "/italian-name-generator": [FRENCH_NAME, SURNAME_GEN, RANDOM_NAME],
   "/random-thing-generator": [RANDOM_OBJECT, RANDOM_IDEA, STORY_PROMPT],
+  "/random-bird-generator": [RANDOM_DRAWING, RANDOM_WORD, RANDOM_IDEA],
+  "/podcast-name-generator": [RANDOM_IDEA, RANDOM_NAME, NICKNAME_GEN],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };

@@ -135,6 +135,7 @@ export default function RandomThingGeneratorPage() {
         </>
       }
       related={[
+        { href: "/random-bird-generator", label: "Random bird generator" },
         { href: "/random-object-generator", label: "Random object generator" },
         { href: "/art-prompt-generator", label: "Art prompt generator" },
         { href: "/random-idea-generator", label: "Random idea generator" },

@@ -1396,6 +1396,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Thing Generator" },
     detail: { en: "Everyday Objects, Weird, Drawing, Writing & Party things with prompt twists" },
   },
+  {
+    href: "/random-bird-generator",
+    emoji: "🦜",
+    label: { en: "Random Bird Generator" },
+    detail: { en: "120 real bird species with habitats, plumage, wingspans & fun facts" },
+  },
+  {
+    href: "/podcast-name-generator",
+    emoji: "🎙️",
+    label: { en: "Podcast Name Generator" },
+    detail: { en: "No-AI podcast titles & taglines by topic, style, length & keyword" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

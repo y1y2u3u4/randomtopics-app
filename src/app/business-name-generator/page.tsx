@@ -70,6 +70,7 @@ export default function BusinessNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/podcast-name-generator", label: "Podcast name generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/acronym-generator", label: "Acronym generator" },
         { href: "/random-name-generator", label: "Random name generator" },

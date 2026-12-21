@@ -97,6 +97,7 @@ export default function TeamNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/podcast-name-generator", label: "Podcast Name Generator" },
         { href: "/icebreaker-questions", label: "Icebreaker Questions" },
         { href: "/family-feud-game-maker", label: "Family Feud Game Maker" },
         { href: "/random-nfl-team-generator", label: "Random NFL Team Generator" },
