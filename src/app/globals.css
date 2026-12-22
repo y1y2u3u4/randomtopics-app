@@ -822,4 +822,49 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
     box-shadow: none !important;
     color: #111827 !important;
   }
+
+  /* /bracket-maker: clean printable bracket sheet (A4 / Letter) */
+  body:has([data-bracket-print]),
+  body:has([data-bracket-print]) main {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:has([data-bracket-print])::before {
+    display: none !important;
+  }
+
+  body:has([data-bracket-print]) > *:not(:has([data-bracket-print])),
+  body:has([data-bracket-print]) main > *:not(:has([data-bracket-print])),
+  body:has([data-bracket-print]) [data-bracket-controls],
+  body:has([data-bracket-print]) nav,
+  body:has([data-bracket-print]) header,
+  body:has([data-bracket-print]) footer,
+  body:has([data-bracket-print]) aside,
+  body:has([data-bracket-print]) iframe,
+  body:has([data-bracket-print]) .fixed,
+  body:has([data-bracket-print]) .orb,
+  body:has([data-bracket-print]) [id*="mediavine"],
+  body:has([data-bracket-print]) [class*="mediavine"],
+  body:has([data-bracket-print]) [class*="mv-ad"] {
+    display: none !important;
+  }
+
+  [data-bracket-print] {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  [data-bracket-print] button {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
 }
