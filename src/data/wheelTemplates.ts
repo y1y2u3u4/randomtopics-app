@@ -80,6 +80,8 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
     ],
     related: [
       { href: "/random-food-generator", label: "Random food generator" },
+      { href: "/random-dessert-generator", label: "Random dessert generator" },
+      { href: "/random-cocktail-generator", label: "Random cocktail generator" },
       { href: "/decision-maker", label: "Decision maker" },
       { href: "/picker-wheel", label: "Picker wheel" },
       { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
