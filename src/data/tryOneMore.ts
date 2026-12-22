@@ -70,6 +70,36 @@ const PICKS = {
     hook: "New · No AI",
     emoji: "🎙️",
   },
+  warriorCat: {
+    href: "/warrior-cat-name-generator",
+    label: "Warrior Cat Name",
+    hook: "Clan & Rank Names",
+    emoji: "🐱",
+  },
+  xmasQotd: {
+    href: "/question-of-the-day/christmas",
+    label: "Christmas QOTD",
+    hook: "Holiday Daily Deck",
+    emoji: "🎄",
+  },
+  nbaPlayer: {
+    href: "/random-nba-player-generator",
+    label: "NBA Player Picker",
+    hook: "All 30 Teams & Eras",
+    emoji: "🏀",
+  },
+  thisOrThat: {
+    href: "/this-or-that",
+    label: "This or That",
+    hook: "182 Clean Picks",
+    emoji: "⚖️",
+  },
+  superpower: {
+    href: "/random-superpower-generator",
+    label: "Superpower Roll",
+    hook: "Powers & Weaknesses",
+    emoji: "⚡",
+  },
 } satisfies Record<string, TryOneMorePick>;
 
 export const TRY_ONE_MORE_PATHS = [
@@ -81,6 +111,11 @@ export const TRY_ONE_MORE_PATHS = [
   "/question-of-the-day",
   "/charades",
   "/random-marvel-character-generator",
+  "/warrior-cat-name-generator",
+  "/question-of-the-day/christmas",
+  "/random-nba-player-generator",
+  "/this-or-that",
+  "/random-superpower-generator",
 ] as const;
 
 export const TRY_ONE_MORE: Record<string, readonly TryOneMorePick[]> = {
@@ -92,4 +127,10 @@ export const TRY_ONE_MORE: Record<string, readonly TryOneMorePick[]> = {
   "/question-of-the-day": [PICKS.speech, PICKS.charades, PICKS.yoMama, PICKS.birds],
   "/charades": [PICKS.wheel, PICKS.yoMama, PICKS.qotd, PICKS.coin],
   "/random-marvel-character-generator": [PICKS.wuTang, PICKS.birds, PICKS.yoMama, PICKS.wheel],
+  // Item #2021 high-CPM US expansion (mutually cross-linked with PR #493 focus pages).
+  "/warrior-cat-name-generator": [PICKS.superpower, PICKS.marvel, PICKS.wuTang, PICKS.thisOrThat],
+  "/question-of-the-day/christmas": [PICKS.qotd, PICKS.thisOrThat, PICKS.charades, PICKS.wheel],
+  "/random-nba-player-generator": [PICKS.wheel, PICKS.coin, PICKS.thisOrThat, PICKS.superpower],
+  "/this-or-that": [PICKS.qotd, PICKS.charades, PICKS.xmasQotd, PICKS.yoMama],
+  "/random-superpower-generator": [PICKS.marvel, PICKS.warriorCat, PICKS.wuTang, PICKS.nbaPlayer],
 };

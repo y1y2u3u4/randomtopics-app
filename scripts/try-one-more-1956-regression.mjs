@@ -21,15 +21,25 @@ const FOCUS_PAGES = [
   "/random-marvel-character-generator",
 ];
 
+const HIGH_CPM_2021_PAGES = [
+  "/warrior-cat-name-generator",
+  "/question-of-the-day/christmas",
+  "/random-nba-player-generator",
+  "/this-or-that",
+  "/random-superpower-generator",
+];
+
+const ALL_PAGES = [...FOCUS_PAGES, ...HIGH_CPM_2021_PAGES];
+
 const BANNED_TARGETS = new Set([
   "/my-9-games",
   "/games-that-shaped-me",
   "/my-9-characters",
 ]);
 
-// 1. All 8 focus pages configured with 4 unique, valid, non-banned routes.
-assert.deepEqual([...TRY_ONE_MORE_PATHS].sort(), [...FOCUS_PAGES].sort(), "must cover the exact 8 focus pages");
-assert.deepEqual(Object.keys(TRY_ONE_MORE).sort(), [...FOCUS_PAGES].sort(), "TRY_ONE_MORE keys must match focus pages");
+// 1. All focus + high-CPM pages configured with 4 unique, valid, non-banned routes.
+assert.deepEqual([...TRY_ONE_MORE_PATHS].sort(), [...ALL_PAGES].sort(), "must cover the exact 13 focus + high-CPM pages");
+assert.deepEqual(Object.keys(TRY_ONE_MORE).sort(), [...ALL_PAGES].sort(), "TRY_ONE_MORE keys must match focus + high-CPM pages");
 
 const allTargets = new Set();
 for (const pagePath of FOCUS_PAGES) {
@@ -50,12 +60,17 @@ for (const pagePath of FOCUS_PAGES) {
 assert.ok(allTargets.has("/random-bird-generator"), "must cross-link /random-bird-generator");
 assert.ok(allTargets.has("/podcast-name-generator"), "must cross-link /podcast-name-generator");
 
-// 2. All 8 focus pages mount TryOneMoreBar (directly or via GeneratorPageShell).
+// 2. All focus + high-CPM pages mount TryOneMoreBar (directly, via GeneratorPageShell, or via PremiumCollectionPage).
 const shell = read("src/components/generators/GeneratorPageShell.tsx");
 assert.ok(shell.includes("<TryOneMoreBar path={path} />"), "GeneratorPageShell must mount TryOneMoreBar");
-for (const pagePath of FOCUS_PAGES) {
+const premiumShell = read("src/components/PremiumCollectionPage.tsx");
+assert.ok(premiumShell.includes("<TryOneMoreBar path={config.path} />"), "PremiumCollectionPage must mount TryOneMoreBar");
+for (const pagePath of ALL_PAGES) {
   const pageSrc = read(`src/app${pagePath}/page.tsx`);
-  const mounted = pageSrc.includes(`<TryOneMoreBar path="${pagePath}" />`) || pageSrc.includes("<GeneratorPageShell");
+  const mounted =
+    pageSrc.includes(`<TryOneMoreBar path="${pagePath}" />`) ||
+    pageSrc.includes("<GeneratorPageShell") ||
+    pageSrc.includes("<PremiumCollectionPage");
   assert.ok(mounted, `${pagePath}: TryOneMoreBar not mounted`);
 }
 

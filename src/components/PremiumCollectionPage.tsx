@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- cross-page links use native <a href> for full-document Mediavine navigation (PR #410) */
 import TryNext from "@/components/TryNext";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import SubEntryFor from "@/components/subs/SubEntryFor";
 import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar";
 import Navbar from "@/components/Navbar";
@@ -141,6 +142,7 @@ export default function PremiumCollectionPage({ config }: { config: PremiumColle
             </section>
 
             <PremiumPromptTool config={config} initialItemId={initialItem?.id} initialDateLabel={initialDateLabel} />
+            <TryOneMoreBar path={config.path} />
             <div className="max-w-3xl mx-auto px-4 sm:px-6"><SubEntryFor path={config.path} /></div>
             <TryNext path={config.path} />
 
