@@ -51,9 +51,9 @@ const pages = [
     path: "/random-animal-generator",
     title: animalTitle,
     description: animalDesc,
-    expectedTitle: "Random Animal Generator: Pictures, Facts & Habitat (Free)",
+    expectedTitle: "Random Animal Generator: 380+ Free Pictures & Fun Facts",
     expectedDesc:
-      "Free random animal generator: 380+ real animals with pictures & fun facts. Filter by habitat, type or kids-friendly, draw up to 12 with no repeats.",
+      "Free random animal generator online: draw 1–12 of 380+ real animals with pictures & fun facts in 1 click. Filter habitat, type or kids—zero signup.",
     sitemapToken: "random-animal-generator",
   },
   {

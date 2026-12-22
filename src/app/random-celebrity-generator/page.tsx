@@ -13,10 +13,12 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-celebrity-generator";
-const UPDATED = "2026-12-16";
-const TITLE = "Random Celebrity Generator — 160+ Famous People Picker";
+const UPDATED = "2026-12-22";
+// Old title (rollback, 2026-12-22 Item #2000, 54 chars): "Random Celebrity Generator — 160+ Famous People Picker"
+// Old desc  (rollback, 2026-12-22 Item #2000, 151 chars): "Free random celebrity generator with 160+ actors, musicians, athletes, icons & historical figures. Draw 1–10 at once for Charades, Pictionary & writing."
+const TITLE = "Random Celebrity Generator: Free 160+ Famous People Picker";
 const DESCRIPTION =
-  "Free random celebrity generator with 160+ actors, musicians, athletes, icons & historical figures. Draw 1–10 at once for Charades, Pictionary & writing.";
+  "Free random celebrity generator: draw 1–10 of 160+ actors, musicians, athletes & icons in 1 click for Charades, Pictionary & trivia. Zero signup.";
 
 const SOCIAL = generatorSocial({
   card: "random-character-generator",
@@ -101,8 +103,8 @@ export default function RandomCelebrityGeneratorPage() {
       path={PATH}
       schemaType="SoftwareApplication"
       name="Random Celebrity Generator"
-      heading={["Random Celebrity", "Generator"]}
-      intro={`Draw 1–10 globally recognizable famous people from ${CELEBRITIES.length} curated Actors, Musicians, Athletes, Icons & Historical Figures — complete with era, field, short bio, one-click re-roll, and Charades/Pictionary tips.`}
+      heading={["Random Celebrity Generator:", "160+ Free Famous People"]}
+      intro={`Use this free online random celebrity generator to draw 1–10 instant picks from ${CELEBRITIES.length} curated Actors, Musicians, Athletes, Icons & Historical Figures—complete with era, bio, 1-click re-roll, and Charades/Pictionary tips. Zero signup.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}

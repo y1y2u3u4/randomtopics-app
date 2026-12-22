@@ -397,11 +397,13 @@ export const THIS_OR_THAT_COLLECTIONS: ThisOrThatCollection[] = [
   {
     slug: "christmas",
     path: "/this-or-that/christmas",
-    h1: "Christmas This or That Questions",
-    title: "Christmas This or That: 48 Holiday Questions",
-    description: "48 Christmas this or that questions for family, class and parties: gifts, trees, movies, cookies and traditions. Random generator plus the full clean list, free.",
-    keywords: ["christmas this or that", "christmas this or that questions", "this or that christmas", "holiday this or that", "christmas would you rather"],
-    lead: "A two-choice question is the easiest way to start a Christmas conversation. These 48 picks cover gifts, decorations, food, movies and traditions, and they stay clear of budgets, beliefs and anything you would not ask in front of kids or coworkers.",
+    // Old title (rollback, 2026-12-22 Item #2000, 44 chars): "Christmas This or That: 48 Holiday Questions"
+    // Old desc  (rollback, 2026-12-22 Item #2000, 161 chars): "48 Christmas this or that questions for family, class and parties: gifts, trees, movies, cookies and traditions. Random generator plus the full clean list, free."
+    h1: "This or That Christmas Edition Questions",
+    title: "This or That Christmas Edition: 48 Free Holiday Questions",
+    description: "Play This or That Christmas & Holiday Edition free online: 48 clean family, party & class picks for gifts, food, movies & traditions. Zero signup.",
+    keywords: ["this or that christmas edition", "this or that holiday edition", "christmas this or that", "christmas this or that questions", "this or that christmas", "holiday this or that", "christmas would you rather"],
+    lead: "Play This or That Christmas & Holiday Edition free online with instant 1-click draws and zero signup. These 48 clean picks cover gifts, decorations, food, movies, and traditions for families, classrooms, and holiday parties.",
     emoji: "🎄",
     qotdCategory: "funny",
     related: [
@@ -491,6 +493,7 @@ export const THIS_OR_THAT_COLLECTIONS: ThisOrThatCollection[] = [
       { question: "What if someone in the group does not celebrate Christmas?", answer: "Use the December question of the day instead. These questions assume a Christmas setting. The food, movie and game picks can still work at a winter party if you skip the tree and gift ones." },
       { question: "How many questions should I use at a party?", answer: "Five to ten. Quick picks stay funny when they stay short. Stop while people still want another one, then switch to Christmas trivia or charades." },
       { question: "Do you have longer Christmas dilemmas?", answer: "Yes. Christmas would you rather has 48 either-or situations, and the Christmas question of the day has 40 prompts you can run one per morning." },
+      { question: "What is in this This or That Christmas & Holiday Edition?", answer: "This free online holiday edition includes 48 clean two-choice questions grouped into four themes—Gifts, Tree/Lights/Music, Food & Movies, and Traditions—with an instant random picker and full copyable list, no signup needed." },
     ],
   },
 ];
