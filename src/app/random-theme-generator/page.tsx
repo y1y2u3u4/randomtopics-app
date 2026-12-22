@@ -9,8 +9,10 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 const PATH = "/random-theme-generator";
 // Old title (rollback, 2026-12-15 #1559, 56 chars): `Random Theme Generator: ${THEMES.length} Themes for Parties & Writing`
 // Old desc  (rollback, 2026-12-15 #1559, 194 chars): `Free random theme generator with ${THEMES.length}+ themes for parties, writing, drawing, photography, events, classrooms and game jams. Filter by use and mood, draw without repeats, copy or share.`
-const TITLE = `Random Theme Generator: ${THEMES.length}+ Free Party, Art & Story Ideas`;
-const DESCRIPTION = `Free instant random theme generator: ${THEMES.length}+ themes for parties, art, writing, photos & game jams. Filter by use & mood, no repeats, no signup.`;
+// Old title (rollback, 2026-12-22 Item #2000, 58 chars): `Random Theme Generator: ${THEMES.length}+ Free Party, Art & Story Ideas`
+// Old desc  (rollback, 2026-12-22 Item #2000, 147 chars): `Free instant random theme generator: ${THEMES.length}+ themes for parties, art, writing, photos & game jams. Filter by use & mood, no repeats, no signup.`
+const TITLE = `Random Theme Generator: Give Me a Theme (${THEMES.length}+ Free Ideas)`;
+const DESCRIPTION = `Give me a theme fast: free random theme generator picks ${THEMES.length}+ party, art, writing, photo & game jam ideas in 1 click. Filter by mood, zero signup.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -51,6 +53,10 @@ const FAQ = [
     question: "Can I use the themes commercially?",
     answer: "Yes. A theme is an idea, not a finished work, so you can use any of them for a product, book, event or video without credit. What you make with it is yours.",
   },
+  {
+    question: "Can you give me a random theme right now?",
+    answer: `Yes. Tap Generate above for an instant theme from ${THEMES.length}+ curated party, art, writing, photography, event, classroom, and game jam ideas—each with a one-line starter angle, zero repeats, and no signup.`,
+  },
 ];
 
 export default function RandomThemeGeneratorPage() {
@@ -60,9 +66,9 @@ export default function RandomThemeGeneratorPage() {
       path={PATH}
       name="Random Theme Generator"
       heading={["Random Theme Generator:", "Free Instant Ideas"]}
-      intro={`${THEMES.length}+ curated themes for parties, art, writing, photography & game jams — click Generate for instant ideas, filter by mood, zero repeats, no signup.`}
+      intro={`Give me a theme in 1 click: roll ${THEMES.length}+ curated themes for parties, art, writing, photography & game jams—each with a starter idea, mood filters, zero repeats, and zero signup.`}
       description={DESCRIPTION}
-      updated="2026-12-15"
+      updated="2026-12-22"
       faq={FAQ}
       related={[
         { href: "/random-drawing-generator", label: "Random drawing generator" },

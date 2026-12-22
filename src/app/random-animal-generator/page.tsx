@@ -14,8 +14,10 @@ import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 
 const PATH = "/random-animal-generator";
-const TITLE = "Random Animal Generator: Pictures, Facts & Habitat (Free)";
-const DESCRIPTION = "Free random animal generator: 380+ real animals with pictures & fun facts. Filter by habitat, type or kids-friendly, draw up to 12 with no repeats.";
+// Old title (rollback, 2026-12-22 Item #2000, 57 chars): "Random Animal Generator: Pictures, Facts & Habitat (Free)"
+// Old desc  (rollback, 2026-12-22 Item #2000, 148 chars): "Free random animal generator: 380+ real animals with pictures & fun facts. Filter by habitat, type or kids-friendly, draw up to 12 with no repeats."
+const TITLE = "Random Animal Generator: 380+ Free Pictures & Fun Facts";
+const DESCRIPTION = "Free random animal generator online: draw 1–12 of 380+ real animals with pictures & fun facts in 1 click. Filter habitat, type or kids—zero signup.";
 
 const SOCIAL = generatorSocial({ card: "random-animal-generator", title: TITLE, description: DESCRIPTION, alt: "Random Animal Generator — illustrated animals with fun facts" });
 
@@ -68,6 +70,10 @@ const FAQ = [
     answer:
       "Yes. The page address updates with your filters and results, so Copy share link sends someone exactly the same animals. Copy results gives you a plain-text list for a worksheet or chat.",
   },
+  {
+    question: "Can I generate a random animal with a picture and fun fact free online?",
+    answer: `Yes. Tap Generate above to draw 1–12 of ${ANIMALS.length}+ real animals free online—every card includes an illustration, habitat, animal class, and a verified fun fact with no repeats and zero signup.`,
+  },
 ];
 
 const CLASS_ROWS: [string, string][] = [
@@ -111,10 +117,10 @@ export default function RandomAnimalGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Animal Generator"
-      heading={["Random Animal", "Generator"]}
-      intro={`Give me a random animal: tap Generate for one of ${ANIMALS.length}+ real animals, each with a picture and a fun fact. Filter by type or habitat, get one or a dozen, no repeats. Free, no sign-up.`}
+      heading={["Random Animal Generator:", "380+ Free Pictures & Facts"]}
+      intro={`Use this free online random animal generator to draw 1–12 of ${ANIMALS.length}+ real animals in 1 click—each with a picture, habitat, and fun fact. Filter by type, habitat, or kids-friendly with no repeats and zero signup.`}
       description={DESCRIPTION}
-      updated="2026-10-10"
+      updated="2026-12-22"
       faq={[...FAQ, ...faqForSchema(ANIMAL_BOOST.faq)]}
       afterTool={ANSWER}
       related={[

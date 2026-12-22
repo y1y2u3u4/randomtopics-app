@@ -22,9 +22,11 @@ import { CONVERSATION_BOOST } from "@/data/rankBoost";
 // ISR: hourly, so the server-rendered "today's starter" changes each UTC day.
 export const revalidate = 3600;
 
-const TITLE = "Random Conversation Generator: 320 Topics to Talk About (2026)";
+// Old title (rollback, 2026-12-22 Item #2000, 62 chars): "Random Conversation Generator: 320 Topics to Talk About (2026)"
+// Old desc  (rollback, 2026-12-22 Item #2000, 161 chars): "Today's conversation starter is ready at the top. Tap for 320 random conversation topics for dates, friends, work, parties and ESL, each with follow-up points. Free."
+const TITLE = "Random Conversation Generator: 320 Topics to Talk About";
 const DESCRIPTION =
-  "Today's conversation starter is ready at the top. Tap for 320 random conversation topics for dates, friends, work, parties and ESL, each with follow-up points. Free.";
+  "Need topics to talk about? Free random conversation generator with 320 instant starters & follow-up points for dates, friends, work & ESL. No login.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -123,12 +125,12 @@ export default function ConversationPage() {
         <TopicGenerator
           initialMode="conversation"
           title="Conversation Topic Generator"
-          subtitle="Out of things to talk about? Tap for a random conversation topic for dates, friends, work, parties or ESL practice, then keep it going with a follow-up."
+          subtitle="Need topics to talk about? Tap for 1 of 320 free instant conversation starters for dates, friends, work, parties, or ESL—each with follow-up points and zero signup."
         />
         <NextGenerator path="/conversation" />
         <div className="max-w-3xl mx-auto px-4 sm:px-6"><SubEntry product="bot" href="/slack-icebreaker-bot" text="Want a question like this posted to your team’s Slack, Discord or Teams channel every morning? Set it up in 2 minutes, free for 7 days." cta="Set up the icebreaker bot" /></div>
-        <DirectAnswer question="What is a random conversation generator?">
-          A random conversation generator gives you something to talk about in one tap, so a chat never stalls. This one has 320 conversation topics for dates, friends, work, parties and ESL practice, each with follow-up talking points. Filter by category and depth; no topic repeats until you have seen them all. Free, with no signup.
+        <DirectAnswer question="What are good random topics to talk about right now?">
+          A random conversation generator gives you topics to talk about in 1 click, so a chat never stalls. Draw from 320 free conversation starters for dates, friends, work, parties, and ESL practice—each with follow-up talking points, category/depth filters, no repeats, and zero signup.
         </DirectAnswer>
         <TryNext path="/conversation" />
 

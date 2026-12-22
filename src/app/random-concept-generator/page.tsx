@@ -8,8 +8,10 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/random-concept-generator";
-const TITLE = `Random Concept Generator — ${CONCEPTS.length} Concepts for Art, Stories & Games`;
-const DESCRIPTION = `Free random concept generator: ${CONCEPTS.length} hand-written concepts for drawing, story writing, game design, inventions and abstract ideas, each with a "try this" prompt. Filter by type and get 10 random concepts per click.`;
+// Old title (rollback, 2026-12-22 Item #2000, 68 chars): `Random Concept Generator — ${CONCEPTS.length} Concepts for Art, Stories & Games`
+// Old desc  (rollback, 2026-12-22 Item #2000, 225 chars): `Free random concept generator: ${CONCEPTS.length} hand-written concepts for drawing, story writing, game design, inventions and abstract ideas, each with a "try this" prompt. Filter by type and get 10 random concepts per click.`
+const TITLE = `Random Concept Generator: ${CONCEPTS.length} Free Art, Story & Game Ideas`;
+const DESCRIPTION = `Free random concept generator: draw 10 of ${CONCEPTS.length} art, story, game, product & abstract ideas in 1 click—each with a starter step. No repeats, no login.`;
 
 const SOCIAL = generatorSocial({ card: "book-idea-generator", title: TITLE, description: DESCRIPTION, alt: "Random Concept Generator — art, story, game and product concepts" });
 
@@ -49,6 +51,10 @@ const FAQ = [
     question: "Can I use these for game jams or design class?",
     answer: "Yes. The game design concepts are small enough to build in a weekend, and the product concepts suit design thinking and invention lessons. For a jam theme in one or two words, try the random theme generator.",
   },
+  {
+    question: "Can you give me a random concept for art, stories, or games in 1 click?",
+    answer: `Yes. Click Generate above to roll 10 fresh concepts at once from ${CONCEPTS.length} hand-written art, story, game design, product, and abstract prompts—each paired with a concrete "try this" next step, free online with no login.`,
+  },
 ];
 
 export default function RandomConceptGeneratorPage() {
@@ -57,10 +63,10 @@ export default function RandomConceptGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Concept Generator"
-      heading={["Random Concept", "Generator"]}
-      intro={`Give me a random concept: get 10 at a time from ${CONCEPTS.length} hand-written ideas for art, stories, games, inventions and abstract themes — each with a "try this" prompt. Free, no sign-up.`}
+      heading={["Random Concept Generator:", `${CONCEPTS.length} Free Art, Story & Game Ideas`]}
+      intro={`Generate 10 instant random concepts in 1 click from ${CONCEPTS.length} hand-written art, story, game design, product, and abstract ideas—each with a concrete "try this" step. Free online, no repeats, zero signup.`}
       description={DESCRIPTION}
-      updated="2026-11-08"
+      updated="2026-12-22"
       faq={FAQ}
       inShort={
         <>

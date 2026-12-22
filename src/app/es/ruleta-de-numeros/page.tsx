@@ -6,9 +6,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/es/ruleta-de-numeros";
-const TITLE = "Ruleta de Números — Gira y Saldrá un Número al Azar";
+// Old title (rollback, 2026-12-22 Item #2000, 51 chars): "Ruleta de Números — Gira y Saldrá un Número al Azar"
+// Old desc  (rollback, 2026-12-22 Item #2000, 184 chars): "Ruleta de números para sorteos, juegos y clase. Empieza del 1 al 20 y cambia a del 1 al 10, del 1 al 36 o del 0 al 9. Quita el número ganador para no repetir. Gratis y sin registro."
+const TITLE = "Ruleta de Números Gratis Online: 1 al 100 (Sin Registro)";
 const DESCRIPTION =
-  "Ruleta de números para sorteos, juegos y clase. Empieza del 1 al 20 y cambia a del 1 al 10, del 1 al 36 o del 0 al 9. Quita el número ganador para no repetir. Gratis y sin registro.";
+  "Gira la ruleta de números aleatorios gratis online: del 1 al 10, 1 al 20, 1 al 36 o 1 al 100 al instante. Quita ganadores sin repetir, sin registro.";
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i)).join("\n");
 const ONE_TO_10 = range(1, 10);
@@ -43,10 +45,10 @@ export default function RuletaDeNumerosPage() {
       locale="es"
       path={PATH}
       name="Ruleta de números"
-      heading={["Ruleta de", "números"]}
-      intro="Gira y cae un número al azar. Cambia el rango, quita ganadores y comparte la misma ruleta."
+      heading={["Ruleta de Números:", "Gira Gratis del 1 al 100"]}
+      intro="Gira la ruleta de números gratis online y saca un número al azar al instante: elige 1 al 10, 1 al 20, 1 al 36 o 1 al 100, quita ganadores sin repetir y sin registro."
       description={DESCRIPTION}
-      updated="2026-11-13"
+      updated="2026-12-22"
       faq={FAQ}
       inShort="La ruleta empieza del 1 al 20. Pulsa Girar y cada número tiene la misma probabilidad. Los botones cambian a del 1 al 10, del 1 al 36 o del 0 al 9, y puedes escribir cualquier otra lista. Quitar al ganador evita repeticiones. Es gratis, no pide registro y la lista se queda en tu navegador."
       related={[
