@@ -113,6 +113,8 @@ export default function WheelOfNamesPage() {
       afterTool={<WheelFamilyLinks path={PATH} />}
       inShort="Spin this free Wheel of Names random name picker in 1 click—paste up to 200 names (or import a CSV) and press Spin for a fair random winner. Remove winners after each draw, set custom slice weights, shuffle or sort, and copy a link that reopens the same wheel—100% free, no login, and your names stay in your browser."
       related={[
+        { href: "/random-flower-generator", label: "Random flower generator" },
+        { href: "/bakery-name-generator", label: "Bakery name generator" },
         { href: "/classroom-name-picker-wheel", label: "Classroom name picker wheel" },
         { href: "/instagram-giveaway-picker", label: "Instagram giveaway picker" },
         { href: "/secret-santa-generator", label: "Secret Santa generator" },

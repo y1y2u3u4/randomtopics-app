@@ -1414,6 +1414,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Podcast Name Generator" },
     detail: { en: "No-AI podcast titles & taglines by topic, style, length & keyword" },
   },
+  {
+    href: "/random-flower-generator",
+    emoji: "🌸",
+    label: { en: "Random Flower Generator" },
+    detail: { en: "120 real flowers with colors, bloom seasons, symbolism & care hints" },
+  },
+  {
+    href: "/bakery-name-generator",
+    emoji: "🥐",
+    label: { en: "Bakery Name Generator" },
+    detail: { en: "No-AI bakery & patisserie names (15,120 combos) across 10 themes + taglines" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
