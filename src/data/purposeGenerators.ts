@@ -328,11 +328,13 @@ export const PURPOSE_GENERATORS = {
     name: "Presentation Topic Generator",
     emoji: "📊",
     title: "Presentation Topic Generator",
-    metaTitle: "Presentation Topic Generator — Random Presentation Ideas",
+    // Old metaTitle (rollback, 2026-12-22 Item #2006, 56 chars): "Presentation Topic Generator — Random Presentation Ideas"
+    // Old metaDescription (rollback, 2026-12-22 Item #2006, 164 chars): "Generate presentation topic ideas by audience and difficulty. Each result includes a clear angle for school, work, science, or culture presentations. Free, no signup."
+    metaTitle: "Presentation Topic Generator: Random Presentation Topics",
     metaDescription:
-      "Generate presentation topic ideas by audience and difficulty. Each result includes a clear angle for school, work, science, or culture presentations. Free, no signup.",
+      "Free random presentation topics generator: pick school, work, science or culture topics with slide angles & difficulty filters. Instant, no login.",
     subtitle:
-      "Pick an audience and difficulty, then get a presentation-ready idea with a clear angle you can turn into slides.",
+      "Generate random presentation topics by audience and difficulty — every idea comes with a clear slide angle for school, work, science, or culture. Free, no login.",
     actionLabel: "Generate Presentation Ideas",
     resultLabel: "Your presentation idea",
     applicationCategory: "EducationApplication",

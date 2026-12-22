@@ -116,8 +116,8 @@ const ROUTES = [
     locale: "en",
     file: "src/app/free-fire-name-generator/page.tsx",
     component: "src/components/generators/FreeFireNameGenerator.tsx",
-    expectedTitle: "Free Fire Name Generator — Stylish FF Names & Symbols (Copy & Paste)",
-    checkTitleMax60: false, // Existing page title preserved untouched per SOP 3.0
+    expectedTitle: "Free Fire Name Generator: Stylish FF Symbols (Copy Paste)",
+    checkTitleMax60: true, // Tightened to 57 chars in Item #2006 (2026-12-22)
     expectedNext: ["/roblox-font-generator", "/username-generator", "/fancy-text-generator"],
   },
   {
