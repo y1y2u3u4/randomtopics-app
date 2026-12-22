@@ -77,8 +77,8 @@ const pages = [
       "GERMAN_SURNAMES.length": gn.GERMAN_SURNAMES.length,
     },
     startsWith: "German Name Generator",
-    titleMust: ["Male", "Female", "Surnames", "Meanings"],
-    descMust: ["authentic", "male", "female", "surnames", "meanings"],
+    titleMust: ["107", "First", "40", "Surnames", "Free"],
+    descMust: ["real", "male", "female", "surnames", "meanings", "no login"],
   },
 ];
 

@@ -91,7 +91,7 @@ for (let m = 0; m < 12; m++) {
 }
 assert.equal(
   qotdMeta.description,
-  "See today's Question of the Day (QOTD) & vote live—1-click copy for class, Slack, Teams, kids & friends, or spin 120 daily ideas. Free, no login.",
+  "Today's free Question of the Day (QOTD) for class, work, Slack & kids—updated daily with live vote, 1-click copy & 120 curated prompts. No login.",
   "/question-of-the-day description mismatch",
 );
 assert.ok(qotdMeta.description.length >= 140 && qotdMeta.description.length <= 148);

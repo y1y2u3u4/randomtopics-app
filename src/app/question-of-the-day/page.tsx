@@ -44,11 +44,13 @@ export const revalidate = 3600;
 // Old desc (rollback, 2026-12-19 Wave-34 #1835, 148 chars): `See today's Question of the Day (QOTD) + live vote now—1-click copy for class, Slack, kids & group chats, or spin 120 instant ideas. Free, no login.`
 // (2026-12-20 Wave-43 #1901, 50-51 chars): `Question of the Day (${day}): QOTD for Class & Work`
 // Old desc (rollback, 2026-12-20 Wave-43 #1901, 141 chars): `Today's free Question of the Day (QOTD) + live vote for classrooms, teams, Slack & friends—1-click copy or spin 120 daily prompts. No login.`
+// (2026-12-22 Wave-46 #1987, 50-51 chars): `Question of the Day (${day}): Today's QOTD + Vote`
+// Old desc (rollback, 2026-12-22 Wave-46 #1987, 145 chars): `See today's Question of the Day (QOTD) & vote live—1-click copy for class, Slack, Teams, kids & friends, or spin 120 daily ideas. Free, no login.`
 export function generateMetadata(): Metadata {
   const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return withSocial({
-    title: { absolute: `Question of the Day (${day}): Today's QOTD + Vote` },
-    description: `See today's Question of the Day (QOTD) & vote live—1-click copy for class, Slack, Teams, kids & friends, or spin 120 daily ideas. Free, no login.`,
+    title: { absolute: `Question of the Day (${day}): Free QOTD + 120 Ideas` },
+    description: `Today's free Question of the Day (QOTD) for class, work, Slack & kids—updated daily with live vote, 1-click copy & 120 curated prompts. No login.`,
     keywords: [
       "question of the day",
       "question of the day ideas",

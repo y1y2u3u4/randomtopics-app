@@ -50,7 +50,7 @@ const pages = [
     title: extractConst(hcSrc, "TITLE", { "HEADCANONS.length": headcanonsCount }),
     desc: extractConst(hcSrc, "DESCRIPTION", { "HEADCANONS.length": headcanonsCount }),
     startsWith: "Headcanon Generator",
-    titleHooks: [String(headcanonsCount), "Free", "No Login"],
+    titleHooks: [String(headcanonsCount), "Free", "Any Name"],
     h1Check: () => hcSrc.includes('heading={["Headcanon Generator:", `${HEADCANONS.length} Free Character & OC Ideas`]}'),
   },
   {
@@ -66,8 +66,8 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator",
-    titleHooks: [`${lastNamesCount}+`, "Surnames", "Free 485+"],
-    descHooks: [`${lastNamesCount}+`, `${lastNamesOrigins} origins`, "No login"],
+    titleHooks: [`${lastNamesCount}`, "Surnames", "485 Real"],
+    descHooks: [`${lastNamesCount}`, `${lastNamesOrigins} origins`, "No login"],
     h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'),
   },
   {

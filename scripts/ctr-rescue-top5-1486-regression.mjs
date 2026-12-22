@@ -97,7 +97,7 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    titleHooks: ["Pick 1–20 of 195 Flags", "195 Flags (Free)"],
     descHooks: ["random country generator", "continent filter", "flag, capital, world map", "195", "1–20", "no repeats", "no login"],
     h1Check: () =>
       countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
@@ -112,8 +112,8 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator",
-    titleHooks: ["Free", `${charadesCount} Free Random Words`, "No Popups"],
-    descHooks: ["Free charades generator", String(charadesCount), "actable words", "hide-word timer", "no login"],
+    titleHooks: ["Free", `${charadesCount} Free Words`, "Printable"],
+    descHooks: ["Instant free charades generator", String(charadesCount), "actable words", "hide-word timer", "no login"],
     h1Check: () =>
       charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words') &&
       charadesSrc.includes("Deal free random charades words in 1 tap"),

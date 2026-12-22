@@ -98,7 +98,7 @@ const pages = [
     desc: esConvDesc,
     startsWith: "Temas de Conversación",
     titleHooks: ["320 Ideas", "320 Ideas"],
-    descHooks: ["temas de conversación gratis: 320 preguntas", "en 1 clic", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
+    descHooks: ["temas de conversación gratis con 320 preguntas", "copia al instante", "16 categorías", "pareja", "amigos", "whatsapp", "sin registro"],
     extraCheck: () =>
       esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("compactMobileHero") &&
@@ -116,8 +116,8 @@ const pages = [
     title: charadesTitle,
     desc: charadesDesc,
     startsWith: "Charades Generator:",
-    titleHooks: ["Free", `${charadesCount} Free Random Words`, "No Popups"],
-    descHooks: ["free charades generator", "random actable words", `${charadesCount} random actable words`, `${charadesCats} category`, "easy–hard filters", "hide-word timer", "popup-free play", "no login"],
+    titleHooks: ["Free", `${charadesCount} Free Words`, "Printable"],
+    descHooks: ["free charades generator", "actable words", `${charadesCount} actable words`, `${charadesCats} categories`, "kids & adults", "hide-word timer", "printable cards", "no login"],
     extraCheck: () =>
       charadesSrc.includes('Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words') &&
       charadesSrc.includes("<FaqSchema") &&

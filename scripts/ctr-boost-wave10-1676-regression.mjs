@@ -92,10 +92,10 @@ assert.ok(nickDesc.length >= 135 && nickDesc.length <= 155, `/nickname-generator
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title must start with "Nickname Generator:": ${nickTitle}`);
 assert.ok(!nickTitle.includes("| RandomTopics"), "/nickname-generator must not append brand suffix");
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["150+", "Free", "Nickname Ideas", "Maker"]) {
+for (const h of ["150", "Free", "Gaming Ideas", "Ideas"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["free instant nickname generator", "150+", "cute, cool, funny & gaming picks", "50 custom nicknames", "no login"]) {
+for (const h of ["free nickname generator", "150", "cute, cool, funny, gaming & bff picks", "50 custom nicknames", "no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
 assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}'), "/nickname-generator H1 mismatch");

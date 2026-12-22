@@ -45,7 +45,7 @@ assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation ti
 for (const h of ["320 Ideas", "320 Ideas"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["generador de temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["generador de temas de conversación gratis con 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title must match metadata title");
@@ -104,10 +104,10 @@ assert.ok(nickTitle.length >= 50 && nickTitle.length <= 58, `/nickname-generator
 assert.ok(nickDesc.length >= 140 && nickDesc.length <= 148, `/nickname-generator desc ${nickDesc.length}/140-148: ${nickDesc}`);
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title prefix: ${nickTitle}`);
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["150+", "Free", "Nickname Ideas", "Maker"]) {
+for (const h of ["150", "Free", "Gaming Ideas", "Ideas"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["free instant nickname generator", "cute, cool, funny & gaming picks", "150+", "50 custom nicknames", "no login"]) {
+for (const h of ["free nickname generator", "cute, cool, funny, gaming & bff picks", "150", "50 custom nicknames", "no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
 assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}'), "/nickname-generator H1 mismatch");
@@ -124,10 +124,10 @@ assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator ti
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Surnames", "Free 485+"]) {
+for (const h of ["485", "Surnames", "485 Real"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["free last name generator: roll 1–20", "22 origins with meanings", "1–20", "stories & rpgs", "1-click copy", "no login"]) {
+for (const h of ["free last name generator: roll 1–20", "22 origins", "1–20", "irish, italian, japanese", "1-click copy", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
 assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 mismatch");

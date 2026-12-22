@@ -70,7 +70,7 @@ assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation ti
 for (const h of ["320 Ideas", "320 Ideas"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["temas de conversación gratis: 320 preguntas", "en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["temas de conversación gratis con 320 preguntas", "copia al instante", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
@@ -96,10 +96,10 @@ const lnDesc = extractConst(lnSrc, "DESCRIPTION");
 assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator title ${lnTitle.length}/50-58: ${lnTitle}`);
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
-for (const h of ["485+", "Surnames", "Free 485+"]) {
+for (const h of ["485", "Surnames", "485 Real"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["free last name generator: roll 1–20", "1–20", "meanings", "22 origins with meanings", "22 origins", "no login"]) {
+for (const h of ["free last name generator: roll 1–20", "1–20", "meanings", "22 origins", "22 origins", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
 assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 aligned");

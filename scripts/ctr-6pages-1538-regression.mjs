@@ -108,7 +108,7 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    titleHooks: ["Pick 1–20 of 195 Flags", "195 Flags (Free)"],
     descHooks: ["random country generator", "continent filter", "flag, capital, world map", "195", "1–20", "no repeats", "no login"],
     h1Check: () =>
       countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
@@ -123,7 +123,7 @@ const pages = [
     desc: esDesc,
     startsWith: "Temas de Conversación",
     titleHooks: ["320 Ideas", "320 Ideas"],
-    descHooks: ["temas de conversación gratis: 320 preguntas", "en 1 clic", "16 categorías", "WhatsApp", "sin registro"],
+    descHooks: ["temas de conversación gratis con 320 preguntas", "copia al instante", "16 categorías", "WhatsApp", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("<FaqSchema"),

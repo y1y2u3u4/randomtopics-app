@@ -69,10 +69,10 @@ assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator de
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.ok(!lnTitle.includes("| RandomTopics"), "/last-name-generator must not append brand suffix");
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485+", "Surnames", "Free 485+"]) {
+for (const h of ["485", "Surnames", "485 Real"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["free last name generator: roll 1–20", "1–20", "meanings", "22 origins with meanings", "22 origins", "no login"]) {
+for (const h of ["free last name generator: roll 1–20", "1–20", "meanings", "22 origins", "22 origins", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
 assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 aligned");

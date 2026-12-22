@@ -26,8 +26,8 @@ const PAGES = [
   {
     route: "/charades",
     file: "src/app/charades/page.tsx",
-    expectedTitle: `Charades Generator: ${CHARADES_WORDS.length} Free Random Words (No Popups)`,
-    expectedDesc: `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
+    expectedTitle: `Charades Generator: ${CHARADES_WORDS.length} Free Words, Timer & Printable`,
+    expectedDesc: `Instant free charades generator: ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (kids & adults) with hide-word timer, team scores & printable cards. No login.`,
     needles: [
       'Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words',
       "clean, popup-free screen. No login.",
@@ -37,9 +37,9 @@ const PAGES = [
   {
     route: "/last-name-generator",
     file: "src/app/last-name-generator/page.tsx",
-    expectedTitle: "Last Name Generator: Free 485+ Random Surnames (1-Click)",
+    expectedTitle: "Last Name Generator: 485 Real Surnames & Meanings (Free)",
     expectedDesc:
-      "Free last name generator: roll 1–20 of 485+ real random surnames across 22 origins with meanings & 1-click copy for stories & RPGs. No login.",
+      "Free last name generator: roll 1–20 of 485 real surnames across 22 origins (Irish, Italian, Japanese & more) with meanings & 1-click copy. No login.",
     needles: [
       'heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}',
       "Roll 1–20 real random last names in 1 click",
@@ -49,9 +49,9 @@ const PAGES = [
   {
     route: "/nickname-generator",
     file: "src/app/nickname-generator/page.tsx",
-    expectedTitle: "Nickname Generator: 150+ Free Nickname Ideas & Maker",
+    expectedTitle: "Nickname Generator: 150 Free Cute, Cool & Gaming Ideas",
     expectedDesc:
-      "Free instant nickname generator & nickname ideas: roll 150+ cute, cool, funny & gaming picks or enter a name for 50 custom nicknames. No login.",
+      "Free nickname generator: roll 150 cute, cool, funny, gaming & BFF picks—or type any name for 50 custom nicknames. 1-click copy, free, no login.",
     needles: [
       'heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}',
       "Find a catchy nickname fast",
@@ -61,9 +61,9 @@ const PAGES = [
   {
     route: "/random-country-generator",
     file: "src/app/random-country-generator/page.tsx",
-    expectedTitle: "Random Country Generator: Free 195 Countries, Flags & Map",
+    expectedTitle: "Random Country Generator: Pick 1–20 of 195 Flags (Free)",
     expectedDesc:
-      "Free random country generator: pick 1–20 of all 195 UN countries in 1 click with flag, capital, world map & continent filter. No repeats, no login.",
+      "Free random country generator: pick 1–20 of 195 UN countries in 1 click with flag, capital, world map & 6-continent filter. No repeats, no login.",
     needles: [
       'heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}',
       "Pick 1 to 20 random countries in 1 click from all 195 UN nations",
@@ -73,9 +73,9 @@ const PAGES = [
   {
     route: "/es/conversation",
     file: "src/app/es/conversation/page.tsx",
-    expectedTitle: "Temas de Conversación Gratis: 320 Ideas (Pareja y Amigos)",
+    expectedTitle: "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)",
     expectedDesc:
-      "Generador de temas de conversación gratis: 320 preguntas en 16 categorías para pareja, amigos, citas o WhatsApp. Copia en 1 clic, sin registro.",
+      "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro.",
     needles: [
       'title="Temas de Conversación Gratis: 320 Ideas para Hablar"',
       "Elige entre 320 temas de conversación al azar en 16 categorías",

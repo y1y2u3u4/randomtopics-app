@@ -70,8 +70,8 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Free 485+"],
-    descHooks: ["real random surnames", "485+", "22 origins", "meanings", "no login"],
+    titleHooks: ["485", "Surnames", "485 Real"],
+    descHooks: ["real surnames", "485", "22 origins", "meanings", "no login"],
     extraCheck: () =>
       lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&

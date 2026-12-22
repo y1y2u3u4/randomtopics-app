@@ -74,7 +74,7 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    titleHooks: ["Pick 1–20 of 195 Flags", "195 Flags (Free)"],
     descHooks: ["195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"],
     extra: () =>
       countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
@@ -112,8 +112,8 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 18, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day (",
-    titleHooks: ["QOTD", "Today's QOTD + Vote"],
-    descHooks: ["see today's question of the day (qotd)", "vote live", "120 daily ideas", "class, slack, teams, kids & friends", "1-click copy", "no login"],
+    titleHooks: ["QOTD", "Free QOTD + 120 Ideas"],
+    descHooks: ["today's free question of the day (qotd)", "live vote", "120 curated prompts", "class, work, slack & kids", "1-click copy", "no login"],
     extra: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
       qotdSrc.includes("Today’s free Question of the Day (QOTD) is ready below") &&

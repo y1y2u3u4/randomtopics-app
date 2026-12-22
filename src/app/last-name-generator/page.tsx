@@ -36,9 +36,11 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-19 #1859 Wave-38, 144 chars): "Filter 485+ real last names by 22 origins & style, roll 1–20 for writing or characters, and batch copy with meanings in 1 click. Free, no login."
 // Old title (rollback, 2026-12-20 #1913 Wave-44, 58 chars): "Last Name Generator: Free Instant 485+ Surnames (No Login)"
 // Old desc  (rollback, 2026-12-20 #1913 Wave-44, 144 chars): "Generate 1–20 random last names in 1 click from 485+ real surnames across 22 origins with meanings—ideal for stories, RPGs & characters. No login."
-const TITLE = "Last Name Generator: Free 485+ Random Surnames (1-Click)";
+// Old title (rollback, 2026-12-22 Wave-46 #1987, 56 chars): "Last Name Generator: Free 485+ Random Surnames (1-Click)"
+// Old desc  (rollback, 2026-12-22 Wave-46 #1987, 141 chars): "Free last name generator: roll 1–20 of 485+ real random surnames across 22 origins with meanings & 1-click copy for stories & RPGs. No login."
+const TITLE = "Last Name Generator: 485 Real Surnames & Meanings (Free)";
 const DESCRIPTION =
-  "Free last name generator: roll 1–20 of 485+ real random surnames across 22 origins with meanings & 1-click copy for stories & RPGs. No login.";
+  "Free last name generator: roll 1–20 of 485 real surnames across 22 origins (Irish, Italian, Japanese & more) with meanings & 1-click copy. No login.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — 485+ real surnames by origin and meaning" });
 

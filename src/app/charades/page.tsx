@@ -38,9 +38,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-16 #1607, 150 chars): `Free charades generator: tap to deal ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (easy–hard) with hide-word timer, team scores & print cards. No login.`
   // Old title (rollback, 2026-12-17 #1673, 55 chars): `Charades Generator: Free ${CHARADES_WORDS.length} Words + Timer (No Signup)`
   // Old desc  (rollback, 2026-12-17 #1673, 148 chars): `Free charades generator: 1-tap deal ${CHARADES_WORDS.length} actable words across ${CHARADES_CATEGORIES.length} categories (kids–adults) with hide-word timer, team scores & cards. No signup.`
-  title: { absolute: `Charades Generator: ${CHARADES_WORDS.length} Free Random Words (No Popups)` },
+  // Old title (rollback, 2026-12-22 Wave-46 #1987, 53 chars): `Charades Generator: ${CHARADES_WORDS.length} Free Random Words (No Popups)`
+  // Old desc  (rollback, 2026-12-22 Wave-46 #1987, 143 chars): `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`
+  title: { absolute: `Charades Generator: ${CHARADES_WORDS.length} Free Words, Timer & Printable` },
   description:
-    `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
+    `Instant free charades generator: ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (kids & adults) with hide-word timer, team scores & printable cards. No login.`,
   keywords: [
     "free charades word generator",
     "charades generator",
@@ -565,7 +567,7 @@ export default function CharadesPage() {
               "@type": "WebApplication",
               name: "Charades Generator",
               url: `${SITE_URL}/charades`,
-              description: `Free charades generator: deal ${CHARADES_WORDS.length} random actable words with ${CHARADES_CATEGORIES.length} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
+              description: `Instant free charades generator: ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (kids & adults) with hide-word timer, team scores & printable cards. No login.`,
               applicationCategory: "GameApplication",
               operatingSystem: "Any",
               inLanguage: "en",

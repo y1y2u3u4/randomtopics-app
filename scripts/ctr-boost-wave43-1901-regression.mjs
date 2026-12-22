@@ -50,10 +50,10 @@ assert.ok(nickTitle.length >= 50 && nickTitle.length <= 58, `/nickname-generator
 assert.ok(nickDesc.length >= 140 && nickDesc.length <= 148, `/nickname-generator desc ${nickDesc.length}/140-148: ${nickDesc}`);
 assert.ok(nickTitle.startsWith("Nickname Generator:"), `/nickname-generator title prefix: ${nickTitle}`);
 assert.match(nickSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/nickname-generator must use title.absolute");
-for (const h of ["Nickname Generator:", "150+", "Free", "Nickname Ideas", "Maker"]) {
+for (const h of ["Nickname Generator:", "150", "Free", "Gaming Ideas", "Ideas"]) {
   assert.ok(nickTitle.includes(h), `/nickname-generator title missing "${h}" -> ${nickTitle}`);
 }
-for (const h of ["free instant nickname generator", "150+", "cute, cool, funny & gaming picks", "50 custom nicknames", "no login"]) {
+for (const h of ["free nickname generator", "150", "cute, cool, funny, gaming & bff picks", "50 custom nicknames", "no login"]) {
   assert.ok(nickDesc.toLowerCase().includes(h), `/nickname-generator desc missing "${h}" -> ${nickDesc}`);
 }
 assert.ok(nickSrc.includes('heading={["Nickname Generator:", "150+ Free Nickname Ideas & Custom Name Maker"]}'), "/nickname-generator H1 mismatch");
@@ -87,10 +87,10 @@ for (let m = 0; m < 12; m++) {
 const qotdTitleSample = qotdTitleTpl.replace("${day}", "Dec 20, 2026");
 assert.ok(qotdDesc.length >= 140 && qotdDesc.length <= 148, `/question-of-the-day desc ${qotdDesc.length}/140-148: ${qotdDesc}`);
 assert.ok(qotdTitleSample.startsWith("Question of the Day ("), `/question-of-the-day title prefix: ${qotdTitleSample}`);
-for (const h of ["Question of the Day", "QOTD", "Today's QOTD + Vote"]) {
+for (const h of ["Question of the Day", "QOTD", "Free QOTD + 120 Ideas"]) {
   assert.ok(qotdTitleSample.includes(h), `/question-of-the-day title missing "${h}" -> ${qotdTitleSample}`);
 }
-for (const h of ["see today's question of the day (qotd)", "vote live", "class, slack, teams, kids & friends", "1-click copy", "120 daily ideas", "no login"]) {
+for (const h of ["today's free question of the day (qotd)", "live vote", "class, work, slack & kids", "1-click copy", "120 curated prompts", "no login"]) {
   assert.ok(qotdDesc.toLowerCase().includes(h), `/question-of-the-day desc missing "${h}" -> ${qotdDesc}`);
 }
 assert.ok(qotdSrc.includes('Question <span className="gradient-text">of the Day</span>'), "/question-of-the-day H1 intact");
@@ -135,7 +135,7 @@ assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation ti
 for (const h of ["320 Ideas", "320 Ideas"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["generador de temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["generador de temas de conversación gratis con 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");

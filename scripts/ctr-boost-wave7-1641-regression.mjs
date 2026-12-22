@@ -77,8 +77,8 @@ const pages = [
     desc: extractConst(lnSrc, "DESCRIPTION"),
     maxDesc: 152,
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Free 485+"],
-    descHooks: ["Free last name generator: roll 1–20", "485+", "22 origins", "22 origins", "no login"],
+    titleHooks: ["485", "Surnames", "485 Real"],
+    descHooks: ["Free last name generator: roll 1–20", "485", "22 origins", "22 origins", "no login"],
     extraCheck: () =>
       lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}') &&
       lnSrc.includes("compactHeroOnMobile") &&
