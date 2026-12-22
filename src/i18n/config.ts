@@ -277,6 +277,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/podcast-name-generator",
   "/random-flower-generator",
   "/bakery-name-generator",
+  "/random-dessert-generator",
+  "/random-cocktail-generator",
   "/hunger-games-name-generator",
   "/town-name-generator",
   "/village-name-generator",

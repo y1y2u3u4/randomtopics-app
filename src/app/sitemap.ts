@@ -289,6 +289,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/hunger-games-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-21" });
   entries.push({ path: "/random-flower-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-22" });
   entries.push({ path: "/bakery-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-22" });
+  entries.push({ path: "/random-dessert-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-23" });
+  entries.push({ path: "/random-cocktail-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-23" });
   entries.push({ path: "/town-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/village-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });

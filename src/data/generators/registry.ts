@@ -1426,6 +1426,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Bakery Name Generator" },
     detail: { en: "No-AI bakery & patisserie names (15,120 combos) across 10 themes + taglines" },
   },
+  {
+    href: "/random-dessert-generator",
+    emoji: "🍰",
+    label: { en: "Random Dessert Generator" },
+    detail: { en: "120 real desserts by category, flavor, prep effort & diet tags + pairings" },
+  },
+  {
+    href: "/random-cocktail-generator",
+    emoji: "🍹",
+    label: { en: "Random Cocktail Generator" },
+    detail: { en: "120 cocktails & zero-proof mocktails by spirit, flavor & mixing method" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

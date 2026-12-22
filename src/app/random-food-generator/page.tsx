@@ -107,6 +107,8 @@ export default function RandomFoodGeneratorPage() {
       }
       related={[
         { href: "/food-wheel", label: "Food wheel spinner" },
+        { href: "/random-dessert-generator", label: "Random dessert generator" },
+        { href: "/random-cocktail-generator", label: "Random cocktail generator" },
         { href: "/decision-maker", label: "Decision maker" },
         { href: "/yes-or-no-wheel", label: "Yes or no wheel" },
         { href: "/spin-the-wheel", label: "Spin the wheel" },
@@ -137,6 +139,9 @@ export default function RandomFoodGeneratorPage() {
             <li><strong>Learn to cook</strong> — pick one new dish a week from a cuisine you&apos;ve never tried.</li>
             <li><strong>Party games</strong> — food rounds of <a href="/this-or-that" className={linkClass}>this or that</a> or{" "}
               <a href="/would-you-rather" className={linkClass}>would you rather</a>.</li>
+            <li><strong>Complete the menu</strong> — pair your main dish with a sweet pick from the{" "}
+              <a href="/random-dessert-generator" className={linkClass}>random dessert generator</a> or a drink from the{" "}
+              <a href="/random-cocktail-generator" className={linkClass}>random cocktail generator</a>.</li>
           </ul>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note={"Three ways people use the filters:"} sets={EXAMPLES} />

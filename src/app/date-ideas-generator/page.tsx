@@ -62,6 +62,8 @@ export default function DateIdeasGeneratorPage() {
       compactHeroOnMobile
       related={[
         { href: "/date-night-generator", label: "Date night generator" },
+        { href: "/random-dessert-generator", label: "Random dessert generator" },
+        { href: "/random-cocktail-generator", label: "Random cocktail generator" },
         { href: "/topics/first-date-conversation-topics", label: "First date conversation topics" },
         { href: "/couples-daily-question", label: "Couples daily question" },
       ]}
