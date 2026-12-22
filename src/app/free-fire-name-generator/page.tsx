@@ -5,12 +5,15 @@ import FreeFireNameGenerator, { FreeFireSymbols } from "@/components/generators/
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/free-fire-name-generator";
-const TITLE = "Free Fire Name Generator — Stylish FF Names & Symbols (Copy & Paste)";
-const DESCRIPTION = "Create Free Fire names with stylish fonts and symbols. Preview your nickname in a lobby card, use the 12-character check and try one-tap copy for any style.";
+// Old title (rollback, 2026-12-22 Item #2006, 69 chars): "Free Fire Name Generator — Stylish FF Names & Symbols (Copy & Paste)"
+// Old desc  (rollback, 2026-12-22 Item #2006, 161 chars): "Create Free Fire names with stylish fonts and symbols. Preview your nickname in a lobby card, use the 12-character check and try one-tap copy for any style."
+const TITLE = "Free Fire Name Generator: Stylish FF Symbols (Copy Paste)";
+const DESCRIPTION = "Free Fire name generator with 24+ stylish FF fonts & symbols (꧁༒...༒꧂, ★, ツ). Preview in a lobby card, check the 12-char limit & copy in 1 tap.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
+  keywords: ["free fire name generator", "ff name generator", "free fire stylish name", "free fire symbols", "ff nickname copy paste", "stylish name for free fire"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },
   openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL + PATH, siteName: "Random Topics", type: "website" },
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
@@ -42,7 +45,7 @@ export default function FreeFirePage() {
       intro="Type your nickname or roll random ideas across Pro, Clan, Girl, Boy & Sweaty styles with Unicode borders (꧁༒...༒꧂, ★, ツ, 么), one-tap copy, and a saved shortlist."
       compactHeroOnMobile
       description={DESCRIPTION}
-      updated="2026-12-14"
+      updated="2026-12-22"
       faq={FAQ}
       inShort="Type any name or tap Random FF name to generate 24 stylish Free Fire nicknames with Unicode fonts and borders like ꧁༒...༒꧂, ★, ツ, and 么 across Pro, Clan, Girl, Boy, and Sweaty styles. Check the 12-character counter, pin favorites locally, and copy in one tap."
       related={[

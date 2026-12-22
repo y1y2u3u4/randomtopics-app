@@ -7,8 +7,10 @@ import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/pictionary-word-generator";
-const TITLE = `Pictionary Word Generator: ${PICTIONARY_WORDS.length} Words, Easy to Hard + Timer`;
-const DESCRIPTION = `Free Pictionary word generator: ${PICTIONARY_WORDS.length} drawable words in animals, objects, actions and movies, easy to hard. 60-second timer, team scores and a projector mode.`;
+// Old title (rollback, 2026-12-22 Item #2006, 62 chars): `Pictionary Word Generator: ${PICTIONARY_WORDS.length} Words, Easy to Hard + Timer`
+// Old desc  (rollback, 2026-12-22 Item #2006, 168 chars): `Free Pictionary word generator: ${PICTIONARY_WORDS.length} drawable words in animals, objects, actions and movies, easy to hard. 60-second timer, team scores and a projector mode.`
+const TITLE = `Pictionary Word Generator: ${PICTIONARY_WORDS.length} Words + 60s Timer (Free)`;
+const DESCRIPTION = `Free Pictionary word generator: draw ${PICTIONARY_WORDS.length} easy, medium & hard Pictionary words in 4 themes with a 60s timer, team scores & projector mode. No login.`;
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -46,6 +48,10 @@ const FAQ = [
     question: "Is there a list of all the words?",
     answer: "Yes — the full printable Pictionary word list is on its own page, sorted by theme and difficulty, with copy and print buttons.",
   },
+  {
+    question: "Can I generate random Pictionary words with a timer and no login?",
+    answer: `Yes. Draw from ${PICTIONARY_WORDS.length} easy, medium, and hard Pictionary words across animals, objects, actions, and movies with a built-in 30/60/90-second timer, team scoreboard, and no repeats — 100% free with no login or app download.`,
+  },
 ];
 
 const COMPARE = [
@@ -65,9 +71,9 @@ export default function PictionaryWordGeneratorPage() {
       path={PATH}
       name="Pictionary Word Generator"
       heading={["Pictionary Word", "Generator"]}
-      intro="Random words to draw, from easy to hard. Pick a theme, show the word to the drawer, start the 60-second timer and keep score for two teams."
+      intro={`Draw ${PICTIONARY_WORDS.length} free Pictionary words from easy to hard across 4 themes — hide the word from guessers, run the 60-second timer, and keep team score with no login.`}
       description={DESCRIPTION}
-      updated="2026-10-19"
+      updated="2026-12-22"
       faq={FAQ}
       inShort={
         <>
