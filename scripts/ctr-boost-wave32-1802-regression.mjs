@@ -56,18 +56,18 @@ const headsTitle = extractConst(headsSrc, "TITLE");
 const headsDesc = extractConst(headsSrc, "DESCRIPTION");
 assert.ok(headsTitle.length >= 50 && headsTitle.length <= 58, `/heads-or-tails title ${headsTitle.length}/50-58: ${headsTitle}`);
 assert.ok(headsDesc.length >= 140 && headsDesc.length <= 148, `/heads-or-tails desc ${headsDesc.length}/140-148: ${headsDesc}`);
-assert.ok(headsTitle.startsWith("Heads or Tails Flip:"), `/heads-or-tails title prefix: ${headsTitle}`);
+assert.ok(headsTitle.startsWith("Heads or Tails:"), `/heads-or-tails title prefix: ${headsTitle}`);
 assert.ok(!headsTitle.includes("| RandomTopics") && !headsTitle.includes("| Random Topics"), "/heads-or-tails must not append brand suffix");
 assert.match(headsSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/heads-or-tails must use title.absolute");
-for (const h of ["Heads or Tails Flip", "Free", "Instant", "50/50", "No Login"]) {
+for (const h of ["Heads or Tails", "Free Online", "50/50", "Coin Flip", "No Login"]) {
   assert.ok(headsTitle.includes(h), `/heads-or-tails title missing "${h}" -> ${headsTitle}`);
 }
-for (const h of ["heads or tails?", "50/50", "heads or tails flip", "1 click", "heads and tails", "best of 3, 5 or 7", "live streaks", "no signup"]) {
+for (const h of ["heads or tails", "free online", "50/50", "1 click", "instant", "head or tails", "best of 3/5/7", "streaks", "no signup"]) {
   assert.ok(headsDesc.toLowerCase().includes(h), `/heads-or-tails desc missing "${h}" -> ${headsDesc}`);
 }
-assert.ok(headsSrc.includes('heading={["Heads or Tails", "Flip Online (50/50)"]}'), "/heads-or-tails H1 mismatch");
+assert.ok(headsSrc.includes('heading={["Heads or Tails:", "Free Online 50/50 Coin Flip"]}'), "/heads-or-tails H1 mismatch");
 assert.ok(headsSrc.includes("compactHeroOnMobile"), "/heads-or-tails must enable compactHeroOnMobile");
-assert.ok(headsSrc.includes('updated="2026-12-19"'), "/heads-or-tails updated must be 2026-12-19");
+assert.ok(headsSrc.includes('updated="2026-12-22"'), "/heads-or-tails updated must be 2026-12-22");
 assert.ok(headsSrc.includes("How do I do an instant heads or tails flip online with no login?"), "/heads-or-tails missing Wave-32 FAQ");
 assert.ok(!headsSrc.includes("next/link"), "/heads-or-tails must use native <a href>");
 assert.equal((headsSrc.match(/<FaqSchema\b/g) || []).length, 0, "/heads-or-tails must rely on GeneratorPageShell FaqSchema");
