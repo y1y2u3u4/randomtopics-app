@@ -106,8 +106,8 @@ const pages = [
     title: extractConst(nickSrc, "TITLE"),
     desc: extractConst(nickSrc, "DESCRIPTION"),
     startsWith: "Nickname Generator:",
-    titleHooks: ["150+", "Free", "Nickname Ideas", "Maker"],
-    descHooks: ["free instant nickname generator", "cute, cool, funny & gaming picks", "150+", "50 custom nicknames", "no login"],
+    titleHooks: ["150", "Free", "Gaming Ideas", "Ideas"],
+    descHooks: ["free nickname generator", "cute, cool, funny, gaming & bff picks", "150", "50 custom nicknames", "no login"],
     linkTargets: [
       "/discord-name-generator",
       "/username-generator",

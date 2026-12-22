@@ -10,8 +10,10 @@ import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/german-name-generator";
 // Old title (rollback, 2026-12-02): `German Name Generator — ${GERMAN_GIVEN.length} First Names & ${GERMAN_SURNAMES.length} Surnames with Meanings`
-const TITLE = "German Name Generator: Male, Female & Surnames + Meanings";
-const DESCRIPTION = `Free German name generator: ${GERMAN_GIVEN.length} authentic male & female first names plus ${GERMAN_SURNAMES.length} surnames with meanings. Filter modern, classic or noble "von" names.`;
+// Old title (rollback, 2026-12-22 Wave-46 #1987, 57 chars): "German Name Generator: Male, Female & Surnames + Meanings"
+// Old desc  (rollback, 2026-12-22 Wave-46 #1987, 143 chars): `Free German name generator: ${GERMAN_GIVEN.length} authentic male & female first names plus ${GERMAN_SURNAMES.length} surnames with meanings. Filter modern, classic or noble "von" names.`
+const TITLE = `German Name Generator: ${GERMAN_GIVEN.length} First + ${GERMAN_SURNAMES.length} Surnames (Free)`;
+const DESCRIPTION = `Free German name generator: ${GERMAN_GIVEN.length} real male & female first names + ${GERMAN_SURNAMES.length} surnames with meanings. Modern, classic & noble "von" filters—free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "German Name Generator — German first names and surnames with meanings" });
 

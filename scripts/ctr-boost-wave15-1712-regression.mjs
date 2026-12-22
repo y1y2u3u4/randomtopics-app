@@ -112,8 +112,8 @@ const pages = [
     title: extractConst(wordSrc, "TITLE", { "WORDS.en.length": wordsEn }),
     desc: extractConst(wordSrc, "DESCRIPTION", { "WORDS.en.length": wordsEn }),
     startsWith: "Random Word Generator:",
-    titleHooks: ["Random Word Generator", "1–50", "Nouns, Verbs, A–Z"],
-    descHooks: ["random word generator", "1–50", String(wordsEn), "pictionary", "instant copy", "no login"],
+    titleHooks: ["Random Word Generator", "1–50", `${wordsEn} Free Words`],
+    descHooks: ["random word generator", "1–50", String(wordsEn), "pictionary", "copy", "no login"],
     minFaq: 6,
     extra: () =>
       wordSrc.includes('heading={["Random Word Generator:", "Free 1–50 Words by Type & Letter"]}') &&

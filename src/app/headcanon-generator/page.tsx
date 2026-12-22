@@ -15,8 +15,10 @@ const PATH = "/headcanon-generator";
 // Rollback 2026-12-22 (Item #1978 Wave-48):
 // Old title (rollback, 2026-12-22, 55 chars): `Headcanon Generator: ${HEADCANONS.length} Free Character Ideas (Instant)`
 // Old description (rollback, 2026-12-22, 153 chars): `Free instant headcanon generator with ${HEADCANONS.length} original character ideas across 6 moods for OCs, ships & fandoms. Type any name, copy 1–10. No signup.`
-const TITLE = `Headcanon Generator: Type Any Name (${HEADCANONS.length} Free, No Login)`;
-const DESCRIPTION = `Free headcanon generator: type any name to roll 1–10 of ${HEADCANONS.length} original OC, ship & fandom headcanons across 6 moods. 1-click copy, free, no login.`;
+// Old title (rollback, 2026-12-22 Wave-46 #1987, 55 chars): `Headcanon Generator: Type Any Name (${HEADCANONS.length} Free, No Login)`
+// Old description (rollback, 2026-12-22 Wave-46 #1987, 143 chars): `Free headcanon generator: type any name to roll 1–10 of ${HEADCANONS.length} original OC, ship & fandom headcanons across 6 moods. 1-click copy, free, no login.`
+const TITLE = `Headcanon Generator: ${HEADCANONS.length} Free OC & Ship Ideas (Any Name)`;
+const DESCRIPTION = `Free headcanon generator: enter any character name for 1–10 of ${HEADCANONS.length} original OC, ship & fandom headcanons in 6 moods. 1-click copy, no login.`;
 
 const SOCIAL = generatorSocial({ card: "headcanon-generator", title: TITLE, description: DESCRIPTION, alt: "Headcanon Generator — headcanons for any character" });
 

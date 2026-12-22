@@ -21,8 +21,8 @@ const PAGES = [
   {
     route: "/headcanon-generator",
     file: "src/app/headcanon-generator/page.tsx",
-    expectedTitle: `Headcanon Generator: Type Any Name (${HEADCANONS.length} Free, No Login)`,
-    expectedDesc: `Free headcanon generator: type any name to roll 1–10 of ${HEADCANONS.length} original OC, ship & fandom headcanons across 6 moods. 1-click copy, free, no login.`,
+    expectedTitle: `Headcanon Generator: ${HEADCANONS.length} Free OC & Ship Ideas (Any Name)`,
+    expectedDesc: `Free headcanon generator: enter any character name for 1–10 of ${HEADCANONS.length} original OC, ship & fandom headcanons in 6 moods. 1-click copy, no login.`,
     needles: [
       'heading={["Headcanon Generator:", `${HEADCANONS.length} Free Character & OC Ideas`]}',
       "Is this headcanon generator free to use with any character name and no login?",
@@ -50,8 +50,8 @@ const PAGES = [
   {
     route: "/random-word-generator",
     file: "src/app/random-word-generator/page.tsx",
-    expectedTitle: "Random Word Generator: Free 1–50 Words (Nouns, Verbs, A–Z)",
-    expectedDesc: `Free random word generator: roll 1–50 of ${WORDS.en.length} real English words by noun, verb, adjective, letter, length or Pictionary. Instant copy, no login.`,
+    expectedTitle: `Random Word Generator: ${WORDS.en.length} Free Words (1–50 Instant)`,
+    expectedDesc: `Free random word generator: draw 1–50 of ${WORDS.en.length} English words—filter nouns, verbs, adjectives, A–Z letter, length or Pictionary. Copy, no login.`,
     needles: [
       'heading={["Random Word Generator:", "Free 1–50 Words by Type & Letter"]}',
       "Roll 1–50 random words in 1 click",

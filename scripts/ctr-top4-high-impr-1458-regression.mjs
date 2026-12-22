@@ -85,9 +85,9 @@ const pages = [
     path: "/es/conversation",
     title: esTitle,
     desc: esDesc,
-    startsWith: "Temas de Conversación Gratis: 320 Ideas (Pareja y Amigos)",
+    startsWith: "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)",
     titleHooks: ["320 Ideas", "320 Ideas"],
-    descHooks: ["temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "sin registro"],
+    descHooks: ["temas de conversación gratis con 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("Elige entre 320 temas de conversación al azar en 16 categorías"),

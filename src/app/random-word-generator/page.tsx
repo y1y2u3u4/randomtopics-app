@@ -17,8 +17,10 @@ const PATH = "/random-word-generator";
 // Rollback 2026-12-22 (Item #1978 Wave-48):
 // Old title (rollback, 2026-12-22, 55 chars): `Random Word Generator: 1–50 Free Words (${WORDS.en.length}, No Login)`
 // Old desc  (rollback, 2026-12-22, 148 chars): `Free 1-click random word generator: draw 1–50 words from ${WORDS.en.length} nouns, verbs, adjectives & Pictionary picks. No repeats, instant copy, no login.`
-const TITLE = "Random Word Generator: Free 1–50 Words (Nouns, Verbs, A–Z)";
-const DESCRIPTION = `Free random word generator: roll 1–50 of ${WORDS.en.length} real English words by noun, verb, adjective, letter, length or Pictionary. Instant copy, no login.`;
+// Old title (rollback, 2026-12-22 Wave-46 #1987, 58 chars): "Random Word Generator: Free 1–50 Words (Nouns, Verbs, A–Z)"
+// Old desc  (rollback, 2026-12-22 Wave-46 #1987, 144 chars): `Free random word generator: roll 1–50 of ${WORDS.en.length} real English words by noun, verb, adjective, letter, length or Pictionary. Instant copy, no login.`
+const TITLE = `Random Word Generator: ${WORDS.en.length} Free Words (1–50 Instant)`;
+const DESCRIPTION = `Free random word generator: draw 1–50 of ${WORDS.en.length} English words—filter nouns, verbs, adjectives, A–Z letter, length or Pictionary. Copy, no login.`;
 
 const SOCIAL = generatorSocial({ card: "random-word-generator", title: TITLE, description: DESCRIPTION, alt: "Random Word Generator — dictionary with word cards" });
 

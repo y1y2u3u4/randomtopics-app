@@ -89,8 +89,8 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator:",
-    titleHooks: ["485+", "Surnames", "Free 485+"],
-    descHooks: ["free last name generator: roll 1–20", "1–20", "22 origins with meanings", "stories & rpgs", "1-click copy", "no login"],
+    titleHooks: ["485", "Surnames", "485 Real"],
+    descHooks: ["free last name generator: roll 1–20", "1–20", "22 origins", "irish, italian, japanese", "1-click copy", "no login"],
     linkTargets: ["/surname-generator", "/random-name-generator", "/middle-name-generator", "/character-name-generator", "/random-character-generator", "/fantasy-name-generator", "/dnd-name-generator", "/paladin-name-generator", "/discord-name-generator"],
     checkLinks: (href) => lnSrc.includes(`"${href}"`),
     extra: () =>

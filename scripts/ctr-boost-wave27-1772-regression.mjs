@@ -124,7 +124,7 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator:",
-    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    titleHooks: ["Pick 1–20 of 195 Flags", "195 Flags (Free)"],
     descHooks: ["195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"],
     relatedHrefs: ["/random-city-generator", "/random-state-generator", "/random-date-generator", "/wheel-of-names", "/spin-the-wheel", "/question-of-the-day", "/scattergories-list-generator", "/country-name-generator", "/random-food-generator", "/speech"],
     extra: () =>

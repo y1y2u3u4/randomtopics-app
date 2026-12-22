@@ -95,10 +95,10 @@ assert.ok(countryTitle.length >= 50 && countryTitle.length <= 58, `/random-count
 assert.ok(countryDesc.length >= 140 && countryDesc.length <= 148, `/random-country-generator desc ${countryDesc.length}/140-148: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Random Country Generator:"), `/random-country-generator title prefix: ${countryTitle}`);
 assert.match(countrySrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-country-generator must use title.absolute");
-for (const h of ["195 Countries, Flags & Map", "Free 195 Countries"]) {
+for (const h of ["Pick 1–20 of 195 Flags", "195 Flags (Free)"]) {
   assert.ok(countryTitle.includes(h), `/random-country-generator title missing "${h}" -> ${countryTitle}`);
 }
-for (const h of ["pick 1–20 of all 195 un countries in 1 click", "195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"]) {
+for (const h of ["pick 1–20 of 195 un countries in 1 click", "195 un countries", "1 click", "continent filter", "flag, capital, world map", "no repeats", "no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(h), `/random-country-generator desc missing "${h}" -> ${countryDesc}`);
 }
 assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}'), "/random-country-generator H1 mismatch");

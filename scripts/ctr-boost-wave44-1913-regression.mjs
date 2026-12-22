@@ -92,10 +92,10 @@ assert.ok(countryTitle.length >= 50 && countryTitle.length <= 58, `/random-count
 assert.ok(countryDesc.length >= 140 && countryDesc.length <= 148, `/random-country-generator desc ${countryDesc.length}/140-148: ${countryDesc}`);
 assert.ok(countryTitle.startsWith("Random Country Generator:"), `/random-country-generator title prefix: ${countryTitle}`);
 assert.match(countrySrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-country-generator must use title.absolute");
-for (const h of ["195 Countries, Flags & Map", "Free 195 Countries"]) {
+for (const h of ["Pick 1–20 of 195 Flags", "195 Flags (Free)"]) {
   assert.ok(countryTitle.includes(h), `/random-country-generator title missing "${h}" -> ${countryTitle}`);
 }
-for (const h of ["pick 1–20 of all 195 un countries in 1 click", "195 un countries", "flag, capital, world map & continent filter", "no repeats", "no login"]) {
+for (const h of ["pick 1–20 of 195 un countries in 1 click", "195 un countries", "flag, capital, world map & 6-continent filter", "no repeats", "no login"]) {
   assert.ok(countryDesc.toLowerCase().includes(h), `/random-country-generator desc missing "${h}" -> ${countryDesc}`);
 }
 assert.ok(countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}'), "/random-country-generator H1 mismatch");
@@ -118,10 +118,10 @@ assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator ti
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["Free 485+", "485+ Random Surnames", "(1-Click)"]) {
+for (const h of ["485 Real", "485 Real Surnames", "(Free)"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["free last name generator: roll 1–20 of 485+ real random surnames", "485+ real random surnames", "22 origins with meanings", "stories & rpgs", "no login"]) {
+for (const h of ["free last name generator: roll 1–20 of 485 real surnames", "485 real surnames", "22 origins", "irish, italian, japanese", "no login"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
 assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 mismatch");

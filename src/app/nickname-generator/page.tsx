@@ -25,9 +25,11 @@ const UPDATED = "2026-12-21";
 // Old desc  (rollback, 2026-12-19 #1859 Wave-38, 145 chars): "1-click nickname generator for cute, cool, funny, gaming & couple nicknames: roll 150+ ideas or enter a name for 50 custom picks. Free, no login."
 // Old title (rollback, 2026-12-20 #1883 Wave-42, 56 chars): "Nickname Generator: Cool, Cute & Gaming Nicknames (Free)"
 // Old desc  (rollback, 2026-12-20 #1883 Wave-42, 141 chars): "Free instant nickname generator: roll 150+ cool, cute, gaming & funny nicknames, or type any name for 50 custom picks. 1-click copy, no login."
-const TITLE = "Nickname Generator: 150+ Free Nickname Ideas & Maker";
+// Old title (rollback, 2026-12-22 Wave-46 #1987, 52 chars): "Nickname Generator: 150+ Free Nickname Ideas & Maker"
+// Old desc  (rollback, 2026-12-22 Wave-46 #1987, 143 chars): "Free instant nickname generator & nickname ideas: roll 150+ cute, cool, funny & gaming picks or enter a name for 50 custom nicknames. No login."
+const TITLE = "Nickname Generator: 150 Free Cute, Cool & Gaming Ideas";
 const DESCRIPTION =
-  "Free instant nickname generator & nickname ideas: roll 150+ cute, cool, funny & gaming picks or enter a name for 50 custom nicknames. No login.";
+  "Free nickname generator: roll 150 cute, cool, funny, gaming & BFF picks—or type any name for 50 custom nicknames. 1-click copy, free, no login.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",

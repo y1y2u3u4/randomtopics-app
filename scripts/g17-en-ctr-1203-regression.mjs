@@ -62,8 +62,8 @@ const pages = [
     path: "/charades",
     title: charadesTitle,
     description: charadesDesc,
-    expectedTitle: `Charades Generator: ${charadesCount} Free Random Words (No Popups)`,
-    expectedDesc: `Free charades generator: deal ${charadesCount} random actable words with ${charadesCats} category & easy–hard filters, hide-word timer & clean popup-free play. No login.`,
+    expectedTitle: `Charades Generator: ${charadesCount} Free Words, Timer & Printable`,
+    expectedDesc: `Instant free charades generator: ${charadesCount} actable words in ${charadesCats} categories (kids & adults) with hide-word timer, team scores & printable cards. No login.`,
     sitemapToken: "charades",
   },
   {

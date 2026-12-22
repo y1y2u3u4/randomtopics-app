@@ -36,9 +36,11 @@ const PATH = "/random-country-generator";
 // Old desc  (rollback, 2026-12-20 #1876 Wave-41, 145 chars): "Free instant random country generator: pick 1–20 of all 195 nations in 1 click—filter by continent with flag, capital & map. No repeats, no login."
 // Old title (rollback, 2026-12-20 #1913 Wave-44, 58 chars): "Random Country Generator: 195 Flags & Map (Free, No Login)"
 // Old desc  (rollback, 2026-12-20 #1913 Wave-44, 143 chars): "Pick 1–20 random countries in 1 click from all 195 UN nations—instant flag, capital, world map & continent filter. No repeats, free, no login."
-const TITLE = "Random Country Generator: Free 195 Countries, Flags & Map";
+// Old title (rollback, 2026-12-22 Wave-46 #1987, 57 chars): "Random Country Generator: Free 195 Countries, Flags & Map"
+// Old desc  (rollback, 2026-12-22 Wave-46 #1987, 146 chars): "Free random country generator: pick 1–20 of all 195 UN countries in 1 click with flag, capital, world map & continent filter. No repeats, no login."
+const TITLE = "Random Country Generator: Pick 1–20 of 195 Flags (Free)";
 const DESCRIPTION =
-  "Free random country generator: pick 1–20 of all 195 UN countries in 1 click with flag, capital, world map & continent filter. No repeats, no login.";
+  "Free random country generator: pick 1–20 of 195 UN countries in 1 click with flag, capital, world map & 6-continent filter. No repeats, no login.";
 
 const SOCIAL = generatorSocial({ card: "random-country-generator", title: TITLE, description: DESCRIPTION, alt: "Random Country Generator With Flag & Map — world flags" });
 

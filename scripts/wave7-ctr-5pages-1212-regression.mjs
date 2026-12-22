@@ -105,8 +105,8 @@ const pages = [
     title: qotdTitleTpl.replace("${day}", "Dec 12, 2026"),
     desc: qotdDesc,
     startsWith: "Question of the Day",
-    titleHooks: ["QOTD", "Today's QOTD + Vote"],
-    descHooks: ["QOTD", "vote live", "120 daily ideas", "1-click copy", "no login"],
+    titleHooks: ["QOTD", "Free QOTD + 120 Ideas"],
+    descHooks: ["QOTD", "live vote", "120 curated prompts", "1-click copy", "no login"],
     h1Check: () =>
       qotdSrc.includes('Question <span className="gradient-text">of the Day</span>') &&
       qotdSrc.includes("Today’s free Question of the Day (QOTD) is ready below") &&
@@ -117,7 +117,7 @@ const pages = [
     title: extractConst(countrySrc, "TITLE"),
     desc: extractConst(countrySrc, "DESCRIPTION"),
     startsWith: "Random Country Generator",
-    titleHooks: ["195 Countries, Flags & Map", "Free 195 Countries"],
+    titleHooks: ["Pick 1–20 of 195 Flags", "195 Flags (Free)"],
     descHooks: ["1–20", "flag, capital", "195", "continent filter", "flag, capital, world map", "no login"],
     h1Check: () =>
       countrySrc.includes('heading={["Random Country Generator:", "Pick 1–20 of 195 Countries, Flags & Map"]}') &&
@@ -130,7 +130,7 @@ const pages = [
     desc: esDesc,
     startsWith: "Temas de Conversación",
     titleHooks: ["320 Ideas", "320 Ideas"],
-    descHooks: ["temas de conversación gratis: 320 preguntas", "16 categorías", "pareja", "amigos", "sin registro"],
+    descHooks: ["temas de conversación gratis con 320 preguntas", "16 categorías", "pareja", "amigos", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("Elige entre 320 temas de conversación al azar en 16 categorías"),
