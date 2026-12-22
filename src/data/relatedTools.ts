@@ -295,6 +295,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-thing-generator", label: "Random Thing Generator", emoji: "🎲", blurb: "250 Everyday Objects, Weird, Drawing, Writing & Party random things with batch rolls, twists & favorites", groups: ["creative", "party"] },
   { href: "/random-bird-generator", label: "Random Bird Generator", emoji: "🦜", blurb: "120 real bird species across 6 categories & 7 habitats with plumage, wingspan, fun habits & favorites", groups: ["creative", "party"] },
   { href: "/podcast-name-generator", label: "Podcast Name Generator", emoji: "🎙️", blurb: "No-AI podcast title & tagline generator across 10 niches, 5 styles, length tiers & custom keywords", groups: ["names", "creative"] },
+  { href: "/random-flower-generator", label: "Random Flower Generator", emoji: "🌸", blurb: "120 curated real flowers across 6 categories, 7 colors & 4 seasons with symbolism, care hints & favorites", groups: ["creative", "party"] },
+  { href: "/bakery-name-generator", label: "Bakery Name Generator", emoji: "🥐", blurb: "No-AI bakery, cottage bakery & patisserie name generator across 10 themes (15,120 exact combos) + taglines", groups: ["names", "creative"] },
   { href: "/hunger-games-name-generator", label: "Hunger Games Name Generator", emoji: "🎟️", blurb: "Original Panem names by district, gender & style", groups: ["names", "creative"] },
 ];
 
