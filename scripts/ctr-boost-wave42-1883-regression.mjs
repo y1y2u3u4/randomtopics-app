@@ -163,16 +163,16 @@ assert.ok(rngTitle.length >= 50 && rngTitle.length <= 58, `/random-number-genera
 assert.ok(rngDesc.length >= 140 && rngDesc.length <= 148, `/random-number-generator desc ${rngDesc.length}/140-148: ${rngDesc}`);
 assert.ok(rngTitle.startsWith("Random Number Generator 1-100:"), `/random-number-generator title prefix: ${rngTitle}`);
 assert.match(rngSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-number-generator must use title.absolute");
-for (const h of ["Random Number Generator 1-100:", "Free 1-Click", "(No Repeats)"]) {
+for (const h of ["Random Number Generator 1-100:", "Free Instant", "(No Signup)"]) {
   assert.ok(rngTitle.includes(h), `/random-number-generator title missing "${h}" -> ${rngTitle}`);
 }
-for (const h of ["free 1-click random number generator 1-100", "any custom range", "1 or 2", "1–1,000 unique numbers", "no repeats", "sort, copy, csv", "no login"]) {
+for (const h of ["free online number generator 1-100", "custom range", "1 or 2", "1–1,000 unique numbers", "no repeats", "sort & csv", "no signup"]) {
   assert.ok(rngDesc.toLowerCase().includes(h), `/random-number-generator desc missing "${h}" -> ${rngDesc}`);
 }
-assert.ok(rngSrc.includes('heading={["Random Number Generator 1-100:", "Free 1-Click & Any Range"]}'), "/random-number-generator H1 mismatch");
-assert.ok(rngSrc.includes("Press Generate for an instant random number 1-100, or set any custom range (including 1 or 2)."), "/random-number-generator ATF hook mismatch");
+assert.ok(rngSrc.includes('heading={["Random Number Generator 1-100:", "Free Online Instant Picker"]}'), "/random-number-generator H1 mismatch");
+assert.ok(rngSrc.includes("Use this free online number generator 1-100 for instant results with zero signup:"), "/random-number-generator ATF hook mismatch");
 assert.ok(rngSrc.includes("compactHeroOnMobile"), "/random-number-generator compactHeroOnMobile intact");
-assert.ok(rngSrc.includes('updated="2026-12-20"'), "/random-number-generator updated date mismatch");
+assert.ok(rngSrc.includes('updated="2026-12-22"'), "/random-number-generator updated date mismatch");
 assert.equal((rngSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-number-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!rngSrc.includes("next/link"), "/random-number-generator must use native <a href>");
 assert.ok(rngSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/random-number-generator canonical/hreflang intact");

@@ -141,8 +141,8 @@ const pages = [
     title: extractConst(personSrc, "TITLE", { "JOBS.length": JOBS.length }),
     desc: extractConst(personSrc, "DESCRIPTION", { "JOBS.length": JOBS.length }),
     startsWith: "Random Person Generator:",
-    titleHooks: ["1–20 Profiles", `${JOBS.length} Jobs`, "Free"],
-    descHooks: ["generate a random person", "1–20 profiles", `${JOBS.length} jobs`, "look, trait, goal & secret", "filter genre, age & gender", "1-click copy", "no login"],
+    titleHooks: ["Free Online", "Profiles", "No Signup"],
+    descHooks: ["generate a random person", "free online", `${JOBS.length} jobs`, "look, trait, goal & secret", "1–20 profiles", "copy", "no signup"],
     linkTargets: [
       "/fake-person-generator",
       "/random-character-generator",
@@ -160,9 +160,9 @@ const pages = [
     checkLinks: (href) => personSrc.includes(`"${href}"`),
     extra: () =>
       /title:\s*\{\s*absolute:\s*TITLE\s*\}/.test(personSrc) &&
-      personSrc.includes('heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}') &&
+      personSrc.includes('heading={["Random Person Generator:", "Free Online Instant Profiles"]}') &&
       personSrc.includes("compactHeroOnMobile") &&
-      personSrc.includes('updated="2026-12-19"') &&
+      personSrc.includes('updated="2026-12-22"') &&
       personSrc.includes("How can I generate a random person profile for writing, drawing, or RPGs?") &&
       (personSrc.match(/<FaqSchema\b/g) || []).length === 0 &&
       personSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }") &&

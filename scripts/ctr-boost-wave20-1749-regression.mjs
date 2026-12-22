@@ -143,15 +143,15 @@ const personDesc = extractConst(personSrc, "DESCRIPTION", { "JOBS.length": JOBS.
 assert.ok(personTitle.length >= 50 && personTitle.length <= 58, `/random-person-generator title ${personTitle.length}/50-58: ${personTitle}`);
 assert.ok(personDesc.length >= 140 && personDesc.length <= 148, `/random-person-generator desc ${personDesc.length}/140-148: ${personDesc}`);
 assert.ok(personTitle.startsWith("Random Person Generator:"), `/random-person-generator title prefix: ${personTitle}`);
-for (const h of ["1–20 Profiles", `${JOBS.length} Jobs`, "Free"]) {
+for (const h of ["Free Online", "Profiles", "No Signup"]) {
   assert.ok(personTitle.includes(h), `/random-person-generator title missing "${h}" -> ${personTitle}`);
 }
-for (const h of ["generate a random person", "1–20 profiles", `${JOBS.length} jobs`, "look, trait, goal & secret", "filter genre, age & gender", "1-click copy", "no login"]) {
+for (const h of ["generate a random person", "free online", `${JOBS.length} jobs`, "look, trait, goal & secret", "1–20 profiles", "copy", "no signup"]) {
   assert.ok(personDesc.toLowerCase().includes(h), `/random-person-generator desc missing "${h}" -> ${personDesc}`);
 }
-assert.ok(personSrc.includes('heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}'), "/random-person-generator H1 aligned");
+assert.ok(personSrc.includes('heading={["Random Person Generator:", "Free Online Instant Profiles"]}'), "/random-person-generator H1 aligned");
 assert.ok(personSrc.includes("compactHeroOnMobile"), "/random-person-generator compactHeroOnMobile intact");
-assert.ok(personSrc.includes('updated="2026-12-19"'), "/random-person-generator updated date fresh");
+assert.ok(personSrc.includes('updated="2026-12-22"'), "/random-person-generator updated date fresh");
 assert.ok(personSrc.includes("How do I generate a random person instantly with a full profile?"), "/random-person-generator Wave-20 FAQ present");
 assert.ok(personSrc.includes('{ href: "/random-object-generator", label: "Random object generator" }'), "/random-person-generator cross-links /random-object-generator");
 assert.equal((personSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-person-generator delegates single <FaqSchema> to GeneratorPageShell");

@@ -24,22 +24,23 @@ const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 // 1. /random-person-generator
 const personSrc = read("src/app/random-person-generator/page.tsx");
 assert.match(personSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-person-generator: must use title.absolute");
-const personTitle = personSrc
-  .match(/const TITLE = `([^`]+)`;/)?.[1]
-  ?.replace("${JOBS.length}", String(JOBS.length));
+const personTitle = (
+  personSrc.match(/const TITLE = (?:"([^"]+)"|`([^`]+)`);/)?.[1] ??
+  personSrc.match(/const TITLE = (?:"([^"]+)"|`([^`]+)`);/)?.[2]
+)?.replace("${JOBS.length}", String(JOBS.length));
 const personDesc = personSrc
   .match(/const DESCRIPTION = `([^`]+)`;/)?.[1]
   ?.replace("${JOBS.length}", String(JOBS.length));
 assert.ok(personTitle && personTitle.length >= 50 && personTitle.length <= 58, `/random-person-generator title ${personTitle?.length}/50-58: ${personTitle}`);
 assert.ok(personDesc && personDesc.length >= 140 && personDesc.length <= 152, `/random-person-generator desc ${personDesc?.length}/140-152: ${personDesc}`);
 assert.ok(personTitle.startsWith("Random Person Generator:"), `/random-person-generator title prefix: ${personTitle}`);
-for (const h of ["1–20 Profiles", `${JOBS.length} Jobs`, "Free"]) assert.ok(personTitle.includes(h), `/random-person-generator title missing "${h}"`);
-for (const h of ["1–20 profiles", `${JOBS.length} jobs`, "Filter genre, age & gender", "no login"]) {
+for (const h of ["Free Online", "Profiles", "No Signup"]) assert.ok(personTitle.includes(h), `/random-person-generator title missing "${h}"`);
+for (const h of ["random person", "free online", `${JOBS.length} jobs`, "1–20 profiles", "no signup"]) {
   assert.ok(personDesc.toLowerCase().includes(h.toLowerCase()), `/random-person-generator desc missing "${h}"`);
 }
-assert.ok(personSrc.includes('heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}'), "/random-person-generator: H1 missing");
+assert.ok(personSrc.includes('heading={["Random Person Generator:", "Free Online Instant Profiles"]}'), "/random-person-generator: H1 missing");
 assert.ok(personSrc.includes("compactHeroOnMobile"), "/random-person-generator: compactHeroOnMobile must be enabled");
-assert.ok(personSrc.includes('updated="2026-12-19"'), "/random-person-generator: updated date must be 2026-12-19");
+assert.ok(personSrc.includes('updated="2026-12-22"'), "/random-person-generator: updated date must be 2026-12-22");
 assert.ok(personSrc.includes("Can I generate 10 or 20 random people at once?"), "/random-person-generator: batch FAQ missing");
 assert.ok(personSrc.includes("Can I filter random people by gender, age group or genre?"), "/random-person-generator: filter FAQ missing");
 assert.ok(personSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/random-person-generator: canonical/hreflang must stay intact");

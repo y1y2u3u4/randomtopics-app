@@ -7,10 +7,12 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/family-feud-game-maker";
-const UPDATED = "2026-12-13";
-const TITLE = "Family Feud Game Maker — Free Board, Questions & Strikes";
+const UPDATED = "2026-12-22";
+// Old title (rollback, 2026-12-22 #1997, 56 chars): "Family Feud Game Maker — Free Board, Questions & Strikes"
+// Old desc  (rollback, 2026-12-22 #1997, 141 chars): "Free Family Feud game maker with custom questions, point board, Team A/B scoreboard, 3 strikes buzzer and built-in party decks. Free, no signup."
+const TITLE = "Family Feud Maker: Free Online Game Board (No Signup)";
 const DESCRIPTION =
-  "Free Family Feud game maker with custom questions, point board, Team A/B scoreboard, 3 strikes buzzer and built-in party decks. Free, no signup.";
+  "Free online Family Feud game maker with instant board: 24 party rounds, custom questions, flip cards, 3-strike buzzer & Team A/B score. No signup.";
 
 const SOCIAL = generatorSocial({
   card: "bingo-card-generator",
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
+    "family feud maker",
     "family feud game maker",
     "family feud board online",
     "custom family feud generator",
@@ -81,18 +84,18 @@ export default function FamilyFeudGameMakerPage() {
       locale="en"
       path={PATH}
       name="Family Feud Game Maker"
-      heading={["Family Feud", "Game Maker"]}
-      intro={`Host a live survey game night in seconds: ${TOTAL_FEUD_ROUNDS} ready-to-play party rounds across ${FEUD_CATEGORIES.length} decks, a custom question & points builder, flip-to-reveal answer cards, 3 strikes (X) buzzer, and a live Team A vs. Team B scoreboard — 100% free.`}
+      heading={["Family Feud Maker:", "Free Online Game Board & Custom Questions"]}
+      intro={`Build and host a Family Feud game free online with instant results and zero signup: play ${TOTAL_FEUD_ROUNDS} built-in survey rounds across ${FEUD_CATEGORIES.length} decks or type custom questions and points, flip answer tiles, sound the 3-strike (X) buzzer, and track Team A vs. Team B live.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
       compactHeroOnMobile
       inShort={
         <>
-          This free Family Feud game maker gives party hosts an instant browser game board with {TOTAL_FEUD_ROUNDS}{" "}
-          built-in survey rounds across {FEUD_CATEGORIES.length} decks plus a custom question and point editor. Flip
-          numbered cards to reveal answers, track up to 3 strikes (X) with sound effects, switch between 1×/2×/3× point
-          multipliers, and award the round bank straight to Team A or Team B.
+          This free online Family Feud game maker launches an instant browser host board with zero signup—featuring{" "}
+          {TOTAL_FEUD_ROUNDS} built-in survey rounds across {FEUD_CATEGORIES.length} decks plus a custom question and
+          point editor. Flip numbered cards to reveal answers, track up to 3 strikes (X) with buzzer sound effects,
+          switch between 1×/2×/3× point multipliers, and award the round bank straight to Team A or Team B.
         </>
       }
       related={[

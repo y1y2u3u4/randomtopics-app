@@ -1063,11 +1063,13 @@ const P06: LocalePageConfig = {
   path: "/es/ideas-para-dibujar",
   enPath: "/random-drawing-generator",
   englishLabel: "Random Drawing Generator",
-  metaTitle: "{n} Ideas para Dibujar: Generador Aleatorio (2026)",
+  // Old metaTitle (rollback, 2026-12-22 #1997, 50 chars): "{n} Ideas para Dibujar: Generador Aleatorio (2026)"
+  // Old desc      (rollback, 2026-12-22 #1997, 154 chars): "{n} ideas para dibujar cuando te quedas sin inspiración: fáciles, de fantasía, animales, retos y más. Genera una idea al azar y empieza a dibujar, gratis."
+  metaTitle: "Ideas para Dibujar Gratis Online: {n} Ideas al Instante",
   description:
-    "{n} ideas para dibujar cuando te quedas sin inspiración: fáciles, de fantasía, animales, retos y más. Genera una idea al azar y empieza a dibujar, gratis.",
-  title: "Ideas para Dibujar",
-  lead: "{n} ideas para dibujar, de las fáciles a las más locas. Pulsa el botón, coge lápiz y papel, y no pares hasta terminar un boceto.",
+    "Generador gratis online de {n} ideas para dibujar al instante: fáciles, animales, fantasía y retos. Pulsa 1 clic y empieza a dibujar sin registro.",
+  title: "Ideas para Dibujar: Generador Gratis Online",
+  lead: "Saca una de {n} ideas para dibujar gratis online y al instante en 1 clic: dibujos fáciles, animales, fantasía, paisajes, personajes y retos. Sin registro ni descargas, listo para tu boceto.",
   buttonLabel: "Dame una idea",
   mode: "card",
   sibling: { label: "Ideas para dibujar", detail: "Generador aleatorio" },

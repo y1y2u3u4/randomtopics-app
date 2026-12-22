@@ -8,9 +8,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 const PATH = "/heads-or-tails";
 // Old title (rollback, 2026-12-13 Wave-11, 56 chars): "Heads or Tails — Free Instant 50/50 Coin Flip (No Login)"
 // Old desc  (rollback, 2026-12-13 Wave-11, 143 chars): "Heads or tails? Flip a fair 50/50 coin online in 1 click—call your side, play best of 3, 5 or 7 & track live streaks. Free, instant, no signup."
-const TITLE = "Heads or Tails Flip: Free Instant 50/50 Coin (No Login)";
+// Old title (rollback, 2026-12-19 Wave-32 #1802, 55 chars): "Heads or Tails Flip: Free Instant 50/50 Coin (No Login)"
+// Old desc  (rollback, 2026-12-19 Wave-32 #1802, 145 chars): "Heads or tails? Instant 50/50 heads or tails flip in 1 click—call heads and tails, play best of 3, 5 or 7 & track live streaks. Free, no signup."
+const TITLE = "Heads or Tails: Free Online 50/50 Coin Flip (No Login)";
 const DESCRIPTION =
-  "Heads or tails? Instant 50/50 heads or tails flip in 1 click—call heads and tails, play best of 3, 5 or 7 & track live streaks. Free, no signup.";
+  "Flip a free online heads or tails coin in 1 click for instant 50/50 results. Call head or tails, play Best of 3/5/7 & track streaks. No signup.";
 
 const SOCIAL = generatorSocial({ card: "heads-or-tails", title: TITLE, description: DESCRIPTION, alt: "Heads or Tails Flip — a fair 50/50 gold coin showing heads" });
 
@@ -65,12 +67,12 @@ export default function HeadsOrTailsPage() {
       compactHeroOnMobile
       path={PATH}
       name="Heads or Tails"
-      heading={["Heads or Tails", "Flip Online (50/50)"]}
-      intro="Flip a fair 50/50 heads or tails coin in 1 click—call heads and tails, run a Best of 3, 5 or 7 series, and track live streaks free with no login."
+      heading={["Heads or Tails:", "Free Online 50/50 Coin Flip"]}
+      intro="Flip a fair 50/50 heads or tails coin free online in 1 click for an instant result—call head or tails first, run Best of 3, 5 or 7, and track live streaks with zero signup."
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-22"
       faq={FAQ}
-      inShort="Press Flip to get an instant 50/50 heads or tails result from a fair coin. Call heads or tails first, play best of 3, 5 or 7, and track heads-and-tails percentages, streaks, and your last 30 flips free with no login."
+      inShort="Press Flip for an instant, fair 50/50 heads or tails result free online with zero signup. Call head or tails first, play Best of 3, 5 or 7, and track live heads-and-tails percentages, streaks, and your last 30 flips right in your browser."
       related={[
         { href: "/coin-flip", label: "3D Coin Flip" },
         { href: "/decision-maker", label: "Decision maker" },

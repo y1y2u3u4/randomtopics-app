@@ -17,8 +17,10 @@ const PATH = "/random-person-generator";
 // Old desc  (rollback, 2026-12-18 #1749 pre-Wave-20, 151 chars): `Instant random person generator: roll 1–20 people with name, age, ${JOBS.length} jobs, look & secret. Filter setting, age & gender; 1-click copy. Free, no sign-up.`
 // Old title (rollback, 2026-12-19 #1789 pre-Wave-30, 56 chars): `Random Person Generator: Name, Age, Look & ${JOBS.length} Jobs (Free)`
 // Old desc  (rollback, 2026-12-19 #1789 pre-Wave-30, 146 chars): `Generate a random person (or 1–20 people) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender, 1-click copy. No login.`
-const TITLE = `Random Person Generator: 1–20 Profiles, ${JOBS.length} Jobs (Free)`;
-const DESCRIPTION = `Generate a random person (1–20 profiles) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender; 1-click copy, no login.`;
+// Old title (rollback, 2026-12-22 #1997 pre-Bing-CTR, 56 chars): `Random Person Generator: 1–20 Profiles, ${JOBS.length} Jobs (Free)`
+// Old desc  (rollback, 2026-12-22 #1997 pre-Bing-CTR, 148 chars): `Generate a random person (1–20 profiles) free: name, age, ${JOBS.length} jobs, look, trait, goal & secret. Filter genre, age & gender; 1-click copy, no login.`
+const TITLE = "Random Person Generator: Free Online Profiles (No Signup)";
+const DESCRIPTION = `Generate a random person free online in 1 click—instant name, age, ${JOBS.length} jobs, look, trait, goal & secret. Roll 1–20 profiles & copy. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Person Generator — a person with a job, look, goal and secret" });
 
@@ -58,18 +60,17 @@ export default function RandomPersonGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random Person Generator"
-      heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}
-      intro={`Roll 1–20 random people in 1 click: full name, age, ${JOBS.length} setting-matched jobs, 2 visual looks, trait, goal & secret. Filter genre, age & gender — free, no login.`}
+      heading={["Random Person Generator:", "Free Online Instant Profiles"]}
+      intro={`Generate a random person free online with instant results: get a full name, age, one of ${JOBS.length} setting-matched jobs, visual look, trait, goal, and secret in 1 click. Roll 1–20 profiles by genre, age, or gender—zero signup required.`}
       description={DESCRIPTION}
       compactHeroOnMobile
-      updated="2026-12-19"
+      updated="2026-12-22"
       faq={FAQ}
       inShort={
         <>
-          A random person generator creates a person who does not exist. This one is built for creative use: every result has a name, an
-          age, a job matched to the setting, two visual details, a personality, a goal, a secret and a habit, in modern, historical,
-          fantasy or sci-fi settings. It is free, needs no sign-up and every person can be copied. For fake addresses and test data, use
-          the fake person generator.
+          Generate a random person free online with instant results and zero signup. Every profile includes a full name, age, a job matched
+          to the setting, two visual details, signature clothing, a personality trait, a goal, a secret, and a habit across modern,
+          historical, fantasy, or sci-fi settings—ready to copy in 1 click. For fake addresses and test data, use the fake person generator.
         </>
       }
       related={[

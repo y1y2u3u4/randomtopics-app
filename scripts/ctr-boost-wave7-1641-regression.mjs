@@ -119,12 +119,12 @@ const pages = [
     desc: extractConst(personSrc, "DESCRIPTION", { "JOBS.length": JOBS.length }),
     maxDesc: 152,
     startsWith: "Random Person Generator:",
-    titleHooks: ["1–20 Profiles", `${JOBS.length} Jobs`, "Free"],
-    descHooks: ["Generate a random person", "1–20 profiles", `${JOBS.length} jobs`, "Filter genre, age & gender", "1-click copy", "no login"],
+    titleHooks: ["Free Online", "Profiles", "No Signup"],
+    descHooks: ["Generate a random person", "free online", `${JOBS.length} jobs`, "1–20 profiles", "copy", "No signup"],
     extraCheck: () =>
-      personSrc.includes('heading={["Random Person Generator:", `1–20 Profiles, Name, Look & ${JOBS.length} Jobs`]}') &&
+      personSrc.includes('heading={["Random Person Generator:", "Free Online Instant Profiles"]}') &&
       personSrc.includes("compactHeroOnMobile") &&
-      personSrc.includes('updated="2026-12-19"') &&
+      personSrc.includes('updated="2026-12-22"') &&
       personSrc.includes("Can I copy or share generated random person profiles without signing up?"),
   },
 ];
