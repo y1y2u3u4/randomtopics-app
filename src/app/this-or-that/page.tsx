@@ -1,4 +1,5 @@
 import NextGenerator from "@/components/NextGenerator";
+import TryOneMoreBar from "@/components/TryOneMoreBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -80,6 +81,7 @@ export default function ThisOrThatPage() {
               subtitle="38 classic either/or prompts — one click per question, no repeats until you've seen the whole deck."
               emoji="⚖️"
             />
+            <TryOneMoreBar path="/this-or-that" />
             <NextGenerator path="/this-or-that" />
             <HostPassEntry generator="this-or-that" />
             <TryNext path="/this-or-that" />
