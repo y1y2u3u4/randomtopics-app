@@ -22,12 +22,15 @@ import {
   emptyCfpPicks,
   formatCfpBracketText,
   formatCupDrawText,
+  losersRoundName,
   resolveBracket,
   resolveCfpBracket,
+  resolveDoubleElimination,
   roundCount,
   roundName,
   serializeCfpBracket,
   serializeCupDraw,
+  type BracketFormat,
   type CfpGameId,
   type CfpMatch,
   type CfpPicks,
@@ -35,7 +38,7 @@ import {
 } from "@/lib/bracket";
 
 type MakerMode = "bracket" | "cup-draw" | "cfp-12";
-interface Shared { t: string; n: string[]; s: number[]; p: number[][] }
+interface Shared { t: string; n: string[]; s: number[]; p: number[][]; f?: "de"; lp?: number[][]; gf?: number; gfr?: number }
 
 const SAMPLES: Record<string, { title: string; names: string[] }> = {
   snacks: { title: "Best Snack", names: ["Popcorn", "Pizza rolls", "Nachos", "Pretzels", "Chips & salsa", "Cookies", "Fries", "Gummy bears"] },
@@ -51,12 +54,16 @@ const CUP_SAMPLES: Record<string, { title: string; names: string[] }> = {
 
 export default function BracketMaker() {
   const [mode, setMode] = useState<MakerMode>("bracket");
+  const [bracketFormat, setBracketFormat] = useState<BracketFormat>("single");
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [randomSeed, setRandomSeed] = useState(true);
   const [names, setNames] = useState<string[]>([]);
   const [slots, setSlots] = useState<number[]>([]);
   const [picks, setPicks] = useState<number[][]>([]);
+  const [lPicks, setLPicks] = useState<number[][]>([]);
+  const [gfPick, setGfPick] = useState<number>(-1);
+  const [gfResetPick, setGfResetPick] = useState<number>(-1);
   const [cupNames, setCupNames] = useState<string[]>([]);
   const [cupDraw, setCupDraw] = useState<CupDrawResult | null>(null);
   const [cfpTitle, setCfpTitle] = useState("");
@@ -108,11 +115,15 @@ export default function BracketMaker() {
         const size = s.s.length;
         if (![4, 8, 16, 32, 64].includes(size)) return;
         setMode("bracket");
+        setBracketFormat(s.f === "de" ? "double" : "single");
         setTitle(String(s.t ?? "").slice(0, 80));
         setText(n.join("\n"));
         setNames(n);
         setSlots(s.s.map((i) => (Number.isInteger(i) && i >= 0 && i < n.length ? i : -1)));
         setPicks(Array.isArray(s.p) ? s.p.map((row) => (Array.isArray(row) ? row.map((v) => Number(v)) : [])) : []);
+        setLPicks(Array.isArray(s.lp) ? s.lp.map((row) => (Array.isArray(row) ? row.map((v) => Number(v)) : [])) : []);
+        setGfPick(Number.isInteger(s.gf) ? Number(s.gf) : -1);
+        setGfResetPick(Number.isInteger(s.gfr) ? Number(s.gfr) : -1);
       } catch {
         /* ignore malformed links */
       }
@@ -123,15 +134,34 @@ export default function BracketMaker() {
   }, []);
 
   const rounds = useMemo(() => (slots.length ? resolveBracket(slots, picks) : []), [slots, picks]);
+  const de = useMemo(
+    () => (slots.length && bracketFormat === "double" ? resolveDoubleElimination(slots, picks, lPicks, gfPick, gfResetPick) : null),
+    [slots, bracketFormat, picks, lPicks, gfPick, gfResetPick],
+  );
   const total = slots.length ? roundCount(slots.length) : 0;
-  const champion = rounds.length ? rounds[rounds.length - 1][0].winner : -1;
+  const champion = bracketFormat === "double" && de ? de.champion : rounds.length ? rounds[rounds.length - 1][0].winner : -1;
   const cfpResolved = useMemo(() => resolveCfpBracket(cfpPicks), [cfpPicks]);
 
-  const share = useCallback((n: string[], s: number[], p: number[][], t: string) => {
-    const encoded = toBase64Url(JSON.stringify({ t, n, s, p } satisfies Shared));
-    const qs = encoded.length < 6000 ? `?d=${encoded}` : "";
-    window.history.replaceState(null, "", `${window.location.pathname}${qs}${window.location.hash}`);
-  }, []);
+  const share = useCallback(
+    (
+      n: string[],
+      s: number[],
+      p: number[][],
+      t: string,
+      fmt: BracketFormat = bracketFormat,
+      lp: number[][] = lPicks,
+      gf: number = gfPick,
+      gfr: number = gfResetPick,
+    ) => {
+      const payload: Shared = fmt === "double"
+        ? { t, n, s, p, f: "de", lp, gf, gfr }
+        : { t, n, s, p };
+      const encoded = toBase64Url(JSON.stringify(payload));
+      const qs = encoded.length < 6000 ? `?d=${encoded}` : "";
+      window.history.replaceState(null, "", `${window.location.pathname}${qs}${window.location.hash}`);
+    },
+    [bracketFormat, lPicks, gfPick, gfResetPick],
+  );
 
   const shareCup = useCallback((n: string[], draw: CupDrawResult, t: string) => {
     const encoded = toBase64Url(JSON.stringify(serializeCupDraw(t, n, draw)));
@@ -233,7 +263,7 @@ export default function BracketMaker() {
     shareCfp(cleared, cfpPicks, cfpTitle);
   };
 
-  const build = (list = typed, t = title, shuffleIt = randomSeed) => {
+  const build = (list = typed, t = title, shuffleIt = randomSeed, fmt = bracketFormat) => {
     if (list.length < 2) return;
     const order = list.map((_, i) => i);
     const seeded = shuffleIt ? shuffle(order, createRng(newSeed())) : order;
@@ -241,9 +271,21 @@ export default function BracketMaker() {
     setNames(list);
     setSlots(s);
     setPicks([]);
-    share(list, s, [], t);
+    setLPicks([]);
+    setGfPick(-1);
+    setGfResetPick(-1);
+    share(list, s, [], t, fmt, [], -1, -1);
     track("generate_success", { tool_type: "bracket_maker", result_count: s.length, requested_count: list.length, locale: "en" });
     window.setTimeout(() => document.getElementById("bracket-board")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+  };
+
+  const selectBracketFormat = (nextFmt: BracketFormat) => {
+    if (nextFmt === bracketFormat) return;
+    setBracketFormat(nextFmt);
+    if (slots.length) {
+      share(names, slots, picks, title, nextFmt, lPicks, gfPick, gfResetPick);
+    }
+    track("tool_use", { tool_type: "bracket_maker", action: `format_${nextFmt}`, locale: "en" });
   };
 
   const drawCupRound = (list = typed, t = title, shuffleIt = randomSeed) => {
@@ -286,12 +328,74 @@ export default function BracketMaker() {
     while (next.length <= r) next.push([]);
     next[r][m] = next[r][m] === who ? -1 : who;
     setPicks(next);
-    share(names, slots, next, title);
-    if (r === total - 1 && next[r][m] >= 0) track("tool_use", { tool_type: "bracket_maker", action: "champion", locale: "en" });
+    share(names, slots, next, title, bracketFormat, lPicks, gfPick, gfResetPick);
+    if (bracketFormat === "single" && r === total - 1 && next[r][m] >= 0) {
+      track("tool_use", { tool_type: "bracket_maker", action: "champion", locale: "en" });
+    }
+  };
+
+  const chooseLoser = (lr: number, m: number, who: number) => {
+    if (who < 0) return;
+    const next = lPicks.map((row) => row.slice());
+    while (next.length <= lr) next.push([]);
+    next[lr][m] = next[lr][m] === who ? -1 : who;
+    setLPicks(next);
+    share(names, slots, picks, title, bracketFormat, next, gfPick, gfResetPick);
+  };
+
+  const chooseGrandFinal = (who: number) => {
+    if (who < 0) return;
+    const next = gfPick === who ? -1 : who;
+    setGfPick(next);
+    setGfResetPick(-1);
+    share(names, slots, picks, title, bracketFormat, lPicks, next, -1);
+    if (next >= 0) track("tool_use", { tool_type: "bracket_maker", action: "champion", locale: "en" });
+  };
+
+  const chooseGrandFinalReset = (who: number) => {
+    if (who < 0) return;
+    const next = gfResetPick === who ? -1 : who;
+    setGfResetPick(next);
+    share(names, slots, picks, title, bracketFormat, lPicks, gfPick, next);
+    if (next >= 0) track("tool_use", { tool_type: "bracket_maker", action: "champion", locale: "en" });
   };
 
   const label = (i: number) => (i >= 0 ? names[i] : "");
   const asText = () => {
+    if (bracketFormat === "double" && de) {
+      const lines = [`${title || "Bracket"} (Double Elimination)`];
+      lines.push("", "=== WINNERS BRACKET ===");
+      de.winners.forEach((matches, r) => {
+        lines.push("", roundName(r, total));
+        matches.forEach((mt) => {
+          const a = mt.a >= 0 ? label(mt.a) : mt.aBye ? "BYE" : "TBD";
+          const b = mt.b >= 0 ? label(mt.b) : mt.bBye ? "BYE" : "TBD";
+          lines.push(`${a} vs ${b}${mt.winner >= 0 ? ` → ${label(mt.winner)}` : ""}`);
+        });
+      });
+      if (de.losers.length > 0) {
+        lines.push("", "=== LOSERS BRACKET ===");
+        de.losers.forEach((matches, lr) => {
+          lines.push("", losersRoundName(lr, de.losers.length));
+          matches.forEach((mt) => {
+            const a = mt.a >= 0 ? label(mt.a) : mt.aBye ? "BYE" : "TBD";
+            const b = mt.b >= 0 ? label(mt.b) : mt.bBye ? "BYE" : "TBD";
+            lines.push(`${a} vs ${b}${mt.winner >= 0 ? ` → ${label(mt.winner)}` : ""}`);
+          });
+        });
+      }
+      lines.push("", "=== GRAND FINAL ===");
+      const gfa = de.grandFinal.a >= 0 ? label(de.grandFinal.a) : "TBD";
+      const gfb = de.grandFinal.b >= 0 ? label(de.grandFinal.b) : "TBD";
+      lines.push(`${gfa} vs ${gfb}${de.grandFinal.winner >= 0 ? ` → ${label(de.grandFinal.winner)}` : ""}`);
+      if (de.grandFinalReset) {
+        const ra = de.grandFinalReset.a >= 0 ? label(de.grandFinalReset.a) : "TBD";
+        const rb = de.grandFinalReset.b >= 0 ? label(de.grandFinalReset.b) : "TBD";
+        lines.push(`Reset: ${ra} vs ${rb}${de.grandFinalReset.winner >= 0 ? ` → ${label(de.grandFinalReset.winner)}` : ""}`);
+      }
+      if (de.champion >= 0) lines.push("", `Champion: ${label(de.champion)}`);
+      return lines.join("\n");
+    }
     const lines = [title || "Bracket"];
     rounds.forEach((matches, r) => {
       lines.push("", roundName(r, total));
@@ -406,12 +510,14 @@ export default function BracketMaker() {
               ? "Draw this round only: random Home vs Away pairs + 1 Bye if odd."
               : mode === "cfp-12"
                 ? "Official 12-team CFP format: Seeds 1–4 get byes, 11 games, fixed bracket (no reseeding)."
-                : "Full single-elimination tree with automatic byes and clickable winners."}
+                : bracketFormat === "double"
+                  ? "Double elimination: Winners & Losers brackets + Grand Final (lose twice to be out)."
+                  : "Single elimination tree with automatic byes and clickable winners."}
           </span>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr] print:block">
-          <div className="print:hidden">
+          <div className="print:hidden" data-bracket-controls>
             {mode === "cfp-12" ? (
               <div>
                 <label htmlFor="cfp-bracket-title" className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
@@ -490,6 +596,31 @@ export default function BracketMaker() {
               </div>
             ) : (
               <>
+                {mode === "bracket" && (
+                  <div className="mb-4">
+                    <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">Elimination format</p>
+                    <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[var(--bg-secondary)] p-1 border border-white/10" role="group" aria-label="Elimination format">
+                      <button
+                        type="button"
+                        aria-pressed={bracketFormat === "single"}
+                        data-testid="format-single"
+                        onClick={() => selectBracketFormat("single")}
+                        className={`rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${bracketFormat === "single" ? "bg-[var(--neon-cyan)] text-black" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
+                      >
+                        Single Elimination
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={bracketFormat === "double"}
+                        data-testid="format-double"
+                        onClick={() => selectBracketFormat("double")}
+                        className={`rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${bracketFormat === "double" ? "bg-[var(--neon-cyan)] text-black" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
+                      >
+                        Double Elimination
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {mode === "bracket" ? (
                   <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Sample brackets">
                     <button type="button" className={chip} onClick={() => loadSample("snacks")}>🍿 Best snack</button>
@@ -550,7 +681,7 @@ export default function BracketMaker() {
             )}
           </div>
 
-          <div id="bracket-board" className="min-w-0">
+          <div id="bracket-board" className="min-w-0" data-bracket-print>
             {mode === "cfp-12" ? (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -603,7 +734,13 @@ export default function BracketMaker() {
                     >
                       {flash === "cfp-link" ? "Link copied ✓" : "Copy share link"}
                     </button>
-                    <button type="button" className={ghost} onClick={() => window.print()}>Print</button>
+                    <button
+                      type="button"
+                      className="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--neon-cyan)]/40 text-[var(--neon-cyan)] hover:bg-[var(--neon-cyan)]/10 transition-colors"
+                      onClick={() => window.print()}
+                    >
+                      Print / Save PDF
+                    </button>
                   </div>
                 </div>
                 <p className="text-xs text-[var(--text-muted)] mb-3 print:text-neutral-700">
@@ -699,7 +836,13 @@ export default function BracketMaker() {
                       >
                         {flash === "cup-link" ? "Link copied ✓" : "Copy share link"}
                       </button>
-                      <button type="button" className={ghost} onClick={() => window.print()}>Print</button>
+                      <button
+                        type="button"
+                        className="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--neon-cyan)]/40 text-[var(--neon-cyan)] hover:bg-[var(--neon-cyan)]/10 transition-colors"
+                        onClick={() => window.print()}
+                      >
+                        Print / Save PDF
+                      </button>
                     </div>
                   </div>
                   <ol className="space-y-2.5" data-testid="cup-draw-list">
@@ -744,51 +887,203 @@ export default function BracketMaker() {
               </div>
             ) : (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <h2 className="text-lg font-bold text-[var(--text-primary)]">{title || "My bracket"}</h2>
+                <div className="hidden print:block mb-4 pb-2 border-b-2 border-neutral-900">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h1 className="text-xl font-bold text-black">{title || "Tournament Bracket"}</h1>
+                    <span className="text-xs font-medium text-neutral-600 uppercase tracking-wider">
+                      {bracketFormat === "double" ? "Double Elimination" : "Single Elimination"} · {names.length} Teams
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 print:hidden">
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <h2 className="text-lg font-bold text-[var(--text-primary)]">{title || "My bracket"}</h2>
+                    <span className="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-white/10 text-[var(--text-muted)]">
+                      {bracketFormat === "double" ? "Double Elim" : "Single Elim"}
+                    </span>
+                  </div>
                   <div className="flex flex-wrap gap-2 print:hidden">
                     <button type="button" className={ghost} onClick={async () => { if (await copyText(asText())) flashFor("copy"); }}>{flash === "copy" ? "Copied ✓" : "Copy as text"}</button>
                     <button type="button" className={ghost} onClick={async () => { if (await copyText(window.location.href)) flashFor("link"); track("share_result", { tool_type: "bracket_maker", locale: "en" }); }}>{flash === "link" ? "Link copied ✓" : "Copy share link"}</button>
-                    <button type="button" className={ghost} onClick={() => window.print()}>Print</button>
+                    <button
+                      type="button"
+                      data-testid="print-bracket-btn"
+                      className="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--neon-cyan)]/40 text-[var(--neon-cyan)] hover:bg-[var(--neon-cyan)]/10 transition-colors"
+                      onClick={() => window.print()}
+                    >
+                      Print / Save PDF
+                    </button>
                   </div>
                 </div>
                 {champion >= 0 && (
-                  <p className="mb-3 rounded-xl border border-[var(--neon-yellow)]/40 bg-[rgba(255,230,0,0.06)] px-4 py-3 text-[var(--text-primary)]">
+                  <p className="mb-3 rounded-xl border border-[var(--neon-yellow)]/40 bg-[rgba(255,230,0,0.06)] px-4 py-3 text-[var(--text-primary)] print:border-neutral-800 print:bg-neutral-100 print:text-black">
                     🏆 Champion: <strong>{label(champion)}</strong>
                   </p>
                 )}
-                <div className="overflow-x-auto pb-2">
-                  <div className="flex gap-4 min-w-max">
-                    {rounds.map((matches, r) => (
-                      <div key={r} className="flex flex-col w-44">
-                        <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2">{roundName(r, total)}</p>
-                        <div className="flex flex-col justify-around flex-1 gap-3">
-                          {matches.map((mt, m) => (
-                            <div key={m} className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] overflow-hidden">
-                              {[mt.a, mt.b].map((who, side) => {
-                                const won = who >= 0 && mt.winner === who;
-                                const lost = who >= 0 && mt.winner >= 0 && mt.winner !== who;
-                                const playable = who >= 0 && mt.a >= 0 && mt.b >= 0;
-                                return (
-                                  <button
-                                    key={side}
-                                    type="button"
-                                    disabled={!playable}
-                                    onClick={() => choose(r, m, who)}
-                                    className={`block w-full text-left px-3 py-2 text-sm truncate ${side === 0 ? "border-b border-white/10" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold" : lost ? "text-[var(--text-muted)] line-through" : "text-[var(--text-primary)]"} ${playable ? "hover:bg-white/5" : ""}`}
-                                    title={who >= 0 ? label(who) : undefined}
-                                  >
-                                    {who >= 0 ? label(who) : r === 0 ? <span className="text-[var(--text-muted)] italic">bye</span> : <span className="text-[var(--text-muted)]">—</span>}
-                                  </button>
-                                );
-                              })}
+                {bracketFormat === "double" && de ? (
+                  <div className="space-y-6" data-testid="double-elim-board">
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-[var(--neon-cyan)] font-semibold mb-2 print:text-black">Winners Bracket</p>
+                      <div className="overflow-x-auto pb-2 print:overflow-visible">
+                        <div className="flex gap-4 min-w-max print:min-w-0 print:gap-2 print:flex-wrap">
+                          {de.winners.map((matches, r) => (
+                            <div key={r} className="flex flex-col w-44 print:w-36">
+                              <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2 print:text-neutral-700">{roundName(r, total)}</p>
+                              <div className="flex flex-col justify-around flex-1 gap-3 print:gap-2">
+                                {matches.map((mt, m) => (
+                                  <div key={m} className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] overflow-hidden print:border-neutral-500 print:bg-white print:break-inside-avoid">
+                                    {[mt.a, mt.b].map((who, side) => {
+                                      const isBye = side === 0 ? mt.aBye : mt.bBye;
+                                      const won = who >= 0 && mt.winner === who;
+                                      const lost = who >= 0 && mt.winner >= 0 && mt.winner !== who;
+                                      const playable = who >= 0 && mt.a >= 0 && mt.b >= 0;
+                                      return (
+                                        <button
+                                          key={side}
+                                          type="button"
+                                          disabled={!playable}
+                                          onClick={() => choose(r, m, who)}
+                                          className={`block w-full text-left px-3 py-2 text-sm truncate print:px-2 print:py-1 print:text-xs ${side === 0 ? "border-b border-white/10 print:border-neutral-300" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold print:bg-neutral-100 print:text-black" : lost ? "text-[var(--text-muted)] line-through print:text-neutral-500" : "text-[var(--text-primary)] print:text-black"} ${playable ? "hover:bg-white/5" : ""}`}
+                                          title={who >= 0 ? label(who) : undefined}
+                                        >
+                                          {who >= 0 ? label(who) : isBye ? <span className="text-[var(--text-muted)] italic print:text-neutral-500">bye</span> : <span className="text-[var(--text-muted)]">—</span>}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                ))}
+                              </div>
                             </div>
                           ))}
                         </div>
                       </div>
-                    ))}
+                    </div>
+
+                    {de.losers.length > 0 && (
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-[var(--neon-yellow)] font-semibold mb-2 print:text-black">Losers Bracket</p>
+                        <div className="overflow-x-auto pb-2 print:overflow-visible">
+                          <div className="flex gap-4 min-w-max print:min-w-0 print:gap-2 print:flex-wrap">
+                            {de.losers.map((matches, lr) => (
+                              <div key={lr} className="flex flex-col w-44 print:w-36">
+                                <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2 print:text-neutral-700">{losersRoundName(lr, de.losers.length)}</p>
+                                <div className="flex flex-col justify-around flex-1 gap-3 print:gap-2">
+                                  {matches.map((mt, m) => (
+                                    <div key={m} className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] overflow-hidden print:border-neutral-500 print:bg-white print:break-inside-avoid">
+                                      {[mt.a, mt.b].map((who, side) => {
+                                        const isBye = side === 0 ? mt.aBye : mt.bBye;
+                                        const won = who >= 0 && mt.winner === who;
+                                        const lost = who >= 0 && mt.winner >= 0 && mt.winner !== who;
+                                        const playable = who >= 0 && mt.a >= 0 && mt.b >= 0;
+                                        return (
+                                          <button
+                                            key={side}
+                                            type="button"
+                                            disabled={!playable}
+                                            onClick={() => chooseLoser(lr, m, who)}
+                                            className={`block w-full text-left px-3 py-2 text-sm truncate print:px-2 print:py-1 print:text-xs ${side === 0 ? "border-b border-white/10 print:border-neutral-300" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold print:bg-neutral-100 print:text-black" : lost ? "text-[var(--text-muted)] line-through print:text-neutral-500" : "text-[var(--text-primary)] print:text-black"} ${playable ? "hover:bg-white/5" : ""}`}
+                                            title={who >= 0 ? label(who) : undefined}
+                                          >
+                                            {who >= 0 ? label(who) : isBye ? <span className="text-[var(--text-muted)] italic print:text-neutral-500">bye</span> : <span className="text-[var(--text-muted)]">—</span>}
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap gap-4">
+                      <div className="w-56 print:w-48">
+                        <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2 print:text-black print:font-semibold">Grand Final</p>
+                        <div className="rounded-xl border border-[var(--neon-cyan)]/40 bg-[var(--bg-secondary)] overflow-hidden print:border-neutral-800 print:bg-white print:break-inside-avoid">
+                          {[de.grandFinal.a, de.grandFinal.b].map((who, side) => {
+                            const won = who >= 0 && de.grandFinal.winner === who;
+                            const lost = who >= 0 && de.grandFinal.winner >= 0 && de.grandFinal.winner !== who;
+                            const playable = who >= 0 && de.grandFinal.a >= 0 && de.grandFinal.b >= 0;
+                            return (
+                              <button
+                                key={side}
+                                type="button"
+                                disabled={!playable}
+                                onClick={() => chooseGrandFinal(who)}
+                                className={`flex items-center justify-between gap-2 w-full text-left px-3 py-2 text-sm print:px-2 print:py-1 print:text-xs ${side === 0 ? "border-b border-white/10 print:border-neutral-300" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold print:bg-neutral-100 print:text-black" : lost ? "text-[var(--text-muted)] line-through print:text-neutral-500" : "text-[var(--text-primary)] print:text-black"} ${playable ? "hover:bg-white/5" : ""}`}
+                                title={who >= 0 ? label(who) : undefined}
+                              >
+                                <span className="truncate">{who >= 0 ? label(who) : <span className="text-[var(--text-muted)]">{side === 0 ? "Winners Champ" : "Losers Champ"}</span>}</span>
+                                <span className="text-[10px] uppercase text-[var(--text-muted)] shrink-0">{side === 0 ? "WB" : "LB"}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {de.grandFinalReset && (
+                        <div className="w-56 print:w-48">
+                          <p className="text-xs uppercase tracking-widest text-[var(--neon-yellow)] mb-2 print:text-black print:font-semibold">Grand Final Reset</p>
+                          <div className="rounded-xl border border-[var(--neon-yellow)]/40 bg-[var(--bg-secondary)] overflow-hidden print:border-neutral-800 print:bg-white print:break-inside-avoid">
+                            {[de.grandFinalReset.a, de.grandFinalReset.b].map((who, side) => {
+                              const won = who >= 0 && de.grandFinalReset!.winner === who;
+                              const lost = who >= 0 && de.grandFinalReset!.winner >= 0 && de.grandFinalReset!.winner !== who;
+                              return (
+                                <button
+                                  key={side}
+                                  type="button"
+                                  onClick={() => chooseGrandFinalReset(who)}
+                                  className={`block w-full text-left px-3 py-2 text-sm truncate print:px-2 print:py-1 print:text-xs ${side === 0 ? "border-b border-white/10 print:border-neutral-300" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold print:bg-neutral-100 print:text-black" : lost ? "text-[var(--text-muted)] line-through print:text-neutral-500" : "text-[var(--text-primary)] print:text-black"} hover:bg-white/5`}
+                                  title={who >= 0 ? label(who) : undefined}
+                                >
+                                  {who >= 0 ? label(who) : "—"}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="overflow-x-auto pb-2 print:overflow-visible">
+                    <div className="flex gap-4 min-w-max print:min-w-0 print:gap-2">
+                      {rounds.map((matches, r) => (
+                        <div key={r} className="flex flex-col w-44 print:flex-1 print:w-auto">
+                          <p className="text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2 print:text-black print:font-semibold">{roundName(r, total)}</p>
+                          <div className="flex flex-col justify-around flex-1 gap-3 print:gap-2">
+                            {matches.map((mt, m) => (
+                              <div key={m} className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] overflow-hidden print:border-neutral-500 print:bg-white print:break-inside-avoid">
+                                {[mt.a, mt.b].map((who, side) => {
+                                  const won = who >= 0 && mt.winner === who;
+                                  const lost = who >= 0 && mt.winner >= 0 && mt.winner !== who;
+                                  const playable = who >= 0 && mt.a >= 0 && mt.b >= 0;
+                                  return (
+                                    <button
+                                      key={side}
+                                      type="button"
+                                      disabled={!playable}
+                                      onClick={() => choose(r, m, who)}
+                                      className={`block w-full text-left px-3 py-2 text-sm truncate print:px-2 print:py-1 print:text-xs ${side === 0 ? "border-b border-white/10 print:border-neutral-300" : ""} ${won ? "text-[var(--neon-cyan)] font-semibold print:bg-neutral-100 print:text-black" : lost ? "text-[var(--text-muted)] line-through print:text-neutral-500" : "text-[var(--text-primary)] print:text-black"} ${playable ? "hover:bg-white/5" : ""}`}
+                                      title={who >= 0 ? label(who) : undefined}
+                                    >
+                                      {who >= 0 ? label(who) : r === 0 ? <span className="text-[var(--text-muted)] italic print:text-neutral-500">bye</span> : <span className="text-[var(--text-muted)]">—</span>}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <p className="hidden print:block mt-6 pt-2 border-t border-neutral-300 text-[10px] text-neutral-500 text-right">
+                  Made with randomtopics.app/bracket-maker
+                </p>
                 <p className="text-xs text-[var(--text-muted)] mt-2 print:hidden">Tap a name to advance it; tap again to undo. The link updates as you go, so you can share the live bracket.</p>
               </>
             )}

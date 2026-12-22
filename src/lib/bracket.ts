@@ -54,6 +54,152 @@ export function roundName(r: number, total: number): string {
   return `Round ${r + 1}`;
 }
 
+// Double-elimination bracket helpers (Winners Bracket + Losers Bracket + Grand Final + Reset).
+export type BracketFormat = "single" | "double";
+
+export interface DeMatch {
+  a: number;
+  b: number;
+  winner: number;
+  loser: number;
+  aBye: boolean;
+  bBye: boolean;
+}
+
+export interface DoubleEliminationResult {
+  winners: DeMatch[][];
+  losers: DeMatch[][];
+  grandFinal: DeMatch;
+  grandFinalReset: DeMatch | null;
+  champion: number;
+}
+
+interface DeSlot {
+  id: number;
+  bye: boolean;
+}
+
+function resolveDeMatch(a: DeSlot, b: DeSlot, pick: number): DeMatch & { winnerBye: boolean; loserBye: boolean } {
+  if (a.id >= 0 && b.id >= 0) {
+    if (pick >= 0 && (pick === a.id || pick === b.id)) {
+      const loser = pick === a.id ? b.id : a.id;
+      return { a: a.id, b: b.id, winner: pick, loser, aBye: false, bBye: false, winnerBye: false, loserBye: false };
+    }
+    return { a: a.id, b: b.id, winner: -1, loser: -1, aBye: false, bBye: false, winnerBye: false, loserBye: false };
+  }
+  if (a.id >= 0 && b.bye) {
+    return { a: a.id, b: -1, winner: a.id, loser: -1, aBye: false, bBye: true, winnerBye: false, loserBye: true };
+  }
+  if (b.id >= 0 && a.bye) {
+    return { a: -1, b: b.id, winner: b.id, loser: -1, aBye: true, bBye: false, winnerBye: false, loserBye: true };
+  }
+  if (a.bye && b.bye) {
+    return { a: -1, b: -1, winner: -1, loser: -1, aBye: true, bBye: true, winnerBye: true, loserBye: true };
+  }
+  return { a: a.id, b: b.id, winner: -1, loser: -1, aBye: a.bye, bBye: b.bye, winnerBye: false, loserBye: false };
+}
+
+export function resolveDoubleElimination(
+  slots: readonly number[],
+  wPicks: readonly (readonly number[])[],
+  lPicks: readonly (readonly number[])[],
+  gfPick = -1,
+  gfResetPick = -1,
+): DoubleEliminationResult {
+  const total = roundCount(slots.length);
+  const wFull: (DeMatch & { winnerBye: boolean; loserBye: boolean })[][] = [];
+  for (let r = 0; r < total; r += 1) {
+    const count = slots.length / 2 ** (r + 1);
+    const matches: (DeMatch & { winnerBye: boolean; loserBye: boolean })[] = [];
+    for (let m = 0; m < count; m += 1) {
+      const a: DeSlot = r === 0
+        ? { id: slots[2 * m], bye: slots[2 * m] < 0 }
+        : { id: wFull[r - 1][2 * m].winner, bye: wFull[r - 1][2 * m].winnerBye };
+      const b: DeSlot = r === 0
+        ? { id: slots[2 * m + 1], bye: slots[2 * m + 1] < 0 }
+        : { id: wFull[r - 1][2 * m + 1].winner, bye: wFull[r - 1][2 * m + 1].winnerBye };
+      const pick = wPicks[r]?.[m] ?? -1;
+      matches.push(resolveDeMatch(a, b, pick));
+    }
+    wFull.push(matches);
+  }
+
+  const lFull: (DeMatch & { winnerBye: boolean; loserBye: boolean })[][] = [];
+  const totalLr = Math.max(0, 2 * (total - 1));
+  for (let lr = 0; lr < totalLr; lr += 1) {
+    const k = Math.floor(lr / 2);
+    const isEven = lr % 2 === 0;
+    const count = isEven
+      ? (k === 0 ? slots.length / 4 : lFull[lr - 1].length / 2)
+      : lFull[lr - 1].length;
+    const matches: (DeMatch & { winnerBye: boolean; loserBye: boolean })[] = [];
+    for (let m = 0; m < count; m += 1) {
+      let a: DeSlot;
+      let b: DeSlot;
+      if (isEven && k === 0) {
+        const srcA = wFull[0][2 * m];
+        const srcB = wFull[0][2 * m + 1];
+        a = { id: srcA.loser, bye: srcA.loserBye };
+        b = { id: srcB.loser, bye: srcB.loserBye };
+      } else if (isEven) {
+        const srcA = lFull[lr - 1][2 * m];
+        const srcB = lFull[lr - 1][2 * m + 1];
+        a = { id: srcA.winner, bye: srcA.winnerBye };
+        b = { id: srcB.winner, bye: srcB.winnerBye };
+      } else {
+        const srcA = lFull[lr - 1][m];
+        const srcB = wFull[k + 1][m];
+        a = { id: srcA.winner, bye: srcA.winnerBye };
+        b = { id: srcB.loser, bye: srcB.loserBye };
+      }
+      const pick = lPicks[lr]?.[m] ?? -1;
+      matches.push(resolveDeMatch(a, b, pick));
+    }
+    lFull.push(matches);
+  }
+
+  const wbFinal = wFull[total - 1][0];
+  const lbFinal = lFull.length > 0 ? lFull[lFull.length - 1][0] : null;
+  const gfA: DeSlot = { id: wbFinal.winner, bye: wbFinal.winnerBye };
+  const gfB: DeSlot = lbFinal ? { id: lbFinal.winner, bye: lbFinal.winnerBye } : { id: -1, bye: true };
+  const gf = resolveDeMatch(gfA, gfB, gfPick);
+
+  let grandFinalReset: DeMatch | null = null;
+  let champion = -1;
+  if (gf.winner >= 0) {
+    if (gf.winner === gfA.id || gfB.bye) {
+      champion = gf.winner;
+    } else if (gf.winner === gfB.id && gfA.id >= 0) {
+      const reset = resolveDeMatch({ id: gfA.id, bye: false }, { id: gfB.id, bye: false }, gfResetPick);
+      grandFinalReset = { a: reset.a, b: reset.b, winner: reset.winner, loser: reset.loser, aBye: false, bBye: false };
+      if (reset.winner >= 0) champion = reset.winner;
+    }
+  }
+
+  const strip = (m: DeMatch & { winnerBye: boolean; loserBye: boolean }): DeMatch => ({
+    a: m.a,
+    b: m.b,
+    winner: m.winner,
+    loser: m.loser,
+    aBye: m.aBye,
+    bBye: m.bBye,
+  });
+
+  return {
+    winners: wFull.map((row) => row.map(strip)),
+    losers: lFull.map((row) => row.map(strip)),
+    grandFinal: strip(gf),
+    grandFinalReset,
+    champion,
+  };
+}
+
+export function losersRoundName(lr: number, totalLr: number): string {
+  if (lr === totalLr - 1) return "Losers Final";
+  if (lr === totalLr - 2 && totalLr >= 2) return "Losers Semifinal";
+  return `Losers R${lr + 1}`;
+}
+
 // Single-Round Cup Draw helpers (generic single-round pairing by input index).
 export const CUP_DRAW_BOARD_KEY = "2026-12-04/randomtopics/single-round-cup-draw";
 

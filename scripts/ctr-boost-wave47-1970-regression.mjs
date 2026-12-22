@@ -87,14 +87,14 @@ const PAGES = [
     file: "src/app/bracket-maker/page.tsx",
     expectedTitle: "Bracket Maker: Free Printable & Random Bracket Generator",
     expectedDesc:
-      "Free printable & random bracket generator for 2–64 teams: single-elimination seeding, auto byes, 1-click Print/PDF & live share link. No signup.",
+      "Free printable & random bracket generator for 2–64 teams: single or double elimination tournament brackets, 1-click Print/PDF & live share link.",
     needles: [
-      'heading={["Bracket Maker:", "Free Printable & Random Bracket Generator"]}',
+      'heading={["Bracket Maker:", "Free Printable & Random Tournament Bracket Generator"]}',
       "Printable bracket generator (1-click Print &amp; Save as PDF)",
       "Random bracket generator: single vs. double elimination",
       "How do I use this as a printable bracket generator or save a bracket as PDF?",
       "Does it support single elimination and double elimination?",
-      'updated="2026-12-21"',
+      'updated="2026-12-22"',
     ],
   },
 ];
