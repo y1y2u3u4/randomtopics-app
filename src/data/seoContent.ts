@@ -2051,12 +2051,14 @@ export const SEO_ARTICLES: SeoArticle[] = [
   // Old metaDescription (rollback, 2026-12-19 #1835 Wave-34, 144 chars): "Generate 70 random questions to ask your friends—funny, deep, weird & this-or-that (6 vibes). 1-click picker, chat copy & PDF. Free, no signup."
   // Old metaTitle (rollback, 2026-12-19 #1859 Wave-38, 58 chars): "Random Questions to Ask Your Friends: 70 Funny, Deep & 2AM"
   // Old metaDescription (rollback, 2026-12-19 #1859 Wave-38, 143 chars): "Draw 70 random questions to ask your friends in 1 click—funny, deep & late-night vibes to end awkward silences. Copy for chat or PDF, no login."
+  // Old metaTitle (rollback, 2026-12-20 #1913 Wave-44, 56 chars): "Random Questions to Ask Your Friends: 70 Free (No Login)"
+  // Old metaDescription (rollback, 2026-12-20 #1913 Wave-44, 146 chars): "Instant 1-click picker + 70 random questions to ask your friends: funny, deep, weird & 2AM vibes for texting or hangouts. Free copy/PDF, no login."
   {
     slug: "random-questions-to-ask-friends",
     title: "70 Random Questions to Ask Your Friends (Funny, Deep & Weird)",
-    metaTitle: "Random Questions to Ask Your Friends: 70 Free (No Login)",
+    metaTitle: "Random Questions to Ask Your Friends: 70 Funny, Deep, Free",
     metaDescription:
-      "Instant 1-click picker + 70 random questions to ask your friends: funny, deep, weird & 2AM vibes for texting or hangouts. Free copy/PDF, no login.",
+      "Spin 70 random questions to ask your friends—funny, deep & late-night vibes! Instant 1-click picker, group chat copy & PDF. 100% free, no login.",
     heroTitle: "70 Random Questions to Ask Your Friends (Free Instant Picker)",
     heroSubtitle:
       "Tap once below to shuffle 70 funny, deep, weird & late-night random questions to ask your friends across 6 vibes—no repeats, 1-click chat copy & PDF. Free, no login.",
@@ -2267,6 +2269,7 @@ export const SEO_ARTICLES: SeoArticle[] = [
       { label: "Conversation Starters for Couples", href: "/topics/conversation-starters-for-couples" },
       { label: "Browse Conversation Topics", href: "/conversation" },
       { label: "Random Topics to Talk About With Friends", href: "/topics/random-topics-to-talk-about-with-friends" },
+      { label: "Random Research Topic Generator", href: "/research-topic-generator" },
     ],
   },
 

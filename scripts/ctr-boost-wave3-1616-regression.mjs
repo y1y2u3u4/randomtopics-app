@@ -83,7 +83,7 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "No Login"],
+    titleHooks: ["70", "Funny", "Deep", "Free"],
     descHooks: ["70 random questions to ask your friends", "1-click", "PDF", "no login"],
     extraCheck: () =>
       friendsArticle.heroTitle.includes("Random Questions to Ask Your Friends") &&

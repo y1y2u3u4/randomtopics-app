@@ -133,8 +133,8 @@ const pages = [
     title: seoTitle(friendsArticle.metaTitle),
     desc: friendsArticle.metaDescription,
     startsWith: "Random Questions to Ask Your Friends:",
-    titleHooks: ["Random Questions to Ask Your Friends", "70", "Free", "No Login"],
-    descHooks: ["70 random questions to ask your friends", "1-click", "funny, deep, weird & 2am", "texting or hangouts", "free copy/pdf", "no login"],
+    titleHooks: ["Random Questions to Ask Your Friends", "70", "Funny", "Deep", "Free"],
+    descHooks: ["70 random questions to ask your friends", "1-click", "funny, deep & late-night", "group chat copy & pdf", "no login"],
     linkTargets: ["/topics/questions-to-ask-at-a-party", "/question-of-the-day/christmas", "/wheel-of-names", "/coin-flip", "/most-likely-to", "/friends-wrapped", "/question-generator", "/this-or-that", "/truth-or-dare"],
     checkLinks: (href) => friendsArticle.relatedLinks.some((l) => l.href === href),
     extra: () =>
