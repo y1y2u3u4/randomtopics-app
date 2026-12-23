@@ -88,6 +88,7 @@ const expected = [
   "/random-password-generator",
   "/random-person-generator",
   "/random-quote-generator",
+  "/random-recipe-generator",
   "/random-superpower-generator",
   "/random-theme-generator",
   "/random-thing-generator",
