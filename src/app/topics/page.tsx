@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -56,6 +57,24 @@ export default function TopicsIndexPage() {
             Curated lists of conversation topics, debate ideas, writing prompts, and more for every occasion.
           </p>
         </div>
+
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-6">
+          <div className="glass-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-[var(--neon-cyan)]/20">
+            <p className="text-sm text-[var(--text-secondary)]">
+              Writing a paper or class project? Use our{" "}
+              <a href="/research-topic-generator" className="font-semibold text-[var(--neon-cyan)] hover:underline">
+                Random Research Topic Generator
+              </a>{" "}
+              for 96 scoped research questions across 8 academic fields.
+            </p>
+            <a
+              href="/topics/random-questions-to-ask-friends"
+              className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--neon-cyan)] whitespace-nowrap"
+            >
+              70 Friend Questions →
+            </a>
+          </div>
+        </section>
 
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">

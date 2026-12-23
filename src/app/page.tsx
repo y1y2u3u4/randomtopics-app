@@ -398,6 +398,16 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="mt-3 text-xs sm:text-sm text-[var(--text-muted)]">
+            Looking for a specific prompt? Jump to our{" "}
+            <a href="/research-topic-generator" className="font-semibold text-[var(--neon-cyan)] hover:underline">
+              Random Research Topic Generator
+            </a>{" "}
+            or{" "}
+            <a href="/topics/random-questions-to-ask-friends" className="font-semibold text-[var(--neon-cyan)] hover:underline">
+              Random Questions to Ask Your Friends
+            </a>.
+          </p>
         </section>
 
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="popular-generators">

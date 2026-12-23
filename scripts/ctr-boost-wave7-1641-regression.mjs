@@ -91,8 +91,8 @@ const pages = [
     desc: friendsArticle.metaDescription,
     maxDesc: 152,
     startsWith: "Random Questions to Ask Your Friends",
-    titleHooks: ["70", "Free", "No Login"],
-    descHooks: ["70 random questions to ask your friends", "1-click", "Free copy/PDF", "no login"],
+    titleHooks: ["70", "Funny", "Deep", "Free"],
+    descHooks: ["70 random questions to ask your friends", "1-click", "group chat copy & PDF", "no login"],
     extraCheck: () =>
       friendsArticle.heroTitle === "70 Random Questions to Ask Your Friends (Free Instant Picker)" &&
       friendsArticle.heroSubtitle.includes("no login") &&

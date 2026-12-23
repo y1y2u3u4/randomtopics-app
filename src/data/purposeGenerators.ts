@@ -95,7 +95,7 @@ export const PURPOSE_GENERATORS = {
       { question: "Are the generated topics fact-checked answers?", answer: "The topics are editor-written prompts, not completed answers. Verify what you learn with reliable primary or educational sources and compare more than one source for disputed claims." },
     ],
     relatedLinks: [
-      { emoji: "🔎", label: "Random Research Topics", href: "/research-topic-generator" },
+      { emoji: "🔎", label: "Random Research Topic Generator", href: "/research-topic-generator" },
       { emoji: "🧪", label: "Random Subject Generator", href: "/random-subject-generator" },
       { emoji: "🔬", label: "Science Topics", href: "/categories/science" },
       { emoji: "📚", label: "Education Topics", href: "/categories/education" },
@@ -290,10 +290,10 @@ export const PURPOSE_GENERATORS = {
     ],
     fullBank: {
       heading: "All 96 research topics by field",
-      intro: "Interesting topics to research, in full: every question the generator can draw, grouped by field and labelled Beginner, Intermediate or Advanced. Each one comes with a scope note: the comparison, sample or measure that turns it into a project you can finish.",
+      intro: "Interesting topics to research, in full—use this random topic generator to research any subject: browse all 96 questions across STEM, Psychology, Business, History, Literature/Arts & Media, and Social Issues, labelled Beginner, Intermediate or Advanced. Each one comes with a scope note: the comparison, sample or measure that turns it into a project you can finish.",
     },
     intro:
-      "A strong research topic is not merely interesting: it names a relationship you can investigate within the time, data, and methods available. These prompts are written as questions and include a scope note, making them easier to turn into a paper proposal than broad subjects such as 'AI' or 'climate change.'",
+      "Need a random research topic generator for a paper, thesis, or class project? Pick a field and difficulty above to spin 96 testable research questions—each paired with a concrete scope note—100% free with no login. A strong research topic names a relationship you can investigate within the time, data, and methods available, rather than broad subjects such as 'AI' or 'climate change.'",
     uses: [
       { heading: "Research papers", description: "Use the question as a starting hypothesis, then review recent literature before fixing your final wording." },
       { heading: "Class projects", description: "Choose Beginner for an observable local study or Intermediate for a project with comparison and controls." },
@@ -320,6 +320,7 @@ export const PURPOSE_GENERATORS = {
       { emoji: "🧪", label: "Random Subject Generator", href: "/random-subject-generator" },
       { emoji: "🎓", label: "College Essay Topics", href: "/topics/random-essay-topics-for-college" },
       { emoji: "📜", label: "Random Historical Event Generator", href: "/random-historical-event-generator" },
+      { emoji: "💬", label: "70 Random Questions to Ask Friends", href: "/topics/random-questions-to-ask-friends" },
     ],
     library: { category: "education", modes: ["writing"] },
   },

@@ -245,6 +245,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               label="Print or save as PDF"
             />
           </div>
+          {article.slug === "random-questions-to-ask-friends" && (
+            <nav aria-label="Jump to question vibe" className="mt-4 flex flex-wrap justify-center gap-2">
+              {article.sections.map((section) => (
+                <a
+                  key={section.heading}
+                  href={`#${sectionId(section.heading)}`}
+                  className="inline-flex min-h-9 items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+                >
+                  {section.heading.replace(/ Questions$/, "").replace(/ Speed Round$/, "").replace(/ Better$/, "")} ({section.items.length})
+                </a>
+              ))}
+            </nav>
+          )}
           {dailyItem && (
             <div className="glass-card mt-6 p-5 sm:p-6 text-left" data-daily-pick>
               <p className="text-xs uppercase tracking-widest text-[var(--neon-cyan)]">

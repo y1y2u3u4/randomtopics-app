@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -68,7 +69,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           ]}
         />
         <CategoryIllustration category={category as Category} />
-        {category === "education" && <section className="max-w-3xl mx-auto px-4 sm:px-6 py-4"><p className="glass-card p-5">Teaching a class? Free tools for the board: <Link prefetch={false} href="/this-or-that/kids" className="text-[var(--neon-cyan)] underline">this or that for kids</Link>, <Link prefetch={false} href="/would-you-rather/kids" className="text-[var(--neon-cyan)] underline">would you rather for kids</Link>, <Link prefetch={false} href="/topics/get-to-know-you-questions-for-students" className="text-[var(--neon-cyan)] underline">get to know you questions for students</Link>, <Link prefetch={false} href="/morning-meeting-questions" className="text-[var(--neon-cyan)] underline">morning meeting questions</Link>, <Link prefetch={false} href="/riddles-for-kids" className="text-[var(--neon-cyan)] underline">riddles for kids</Link>, a <Link prefetch={false} href="/classroom-timer" className="text-[var(--neon-cyan)] underline">classroom timer</Link>, a <Link prefetch={false} href="/classroom-noise-monitor" className="text-[var(--neon-cyan)] underline">classroom noise monitor</Link> and a <Link prefetch={false} href="/random-group-generator" className="text-[var(--neon-cyan)] underline">random group generator</Link>.</p></section>}
+        {category === "education" && <section className="max-w-3xl mx-auto px-4 sm:px-6 py-4"><p className="glass-card p-5">Teaching a class? Free tools for the board: <Link prefetch={false} href="/this-or-that/kids" className="text-[var(--neon-cyan)] underline">this or that for kids</Link>, <Link prefetch={false} href="/would-you-rather/kids" className="text-[var(--neon-cyan)] underline">would you rather for kids</Link>, <Link prefetch={false} href="/topics/get-to-know-you-questions-for-students" className="text-[var(--neon-cyan)] underline">get to know you questions for students</Link>, <Link prefetch={false} href="/morning-meeting-questions" className="text-[var(--neon-cyan)] underline">morning meeting questions</Link>, <Link prefetch={false} href="/riddles-for-kids" className="text-[var(--neon-cyan)] underline">riddles for kids</Link>, a <Link prefetch={false} href="/classroom-timer" className="text-[var(--neon-cyan)] underline">classroom timer</Link>, a <Link prefetch={false} href="/classroom-noise-monitor" className="text-[var(--neon-cyan)] underline">classroom noise monitor</Link>, a <Link prefetch={false} href="/random-group-generator" className="text-[var(--neon-cyan)] underline">random group generator</Link> and our <a href="/research-topic-generator" className="text-[var(--neon-cyan)] underline">Random Research Topic Generator</a>.</p></section>}
+        {(category === "science" || category === "psychology" || category === "history" || category === "business") && (
+          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+            <p className="glass-card p-5 text-sm text-[var(--text-secondary)]">
+              Need a paper or project question in {label.toLowerCase()}? Open our{" "}
+              <a href="/research-topic-generator" className="font-semibold text-[var(--neon-cyan)] underline">
+                Random Research Topic Generator
+              </a>{" "}
+              for 96 scoped research questions by field and difficulty — free, no login.
+            </p>
+          </section>
+        )}
         {category === "sports" && <section className="max-w-3xl mx-auto px-4 sm:px-6 py-4"><p className="glass-card p-5">Want a sports game rather than a debate? Try the <Link prefetch={false} href="/random-nba-player-generator" className="text-[var(--neon-cyan)] underline">random NBA player generator</Link>: filter by team, era and position, lock your picks and get a daily random starting five.</p></section>}
         {category === "art-culture" && <section className="max-w-3xl mx-auto px-4 sm:px-6 py-4"><p className="glass-card p-5">Want to make art rather than discuss it? <Link prefetch={false} href="/random-drawing-generator" className="text-[var(--neon-cyan)] underline">Get a random drawing idea and sketch tip</Link>.</p></section>}
         <TopicGenerator

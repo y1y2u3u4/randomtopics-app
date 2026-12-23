@@ -63,10 +63,10 @@ assert.ok(friendsTitle.length >= 50 && friendsTitle.length <= 58, `/topics/rando
 assert.ok(friendsDesc.length >= 135 && friendsDesc.length <= 155, `/topics/random-questions-to-ask-friends desc ${friendsDesc.length}/135-155: ${friendsDesc}`);
 assert.ok(friendsTitle.startsWith("Random Questions to Ask Your Friends"), `/topics/random-questions-to-ask-friends title must front-load exact query: ${friendsTitle}`);
 assert.ok(!friendsTitle.includes("| RandomTopics"), "/topics/random-questions-to-ask-friends must not append brand suffix");
-for (const h of ["70", "Free", "No Login"]) {
+for (const h of ["70", "Funny", "Deep", "Free"]) {
   assert.ok(friendsTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsTitle}`);
 }
-for (const h of ["70 random questions to ask your friends", "1-click", "free copy/pdf", "no login"]) {
+for (const h of ["70 random questions to ask your friends", "1-click", "100% free, no login"]) {
   assert.ok(friendsDesc.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsDesc}`);
 }
 assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free Instant Picker)");

@@ -109,10 +109,10 @@ assert.equal(friendsCount, 70, "random-questions-to-ask-friends count must remai
 assert.ok(friendsArticle.metaTitle.length >= 50 && friendsArticle.metaTitle.length <= 58, `/topics/random-questions-to-ask-friends title ${friendsArticle.metaTitle.length}/50-58: ${friendsArticle.metaTitle}`);
 assert.ok(friendsArticle.metaDescription.length >= 140 && friendsArticle.metaDescription.length <= 148, `/topics/random-questions-to-ask-friends desc ${friendsArticle.metaDescription.length}/140-148: ${friendsArticle.metaDescription}`);
 assert.ok(friendsArticle.metaTitle.startsWith("Random Questions to Ask Your Friends:"), `/topics/random-questions-to-ask-friends title prefix: ${friendsArticle.metaTitle}`);
-for (const h of ["70", "Free", "No Login"]) {
+for (const h of ["70", "Funny", "Deep", "Free"]) {
   assert.ok(friendsArticle.metaTitle.includes(h), `/topics/random-questions-to-ask-friends title missing "${h}" -> ${friendsArticle.metaTitle}`);
 }
-for (const h of ["instant 1-click picker + 70 random questions to ask your friends", "1-click", "funny, deep, weird & 2am", "texting or hangouts", "free copy/pdf", "no login"]) {
+for (const h of ["spin 70 random questions to ask your friends", "1-click", "funny, deep & late-night", "group chat copy & pdf", "100% free, no login"]) {
   assert.ok(friendsArticle.metaDescription.toLowerCase().includes(h), `/topics/random-questions-to-ask-friends desc missing "${h}" -> ${friendsArticle.metaDescription}`);
 }
 assert.equal(friendsArticle.heroTitle, "70 Random Questions to Ask Your Friends (Free Instant Picker)", "/topics/random-questions-to-ask-friends H1 mismatch");
