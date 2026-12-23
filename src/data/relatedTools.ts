@@ -300,6 +300,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-dessert-generator", label: "Random Dessert Generator", emoji: "🍰", blurb: "120 curated real desserts across 6 categories, flavors, prep effort & diet tags with pairings & favorites", groups: ["party", "creative"] },
   { href: "/random-cocktail-generator", label: "Random Cocktail Generator", emoji: "🍹", blurb: "120 classic cocktails & zero-proof mocktails by base spirit, flavor & method with glassware & favorites", groups: ["party", "creative"] },
   { href: "/random-recipe-generator", label: "Random Recipe Generator", emoji: "🍳", blurb: "120 curated meal & baking recipes filterable by ingredient keyword, meal type, cuisine, diet & prep time", groups: ["party", "creative"] },
+  { href: "/hunger-games-district-quiz", label: "Hunger Games District Quiz", emoji: "🧭", blurb: "Find your district and share your arena advantage", groups: ["creative"] },
   { href: "/hunger-games-name-generator", label: "Hunger Games Name Generator", emoji: "🎟️", blurb: "Original Panem names by district, gender & style", groups: ["names", "creative"] },
 ];
 

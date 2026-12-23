@@ -47,6 +47,7 @@ const expected = [
   "/french-name-generator",
   "/gpa-calculator",
   "/heads-or-tails",
+  "/hunger-games-district-quiz",
   "/hunger-games-name-generator",
   "/icebreaker-questions",
   "/imposter-game",

@@ -238,6 +238,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-dessert-generator": [RANDOM_IDEA, RANDOM_WORD, RANDOM_DRAWING],
   "/random-cocktail-generator": [RANDOM_IDEA, RANDOM_WORD, RANDOM_DRAWING],
   "/random-recipe-generator": [RANDOM_IDEA, RANDOM_WORD, RANDOM_DRAWING],
+  "/hunger-games-district-quiz": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/hunger-games-name-generator": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
 };
