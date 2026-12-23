@@ -1438,6 +1438,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Cocktail Generator" },
     detail: { en: "120 cocktails & zero-proof mocktails by spirit, flavor & mixing method" },
   },
+  {
+    href: "/random-recipe-generator",
+    emoji: "🍳",
+    label: { en: "Random Recipe Generator" },
+    detail: { en: "120 meal & baking recipes by ingredient, cuisine, diet & prep time" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

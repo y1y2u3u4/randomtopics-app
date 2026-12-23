@@ -432,6 +432,7 @@
  "/random-place-generator",
  "/random-pokemon-generator",
  "/random-quote-generator",
+ "/random-recipe-generator",
  "/random-sentence-generator",
  "/random-state-generator",
  "/random-string-generator",
