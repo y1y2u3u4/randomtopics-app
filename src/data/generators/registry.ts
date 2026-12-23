@@ -1403,6 +1403,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "120 real bird species with habitats, plumage, wingspans & fun facts" },
   },
   {
+    href: "/hunger-games-district-quiz",
+    emoji: "🧭",
+    label: { en: "Hunger Games District Quiz" },
+    detail: { en: "Find your district and share your arena advantage" },
+  },
+  {
     href: "/hunger-games-name-generator",
     emoji: "🎟️",
     label: { en: "Hunger Games Name Generator" },

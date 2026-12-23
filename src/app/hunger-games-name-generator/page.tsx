@@ -81,6 +81,7 @@ export default function HungerGamesNamePage() {
       faq={FAQ}
       disclaimer="Unofficial fan-made tool. Not affiliated with or endorsed by Lionsgate, Scholastic or Suzanne Collins. The Hunger Games is a trademark of its respective owners."
       related={[
+        { href: "/hunger-games-district-quiz", label: "Which Hunger Games district are you? Take the quiz" },
         { href: "/covey-name-generator", label: "Covey name generator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/oc-name-generator", label: "OC name generator" },

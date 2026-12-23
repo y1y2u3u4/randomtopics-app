@@ -265,6 +265,7 @@ export default function Home() {
                 { emoji: "🍰", label: "Random Dessert Generator", detail: "120 real desserts by flavor, effort, diet tags & pairings", href: "/random-dessert-generator" },
                 { emoji: "🍹", label: "Random Cocktail Generator", detail: "120 cocktails & zero-proof mocktails by spirit & method", href: "/random-cocktail-generator" },
                 { emoji: "🍳", label: "Random Recipe Generator", detail: "120 meal & baking recipes by ingredient, cuisine & diet", href: "/random-recipe-generator" },
+                { emoji: "🧭", label: "Hunger Games District Quiz", detail: "Find your district and share your arena advantage", href: "/hunger-games-district-quiz" },
                 { emoji: "🎟️", label: "Hunger Games Name Generator", detail: "Original Panem names by district, gender & style", href: "/hunger-games-name-generator" },
                 { emoji: "🎟️", label: "Roll a Username Codes", detail: "Working Roblox codes, Luck Tickets & Daily Spins", href: "/roll-a-username-codes", native: true },
               ] },
