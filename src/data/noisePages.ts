@@ -2,6 +2,7 @@ export const pages = {
   main: {
     h1: "Classroom Noise Monitor",
     title: "Classroom Noise Monitor – Free Noise Meter for Teachers",
+    description: "Free classroom noise monitor & live mic meter (Animals, Monster, Fish, Alarm) with sensitivity slider. Local browser audio—no recording, no login.",
     intro: "Free, no sign-up. Uses your mic locally — nothing is recorded or uploaded.",
     how: "Choose Silent for reading, Whisper for pairs or Group work for table talk. Press Start and allow the microphone. The bar shows the room’s volume relative to your device. Each stretch of quiet adds time toward the next character, and everyone you earn stays on the board.",
     tip: "Put the laptop away from the fan and the busiest table. Once everyone settles, press Calibrate and wait three seconds. Try a one-minute practice round so students can see how their voices move the bar.",

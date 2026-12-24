@@ -1,6 +1,6 @@
 # RandomTopics
 
-> RandomTopics (https://randomtopics.app) is a free collection of random generators and question banks for classrooms, parties, writing and speaking practice. Every tool works in the browser with no signup. Generated results come from editor-curated lists, not live AI output. Updated: 2026-12-24.
+> RandomTopics (https://randomtopics.app) is a free collection of random generators and question banks for classrooms, parties, writing and speaking practice. Every tool works in the browser with no signup. Generated results come from editor-curated lists, not live AI output. Updated: 2026-12-25.
 
 ## Key facts
 
