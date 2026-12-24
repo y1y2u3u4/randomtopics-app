@@ -61,6 +61,7 @@ const TRY_NEXT_CORE: Record<PageLocale, { href: string; label: string; emoji: st
   ],
   fr: [
     { href: "/fr/question-du-jour", label: "Question du jour", emoji: "📅" },
+    { href: "/fr/idees-de-mime", label: "Idées de mime", emoji: "🎭" },
     { href: "/fr/roue-des-sujets", label: "Roue des sujets", emoji: "🎡" },
     { href: "/fr/tu-preferes", label: "Tu préfères", emoji: "🤔" },
     { href: "/fr/sujets-de-discussion", label: "Sujets de discussion", emoji: "💬" },

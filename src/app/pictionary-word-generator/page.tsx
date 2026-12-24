@@ -87,6 +87,7 @@ export default function PictionaryWordGeneratorPage() {
         { href: "/random-celebrity-generator", label: "Random celebrity generator" },
         { href: "/pictionary-phrase-generator", label: "Pictionary phrase generator" },
         { href: "/scattergories-list-generator", label: "Scattergories list generator" },
+        { href: "/family-feud-game-maker", label: "Family Feud game maker" },
         { href: "/charades-generator", label: "Charades party generator" },
         { href: "/charades", label: "Charades generator" },
         { href: "/random-team-generator", label: "Random team generator" },
@@ -115,7 +116,8 @@ export default function PictionaryWordGeneratorPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3">See every word on the <Link prefetch={false} href="/pictionary-words" className={linkClass}>full Pictionary word list</Link>, or try longer prompts with the{" "}
+          <p className="mt-3">See every word on the <Link prefetch={false} href="/pictionary-words" className={linkClass}>full Pictionary word list</Link>, run a full game-show night with the{" "}
+            <Link prefetch={false} href="/family-feud-game-maker" className={linkClass}>Family Feud game maker</Link>, or try longer prompts with the{" "}
             <Link prefetch={false} href="/pictionary-phrase-generator" className={linkClass}>Pictionary phrase generator</Link>.</p>
 
           <SectionTitle>House rules that keep the game fun</SectionTitle>

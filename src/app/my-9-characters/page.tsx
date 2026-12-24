@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
 import NineGridMaker from "@/components/generators/NineGridMaker";
 import NineGridTabs from "@/components/generators/NineGridTabs";
@@ -12,7 +13,7 @@ const PATH = "/my-9-characters";
 // Old desc  (rollback, 2026-12-22 Item #2006, 196 chars): "Free My 9 Characters template: search any anime or manga character, pick your 9 favorite characters and download a 1080×1080 3×3 grid or story image. Art from AniList, no signup, no watermark."
 const TITLE = "My 9 Characters Template: Free 3x3 Character Grid Maker";
 const DESCRIPTION =
-  "Free My 9 Characters 3×3 template (Put 9 Characters You Like): search 100k+ anime & manga characters or upload any 9 picks. HD PNG, no watermark.";
+  "Free My 9 Characters 3×3 template (Put 9 Characters You Like): search 100k+ anime, game or TV uploads, no sign-up, instant HD PNG with no watermark.";
 
 const SOCIAL = generatorSocial({ card: "my-9-characters", title: TITLE, description: DESCRIPTION, alt: "My 9 Characters template — a 3×3 grid" });
 
@@ -58,6 +59,17 @@ export default function MyNineCharactersPage() {
         </>
       }
     >
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-3 space-y-2.5 text-center">
+        <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+          Use this free <strong>My 9 Characters</strong> 3×3 template to search 100,000+ anime and manga portraits or upload game, movie, and TV images directly from your device. Swap any two squares, then export a watermark-free 1080×1080 PNG or story image with zero sign-up.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Quick 3x3 preset jumps">
+          <Link prefetch={false} href="/my-9-anime" className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--neon-cyan)] whitespace-nowrap">Anime</Link>
+          <Link prefetch={false} href="/games-that-shaped-me" className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--neon-cyan)] whitespace-nowrap">Gaming</Link>
+          <Link prefetch={false} href="/my-9-shows" className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--neon-cyan)] whitespace-nowrap">TV &amp; Movies</Link>
+          <Link prefetch={false} href="/my-9-grid" className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--neon-cyan)] whitespace-nowrap">Custom Upload</Link>
+        </div>
+      </div>
       <NineGridTabs current="characters" />
       <NineGridMaker kind="characters" />
     </GeneratorPageShell>

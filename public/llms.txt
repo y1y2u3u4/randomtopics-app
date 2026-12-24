@@ -1,6 +1,6 @@
 # RandomTopics
 
-> RandomTopics (https://randomtopics.app) is a free collection of random generators and question banks for classrooms, parties, writing and speaking practice. Every tool works in the browser with no signup. Generated results come from editor-curated lists, not live AI output.
+> RandomTopics (https://randomtopics.app) is a free collection of random generators and question banks for classrooms, parties, writing and speaking practice. Every tool works in the browser with no signup. Generated results come from editor-curated lists, not live AI output. Updated: 2026-12-24.
 
 ## Key facts
 
@@ -300,3 +300,5 @@ Free 3×3 "My 9" grid makers: search, tap nine pictures, download a 1080×1080 P
 - [Random Dessert Generator](https://randomtopics.app/random-dessert-generator): Free zero-AI random dessert generator featuring 120 curated real desserts across 6 categories (Cakes & Cheesecakes, Cookies & Bars, Frozen & Chilled, Pastries & Tarts, Puddings & Custards, Global Classics), 6 flavor profiles, 3 prep efforts (No-Bake, Quick <30 min, Bake Project), and 4 informational diet tags. Includes origins, serving temperature, pairing hints, batch rolls, recent history, one-click copy, and localStorage favorites.
 - [Random Cocktail Generator](https://randomtopics.app/random-cocktail-generator): Free zero-AI random cocktail & mocktail generator featuring 120 curated drinks across 6 styles (Classic Spirits, Refreshing & Highball, Tropical & Tiki, Sour & Citrus, Creamy & Dessert, Zero-Proof Mocktails), 8 bases (including Zero-Proof), 6 flavor profiles, and 3 mixing methods. Displays glassware, key ingredients, garnish, tasting notes, batch rolls, recent history, one-click copy, and localStorage favorites.
 - [Random Recipe Generator](https://randomtopics.app/random-recipe-generator): Free zero-AI random recipe generator featuring 120 curated recipes across 6 meal types (Breakfast, Lunch, Dinner, Dessert, Snack, Baking), 8 cuisines, 4 prep time buckets, 4 dietary tags (Vegetarian, Vegan, Gluten-Free, Dairy-Free), and ingredient keyword search. Includes difficulty, short cooking idea, batch spins, No Repeats mode, copy, share, recent history, and localStorage favorites.
+- [Random Marvel Character Generator](https://randomtopics.app/random-marvel-character-generator): Unofficial fan tool with 337 Marvel heroes, villains and anti-heroes, debut year, powers, team/era/MCU filters, a wheel spinner and a daily guess challenge. Free, no signup.
+- [Idées de Mime (FR)](https://randomtopics.app/fr/idees-de-mime): 50 free French charades words across 5 categories (animaux, métiers, films, actions du quotidien, objets et lieux) with instant no-repeat draw for family and party nights. Free, no signup.

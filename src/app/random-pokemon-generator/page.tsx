@@ -88,6 +88,7 @@ export default function RandomPokemonGeneratorPage() {
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/dice-roller", label: "Dice roller" },
         { href: "/random-nba-player-generator", label: "Random NBA player generator" },
+        { href: "/random-marvel-character-generator", label: "Random Marvel character generator" },
         { href: "/categories", label: "All topic categories" },
       ]}
       content={
