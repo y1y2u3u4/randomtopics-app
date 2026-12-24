@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import LocaleToolPage from "@/components/LocaleToolPage";
 import { FR_CHARADES } from "@/data/frenchTopics";
 import { FR_SIBLINGS, frCopy } from "@/data/frPageCopy";
+import { tryNextFor } from "@/lib/localePageRegistry";
 import { hreflangAlternates } from "@/i18n/config";
 
 const path = "/fr/idees-de-mime";
 const COUNT = FR_CHARADES.reduce((n, g) => n + g.topics.length, 0);
 
+// Old title (rollback, 2026-12-24, 50 chars): `Idées de Mime : ${COUNT} Mots pour le Jeu du Mime (2026)`
+// Old desc  (rollback, 2026-12-24, 157 chars): `Idées de mime pour le jeu du mime : ${COUNT} mots à faire deviner — animaux, métiers, films, actions et objets. Tire un mot au hasard, sans répétition. Gratuit.`
 export const metadata: Metadata = {
-  title: { absolute: `Idées de Mime : ${COUNT} Mots pour le Jeu du Mime (2026)` },
-  description: `Idées de mime pour le jeu du mime : ${COUNT} mots à faire deviner — animaux, métiers, films, actions et objets. Tire un mot au hasard, sans répétition. Gratuit.`,
+  title: { absolute: `Idées de Mime : ${COUNT} Mots Gratuits à Deviner (Sans Compte)` },
+  description: `${COUNT} idées de mime gratuites pour le jeu du mime : animaux, métiers, films, actions et objets. Tirage aléatoire sans répétition, idéal famille et soirée.`,
   alternates: { canonical: path, languages: hreflangAlternates("/charades") },
 };
 
@@ -24,6 +27,7 @@ export default function FrCharadesPage() {
       buttonLabel="Tirer un mime"
       copy={frCopy("Charades Generator", "Tirer un mime")}
       siblings={FR_SIBLINGS}
+      tryNext={tryNextFor("fr", path)}
       howTo={[
         "Choisis une catégorie, ou laisse « Toutes » pour un mélange.",
         "Appuie sur « Tirer un mime » et garde le mot secret : montre l'écran uniquement au mimeur.",

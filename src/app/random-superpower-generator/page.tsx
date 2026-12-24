@@ -95,6 +95,7 @@ export default function RandomSuperpowerGeneratorPage() {
         </>
       }
       related={[
+        { href: "/random-marvel-character-generator", label: "Random Marvel character generator" },
         { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
@@ -129,7 +130,7 @@ export default function RandomSuperpowerGeneratorPage() {
             <li><strong>Make a hero:</strong> roll one city-level power with a weakness, then give them a name with the <a href="/character-name-generator" className={linkClass}>character name generator</a>.</li>
             <li><strong>Superpower battle:</strong> each player rolls three powers and picks one; the group votes on who would win.</li>
             <li><strong>Writing prompt:</strong> roll a weird power and write a scene where it saves the day.</li>
-            <li><strong>Fantasy crossover:</strong> give a power to a mage from the <a href="/fantasy-name-generator" className={linkClass}>fantasy name generator</a>, or turn it into a gamer tag with the <a href="/username-generator" className={linkClass}>username generator</a>.</li>
+            <li><strong>Fantasy crossover:</strong> give a power to a mage from the <a href="/fantasy-name-generator" className={linkClass}>fantasy name generator</a>, pair it with a hero from the <a href="/random-marvel-character-generator" className={linkClass}>random Marvel character generator</a>, or turn it into a gamer tag with the <a href="/username-generator" className={linkClass}>username generator</a>.</li>
           </ul>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note={"Real output from three filters:"} sets={EXAMPLES} />

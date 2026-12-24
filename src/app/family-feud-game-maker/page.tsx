@@ -228,6 +228,11 @@ export default function FamilyFeudGameMakerPage() {
         </>
       }
     >
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-3 text-center">
+        <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+          Host quick-start: pick one of {TOTAL_FEUD_ROUNDS} built-in party rounds or click <strong>Create Custom Round</strong> to add your own survey prompt, then share this tab on a TV or Zoom call. Click numbered tiles to flip answers, tap <strong>+ Strike (X)</strong> for wrong guesses, and award the round bank straight to Team A or Team B.
+        </p>
+      </div>
       <FamilyFeudGameMaker />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 mt-4 print:hidden">
         <p className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] px-4 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
