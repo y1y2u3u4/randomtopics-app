@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import KeepPlaying from "@/components/KeepPlaying";
@@ -10,8 +11,9 @@ import { hreflangAlternates } from "@/i18n/config";
 import SubEntryFor from "@/components/subs/SubEntryFor";
 import TryNext from "@/components/TryNext";
 
+// Old title (rollback, 2026-12-25 Item #2159, 87 chars rendered with layout suffix): "Essay Topic Generator — Random Essay Topics & Prompts, Free | Random Topic Generator"
 export const metadata: Metadata = withSocial({
-  title: "Essay Topic Generator — Random Essay Topics & Prompts, Free",
+  title: { absolute: "Essay Topic Generator: Random Essay Prompts & Ideas (Free)" },
   description:
     "Free essay topic generator. Get a random essay topic or prompt instantly for argumentative, persuasive, expository, and narrative essays — across 16 subjects. No signup, unlimited spins.",
   keywords: [
@@ -198,14 +200,14 @@ export default function EssayTopicGeneratorPage() {
                   <span className="text-[var(--neon-cyan)] font-bold text-lg leading-tight">2.</span>
                   <div>
                     <strong className="text-[var(--text-primary)]">College Applications</strong>
-                    <p className="mt-1">Warm up before writing personal statements by riffing on random reflective prompts. For ready-made lists, see our <Link prefetch={false} href="/topics/random-essay-topics-for-college" className="text-[var(--neon-cyan)] hover:underline">random essay topics for college</Link>.</p>
+                    <p className="mt-1">Warm up before writing personal statements by riffing on random reflective prompts. For ready-made lists, see our <a href="/topics/random-essay-topics-for-college" className="text-[var(--neon-cyan)] hover:underline">random essay topics for college</a>.</p>
                   </div>
                 </li>
                 <li className="flex gap-3 items-start">
                   <span className="text-[var(--neon-cyan)] font-bold text-lg leading-tight">3.</span>
                   <div>
                     <strong className="text-[var(--text-primary)]">Teachers &amp; Writing Clubs</strong>
-                    <p className="mt-1">Project the generator and assign each student a random essay topic for a writing sprint, or use it to build a bank of prompts for the term.</p>
+                    <p className="mt-1">Project the generator and assign each student a random essay topic for a writing sprint, or use it to build a bank of prompts for the term. Pair quiet writing time with our free <a href="/classroom-noise-monitor" className="text-[var(--neon-cyan)] hover:underline">Classroom Noise Monitor</a>.</p>
                   </div>
                 </li>
                 <li className="flex gap-3 items-start">

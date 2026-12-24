@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import RandomGeneratorsGroup from "@/components/generators/RandomGeneratorsGroup";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -78,6 +79,7 @@ const POPULAR_TOOLS = [
   { emoji: "🔎", title: "Temas Aleatorios para Investigar", detail: "Pregunta + alcance por nivel", href: "/es/generador-de-temas-para-investigar" },
   { emoji: "🧠", title: "Temas para Estudiar", detail: "Materia + dificultad", href: "/es/generador-de-temas-para-estudiar" },
   { emoji: "🔥", title: "Nombres para Free Fire", detail: "Letras bonitas, símbolos y estilos Pro", href: "/es/nombres-de-free-fire" },
+  { emoji: "✏️", title: "Ideas para Dibujar", detail: "Retos y bocetos al azar sin registro", href: "/es/ideas-para-dibujar", native: true },
 ];
 
 const FAQ = [
@@ -179,19 +181,33 @@ export default function HomeEs() {
             Herramientas populares
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {POPULAR_TOOLS.map((tool) => (
-              <Link prefetch={false}
-                key={tool.href}
-                href={tool.href}
-                className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group"
-              >
-                <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
-                <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
-                  {tool.title}
-                </p>
-                <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
-              </Link>
-            ))}
+            {POPULAR_TOOLS.map((tool) =>
+              "native" in tool && tool.native ? (
+                <a
+                  key={tool.href}
+                  href={tool.href}
+                  className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group"
+                >
+                  <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
+                  <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
+                    {tool.title}
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
+                </a>
+              ) : (
+                <Link prefetch={false}
+                  key={tool.href}
+                  href={tool.href}
+                  className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group"
+                >
+                  <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
+                  <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
+                    {tool.title}
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
+                </Link>
+              )
+            )}
           </div>
         </section>
 

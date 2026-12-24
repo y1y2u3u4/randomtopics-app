@@ -100,7 +100,8 @@ assert.ok(tryNextFor("fr", "/fr/question-du-jour").some((t) => t.href === "/fr/i
 
 // llms.txt freshness + coverage
 const llms = read("public/llms.txt");
-assert.ok(llms.includes("Updated: 2026-12-24"), "public/llms.txt missing Updated: 2026-12-24");
+const llmsUpdatedMatch = llms.match(/Updated:\s*(\d{4}-\d{2}-\d{2})/);
+assert.ok(llmsUpdatedMatch && llmsUpdatedMatch[1] >= "2026-12-24", `public/llms.txt Updated date must be >= 2026-12-24, got ${llmsUpdatedMatch?.[1]}`);
 assert.ok(llms.includes("/random-marvel-character-generator"), "llms.txt missing /random-marvel-character-generator");
 assert.ok(llms.includes("/fr/idees-de-mime"), "llms.txt missing /fr/idees-de-mime");
 

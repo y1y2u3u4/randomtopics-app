@@ -291,6 +291,7 @@ export default function Home() {
                 { emoji: "⏲️", label: "Online Stopwatch", detail: "Millisecond .00/.000 laps, splits & CSV", href: "/stopwatch" },
                 { emoji: "📊", label: "Percentage Calculator", detail: "5-in-1 % change, discount, tax & reverse %", href: "/percentage-calculator" },
                 { emoji: "🪑", label: "Seating Chart Generator", detail: "Classroom, wedding round & banquet tables", href: "/seating-chart-generator" },
+                { emoji: "🌱", label: "Classroom Noise Monitor", detail: "Live mic noise meter for teachers (free)", href: "/classroom-noise-monitor", native: true },
                 { emoji: "🎂", label: "Exact Age Calculator", detail: "Years/months/days, birthday countdown & 10k days", href: "/age-calculator" },
                 { emoji: "💵", label: "Tip Calculator", detail: "Pre-tax tips, 1–20 bill split & round up", href: "/tip-calculator" },
                 { emoji: "🔤", label: "Case Converter", detail: "Sentence, AP Title, UPPER, camel & snake_case", href: "/case-converter" },

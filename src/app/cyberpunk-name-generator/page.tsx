@@ -92,6 +92,8 @@ export default function CyberpunkNameGeneratorPage() {
       compactHeroOnMobile
       related={[
         { href: "/character-name-generator", label: "Character name generator" },
+        { href: "/free-fire-name-generator", label: "Free Fire name generator" },
+        { href: "/discord-name-generator", label: "Discord name generator" },
         { href: "/star-wars-name-generator", label: "Star Wars name generator" },
         { href: "/oc-name-generator", label: "OC name generator" },
         { href: "/username-generator", label: "Username generator" },

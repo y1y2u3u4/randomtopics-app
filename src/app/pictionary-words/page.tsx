@@ -76,6 +76,8 @@ export default function PictionaryWordsPage() {
         { href: "/charades", label: "Charades generator" },
         { href: "/21-questions", label: "21 Questions game" },
         { href: "/random-drawing-generator", label: "Random drawing ideas" },
+        { href: "/es/ideas-para-dibujar", label: "Ideas para dibujar (Español)" },
+        { href: "/es/palabras-para-pictionary", label: "Palabras para Pictionary (Español)" },
       ]}
       content={
         <>
