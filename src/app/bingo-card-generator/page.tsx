@@ -98,6 +98,7 @@ export default function BingoCardGeneratorPage() {
         </>
       }
       related={[
+        { href: "/2027-bingo-card", label: "2027 bingo card template (goals)" },
         { href: "/random-word-generator", label: "Random word generator" },
         { href: "/random-number-generator", label: "Random number generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },
@@ -157,7 +158,8 @@ export default function BingoCardGeneratorPage() {
             <li>Variations: four corners, an X, or blackout (every square) for a longer game.</li>
           </ul>
           <p>
-            Need a winner for a raffle instead? Spin the <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link>. For a party game that needs no cards, try{" "}
+            Need a winner for a raffle instead? Spin the <Link prefetch={false} href="/wheel-of-names" className={linkClass}>wheel of names</Link>. Making a personal New Year vision board? Try our free{" "}
+            <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card template</Link>. For a party game that needs no cards, try{" "}
             <Link prefetch={false} href="/charades" className={linkClass}>charades ideas</Link> or <Link prefetch={false} href="/most-likely-to" className={linkClass}>most likely to questions</Link>.
           </p>
         </>
