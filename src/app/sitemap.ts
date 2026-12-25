@@ -155,6 +155,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/pixel-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
   entries.push({ path: "/small-caps-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-06" });
   entries.push({ path: "/christmas-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
+  entries.push({ path: "/2027-bingo-card", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-26" });
   entries.push({ path: "/new-years-resolution-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/aesthetic-bio-maker", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/cyberpunk-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });

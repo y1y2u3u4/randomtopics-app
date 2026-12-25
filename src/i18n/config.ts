@@ -363,6 +363,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/pixel-font-generator",
   "/small-caps-generator",
   "/christmas-name-generator",
+  "/2027-bingo-card",
   "/new-years-resolution-generator",
   "/aesthetic-bio-maker",
   "/cyberpunk-name-generator",

@@ -98,6 +98,7 @@ export default function BingoCardGeneratorPage() {
         </>
       }
       related={[
+        { href: "/2027-bingo-card", label: "2027 New Year goals bingo card" },
         { href: "/random-word-generator", label: "Random word generator" },
         { href: "/random-number-generator", label: "Random number generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },

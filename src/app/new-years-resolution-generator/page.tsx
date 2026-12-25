@@ -73,6 +73,7 @@ export default function ResolutionGeneratorPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/2027-bingo-card", label: "2027 New Year goals bingo card" },
         { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
         { href: "/would-you-rather/new-year", label: "New Year's Eve would you rather" },
         { href: "/question-of-the-day/new-year", label: "New Year question of the day" },
