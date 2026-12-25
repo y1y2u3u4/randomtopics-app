@@ -5,7 +5,7 @@
 //   - Route metadata, canonical, H1, SoftwareApplication + FAQPage JSON-LD (0 AggregateRating)
 //   - Native SSR bidirectional internal links (/, /fancy-text-generator, /instagram-font-generator, /free-fire-name-generator, /discord-name-generator, /cyberpunk-name-generator)
 //   - Existing pages Title/Meta/H1 untouched
-//   - Sitemap 643 URLs, adPublicPaths synced, llms.txt 2026-12-25 with /stylish-name-generator
+//   - Sitemap 644 URLs, adPublicPaths synced, llms.txt 2026-12-26 with /stylish-name-generator & /2027-bingo-card
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
@@ -104,15 +104,15 @@ const ffPage = read("src/app/free-fire-name-generator/page.tsx");
 assert.ok(ffPage.includes('const TITLE = "Free Fire Name Generator: Stylish FF Symbols (Copy Paste)";'));
 assert.ok(ffPage.includes('<a href="/stylish-name-generator"'), "Free Fire page must have native <a> link");
 
-// 5. Sitemap 643 URLs, adPublicPaths, llms.txt
+// 5. Sitemap 644 URLs, adPublicPaths, llms.txt
 const sitemap = load("src/app/sitemap.ts").default();
-assert.equal(sitemap.length, 643, `Expected sitemap length 643, got ${sitemap.length}`);
+assert.equal(sitemap.length, 644, `Expected sitemap length 644, got ${sitemap.length}`);
 assert.ok(sitemap.some((e) => e.url === site + path), "Missing /stylish-name-generator in sitemap");
 assert.ok(!sitemap.some((e) => e.url === site + "/es" + path), "Should not emit /es/stylish-name-generator");
 assert.ok(publicPaths.includes(path), "Missing /stylish-name-generator in src/data/adPublicPaths.json");
 
 const llms = read("public/llms.txt");
-assert.ok(llms.includes("Updated: 2026-12-25."), "public/llms.txt must keep Updated: 2026-12-25.");
+assert.ok(llms.includes("Updated: 2026-12-26."), "public/llms.txt must keep Updated: 2026-12-26.");
 assert.ok(llms.includes("https://randomtopics.app/stylish-name-generator"), "public/llms.txt must list /stylish-name-generator");
 
 console.log(`PASS Item #2169: styles=${all.length}, title=${title.length}c, desc=${description.length}c, sitemap=${sitemap.length}`);

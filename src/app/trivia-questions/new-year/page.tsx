@@ -86,6 +86,7 @@ export default function NewYearTriviaPage() {
       updated="2026-12-07"
       faq={FAQ}
       related={[
+        { href: "/2027-bingo-card", label: "2027 bingo card template" },
         { href: "/would-you-rather/new-year", label: "New Year's Eve would you rather" },
         { href: "/new-years-resolution-generator", label: "New Year's resolution generator" },
         { href: "/question-of-the-day/new-year", label: "New Year question of the day" },
@@ -142,7 +143,8 @@ export default function NewYearTriviaPage() {
             to midnight. Between rounds, debate a few{" "}
             <Link prefetch={false} href="/would-you-rather/new-year" className={linkClass}>New Year&apos;s Eve would you rather</Link> dilemmas,
             draw a midnight goal with the{" "}
-            <Link prefetch={false} href="/new-years-resolution-generator" className={linkClass}>New Year&apos;s resolution generator</Link>, or open
+            <Link prefetch={false} href="/new-years-resolution-generator" className={linkClass}>New Year&apos;s resolution generator</Link>, build a{" "}
+            <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card</Link> with friends, or open
             today&apos;s <Link prefetch={false} href="/question-of-the-day/new-year" className={linkClass}>New Year question of the day</Link>. Still
             in the holiday stretch between December 25 and January 1? Pair this deck with{" "}
             <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia</Link> and{" "}

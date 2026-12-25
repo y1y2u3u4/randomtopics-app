@@ -640,6 +640,7 @@ CHRISTMAS_QOTD_CONFIG.relatedLinks = [
 ];
 NEW_YEAR_QOTD_CONFIG.relatedLinks = [
   ...NEW_YEAR_QOTD_CONFIG.relatedLinks,
+  { label: "2027 bingo card template", href: "/2027-bingo-card", description: "Interactive 2027 goal bingo card with 168 ideas, 4 themes, PDF/PNG export & friend compare." },
   { label: "New Year's Eve trivia", href: "/trivia-questions/new-year", description: "120 New Year's Eve questions with multiple choice, host mode and a printable quiz sheet." },
   { label: "New Year's Eve would you rather", href: "/would-you-rather/new-year", description: "64 midnight, resolution and party dilemmas with a printable deck." },
   { label: "New Year's resolution generator", href: "/new-years-resolution-generator", description: "Realistic 2027 resolutions with a first step, plus funny meme ideas." },

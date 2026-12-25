@@ -541,6 +541,42 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
     margin: 0 auto;
   }
 
+  /* /2027-bingo-card: print only the card cleanly on a single page. */
+  body:has([data-bingo2027-print]) > *:not(:has([data-bingo2027-print])),
+  body:has([data-bingo2027-print]) > * > *:not(:has([data-bingo2027-print])),
+  body:has([data-bingo2027-print]) main > *:not(:has([data-bingo2027-print])),
+  body:has([data-bingo2027-print]) nav,
+  body:has([data-bingo2027-print]) header:not([data-bingo2027-print] *),
+  body:has([data-bingo2027-print]) footer,
+  body:has([data-bingo2027-print]) aside,
+  body:has([data-bingo2027-print]) iframe,
+  body:has([data-bingo2027-print]) .fixed,
+  body:has([data-bingo2027-print]) .orb,
+  body:has([data-bingo2027-print]) [id*="mediavine"],
+  body:has([data-bingo2027-print]) [class*="mediavine"],
+  body:has([data-bingo2027-print]) [class*="mv-ad"],
+  body:has([data-bingo2027-print]) *:not(:has([data-bingo2027-print])):not([data-bingo2027-print]):not([data-bingo2027-print] *) {
+    display: none !important;
+  }
+  body:has([data-bingo2027-print]),
+  body:has([data-bingo2027-print]) main {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  body:has([data-bingo2027-print])::before {
+    display: none !important;
+  }
+  [data-bingo2027-print] {
+    max-width: 178mm !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   body:has([data-trivia-print-sheet]),
   body:has([data-trivia-print-sheet]) > div:has([data-trivia-print-sheet]),
   body:has([data-trivia-print-sheet]) main {
@@ -866,5 +902,19 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
   [data-bracket-print] button {
     background: #ffffff !important;
     color: #111827 !important;
+  }
+}
+
+@keyframes bingoConfettiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0;
   }
 }

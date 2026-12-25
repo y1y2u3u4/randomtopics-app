@@ -396,6 +396,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/raffle-wheel",
   "/dice-roller",
   "/bingo-card-generator",
+  "/2027-bingo-card",
   "/random-city-generator",
   "/random-sentence-generator",
   "/random-noun-generator",

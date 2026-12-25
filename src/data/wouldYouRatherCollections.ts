@@ -236,6 +236,7 @@ export const WOULD_YOU_RATHER_COLLECTIONS: WouldYouRatherCollection[] = [
     emoji: "🎆",
     qotdCategory: "funny",
     related: [
+      { href: "/2027-bingo-card", label: "2027 bingo card template" },
       { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
       { href: "/new-years-resolution-generator", label: "New Year's resolution generator" },
       { href: "/question-of-the-day/new-year", label: "New Year question of the day" },
