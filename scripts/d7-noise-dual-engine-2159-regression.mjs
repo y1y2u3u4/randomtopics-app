@@ -14,9 +14,9 @@ import { load } from "./lib/load-typescript.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
 
-// 1. Sitemap stays 642 URLs (strictly 0 new pages)
+// 1. Sitemap is 643 URLs (updated from 642 when /stylish-name-generator launched on 2026-12-25)
 const sitemap = load("src/app/sitemap.ts").default();
-assert.equal(sitemap.length, 642, `Expected sitemap length 642, got ${sitemap.length}`);
+assert.equal(sitemap.length, 643, `Expected sitemap length 643, got ${sitemap.length}`);
 
 // 2. Homepage Title/Meta/H1 unchanged + native SSR link to /classroom-noise-monitor
 const home = read("src/app/page.tsx");

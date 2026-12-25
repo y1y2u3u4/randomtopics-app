@@ -20,7 +20,7 @@ const { CURATED_WEBSITES } = load("src/data/randomWebsites.ts");
 const { FR_CHARADES } = load("src/data/frenchTopics.ts");
 const { tryNextFor } = load("src/lib/localePageRegistry.ts");
 
-assert.equal(sitemapEntries.length, 642, `Sitemap URL count must stay 642, got ${sitemapEntries.length}`);
+assert.equal(sitemapEntries.length, 643, `Sitemap URL count must stay 643, got ${sitemapEntries.length}`);
 
 const frCount = FR_CHARADES.reduce((n, g) => n + g.topics.length, 0);
 const evalTemplate = (tpl, vars) =>

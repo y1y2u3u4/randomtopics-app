@@ -50,6 +50,7 @@ export default function FreeFirePage() {
       inShort="Type any name or tap Random FF name to generate 24 stylish Free Fire nicknames with Unicode fonts and borders like ꧁༒...༒꧂, ★, ツ, and 么 across Pro, Clan, Girl, Boy, and Sweaty styles. Check the 12-character counter, pin favorites locally, and copy in one tap."
       related={[
         { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire (Español)" },
+        { href: "/stylish-name-generator", label: "Stylish name generator" },
         { href: "/discord-name-generator", label: "Discord name generator" },
         { href: "/cyberpunk-name-generator", label: "Cyberpunk name generator" },
         { href: "/roblox-font-generator", label: "Roblox font generator" },
@@ -93,7 +94,8 @@ export default function FreeFirePage() {
             <a href="/nickname-generator" className={linkClass}>nickname generator</a>,{" "}
             <a href="/username-generator" className={linkClass}>username generator</a>,{" "}
             <a href="/roblox-font-generator" className={linkClass}>Roblox font generator</a>, or{" "}
-            <a href="/fancy-text-generator" className={linkClass}>fancy text generator</a> for bios and Discord tags.
+            <a href="/fancy-text-generator" className={linkClass}>fancy text generator</a> for bios and Discord tags, or try the{" "}
+            <a href="/stylish-name-generator" className={linkClass}>stylish name generator</a> for 44 framed gaming &amp; clan combos.
             Spanish players can also switch directly to{" "}
             <a href="/es/nombres-de-free-fire" className={linkClass}>Nombres para Free Fire</a>.
           </p>

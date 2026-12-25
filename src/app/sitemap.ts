@@ -298,6 +298,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/witch-name-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/freaky-font-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/instagram-font-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
+  entries.push({ path: "/stylish-name-generator", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-25" });
   entries.push({ path: "/secret-santa-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-02" });
   entries.push({ path: "/question-of-the-day/november", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-11-08" });
   entries.push({ path: "/question-of-the-day/december", changeFrequency: "weekly", priority: 0.85, lastModified: "2026-11-08" });

@@ -110,6 +110,7 @@ export default function InstagramFontGeneratorPage() {
         </>
       }
       related={[
+        { href: "/stylish-name-generator", label: "Stylish name generator" },
         { href: "/instagram-giveaway-picker", label: "Instagram giveaway picker" },
         { href: "/freaky-font-generator", label: "Freaky font generator" },
         { href: "/random-aesthetic-generator", label: "Random aesthetic generator" },
@@ -182,6 +183,10 @@ export default function InstagramFontGeneratorPage() {
             <Link prefetch={false} href="/aesthetic-username-generator" className={linkClass}>
               aesthetic username generator
             </Link>
+            . Want framed gaming or clan nicknames with symbols? Open the{" "}
+            <a href="/stylish-name-generator" className={linkClass}>
+              stylish name generator
+            </a>
             . Hosting a contest on your feed? Draw fair comment winners with zero login using our{" "}
             <a href="/instagram-giveaway-picker" className={linkClass}>
               Instagram giveaway picker
