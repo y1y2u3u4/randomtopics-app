@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Variant } from "@/lib/unicodeText";
@@ -92,6 +93,8 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
       <>
         <p>
           For case-aware styles, try the <Link prefetch={false} className="underline" href="/small-caps-generator">small caps generator</Link>;
+          for gaming nicknames with decorative borders and clan tags, open the{" "}
+          <a className="underline" href="/stylish-name-generator">stylish name generator</a>;
           for preppy pet names, cute frames and bubble-letter PNGs, try the{" "}
           <Link prefetch={false} className="underline" href="/adopt-me-font-generator">Adopt Me font generator</Link>.
         </p>

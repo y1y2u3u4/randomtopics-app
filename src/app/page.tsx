@@ -243,6 +243,7 @@ export default function Home() {
                 { emoji: "🪐", label: "Planet Name Generator", detail: "Sci-fi, fantasy, gas giant & alien worlds", href: "/planet-name-generator" },
                 { emoji: "💫", label: "Nickname Generator", detail: "Cute, funny, gaming, cool & custom names", href: "/nickname-generator" },
                 { emoji: "🔥", label: "Free Fire Name Generator", detail: "Pro, Clan, Girl, Boy & Sweaty Unicode borders", href: "/free-fire-name-generator" },
+                { emoji: "✨", label: "Stylish Name Generator", detail: "40+ cool fonts, symbols & clan frames", href: "/stylish-name-generator", native: true },
                 { emoji: "💎", label: "D&D Loot Generator", detail: "5e CR 0–17+ treasure hoards, coins & magic items", href: "/dnd-loot-generator" },
                 { emoji: "🏛️", label: "Surname Generator", detail: "260+ surnames by 12 origins, A–Z & Common/Rare", href: "/surname-generator" },
                 { emoji: "🇫🇷", label: "French Name Generator", detail: "Male, female, unisex & noble names + pronunciation", href: "/french-name-generator" },
