@@ -88,6 +88,7 @@ export default function Bingo2027CardPage() {
         </>
       }
       related={[
+        { href: "/word-of-the-year-generator", label: "Word of the year generator" },
         { href: "/bingo-card-generator", label: "Bingo card generator (custom & 1–75)" },
         { href: "/new-years-resolution-generator", label: "New Year's resolution generator" },
         { href: "/question-of-the-day/new-year", label: "New Year question of the day" },
@@ -152,7 +153,8 @@ export default function Bingo2027CardPage() {
 
           <SectionTitle>More New Year &amp; bingo tools</SectionTitle>
           <p>
-            Hosting a party or classroom game instead of a personal goal board? Use our{" "}
+            Pick a theme for your goals with the{" "}
+            <Link prefetch={false} href="/word-of-the-year-generator" className={linkClass}>word of the year generator</Link>. Hosting a party or classroom game instead of a personal goal board? Use our{" "}
             <Link prefetch={false} href="/bingo-card-generator" className={linkClass}>bingo card generator</Link> for custom words, 1–75 number cards, and an auto-caller. Planning your night? Try the{" "}
             <Link prefetch={false} href="/new-years-resolution-generator" className={linkClass}>New Year&apos;s resolution generator</Link>,{" "}
             <Link prefetch={false} href="/trivia-questions/new-year" className={linkClass}>New Year&apos;s Eve trivia</Link>,{" "}

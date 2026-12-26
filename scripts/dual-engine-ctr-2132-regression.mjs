@@ -5,10 +5,11 @@
 //   3. /random-website-generator
 //   4. /family-feud-game-maker
 //   5. /fr/idees-de-mime
-// Guardrails: sitemap count unchanged (642), Mediavine tag intact, public/ads.txt absent,
+// Guardrails: sitemap size and uniqueness, Mediavine tag intact, public/ads.txt absent,
 // rename guardrail intact, no edits to locked URLs, SSR internal links wired from unlocked hubs.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { assertSitemap } from "./lib/assert-sitemap.mjs";
 import { load } from "./lib/load-typescript.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
@@ -20,7 +21,7 @@ const { CURATED_WEBSITES } = load("src/data/randomWebsites.ts");
 const { FR_CHARADES } = load("src/data/frenchTopics.ts");
 const { tryNextFor } = load("src/lib/localePageRegistry.ts");
 
-assert.equal(sitemapEntries.length, 644, `Sitemap URL count must stay 644, got ${sitemapEntries.length}`);
+assertSitemap(sitemapEntries);
 
 const frCount = FR_CHARADES.reduce((n, g) => n + g.topics.length, 0);
 const evalTemplate = (tpl, vars) =>

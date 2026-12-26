@@ -1,6 +1,6 @@
 // Regression test for Item #2159:
 // D+7 orphan rescue (/classroom-noise-monitor) & uncooled dual-engine internal links
-//   - 0 new pages (sitemap stays at 642 URLs)
+//   - Sitemap size and uniqueness
 //   - Homepage Title/Meta/H1 unchanged, includes native SSR link to /classroom-noise-monitor
 //   - /classroom-noise-monitor meta description 140-152 chars, links back to / and /essay-topic-generator
 //   - /essay-topic-generator title 54-60 chars, links to /topics/random-essay-topics-for-college & /classroom-noise-monitor
@@ -10,13 +10,14 @@
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { assertSitemap } from "./lib/assert-sitemap.mjs";
 import { load } from "./lib/load-typescript.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
 
-// 1. Sitemap is 644 URLs (updated from 643 when /2027-bingo-card launched on 2026-12-26)
+// 1. Sitemap size and uniqueness
 const sitemap = load("src/app/sitemap.ts").default();
-assert.equal(sitemap.length, 644, `Expected sitemap length 644, got ${sitemap.length}`);
+assertSitemap(sitemap);
 
 // 2. Homepage Title/Meta/H1 unchanged + native SSR link to /classroom-noise-monitor
 const home = read("src/app/page.tsx");
@@ -98,5 +99,5 @@ const llms = read("public/llms.txt");
 assert.ok(llms.includes("Updated: 2026-12-26."), "public/llms.txt must show Updated: 2026-12-26.");
 
 console.log(
-  `PASS Item #2159: sitemap=${sitemap.length}, noiseDesc=${pages.main.description.length}c, essayTitle=${essayTitle.length}c, llms=2026-12-25 OK`,
+  `PASS Item #2159: sitemap=${sitemap.length}, noiseDesc=${pages.main.description.length}c, essayTitle=${essayTitle.length}c, llms=2026-12-26 OK`,
 );

@@ -5,11 +5,12 @@
 //   - Route metadata, canonical, H1, SoftwareApplication + FAQPage JSON-LD (0 AggregateRating)
 //   - Native SSR bidirectional internal links (/, /fancy-text-generator, /instagram-font-generator, /free-fire-name-generator, /discord-name-generator, /cyberpunk-name-generator)
 //   - Existing pages Title/Meta/H1 untouched
-//   - Sitemap 644 URLs, adPublicPaths synced, llms.txt 2026-12-26 with /stylish-name-generator & /2027-bingo-card
+//   - Sitemap integrity, adPublicPaths synced, llms.txt 2026-12-26 with /stylish-name-generator & /2027-bingo-card
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import publicPaths from "../src/data/adPublicPaths.json" with { type: "json" };
+import { assertSitemap } from "./lib/assert-sitemap.mjs";
 import { load } from "./lib/load-typescript.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
@@ -104,9 +105,9 @@ const ffPage = read("src/app/free-fire-name-generator/page.tsx");
 assert.ok(ffPage.includes('const TITLE = "Free Fire Name Generator: Stylish FF Symbols (Copy Paste)";'));
 assert.ok(ffPage.includes('<a href="/stylish-name-generator"'), "Free Fire page must have native <a> link");
 
-// 5. Sitemap 644 URLs, adPublicPaths, llms.txt
+// 5. Sitemap integrity, adPublicPaths, llms.txt
 const sitemap = load("src/app/sitemap.ts").default();
-assert.equal(sitemap.length, 644, `Expected sitemap length 644, got ${sitemap.length}`);
+assertSitemap(sitemap);
 assert.ok(sitemap.some((e) => e.url === site + path), "Missing /stylish-name-generator in sitemap");
 assert.ok(!sitemap.some((e) => e.url === site + "/es" + path), "Should not emit /es/stylish-name-generator");
 assert.ok(publicPaths.includes(path), "Missing /stylish-name-generator in src/data/adPublicPaths.json");
