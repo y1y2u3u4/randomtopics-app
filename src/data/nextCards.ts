@@ -290,3 +290,4 @@ NEXT_STEPS["/random-object-generator"] = { next: t("/random-drawing-generator", 
 NEXT_STEPS["/topics/random-questions-to-ask-friends"] = { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/most-likely-to", "Play Most Likely To with friends", "👉") };
 NEXT_STEPS["/debate/motions"] = { next: t("/debate", "Spin the random debate generator", "⚔️"), collection: t("/pro-and-con-debate-topics", "100 pro and con debate topics", "⚖️") };
 NEXT_STEPS["/mixtape-for-you"] = { next: t("/my-9-songs", "Make a My 9 Songs grid next", "🎵"), collection: t("/random-album-generator", "Discover a random album", "💿") };
+NEXT_STEPS["/2027-prediction-generator"] = { next: t("/2027-bingo-card", "Turn predictions into a 2027 Bingo Card", "🎯"), collection: t("/new-years-resolution-generator", "Roll 2027 New Year's resolutions", "🎆") };

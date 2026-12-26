@@ -282,6 +282,7 @@ export default function Home() {
                 { emoji: "🏒", label: "Random NHL Team Generator", detail: "All 32 NHL teams, divisions & 1v1 spin", href: "/random-nhl-team-generator" },
                 { emoji: "🏆", label: "Bracket Maker", detail: "Tournament brackets, 4–64", href: "/bracket-maker" },
                 { emoji: "🎁", label: "Secret Santa Generator", detail: "Private links, exclusions", href: "/secret-santa-generator" },
+                { emoji: "🔮", label: "2027 Prediction Generator", detail: "180 fun predictions, time capsule & PNG card", href: "/2027-prediction-generator", native: true },
                 { emoji: "🎉", label: "Friends Wrapped Ideas", detail: "Year-end awards, slides & prompts", href: "/friends-wrapped" },
               ] },
               { heading: "More ideas", tools: [
