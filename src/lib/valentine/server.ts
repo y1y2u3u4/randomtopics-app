@@ -2,7 +2,7 @@ import "server-only";
 import { createHmac } from "node:crypto";
 import { database } from "@/lib/speech/server";
 import { z } from "zod";
-import { themes, type Owner } from "./model";
+import { answers, themes, type Owner } from "./model";
 
 export const price = 299;
 export const priceLabel = `$${(price / 100).toFixed(2)}`;
@@ -31,7 +31,7 @@ const schemas = {
   answer: z
     .strictObject({
       id: idSchema,
-      answer: z.enum(["yes", "no", "think", "friends"]),
+      answer: z.enum(answers),
       dodges: z.number().int().min(0).max(3),
       reply: z.string().trim().max(200),
       questions,

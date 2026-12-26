@@ -23,19 +23,21 @@ export type Invitation = Style & {
   message: string;
   mode: keyof typeof modes;
 };
-export type Answer = "yes" | "think" | "friends" | "no";
+export const answers = ["yes", "no", "think", "friends"] as const;
+export type Answer = (typeof answers)[number];
 export type Owner = {
   id: string;
   paid: boolean;
   opened_at: string | null;
   open_count: number;
-  answered_at: string | null;
-  answer: Answer | null;
   reply: string | null;
   theme: Style["theme"];
   letter: string;
   extra_questions: (string | { text: string; choice: string | null })[];
-};
+} & (
+  | { answer: null; answered_at: null }
+  | { answer: Answer; answered_at: string }
+);
 export function question({ mode, to }: Invitation) {
   return `${to || "Your person"}, will you be my ${mode === "friend" ? "Valentine-buddy" : modes[mode]}?`;
 }

@@ -8,9 +8,11 @@ const pg = new PGlite();
 await pg.exec(
   "create role anon; create role authenticated; create role service_role bypassrls;",
 );
-await pg.exec(
-  readFileSync("supabase/migrations/20261226120000_valentine_asks.sql", "utf8"),
+const migration = readFileSync(
+  "supabase/migrations/20261226120000_valentine_asks.sql",
+  "utf8",
 );
+await pg.exec(migration);
 await pg.exec("set role service_role");
 Object.assign(process.env, {
   SUPABASE_SERVICE_ROLE_KEY: "fixture",
@@ -73,7 +75,10 @@ const answer = {
 const first = await request("create", free, 201);
 const { id } = first;
 const status = () => request("owner", first);
-assert.equal((await status()).open_count, 0);
+const pending = await status();
+assert.equal(pending.open_count, 0);
+assert.equal(pending.answer, null);
+assert.equal(pending.answered_at, null);
 assert.deepEqual(await request("open", { id }), {
   ...free,
   letter: "",
@@ -93,6 +98,32 @@ assert.equal((await status()).reply, answer.reply);
 console.log(
   "PASS free create → open → answer → owner, immutable answer and private reply",
 );
+
+async function rerunMigration() {
+  await pg.exec("reset role");
+  await pg.exec(migration);
+  await pg.exec("set role service_role");
+}
+const storedAsk = async () =>
+  (await pg.query("select * from valentine_asks where id=$1", [id])).rows[0];
+const before = await storedAsk();
+assert.equal(before.answer, "yes");
+await rerunMigration();
+assert.deepEqual(await storedAsk(), before);
+await assert.rejects(
+  pg.query("update valentine_asks set answer=null where id=$1", [id]),
+  /check constraint/,
+);
+
+await pg.exec(`
+  reset role;
+  alter table valentine_asks drop constraint valentine_asks_answer_check;
+  alter table valentine_asks add check (answer in ('yes','think','friends'));
+  update valentine_asks set answer=null where answered_at is not null;
+`);
+await rerunMigration();
+assert.deepEqual(await storedAsk(), { ...before, answer: "no" });
+console.log("PASS migration replay preserves the row and upgrades legacy No");
 
 const keys = await request("create", free, 201);
 await request("owner", { id: keys.id, k: first.k }, 404);
@@ -212,7 +243,10 @@ assert.equal((await pg.query("select * from valentine_asks")).rows.length, 1);
 await request("open", { id: last.id });
 await request("answer", { id: last.id, ...answer, answer: "no", reply: "" });
 const declined = await request("owner", last);
-assert.ok(declined.answered_at && declined.answer === null);
+assert.equal(declined.answer, "no");
+assert.ok(declined.answered_at);
+await request("answer", { id: last.id, ...answer }, 409);
+assert.deepEqual(await request("owner", last), declined);
 await request("create", free, 429);
 await pg.exec("set role anon");
 await assert.rejects(
@@ -225,5 +259,5 @@ await assert.rejects(
 );
 await pg.close();
 console.log(
-  "PASS expiry, cleanup, explicit No, rate limit, database permissions · 5 groups passed",
+  "PASS expiry, cleanup, explicit No, rate limit, database permissions · 6 groups passed",
 );

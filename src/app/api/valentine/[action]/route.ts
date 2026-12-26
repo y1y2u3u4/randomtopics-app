@@ -49,7 +49,7 @@ export async function POST(
     if (name === "checkout") {
       const ask = await owner(id, input.k);
       if (!ask) return missing();
-      if (ask.paid || ask.answered_at)
+      if (ask.paid || ask.answer)
         return response(
           { error: "This link is already unlocked or answered." },
           409,

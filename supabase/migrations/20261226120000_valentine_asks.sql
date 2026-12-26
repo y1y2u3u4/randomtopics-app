@@ -1,5 +1,5 @@
 begin;
-create table public.valentine_asks (
+create table if not exists public.valentine_asks (
   id text primary key check (id ~ '^[a-f0-9]{32}$'),
   owner_token_hash text not null check (length(owner_token_hash) = 64),
   from_name text not null check (length(from_name) between 1 and 40),
@@ -13,7 +13,7 @@ create table public.valentine_asks (
   paid_session_id text unique,
   opened_at timestamptz,
   open_count integer not null default 0,
-  answer text check (answer in ('yes','think','friends')),
+  answer text,
   no_dodges integer not null default 0 check (no_dodges between 0 and 3),
   reply text check (length(reply) <= 200),
   answered_at timestamptz,
@@ -22,12 +22,18 @@ create table public.valentine_asks (
   check (paid = (paid_session_id is not null)),
   check (paid or (theme in ('Classic Red','Soft Pink') and letter = '' and extra_questions = '[]'))
 );
-create index valentine_expiry on public.valentine_asks(expires_at);
+alter table public.valentine_asks drop constraint if exists valentine_asks_answer_check;
+update public.valentine_asks set answer='no' where answered_at is not null and answer is null;
+alter table public.valentine_asks add constraint valentine_asks_answer_check check (
+  answer in ('yes','no','think','friends') and
+  (answer is null) = (answered_at is null)
+);
+create index if not exists valentine_expiry on public.valentine_asks(expires_at);
 alter table public.valentine_asks enable row level security;
 revoke all on public.valentine_asks from anon, authenticated;
 grant all on public.valentine_asks to service_role;
 
-create function public.valentine_action(p_action text, p_id text, p_data jsonb)
+create or replace function public.valentine_action(p_action text, p_id text, p_data jsonb)
 returns jsonb language plpgsql set search_path=public,pg_temp as $$
 declare
   a valentine_asks;
@@ -51,22 +57,21 @@ begin
     if a.owner_token_hash is distinct from p_data->>'hash' then return null; end if;
     if p_action = 'save' then
       if not a.paid then return '"locked"'; end if;
-      if a.answered_at is not null then return '"answered"'; end if;
+      if a.answer is not null then return '"answered"'; end if;
       update valentine_asks set theme=p_data->>'theme', letter=p_data->>'letter',
         extra_questions=p_data->'questions' where id=p_id returning * into a;
     end if;
     return to_jsonb(a) - 'owner_token_hash' - 'paid_session_id';
   end if;
   if p_action = 'answer' then
-    if a.answered_at is not null then return '"answered"'; end if;
+    if a.answer is not null then return '"answered"'; end if;
     if a.opened_at is null or (p_data->>'answer'='yes' and
       (p_data->'questions' is distinct from a.extra_questions or
        jsonb_array_length(p_data->'choices') <> jsonb_array_length(a.extra_questions)))
     then return '"refresh"'; end if;
     select coalesce(jsonb_agg(jsonb_build_object('text',q,'choice',p_data->'choices'->(i::int-1)) order by i),'[]')
       into questions from jsonb_array_elements(a.extra_questions) with ordinality as t(q,i);
-    -- A deliberate No has an answer timestamp and no affirmative or alternative choice.
-    update valentine_asks set answer=nullif(p_data->>'answer','no'), answered_at=now(),
+    update valentine_asks set answer=p_data->>'answer', answered_at=now(),
       reply=p_data->>'reply', no_dodges=(p_data->>'dodges')::int, extra_questions=questions
       where id=p_id returning * into a;
     return jsonb_build_object('date',a.answered_at);
@@ -74,7 +79,7 @@ begin
   if p_action = 'open' then
     update valentine_asks set opened_at=coalesce(opened_at,now()),open_count=open_count+1
       where id=p_id returning * into a;
-    if a.answered_at is not null then return '"answered"'; end if;
+    if a.answer is not null then return '"answered"'; end if;
     return jsonb_build_object('from',a.from_name,'to',a.to_name,'mode',a.mode,'theme',a.theme,
       'message',a.message,'letter',a.letter,'questions',a.extra_questions);
   end if;

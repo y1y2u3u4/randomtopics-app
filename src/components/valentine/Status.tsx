@@ -41,7 +41,7 @@ export default function Status({
     async function sync() {
       try {
         const draft = storage.read();
-        if (draft && !initial.answered_at) setStyle(draft);
+        if (draft && !initial.answer) setStyle(draft);
         if (!returning) return;
         let current = initial;
         for (let i = 0; !current.paid && i < 15; i++) {
@@ -57,7 +57,7 @@ export default function Status({
         }
         setAsk(current);
         if (draft) {
-          if (!current.answered_at) await post("save", { ...keys, ...draft });
+          if (!current.answer) await post("save", { ...keys, ...draft });
           storage.write(null);
           track("val_paid");
         }
@@ -101,13 +101,13 @@ export default function Status({
       </p>
       <p>
         Answer:{" "}
-        {ask.answered_at
+        {ask.answer
           ? {
               yes: "Yes",
               no: "No",
               friends: "Let’s be friends",
               think: "Let me think",
-            }[ask.answer ?? "no"]
+            }[ask.answer]
           : "Waiting"}
       </p>
       {ask.reply && <p className="whitespace-pre-wrap">Reply: {ask.reply}</p>}
@@ -124,9 +124,9 @@ export default function Status({
       >
         Refresh status
       </a>
-      {!ask.answered_at && <Links keys={keys} />}
+      {!ask.answer && <Links keys={keys} />}
       {notice && <p role="status">{notice}</p>}
-      {!ask.answered_at && (
+      {!ask.answer && (
         <fieldset disabled={pending || busy}>
           <Customize style={style} change={setStyle} paid={ask.paid} />
           <button disabled={busy || pending} className={primary} onClick={save}>
