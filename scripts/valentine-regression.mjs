@@ -380,6 +380,33 @@ for (const type of ["touch", "mouse", "keyboard"]) {
   console.log("PASS No " + type);
 }
 assert.equal(answers.length, 3);
+await act(async () =>
+  root.render(createElement(Recipient, { id: "fixture", key: "yes" })),
+);
+await act(async () => button("Open envelope").click());
+await act(async () => button("Yes").click());
+await act(async () => {
+  for (const select of document.querySelectorAll("select")) {
+    select.value = "Yes";
+    select.dispatchEvent(new window.Event("change", { bubbles: true }));
+  }
+});
+await act(async () => button("Send my Yes").click());
+assert.equal(answers.at(-1).answer, "yes");
+assert.ok(!document.body.textContent.includes("dodged"));
+const next = [...document.querySelectorAll("a")].find((a) =>
+  a.textContent.includes("best friend"),
+);
+assert.equal(next.getAttribute("href"), path + "#friend");
+window.location.hash = "#friend";
+await act(async () =>
+  root.render(createElement(Maker, { price: "$2.99", key: "friend" })),
+);
+assert.equal(
+  document.querySelector('[aria-pressed="true"]').textContent,
+  "Just friends",
+);
+console.log("PASS Yes ends with a link to make one for a friend");
 await act(async () => root.unmount());
 await window.happyDOM.close();
 console.log("PASS 11 groups");

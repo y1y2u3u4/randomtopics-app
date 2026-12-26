@@ -63,7 +63,7 @@ export async function checkout(keys: Keys, style: Style) {
   draftStorage(keys.id).write(style);
   window.location.assign(url);
 }
-const subscribe = () => () => {};
+export const subscribe = () => () => {};
 export function Links({ keys }: { keys: Keys }) {
   const [copied, setCopied] = useState("");
   const origin = useSyncExternalStore(
@@ -146,21 +146,21 @@ const cards = {
   "Galentine Sparkle":
     "bg-gradient-to-br from-purple-800 to-fuchsia-600 text-white",
 };
-export function Card({ ask }: { ask: Invitation }) {
+export function Card({ ask, large }: { ask: Invitation; large?: boolean }) {
   return (
     <div
-      className={`rounded-2xl text-center p-4 break-words ${cards[ask.theme]}`}
+      className={`rounded-2xl text-center break-words ${large ? "px-5 py-12 shadow-2xl space-y-3" : "p-4"} ${cards[ask.theme]}`}
     >
       <div aria-hidden="true">
-        {
-          ["♥", "♡", "☾ ⋆", "▶ ♥ ◀", "❀", "✦ ♥ ✦"][
-            themes.indexOf(ask.theme)
-          ]
-        }
+        {["♥", "♡", "☾ ⋆", "▶ ♥ ◀", "❀", "✦ ♥ ✦"][themes.indexOf(ask.theme)]}
       </div>
-      <p className="text-2xl font-bold">{question(ask)}</p>
-      <p>{ask.message}</p>
-      <p className="whitespace-pre-wrap">{ask.letter}</p>
+      <p
+        className={`font-bold ${large ? "text-4xl leading-tight" : "text-2xl"}`}
+      >
+        {question(ask)}
+      </p>
+      {ask.message && <p>{ask.message}</p>}
+      {ask.letter && <p className="whitespace-pre-wrap">{ask.letter}</p>}
       <p className="italic mt-1">— {ask.from || "You"}</p>
     </div>
   );

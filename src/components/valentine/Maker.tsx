@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { modes, themes } from "@/lib/valentine/model";
 import { track } from "@/lib/track";
 import {
@@ -13,12 +13,20 @@ import {
   panel,
   post,
   primary,
+  subscribe,
   unlock,
   type Keys,
 } from "./shared";
 
 export default function Maker({ price }: { price: string }) {
-  const [mode, setMode] = useState<keyof typeof modes>("valentine");
+  // Someone who just answered an invitation arrives with #friend, so their first link is for a friend.
+  const forFriend = useSyncExternalStore(
+    subscribe,
+    () => window.location.hash === "#friend",
+    () => false,
+  );
+  const [chosen, setMode] = useState<keyof typeof modes>();
+  const mode = chosen ?? (forFriend ? "friend" : "valentine");
   const [from, setFrom] = useState(""),
     [to, setTo] = useState(""),
     [message, setMessage] = useState("");
