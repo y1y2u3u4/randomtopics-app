@@ -29,15 +29,15 @@ const extractConst = (src, name, vars = {}) => {
   return m[1] ?? m[2] ?? evalTemplate(m[3], vars);
 };
 
-// 1. /my-9-grid
+// 1. /my-9-grid (updated by Item #2234 2026-12-26 CTR burst)
 const gridSrc = read("src/app/my-9-grid/page.tsx");
 const gridTitle = extractConst(gridSrc, "TITLE");
 const gridDesc = extractConst(gridSrc, "DESCRIPTION");
-assert.equal(gridTitle, "3x3 Grid Maker: Put 9 Characters You Like Template (Free)");
+assert.equal(gridTitle, "Put 9 Characters You Like Template — 3x3 Grid Maker (Free)");
 assert.ok(gridTitle.length >= 50 && gridTitle.length <= 58, `/my-9-grid title len=${gridTitle.length}`);
-assert.ok(gridDesc.length >= 140 && gridDesc.length <= 148, `/my-9-grid desc len=${gridDesc.length}`);
+assert.ok(gridDesc.length >= 140 && gridDesc.length <= 155, `/my-9-grid desc len=${gridDesc.length}`);
 assert.ok(gridDesc.toLowerCase().includes("put 9 characters you like template"), "/my-9-grid desc must cover surging query");
-assert.ok(gridSrc.includes('updated="2026-12-22"'), "/my-9-grid updated date mismatch");
+assert.ok(gridSrc.includes('updated="2026-12-26"'), "/my-9-grid updated date mismatch");
 assert.ok(!/my-9-games|my\s*(?:9|nine)\s*games|my9games/i.test(gridSrc), "/my-9-grid rename guardrail");
 
 // 2. /my-9-characters
@@ -51,14 +51,14 @@ assert.ok(charsDesc.toLowerCase().includes("put 9 characters you like"), "/my-9-
 assert.ok(charsSrc.includes('updated="2026-12-22"'), "/my-9-characters updated date mismatch");
 assert.ok(!/my-9-games|my\s*(?:9|nine)\s*games|my9games/i.test(charsSrc), "/my-9-characters rename guardrail");
 
-// 3. /my-9-anime
+// 3. /my-9-anime (updated by Item #2234 2026-12-26 CTR burst)
 const animeSrc = read("src/app/my-9-anime/page.tsx");
 const animeTitle = extractConst(animeSrc, "TITLE");
 const animeDesc = extractConst(animeSrc, "DESCRIPTION");
-assert.equal(animeTitle, "My 9 Anime Template: Free 3x3 Anime Grid Maker (HD PNG)");
+assert.equal(animeTitle, "Put 9 Anime Characters You Like — 3x3 Anime Grid Maker");
 assert.ok(animeTitle.length >= 50 && animeTitle.length <= 58, `/my-9-anime title len=${animeTitle.length}`);
-assert.ok(animeDesc.length >= 140 && animeDesc.length <= 148, `/my-9-anime desc len=${animeDesc.length}`);
-assert.ok(animeSrc.includes('updated="2026-12-22"'), "/my-9-anime updated date mismatch");
+assert.ok(animeDesc.length >= 140 && animeDesc.length <= 155, `/my-9-anime desc len=${animeDesc.length}`);
+assert.ok(animeSrc.includes('updated="2026-12-26"'), "/my-9-anime updated date mismatch");
 assert.ok(!/my-9-games|my\s*(?:9|nine)\s*games|my9games/i.test(animeSrc), "/my-9-anime rename guardrail");
 
 // 4. /free-fire-name-generator

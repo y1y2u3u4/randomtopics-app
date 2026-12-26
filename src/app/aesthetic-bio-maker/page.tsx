@@ -7,9 +7,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/aesthetic-bio-maker";
-const TITLE = "Aesthetic Bio Maker: Copy & Paste IG, TikTok & Discord";
+// Old title (rollback, 2026-12-26 Item #2234, 54 chars): "Aesthetic Bio Maker: Copy & Paste IG, TikTok & Discord"
+// Old desc  (rollback, 2026-12-26 Item #2234, 153 chars): "Free aesthetic bio maker: build soft, dark, Y2K & kawaii bios with Unicode fonts, symbols & templates for Instagram, TikTok, Discord & X. 1-click copy."
+const TITLE = "Aesthetic Bio Maker: Instagram, TikTok Fonts & Symbols";
 const DESCRIPTION =
-  "Free aesthetic bio maker: build soft, dark, Y2K & kawaii bios with Unicode fonts, symbols & templates for Instagram, TikTok, Discord & X. 1-click copy.";
+  "Free aesthetic bio maker with cute symbols, Unicode fonts & copy-paste layouts for Instagram, TikTok, Discord & X. One-click copy, no signup.";
 
 const SOCIAL = generatorSocial({
   card: "character-name-generator",
@@ -67,7 +69,7 @@ export default function AestheticBioMakerPage() {
       heading={["Aesthetic Bio", "Maker"]}
       intro="Build cute, soft, dark, Y2K or minimal bios with Unicode fonts, aesthetic symbols and live character limits for Instagram, TikTok, Discord and X."
       description={DESCRIPTION}
-      updated="2026-12-04"
+      updated="2026-12-26"
       faq={FAQ}
       compactHeroOnMobile
       related={[

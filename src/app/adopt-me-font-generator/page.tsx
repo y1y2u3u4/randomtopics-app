@@ -77,6 +77,7 @@ export default function AdoptMeFontGeneratorPage() {
       updated="2026-12-01"
       faq={FAQ}
       related={[
+        { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/roblox-font-generator", label: "Roblox font generator" },
         { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/character-name-generator", label: "Character name generator" },

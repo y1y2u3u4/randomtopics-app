@@ -75,7 +75,8 @@ const pages = [
     title: extractConst(mvSrc, "TITLE", { COUNT: movieCount }),
     desc: extractConst(mvSrc, "DESCRIPTION", { COUNT: movieCount }),
     startsWith: "Random Movie Generator",
-    titleHooks: [movieCount, "Free", "2026"],
+    // Updated by Item #2234 (2026-12-26) CTR burst: Genre & Streaming hook
+    titleHooks: ["Genre & Streaming", "Free", "2026"],
     h1Check: () => mvSrc.includes('heading={["Random Movie", "Generator"]}'),
   },
   {
