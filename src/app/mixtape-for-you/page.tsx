@@ -98,6 +98,7 @@ export default function MixtapeForYouPage() {
         { href: "/my-9-grid", label: "My 9 grid maker" },
         { href: "/friends-wrapped", label: "Friends wrapped generator" },
         { href: "/band-name-generator", label: "Band name generator" },
+        { href: "/will-you-be-my-valentine", label: "Will you be my Valentine? Link maker" },
         { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/aesthetic-bio-maker", label: "Aesthetic bio maker" },
         { href: "/my-9-movies", label: "My 9 movies grid" },

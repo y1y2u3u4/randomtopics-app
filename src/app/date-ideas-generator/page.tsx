@@ -61,6 +61,7 @@ export default function DateIdeasGeneratorPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/will-you-be-my-valentine", label: "Will you be my Valentine? Link maker" },
         { href: "/date-night-generator", label: "Date night generator" },
         { href: "/random-dessert-generator", label: "Random dessert generator" },
         { href: "/random-cocktail-generator", label: "Random cocktail generator" },

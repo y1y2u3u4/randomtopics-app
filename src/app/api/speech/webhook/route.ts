@@ -9,6 +9,8 @@ import {
 import { sendGuestRecoveryLink } from "@/lib/speech/claim";
 import { HOST_PRODUCT, syncHostSubscription } from "@/lib/host/purchases";
 import { SUB_META, syncSub } from "@/lib/subs/purchases";
+import { settle } from "@/lib/valentine/server";
+
 export async function POST(request: Request) {
   try {
     const api = stripe(false);
@@ -27,6 +29,10 @@ export async function POST(request: Request) {
     }
     if (event.livemode !== config.livemode)
       return response({ error: "Wrong billing environment" }, 400);
+    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+      await settle(event.data.object, config.livemode);
+      return response({ received: true });
+    }
     if (
       ![
         "customer.subscription.created",

@@ -45,6 +45,7 @@ export default function CouplesDailyQuestionPage() {
       faq={FAQ}
       inShort="Couples Daily Question gives you and your partner the same question each day. You both answer privately, and the answers show only after you have both answered. You also get a shared history and a streak. The first 3 days are free with no signup; after that it costs $4.99 a month or $29.99 a year, and one plan covers both of you."
       related={[
+        { href: "/will-you-be-my-valentine", label: "Will you be my Valentine? Link maker" },
         { href: "/date-ideas-generator", label: "Date ideas generator" },
         { href: "/topics/conversation-starters-for-couples", label: "Conversation starters for couples" },
         { href: "/this-or-that/couples", label: "This or that for couples" },
