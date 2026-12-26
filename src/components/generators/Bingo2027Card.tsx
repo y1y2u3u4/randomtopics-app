@@ -329,7 +329,7 @@ function CellEditor({
         }
       }}
       aria-label={`Edit square ${idx + 1}`}
-      className="w-full h-full resize-none bg-transparent p-1.5 sm:p-2 text-center text-[10px] sm:text-xs font-semibold leading-tight outline-none flex items-center justify-center"
+      className="w-full min-w-0 self-stretch resize-none bg-transparent p-1.5 sm:p-2 text-center text-[10px] sm:text-xs font-semibold leading-tight outline-none flex items-center justify-center"
       style={{ color }}
     />
   );
@@ -410,7 +410,7 @@ function CardSurface({
       </div>
 
       {/* Bingo Grid */}
-      <div className={`grid ${gridCols} ${compact ? "gap-1.5" : "gap-1.5 sm:gap-2.5"}`}>
+      <div className={`grid auto-rows-fr ${gridCols} ${compact ? "gap-1.5" : "gap-1.5 sm:gap-2.5"}`}>
         {cells.map((cell, idx) => {
           const isFree = idx === center;
           const isChecked = !isBlank && checkedSet.has(idx);
@@ -421,7 +421,7 @@ function CardSurface({
           return (
             <div
               key={idx}
-              className={`group relative aspect-square self-stretch rounded-xl sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center ${
+              className={`bingo-cell group relative w-full min-w-0 before:content-[''] before:block before:w-0 before:shrink-0 before:pt-[100%] rounded-xl sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center ${
                 !readOnly && !isBlank ? "hover:-translate-y-0.5 active:translate-y-0" : ""
               }`}
               style={{
@@ -472,12 +472,12 @@ function CardSurface({
                           ? `${isChecked ? "Uncheck" : "Check"}: ${display}`
                           : `Edit square ${idx + 1}: ${display}`
                   }
-                  className={`w-full h-full p-1 ${compact ? "" : "sm:p-2"} flex flex-col items-center justify-center leading-tight sm:leading-snug ${
+                  className={`w-full min-w-0 self-stretch p-0.5 ${compact ? "sm:p-1" : "sm:p-2"} flex flex-col items-center justify-center leading-tight sm:leading-snug ${
                     readOnly || isBlank ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
                   <span
-                    className={`break-words ${
+                    className={`max-w-full hyphens-auto [overflow-wrap:anywhere] ${
                       compact
                         ? "text-[9px] sm:text-[10px]"
                         : size === 5
