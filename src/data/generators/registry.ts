@@ -1469,6 +1469,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "180 fun 2027 predictions, time capsule lock & PNG share card" },
     crossLinkOnly: true,
   },
+  {
+    href: "/new-year-trivia-generator",
+    emoji: "🎆",
+    label: { en: "New Year Trivia Generator" },
+    detail: { en: "120 original NYE trivia questions, Solo/Party Host mode, timer & printable cards" },
+    crossLinkOnly: true,
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

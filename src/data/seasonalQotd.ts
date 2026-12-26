@@ -643,6 +643,7 @@ NEW_YEAR_QOTD_CONFIG.relatedLinks = [
   { label: "Word of the year generator", href: "/word-of-the-year-generator", description: "Draw one word for 2027 or answer five questions and compare cards with a friend." },
   { label: "2027 bingo card template", href: "/2027-bingo-card", description: "Interactive 2027 goal bingo card with 168 ideas, 4 themes, PDF/PNG export & friend compare." },
   { label: "2027 prediction generator", href: "/2027-prediction-generator", description: "180 fun 2027 predictions across 5 categories with time capsule lock & PNG share card." },
+  { label: "New Year trivia generator", href: "/new-year-trivia-generator", description: "120 original New Year trivia questions with Solo/Party Host scoreboard, timer & printable cards." },
   { label: "New Year's Eve trivia", href: "/trivia-questions/new-year", description: "120 New Year's Eve questions with multiple choice, host mode and a printable quiz sheet." },
   { label: "New Year's Eve would you rather", href: "/would-you-rather/new-year", description: "64 midnight, resolution and party dilemmas with a printable deck." },
   { label: "New Year's resolution generator", href: "/new-years-resolution-generator", description: "Realistic 2027 resolutions with a first step, plus funny meme ideas." },

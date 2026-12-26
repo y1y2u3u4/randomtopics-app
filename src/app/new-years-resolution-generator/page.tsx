@@ -76,6 +76,7 @@ export default function ResolutionGeneratorPage() {
         { href: "/word-of-the-year-generator", label: "Word of the year generator" },
         { href: "/2027-bingo-card", label: "2027 bingo card template" },
         { href: "/2027-prediction-generator", label: "2027 prediction generator" },
+        { href: "/new-year-trivia-generator", label: "New Year trivia generator" },
         { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
         { href: "/would-you-rather/new-year", label: "New Year's Eve would you rather" },
         { href: "/question-of-the-day/new-year", label: "New Year question of the day" },
