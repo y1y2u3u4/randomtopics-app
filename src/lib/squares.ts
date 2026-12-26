@@ -36,7 +36,7 @@ export type SquaresError = {
 };
 
 export const DEFAULT_SETTINGS: SquaresSettings = {
-  title: "Super Bowl LXI Squares",
+  title: "Super Bowl Squares",
   home: "NFC",
   away: "AFC",
   price: "",

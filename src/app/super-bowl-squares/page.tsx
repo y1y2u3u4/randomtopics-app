@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
+import { BlankSquares } from "@/components/generators/PartyPrint";
 import SquaresPool from "@/components/generators/SquaresPool";
 import SquaresGrid from "@/components/generators/SquaresGrid";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
@@ -49,6 +50,26 @@ const FAQ = [
     answer: "It depends on where you live and on your workplace's rules. Pools played for fun or where the organizer keeps nothing are allowed in many places, but some states restrict pools with money. Check your state law and company policy before collecting money.",
   },
   {
+    question: "Can I print a blank grid without making a board?",
+    answer: "Yes. Choose Print 100, Print 50 or Print 25 above. The sheet has space for team names, digits and four winners. Choose Save as PDF in the print dialog to keep a copy.",
+  },
+  {
+    question: "How do 25-square and 50-square boards work?",
+    answer: "On a 5×5 sheet, give each row and each column two digits. On a 10×5 sheet, give each column one digit and each row two. Each digit appears once per axis, so every score still points to exactly one box.",
+  },
+  {
+    question: "How many squares does each player get?",
+    answer: "Divide the boxes evenly. With ten people on a 50-square sheet, each gets five. If there are leftovers, take turns choosing extras or label the spare boxes House before drawing digits.",
+  },
+  {
+    question: "Do you count overtime?",
+    answer: "Agree before kickoff. To play with the Final box, wait for the game to finish, including overtime. If you prefer four regulation quarters, record the score at the end of the fourth instead.",
+  },
+  {
+    question: "Can the same square win twice?",
+    answer: "Yes. A 7–3 first quarter and a 17–13 halftime both point to column 7 and row 3. Keep the digits in place all game.",
+  },
+  {
     question: "What if a quarter's winning square is empty?",
     answer: "Decide this before the game. Common rules: the prize rolls over to the next quarter, or it goes to the square's \"House\" owner. Filling open squares before the draw avoids the problem.",
   },
@@ -82,6 +103,7 @@ export default function SuperBowlSquaresPage() {
         </>
       }
       related={[
+        { href: "/super-bowl-bingo", label: "Super Bowl Bingo" },
         { href: "/bracket-maker", label: "Bracket maker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/random-team-generator", label: "Random team generator" },
@@ -97,6 +119,22 @@ export default function SuperBowlSquaresPage() {
             <li><strong>Enter the score</strong> after each quarter. The winning square lights up, with its payout if you set a price.</li>
             <li><strong>Print</strong> or save a PDF to hang by the TV, or keep the link open on a phone.</li>
           </ol>
+
+          <SectionTitle>Super Bowl squares rules</SectionTitle>
+          <ol className="list-decimal pl-5 space-y-2">
+            <li>Put one team across the top and the other down the side. Use the 100-square online board or print a sheet for your group.</li>
+            <li>Take turns writing names in empty boxes or send the board link so everyone can tap their picks. Agree on a limit per person before anyone chooses.</li>
+            <li>Once names are in, lock and draw online. On paper, shuffle slips numbered 0–9 for the columns, then shuffle again for the rows. Give each position on a five-box side two slips.</li>
+            <li>At the end of each quarter, read the running totals on the scoreboard. Find the top team’s last digit across and the side team’s last digit down. The name where they meet wins that round.</li>
+          </ol>
+          <SectionTitle>Which square wins each quarter?</SectionTitle>
+          <p>Suppose the top team leads 14–10 at halftime and adds a field goal in the third. Use 17–10 for Q3, even though only three points were scored that quarter.</p>
+          <table className="w-full text-left">
+            <thead><tr><th>Checkpoint</th><th>Score</th><th>Column</th><th>Row</th></tr></thead>
+            <tbody>{[[7, 3], [14, 10], [17, 10], [24, 20]].map(([top, side], i) => (
+              <tr key={i}><td>{Q_SHORT[i]}</td><td>{top}–{side}</td><td>{top % 10}</td><td>{side % 10}</td></tr>
+            ))}</tbody>
+          </table>
 
           <SectionTitle>Three finished pools: setup in, board out</SectionTitle>
           <p>
@@ -160,6 +198,7 @@ export default function SuperBowlSquaresPage() {
       }
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <BlankSquares />
         <SquaresPool />
         <p className="mt-4 rounded-xl border border-white/10 bg-[var(--bg-secondary)] px-4 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
           <b className="text-[var(--text-secondary)]">For fun among friends.</b> This tool only keeps the board: it never collects, holds or pays

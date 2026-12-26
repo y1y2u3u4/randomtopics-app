@@ -918,3 +918,13 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
     opacity: 0;
   }
 }
+
+#party-print { display: none; }
+@media print {
+  body:has(> #party-print) > :not(#party-print),
+  body:has(> #party-print)::before { display: none !important; }
+  body:has(> #party-print) { background: white; color: black; }
+  #party-print { display: block; width: 170mm; max-width: 100%; margin: auto; font: 12pt/1.5 Arial, sans-serif; }
+  #party-print .bingo-card { break-inside: avoid; print-color-adjust: exact; }
+  #party-print .bingo-card + .bingo-card { break-before: page; }
+}

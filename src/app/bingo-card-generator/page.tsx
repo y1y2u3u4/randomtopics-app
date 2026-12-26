@@ -98,6 +98,7 @@ export default function BingoCardGeneratorPage() {
         </>
       }
       related={[
+        { href: "/super-bowl-bingo", label: "Super Bowl Bingo" },
         { href: "/2027-bingo-card", label: "2027 bingo card template (goals)" },
         { href: "/random-word-generator", label: "Random word generator" },
         { href: "/random-number-generator", label: "Random number generator" },

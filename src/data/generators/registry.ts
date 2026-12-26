@@ -567,6 +567,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Tournament bracket for 2–64 entries" },
   },
   {
+    href: "/super-bowl-bingo",
+    emoji: "🏈",
+    label: { en: "Super Bowl Bingo" },
+    detail: { en: "Play together on phones or print watch-party cards" },
+  },
+  {
     href: "/super-bowl-squares",
     emoji: "🏈",
     label: { en: "Super Bowl Squares" },

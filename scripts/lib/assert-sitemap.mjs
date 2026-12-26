@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 
 export function assertSitemap(entries) {
   const urls = new Set(entries.map(({ url }) => url));
-  assert.equal(entries.length, 646, "Unexpected sitemap size");
+  const additions = ["/will-you-be-my-valentine", "/super-bowl-bingo"];
+  for (const path of additions) assert.ok(entries.some(e => new URL(e.url).pathname === path), path);
+  assert.equal(entries.length, 646 + additions.length, "Unexpected sitemap size");
   assert.equal(urls.size, entries.length, "Duplicate sitemap URL");
 }
