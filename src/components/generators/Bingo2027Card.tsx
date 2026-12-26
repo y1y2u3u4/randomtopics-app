@@ -421,7 +421,7 @@ function CardSurface({
           return (
             <div
               key={idx}
-              className={`bingo-cell group relative w-full min-w-0 before:content-[''] before:block before:w-0 before:shrink-0 before:pt-[100%] rounded-xl sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center ${
+              className={`bingo-cell group relative w-full min-w-0 before:content-[''] before:block before:w-0 before:shrink-0 before:pt-[100%] rounded-[8px] sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center ${
                 !readOnly && !isBlank ? "hover:-translate-y-0.5 active:translate-y-0" : ""
               }`}
               style={{

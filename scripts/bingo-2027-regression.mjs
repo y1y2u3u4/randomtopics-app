@@ -125,6 +125,7 @@ assert.ok(bingo.decodeSharedCard(FROZEN)?.c.every((x) => x.length > 0), "publish
 const compSrc = read("src/components/generators/Bingo2027Card.tsx");
 for (const e of ["bingo2027_friend_open", "bingo2027_friend_start"]) assert.ok(compSrc.includes(e), `missing ${e} event`);
 assert.ok(compSrc.includes("Send my card back"), "compare view must offer sending your own card back");
+assert.ok(compSrc.includes("before:pt-[100%]") && !compSrc.includes("group relative aspect-square"), "squares must grow with long goals instead of clipping them");
 console.log(`PASS short share codes (${shortCode.length} chars), old links still open, friend funnel events`);
 
 // Shared goal matching for side-by-side compare
