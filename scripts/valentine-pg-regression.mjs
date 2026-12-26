@@ -41,10 +41,11 @@ const server = load("src/lib/speech/server.ts");
 const mocks = { "@/lib/speech/server": { ...server, database: () => db } };
 const route = load("src/app/api/valentine/[action]/route.ts", mocks);
 const hook = load("src/app/api/speech/webhook/route.ts", mocks);
-async function request(action, input, status = 200) {
+async function request(action, input, status = 200, ip = "192.0.2.1") {
   const res = await route.POST(
     new Request("https://example.test", {
       method: "POST",
+      headers: { "x-forwarded-for": ip },
       body: JSON.stringify(input),
     }),
     { params: Promise.resolve({ action }) },
@@ -202,6 +203,24 @@ assert.equal((await request("owner", keys)).paid, false);
 console.log(
   "PASS invalid signature, unpaid, environment, product, currency, amount and binding",
 );
+// The return page asks Stripe itself: a forged or unpaid session id must not unlock, a paid one must without any webhook.
+const direct = await request("create", free, 201, "192.0.2.2");
+const paidDirect = {
+  ...session,
+  id: "cs_direct_return",
+  metadata: { ...session.metadata, ask_id: direct.id },
+  client_reference_id: direct.id,
+};
+const valentine = load("src/lib/valentine/server.ts", mocks);
+await valentine.settle({ ...paidDirect, payment_status: "unpaid" }, false);
+await valentine.settle({ ...paidDirect, amount_total: 1 }, false);
+await valentine.settle({ ...paidDirect, livemode: true }, false);
+assert.equal((await request("owner", direct)).paid, false);
+await valentine.settle(paidDirect, false);
+assert.equal((await request("owner", direct)).paid, true);
+assert.equal((await request("owner", keys)).paid, false);
+grants.length = 0;
+console.log("PASS return page unlocks a paid session without the webhook");
 assert.deepEqual(await Promise.all([deliver(), deliver()]), [200, 200]);
 assert.equal(
   await deliver(

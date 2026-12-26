@@ -56,8 +56,22 @@ export default function Status({
           return;
         }
         setAsk(current);
+        // Drop the one-time return parameters so a later reload is a plain status page.
+        const url = new URL(window.location.href);
+        url.searchParams.delete("return");
+        url.searchParams.delete("session_id");
+        window.history.replaceState(null, "", url);
+        if (current.answer) {
+          storage.write(null);
+          setNotice(
+            draft
+              ? "They answered before your payment went through, so the upgrade can’t be used. Write to us from the Contact page and we’ll refund it."
+              : "",
+          );
+          return;
+        }
         if (draft) {
-          if (!current.answer) await post("save", { ...keys, ...draft });
+          await post("save", { ...keys, ...draft });
           storage.write(null);
           track("val_paid");
         }

@@ -237,6 +237,9 @@ const Status = load("src/components/valentine/Status.tsx", {
   "@/lib/track": { track: (...args) => events.push(args) },
 }).default;
 const success = new URL(sessions[0].success_url);
+assert.ok(sessions[0].success_url.endsWith("&session_id={CHECKOUT_SESSION_ID}"));
+const ttl = sessions[0].expires_at - Date.now() / 1000;
+assert.ok(ttl > 1800 && ttl <= 3660, "Stripe needs at least 30 minutes");
 const keys = {
   id: sessions[0].metadata.ask_id,
   k: success.searchParams.get("k"),
@@ -273,6 +276,32 @@ assert.ok(button("Save changes"));
 console.log(
   "PASS return URL alone cannot grant, confirmed owner saves selected style once",
 );
+const renderAnswered = (key) =>
+  act(async () =>
+    root.render(
+      createElement(Status, {
+        initial: { ...initial, paid: true, answer: "yes", answered_at: "2026-01-01" },
+        price: "$2.99",
+        keys,
+        returning: true,
+        key,
+      }),
+    ),
+  );
+sessionStorage.setItem(
+  "val-draft-" + keys.id,
+  JSON.stringify({ theme: "Midnight", letter: "", questions: [] }),
+);
+window.history.replaceState(null, "", "?k=x&return=1&session_id=cs_test");
+await renderAnswered("answered");
+assert.ok(document.body.textContent.includes("refund it"));
+assert.ok(!document.body.textContent.includes("Unlocked"));
+assert.equal(saves.length, 1);
+assert.equal(window.location.search, "?k=x");
+// A buyer whose upgrade was used and answered later must not be told to ask for a refund.
+await renderAnswered("answered-later");
+assert.ok(!document.body.textContent.includes("refund it"));
+console.log("PASS answered while paying: no false unlock, refund path shown once");
 const storage = globalThis.sessionStorage;
 globalThis.sessionStorage = {
   setItem() {

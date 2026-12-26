@@ -56,6 +56,7 @@ export async function POST(
         );
       const back = `${siteUrl()}${path}/r/${id}?k=${input.k}`;
       const metadata = { product, ask_id: id };
+      const window30 = Math.floor(Date.now() / 1800000);
       const session = await stripe().checkout.sessions.create(
         {
           mode: "payment",
@@ -74,11 +75,13 @@ export async function POST(
               },
             },
           ],
-          success_url: back + "&return=1",
+          // Short-lived, so an invitation is rarely answered between opening checkout and paying.
+          expires_at: (window30 + 2) * 1800 + 60,
+          success_url: back + "&return=1&session_id={CHECKOUT_SESSION_ID}",
           cancel_url: back,
         },
         {
-          idempotencyKey: `valentine-v1-${id}-${Math.floor(Date.now() / 1800000)}`,
+          idempotencyKey: `valentine-v2-${id}-${window30}`,
         },
       );
       if (!session.url) throw new Error();
@@ -113,7 +116,8 @@ export async function POST(
         409,
       );
     return response(result);
-  } catch {
+  } catch (error) {
+    console.error("valentine", route, error);
     return response({ error: "Please try again shortly." }, 503);
   }
 }

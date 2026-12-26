@@ -9,7 +9,7 @@ import {
 import { sendGuestRecoveryLink } from "@/lib/speech/claim";
 import { HOST_PRODUCT, syncHostSubscription } from "@/lib/host/purchases";
 import { SUB_META, syncSub } from "@/lib/subs/purchases";
-import { action, idSchema, price, product } from "@/lib/valentine/server";
+import { settle } from "@/lib/valentine/server";
 
 export async function POST(request: Request) {
   try {
@@ -30,14 +30,7 @@ export async function POST(request: Request) {
     if (event.livemode !== config.livemode)
       return response({ error: "Wrong billing environment" }, 400);
     if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-      const session = event.data.object;
-      const id = session.metadata?.ask_id;
-      if (session.metadata?.product === product && id && idSchema.safeParse(id).success &&
-          session.client_reference_id === id && session.livemode === config.livemode &&
-          session.mode === "payment" && session.payment_status === "paid" &&
-          session.currency === "usd" && session.amount_total === price && session.id) {
-        await action("grant", id, { session: session.id });
-      }
+      await settle(event.data.object, config.livemode);
       return response({ received: true });
     }
     if (

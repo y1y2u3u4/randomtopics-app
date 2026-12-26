@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import type Stripe from "stripe";
 import { database } from "@/lib/speech/server";
 import { z } from "zod";
 import { answers, themes, type Owner } from "./model";
@@ -77,6 +78,24 @@ export async function action(
   });
   if (result.error) throw result.error;
   return result.data;
+}
+/** Unlocks the ask a paid Checkout session belongs to. Shared by the webhook and the return page; replays are no-ops. */
+export async function settle(session: Stripe.Checkout.Session, livemode: boolean) {
+  const id = session.metadata?.ask_id;
+  if (
+    session.metadata?.product !== product ||
+    !id ||
+    !idSchema.safeParse(id).success ||
+    session.client_reference_id !== id ||
+    session.livemode !== livemode ||
+    session.mode !== "payment" ||
+    session.payment_status !== "paid" ||
+    session.currency !== "usd" ||
+    session.amount_total !== price ||
+    !session.id
+  )
+    return;
+  await action("grant", id, { session: session.id });
 }
 export async function owner(id: string, k: string): Promise<Owner | null> {
   if (!credentials.safeParse({ id, k }).success) return null;
