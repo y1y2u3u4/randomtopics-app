@@ -21,7 +21,7 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
   {
     // Game-day pool page: football/party picks, not the seasonal (Christmas) party rotation.
     scene: "party",
-    members: ["/super-bowl-squares"],
+    members: ["/super-bowl-squares", "/super-bowl-bingo"],
     picks: [
       t("/trivia-questions", "Trivia Questions", "❓"), t("/bingo-card-generator", "Bingo Card Generator", "🎱"),
       t("/bracket-maker", "Bracket Maker", "🏆"), t("/random-team-generator"), t("/charades"),

@@ -192,6 +192,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/business-name-generator", label: "Business Name Generator", emoji: "🏷️", blurb: "Brandable names by industry and style", groups: ["names"] },
   { href: "/megacorp-name-generator", label: "Megacorp Name Generator", emoji: "🏙️", blurb: "Cyberpunk & sci-fi corporations with ticker and slogan", groups: ["names", "creative"] },
   { href: "/bracket-maker", label: "Bracket Maker", emoji: "🏆", blurb: "4–64 entry tournament bracket, share link", groups: ["party", "classroom"] },
+  { href: "/super-bowl-bingo", label: "Super Bowl Bingo", emoji: "🏈", blurb: "Play on phones or print watch-party cards", groups: ["party"] },
   { href: "/super-bowl-squares", label: "Super Bowl Squares", emoji: "🏈", blurb: "Shared squares pool board with quarter winners", groups: ["party"] },
   { href: "/secret-santa-generator", label: "Secret Santa Generator", emoji: "🎅", blurb: "Draw names with exclusions, private reveal links", groups: ["party"] },
   { href: "/my-9-songs", label: "My 9 Songs", emoji: "🎵", blurb: "3×3 favorite songs", groups: ["my9"] },

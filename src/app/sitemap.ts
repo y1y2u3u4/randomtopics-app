@@ -216,7 +216,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/1-or-2", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-11-29" });
   entries.push({ path: "/megacorp-name-generator", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-26" });
   entries.push({ path: "/bracket-maker", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-08" });
-  entries.push({ path: "/super-bowl-squares", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-07" });
+  entries.push({ path: "/super-bowl-bingo", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-26" });
+  entries.push({ path: "/super-bowl-squares", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-26" });
   entries.push({ path: "/scattergories-list-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/family-feud-game-maker", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
   entries.push({ path: "/random-nba-team-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-12-13" });
