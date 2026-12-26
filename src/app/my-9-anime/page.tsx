@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import GeneratorPageShell, { SectionTitle } from "@/components/generators/GeneratorPageShell";
+import Link from "next/link";
+import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import NineGridMaker from "@/components/generators/NineGridMaker";
 import NineGridTabs from "@/components/generators/NineGridTabs";
 import NineGridExamples from "@/components/generators/NineGridExamples";
@@ -12,9 +13,11 @@ const PATH = "/my-9-anime";
 // Old desc  (rollback, 2026-12-05, 147 chars): "Make your My 9 Anime 3x3 grid free with zero signup. Search anime posters, drag to arrange, and export a 1080x1080 HD PNG in seconds. No watermark."
 // Old title (rollback, 2026-12-22 Item #2006, 58 chars): "My 9 Anime: Free 3x3 Top 9 Anime Grid Maker, Instant Share"
 // Old desc  (rollback, 2026-12-22 Item #2006, 141 chars): "Create your My 9 Anime (my 9 animes) 3x3 top 9 anime grid free. Search posters, drag to rank & export HD PNG or instant share link. No signup."
-const TITLE = "My 9 Anime Template: Free 3x3 Anime Grid Maker (HD PNG)";
+// Old title (rollback, 2026-12-26 Item #2234, 55 chars): "My 9 Anime Template: Free 3x3 Anime Grid Maker (HD PNG)"
+// Old desc  (rollback, 2026-12-26 Item #2234, 146 chars): "Free My 9 Anime 3x3 template: search posters, rank your 9 favorite anime & export HD 1080×1080 PNG or share link. Also try 9 characters—no login."
+const TITLE = "Put 9 Anime Characters You Like — 3x3 Anime Grid Maker";
 const DESCRIPTION =
-  "Free My 9 Anime 3x3 template: search posters, rank your 9 favorite anime & export HD 1080×1080 PNG or share link. Also try 9 characters—no login.";
+  "Make your Put 9 Anime Characters You Like or My 9 Anime 3x3 grid free. Search posters, drag to rank & export HD 1080×1080 PNG—no login, no watermark.";
 
 const SOCIAL = generatorSocial({ card: "my-9-anime", title: TITLE, description: DESCRIPTION, alt: "My 9 Anime template — a 3×3 grid of anime posters" });
 
@@ -46,7 +49,7 @@ export default function MyNineAnimePage() {
       heading={["My 9", "Anime"]}
       intro="Pick the 9 anime that made you in this free 3×3 template — search posters, drag to rank & download HD square or story PNG. No signup, no watermark."
       description={DESCRIPTION}
-      updated="2026-12-22"
+      updated="2026-12-26"
       faq={FAQ}
       related={[{ href: "/my-9-manga", label: "My 9 Manga" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
       inShort="Search any anime in English or romaji, tap nine posters into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Posters come from AniList and load straight into your browser; nothing is stored."
@@ -57,6 +60,12 @@ export default function MyNineAnimePage() {
           <p dangerouslySetInnerHTML={{ __html: "<strong>My 9 Anime</strong> is a 3×3 grid of the nine anime that define your taste — a favorite way to introduce yourself on anime Twitter, Threads and Reddit. Pick your nine and the template lines up the posters for you." }} />
           <SectionTitle>Ideas for your grid</SectionTitle>
           <p dangerouslySetInnerHTML={{ __html: "Nine anime that made me · my comfort anime · 9 anime that got me into anime · nine perfect openings · my top 9 anime films · 9 underrated anime." }} />
+          <p>
+            Want to upload your own images for the <em>put 9 characters you like</em> trend? Use the{" "}
+            <Link prefetch={false} href="/my-9-grid" className={linkClass}>My 9 Grid Maker</Link>{" "}
+            to arrange any 9 pictures in seconds, or try{" "}
+            <Link prefetch={false} href="/my-9-manga" className={linkClass}>My 9 Manga</Link>.
+          </p>
         </>
       }
     >
