@@ -100,6 +100,7 @@ export default function WingdingTranslatorPage() {
         </>
       }
       related={[
+        { href: "/hieroglyphics-translator", label: "Hieroglyphics translator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },
         { href: "/weird-text-generator", label: "Weird text generator" },
         { href: "/glitch-text-generator", label: "Glitch text generator" },

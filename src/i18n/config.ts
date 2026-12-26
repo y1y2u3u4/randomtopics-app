@@ -320,6 +320,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/aesthetic-username-generator",
   "/catchphrase-generator",
   "/wingding-translator",
+  "/hieroglyphics-translator",
   "/acronym-generator",
   "/random-4-digit-number-generator",
   "/point-buy-calculator-5e",

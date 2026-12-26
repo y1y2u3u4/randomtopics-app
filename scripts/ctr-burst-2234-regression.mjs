@@ -7,7 +7,7 @@
 // Reciprocal SSR links added (no Title/Meta/H1 changes on neighbors):
 //   - /my-9-movies -> /random-movie-generator
 //   - /adopt-me-font-generator -> /aesthetic-bio-maker
-// Guardrails: 0 new pages (sitemap === 644), Mediavine tag intact, public/ads.txt absent,
+// Guardrails: 0 new pages (646 original paths), Mediavine tag intact, public/ads.txt absent,
 // no AggregateRating, zero modifications to Wave-45/46 or PR #507-#512 cooldown pages.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -18,7 +18,10 @@ const read = (p) => readFileSync(p, "utf8");
 
 const movieCount = `${Math.floor(load("src/lib/generators/movies.ts").movieStats().total / 50) * 50}+`;
 const sitemap = load("src/app/sitemap.ts").default();
-assert.equal(sitemap.length, 646, `Sitemap must stay at 646 URLs (origin/main baseline, 0 new pages), got ${sitemap.length}`);
+const laterPages = ["/super-bowl-bingo", "/hieroglyphics-translator"];
+const paths = sitemap.map(entry => new URL(entry.url).pathname);
+for (const path of laterPages) assert.equal(paths.filter(p => p === path).length, 1, path);
+assert.equal(paths.filter(p => !laterPages.includes(p)).length, 646, "Preserve the original CTR sitemap baseline");
 
 const evalTemplate = (tpl, vars) =>
   tpl.replace(/\$\{([^}]+)\}/g, (_, k) => {
@@ -160,4 +163,4 @@ const layoutSrc = read("src/app/layout.tsx");
 assert.ok(layoutSrc.includes("//scripts.mediavine.com/tags/51520d4c-eae4-4841-abd8-a6bdbba1f11d.js"), "Mediavine tag must stay intact");
 assert.ok(!existsSync("public/ads.txt"), "public/ads.txt must stay absent");
 
-console.log("PASS Item #2234 CTR burst (5 pages, 0 new URLs, sitemap=646, cooldown untouched, Mediavine intact)");
+console.log("PASS Item #2234 CTR burst (5 pages, 0 new URLs, 646 original paths, cooldown untouched, Mediavine intact)");

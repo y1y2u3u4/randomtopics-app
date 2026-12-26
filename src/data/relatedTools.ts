@@ -146,6 +146,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-person-generator", label: "Random Person Generator", emoji: "🧑", blurb: "Name, age, job, goal & secret", groups: ["names", "creative"] },
   { href: "/aesthetic-username-generator", label: "Aesthetic Username Generator", emoji: "✨", blurb: "Cottagecore, Y2K & academia handles", groups: ["names"] },
   { href: "/catchphrase-generator", label: "Catchphrase Generator", emoji: "🎤", blurb: "Hero, villain & streamer lines", groups: ["creative", "party"] },
+  { href: "/hieroglyphics-translator", label: "Hieroglyphics Translator", emoji: "📜", blurb: "Spell your name in an Egyptian cartouche", groups: ["text", "names"] },
   { href: "/wingding-translator", label: "Wingding Translator", emoji: "✌️", blurb: "English ⇄ Wingdings symbols", groups: ["text"] },
   { href: "/acronym-generator", label: "Acronym Generator", emoji: "🔤", blurb: "Acronyms & backronyms", groups: ["text", "creative"] },
   { href: "/random-4-digit-number-generator", label: "Random 4 Digit Number Generator", emoji: "🔢", blurb: "0000–9999, no weak PINs", groups: ["party"] },

@@ -278,6 +278,7 @@ NEXT_STEPS["/woman-name-generator"] = { next: t("/last-name-generator", "Last na
 NEXT_STEPS["/random-person-generator"] = { next: t("/random-superpower-generator", "Give them a superpower", "⚡"), collection: t("/character-name-generator", "Character names", "✍️") };
 NEXT_STEPS["/aesthetic-username-generator"] = { next: t("/username-generator", "More usernames", "👤"), collection: t("/xbox-username-generator", "Xbox gamertags", "🎮") };
 NEXT_STEPS["/catchphrase-generator"] = { next: t("/character-name-generator", "Name who says it", "✍️"), collection: t("/charades", "Charades words", "🎭") };
+NEXT_STEPS["/hieroglyphics-translator"] = { next: t("/wingding-translator", "Wingdings translator", "✌️"), collection: t("/fancy-text-generator", "Fancy text fonts", "✨") };
 NEXT_STEPS["/wingding-translator"] = { next: t("/fancy-text-generator", "Fancy text fonts", "✨"), collection: t("/weird-text-generator", "Weird text", "🌀") };
 NEXT_STEPS["/acronym-generator"] = { next: t("/username-generator", "Usernames", "👤"), collection: t("/band-name-generator", "Band names", "🎸") };
 NEXT_STEPS["/random-4-digit-number-generator"] = { next: t("/random-number-generator", "Any range of numbers", "🔢"), collection: t("/number-randomizer", "Number randomizer", "🎲") };

@@ -38,7 +38,7 @@ export default function TextToolPage({ variant }: { variant: Exclude<Variant, "p
       faq={p.faq}
       hero={p.hero}
       inShort={p.inShort}
-      related={TEXT_TOOLS.filter((t) => t.variant !== variant).map((t) => ({ href: t.href, label: `${t.label} text generator`.replace("Sub / superscript text", "Subscript") }))}
+      related={[{ href: "/hieroglyphics-translator", label: "Hieroglyphics translator" }, ...TEXT_TOOLS.filter((t) => t.variant !== variant).map((t) => ({ href: t.href, label: `${t.label} text generator`.replace("Sub / superscript text", "Subscript") }))]}
       content={
         <>
           <SectionTitle>How to use it</SectionTitle>
