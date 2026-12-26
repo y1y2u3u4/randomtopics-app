@@ -88,6 +88,7 @@ export default async function RootLayout({
 }>) {
   const requestHeaders = await headers();
   const pathname = requestHeaders.get("x-pathname") ?? "/";
+  const privateAsk = /^\/will-you-be-my-valentine\/[rv]\//.test(pathname);
   const semantic = getPageSemanticInfo(pathname);
   const bodyClassName = `antialiased min-h-screen flex flex-col ${semantic.bodyClasses.join(" ")}`;
   return (
@@ -118,6 +119,10 @@ export default async function RootLayout({
             // starts. Waiting for load (#97) lost about a third of GA sessions
             // from visitors who left before it fired; ads stay deferred (#96).
             window.__rtUmamiBeforeSend = function (type, payload) {
+              if (payload && location.pathname.startsWith('/will-you-be-my-valentine/r/')) {
+                payload.url = location.pathname;
+                payload.referrer = '';
+              }
               if (type !== 'event' || !payload || payload.name || typeof payload.url !== 'string') return payload;
               var path = payload.url.split(/[?#]/)[0];
               if (path === window.__rtUmamiPath) return false;
@@ -139,13 +144,13 @@ export default async function RootLayout({
             }
           `}
         </Script>
-        <script
+        {!privateAsk && <script
           type="text/javascript"
           async
           data-noptimize="1"
           data-cfasync="false"
           src="//scripts.mediavine.com/tags/51520d4c-eae4-4841-abd8-a6bdbba1f11d.js"
-        />
+        />}
       </head>
       <body className={bodyClassName} data-mv-template={semantic.template}>
         <BodySemanticClassSync initialClasses={semantic.bodyClasses} />
@@ -218,7 +223,7 @@ export default async function RootLayout({
         <div className="relative z-[1] flex-1 flex flex-col">
           <EmbedBreakoutBanner />
           {children}
-          <ClarityReplay />
+          {!pathname.startsWith("/will-you-be-my-valentine") && <ClarityReplay />}
         </div>
         </AdDocumentBoundary>
       </body>
