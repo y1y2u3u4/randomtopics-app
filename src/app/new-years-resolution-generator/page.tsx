@@ -75,6 +75,7 @@ export default function ResolutionGeneratorPage() {
       related={[
         { href: "/word-of-the-year-generator", label: "Word of the year generator" },
         { href: "/2027-bingo-card", label: "2027 bingo card template" },
+        { href: "/2027-prediction-generator", label: "2027 prediction generator" },
         { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
         { href: "/would-you-rather/new-year", label: "New Year's Eve would you rather" },
         { href: "/question-of-the-day/new-year", label: "New Year question of the day" },
@@ -118,7 +119,8 @@ export default function ResolutionGeneratorPage() {
           <p>
             Pick a theme for your goals with the{" "}
             <Link prefetch={false} href="/word-of-the-year-generator" className={linkClass}>word of the year generator</Link>. Generate one each at a New Year&apos;s Eve party and read them out at midnight, or send a funny one to the group chat. Turn your favorite picks into a trackable grid on our{" "}
-            <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card template</Link>. For more party
+            <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card template</Link>, or seal a fun time capsule with our{" "}
+            <Link prefetch={false} href="/2027-prediction-generator" className={linkClass}>2027 prediction generator</Link>. For more party
             games, host a round of <Link prefetch={false} href="/trivia-questions/new-year" className={linkClass}>New Year&apos;s Eve trivia</Link>,
             debate <Link prefetch={false} href="/would-you-rather/new-year" className={linkClass}>New Year&apos;s Eve would you rather</Link>{" "}
             dilemmas, try <Link prefetch={false} href="/most-likely-to" className={linkClass}>most likely to questions</Link>, plan a year-in-review with{" "}

@@ -1462,6 +1462,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Recipe Generator" },
     detail: { en: "120 meal & baking recipes by ingredient, cuisine, diet & prep time" },
   },
+  {
+    href: "/2027-prediction-generator",
+    emoji: "🔮",
+    label: { en: "2027 Prediction Generator" },
+    detail: { en: "180 fun 2027 predictions, time capsule lock & PNG share card" },
+    crossLinkOnly: true,
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

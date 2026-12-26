@@ -304,6 +304,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-recipe-generator", label: "Random Recipe Generator", emoji: "🍳", blurb: "120 curated meal & baking recipes filterable by ingredient keyword, meal type, cuisine, diet & prep time", groups: ["party", "creative"] },
   { href: "/hunger-games-district-quiz", label: "Hunger Games District Quiz", emoji: "🧭", blurb: "Find your district and share your arena advantage", groups: ["creative"] },
   { href: "/hunger-games-name-generator", label: "Hunger Games Name Generator", emoji: "🎟️", blurb: "Original Panem names by district, gender & style", groups: ["names", "creative"] },
+  { href: "/2027-prediction-generator", label: "2027 Prediction Generator", emoji: "🔮", blurb: "180 fun 2027 predictions, time capsule lock & PNG card", groups: ["party", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
