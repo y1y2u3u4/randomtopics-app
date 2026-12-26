@@ -6,9 +6,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/es/ruleta-de-letras";
-const TITLE = "Ruleta de Letras — Gira y Saldrá una Letra al Azar";
+// Old title (rollback, 2026-12-26 Item #2234, 50 chars): "Ruleta de Letras — Gira y Saldrá una Letra al Azar"
+// Old desc  (rollback, 2026-12-26 Item #2234, 180 chars): "Ruleta del abecedario en español, con la Ñ incluida. Gira para Basta, Stop, categorías o una palabra que empiece por esa letra. Quita la letra ganadora para no repetir. Gratis y sin registro."
+const TITLE = "Ruleta de Letras: Abecedario para Basta y Stop (Gratis)";
 const DESCRIPTION =
-  "Ruleta del abecedario en español, con la Ñ incluida. Gira para Basta, Stop, categorías o una palabra que empiece por esa letra. Quita la letra ganadora para no repetir. Gratis y sin registro.";
+  "Ruleta de letras del abecedario con Ñ gratis online. Gira para jugar Basta, Stop o Tutti Frutti, quita letras repetidas y comparte enlace sin registro.";
 
 const LETTERS = "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nÑ\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ";
 const EASY = "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nL\nM\nN\nÑ\nO\nP\nR\nS\nT\nU\nV";
@@ -44,13 +46,14 @@ export default function RuletaDeLetrasPage() {
       heading={["Ruleta de", "letras"]}
       intro="Gira el abecedario, con Ñ, y usa la letra para Basta, categorías o una palabra nueva."
       description={DESCRIPTION}
-      updated="2026-11-13"
+      updated="2026-12-26"
       faq={FAQ}
       inShort="Pulsa Girar y la ruleta cae en una letra de la A a la Z, Ñ incluida. El botón sin letras difíciles quita K, Q, W, X, Y y Z para que Basta o Stop tenga respuestas. Puedes dejar solo vocales, quitar la letra ganadora para no repetir y compartir el enlace. Gratis y sin registro."
       related={[
         { href: "/es/ruleta-de-nombres", label: "Ruleta de nombres" },
         { href: "/es/ruleta-de-numeros", label: "Ruleta de números" },
         { href: "/es/ruleta-si-o-no", label: "Ruleta sí o no" },
+        { href: "/es/spin-the-wheel", label: "Ruleta de temas" },
         { href: "/es/generador-de-palabras-aleatorias", label: "Palabras aleatorias" },
         { href: "/es/palabras-para-pictionary", label: "Palabras para Pictionary" },
       ]}

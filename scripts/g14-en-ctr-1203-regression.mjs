@@ -48,8 +48,9 @@ const pages = [
   {
     path: "/random-movie-generator",
     pageFile: "src/app/random-movie-generator/page.tsx",
-    expectedTitle: `Random Movie Generator: ${movieCount} Free Picks by Genre (2026)`,
-    expectedDesc: `Can't decide what to watch? Spin ${movieCount} free movies instantly—filter by genre, decade, runtime & streaming originals, plus 3 similar picks. No signup.`,
+    // Updated by Item #2234 (2026-12-26) CTR burst
+    expectedTitle: "Random Movie Generator: Free Genre & Streaming Pick (2026)",
+    expectedDesc: `Spin ${movieCount} free movies instantly with no signup. Filter by genre, decade, runtime & streaming originals, then get 3 similar picks in one click.`,
     inSitemap: "random-movie-generator",
   },
 ];
