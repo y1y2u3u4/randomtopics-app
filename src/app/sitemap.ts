@@ -157,6 +157,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/christmas-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/new-years-resolution-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/2027-bingo-card", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-26" });
+  entries.push({ path: "/word-of-the-year-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-26" });
   entries.push({ path: "/aesthetic-bio-maker", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/cyberpunk-name-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });
   entries.push({ path: "/roblox-font-generator", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });

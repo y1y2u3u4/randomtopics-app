@@ -73,6 +73,7 @@ export default function ResolutionGeneratorPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/word-of-the-year-generator", label: "Word of the year generator" },
         { href: "/2027-bingo-card", label: "2027 bingo card template" },
         { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
         { href: "/would-you-rather/new-year", label: "New Year's Eve would you rather" },
@@ -115,7 +116,8 @@ export default function ResolutionGeneratorPage() {
 
           <SectionTitle>Ways to use it</SectionTitle>
           <p>
-            Generate one each at a New Year&apos;s Eve party and read them out at midnight, or send a funny one to the group chat. Turn your favorite picks into a trackable grid on our{" "}
+            Pick a theme for your goals with the{" "}
+            <Link prefetch={false} href="/word-of-the-year-generator" className={linkClass}>word of the year generator</Link>. Generate one each at a New Year&apos;s Eve party and read them out at midnight, or send a funny one to the group chat. Turn your favorite picks into a trackable grid on our{" "}
             <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card template</Link>. For more party
             games, host a round of <Link prefetch={false} href="/trivia-questions/new-year" className={linkClass}>New Year&apos;s Eve trivia</Link>,
             debate <Link prefetch={false} href="/would-you-rather/new-year" className={linkClass}>New Year&apos;s Eve would you rather</Link>{" "}

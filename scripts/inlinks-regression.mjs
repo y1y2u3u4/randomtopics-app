@@ -61,7 +61,8 @@ if (!existsSync(sitemap) || !existsSync(".next/BUILD_ID")) {
   execFileSync("npm", ["run", "build"], { stdio: "inherit" });
 }
 const xml = readFileSync(sitemap, "utf8");
-const urls = [...xml.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => norm(m[1]));
+const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => norm(new URL(url).pathname));
+if (!urls.includes("/")) throw new Error("Sitemap crawl must include the homepage");
 const modeCategoryUrls = MODES.flatMap((m) =>
   CATEGORIES.map((c) => `/${m.slug}/${c.id}`),
 );
