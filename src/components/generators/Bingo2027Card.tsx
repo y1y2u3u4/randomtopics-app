@@ -329,7 +329,7 @@ function CellEditor({
         }
       }}
       aria-label={`Edit square ${idx + 1}`}
-      className="w-full h-full resize-none bg-transparent p-1.5 sm:p-2 text-center text-[10px] sm:text-xs font-semibold leading-tight outline-none flex items-center justify-center"
+      className="w-full min-w-0 self-stretch resize-none bg-transparent p-1.5 sm:p-2 text-center text-[10px] sm:text-xs font-semibold leading-tight outline-none flex items-center justify-center"
       style={{ color }}
     />
   );
@@ -410,7 +410,7 @@ function CardSurface({
       </div>
 
       {/* Bingo Grid */}
-      <div className={`grid ${gridCols} ${compact ? "gap-1.5" : "gap-1.5 sm:gap-2.5"}`}>
+      <div className={`grid auto-rows-fr ${gridCols} ${compact ? "gap-1.5" : "gap-1.5 sm:gap-2.5"}`}>
         {cells.map((cell, idx) => {
           const isFree = idx === center;
           const isChecked = !isBlank && checkedSet.has(idx);
@@ -421,7 +421,7 @@ function CardSurface({
           return (
             <div
               key={idx}
-              className={`group relative aspect-square rounded-xl sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center overflow-hidden ${
+              className={`bingo-cell group relative w-full min-w-0 before:content-[''] before:block before:w-0 before:shrink-0 before:pt-[100%] rounded-[8px] sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center ${
                 !readOnly && !isBlank ? "hover:-translate-y-0.5 active:translate-y-0" : ""
               }`}
               style={{
@@ -472,12 +472,12 @@ function CardSurface({
                           ? `${isChecked ? "Uncheck" : "Check"}: ${display}`
                           : `Edit square ${idx + 1}: ${display}`
                   }
-                  className={`w-full h-full p-1 sm:p-2 flex flex-col items-center justify-center leading-snug ${
+                  className={`w-full min-w-0 self-stretch p-0.5 ${compact ? "sm:p-1" : "sm:p-2"} flex flex-col items-center justify-center leading-tight sm:leading-snug ${
                     readOnly || isBlank ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
                   <span
-                    className={`break-words ${
+                    className={`max-w-full hyphens-auto [overflow-wrap:anywhere] ${
                       compact
                         ? "text-[9px] sm:text-[10px]"
                         : size === 5
@@ -578,6 +578,7 @@ export default function Bingo2027Card() {
   const [friendCard, setFriendCard] = useState<SharedBingoSnapshot | null>(null);
   const [viewMode, setViewMode] = useState<"mine" | "friend" | "compare">("mine");
   const prevBingoCountRef = useRef(0);
+  const friendStartedRef = useRef(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -628,11 +629,21 @@ export default function Bingo2027Card() {
       if (loadedState) {
         setState(loadedState);
       } else {
-        setState((prev) => ({ ...prev, editKey: generateEditKey() }));
+        // A friend starting from a shared link gets their own mix; the default card is the one most senders share.
+        setState((prev) => ({
+          ...prev,
+          editKey: generateEditKey(),
+          ...(decoded ? {
+                size: decoded.s,
+                cells: buildBingoCells(decoded.s, "all"),
+                checked: getCenterIndex(decoded.s) >= 0 ? [getCenterIndex(decoded.s)] : [],
+              } : {}),
+        }));
       }
       if (decoded) {
         setFriendCard(decoded);
         setViewMode("friend");
+        track("bingo2027_friend_open", { ...ev, size: decoded.s, returning: loadedState !== null });
       }
       setHydrated(true);
     });
@@ -754,6 +765,13 @@ export default function Bingo2027Card() {
     track("bingo2027_check_toggle", ev);
   };
 
+  const startMine = (view: "mine" | "compare", from: string) => {
+    setViewMode(view);
+    if (friendStartedRef.current) return;
+    friendStartedRef.current = true;
+    track("bingo2027_friend_start", { ...ev, view, from });
+  };
+
   const handleShareLink = async () => {
     const encoded = encodeSharedCard({
       title: state.title,
@@ -764,9 +782,27 @@ export default function Bingo2027Card() {
       checked: state.checked,
     });
     const url = `${window.location.origin}/2027-bingo-card#card=${encoded}`;
+    track("bingo2027_share_link", {
+      ...ev,
+      size: state.size,
+      checked: state.checked.length,
+      from_friend: friendCard !== null,
+    });
+    // Phones: open the share sheet, because the link goes to a chat. Desktop: copy.
+    if (typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({
+          title: state.title,
+          text: "My 2027 bingo card. Make yours and compare:",
+          url,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+      }
+    }
     const ok = await copyText(url);
     showToast(ok ? "View-only friend link copied! (Only you can edit)" : "Could not copy link");
-    track("bingo2027_share_link", { ...ev, size: state.size, checked: state.checked.length });
   };
 
   const handleDownloadPng = () => {
@@ -869,7 +905,7 @@ export default function Bingo2027Card() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("compare")}
+              onClick={() => startMine("compare", "banner")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition cursor-pointer ${
                 viewMode === "compare" ? "bg-[#C85A32] text-white border-[#C85A32]" : "bg-white text-[#C85A32] border-[#C85A32]"
               }`}
@@ -878,7 +914,7 @@ export default function Bingo2027Card() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("mine")}
+              onClick={() => startMine("mine", "banner")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition cursor-pointer ${
                 viewMode === "mine" ? "bg-[#3F6D52] text-white border-[#3F6D52]" : "bg-white text-[#3F6D52] border-[#3F6D52]"
               }`}
@@ -909,7 +945,7 @@ export default function Bingo2027Card() {
             <button
               type="button"
               onClick={() => {
-                setViewMode("compare");
+                startMine("compare", "cta");
                 track("bingo2027_friend_cta_compare", ev);
               }}
               className="rounded-full bg-[#C85A32] hover:bg-[#b54d28] text-white font-extrabold text-sm sm:text-base px-7 py-3.5 shadow-lg transition cursor-pointer"
@@ -936,13 +972,22 @@ export default function Bingo2027Card() {
                 {sharedGoals.length > 0 ? ` · ${sharedGoals.length} shared goal${sharedGoals.length > 1 ? "s" : ""}!` : ""}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setViewMode("mine")}
-              className="rounded-full bg-[var(--neon-cyan)]/20 text-[var(--neon-cyan)] border border-[var(--neon-cyan)]/40 px-4 py-1.5 text-xs font-bold cursor-pointer hover:bg-[var(--neon-cyan)]/30"
-            >
-              Full edit mode
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleShareLink}
+                className="rounded-full bg-[#C85A32] hover:bg-[#b54d28] text-white px-4 py-2.5 text-sm font-bold shadow-md cursor-pointer transition"
+              >
+                {friendCard.o ? `Send my card to ${friendCard.o}` : "Send my card back"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("mine")}
+                className="rounded-full bg-[var(--neon-cyan)]/20 text-[var(--neon-cyan)] border border-[var(--neon-cyan)]/40 px-4 py-2.5 text-sm font-bold cursor-pointer hover:bg-[var(--neon-cyan)]/30"
+              >
+                Full edit mode
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">

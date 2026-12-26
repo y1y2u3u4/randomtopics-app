@@ -565,6 +565,40 @@ function fromBase64Url(str: string): Uint8Array | null {
  * Encodes a strictly read-only snapshot for sharing with friends.
  * Creator editKey is NEVER accepted or serialized here.
  */
+const CUSTOM_CELL = "...";
+const FREE_CELL = "___";
+
+/** 3-char hash of a goal's text. Content-based, so shared links survive reordering or adding goals. */
+export function goalCode(goal: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < goal.length; i += 1) h = Math.imul(h ^ goal.charCodeAt(i), 16777619);
+  return ((h >>> 0) % 46656).toString(36).padStart(3, "0");
+}
+
+const GOAL_BY_CODE = new Map(ALL_GOALS.map((g) => [goalCode(g), g]));
+
+/** v2 wire format: known goals as codes, custom text under its square index. */
+interface CompactSharedCard {
+  v: 2;
+  t: string;
+  o?: string;
+  s: BingoSize;
+  th: number;
+  g: string;
+  x?: Record<string, string>;
+  k?: number[];
+}
+
+function expandCompactCells(parsed: Record<string, unknown>): string[] | null {
+  if (typeof parsed.g !== "string" || !/^(?:[a-z0-9]{3}|\.{3}|_{3})*$/.test(parsed.g)) return null;
+  const custom = (parsed.x && typeof parsed.x === "object" ? parsed.x : {}) as Record<string, unknown>;
+  return (parsed.g.match(/.{3}/g) ?? []).map((code, i) => {
+    if (code === FREE_CELL) return DEFAULT_FREE_SPACE;
+    if (code === CUSTOM_CELL) return typeof custom[i] === "string" ? (custom[i] as string) : "";
+    return GOAL_BY_CODE.get(code) ?? "";
+  });
+}
+
 export function encodeSharedCard(input: {
   title: string;
   owner?: string;
@@ -576,14 +610,23 @@ export function encodeSharedCard(input: {
   const checkedArr = Array.from(new Set(Array.from(input.checked)))
     .filter((i) => Number.isInteger(i) && i >= 0 && i < input.size * input.size)
     .sort((a, b) => a - b);
-  const payload: SharedBingoSnapshot = {
-    v: 1,
+  const custom: Record<string, string> = {};
+  const codes = input.cells.slice(0, input.size * input.size).map((cell, i) => {
+    if (cell === DEFAULT_FREE_SPACE) return FREE_CELL;
+    const code = goalCode(cell);
+    if (GOAL_BY_CODE.get(code) === cell) return code;
+    if (cell) custom[i] = cell.slice(0, 90);
+    return CUSTOM_CELL;
+  });
+  const payload: CompactSharedCard = {
+    v: 2,
     t: input.title.trim().slice(0, 48) || "My 2027 Bingo",
     ...(input.owner?.trim() ? { o: input.owner.trim().slice(0, 32) } : {}),
     s: input.size,
-    th: input.theme in BINGO_THEMES ? input.theme : "cozy-paper",
-    c: input.cells.slice(0, input.size * input.size).map((cell) => cell.slice(0, 90)),
-    k: checkedArr,
+    th: Math.max(0, THEME_LIST.findIndex((t) => t.id === input.theme)),
+    g: codes.join(""),
+    ...(Object.keys(custom).length ? { x: custom } : {}),
+    ...(checkedArr.length ? { k: checkedArr } : {}),
   };
   const json = JSON.stringify(payload);
   return toBase64Url(new TextEncoder().encode(json));
@@ -595,13 +638,16 @@ export function decodeSharedCard(raw: string): SharedBingoSnapshot | null {
   if (!bytes) return null;
   try {
     const parsed = JSON.parse(new TextDecoder().decode(bytes)) as Record<string, unknown>;
-    if (!parsed || parsed.v !== 1) return null;
+    if (!parsed || (parsed.v !== 1 && parsed.v !== 2)) return null;
     const size = parsed.s === 3 || parsed.s === 4 || parsed.s === 5 ? parsed.s : null;
     if (!size) return null;
-    if (!Array.isArray(parsed.c) || parsed.c.length !== size * size) return null;
-    const cells = parsed.c.map((x) => (typeof x === "string" ? x.slice(0, 90) : ""));
+    const rawCells: unknown = parsed.v === 2 ? expandCompactCells(parsed) : parsed.c;
+    if (!Array.isArray(rawCells) || rawCells.length !== size * size) return null;
+    const cells = rawCells.map((x) => (typeof x === "string" ? x.slice(0, 90) : ""));
     const theme: ThemeId =
-      typeof parsed.th === "string" && parsed.th in BINGO_THEMES
+      typeof parsed.th === "number"
+        ? (THEME_LIST[parsed.th]?.id ?? "cozy-paper")
+        : typeof parsed.th === "string" && parsed.th in BINGO_THEMES
         ? (parsed.th as ThemeId)
         : "cozy-paper";
     const total = size * size;
