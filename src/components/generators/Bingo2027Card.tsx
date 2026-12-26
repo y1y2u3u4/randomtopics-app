@@ -578,6 +578,7 @@ export default function Bingo2027Card() {
   const [friendCard, setFriendCard] = useState<SharedBingoSnapshot | null>(null);
   const [viewMode, setViewMode] = useState<"mine" | "friend" | "compare">("mine");
   const prevBingoCountRef = useRef(0);
+  const friendStartedRef = useRef(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -628,11 +629,21 @@ export default function Bingo2027Card() {
       if (loadedState) {
         setState(loadedState);
       } else {
-        setState((prev) => ({ ...prev, editKey: generateEditKey() }));
+        // A friend starting from a shared link gets their own mix; the default card is the one most senders share.
+        setState((prev) => ({
+          ...prev,
+          editKey: generateEditKey(),
+          ...(decoded ? {
+                size: decoded.s,
+                cells: buildBingoCells(decoded.s, "all"),
+                checked: getCenterIndex(decoded.s) >= 0 ? [getCenterIndex(decoded.s)] : [],
+              } : {}),
+        }));
       }
       if (decoded) {
         setFriendCard(decoded);
         setViewMode("friend");
+        track("bingo2027_friend_open", { ...ev, size: decoded.s, returning: loadedState !== null });
       }
       setHydrated(true);
     });
@@ -754,6 +765,13 @@ export default function Bingo2027Card() {
     track("bingo2027_check_toggle", ev);
   };
 
+  const startMine = (view: "mine" | "compare", from: string) => {
+    setViewMode(view);
+    if (friendStartedRef.current) return;
+    friendStartedRef.current = true;
+    track("bingo2027_friend_start", { ...ev, view, from });
+  };
+
   const handleShareLink = async () => {
     const encoded = encodeSharedCard({
       title: state.title,
@@ -764,9 +782,27 @@ export default function Bingo2027Card() {
       checked: state.checked,
     });
     const url = `${window.location.origin}/2027-bingo-card#card=${encoded}`;
+    track("bingo2027_share_link", {
+      ...ev,
+      size: state.size,
+      checked: state.checked.length,
+      from_friend: friendCard !== null,
+    });
+    // Phones: open the share sheet, because the link goes to a chat. Desktop: copy.
+    if (typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({
+          title: state.title,
+          text: "My 2027 bingo card. Make yours and compare:",
+          url,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+      }
+    }
     const ok = await copyText(url);
     showToast(ok ? "View-only friend link copied! (Only you can edit)" : "Could not copy link");
-    track("bingo2027_share_link", { ...ev, size: state.size, checked: state.checked.length });
   };
 
   const handleDownloadPng = () => {
@@ -869,7 +905,7 @@ export default function Bingo2027Card() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("compare")}
+              onClick={() => startMine("compare", "banner")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition cursor-pointer ${
                 viewMode === "compare" ? "bg-[#C85A32] text-white border-[#C85A32]" : "bg-white text-[#C85A32] border-[#C85A32]"
               }`}
@@ -878,7 +914,7 @@ export default function Bingo2027Card() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("mine")}
+              onClick={() => startMine("mine", "banner")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition cursor-pointer ${
                 viewMode === "mine" ? "bg-[#3F6D52] text-white border-[#3F6D52]" : "bg-white text-[#3F6D52] border-[#3F6D52]"
               }`}
@@ -909,7 +945,7 @@ export default function Bingo2027Card() {
             <button
               type="button"
               onClick={() => {
-                setViewMode("compare");
+                startMine("compare", "cta");
                 track("bingo2027_friend_cta_compare", ev);
               }}
               className="rounded-full bg-[#C85A32] hover:bg-[#b54d28] text-white font-extrabold text-sm sm:text-base px-7 py-3.5 shadow-lg transition cursor-pointer"

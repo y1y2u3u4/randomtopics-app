@@ -99,6 +99,33 @@ assert.equal("editKey" in decoded, false, "decoded snapshot must never include e
 assert.equal(bingo.decodeSharedCard("not-valid-base64!!!"), null, "corrupt share link safely returns null");
 assert.equal(bingo.decodeSharedCard("a".repeat(20000)), null, "oversized share link safely returns null");
 
+// 4b. Short share codes: goals travel as 3-char content hashes, only custom text travels as text.
+assert.equal(new Set(bingo.ALL_GOALS.map(bingo.goalCode)).size, bingo.ALL_GOALS.length, "goal codes must be unique (reword the new goal if this fails)");
+const fullCard = bingo.buildBingoCells(5, "all", bingo.createSeededRng(7));
+const shortCode = bingo.encodeSharedCard({ title: "My 2027 Bingo", owner: "Alex", size: 5, theme: "cozy-paper", cells: fullCard, checked: [1, 24] });
+assert.ok(shortCode.length <= 200, `share code should be <=200 chars, got ${shortCode.length}`);
+assert.match(shortCode, /^[A-Za-z0-9_-]+$/, "share code must survive the #card= matcher");
+assert.deepEqual(bingo.decodeSharedCard(shortCode).c, fullCard);
+assert.deepEqual(bingo.decodeSharedCard(shortCode).k, [1, 24]);
+const customCard = [...fullCard];
+customCard[3] = "Visit \u5317\u4eac \ud83c\udf89 with \"Sam\"";
+customCard[4] = "";
+customCard[12] = "MY SPOT";
+assert.deepEqual(
+  bingo.decodeSharedCard(bingo.encodeSharedCard({ title: "T", size: 5, theme: "cozy-paper", cells: customCard, checked: [] })).c,
+  customCard,
+  "custom, empty and renamed free squares must round-trip",
+);
+// Links copied before the short format (v1, full text) must keep opening.
+const v1 = Buffer.from(JSON.stringify({ v: 1, t: "Old link", s: 3, th: "cozy-paper", c: ["a", "b", "c", "d", "FREE SPACE", "f", "g", "h", "i"], k: [4] })).toString("base64url");
+assert.deepEqual(bingo.decodeSharedCard(v1).c, ["a", "b", "c", "d", "FREE SPACE", "f", "g", "h", "i"]);
+// A link already in the wild must decode forever, whatever order the goal list is in later.
+const FROZEN = "eyJ2IjoyLCJ0IjoiTXkgMjAyNyBCaW5nbyIsIm8iOiJBbGV4IiwicyI6NSwidGgiOjAsImciOiJybXM4M293Nm1uZGwyd29xN28zaDl5NzhpbGx4NXp4Z24xOTBfX180MWM3Y3hsczA4MmxkNG53N2R1ZXJuajVyOGJyOHlkcG5rdW8iLCJrIjpbMTJdfQ";
+assert.ok(bingo.decodeSharedCard(FROZEN)?.c.every((x) => x.length > 0), "published short links must keep resolving every goal");
+const compSrc = read("src/components/generators/Bingo2027Card.tsx");
+for (const e of ["bingo2027_friend_open", "bingo2027_friend_start"]) assert.ok(compSrc.includes(e), `missing ${e} event`);
+console.log(`PASS short share codes (${shortCode.length} chars), old links still open, friend funnel events`);
+
 // Shared goal matching for side-by-side compare
 const overlap = bingo.findSharedGoals(sample, [sample[0], sample[1], "Unique goal", "FREE SPACE"]);
 assert.equal(overlap.length, 2, "should match 2 non-free shared goals");
