@@ -301,6 +301,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Hero, villain, streamer, brand lines with speakers" },
   },
   {
+    href: "/hieroglyphics-translator",
+    emoji: "📜",
+    label: { en: "Hieroglyphics Translator" },
+    detail: { en: "Spell a name in signs and download a cartouche" },
+  },
+  {
     href: "/wingding-translator",
     emoji: "✌️",
     label: { en: "Wingding Translator" },

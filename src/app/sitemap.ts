@@ -362,6 +362,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "aesthetic-username-generator",
     "catchphrase-generator",
     "wingding-translator",
+    "hieroglyphics-translator",
     "acronym-generator",
     "random-4-digit-number-generator",
     "point-buy-calculator-5e",
