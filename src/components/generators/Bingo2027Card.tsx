@@ -421,7 +421,7 @@ function CardSurface({
           return (
             <div
               key={idx}
-              className={`group relative aspect-square rounded-xl sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center overflow-hidden ${
+              className={`group relative aspect-square self-stretch rounded-xl sm:rounded-2xl border-2 transition-all duration-150 select-none flex items-center justify-center text-center ${
                 !readOnly && !isBlank ? "hover:-translate-y-0.5 active:translate-y-0" : ""
               }`}
               style={{
@@ -472,7 +472,7 @@ function CardSurface({
                           ? `${isChecked ? "Uncheck" : "Check"}: ${display}`
                           : `Edit square ${idx + 1}: ${display}`
                   }
-                  className={`w-full h-full p-1 sm:p-2 flex flex-col items-center justify-center leading-snug ${
+                  className={`w-full h-full p-1 ${compact ? "" : "sm:p-2"} flex flex-col items-center justify-center leading-tight sm:leading-snug ${
                     readOnly || isBlank ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
@@ -972,13 +972,22 @@ export default function Bingo2027Card() {
                 {sharedGoals.length > 0 ? ` · ${sharedGoals.length} shared goal${sharedGoals.length > 1 ? "s" : ""}!` : ""}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setViewMode("mine")}
-              className="rounded-full bg-[var(--neon-cyan)]/20 text-[var(--neon-cyan)] border border-[var(--neon-cyan)]/40 px-4 py-1.5 text-xs font-bold cursor-pointer hover:bg-[var(--neon-cyan)]/30"
-            >
-              Full edit mode
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleShareLink}
+                className="rounded-full bg-[#C85A32] hover:bg-[#b54d28] text-white px-4 py-2.5 text-sm font-bold shadow-md cursor-pointer transition"
+              >
+                {friendCard.o ? `Send my card to ${friendCard.o}` : "Send my card back"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("mine")}
+                className="rounded-full bg-[var(--neon-cyan)]/20 text-[var(--neon-cyan)] border border-[var(--neon-cyan)]/40 px-4 py-2.5 text-sm font-bold cursor-pointer hover:bg-[var(--neon-cyan)]/30"
+              >
+                Full edit mode
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">

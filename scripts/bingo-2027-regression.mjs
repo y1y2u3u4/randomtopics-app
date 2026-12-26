@@ -124,6 +124,7 @@ const FROZEN = "eyJ2IjoyLCJ0IjoiTXkgMjAyNyBCaW5nbyIsIm8iOiJBbGV4IiwicyI6NSwidGgi
 assert.ok(bingo.decodeSharedCard(FROZEN)?.c.every((x) => x.length > 0), "published short links must keep resolving every goal");
 const compSrc = read("src/components/generators/Bingo2027Card.tsx");
 for (const e of ["bingo2027_friend_open", "bingo2027_friend_start"]) assert.ok(compSrc.includes(e), `missing ${e} event`);
+assert.ok(compSrc.includes("Send my card back"), "compare view must offer sending your own card back");
 console.log(`PASS short share codes (${shortCode.length} chars), old links still open, friend funnel events`);
 
 // Shared goal matching for side-by-side compare
