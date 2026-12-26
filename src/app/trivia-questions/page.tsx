@@ -68,6 +68,7 @@ export default function TriviaQuestionsPage() {
       faq={FAQ}
       related={[
         { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
+        { href: "/new-year-trivia-generator", label: "New Year trivia generator" },
         { href: "/trivia-questions/christmas", label: "Christmas trivia" },
         { href: "/trivia-questions/halloween", label: "Halloween trivia" },
         { href: "/charades", label: "Charades generator" },
