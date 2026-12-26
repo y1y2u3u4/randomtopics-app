@@ -78,7 +78,15 @@ export function BingoRoom({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const token = useRef("");
   const revision = useRef(0);
+  const marks = useRef<number[]>([]);
+  const pending = useRef(0);
+  const queue = useRef(Promise.resolve());
   const key = "party-bingo:" + id;
+
+  function apply(state: State) {
+    marks.current = state.marks;
+    setGame(state);
+  }
 
   useEffect(() => {
     let active = true;
@@ -98,7 +106,7 @@ export function BingoRoom({ id }: { id: string }) {
       if (saved && saved === token.current) {
         const version = revision.current;
         request<State>({ action: "poll", id, token: saved }).then(state => {
-          if (active && version === revision.current) setGame(state);
+          if (active && version === revision.current) apply(state);
         }).catch(e => { if (active) setStatus(message(e)); });
       }
     });
@@ -110,27 +118,51 @@ export function BingoRoom({ id }: { id: string }) {
     if (!joined || busy) return;
     let active = true;
     const timer = setInterval(async () => {
+      if (pending.current) return;
       const version = ++revision.current;
       try {
         const state = await request<State>({ action: "poll", id, token: token.current });
-        if (active && version === revision.current) { setGame(state); setStatus(""); }
+        if (active && version === revision.current) { apply(state); setStatus(""); }
       } catch (e) { if (active) setStatus(message(e)); }
     }, 10000);
     return () => { active = false; clearInterval(timer); };
   }, [id, joined, busy]);
 
-  async function play(cell?: number) {
-    if (busy || !token.current || cell === 12 || game?.won) return;
+  async function join() {
+    if (busy || !token.current) return;
     ++revision.current;
     setBusy(true);
     setStatus("");
     try {
-      const action = cell === undefined ? { action: "join", name } : { action: "mark", cell, selected: !game?.marks.includes(cell) };
-      const state = await request<State>({ ...action, id, token: token.current });
+      const state = await request<State>({ action: "join", name, id, token: token.current });
       try { localStorage.setItem(key, token.current); } catch {}
-      setGame(state);
-      if (state.completed) track("bingo_complete");
+      apply(state);
     } catch (e) { setStatus(message(e)); } finally { setBusy(false); }
+  }
+
+  // Taps show at once and are saved in order, so a quick second tap is never dropped.
+  function mark(cell: number) {
+    if (cell === 12 || !game || game.won) return;
+    const selected = !marks.current.includes(cell);
+    marks.current = selected ? [...marks.current, cell] : marks.current.filter(x => x !== cell);
+    const next = marks.current;
+    setGame(g => g && { ...g, marks: next });
+    ++revision.current;
+    ++pending.current;
+    queue.current = queue.current.then(async () => {
+      let state: State | undefined;
+      let failure = "";
+      try {
+        state = await request<State>({ action: "mark", cell, selected, id, token: token.current });
+        if (state.completed) track("bingo_complete");
+      } catch (e) {
+        failure = message(e);
+        state = await request<State>({ action: "poll", id, token: token.current }).catch(() => undefined);
+      }
+      --pending.current;
+      if (state && (!pending.current || state.won)) apply(state);
+      setStatus(failure);
+    });
   }
 
   async function share() {
@@ -138,32 +170,38 @@ export function BingoRoom({ id }: { id: string }) {
     setStatus(await copyText(link) ? "Game link copied." : "Select and copy the link below.");
   }
 
+  const sharing = (
+    <div className="space-y-2">
+      <button disabled={!link} className={game ? field : primary + " w-full"} onClick={share}>Share current game link</button>
+      <input className={field + " w-full"} readOnly value={link} aria-label="Game link" onFocus={e => e.target.select()} />
+    </div>
+  );
+
   return (
     <main className="mx-auto max-w-md space-y-3 px-4 py-5">
       <h1 className="text-2xl font-bold">Super Bowl Bingo</h1>
       {game?.won && <a className={primary} href={path + (invitedPlayer ? "?invite=1" : "")}>Make your own game and send it to a friend</a>}
-      <button disabled={!link} className={field} onClick={share}>Share current game link</button>
-      <input className={field + " w-full"} readOnly value={link} aria-label="Game link" onFocus={e => e.target.select()} />
-      <p role="status">{status}</p>
+      {!game && invitedPlayer && <p>A friend invited you to their watch party. Get your own card, tap squares as you spot them, and be first to five in a line. Free, no sign-up.</p>}
+      {!game && !invitedPlayer && sharing}
       {!game ? (
-        <form className="space-y-3" onSubmit={e => { e.preventDefault(); void play(); }}>
+        <form className="space-y-3" onSubmit={e => { e.preventDefault(); void join(); }}>
           <label>Nickname (optional, visible to players)
             <input className={field + " mt-2 w-full"} maxLength={24} value={name} onChange={e => setName(e.target.value)} />
           </label>
-          <button disabled={!link || busy} className={primary}>Get my card</button>
+          <button disabled={!link || busy} className={primary + " w-full"}>Get my card</button>
         </form>
       ) : (
         <>
           <p className="text-sm">{game.won ? "You got BINGO!" : "Tap what you spot. Tap again to undo. Five in a line wins."}</p>
-          <div aria-busy={busy} inert={busy}>
             <BingoCard path={path} card={{ id: game.seat, cells: game.card.map((text, i) => ({ text, free: i === 12 })) }}
               title="Super Bowl Bingo" header size={5} style="classic" marked={new Set(game.marks)}
-              win={winningLine(new Set(game.marks), 5)} onMark={game.won ? undefined : play} />
-          </div>
+              win={winningLine(new Set(game.marks), 5)} onMark={game.won ? undefined : mark} />
+          {sharing}
           <h2 className="font-bold">Bingo roll call</h2>
           <RollCall winners={game.winners} />
         </>
       )}
+      <p role="status">{status}</p>
     </main>
   );
 }

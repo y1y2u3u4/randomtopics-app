@@ -198,19 +198,29 @@ async function click(button) {
   });
 }
 await act(async () => root.render(createElement(BingoRoom, { id: liveId })));
-await click(document.querySelector("main button"));
+// A friend's first screen explains the game and has one action.
+assert.match(document.body.textContent, /A friend invited you/);
+assert.deepEqual([...document.querySelectorAll("main button")].map(b => b.textContent), ["Get my card"]);
 await click(document.querySelector("form button"));
-for (const cell of [0, 1, 2, 3, 4]) {
-  const button = document.querySelectorAll(".bingo-card button")[cell];
-  assert.equal(button.style.minHeight, "44px");
-  await click(button);
+// Five taps in a row, none waiting for the previous save: every one must count.
+await act(async () => {
+  for (const cell of [0, 1, 2, 3, 4]) {
+    const button = document.querySelectorAll(".bingo-card button")[cell];
+    assert.equal(button.style.minHeight, "44px");
+    button.click();
+  }
+  await new Promise(resolve => setImmediate(resolve));
+});
+for (let i = 0; i < 100 && !/got BINGO/.test(document.body.textContent); i++) {
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
 }
 assert.match(document.body.textContent, /Guest 1 got BINGO/);
 assert.equal(document.querySelector("main a").textContent, "Make your own game and send it to a friend");
+await click([...document.querySelectorAll("main button")].find(b => b.textContent === "Share current game link"));
 await act(async () => root.render(createElement(PartyBingo)));
 await click(document.querySelector("button"));
 assert.match(destination, /^\/super-bowl-bingo\/g\/[a-f0-9]{32}\?host=1$/);
-assert.deepEqual(events, [["bingo_link_open"], ["bingo_share_click"], ["bingo_complete"], ["bingo_create"], ["bingo_recipient_create"]]);
+assert.deepEqual(events, [["bingo_link_open"], ["bingo_complete"], ["bingo_share_click"], ["bingo_create"], ["bingo_recipient_create"]]);
 console.log("PASS phone card controls, completion, recipient flow and text-free analytics");
 await pg.close();
 await act(async () => root.unmount());
