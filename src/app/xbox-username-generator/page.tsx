@@ -8,9 +8,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/xbox-username-generator";
-const TITLE = "Xbox Username Generator — 1,266+ Gamertags (12-Char Rule)";
+// Old title (rollback, 2026-12-03 G-34, 57 chars): "Xbox Username Generator — 1,266+ Gamertags (12-Char Rule)"
+// Old desc  (rollback, 2026-12-03 G-34, 148 chars): "Free Xbox username & gamertag generator: 1,266+ ideas built for the 12-character rule. Filter sweaty, funny, OG or chill with live character counts."
+const TITLE = "Xbox Username Generator: 1,266+ Gamertags (12-Char Fit)";
 const DESCRIPTION =
-  "Free Xbox username & gamertag generator: 1,266+ ideas built for the 12-character rule. Filter sweaty, funny, OG or chill with live character counts.";
+  "Free Xbox gamertag & username generator: 1,266+ 12-char-ready ideas. Filter sweaty, funny, OG or chill with live counts & #suffix preview. No login.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Xbox Username Generator — gamertag ideas" });
 
@@ -72,7 +74,7 @@ export default function XboxUsernameGeneratorPage() {
       heading={["Xbox Username", "Generator"]}
       intro="An Xbox name generator for gamertag ideas that already fit Xbox rules: 12 characters or fewer, letters, numbers and spaces only. Pick a vibe and generate 10 at a time — free, no sign-up."
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-27"
       faq={FAQ}
       inShort={
         <>
@@ -84,6 +86,7 @@ export default function XboxUsernameGeneratorPage() {
       related={[
         { href: "/username-generator", label: "Username generator" },
         { href: "/roll-a-username-codes", label: "Roll a Username codes" },
+        { href: "/tarkov-random-weapon-generator", label: "Tarkov random weapon generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/orc-name-generator", label: "Orc name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },

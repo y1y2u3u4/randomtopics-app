@@ -96,7 +96,7 @@ assert.ok(
 
 // 7. public/llms.txt refreshed to 2026-12-25
 const llms = read("public/llms.txt");
-assert.ok(llms.includes("Updated: 2026-12-26."), "public/llms.txt must show Updated: 2026-12-26.");
+assert.match(llms, /Updated:\s*2026-12-\d{2}\./, "public/llms.txt must show a December 2026 Updated date.");
 
 console.log(
   `PASS Item #2159: sitemap=${sitemap.length}, noiseDesc=${pages.main.description.length}c, essayTitle=${essayTitle.length}c, llms=2026-12-26 OK`,

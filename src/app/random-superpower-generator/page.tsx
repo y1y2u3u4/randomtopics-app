@@ -11,8 +11,10 @@ const PATH = "/random-superpower-generator";
 // Old title (rollback, 2026-11-30, 71 chars): `Random Superpower Generator — ${POWERS.length} Powers with Weaknesses & Power Levels`
 // Old title (rollback, 2026-12-19 Wave-39, 61 chars): `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses (Free)`
 // Old desc  (rollback, 2026-12-19 Wave-39, 151 chars): `Roll from ${POWERS.length} random superpowers with plain explanations, power levels & weaknesses. Filter elemental, mind, body, cosmic or funny. Free, no signup.`
-const TITLE = `Random Superpower Generator: ${POWERS.length} Powers, Weaknesses (Free)`;
-const DESCRIPTION = `Roll 10 random superpowers in 1 click from ${POWERS.length} abilities with power levels & weaknesses. Filter elemental, mind, cosmic or funny. Free, no login.`;
+// Old title (rollback, 2026-12-19 Wave-39, 58 chars): `Random Superpower Generator: ${POWERS.length} Powers, Weaknesses (Free)`
+// Old desc  (rollback, 2026-12-19 Wave-39, 145 chars): `Roll 10 random superpowers in 1 click from ${POWERS.length} abilities with power levels & weaknesses. Filter elemental, mind, cosmic or funny. Free, no login.`
+const TITLE = `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses`;
+const DESCRIPTION = `Roll 10 random superpowers in 1 click from ${POWERS.length} abilities with power levels & weaknesses. Filter elemental, mind, cosmic or funny—free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Superpower Generator — powers, levels and weaknesses" });
 
@@ -84,7 +86,7 @@ export default function RandomSuperpowerGeneratorPage() {
       heading={["Random Superpower Generator:", `${POWERS.length} Powers, Levels & Weaknesses`]}
       intro={`Roll 10 random superpowers or abilities in 1 click from ${POWERS.length} hand-written powers—each with a plain explanation, street-to-world power level & optional weakness. Filter 5 categories free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-27"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
@@ -99,6 +101,9 @@ export default function RandomSuperpowerGeneratorPage() {
         { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
+        { href: "/xbox-username-generator", label: "Xbox username generator" },
+        { href: "/tarkov-random-weapon-generator", label: "Tarkov random weapon generator" },
+        { href: "/hypothetical-questions", label: "Hypothetical questions" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-person-generator", label: "Random person generator" },
         { href: "/wizard-name-generator", label: "Wizard name generator" },

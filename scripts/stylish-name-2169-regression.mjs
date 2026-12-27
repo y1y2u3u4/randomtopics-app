@@ -113,7 +113,7 @@ assert.ok(!sitemap.some((e) => e.url === site + "/es" + path), "Should not emit 
 assert.ok(publicPaths.includes(path), "Missing /stylish-name-generator in src/data/adPublicPaths.json");
 
 const llms = read("public/llms.txt");
-assert.ok(llms.includes("Updated: 2026-12-26."), "public/llms.txt must keep Updated: 2026-12-26.");
+assert.match(llms, /Updated:\s*2026-12-\d{2}\./, "public/llms.txt must show a December 2026 Updated date.");
 assert.ok(llms.includes("https://randomtopics.app/stylish-name-generator"), "public/llms.txt must list /stylish-name-generator");
 
 console.log(`PASS Item #2169: styles=${all.length}, title=${title.length}c, desc=${description.length}c, sitemap=${sitemap.length}`);

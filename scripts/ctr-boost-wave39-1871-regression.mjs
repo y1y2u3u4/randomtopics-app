@@ -71,7 +71,7 @@ assert.ok(spTitle.length >= 50 && spTitle.length <= 58, `/random-superpower-gene
 assert.ok(spDesc.length >= 140 && spDesc.length <= 148, `/random-superpower-generator desc ${spDesc.length}/140-148: ${spDesc}`);
 assert.ok(spTitle.startsWith("Random Superpower Generator:"), `/random-superpower-generator title prefix: ${spTitle}`);
 assert.match(spSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-superpower-generator must use title.absolute");
-for (const h of [String(POWERS.length), "Powers", "Weaknesses", "Free"]) {
+for (const h of [String(POWERS.length), "Powers", "Weaknesses"]) {
   assert.ok(spTitle.includes(h), `/random-superpower-generator title missing "${h}" -> ${spTitle}`);
 }
 for (const h of ["roll 10 random superpowers", "1 click", `${POWERS.length} abilities`, "power levels & weaknesses", "elemental, mind, cosmic or funny", "free, no login"]) {
@@ -81,7 +81,7 @@ assert.ok(spSrc.includes('heading={["Random Superpower Generator:", `${POWERS.le
 assert.ok(spSrc.includes("Roll 10 random superpowers or abilities in 1 click"), "/random-superpower-generator ATF hook mismatch");
 assert.ok(spSrc.includes("Can I roll 10 random superpowers with weaknesses in 1 click with no login?"), "/random-superpower-generator Wave-39 FAQ missing");
 assert.ok(spSrc.includes("compactHeroOnMobile"), "/random-superpower-generator compactHeroOnMobile required");
-assert.ok(spSrc.includes('updated="2026-12-19"'), "/random-superpower-generator updated must be 2026-12-19");
+assert.ok(spSrc.includes('updated="2026-12-27"'), "/random-superpower-generator updated must be 2026-12-27");
 assert.ok(!spSrc.includes("next/link"), "/random-superpower-generator must use native <a href>");
 assert.equal((spSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-superpower-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(spSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/random-superpower-generator canonical/hreflang intact");
