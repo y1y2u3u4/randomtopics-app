@@ -1483,6 +1483,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Original hero OC creator: powers, weaknesses, origins, suit palette & PNG card" },
     crossLinkOnly: true,
   },
+  {
+    href: "/oscar-ballot",
+    emoji: "🎬",
+    label: { en: "2027 Oscar Ballot" },
+    detail: { en: "Printable 24-category PDF ballot, fictional demo, friends scoreboard & PNG card" },
+    crossLinkOnly: true,
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

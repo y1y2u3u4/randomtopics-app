@@ -293,3 +293,4 @@ NEXT_STEPS["/mixtape-for-you"] = { next: t("/my-9-songs", "Make a My 9 Songs gri
 NEXT_STEPS["/2027-prediction-generator"] = { next: t("/2027-bingo-card", "Turn predictions into a 2027 Bingo Card", "🎯"), collection: t("/new-years-resolution-generator", "Roll 2027 New Year's resolutions", "🎆") };
 NEXT_STEPS["/new-year-trivia-generator"] = { next: t("/2027-prediction-generator", "Lock your 2027 Predictions time capsule", "🔮"), collection: t("/2027-bingo-card", "Build a 2027 Bingo Card", "🎯") };
 NEXT_STEPS["/superhero-character-builder"] = { next: t("/random-marvel-character-generator", "Spin the Random Marvel Character Wheel", "🦸"), collection: t("/random-superpower-generator", "Roll 100+ random superpowers", "⚡") };
+NEXT_STEPS["/oscar-ballot"] = { next: t("/bracket-maker", "Run a movie showdown bracket", "🏆"), collection: t("/random-celebrity-generator", "Play celebrity party charades", "🌟") };

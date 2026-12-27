@@ -126,6 +126,7 @@ export default function RandomCelebrityGeneratorPage() {
         { href: "/random-movie-generator", label: "Random movie generator" },
         { href: "/star-wars-name-generator", label: "Star Wars name generator" },
         { href: "/roman-name-generator", label: "Roman name generator" },
+        { href: "/oscar-ballot", label: "2027 Oscar ballot & party scoreboard" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={

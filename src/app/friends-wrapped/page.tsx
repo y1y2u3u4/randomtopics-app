@@ -68,6 +68,7 @@ export default function FriendsWrappedIdeasPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/oscar-ballot", label: "2027 Oscar ballot & party scoreboard" },
         { href: "/most-likely-to", label: "Most likely to questions" },
         { href: "/topics/random-questions-to-ask-friends", label: "Questions to ask friends" },
         { href: "/group-date-ideas", label: "Group hangout ideas" },
