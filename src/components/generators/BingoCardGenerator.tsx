@@ -5,13 +5,13 @@ import { createPortal } from "react-dom";
 import { track } from "@/lib/track";
 import { copyText } from "@/lib/clipboard";
 import { secureInt } from "@/lib/generators/secure";
-import { BINGO_THEMES, type BingoStyle } from "@/data/bingoThemes";
+import { BINGO_THEMES, type BingoTheme, type BingoStyle } from "@/data/bingoThemes";
 
 import { LETTERS, buildCards, winningLine, type Mode, type Card } from "@/lib/bingoCards";
 import { BingoCard, STYLES } from "./BingoCard";
+import { downloadPartyPng } from "@/lib/partyPng";
 
 const ev = { tool_type: "bingo_card_generator", locale: "en" };
-const STORE = "rt-bingo-v1";
 const MAX_CARDS = 500;
 // Deterministic shuffle for the first render so server and client markup match.
 function seeded(seed: number) {
@@ -57,19 +57,53 @@ function speak(text: string) {
   window.speechSynthesis.speak(u);
 }
 
-export default function BingoCardGenerator() {
-  const [themeId, setThemeId] = useState("christmas");
+function downloadCard(card: Card, title: string, size: number, style: BingoStyle, header: boolean) {
+  const colors = STYLES[style];
+  downloadPartyPng(`bingo-${card.id}.png`, 1320, 1540, ctx => {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = colors.head;
+    ctx.fillRect(60, 50, 1200, 160);
+    ctx.fillStyle = colors.headText;
+    ctx.font = "bold 56px sans-serif";
+    const letters = header && size === 5;
+    ctx.fillText(title || "Bingo", 660, letters ? 98 : 130, 1140);
+    if (letters) LETTERS.forEach((letter, i) => ctx.fillText(letter, 180 + i * 240, 172));
+    const step = 1200 / size;
+    ctx.strokeStyle = colors.border;
+    ctx.lineWidth = 3;
+    card.cells.forEach((cell, i) => {
+      const x = 60 + (i % size) * step;
+      const y = 210 + Math.floor(i / size) * step;
+      ctx.fillStyle = cell.free ? colors.free : "#fff";
+      ctx.fillRect(x, y, step, step);
+      ctx.strokeRect(x, y, step, step);
+      ctx.fillStyle = cell.free ? colors.headText : "#191923";
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText(cell.text, x + step / 2, y + step / 2, step - 22);
+    });
+    ctx.fillStyle = colors.border;
+    ctx.font = "32px sans-serif";
+    ctx.fillText(`Card #${card.id}`, 660, 1470);
+  });
+}
+
+export default function BingoCardGenerator({ themes = BINGO_THEMES, path = "/bingo-card-generator" }: { themes?: BingoTheme[]; path?: string }) {
+  const initial = themes[0];
+  const storageKey = path === "/bingo-card-generator" ? "rt-bingo-v1" : "rt-bingo-v1:" + path;
+  const [themeId, setThemeId] = useState(initial.id);
   const [mode, setMode] = useState<Mode>("words");
   const [size, setSize] = useState(5);
   const [free, setFree] = useState(true);
   const [header, setHeader] = useState(true);
-  const [title, setTitle] = useState("Christmas Bingo");
-  const [style, setStyle] = useState<BingoStyle>("christmas");
-  const [raw, setRaw] = useState(BINGO_THEMES[0].words.join("\n"));
+  const [title, setTitle] = useState(initial.title);
+  const [style, setStyle] = useState<BingoStyle>(initial.style);
+  const [raw, setRaw] = useState(initial.words.join("\n"));
   const [count, setCount] = useState(8);
+  const [previewIndex, setPreviewIndex] = useState(0);
   const [perPage, setPerPage] = useState(2);
   const [callSheet, setCallSheet] = useState(true);
-  const [cards, setCards] = useState<Card[]>(() => buildCards("words", 5, true, BINGO_THEMES[0].words, 8, seeded(7)));
+  const [cards, setCards] = useState<Card[]>(() => buildCards("words", 5, true, initial.words, 8, seeded(7)));
   const [marked, setMarked] = useState<Record<number, Set<number>>>({});
   const [called, setCalled] = useState<string[]>([]);
   const [mounted, setMounted] = useState(false);
@@ -92,7 +126,7 @@ export default function BingoCardGenerator() {
   useEffect(() => {
     setMounted(true);
     try {
-      const s = JSON.parse(localStorage.getItem(STORE) ?? "null");
+      const s = JSON.parse(localStorage.getItem(storageKey) ?? "null");
       if (s && typeof s === "object") {
         if (s.themeId) setThemeId(s.themeId);
         if (["words", "numbers", "blank"].includes(s.mode)) setMode(s.mode);
@@ -104,7 +138,7 @@ export default function BingoCardGenerator() {
         if (typeof s.header === "boolean") setHeader(s.header);
         const m: Mode = ["words", "numbers", "blank"].includes(s.mode) ? s.mode : "words";
         const sz = m === "numbers" ? 5 : [3, 4, 5].includes(s.size) ? s.size : 5;
-        const list = typeof s.raw === "string" && s.raw.trim() ? parseWords(s.raw) : BINGO_THEMES[0].words;
+        const list = typeof s.raw === "string" && s.raw.trim() ? parseWords(s.raw) : initial.words;
         // Same seed + settings rebuild the exact batch, so "Check a card" still works after a reload.
         const sd = Number.isInteger(s.seed) && s.seed > 0 ? s.seed : newSeed();
         const n = Number.isInteger(s.count) ? Math.min(MAX_CARDS, Math.max(1, s.count)) : 8;
@@ -125,12 +159,12 @@ export default function BingoCardGenerator() {
       try { localStorage.setItem(key, JSON.stringify({ seed: sd, marks: saved.marks ?? [] })); } catch { /* ignore */ }
       track("bingo_play_open", { ...ev, mode: cfg.m });
     }
-  }, []);
+  }, [initial, storageKey]);
   /* eslint-enable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!mounted) return;
-    try { localStorage.setItem(STORE, JSON.stringify({ themeId, mode, size, title, style, raw, free, header, seed, count: cards.length })); } catch { /* ignore */ }
-  }, [mounted, themeId, mode, size, title, style, raw, free, header, seed, cards.length]);
+    try { localStorage.setItem(storageKey, JSON.stringify({ themeId, mode, size, title, style, raw, free, header, seed, count: cards.length })); } catch { /* ignore */ }
+  }, [storageKey, mounted, themeId, mode, size, title, style, raw, free, header, seed, cards.length]);
 
   const generate = (opts?: Partial<{ mode: Mode; size: number; free: boolean; words: string[]; count: number }>) => {
     const m = opts?.mode ?? mode;
@@ -140,6 +174,7 @@ export default function BingoCardGenerator() {
     const sd = newSeed();
     setSeed(sd);
     setCards(buildCards(m, sz, opts?.free ?? free, list, n, seeded(sd)));
+    setPreviewIndex(0);
     setMarked({});
     setCalled([]);
     setAuto(false);
@@ -147,7 +182,7 @@ export default function BingoCardGenerator() {
   };
 
   const pickTheme = (id: string) => {
-    const t = BINGO_THEMES.find((x) => x.id === id);
+    const t = themes.find((x) => x.id === id);
     if (!t) return;
     setThemeId(id); setTitle(t.title); setStyle(t.style); setRaw(t.words.join("\n")); setMode("words");
     generate({ mode: "words", words: t.words });
@@ -234,7 +269,7 @@ export default function BingoCardGenerator() {
   const label = "block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-2";
   const pages: Card[][] = [];
   for (let i = 0; i < cards.length; i += perPage) pages.push(cards.slice(i, i + perPage));
-  const preview = cards.slice(0, 2);
+  const preview = gridSize === 5 ? [cards[previewIndex] ?? cards[0]] : cards.slice(0, 2);
 
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -269,7 +304,7 @@ export default function BingoCardGenerator() {
             const win = winningLine(m, player.cfg.s);
             return (
               <div className="max-w-md mx-auto">
-                <BingoCard card={player.card} size={player.cfg.s} title={player.cfg.t} header={player.cfg.s === 5} style={player.cfg.m === "numbers" ? "classic" : style} marked={m} win={win} onMark={togglePlayerMark} />
+                <BingoCard path={path} card={player.card} size={player.cfg.s} title={player.cfg.t} header={player.cfg.s === 5} style={player.cfg.m === "numbers" ? "classic" : style} marked={m} win={win} onMark={togglePlayerMark} />
                 {win && <p className="text-center font-extrabold text-2xl mt-3 text-amber-300" role="status">🎉 BINGO! Read your highlighted line back to the caller.</p>}
               </div>
             );
@@ -281,7 +316,7 @@ export default function BingoCardGenerator() {
       <div className="glass-card p-5 sm:p-7">
         <span className={label}>1 · Pick a template</span>
         <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Bingo templates">
-          {BINGO_THEMES.map((t) => (
+          {themes.map((t) => (
             <button key={t.id} type="button" aria-pressed={mode === "words" && themeId === t.id} className={chip(mode === "words" && themeId === t.id)} onClick={() => pickTheme(t.id)}>{t.emoji} {t.label}</button>
           ))}
           <button type="button" aria-pressed={mode === "numbers"} className={chip(mode === "numbers")} onClick={() => setModeAndGo("numbers")}>🔢 Numbers 1–75</button>
@@ -347,12 +382,20 @@ export default function BingoCardGenerator() {
           <div>
             <span className={label}>Preview · tap squares to mark them</span>
             <div className={`grid gap-3 ${gridSize === 5 ? "sm:grid-cols-1 lg:grid-cols-1" : "grid-cols-2"}`} data-bingo-preview>
-              {(gridSize === 5 ? preview.slice(0, 1) : preview).map((c) => {
+              {gridSize === 5 && cards.length > 1 && (
+                <label className="text-sm">Preview card{" "}
+                  <select className="rounded-lg bg-white px-2 py-1 text-black" value={previewIndex} onChange={e => setPreviewIndex(Number(e.target.value))}>
+                    {cards.map((card, i) => <option key={card.id} value={i}>#{card.id}</option>)}
+                  </select>
+                </label>
+              )}
+              {preview.map((c) => {
                 const m = markSet(c);
                 const win = winningLine(m, gridSize);
                 return (
                   <div key={c.id}>
-                    <BingoCard card={c} size={gridSize} title={title} header={header} style={style} marked={m} win={win} onMark={(i) => toggleMark(c.id, i)} code={gameCode(seed)} />
+                    <BingoCard path={path} card={c} size={gridSize} title={title} header={header} style={style} marked={m} win={win} onMark={(i) => toggleMark(c.id, i)} code={gameCode(seed)} />
+                    <button type="button" className="mt-2 min-h-11 text-[var(--neon-cyan)]" onClick={() => downloadCard(c, title, gridSize, style, header)}>Download PNG · Card #{c.id}</button>
                     {win && <p className="text-center font-extrabold text-xl mt-2 text-amber-300" role="status">🎉 BINGO!</p>}
                   </div>
                 );
@@ -423,7 +466,7 @@ export default function BingoCardGenerator() {
                   <p className={`font-extrabold mb-2 ${checked.win ? "text-amber-300" : "text-[var(--text-secondary)]"}`} role="status">
                     {checked.full ? "✅ Blackout — every square is called" : checked.win ? "✅ Valid BINGO" : `❌ Not yet — ${checked.marked.size} of ${checked.card.cells.length} squares called`}
                   </p>
-                  <BingoCard card={checked.card} size={gridSize} title={title} header={header} style={style} marked={checked.marked} win={checked.win} code={gameCode(seed)} />
+                  <BingoCard path={path} card={checked.card} size={gridSize} title={title} header={header} style={style} marked={checked.marked} win={checked.win} code={gameCode(seed)} />
                 </div>
               )}
             </div>
@@ -440,7 +483,7 @@ export default function BingoCardGenerator() {
         <div id="bingo-print-root">
           {pages.map((pg, i) => (
             <div key={i} className={`bingo-page pp${perPage}`}>
-              {pg.map((c) => <BingoCard key={c.id} card={c} size={gridSize} title={title} header={header} style={style} print={perPage === 1 ? 1.6 : 1} code={gameCode(seed)} />)}
+              {pg.map((c) => <BingoCard path={path} key={c.id} card={c} size={gridSize} title={title} header={header} style={style} print={perPage === 1 ? 1.6 : 1} code={gameCode(seed)} />)}
             </div>
           ))}
           {callSheet && callList.length > 0 && (

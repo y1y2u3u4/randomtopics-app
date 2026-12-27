@@ -573,6 +573,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Tournament bracket for 2–64 entries" },
   },
   {
+    href: "/super-bowl-prop-bets",
+    emoji: "🏈",
+    label: { en: "Super Bowl Prop Bets Sheet" },
+    detail: { en: "Print a no-money party prediction game" },
+  },
+  {
+    href: "/valentines-day-bingo",
+    emoji: "💌",
+    label: { en: "Valentine's Day Bingo" },
+    detail: { en: "Make classroom or party cards and a caller’s checklist" },
+  },
+  {
     href: "/super-bowl-bingo",
     emoji: "🏈",
     label: { en: "Super Bowl Bingo" },

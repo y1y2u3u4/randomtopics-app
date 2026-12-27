@@ -206,6 +206,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/business-name-generator",
   "/megacorp-name-generator",
   "/bracket-maker",
+  "/super-bowl-prop-bets",
+  "/valentines-day-bingo",
   "/super-bowl-bingo",
   "/super-bowl-squares",
   "/scattergories-list-generator",

@@ -2,6 +2,7 @@ import type { BingoStyle } from "@/data/bingoThemes";
 import { LETTERS, type Card } from "@/lib/bingoCards";
 
 export const STYLES: Record<BingoStyle, { label: string; head: string; headText: string; border: string; free: string; accent: string }> = {
+  valentine: { label: "Valentine", head: "#a51949", headText: "#ffffff", border: "#92143e", free: "#bc2355", accent: "#ffe3ec" },
   christmas: { label: "Christmas", head: "#B3263A", headText: "#FFF7EC", border: "#1E5B3A", free: "#1E5B3A", accent: "#F4E3C3" },
   winter: { label: "Winter blue", head: "#2B5E9C", headText: "#FFFFFF", border: "#2B5E9C", free: "#7FA8D9", accent: "#E6F0FA" },
   classic: { label: "Classic", head: "#5B4BC4", headText: "#FFFFFF", border: "#5B4BC4", free: "#E8A33D", accent: "#EFEBFF" },

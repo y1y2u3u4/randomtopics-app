@@ -103,6 +103,7 @@ export default function SuperBowlSquaresPage() {
         </>
       }
       related={[
+        { href: "/super-bowl-prop-bets", label: "Super Bowl Prop Bets Sheet" },
         { href: "/super-bowl-bingo", label: "Super Bowl Bingo" },
         { href: "/bracket-maker", label: "Bracket maker" },
         { href: "/wheel-of-names", label: "Wheel of names" },
