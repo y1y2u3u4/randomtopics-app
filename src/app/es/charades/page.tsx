@@ -149,6 +149,7 @@ export default function CharadesPageEs() {
               </ol>
               <h3 className="text-lg font-semibold text-[var(--text-primary)] pt-3" style={{ fontFamily: "var(--font-display)" }}>Una noche de juegos completa</h3>
               <p>
+                Para jugar por parejas, prueba la <Link prefetch={false} href="/es/charades/adultos" className="text-[var(--neon-cyan)] hover:underline">mímica para adultos</Link>.{" "}
                 Combina la mímica con otros juegos: <Link prefetch={false} href="/es/truth-or-dare" className="text-[var(--neon-cyan)] hover:underline">Verdad o Reto</Link> entre rondas,{" "}
                 <Link prefetch={false} href="/es/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">¿Qué prefieres?</Link> o{" "}
                 <Link prefetch={false} href="/es/never-have-i-ever" className="text-[var(--neon-cyan)] hover:underline">Yo nunca</Link> para empezar, la{" "}

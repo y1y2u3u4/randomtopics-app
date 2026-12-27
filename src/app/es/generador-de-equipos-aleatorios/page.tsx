@@ -67,6 +67,7 @@ export default function GeneradorDeEquiposPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/es/charades/adultos", label: "Mímica para adultos en pareja" },
         { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
         { href: "/es/icebreaker", label: "Preguntas rompehielos" },
         { href: "/es/debate", label: "Generador de temas de debate" },

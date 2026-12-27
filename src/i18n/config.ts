@@ -59,6 +59,7 @@ export const CUSTOM_SPANISH_ALTERNATES: Readonly<Record<string, string>> = {
   "/random-team-generator": "/es/generador-de-equipos-aleatorios",
   "/random-animal-generator": "/es/generador-de-animales-aleatorios",
   "/free-fire-name-generator": "/es/nombres-de-free-fire",
+  "/charades/adults": "/es/charades/adultos",
   "/last-name-generator": "/es/generador-de-apellidos",
   "/random-word-generator": "/es/generador-de-palabras-aleatorias",
   // 2026-10-21 batch (src/data/localePages/es.ts)
@@ -171,6 +172,8 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/trivia-questions/new-year",
   "/charades/christmas",
   "/charades/kids",
+  "/charades/actions",
+  "/mcu-team-generator",
   "/random-theme-generator",
   "/topics/ethical-dilemmas-for-students",
   "/topics/workplace-ethical-dilemmas",

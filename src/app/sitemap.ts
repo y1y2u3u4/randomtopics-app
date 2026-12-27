@@ -203,6 +203,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // Random Marvel character generator (2026-10-27).
+  entries.push({ path: "/charades/actions", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-12-27" });
+  entries.push({ path: "/charades/adults", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-12-27" });
+  entries.push({ path: "/mcu-team-generator", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-12-27" });
   entries.push({ path: "/random-marvel-character-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-10-27" });
   entries.push({ path: "/superhero-character-builder", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-27" });
   entries.push({ path: "/book-idea-generator", changeFrequency: "weekly", priority: 0.88, lastModified: "2026-10-27" });
