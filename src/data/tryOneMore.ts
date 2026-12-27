@@ -100,6 +100,12 @@ const PICKS = {
     hook: "Powers & Weaknesses",
     emoji: "⚡",
   },
+  superheroBuilder: {
+    href: "/superhero-character-builder",
+    label: "Superhero Builder",
+    hook: "Custom OC & PNG Card",
+    emoji: "🛡️",
+  },
 } satisfies Record<string, TryOneMorePick>;
 
 export const TRY_ONE_MORE_PATHS = [
@@ -126,7 +132,7 @@ export const TRY_ONE_MORE: Record<string, readonly TryOneMorePick[]> = {
   "/wu-tang-name-generator": [PICKS.yoMama, PICKS.marvel, PICKS.podcast, PICKS.wheel],
   "/question-of-the-day": [PICKS.speech, PICKS.charades, PICKS.yoMama, PICKS.birds],
   "/charades": [PICKS.wheel, PICKS.yoMama, PICKS.qotd, PICKS.coin],
-  "/random-marvel-character-generator": [PICKS.wuTang, PICKS.birds, PICKS.yoMama, PICKS.wheel],
+  "/random-marvel-character-generator": [PICKS.superheroBuilder, PICKS.wuTang, PICKS.birds, PICKS.wheel],
   // Item #2021 high-CPM US expansion (mutually cross-linked with PR #493 focus pages).
   "/warrior-cat-name-generator": [PICKS.superpower, PICKS.marvel, PICKS.wuTang, PICKS.thisOrThat],
   "/question-of-the-day/christmas": [PICKS.qotd, PICKS.thisOrThat, PICKS.charades, PICKS.wheel],

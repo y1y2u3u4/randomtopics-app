@@ -96,6 +96,7 @@ export default function RandomCharacterGeneratorPage() {
       updated="2026-10-10"
       faq={[...FAQ, ...faqForSchema(CHARACTER_BOOST.faq)]}
       related={[
+        { href: "/superhero-character-builder", label: "Superhero character builder" },
         { href: "/otp-prompt-generator", label: "OTP prompt generator" },
         { href: "/random-person-generator", label: "Random person generator" },
         { href: "/dnd-character-generator", label: "D&D character generator" },

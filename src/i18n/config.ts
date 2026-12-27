@@ -402,6 +402,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/2027-bingo-card",
   "/2027-prediction-generator",
   "/new-year-trivia-generator",
+  "/superhero-character-builder",
   "/word-of-the-year-generator",
   "/random-city-generator",
   "/random-sentence-generator",

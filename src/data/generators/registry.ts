@@ -1476,6 +1476,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "120 original NYE trivia questions, Solo/Party Host mode, timer & printable cards" },
     crossLinkOnly: true,
   },
+  {
+    href: "/superhero-character-builder",
+    emoji: "🦸",
+    label: { en: "Superhero Character Builder" },
+    detail: { en: "Original hero OC creator: powers, weaknesses, origins, suit palette & PNG card" },
+    crossLinkOnly: true,
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
