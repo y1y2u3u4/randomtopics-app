@@ -285,6 +285,7 @@ export default function Home() {
                 { emoji: "🎁", label: "Secret Santa Generator", detail: "Private links, exclusions", href: "/secret-santa-generator" },
                 { emoji: "🔮", label: "2027 Prediction Generator", detail: "180 fun predictions, time capsule & PNG card", href: "/2027-prediction-generator", native: true },
                 { emoji: "🎆", label: "New Year Trivia Generator", detail: "120 NYE questions, Solo/Host scoreboard, timer & print cards", href: "/new-year-trivia-generator", native: true },
+                { emoji: "🎬", label: "2027 Oscar Ballot", detail: "Printable 24-category PDF ballot, fictional demo, friends scoreboard & PNG card", href: "/oscar-ballot", native: true },
                 { emoji: "🎉", label: "Friends Wrapped Ideas", detail: "Year-end awards, slides & prompts", href: "/friends-wrapped" },
               ] },
               { heading: "More ideas", tools: [

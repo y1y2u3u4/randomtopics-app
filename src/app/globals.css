@@ -903,6 +903,173 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
     background: #ffffff !important;
     color: #111827 !important;
   }
+
+  /* /oscar-ballot: clean ink-friendly 2-column Letter/A4 printable ballot */
+  body:has([data-oscar-ballot-print]),
+  body:has([data-oscar-ballot-print]) main {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:has([data-oscar-ballot-print])::before {
+    display: none !important;
+  }
+
+  body:has([data-oscar-ballot-print]) > *:not(:has([data-oscar-ballot-print])),
+  body:has([data-oscar-ballot-print]) main > *:not(:has([data-oscar-ballot-print])),
+  body:has([data-oscar-ballot-print]) [data-oscar-ballot-controls],
+  body:has([data-oscar-ballot-print]) nav,
+  body:has([data-oscar-ballot-print]) header,
+  body:has([data-oscar-ballot-print]) footer,
+  body:has([data-oscar-ballot-print]) aside,
+  body:has([data-oscar-ballot-print]) article,
+  body:has([data-oscar-ballot-print]) iframe,
+  body:has([data-oscar-ballot-print]) .fixed,
+  body:has([data-oscar-ballot-print]) .orb,
+  body:has([data-oscar-ballot-print]) [id*="mediavine"],
+  body:has([data-oscar-ballot-print]) [class*="mediavine"],
+  body:has([data-oscar-ballot-print]) [class*="mv-ad"] {
+    display: none !important;
+  }
+
+  [data-oscar-ballot-print] {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 0;
+    margin: 0;
+  }
+
+  [data-oscar-ballot-print] .ob-print-header {
+    border-bottom: 1.5pt solid #111827;
+    padding-bottom: 6pt;
+    margin-bottom: 9pt;
+  }
+
+  [data-oscar-ballot-print] .ob-print-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12pt;
+  }
+
+  [data-oscar-ballot-print] .ob-print-header h1 {
+    font-size: 14pt;
+    font-weight: 800;
+    margin: 0 0 2pt;
+    color: #111827;
+  }
+
+  [data-oscar-ballot-print] .ob-print-sub {
+    font-size: 8pt;
+    margin: 0;
+    color: #374151;
+  }
+
+  [data-oscar-ballot-print] .ob-print-meta {
+    font-size: 8.5pt;
+    text-align: right;
+    white-space: nowrap;
+    line-height: 1.5;
+    color: #111827;
+  }
+
+  [data-oscar-ballot-print] .ob-print-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7pt 10pt;
+  }
+
+  [data-oscar-ballot-print] .ob-print-cat {
+    border: 0.75pt solid #9ca3af;
+    border-radius: 4pt;
+    padding: 5pt 7pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-oscar-ballot-print] .ob-print-cat-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    font-weight: 800;
+    border-bottom: 0.5pt solid #d1d5db;
+    padding-bottom: 2.5pt;
+    margin-bottom: 3.5pt;
+    color: #111827;
+  }
+
+  [data-oscar-ballot-print] .ob-print-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+
+  [data-oscar-ballot-print] .ob-print-list li {
+    display: flex;
+    gap: 4pt;
+    align-items: baseline;
+  }
+
+  [data-oscar-ballot-print] .ob-print-box {
+    font-size: 9pt;
+    line-height: 1;
+  }
+
+  [data-oscar-ballot-print] .ob-print-picked {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  [data-oscar-ballot-print] .ob-print-blank {
+    font-size: 8pt;
+    line-height: 1.55;
+    color: #374151;
+  }
+
+  [data-oscar-ballot-print] .ob-print-line {
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  [data-oscar-ballot-print] .ob-print-board {
+    margin-top: 10pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-oscar-ballot-print] .ob-print-board h2 {
+    font-size: 10pt;
+    font-weight: 800;
+    margin: 0 0 4pt;
+  }
+
+  [data-oscar-ballot-print] .ob-print-board table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  [data-oscar-ballot-print] .ob-print-board th,
+  [data-oscar-ballot-print] .ob-print-board td {
+    border: 0.6pt solid #9ca3af;
+    padding: 3pt 5pt;
+    text-align: left;
+  }
+
+  [data-oscar-ballot-print] .ob-print-footer {
+    margin-top: 10pt;
+    padding-top: 5pt;
+    border-top: 0.75pt solid #d1d5db;
+    font-size: 7.5pt;
+    color: #4b5563;
+  }
 }
 
 @keyframes bingoConfettiFall {

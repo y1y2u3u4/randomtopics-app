@@ -43,7 +43,7 @@ export default function MyNineShowsPage() {
       description={DESCRIPTION}
       updated="2026-11-03"
       faq={FAQ}
-      related={[{ href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
+      related={[{ href: "/oscar-ballot", label: "2027 Oscar ballot & party scoreboard" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-anime", label: "My 9 Anime" }, { href: "/my-9-books", label: "My 9 Books" }, { href: "/my-9-characters", label: "My 9 Characters" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }]}
       inShort="Search any TV series, tap nine posters into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image. Posters come from TVmaze, which covers streaming, network and international shows; upload your own picture for anything missing."
       afterTool={<NineGridExamples kind="shows" path={PATH} examples={EXAMPLES.shows} />}
       content={

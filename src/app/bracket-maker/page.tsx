@@ -93,6 +93,7 @@ export default function BracketMakerPage() {
         </>
       }
       related={[
+        { href: "/oscar-ballot", label: "2027 Oscar ballot & party scoreboard" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/wheel-of-names", label: "Wheel of names" },
         { href: "/this-or-that", label: "This or that questions" },
