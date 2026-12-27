@@ -66,8 +66,19 @@ for (const [i, value] of ["North Stars", "River Hawks", "115"].entries()) {
 await act(async () => doc.querySelector('input[type="checkbox"]').click());
 await click("Reshuffle");
 let sheet;
-window.print = () => { sheet = doc.querySelector("#party-print").textContent; };
+let rowStyles;
+window.print = () => {
+  const root = doc.querySelector("#party-print");
+  sheet = root.textContent;
+  rowStyles = [...root.querySelectorAll("tbody td:first-child")].map(cell => cell.getAttribute("style"));
+};
 await click("Print sheet");
+// All 25 questions must fit one Letter page; looser rows push question 25 onto page 2.
+assert.ok(rowStyles.length > 0);
+for (const style of rowStyles) {
+  assert.ok(Number(style.match(/line-height:\s*([\d.]+)/)?.[1]) <= 1.05, style);
+  assert.ok(Number(style.match(/padding:\s*([\d.]+)mm/)?.[1]) <= 0.4, style);
+}
 assert.match(sheet, /North Stars.*River Hawks/);
 assert.match(sheet, /115 seconds/);
 assert.doesNotMatch(sheet, /Coin toss result|Team A|Team B/);
@@ -93,6 +104,9 @@ const Generator = load("src/components/generators/BingoCardGenerator.tsx").defau
 localStorage.setItem("rt-bingo-v1", JSON.stringify({ title: "Christmas Bingo" }));
 await act(async () => root.render(createElement(Generator, { themes: valentineThemes, path: bingo })));
 assert.equal(valentineThemes.length, 2);
+// globals.css paints a fixed body::before layer that covers the card title, header and border in print.
+const printCss = [...doc.querySelectorAll("style")].map(tag => tag.textContent).find(css => css.includes("#bingo-print-root"));
+assert.match(printCss, /body::before[^{}]*\{\s*display:\s*none !important/);
 for (const [index, theme] of valentineThemes.entries()) {
   if (index) await click(theme.label);
   assert.equal(new Set(theme.words).size, 40);
