@@ -71,6 +71,8 @@ export default function VikingNameGeneratorPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/old-norse-translator", label: "Old Norse translator" },
+        { href: "/old-english-translator", label: "Old English translator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/roman-name-generator", label: "Roman name generator" },
         { href: "/german-name-generator", label: "German name generator" },
@@ -97,6 +99,9 @@ export default function VikingNameGeneratorPage() {
             byname for a warrior everyone fears. For other fantasy cultures try the{" "}
             <Link prefetch={false} href="/dnd-name-generator" className={linkClass}>D&amp;D name generator</Link>, or the{" "}
             <Link prefetch={false} href="/last-name-generator" className={linkClass}>last name generator</Link> for modern Scandinavian surnames.
+            Want a Norse motto or Anglo-Saxon epithet to go with your name? Try the{" "}
+            <Link prefetch={false} href="/old-norse-translator" className={linkClass}>Old Norse translator</Link> (with Younger Futhark runes) or the{" "}
+            <Link prefetch={false} href="/old-english-translator" className={linkClass}>Old English translator</Link>.
           </p>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note={"Real Old Norse names in three styles:"} sets={EXAMPLES} />

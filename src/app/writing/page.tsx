@@ -138,6 +138,8 @@ export default function WritingPage() {
                 { title: "Writing Prompts for Kids", detail: "Age-appropriate story starters for younger writers", href: "/topics/writing-prompts-for-kids" },
                 { title: "Philosophy Writing Prompts", detail: "Big questions on meaning, ethics and free will", href: "/writing/philosophy" },
                 { title: "Psychology Writing Prompts", detail: "Habits, memory, emotions and why people act", href: "/writing/psychology" },
+                { title: "Old English Translator", detail: "Anglo-Saxon lexicon, phrases & pronunciation for historical fiction", href: "/old-english-translator" },
+                { title: "Old Norse Translator", detail: "Viking Age Old Norse lexicon & Younger Futhark runes for saga lore", href: "/old-norse-translator" },
               ].map((item) => (
                 <Link prefetch={false} key={item.href} href={item.href} className="rounded-xl border border-white/10 p-4 hover:border-[var(--neon-cyan)]/30 hover:bg-[rgba(0,229,255,0.04)] transition-colors">
                   <span className="block text-sm font-semibold text-[var(--text-primary)]">{item.title}</span>

@@ -19,7 +19,7 @@ const read = (p) => readFileSync(p, "utf8");
 
 const movieCount = `${Math.floor(load("src/lib/generators/movies.ts").movieStats().total / 50) * 50}+`;
 const sitemap = load("src/app/sitemap.ts").default();
-const laterPages = ["/super-bowl-bingo", "/hieroglyphics-translator", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder", "/oscar-ballot", "/march-madness-bracket-generator", ...evergreenPaths, ...partyPaths];
+const laterPages = ["/super-bowl-bingo", "/hieroglyphics-translator", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder", "/oscar-ballot", "/march-madness-bracket-generator", "/old-english-translator", "/old-norse-translator", ...evergreenPaths, ...partyPaths];
 const paths = sitemap.map(entry => new URL(entry.url).pathname);
 for (const path of laterPages) assert.equal(paths.filter(p => p === path).length, 1, path);
 assert.equal(paths.filter(p => !laterPages.includes(p)).length, 646, "Preserve the original CTR sitemap baseline");
