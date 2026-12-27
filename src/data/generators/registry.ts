@@ -579,6 +579,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Print a no-money party prediction game" },
   },
   {
+    href: "/leprechaun-trap-ideas",
+    emoji: "🍀",
+    label: { en: "Leprechaun Trap Ideas" },
+    detail: { en: "Choose a craft and print a letter" },
+  },
+  {
+    href: "/all-about-my-mom-printable",
+    emoji: "💌",
+    label: { en: "All About My Mom Printable" },
+    detail: { en: "Fill in a keepsake for Mom or Dad" },
+  },
+  {
     href: "/valentines-day-bingo",
     emoji: "💌",
     label: { en: "Valentine's Day Bingo" },

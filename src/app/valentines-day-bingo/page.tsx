@@ -31,6 +31,8 @@ export default function ValentineBingoPage() {
       heading={["Valentine's Day Bingo", "Card Generator"]}
       intro={DESCRIPTION} description={DESCRIPTION} updated="2026-12-27" faq={FAQ} compactHeroOnMobile
       related={[
+        { href: "/leprechaun-trap-ideas", label: "Leprechaun Trap Ideas" },
+        { href: "/all-about-my-mom-printable", label: "All About My Mom Printable" },
         { href: "/will-you-be-my-valentine", label: "Will you be my Valentine?" },
         { href: "/bingo-card-generator", label: "Bingo card generator" },
       ]}
