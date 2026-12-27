@@ -1502,6 +1502,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Printable 24-category PDF ballot, fictional demo, friends scoreboard & PNG card" },
     crossLinkOnly: true,
   },
+  {
+    href: "/march-madness-bracket-generator",
+    emoji: "🏀",
+    label: { en: "March Madness Bracket Generator" },
+    detail: { en: "2027 64-team random bracket with Chaos Slider, print PDF, PNG card & share link" },
+    crossLinkOnly: true,
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

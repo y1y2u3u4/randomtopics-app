@@ -94,6 +94,7 @@ export default function RandomNbaTeamGeneratorPage() {
         </>
       }
       related={[
+        { href: "/march-madness-bracket-generator", label: "2027 March Madness bracket generator" },
         { href: "/random-nfl-team-generator", label: "Random NFL team generator" },
         { href: "/random-nhl-team-generator", label: "Random NHL team generator" },
         { href: "/random-mlb-team-generator", label: "Random MLB team generator" },

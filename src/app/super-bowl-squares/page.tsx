@@ -103,6 +103,7 @@ export default function SuperBowlSquaresPage() {
         </>
       }
       related={[
+        { href: "/march-madness-bracket-generator", label: "2027 March Madness bracket generator" },
         { href: "/super-bowl-prop-bets", label: "Super Bowl Prop Bets Sheet" },
         { href: "/super-bowl-bingo", label: "Super Bowl Bingo" },
         { href: "/bracket-maker", label: "Bracket maker" },

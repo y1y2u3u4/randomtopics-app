@@ -102,6 +102,7 @@ export default function RandomTeamGeneratorPage() {
       inShort="Paste a list of names, tap 2, 3 or 4 teams (or pairs, groups of 3 or 4) and get fair random teams instantly. Team sizes never differ by more than one person, Balanced by skill evens out strength, and you can lock players, press Space to reshuffle, copy a result link or go full screen. Free, no signup, and the list never leaves your browser."
       faq={FAQ}
       related={[
+        { href: "/march-madness-bracket-generator", label: "2027 March Madness bracket generator" },
         { href: "/icebreaker", label: "Icebreaker questions" },
         { href: "/debate", label: "Debate topic generator" },
         { href: "/charades", label: "Charades generator" },
