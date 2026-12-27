@@ -1,7 +1,7 @@
 // Ready-made word lists for the bingo card generator. Every list has at least
 // 30 entries so a 5x5 card (24 squares + free space) can be shuffled into many
 // different cards. Keep entries short: they have to fit a printed square.
-export type BingoStyle = "classic" | "christmas" | "winter" | "ink";
+export type BingoStyle = "classic" | "christmas" | "winter" | "valentine" | "ink";
 
 export interface BingoTheme {
   id: string;

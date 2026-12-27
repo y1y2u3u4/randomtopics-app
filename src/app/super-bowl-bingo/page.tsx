@@ -31,6 +31,7 @@ export default function SuperBowlBingoPage() {
     <GeneratorPageShell locale="en" path={PATH} name="Super Bowl Bingo" heading={["Super Bowl", "Bingo"]}
       intro={DESCRIPTION} description={DESCRIPTION} updated="2026-12-26" faq={FAQ} compactHeroOnMobile
       related={[
+        { href: "/super-bowl-prop-bets", label: "Super Bowl Prop Bets Sheet" },
         { href: "/super-bowl-squares", label: "Super Bowl Squares" },
         { href: "/bingo-card-generator", label: "Bingo card generator" },
       ]}

@@ -102,6 +102,7 @@ export default function Page() {
       updated="2026-12-26"
       faq={faq}
       related={[
+        { href: "/valentines-day-bingo", label: "Valentine's Day Bingo" },
         { href: "/date-ideas-generator", label: "Date ideas" },
         { href: "/date-night-generator", label: "Date night generator" },
         {
