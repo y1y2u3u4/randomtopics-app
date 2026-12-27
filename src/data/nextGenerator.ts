@@ -89,6 +89,7 @@ const RANDOM_DATE = card("/random-date-generator", "Random Dates", "📅");
 const RANDOM_NBA_TEAM = card("/random-nba-team-generator", "Random NBA Team", "🏀");
 const RANDOM_MLB_TEAM = card("/random-mlb-team-generator", "Random MLB Team", "⚾");
 const SUPER_BOWL_SQUARES = card("/super-bowl-squares", "Super Bowl Squares", "🏈");
+const BRACKET_MAKER = card("/bracket-maker", "Bracket Maker", "🏆");
 const PICTIONARY_WORD = card("/pictionary-word-generator", "Pictionary Words", "✏️");
 const FAMILY_FEUD = card("/family-feud-game-maker", "Family Feud Maker", "🛎️");
 const RANDOM_NBA_PLAYER = card("/random-nba-player-generator", "Random NBA Player", "⛹️");
@@ -241,4 +242,5 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/hunger-games-district-quiz": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/hunger-games-name-generator": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
+  "/march-madness-bracket-generator": [BRACKET_MAKER, RANDOM_NBA_TEAM, SUPER_BOWL_SQUARES],
 };

@@ -57,6 +57,7 @@ const expected = [
   "/italian-name-generator",
   "/last-name-generator",
   "/loan-calculator",
+  "/march-madness-bracket-generator",
   "/middle-name-generator",
   "/mortgage-calculator",
   "/my-9-manga",

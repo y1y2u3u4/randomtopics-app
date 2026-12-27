@@ -21,8 +21,9 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
   {
     // Game-day pool page: football/party picks, not the seasonal (Christmas) party rotation.
     scene: "party",
-    members: ["/super-bowl-squares", "/super-bowl-bingo"],
+    members: ["/super-bowl-squares", "/super-bowl-bingo", "/march-madness-bracket-generator"],
     picks: [
+      t("/march-madness-bracket-generator", "March Madness Bracket Generator", "🏀"),
       t("/trivia-questions", "Trivia Questions", "❓"), t("/bingo-card-generator", "Bingo Card Generator", "🎱"),
       t("/bracket-maker", "Bracket Maker", "🏆"), t("/random-team-generator"), t("/charades"),
     ],
@@ -294,3 +295,4 @@ NEXT_STEPS["/2027-prediction-generator"] = { next: t("/2027-bingo-card", "Turn p
 NEXT_STEPS["/new-year-trivia-generator"] = { next: t("/2027-prediction-generator", "Lock your 2027 Predictions time capsule", "🔮"), collection: t("/2027-bingo-card", "Build a 2027 Bingo Card", "🎯") };
 NEXT_STEPS["/superhero-character-builder"] = { next: t("/random-marvel-character-generator", "Spin the Random Marvel Character Wheel", "🦸"), collection: t("/random-superpower-generator", "Roll 100+ random superpowers", "⚡") };
 NEXT_STEPS["/oscar-ballot"] = { next: t("/bracket-maker", "Run a movie showdown bracket", "🏆"), collection: t("/random-celebrity-generator", "Play celebrity party charades", "🌟") };
+NEXT_STEPS["/march-madness-bracket-generator"] = { next: t("/bracket-maker", "Build a custom 4–64 team bracket", "🏆"), collection: t("/random-nba-team-generator", "Roll random NBA teams & matchups", "🏀") };
