@@ -240,6 +240,7 @@ export default function Home() {
                 { emoji: "🏡", label: "Village Name Generator", detail: "Rustic, alpine & haunted hamlets", href: "/village-name-generator" },
                 { emoji: "🧙‍♀️", label: "Witch Name Generator", detail: "Gothic, herbal & celestial covens", href: "/witch-name-generator" },
                 { emoji: "🦸", label: "Superhero Name Generator", detail: "Heroes, villains & anti-heroes + origins", href: "/superhero-name-generator" },
+                { emoji: "🛡️", label: "Superhero Character Builder", detail: "Powers, weaknesses, origins, suit palette & PNG card", href: "/superhero-character-builder", native: true },
                 { emoji: "🪐", label: "Planet Name Generator", detail: "Sci-fi, fantasy, gas giant & alien worlds", href: "/planet-name-generator" },
                 { emoji: "💫", label: "Nickname Generator", detail: "Cute, funny, gaming, cool & custom names", href: "/nickname-generator" },
                 { emoji: "🔥", label: "Free Fire Name Generator", detail: "Pro, Clan, Girl, Boy & Sweaty Unicode borders", href: "/free-fire-name-generator" },

@@ -306,6 +306,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/hunger-games-name-generator", label: "Hunger Games Name Generator", emoji: "🎟️", blurb: "Original Panem names by district, gender & style", groups: ["names", "creative"] },
   { href: "/2027-prediction-generator", label: "2027 Prediction Generator", emoji: "🔮", blurb: "180 fun 2027 predictions, time capsule lock & PNG card", groups: ["party", "creative"] },
   { href: "/new-year-trivia-generator", label: "New Year Trivia Generator", emoji: "🎆", blurb: "120 original NYE trivia questions, Solo/Party Host scoreboard & printable cards", groups: ["party", "creative"] },
+  { href: "/superhero-character-builder", label: "Superhero Character Builder", emoji: "🦸", blurb: "Original superhero OC creator: powers, weaknesses, origins, suit colors, lock/reroll & PNG card", groups: ["creative", "names"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
