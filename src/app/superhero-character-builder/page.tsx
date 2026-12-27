@@ -142,6 +142,7 @@ export default function SuperheroCharacterBuilderPage() {
         </>
       }
       related={[
+        { href: "/mcu-team-generator", label: "Random MCU team generator" },
         { href: "/random-marvel-character-generator", label: "Random Marvel character generator" },
         { href: "/superhero-name-generator", label: "Superhero name generator" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },

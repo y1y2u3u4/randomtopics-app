@@ -3,6 +3,7 @@
 // Usage: node scripts/inlinks-regression.mjs [min=3]
 // Supports both prerendered `.next/server/app/*.html` builds and SSR builds
 // (via `SEO_BASE_URL` or an ephemeral local `next start` server).
+import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -20,7 +21,28 @@ const walk = (d) =>
     return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
   });
 
+const evergreenRoutes = new Map([
+  ["/mcu-team-generator", "/random-marvel-character-generator"],
+  ["/charades/actions", "/charades"],
+  ["/charades/adults", "/charades"],
+  ["/es/charades/adultos", "/es/charades"],
+]);
+const verified = new Set();
+const existingSources = new Map([...evergreenRoutes.keys()].map(path => [path, new Set()]));
+
 function recordLinks(self, html, inlinks) {
+  if (evergreenRoutes.has(self)) {
+    const canonical = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/g)]
+      .map(([tag]) => tag.match(/href="([^"]+)"/)?.[1]);
+    assert.deepEqual(canonical, [`https://randomtopics.app${self}`], self);
+    assert.ok(html.includes('"@type":"WebApplication"') && html.includes('"@type":"FAQPage"'), self);
+    verified.add(self);
+  }
+  if (!evergreenRoutes.has(self) && urls.includes(self)) {
+    for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+      existingSources.get(norm(href))?.add(self);
+    }
+  }
   for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
     const to = norm(m[1]);
     if (to !== self) (inlinks.get(to) ?? inlinks.set(to, new Set()).get(to)).add(self);
@@ -103,6 +125,14 @@ if (process.env.SEO_BASE_URL) {
   } finally {
     child.kill("SIGTERM");
   }
+}
+
+for (const [path, hub] of evergreenRoutes) {
+  assert.equal(urls.filter(url => url === path).length, 1, `Sitemap entry for ${path}`);
+  assert.ok(verified.has(path), `Missing rendered page for ${path}`);
+  const sources = [...existingSources.get(path)];
+  assert.ok(sources.includes(hub) && sources.length >= 3, `${path} linked from ${sources}`);
+  console.log(`PASS ${path} canonical, schema, sitemap, ${sources.length} existing inbound links`);
 }
 
 const weak = urls.filter((u) => (inlinks.get(u)?.size ?? 0) < MIN).map((u) => `${inlinks.get(u)?.size ?? 0} ${u}`);

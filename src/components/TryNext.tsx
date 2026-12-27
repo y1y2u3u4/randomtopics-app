@@ -66,6 +66,10 @@ export function topicTryNext(slug: string): TryNextTool[] {
 // that only rewrites the query string).
 const CATEGORY_FAMILIES: TryNextTool[][] = [
   [
+    { href: "/random-marvel-character-generator", label: "Marvel characters", emoji: "🦸" },
+    { href: "/mcu-team-generator", label: "MCU team generator", emoji: "🎬" },
+  ],
+  [
     { href: "/question-of-the-day", label: "Daily", emoji: "☀️" },
     { href: "/question-of-the-day/christmas", label: "Christmas", emoji: "🎄" },
     { href: "/funny-question-of-the-day", label: "Funny", emoji: "😄" },
@@ -75,6 +79,8 @@ const CATEGORY_FAMILIES: TryNextTool[][] = [
   ],
   [
     { href: "/charades", label: "All charades", emoji: "🎭" },
+    { href: "/charades/actions", label: "Two-step actions", emoji: "🎬" },
+    { href: "/charades/adults", label: "Funny scenes for adults", emoji: "😂" },
     { href: "/charades/kids", label: "For kids", emoji: "🧸" },
     { href: "/charades/christmas", label: "Christmas", emoji: "🎅" },
     { href: "/pictionary-word-generator", label: "Pictionary", emoji: "✏️" },

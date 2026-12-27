@@ -106,6 +106,8 @@ export default function CharadesGeneratorPage() {
         </>
       }
       related={[
+        { href: "/charades/adults", label: "Funny charades for adults" },
+        { href: "/charades/actions", label: "Two-step charades actions" },
         { href: "/imposter-game", label: "Imposter word game" },
         { href: "/random-celebrity-generator", label: "Random celebrity generator" },
         { href: "/wavelength-game", label: "Wavelength spectrum game" },

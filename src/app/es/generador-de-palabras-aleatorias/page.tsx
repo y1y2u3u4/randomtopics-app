@@ -110,6 +110,7 @@ export default function GeneradorDePalabrasPage() {
       updated="2026-12-19"
       faq={FAQ}
       related={[
+        { href: "/es/charades/adultos", label: "Mímica para adultos en pareja" },
         { href: "/es/palabras-para-pictionary", label: "Palabras para Pictionary" },
         { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire" },
         { href: "/es/ruleta-de-letras", label: "Ruleta de letras (Basta/Stop)" },

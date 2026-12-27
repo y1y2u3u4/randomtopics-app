@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
 
+export const evergreenPaths = [
+  "/mcu-team-generator", "/charades/actions", "/charades/adults", "/es/charades/adultos",
+];
+
 export function assertSitemap(entries) {
   const urls = new Set(entries.map(({ url }) => url));
-  const additions = ["/will-you-be-my-valentine", "/super-bowl-bingo", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder"];
+  const additions = ["/will-you-be-my-valentine", "/super-bowl-bingo", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder",
+    ...evergreenPaths,
+  ];
   for (const path of additions) assert.ok(entries.some(e => new URL(e.url).pathname === path), path);
   assert.equal(entries.length, 646 + additions.length, "Unexpected sitemap size");
   assert.equal(urls.size, entries.length, "Duplicate sitemap URL");
