@@ -278,7 +278,7 @@ export default function BingoCardGenerator({ themes = BINGO_THEMES, path = "/bin
         @media print{
           @page{size:letter portrait;margin:0.35in}
           html,body{background:#fff !important}
-          body > *:not(#bingo-print-root){display:none !important}
+          body > *:not(#bingo-print-root),body::before,body::after{display:none !important}
           #bingo-print-root{display:block}
           .bingo-page{break-after:page;page-break-after:always;display:grid;gap:0.3in;align-content:start}
           .bingo-page:last-child{break-after:auto;page-break-after:auto}

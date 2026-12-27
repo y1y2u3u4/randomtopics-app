@@ -52,7 +52,7 @@ function printSheet(rows: PickRow[]) {
       <thead><tr><th>Prediction · circle one</th><th>Host answer</th><th>Pts</th></tr></thead>
       <tbody>{rows.map(([q, options], i) => (
         <tr key={q} style={{ breakInside: "avoid", borderTop: "1px solid #888" }}>
-          <td style={{ padding: "0.75mm 0", width: "74%", overflowWrap: "anywhere" }}>
+          <td style={{ padding: "0.4mm 0", lineHeight: 1.05, width: "74%", overflowWrap: "anywhere" }}>
             <strong>{i + 1}. {q}</strong><br />{options.join("   /   ")}
           </td>
           <td>____________</td><td>___</td>
