@@ -1521,6 +1521,20 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "2027 64-team random bracket with Chaos Slider, print PDF, PNG card & share link" },
     crossLinkOnly: true,
   },
+  {
+    href: "/old-english-translator",
+    emoji: "📜",
+    label: { en: "Old English Translator" },
+    detail: { en: "Anglo-Saxon lexicon, phrases, pronunciation hints, reverse lookup & PNG card" },
+    crossLinkOnly: true,
+  },
+  {
+    href: "/old-norse-translator",
+    emoji: "ᚱ",
+    label: { en: "Old Norse Translator" },
+    detail: { en: "Viking Age Old Norse lexicon, Younger Futhark runes, pronunciation & PNG card" },
+    crossLinkOnly: true,
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

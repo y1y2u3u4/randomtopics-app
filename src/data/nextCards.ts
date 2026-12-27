@@ -296,3 +296,5 @@ NEXT_STEPS["/new-year-trivia-generator"] = { next: t("/2027-prediction-generator
 NEXT_STEPS["/superhero-character-builder"] = { next: t("/random-marvel-character-generator", "Spin the Random Marvel Character Wheel", "🦸"), collection: t("/random-superpower-generator", "Roll 100+ random superpowers", "⚡") };
 NEXT_STEPS["/oscar-ballot"] = { next: t("/bracket-maker", "Run a movie showdown bracket", "🏆"), collection: t("/random-celebrity-generator", "Play celebrity party charades", "🌟") };
 NEXT_STEPS["/march-madness-bracket-generator"] = { next: t("/bracket-maker", "Build a custom 4–64 team bracket", "🏆"), collection: t("/random-nba-team-generator", "Roll random NBA teams & matchups", "🏀") };
+NEXT_STEPS["/old-english-translator"] = { next: t("/old-norse-translator", "Compare with Old Norse & Younger Futhark", "ᚱ"), collection: t("/fantasy-name-generator", "Generate fantasy character names", "🗡️") };
+NEXT_STEPS["/old-norse-translator"] = { next: t("/viking-name-generator", "Generate authentic Old Norse Viking names", "🛡️"), collection: t("/old-english-translator", "Compare with Anglo-Saxon Old English", "📜") };

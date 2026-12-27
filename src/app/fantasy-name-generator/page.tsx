@@ -81,6 +81,8 @@ export default function FantasyNameGeneratorPage() {
         { href: "/elf-name-generator", label: "Elf name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
+        { href: "/old-english-translator", label: "Old English translator" },
+        { href: "/old-norse-translator", label: "Old Norse translator" },
         { href: "/character-name-generator", label: "Character name generator" },
         { href: "/random-name-generator", label: "Random name generator" },
         { href: "/orc-name-generator", label: "Orc name generator" },
@@ -112,7 +114,7 @@ export default function FantasyNameGeneratorPage() {
             For a single race with longer lists use the <Link prefetch={false} href="/elf-name-generator" className={linkClass}>elf name generator</Link>,
             the <Link prefetch={false} href="/dnd-name-generator" className={linkClass}>D&amp;D name generator</Link> the <Link prefetch={false} href="/viking-name-generator" className={linkClass}>Viking name generator</Link>,
             the <Link prefetch={false} href="/dwarf-name-generator" className={linkClass}>dwarf name generator</Link> or the <Link prefetch={false} href="/dragonborn-name-generator" className={linkClass}>dragonborn name generator</Link>; for a pantheon, the <Link prefetch={false} href="/god-name-generator" className={linkClass}>god name generator</Link>.
-            Building the world itself? The <Link prefetch={false} href="/fantasy-map-maker" className={linkClass}>fantasy map maker</Link> and the <Link prefetch={false} href="/city-name-generator" className={linkClass}>city name generator</Link> name your kingdoms and towns.
+            Building the world itself? The <Link prefetch={false} href="/fantasy-map-maker" className={linkClass}>fantasy map maker</Link> and the <Link prefetch={false} href="/city-name-generator" className={linkClass}>city name generator</Link> name your kingdoms and towns, while our <Link prefetch={false} href="/old-english-translator" className={linkClass}>Old English translator</Link> and <Link prefetch={false} href="/old-norse-translator" className={linkClass}>Old Norse translator</Link> help craft authentic historical mottoes and lore inscriptions.
           </p>
         </>
       }
