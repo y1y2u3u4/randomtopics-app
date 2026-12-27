@@ -258,6 +258,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/classroom-name-picker-wheel", label: "Classroom Name Picker Wheel", emoji: "🏫", blurb: "Call on students fairly", groups: ["party", "classroom"] },
   { href: "/raffle-wheel", label: "Raffle Wheel", emoji: "🎟️", blurb: "Draw giveaway winners", groups: ["party", "classroom"] },
   { href: "/dice-roller", label: "Dice Roller", emoji: "🎲", blurb: "d4 to d100, with modifiers", groups: ["party"] },
+  { href: "/leprechaun-trap-ideas", label: "Leprechaun Trap Ideas", emoji: "🍀", blurb: "Choose a craft and print a letter", groups: ["classroom", "party"] },
+  { href: "/all-about-my-mom-printable", label: "All About My Mom Printable", emoji: "💌", blurb: "Fill in a keepsake for Mom or Dad", groups: ["classroom", "party"] },
   { href: "/valentines-day-bingo", label: "Valentine’s Day Bingo", emoji: "💌", blurb: "Print classroom or party cards", groups: ["party", "classroom"] },
   { href: "/bingo-card-generator", label: "Bingo Card Generator", emoji: "🎱", blurb: "Custom cards, caller, phone play", groups: ["party", "classroom"] },
   { href: "/yes-or-no-wheel", label: "Yes or No Wheel", emoji: "✅", blurb: "Spin for yes, no or maybe", groups: ["party"] },

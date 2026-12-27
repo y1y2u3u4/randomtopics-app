@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { Window } from "happy-dom";
@@ -9,7 +10,7 @@ const props = "/super-bowl-prop-bets";
 const bingo = "/valentines-day-bingo";
 const { SITE_URL } = load("src/i18n/config.ts");
 const urls = load("src/app/sitemap.ts").default().map(item => item.url);
-const overrides = { "next/navigation": { ...createRequire(import.meta.url)("next/navigation"), useRouter: () => ({}) } };
+const overrides = { "next/navigation": { ...createRequire(import.meta.url)("next/navigation"), useRouter: () => ({}), useSearchParams: () => new URLSearchParams(window.location.search) } };
 const cache = new Map();
 function page(path) {
   return load("src/app" + path + "/page.tsx", overrides, cache);
@@ -22,12 +23,16 @@ function render(path) {
   return container;
 }
 for (const [path, title, heading, count, links] of [
+  ["/leprechaun-trap-ideas", "Leprechaun Trap Ideas + Printable Leprechaun Letter (Free)", "Leprechaun Trap Ideas", 5, [bingo, "/all-about-my-mom-printable"]],
+  ["/all-about-my-mom-printable", "All About My Mom Printable — Free Fill-In Questionnaire (Dad Version Too)", "All About My Mom Printable", 4, [bingo, "/leprechaun-trap-ideas"]],
   [props, "Super Bowl Prop Bets Sheet 2027 — Free Printable Party Prediction Game", "Super Bowl Prop Bets Sheet (Printable, No Money)", 5, ["/super-bowl-bingo", "/super-bowl-squares"]],
   [bingo, "Valentine's Day Bingo — Free Printable Cards Generator", "Valentine's Day Bingo Card Generator", 4, ["/will-you-be-my-valentine", "/bingo-card-generator"]],
 ]) {
   const { metadata } = page(path);
   assert.equal(metadata.title.absolute, title);
   assert.equal(metadata.alternates.canonical, path);
+  assert.ok(!urls.includes(SITE_URL + "/es" + path), path + " has no Spanish page");
+  assert.ok(!metadata.alternates.languages?.es);
   assert.equal(urls.filter(url => url === SITE_URL + path).length, 1);
   assert.ok(load("src/data/generators/registry.ts").RANDOM_GENERATORS.some(item => item.href === path));
   assert.ok(load("src/data/relatedTools.ts").keepPlaying(path).length);
@@ -36,6 +41,10 @@ for (const [path, title, heading, count, links] of [
   const faq = [...html.querySelectorAll('script[type="application/ld+json"]')]
     .map(tag => JSON.parse(tag.textContent)).find(data => data["@type"] === "FAQPage");
   assert.equal(faq.mainEntity.length, count);
+  for (const item of faq.mainEntity) {
+    assert.ok(html.querySelector("main").textContent.includes(item.name));
+    assert.ok(html.querySelector("main").textContent.includes(item.acceptedAnswer.text));
+  }
   for (const link of links) {
     assert.ok(html.querySelector(`a[href="${link}"]`), link);
     assert.ok(render(link).querySelector(`a[href="${path}"]`), path);
@@ -55,13 +64,15 @@ const { default: Props, predictions } = load("src/components/generators/SuperBow
 const bank = predictions("", "", "");
 assert.equal(bank.length, 25);
 assert.ok(bank.every(([, answers]) => answers.length >= 2 && answers.length <= 4));
-await act(async () => root.render(createElement(Props)));
-for (const [i, value] of ["North Stars", "River Hawks", "115"].entries()) {
-  const input = doc.querySelectorAll("input")[i];
+async function fill(input, value) {
   await act(async () => {
     Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, value);
     input.dispatchEvent(new window.Event("input", { bubbles: true }));
   });
+}
+await act(async () => root.render(createElement(Props)));
+for (const [i, value] of ["North Stars", "River Hawks", "115"].entries()) {
+  await fill(doc.querySelectorAll("input")[i], value);
 }
 await act(async () => doc.querySelector('input[type="checkbox"]').click());
 await click("Reshuffle");
@@ -134,6 +145,79 @@ for (const [index, theme] of valentineThemes.entries()) {
   assert.ok(drawn.includes(theme.title) && drawn.includes("FREE"));
 }
 assert.equal(JSON.parse(localStorage.getItem("rt-bingo-v1")).title, "Christmas Bingo");
+console.log("PASS both Valentine templates, isolated settings, 8 distinct 25-cell cards per set, free centers and PNG");
+
+const { traps, matchTraps, materials } = load("src/data/leprechaunTraps.ts");
+assert.ok(new Set(traps.map(t => t.name)).size >= 24);
+assert.ok(traps.every(t => t.steps.length >= 3 && t.steps.length <= 5 && t.bait && t.materials.length));
+assert.deepEqual(matchTraps([]).map(r => r.trap), traps);
+const exact = matchTraps(["shoebox", "tape & string"]);
+assert.ok(exact.length && exact.every(r => !r.missing.length && r.matches === 2));
+const ranked = matchTraps(materials);
+assert.ok(ranked.every((r, i) => !i || r.matches <= ranked[i - 1].matches));
+const near = matchTraps(["shoebox"]);
+assert.ok(near.length && near.every(r => r.missing.length === 1));
+assert.ok(matchTraps([], "5-min", "3–5").every(r => r.trap.time === "5-min" && r.trap.age === "3–5"));
+const { Letter, default: Traps } = load("src/components/generators/LeprechaunTraps.tsx");
+const letter = renderToStaticMarkup(createElement(Letter, {
+  name: "<script>" + "x".repeat(40), trap: "<script>", tone: "cheeky", version: 0, clue: "gold coins",
+}));
+assert.match(letter, /Dear &lt;script&gt;x{22},/);
+assert.doesNotMatch(letter, /<script>/);
+assert.match(letter, /gold coins/);
+console.log("PASS trap matching, ranking, one missing material, name length and HTML escaping");
+
+const css = readFileSync("src/app/globals.css", "utf8").split("#party-print { display: none; }")[1];
+assert.match(css, /^\s*@media print\s*\{\s*body:has\(> #party-print\) > :not\(#party-print\),\s*body:has\(> #party-print\)::before\s*\{\s*display:\s*none !important/);
+assert.match(css, /#party-print\s*\{\s*display:\s*block/);
+async function checkPrint(button, title, expected) {
+  let printed;
+  window.print = () => {
+    const article = doc.querySelector("body > #party-print > article");
+    assert.ok(article.style.border);
+    assert.equal(article.querySelector("h2").textContent, title);
+    printed = article.textContent;
+  };
+  await click(button);
+  assert.match(printed, expected);
+  await act(async () => window.dispatchEvent(new window.Event("afterprint")));
+  assert.equal(doc.querySelector("#party-print"), null);
+  return printed;
+}
+await act(async () => root.render(createElement(Traps)));
+assert.ok(doc.querySelector("#letter button").disabled);
+await checkPrint("Print blank name", "A Letter from a Leprechaun", /Dear ___/);
+await fill(doc.querySelector("#letter input"), "W".repeat(30));
+await fill(doc.querySelectorAll("#letter input")[1], "W".repeat(40));
+const first = await checkPrint("Print letter", "A Letter from a Leprechaun", /Dear W{30},.*W{40}/);
+await click("Generate another letter");
+assert.notEqual(first, await checkPrint("Print letter", "A Letter from a Leprechaun", /Dear W{30},/));
+const questionnaireFile = "src/components/generators/ParentQuestionnaire.tsx";
+const PendingWorksheet = load(questionnaireFile, {
+  "next/navigation": { useSearchParams() { throw new Promise(() => {}); } },
+}).default;
+assert.doesNotMatch(renderToStaticMarkup(createElement(PendingWorksheet)), /Draw your (mom|dad) here/);
+const Questionnaire = load(questionnaireFile, overrides).default;
+const worksheet = async () => act(async () => root.render(createElement(Questionnaire)));
+window.location.href = "https://example.test/all-about-my-mom-printable?for=dad";
+await worksheet();
+assert.equal(doc.querySelector("h2").textContent, "All About My Dad");
+assert.equal(doc.querySelectorAll("section input").length, 12);
+await fill(doc.querySelector("input"), "W".repeat(30));
+for (const input of doc.querySelectorAll("section input")) await fill(input, "M".repeat(24));
+const filled = await checkPrint("Print with answers", "All About My Dad", /By W{30}/);
+assert.equal(filled.match(/M{24}/g).length, 12);
+assert.doesNotMatch(await checkPrint("Print blank", "All About My Dad", /Draw your dad here/), /M{24}/);
+await click("Mom");
+await worksheet();
+assert.equal(doc.querySelector("h2").textContent, "All About My Mom");
+await act(async () => {
+  const select = doc.querySelector("select");
+  select.value = "early";
+  select.dispatchEvent(new window.Event("change", { bubbles: true }));
+});
+assert.equal(doc.querySelectorAll("section input").length, 6);
+assert.doesNotMatch(await checkPrint("Print with answers", "All About My Mom", /Draw your mom here/), /M{24}/);
+console.log("PASS Mom/Dad URL, both age groups, visible print sheets and hidden body overlay");
 await act(async () => root.unmount());
 await window.happyDOM.close();
-console.log("PASS both Valentine templates, isolated settings, 8 distinct 25-cell cards per set, free centers and PNG");

@@ -225,6 +225,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/megacorp-name-generator", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-26" });
   entries.push({ path: "/bracket-maker", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-11-08" });
   entries.push({ path: "/super-bowl-prop-bets", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-27" });
+  entries.push({ path: "/leprechaun-trap-ideas", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-27" });
+  entries.push({ path: "/all-about-my-mom-printable", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-27" });
   entries.push({ path: "/valentines-day-bingo", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-27" });
   entries.push({ path: "/super-bowl-bingo", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-26" });
   entries.push({ path: "/super-bowl-squares", changeFrequency: "weekly", priority: 0.86, lastModified: "2026-12-26" });

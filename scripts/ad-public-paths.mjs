@@ -19,6 +19,7 @@ export const AD_FREE = [
   /^\/speech\/(account|practice)(\/|$)/, /^\/account(\/|$)/, /^\/saved-topics(\/|$)/,
   // Children and classrooms: no ads on child-directed pages.
   /(^|\/|-)kids(\/|-|$)/, /students?(\/|$)/, /middle-school/, /presentation-ideas-for-school/,
+  /^\/(leprechaun-trap-ideas|all-about-my-mom-printable)$/,
   /^\/morning-meeting-questions$/, /^\/riddles-for-kids$/, /^\/classroom/, /^\/random-group-generator$/,
   // Legal, about and internal pages.
   /^\/(privacy|terms|contact|about|press|stats|how-we-curate|facts)$/,
