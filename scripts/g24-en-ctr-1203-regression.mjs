@@ -77,8 +77,8 @@ const pages = [
     path: "/charades/kids",
     title: kidsTitle,
     description: kidsDesc,
-    expectedTitle: `Kids Charades Generator: ${kidsWordCount} Easy Words by Age (Free)`,
-    expectedDesc: `Free kids charades generator: ${kidsWordCount} kid-safe words in ${kidsCatCount} categories for ages 3–5, 6–8 & 9–12. Includes timer, team scores & printable cards. No login.`,
+    expectedTitle: `Kids Charades Generator: ${kidsWordCount} Easy Words, Ages 3–12`,
+    expectedDesc: `Free kids charades generator: ${kidsWordCount} kid-safe words in ${kidsCatCount} categories for ages 3–5, 6–8 & 9–12. Timer, team scores, no repeats & printable cards.`,
     sitemapToken: "charades/kids",
   },
 ];

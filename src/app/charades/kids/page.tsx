@@ -7,8 +7,10 @@ import { KIDS_CHARADES_WORDS, KIDS_CHARADES_CATEGORIES, KIDS_CHARADES_AGE_LABELS
 
 const PATH = "/charades/kids";
 const COUNT = KIDS_CHARADES_WORDS.length;
-const TITLE = `Kids Charades Generator: ${COUNT} Easy Words by Age (Free)`;
-const DESCRIPTION = `Free kids charades generator: ${COUNT} kid-safe words in ${KIDS_CHARADES_CATEGORIES.length} categories for ages 3–5, 6–8 & 9–12. Includes timer, team scores & printable cards. No login.`;
+// Old title (rollback, 2026-12-03 G-24, 53 chars): `Kids Charades Generator: ${COUNT} Easy Words by Age (Free)`
+// Old desc  (rollback, 2026-12-03 G-24, 147 chars): `Free kids charades generator: ${COUNT} kid-safe words in ${KIDS_CHARADES_CATEGORIES.length} categories for ages 3–5, 6–8 & 9–12. Includes timer, team scores & printable cards. No login.`
+const TITLE = `Kids Charades Generator: ${COUNT} Easy Words, Ages 3–12`;
+const DESCRIPTION = `Free kids charades generator: ${COUNT} kid-safe words in ${KIDS_CHARADES_CATEGORIES.length} categories for ages 3–5, 6–8 & 9–12. Timer, team scores, no repeats & printable cards.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -69,13 +71,14 @@ export default function KidsCharadesPage() {
       heading={["Charades Generator", "for Kids"]}
       intro={`${COUNT} kid-safe charades words, sorted by age from 3 to 12. Tap for a word, start the timer, and act it out.`}
       description={DESCRIPTION}
-      updated="2026-10-27"
+      updated="2026-12-27"
       faq={FAQ}
       related={[
         { href: "/charades", label: "Charades generator (all words)" },
         { href: "/charades/christmas", label: "Christmas charades" },
         { href: "/riddles-for-kids", label: "Riddles for kids" },
         { href: "/pictionary-words", label: "Pictionary words" },
+        { href: "/random-superpower-generator", label: "Random superpower generator" },
       ]}
       afterTool={
         <section id="kids-charades-list" className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 scroll-mt-24">

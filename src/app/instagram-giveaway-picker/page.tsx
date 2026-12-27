@@ -9,10 +9,12 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/instagram-giveaway-picker";
-const UPDATED = "2026-12-15";
-const TITLE = "Instagram Giveaway Picker — Free Comment Winner Generator";
+const UPDATED = "2026-12-27";
+// Old title (rollback, 2026-12-15, 57 chars): "Instagram Giveaway Picker — Free Comment Winner Generator"
+// Old desc  (rollback, 2026-12-15, 150 chars): "Free Instagram giveaway picker with no login. Paste comments or @handles, remove duplicates, filter #hashtags, pick 1–10 winners & backup certificate."
+const TITLE = "Instagram Giveaway Picker: Free Comment Picker (No Login)";
 const DESCRIPTION =
-  "Free Instagram giveaway picker with no login. Paste comments or @handles, remove duplicates, filter #hashtags, pick 1–10 winners & backup certificate.";
+  "Free Instagram giveaway picker—no login or IG app. Paste comments, dedupe @handles, filter #hashtags, draw 1–10 winners + PNG certificate & backups.";
 
 const SOCIAL = generatorSocial({
   card: "raffle-wheel",

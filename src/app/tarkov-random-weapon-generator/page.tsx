@@ -9,9 +9,11 @@ import {
 } from "@/lib/tarkov";
 
 const PATH = "/tarkov-random-weapon-generator";
-const TITLE = "Tarkov Random Weapon Generator — Loadout, Ammo, Map & Rules";
+// Old title (rollback, 2026-11-15, 59 chars): "Tarkov Random Weapon Generator — Loadout, Ammo, Map & Rules"
+// Old desc  (rollback, 2026-11-15, 209 chars): "Roll a random Escape from Tarkov weapon from 178 current guns and melee, with matching ammo, attachment rules, a random map and raid challenges. Filter by class, lock slots, reroll and share the exact loadout."
+const TITLE = "Tarkov Random Weapon Generator: 178 Guns, Ammo & Loadout";
 const DESCRIPTION =
-  "Roll a random Escape from Tarkov weapon from 178 current guns and melee, with matching ammo, attachment rules, a random map and raid challenges. Filter by class, lock slots, reroll and share the exact loadout.";
+  "Roll 178 Escape from Tarkov guns & melee with matching ammo, attachment rules, map & raid challenges. Filter class, lock slots & share. Free, no API.";
 
 const SOCIAL = generatorSocial({ card: "tarkov-random-weapon-generator", title: TITLE, description: DESCRIPTION, alt: "Tarkov random weapon generator — rifle, ammo and map on a workbench" });
 
@@ -91,6 +93,8 @@ export default function TarkovRandomWeaponGeneratorPage() {
       inShort={`This Tarkov random weapon generator picks from ${N} weapons in the current game (${GUNS} guns and ${MELEE} melee), adds ammo of the right caliber with damage and penetration, attachment rules, one of ${MAPS.length} maps and up to 3 of ${CHALLENGES.length} raid rules. Data is from the EFT Wiki, fetched ${fmtDate(TARKOV_DATA_DATE)}. Share links reopen the exact loadout.`}
       related={[
         { href: "/random-pokemon-generator", label: "Random Pokémon generator" },
+        { href: "/xbox-username-generator", label: "Xbox username generator" },
+        { href: "/random-superpower-generator", label: "Random superpower generator" },
         { href: "/random-team-generator", label: "Random team generator" },
         { href: "/dice-roller", label: "Dice roller" },
         { href: "/wheel-of-names", label: "Wheel of names" },

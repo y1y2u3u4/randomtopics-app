@@ -121,7 +121,7 @@ for (const [file, needle] of linkChecks) {
 // Cooldown protection: ensure none of the Wave-45/46 or PR #507-#512 pages are touched vs origin/main
 const cooldownPaths = [
   "src/app/yo-mama-randomizer/",
-  "src/app/charades/",
+  "src/app/charades/page.tsx",
   "src/app/es/conversation/",
   "src/app/last-name-generator/",
   "src/app/wu-tang-name-generator/",

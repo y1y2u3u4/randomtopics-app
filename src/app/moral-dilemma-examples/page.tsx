@@ -12,10 +12,12 @@ import { DILEMMA_GROUPS, DILEMMA_ITEMS, MORAL_DILEMMAS } from "@/data/decks/dile
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const path = "/moral-dilemma-examples";
-const UPDATED = "2026-10-18";
+const UPDATED = "2026-12-27";
 const classic = MORAL_DILEMMAS.filter(d => d.origin).length;
-const title = `${MORAL_DILEMMAS.length} Moral Dilemma Examples, Explained`;
-const description = `${MORAL_DILEMMAS.length} moral dilemma examples, each with what it tests: ${classic} classic thought experiments (trolley, Heinz, lifeboat) plus everyday, school and work ones.`;
+// Old title (rollback, 2026-10-18, 36 chars): `${MORAL_DILEMMAS.length} Moral Dilemma Examples, Explained`
+// Old desc  (rollback, 2026-10-18, 146 chars): `${MORAL_DILEMMAS.length} moral dilemma examples, each with what it tests: ${classic} classic thought experiments (trolley, Heinz, lifeboat) plus everyday, school and work ones.`
+const title = `${MORAL_DILEMMAS.length} Moral Dilemma Examples: Classic & Everyday (Free)`;
+const description = `${MORAL_DILEMMAS.length} moral dilemma examples with what each tests: ${classic} classic thought experiments (trolley, Heinz, lifeboat) + school & work picks. Free, no login.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -44,7 +46,7 @@ export default function MoralDilemmaExamplesPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-4">
       <header className="text-center py-4 sm:py-6">
         <h1 className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Moral Dilemma Examples</h1>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">Famous thought experiments and everyday choices, each with the setup, the question and what it tests.</p>
+        <p className="mt-3 text-base text-[var(--text-secondary)]">Pick a random moral dilemma in 1 click or browse {MORAL_DILEMMAS.length} classic thought experiments (trolley, Heinz, lifeboat) and everyday choices with what each tests.</p>
         <p className="mt-2 text-xs text-[var(--text-secondary)]">{MORAL_DILEMMAS.length} dilemmas · {classic} classics with sources · {DILEMMA_GROUPS.length} themes · Free</p>
       </header>
       <DeckGenerator storageKey="rt-moral-dilemma-v1" items={DILEMMA_ITEMS} groups={DILEMMA_GROUPS} noun="Moral dilemma" toolType="moral_dilemma" saveCategory="philosophy" printHeading="Moral dilemmas" counts={[1, 3]} />
@@ -94,7 +96,7 @@ export default function MoralDilemmaExamplesPage() {
       </section>
       <section className="mt-8">
         <h2 className="font-bold">More ethics discussion</h2>
-        <p className="mt-3 text-[var(--text-muted)]">Try <Link prefetch={false} href="/topics/ethical-dilemma-questions" className="text-[var(--neon-cyan)] underline">ethical dilemma questions</Link>, <Link prefetch={false} href="/topics/ethical-dilemmas-for-students" className="text-[var(--neon-cyan)] underline">ethical dilemmas for students</Link>, <Link prefetch={false} href="/topics/ethical-dilemmas-for-adults" className="text-[var(--neon-cyan)] underline">dilemmas for adults</Link> and <Link prefetch={false} href="/topics/workplace-ethical-dilemmas" className="text-[var(--neon-cyan)] underline">workplace ethical dilemmas</Link>, or go deeper with <Link prefetch={false} href="/philosophical-questions" className="text-[var(--neon-cyan)] underline">philosophical questions</Link>.</p>
+        <p className="mt-3 text-[var(--text-muted)]">Try <Link prefetch={false} href="/topics/ethical-dilemma-questions" className="text-[var(--neon-cyan)] underline">ethical dilemma questions</Link>, <Link prefetch={false} href="/topics/ethical-dilemmas-for-students" className="text-[var(--neon-cyan)] underline">ethical dilemmas for students</Link>, <Link prefetch={false} href="/topics/ethical-dilemmas-for-adults" className="text-[var(--neon-cyan)] underline">dilemmas for adults</Link> and <Link prefetch={false} href="/topics/workplace-ethical-dilemmas" className="text-[var(--neon-cyan)] underline">workplace ethical dilemmas</Link>, or go deeper with <Link prefetch={false} href="/philosophical-questions" className="text-[var(--neon-cyan)] underline">philosophical questions</Link>, <Link prefetch={false} href="/hypothetical-questions" className="text-[var(--neon-cyan)] underline">hypothetical questions</Link>, <Link prefetch={false} href="/would-you-rather" className="text-[var(--neon-cyan)] underline">would you rather</Link> and <Link prefetch={false} href="/debate" className="text-[var(--neon-cyan)] underline">debate topics</Link>.</p>
       </section>
     </div>
     <FaqSchema items={faqs} />

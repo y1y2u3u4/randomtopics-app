@@ -60,9 +60,9 @@ const pages = [
     path: "/xbox-username-generator",
     title: xboxTitle,
     description: xboxDesc,
-    expectedTitle: "Xbox Username Generator — 1,266+ Gamertags (12-Char Rule)",
+    expectedTitle: "Xbox Username Generator: 1,266+ Gamertags (12-Char Fit)",
     expectedDesc:
-      "Free Xbox username & gamertag generator: 1,266+ ideas built for the 12-character rule. Filter sweaty, funny, OG or chill with live character counts.",
+      "Free Xbox gamertag & username generator: 1,266+ 12-char-ready ideas. Filter sweaty, funny, OG or chill with live counts & #suffix preview. No login.",
     sitemapToken: "xbox-username-generator",
   },
   {
