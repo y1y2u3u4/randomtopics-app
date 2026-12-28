@@ -73,6 +73,7 @@ export default function ResolutionGeneratorPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/end-of-year-questions", label: "End of year questions 2026" },
         { href: "/word-of-the-year-generator", label: "Word of the year generator" },
         { href: "/2027-bingo-card", label: "2027 bingo card template" },
         { href: "/2027-prediction-generator", label: "2027 prediction generator" },

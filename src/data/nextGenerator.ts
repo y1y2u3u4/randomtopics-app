@@ -263,4 +263,5 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-4-digit-number-generator": [RANDOM_NUMBER, RANDOM_PASSWORD, DICE_ROLLER],
   "/roast-me-in-one-sentence": [YO_MAMA, MOST_LIKELY_TO, INCORRECT_QUOTE],
   "/ascii-art-generator": [PIXEL_FONT, FANCY_TEXT, CASE_CONVERTER],
+  "/end-of-year-questions": [CONVERSATION, ICEBREAKER_QUESTIONS, QOTD],
 };

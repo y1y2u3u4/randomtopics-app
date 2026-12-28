@@ -1493,6 +1493,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Interactive 2027 New Year goal bingo card (3×3, 4×4, 5×5) with 168 ideas, print PDF & PNG" },
   },
   {
+    href: "/end-of-year-questions",
+    emoji: "📅",
+    label: { en: "End of Year Questions 2026" },
+    detail: { en: "168 year-end reflection questions for you, friends, couples, family, students & work, plus a 7-question recap card" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/2027-prediction-generator",
     emoji: "🔮",
     label: { en: "2027 Prediction Generator" },

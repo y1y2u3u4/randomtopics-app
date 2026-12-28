@@ -136,6 +136,7 @@ export default function IcebreakerQuestionsPage() {
         </>
       }
       related={[
+        { href: "/end-of-year-questions", label: "End of year questions for teams and friends" },
         { href: "/imposter-game", label: "Imposter word game" },
         { href: "/wavelength-game", label: "Wavelength spectrum game" },
         { href: "/question-of-the-day", label: "Question of the Day" },
