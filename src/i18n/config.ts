@@ -413,6 +413,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/march-madness-bracket-generator",
   "/old-english-translator",
   "/old-norse-translator",
+  "/spin-the-bottle",
   "/superhero-character-builder",
   "/word-of-the-year-generator",
   "/random-city-generator",

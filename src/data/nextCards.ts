@@ -67,13 +67,13 @@ export const SCENES: { scene: Scene; members: string[]; picks: NextTool[] }[] = 
   {
     scene: "party",
     members: [
-      "/truth-or-dare", "/never-have-i-ever", "/most-likely-to", "/friends-wrapped", "/would-you-rather", "/this-or-that", "/charades", "/scattergories-list-generator", "/pictionary-word-generator",
+      "/truth-or-dare", "/spin-the-bottle", "/never-have-i-ever", "/most-likely-to", "/friends-wrapped", "/would-you-rather", "/this-or-that", "/charades", "/scattergories-list-generator", "/pictionary-word-generator",
       "/pictionary-words", "/pictionary-phrase-generator", "/two-truths-and-a-lie", "/hot-seat-questions", "/paranoia-questions", "/put-a-finger-down",
       "/yo-mama-randomizer", "/magic-8-ball", "/topics/truth-or-dare-questions", "/topics/never-have-i-ever-questions", "/topics/most-likely-to-questions",
       "/topics/would-you-rather-questions", "/topics/this-or-that-questions", "/topics/random-questions-to-ask-friends",
     ],
     picks: [
-      t("/truth-or-dare"), t("/never-have-i-ever"), t("/most-likely-to"), t("/would-you-rather"), t("/this-or-that"), t("/charades"),
+      t("/truth-or-dare"), t("/spin-the-bottle"), t("/never-have-i-ever"), t("/most-likely-to"), t("/would-you-rather"), t("/this-or-that"), t("/charades"),
       t("/two-truths-and-a-lie"), t("/scattergories-list-generator"), t("/pictionary-word-generator"), t("/hot-seat-questions"), t("/paranoia-questions"), t("/put-a-finger-down"),
     ],
   },
@@ -298,3 +298,4 @@ NEXT_STEPS["/oscar-ballot"] = { next: t("/bracket-maker", "Run a movie showdown 
 NEXT_STEPS["/march-madness-bracket-generator"] = { next: t("/bracket-maker", "Build a custom 4–64 team bracket", "🏆"), collection: t("/random-nba-team-generator", "Roll random NBA teams & matchups", "🏀") };
 NEXT_STEPS["/old-english-translator"] = { next: t("/old-norse-translator", "Compare with Old Norse & Younger Futhark", "ᚱ"), collection: t("/fantasy-name-generator", "Generate fantasy character names", "🗡️") };
 NEXT_STEPS["/old-norse-translator"] = { next: t("/viking-name-generator", "Generate authentic Old Norse Viking names", "🛡️"), collection: t("/old-english-translator", "Compare with Anglo-Saxon Old English", "📜") };
+NEXT_STEPS["/spin-the-bottle"] = { next: t("/truth-or-dare", "Play Clean Truth or Dare next", "🎭"), collection: t("/wheel-of-names", "Spin up to 200 names on the Wheel", "🎡") };

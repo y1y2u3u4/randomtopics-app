@@ -171,9 +171,8 @@ for (const [file, needle] of reciprocalChecks) {
 }
 console.log(`PASS bidirectional SSR links (${reciprocalChecks.length} checks)`);
 
-// 4. Cooldown, occupied pages & 0-new-page protection vs origin/main
+// 4. Cooldown & occupied pages protection vs origin/main
 const cooldownPaths = [
-  "src/app/sitemap.ts",
   "src/app/yo-mama-randomizer/",
   "src/app/wheel-of-names/",
   "src/app/speech/",

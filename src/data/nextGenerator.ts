@@ -243,4 +243,5 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/hunger-games-name-generator": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
   "/march-madness-bracket-generator": [BRACKET_MAKER, RANDOM_NBA_TEAM, SUPER_BOWL_SQUARES],
+  "/spin-the-bottle": [WYR, WHEEL_OF_NAMES, THIS_OR_THAT],
 };
