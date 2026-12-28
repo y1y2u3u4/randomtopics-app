@@ -551,6 +551,611 @@ export async function renderQotdShareCardBlob(input: QotdShareCardInput): Promis
   return canvasToPngBlob(canvas);
 }
 
+export interface MoviePosterCardInput {
+  title: string;
+  year: number;
+  runtimeLabel: string;
+  director: string;
+  genreEmoji: string;
+  genreAccent: string;
+  genres: readonly string[];
+  bandLabel: string;
+  audienceLabel: string;
+  originalLabel?: string | null;
+  premise: string;
+  similarTitles: readonly string[];
+  pickCount?: number;
+}
+
+export async function renderMoviePosterCardBlob(input: MoviePosterCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const accent = input.genreAccent || "#00e5ff";
+
+  // Deep cinema-noir midnight gradient
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090a16");
+  bg.addColorStop(0.5, "#15122b");
+  bg.addColorStop(1, "#080912");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Genre-tinted theatrical spotlight glow
+  const glow = ctx.createRadialGradient(w * 0.5, 290, 20, w * 0.5, 290, 480);
+  glow.addColorStop(0, `${accent}52`);
+  glow.addColorStop(0.55, `${accent}18`);
+  glow.addColorStop(1, "rgba(9, 10, 22, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, 780);
+
+  // Subtle film-strip sprocket holes on left & right edges
+  ctx.fillStyle = "rgba(255,255,255,0.09)";
+  for (let sy = 84; sy < h - 84; sy += 66) {
+    roundRectPath(ctx, 18, sy, 22, 34, 6);
+    ctx.fill();
+    roundRectPath(ctx, w - 40, sy, 22, 34, 6);
+    ctx.fill();
+  }
+
+  // Outer cinema poster ticket frame
+  roundRectPath(ctx, 56, 48, w - 112, h - 96, 40);
+  ctx.strokeStyle = `${accent}66`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top cinema header ribbon
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = accent;
+  ctx.font = "800 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const pickTag = input.pickCount && input.pickCount > 0 ? `  ·  PICK #${input.pickCount}` : "";
+  ctx.fillText(`MOVIE NIGHT POSTER  ·  TONIGHT'S FEATURE${pickTag}`, w / 2, 112);
+
+  // Genre emblem medallion
+  roundRectPath(ctx, w / 2 - 74, 158, 148, 148, 36);
+  ctx.fillStyle = `${accent}24`;
+  ctx.fill();
+  ctx.strokeStyle = `${accent}88`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.font = "84px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(input.genreEmoji || "🎬", w / 2, 238);
+
+  // Movie Title + Year
+  ctx.fillStyle = "#ffffff";
+  const titleSize = input.title.length > 26 ? 56 : input.title.length > 16 ? 66 : 76;
+  ctx.font = `900 ${titleSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+  const titleLines = wrapCanvasLines(ctx, input.title, w - 210, 2);
+  let y = 374;
+  for (const line of titleLines) {
+    ctx.fillText(line, w / 2, y);
+    y += titleSize + 12;
+  }
+
+  // Year · Runtime · Director
+  ctx.fillStyle = "#c8d1e8";
+  ctx.font = "700 30px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const metaLine = `${input.year}  ·  ${input.runtimeLabel}  ·  Dir. ${input.director}`;
+  ctx.fillText(wrapCanvasLines(ctx, metaLine, w - 200, 1)[0] ?? metaLine, w / 2, y + 12);
+  y += 66;
+
+  // Pills row (genres + reception + audience)
+  const badges = [
+    ...input.genres.slice(0, 2),
+    `★ ${input.bandLabel}`,
+    input.audienceLabel,
+    ...(input.originalLabel ? [input.originalLabel] : []),
+  ].slice(0, 4);
+  ctx.font = "700 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const pillWidths = badges.map((b) => ctx.measureText(b).width + 38);
+  const gap = 14;
+  const totalW = pillWidths.reduce((a, b) => a + b, 0) + gap * Math.max(0, badges.length - 1);
+  let px = (w - Math.min(totalW, w - 180)) / 2;
+  for (let i = 0; i < badges.length; i++) {
+    const pw = pillWidths[i];
+    if (px + pw > w - 84) break;
+    roundRectPath(ctx, px, y - 22, pw, 44, 22);
+    ctx.fillStyle = i === badges.length - 2 || badges[i].startsWith("★") ? `${accent}26` : "rgba(255,255,255,0.08)";
+    ctx.fill();
+    ctx.strokeStyle = badges[i].startsWith("★") ? `${accent}99` : "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = badges[i].startsWith("★") ? "#ffffff" : "#dde5fa";
+    ctx.fillText(badges[i], px + pw / 2, y + 1);
+    px += pw + gap;
+  }
+
+  // Perforated cinema ticket divider
+  const divY = Math.max(y + 58, 610);
+  ctx.save();
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([12, 12]);
+  ctx.beginPath();
+  ctx.moveTo(96, divY);
+  ctx.lineTo(w - 96, divY);
+  ctx.stroke();
+  ctx.restore();
+
+  // Premise spotlight card
+  const boxY = divY + 34;
+  roundRectPath(ctx, 92, boxY, w - 184, 286, 30);
+  ctx.fillStyle = "rgba(255,255,255,0.055)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = accent;
+  ctx.font = "800 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText("SPOILER-FREE PREMISE", 132, boxY + 48);
+
+  ctx.fillStyle = "#f4f7ff";
+  ctx.font = "600 36px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const premLines = wrapCanvasLines(ctx, input.premise, w - 264, 4);
+  premLines.forEach((line, idx) => {
+    ctx.fillText(line, 132, boxY + 108 + idx * 48);
+  });
+
+  // Similar double-feature marquee strip
+  if (input.similarTitles.length > 0) {
+    const simY = boxY + 322;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#95a3c4";
+    ctx.font = "800 22px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText("DOUBLE FEATURE IDEAS", w / 2, simY);
+
+    ctx.fillStyle = "#e2e8fa";
+    ctx.font = "700 27px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    const simText = input.similarTitles.slice(0, 3).join("   ·   ");
+    ctx.fillText(wrapCanvasLines(ctx, simText, w - 190, 1)[0] ?? simText, w / 2, simY + 46);
+  }
+
+  drawBrandBadge(ctx, "randomtopics.app/random-movie-generator", true);
+  return canvasToPngBlob(canvas);
+}
+
+export interface CountryPassportEntry {
+  iso: string;
+  name: string;
+  flag: string;
+  capital: string;
+  continent: string;
+  populationLabel: string;
+}
+
+export interface CountryPassportCardInput {
+  countries: readonly CountryPassportEntry[];
+  rollCount?: number;
+}
+
+const CONTINENT_ACCENT: Record<string, string> = {
+  Africa: "#f59e0b",
+  Asia: "#ff4d6d",
+  Europe: "#38bdf8",
+  "North America": "#34d399",
+  "South America": "#a78bfa",
+  Oceania: "#00e5ff",
+};
+
+export async function renderCountryPassportCardBlob(input: CountryPassportCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.countries.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const primary = input.countries[0];
+  const accent = CONTINENT_ACCENT[primary.continent] ?? "#00e5ff";
+
+  // Deep passport navy outer cover with parchment inner visa page
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b152a");
+  bg.addColorStop(0.55, "#112240");
+  bg.addColorStop(1, "#091122");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle decorative latitude/longitude compass arcs
+  ctx.save();
+  ctx.strokeStyle = "rgba(242, 211, 136, 0.08)";
+  ctx.lineWidth = 2;
+  for (const r of [240, 360, 480]) {
+    ctx.beginPath();
+    ctx.arc(w / 2, 460, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Gold-foil passport outer border
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 42);
+  ctx.strokeStyle = "rgba(242, 211, 136, 0.42)";
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  // Inner passport header
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#f2d388";
+  ctx.font = "800 28px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const stampTag = input.rollCount && input.rollCount > 0 ? `  ·  STAMP #${input.rollCount}` : "";
+  ctx.fillText(`WORLD TRAVEL PASSPORT${stampTag}`, w / 2, 114);
+
+  if (input.countries.length === 1) {
+    // Single hero passport visa page card
+    roundRectPath(ctx, 86, 174, w - 172, 956, 36);
+    ctx.fillStyle = "#f9f4e6";
+    ctx.fill();
+    ctx.strokeStyle = "#d9c89e";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Subtle visa grid lines inside parchment
+    ctx.strokeStyle = "rgba(23, 37, 68, 0.06)";
+    ctx.lineWidth = 1.5;
+    for (let gy = 250; gy < 1090; gy += 64) {
+      ctx.beginPath();
+      ctx.moveTo(116, gy);
+      ctx.lineTo(w - 116, gy);
+      ctx.stroke();
+    }
+
+    // Tilted circular customs stamp in top-right corner
+    ctx.save();
+    ctx.translate(w - 234, 314);
+    ctx.rotate(-0.18);
+    ctx.beginPath();
+    ctx.arc(0, 0, 96, 0, Math.PI * 2);
+    ctx.strokeStyle = `${accent}cc`;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 82, 0, Math.PI * 2);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#162447";
+    ctx.font = "900 22px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText("ADMITTED", 0, -28);
+    ctx.font = "900 44px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText(primary.iso.toUpperCase(), 0, 12);
+    ctx.font = "800 18px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText("WORLD DRAW", 0, 48);
+    ctx.restore();
+
+    // Flag medallion
+    roundRectPath(ctx, 134, 224, 180, 180, 36);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#d7c9a6";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.font = "110px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText(primary.flag, 224, 322);
+
+    // Destination label + Country Name
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#6b7280";
+    ctx.font = "800 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText("DESTINATION COUNTRY", 134, 466);
+
+    ctx.fillStyle = "#0f172a";
+    const nameSize = primary.name.length > 22 ? 58 : primary.name.length > 14 ? 70 : 82;
+    ctx.font = `900 ${nameSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+    const nameLines = wrapCanvasLines(ctx, primary.name, w - 268, 2);
+    let ny = 542;
+    for (const line of nameLines) {
+      ctx.fillText(line, 134, ny);
+      ny += nameSize + 10;
+    }
+
+    // Passport data grid (Capital / Continent / Population)
+    const gridY = Math.max(ny + 36, 700);
+    const fields = [
+      ["CAPITAL CITY", primary.capital],
+      ["CONTINENT", primary.continent],
+      ["POPULATION BAND", primary.populationLabel],
+    ] as const;
+
+    fields.forEach(([k, v], idx) => {
+      const rowY = gridY + idx * 108;
+      roundRectPath(ctx, 134, rowY, w - 268, 86, 20);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#e3d8bc";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "800 20px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(k, 162, rowY + 28);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 32px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(wrapCanvasLines(ctx, v, w - 330, 1)[0] ?? v, 162, rowY + 62);
+    });
+
+    // Machine-readable passport footer line
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+    const mrz = `P<${primary.iso.toUpperCase()}${primary.name.toUpperCase().replace(/[^A-Z]/g, "<").slice(0, 18).padEnd(18, "<")}<<<RANDOMTOPICS<<<<`;
+    ctx.fillText(mrz, w / 2, 1094);
+  } else {
+    // Multi-country itinerary passport stamp sheet (up to 5 featured + remainder)
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 62px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText(`WORLD ITINERARY · ${input.countries.length} STOPS`, w / 2, 200);
+
+    const shown = input.countries.slice(0, 5);
+    const rowH = shown.length <= 3 ? 216 : 162;
+    let ry = 278;
+    for (const c of shown) {
+      const cAccent = CONTINENT_ACCENT[c.continent] ?? "#00e5ff";
+      roundRectPath(ctx, 88, ry, w - 176, rowH - 22, 26);
+      ctx.fillStyle = "#f9f4e6";
+      ctx.fill();
+      ctx.strokeStyle = "#d9c89e";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Left continent stripe
+      roundRectPath(ctx, 88, ry, 18, rowH - 22, 10);
+      ctx.fillStyle = cAccent;
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.font = "68px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(c.flag, 174, ry + (rowH - 22) / 2 + 4);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 42px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(wrapCanvasLines(ctx, c.name, w - 450, 1)[0] ?? c.name, 238, ry + 54);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "700 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      const sub = `Capital: ${c.capital}  ·  ${c.continent}`;
+      ctx.fillText(wrapCanvasLines(ctx, sub, w - 420, 1)[0] ?? sub, 238, ry + 102);
+
+      // Stamp chip on right
+      roundRectPath(ctx, w - 216, ry + (rowH - 22) / 2 - 26, 98, 52, 16);
+      ctx.fillStyle = "#0f172a";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f2d388";
+      ctx.font = "900 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(c.iso.toUpperCase(), w - 167, ry + (rowH - 22) / 2 + 2);
+
+      ry += rowH;
+    }
+
+    if (input.countries.length > shown.length) {
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f2d388";
+      ctx.font = "800 30px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(`+ ${input.countries.length - shown.length} more countries stamped in this trip`, w / 2, ry + 26);
+    }
+  }
+
+  drawBrandBadge(ctx, "randomtopics.app/random-country-generator", true);
+  return canvasToPngBlob(canvas);
+}
+
+export interface BioPreviewCardInput {
+  bioText: string;
+  vibeId: "soft" | "dark" | "y2k" | "minimal" | "kawaii" | "celestial";
+  vibeLabel: string;
+  vibeEmoji: string;
+  fontLabel: string;
+  platformLabel: string;
+  charCount: number;
+  charLimit: number;
+  handle?: string;
+}
+
+const BIO_CARD_PALETTES: Record<
+  BioPreviewCardInput["vibeId"],
+  { stops: [string, string, string]; accent: string; cardBg: string; text: string; muted: string; darkBadge: boolean }
+> = {
+  soft: {
+    stops: ["#2c1d3d", "#4c2c57", "#231a34"],
+    accent: "#f9a8d4",
+    cardBg: "rgba(255, 245, 250, 0.09)",
+    text: "#fff6fb",
+    muted: "#f3c7df",
+    darkBadge: true,
+  },
+  dark: {
+    stops: ["#07080e", "#171428", "#08090f"],
+    accent: "#c084fc",
+    cardBg: "rgba(255, 255, 255, 0.055)",
+    text: "#f8fafc",
+    muted: "#94a3b8",
+    darkBadge: true,
+  },
+  y2k: {
+    stops: ["#0b102c", "#2d0e4b", "#072a3a"],
+    accent: "#00e5ff",
+    cardBg: "rgba(0, 229, 255, 0.08)",
+    text: "#ffffff",
+    muted: "#a5f3fc",
+    darkBadge: true,
+  },
+  minimal: {
+    stops: ["#11131a", "#1e2230", "#0e1017"],
+    accent: "#e2e8f0",
+    cardBg: "rgba(255, 255, 255, 0.065)",
+    text: "#ffffff",
+    muted: "#cbd5e1",
+    darkBadge: true,
+  },
+  kawaii: {
+    stops: ["#3b1636", "#5a1d4c", "#2b1332"],
+    accent: "#ff7ac6",
+    cardBg: "rgba(255, 196, 232, 0.1)",
+    text: "#fff7fc",
+    muted: "#fbcfe8",
+    darkBadge: true,
+  },
+  celestial: {
+    stops: ["#090c26", "#1d174d", "#0b1936"],
+    accent: "#fde68a",
+    cardBg: "rgba(253, 230, 138, 0.075)",
+    text: "#fefce8",
+    muted: "#cbd5f5",
+    darkBadge: true,
+  },
+};
+
+export async function renderBioPreviewCardBlob(input: BioPreviewCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const pal = BIO_CARD_PALETTES[input.vibeId] ?? BIO_CARD_PALETTES.soft;
+
+  // Vibe-matched dreamy gradient backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, pal.stops[0]);
+  bg.addColorStop(0.5, pal.stops[1]);
+  bg.addColorStop(1, pal.stops[2]);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Soft dual ambient glow orbs
+  const g1 = ctx.createRadialGradient(220, 240, 20, 220, 240, 420);
+  g1.addColorStop(0, `${pal.accent}42`);
+  g1.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, w, h);
+
+  const g2 = ctx.createRadialGradient(w - 200, h - 340, 20, w - 200, h - 340, 400);
+  g2.addColorStop(0, `${pal.accent}2e`);
+  g2.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, w, h);
+
+  // Outer card frame
+  roundRectPath(ctx, 48, 48, w - 96, h - 96, 44);
+  ctx.strokeStyle = `${pal.accent}55`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top eyebrow
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = pal.accent;
+  ctx.font = "800 28px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(`AESTHETIC BIO CARD  ·  ${input.platformLabel.toUpperCase()}`, w / 2, 122);
+
+  // Mock social profile phone card
+  roundRectPath(ctx, 96, 188, w - 192, 860, 42);
+  ctx.fillStyle = pal.cardBg;
+  ctx.fill();
+  ctx.strokeStyle = `${pal.accent}66`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Profile avatar ring + vibe emoji
+  const avX = w / 2;
+  const avY = 328;
+  ctx.beginPath();
+  ctx.arc(avX, avY, 78, 0, Math.PI * 2);
+  ctx.fillStyle = `${pal.accent}26`;
+  ctx.fill();
+  ctx.strokeStyle = pal.accent;
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.font = "74px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(input.vibeEmoji || "✨", avX, avY + 6);
+
+  // Profile handle + vibe pill
+  const cleanHandle = (input.handle || "your.vibe").trim().replace(/^@+/, "");
+  ctx.fillStyle = pal.text;
+  ctx.font = "800 40px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(wrapCanvasLines(ctx, `@${cleanHandle}`, w - 280, 1)[0] ?? `@${cleanHandle}`, w / 2, 452);
+
+  // Vibe + Font chip
+  const pillLabel = `${input.vibeLabel}  ·  ${input.fontLabel}`;
+  ctx.font = "700 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const pillW = Math.min(w - 280, ctx.measureText(pillLabel).width + 52);
+  roundRectPath(ctx, (w - pillW) / 2, 492, pillW, 48, 24);
+  ctx.fillStyle = "rgba(255,255,255,0.09)";
+  ctx.fill();
+  ctx.strokeStyle = `${pal.accent}55`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = pal.muted;
+  ctx.fillText(pillLabel, w / 2, 517);
+
+  // Bio text panel inside phone card
+  roundRectPath(ctx, 144, 584, w - 288, 344, 28);
+  ctx.fillStyle = "rgba(8, 10, 20, 0.45)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  const rawLines = input.bioText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const renderedLines: string[] = [];
+  const bioFontSize = rawLines.join(" ").length > 110 ? 36 : 44;
+  ctx.font = `600 ${bioFontSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+  for (const rl of rawLines) {
+    const wrapped = wrapCanvasLines(ctx, rl, w - 356, 2);
+    renderedLines.push(...wrapped);
+    if (renderedLines.length >= 5) break;
+  }
+  const finalLines = renderedLines.slice(0, 5);
+  const lineH = Math.round(bioFontSize * 1.42);
+  const blockH = finalLines.length * lineH;
+  const startY = 584 + Math.max(66, (344 - blockH) / 2 + bioFontSize * 0.42);
+  ctx.fillStyle = pal.text;
+  finalLines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, startY + idx * lineH);
+  });
+
+  // Character limit status footer inside phone card
+  const fits = input.charCount <= input.charLimit;
+  ctx.fillStyle = fits ? "#6ee7b7" : "#fca5a5";
+  ctx.font = "700 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(
+    `${fits ? "✓ Fits" : "Over limit"} · ${input.charCount} / ${input.charLimit} chars on ${input.platformLabel}`,
+    w / 2,
+    986,
+  );
+
+  // Subtle decorative stars
+  ctx.fillStyle = `${pal.accent}aa`;
+  ctx.font = "34px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText("✦", 142, 240);
+  ctx.fillText("✧", w - 146, 250);
+  ctx.fillText("⊹", 148, 1006);
+  ctx.fillText("✦", w - 144, 1002);
+
+  drawBrandBadge(ctx, "randomtopics.app/aesthetic-bio-maker", pal.darkBadge);
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
