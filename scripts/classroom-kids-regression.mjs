@@ -100,9 +100,10 @@ test("morning meeting: same calendar day gives the same set, next day differs (C
   assert.ok(mm.MORNING_SHARE.length >= 80 && mm.MORNING_GREETINGS.length >= 25 && mm.MORNING_ACTIVITIES.length >= 25);
 });
 
-test("journal prompts: kids section added, page title untouched", () => {
+test("journal prompts: kids section added, page title stays focused on general journal prompts", () => {
   const page = src("src/app/journal-prompts/page.tsx");
-  assert.ok(page.includes('title: "Journal Prompt Generator — Daily Journal Prompts by Style, Free"'));
+  assert.ok(page.includes('const TITLE = `Journal Prompt Generator: ${JOURNAL_PROMPTS.length}+ Daily Reflection Prompts`;'));
+  assert.ok(page.includes("title: { absolute: TITLE }"));
   assert.ok(page.includes('id="kids"') && page.includes('headingLevel="h2"') && page.includes("KIDS_JOURNAL_PROMPTS"));
 });
 

@@ -72,6 +72,8 @@ export default function Footer({ locale = defaultLocale }: { locale?: Locale }) 
           { href: "/pro-and-con-debate-topics", label: "↔️ Pro & Con Debate Topics" },
           { href: "/writing-journal", label: "📔 Writing Journal" },
           { href: "/discord-qotd-bot", label: "🤖 Discord QOTD Bot" },
+          { href: "/2027-prediction-generator", label: "🔮 2027 Prediction Generator" },
+          { href: "/new-year-trivia-generator", label: "🎆 New Year Trivia Generator" },
         ]
       : []),
     ...(locale === "es"

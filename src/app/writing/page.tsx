@@ -138,6 +138,8 @@ export default function WritingPage() {
                 { title: "Writing Prompts for Kids", detail: "Age-appropriate story starters for younger writers", href: "/topics/writing-prompts-for-kids" },
                 { title: "Philosophy Writing Prompts", detail: "Big questions on meaning, ethics and free will", href: "/writing/philosophy" },
                 { title: "Psychology Writing Prompts", detail: "Habits, memory, emotions and why people act", href: "/writing/psychology" },
+                { title: "Fantasy World Generator", detail: "75 fantasy worlds with magic systems, factions & story hooks", href: "/fantasy-world-generator" },
+                { title: "Fantasy Map Maker", detail: "1-click random continents, islands & named realms (PNG)", href: "/fantasy-map-maker" },
                 { title: "Old English Translator", detail: "Anglo-Saxon lexicon, phrases & pronunciation for historical fiction", href: "/old-english-translator" },
                 { title: "Old Norse Translator", detail: "Viking Age Old Norse lexicon & Younger Futhark runes for saga lore", href: "/old-norse-translator" },
               ].map((item) => (

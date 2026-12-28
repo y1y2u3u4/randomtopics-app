@@ -8,8 +8,10 @@ import { CATEGORY_TRIVIA, TRIVIA_CATEGORIES, TRIVIA_CATEGORY_IDS, staticList } f
 
 const PATH = "/trivia-questions";
 const COUNT = `${Math.floor(CATEGORY_TRIVIA.length / 50) * 50}+`;
-const TITLE = `Trivia Questions and Answers — ${COUNT} Free, With Host Mode & Scoreboard`;
-const DESCRIPTION = `${COUNT} trivia questions with answers in 10 categories and 3 difficulty levels. Draw one at a time, play multiple choice, or host a game night with a timer and a 2–8 team scoreboard.`;
+// Old title (rollback, 2026-12-28, 72 chars): `Trivia Questions and Answers — ${COUNT} Free, With Host Mode & Scoreboard`
+// Old desc  (rollback, 2026-12-28, 182 chars): `${COUNT} trivia questions with answers in 10 categories and 3 difficulty levels. Draw one at a time, play multiple choice, or host a game night with a timer and a 2–8 team scoreboard.`
+const TITLE = `Trivia Questions & Answers: ${COUNT} Free (+ Host Timer)`;
+const DESCRIPTION = `Play ${COUNT} free trivia questions and answers in 10 categories & 3 levels. Solo multiple choice or Host Mode with countdown timer & 2–8 team scoreboard.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -64,11 +66,13 @@ export default function TriviaQuestionsPage() {
       heading={["Trivia", "Questions"]}
       intro={`${COUNT} trivia questions and answers. Draw one, play multiple choice, or host a game night with a timer and team scores.`}
       description={DESCRIPTION}
-      updated="2026-10-14"
+      updated="2026-12-28"
       faq={FAQ}
       related={[
         { href: "/trivia-questions/new-year", label: "New Year's Eve trivia" },
         { href: "/new-year-trivia-generator", label: "New Year trivia generator" },
+        { href: "/2027-bingo-card", label: "2027 bingo card template (goals)" },
+        { href: "/2027-prediction-generator", label: "2027 prediction generator" },
         { href: "/trivia-questions/christmas", label: "Christmas trivia" },
         { href: "/trivia-questions/halloween", label: "Halloween trivia" },
         { href: "/charades", label: "Charades generator" },
@@ -122,7 +126,10 @@ export default function TriviaQuestionsPage() {
             you know the fact. Politics, religion and disasters are left out, so the questions work in classrooms, offices and family game nights.
           </p>
           <p>
-            Want something seasonal? Try the <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia questions</Link> or the{" "}
+            Want something seasonal? Try the <Link prefetch={false} href="/new-year-trivia-generator" className={linkClass}>New Year trivia generator</Link>, build a{" "}
+            <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card</Link> with friends, seal{" "}
+            <Link prefetch={false} href="/2027-prediction-generator" className={linkClass}>2027 predictions</Link>, or play{" "}
+            <Link prefetch={false} href="/trivia-questions/christmas" className={linkClass}>Christmas trivia questions</Link> and{" "}
             <Link prefetch={false} href="/trivia-questions/halloween" className={linkClass}>Halloween trivia questions</Link>. For a
             louder party game between rounds, deal a few <Link prefetch={false} href="/charades" className={linkClass}>charades</Link> words or a round of{" "}
             <Link prefetch={false} href="/paranoia-questions" className={linkClass}>paranoia questions</Link>.

@@ -1,3 +1,4 @@
+import DirectAnswer from "@/components/DirectAnswer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -7,22 +8,22 @@ import Link from "next/link";
 import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import type { Metadata } from "next";
 
+// Old title (rollback, 2026-12-28, 74 chars): "Generador de Preguntas al Azar — Más de 500 Preguntas para Cualquier Grupo"
+// Old desc  (rollback, 2026-12-28, 197 chars): "Generador de preguntas al azar gratis: rompehielos, preguntas profundas, propuestas graciosas y preguntas de debate en 16 categorías. Filtra por profundidad, genera hasta 10 a la vez, sin registro."
+const TITLE = "Preguntas Random: Generador de Preguntas al Azar (500+)";
+const DESCRIPTION =
+  "Generador de preguntas random gratis: 500+ rompehielos, preguntas profundas, graciosas y de debate en 16 categorías. Hasta 10 por clic, sin registro.";
+
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Generador de Preguntas al Azar — Más de 500 Preguntas para Cualquier Grupo",
-  },
-  description:
-    "Generador de preguntas al azar gratis: rompehielos, preguntas profundas, propuestas graciosas y preguntas de debate en 16 categorías. Filtra por profundidad, genera hasta 10 a la vez, sin registro.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
     canonical: "/es/question-generator",
     languages: hreflangAlternates("/question-generator"),
   },
   openGraph: {
-    title:
-      "Generador de Preguntas al Azar — Más de 500 Preguntas para Cualquier Grupo",
-    description:
-      "Generador de preguntas al azar gratis: rompehielos, preguntas profundas, propuestas graciosas y preguntas de debate en 16 categorías. Sin registro.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${SITE_URL}/es/question-generator`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -77,6 +78,9 @@ export default function QuestionGeneratorPageEs() {
           title="Generador de Preguntas al Azar"
           subtitle="Preguntas al instante para cualquier grupo: rompehielos, preguntas profundas, propuestas graciosas y todo lo que haya en medio."
         />
+        <DirectAnswer question="¿Cómo funciona este generador de preguntas random?">
+          Pulsa generar para sacar al instante preguntas random de una colección de más de 500 ideas en 16 categorías, filtrables por profundidad (ligera, media o profunda) y estilo (rompehielos, conversación o debate). Saca de 1 a 10 preguntas por clic sin repetir y sin registro.
+        </DirectAnswer>
 
         {/* SEO Content */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
@@ -113,7 +117,7 @@ export default function QuestionGeneratorPageEs() {
                 <li><strong>Rompehielos</strong> — primeras reuniones, incorporaciones, arranques de clase. Bajo riesgo, todos pueden responder. Prueba nuestros <Link prefetch={false} href="/es/topics/icebreaker-questions-for-work" className="text-[var(--neon-cyan)] hover:underline">50 rompehielos para el trabajo</Link>.</li>
                 <li><strong>Preguntas para conocerse</strong> — fiestas y nuevas amistades. Mira las <Link prefetch={false} href="/es/topics/get-to-know-you-questions-for-adults" className="text-[var(--neon-cyan)] hover:underline">preguntas para adultos</Link>.</li>
                 <li><strong>Preguntas profundas</strong> — amigos cercanos, parejas, diario. Explora las <Link prefetch={false} href="/es/topics/deep-questions-to-ask-your-partner" className="text-[var(--neon-cyan)] hover:underline">preguntas profundas para tu pareja</Link>.</li>
-                <li><strong>Preguntas graciosas</strong> — noches de juegos y chats de grupo. El <Link prefetch={false} href="/es/funny" className="text-[var(--neon-cyan)] hover:underline">generador de temas divertidos</Link> se especializa en ellas.</li>
+                <li><strong>Preguntas graciosas</strong> — noches de juegos y chats de grupo. El <Link prefetch={false} href="/es/funny" className="text-[var(--neon-cyan)] hover:underline">generador de temas divertidos</Link> se especializa en ellas, y para juegos en ronda prueba <Link prefetch={false} href="/es/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">¿Qué Prefieres?</Link> o la <Link prefetch={false} href="/es/ruleta-de-numeros" className="text-[var(--neon-cyan)] hover:underline">ruleta de números</Link>.</li>
                 <li><strong>Preguntas de discusión</strong> — aulas y clubes de lectura. Filtra por categorías académicas como ciencia, historia o filosofía.</li>
               </ul>
 
