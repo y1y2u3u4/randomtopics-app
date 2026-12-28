@@ -23,7 +23,7 @@ const TOOL = "random_country_generator";
 const PATH = "/random-country-generator";
 const COUNTS = [1, 5, 10, 20] as const;
 const DEFAULT_COUNT = 1;
-const SPIN_DURATION_MS = 460;
+const SPIN_DURATION_MS = 380;
 
 const BY_ISO = new Map<string, Country>(COUNTRIES.map((c) => [c.iso, c]));
 const POP_LABEL = (band: number) => POP_BANDS.find((p) => p.id === band)?.label ?? "";
@@ -309,7 +309,7 @@ export default function RandomCountryGenerator() {
             <ToySoundToggle toolType={TOOL} locale="en" />
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 flex-row">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
               How many
               <select
@@ -477,36 +477,36 @@ export default function RandomCountryGenerator() {
             </ul>
           )}
 
-          {shown.length > 0 && (
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
-              {shown.length > 1 && (
-                <button
-                  type="button"
-                  onClick={savePassportCard}
-                  disabled={cardBusy}
-                  data-toy-share-card={TOOL}
-                  className="toy-press inline-flex items-center gap-1.5 rounded-xl border border-[#f2d388]/50 bg-[#f2d388]/12 px-4 py-2.5 text-sm font-bold text-[#f2d388] hover:bg-[#f2d388]/22 disabled:opacity-50"
-                >
-                  <span aria-hidden="true">📸</span>
-                  <span>{cardBusy ? "Rendering…" : cardMsg || "Save 1080×1350 passport"}</span>
-                </button>
-              )}
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
+            {shown.length > 1 && (
               <button
                 type="button"
-                onClick={() => doCopy("copy")}
-                className="toy-press px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors"
+                onClick={savePassportCard}
+                disabled={cardBusy}
+                data-toy-share-card={TOOL}
+                className="toy-press inline-flex items-center gap-1.5 rounded-xl border border-[#f2d388]/50 bg-[#f2d388]/12 px-4 py-2.5 text-sm font-bold text-[#f2d388] hover:bg-[#f2d388]/22 disabled:opacity-50"
               >
-                {flash === "copy" ? "Copied ✓" : "Copy results"}
+                <span aria-hidden="true">📸</span>
+                <span>{cardBusy ? "Rendering…" : cardMsg || "Save 1080×1350 passport"}</span>
               </button>
-              <button
-                type="button"
-                onClick={() => doCopy("share")}
-                className="toy-press px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors"
-              >
-                {flash === "share" ? "Link copied ✓" : "Copy share link"}
-              </button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              onClick={() => doCopy("copy")}
+              disabled={spinning}
+              className="toy-press px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors disabled:opacity-50"
+            >
+              {flash === "copy" ? "Copied ✓" : "Copy results"}
+            </button>
+            <button
+              type="button"
+              onClick={() => doCopy("share")}
+              disabled={spinning}
+              className="toy-press px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors disabled:opacity-50"
+            >
+              {flash === "share" ? "Link copied ✓" : "Copy share link"}
+            </button>
+          </div>
         </div>
 
         <div className="order-3 mt-5 pt-5 border-t border-white/5">
