@@ -59,8 +59,9 @@ const pages = [
     path: "/roast-me-in-one-sentence",
     title: roastTitle,
     description: roastDesc,
-    expectedTitle: "Roast Me in One Sentence: Mild to Savage Roasts (Free)",
-    expectedDesc: `Roast me in one sentence: enter a name, pick from ${traitCount} habits & choose Mild, Spicy or Savage. Get an instant one-line roast, share card or link. Free.`,
+    // Updated by Wave-47 Item #2352 (2026-12-28)
+    expectedTitle: "Roast Me in One Sentence: Instant Savage Roast Generator",
+    expectedDesc: `Roast me in one sentence: pick from ${traitCount} habits, choose Mild, Spicy or Savage & get an instant savage one-liner + share card. Free, no login.`,
     sitemapToken: "roast-me-in-one-sentence",
   },
   {

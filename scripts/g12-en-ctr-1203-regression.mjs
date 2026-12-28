@@ -39,9 +39,10 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "God Name Generator: 703 Deity Names & Meanings (Free)",
+    // Updated by Wave-47 Item #2352 (2026-12-28)
+    expectedTitle: "God Name Generator: 703 Goddess & Fantasy Deities (Free)",
     expectedDesc:
-      "Generate 703 original god, goddess & deity names across 12 domains with meanings, epithets & symbols for D&D and fantasy. Free, no signup.",
+      "Free god & goddess name generator: roll 703 original fantasy deity names across 12 domains with meanings, epithets & holy symbols for D&D. No login.",
     inSitemap: "god-name-generator",
   },
   {

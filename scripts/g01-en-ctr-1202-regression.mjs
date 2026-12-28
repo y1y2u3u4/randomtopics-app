@@ -87,13 +87,14 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
+    // Updated by Wave-47 Item #2352 (2026-12-28)
     startsWith: "Japanese Name Generator:",
-    titleMust: ["Male, Female", "Surnames", "Kanji"],
+    titleMust: ["Random Names", "Surnames", "Kanji"],
     descStartsWith: null,
     descMust: [
-      "male, female & neutral Japanese first and last names",
-      "kanji, romaji & meanings",
-      "story & fake Japanese name ideas, instant & free",
+      "male, female & neutral first and last names",
+      "kanji, romaji, meanings",
+      "story & fake names, free",
     ],
   },
 ];

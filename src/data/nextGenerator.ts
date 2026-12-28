@@ -128,6 +128,13 @@ const FANTASY_CITY = card("/fantasy-city-name-generator", "Fantasy City Names", 
 const VAMPIRE_NAME = card("/vampire-name-generator", "Vampire Name Generator", "🧛");
 const DRAGON_NAME = card("/dragon-name-generator", "Dragon Name Generator", "🐲");
 const OTP_PROMPT = card("/otp-prompt-generator", "OTP Prompt Generator", "💘");
+const DISCORD_NAME = card("/discord-name-generator", "Discord Name Generator", "💬");
+const CHINESE_NAME = card("/chinese-name-generator", "Chinese Name Generator", "🏮");
+const KOREAN_NAME = card("/korean-name-generator", "Korean Name Generator", "🇰🇷");
+const RANDOM_PASSWORD = card("/random-password-generator", "Random Password Generator", "🔐");
+const YO_MAMA = card("/yo-mama-randomizer", "Yo Mama Randomizer", "😂");
+const MOST_LIKELY_TO = card("/most-likely-to", "Most Likely To", "👉");
+const INCORRECT_QUOTE = card("/incorrect-quote-generator", "Incorrect Quote Generator", "💬");
 const ES_WYR = card("/es/would-you-rather", "¿Qué Prefieres?", "🤔");
 const ES_TRUTH_OR_DARE = card("/es/truth-or-dare", "Verdad o Reto", "🔥");
 const ES_THIS_OR_THAT = card("/es/this-or-that", "Esto o Aquello", "⚖️");
@@ -249,4 +256,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/spin-the-bottle": [WYR, WHEEL_OF_NAMES, THIS_OR_THAT],
   "/random-food-generator": [FOOD_WHEEL, RANDOM_RECIPE, RANDOM_DESSERT],
   "/catchphrase-generator": [CHARACTER_NAME, SUPERPOWER, USERNAME_GEN],
+  "/username-generator": [NICKNAME_GEN, AESTHETIC_USERNAME, DISCORD_NAME],
+  "/japanese-name-generator": [CHINESE_NAME, KOREAN_NAME, CHARACTER_NAME],
+  "/god-name-generator": [FANTASY_WORLD, DND_NAME, WIZARD_NAME],
+  "/random-4-digit-number-generator": [RANDOM_NUMBER, RANDOM_PASSWORD, DICE_ROLLER],
+  "/roast-me-in-one-sentence": [YO_MAMA, MOST_LIKELY_TO, INCORRECT_QUOTE],
 };

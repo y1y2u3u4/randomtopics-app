@@ -6,9 +6,9 @@ import { EXAMPLE_ROASTS, HEATS, TRAITS, roastText } from "@/lib/generators/roast
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/roast-me-in-one-sentence";
-const TITLE = "Roast Me in One Sentence: Mild to Savage Roasts (Free)";
+const TITLE = "Roast Me in One Sentence: Instant Savage Roast Generator";
 const DESCRIPTION =
-  `Roast me in one sentence: enter a name, pick from ${TRAITS.length} habits & choose Mild, Spicy or Savage. Get an instant one-line roast, share card or link. Free.`;
+  `Roast me in one sentence: pick from ${TRAITS.length} habits, choose Mild, Spicy or Savage & get an instant savage one-liner + share card. Free, no login.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -65,15 +65,17 @@ export default function RoastMePage() {
       compactHeroOnMobile
       path={PATH}
       name="Roast Me in One Sentence"
-      heading={["Roast Me in", "One Sentence"]}
-      intro="Pick what’s painfully true, choose the heat, get one line that hurts. Free, no signup."
+      heading={["Roast Me in One Sentence", "Generator"]}
+      intro="Get roasted in one sentence: pick your habits, set Mild, Spicy or Savage & generate an instant savage one-liner + share card. Free, no signup."
       description={DESCRIPTION}
-      updated="2026-11-22"
+      updated="2026-12-28"
       faq={FAQ}
       related={[
         { href: "/most-likely-to", label: "Most Likely To" },
         { href: "/hot-seat-questions", label: "Hot Seat Questions" },
         { href: "/incorrect-quote-generator", label: "Incorrect Quote Generator" },
+        { href: "/yo-mama-randomizer", label: "Yo Mama Randomizer" },
+        { href: "/two-truths-and-a-lie", label: "Two Truths and a Lie" },
         { href: "/magic-8-ball", label: "Magic 8 Ball" },
         { href: "/funny", label: "Funny Random Topics" },
       ]}
