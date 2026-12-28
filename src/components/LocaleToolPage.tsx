@@ -36,9 +36,13 @@ type Props = {
   showLocaleSwitcher?: boolean;
   /** Quick next-step chips shown under the tool (batch-1 pt/fr/tr pages). */
   tryNext?: { href: string; label: string; emoji: string }[];
+  /** Optional above-the-fold quick links to high-frequency same-language sibling tools. */
+  quickLinks?: { href: string; label: string; emoji?: string }[];
+  /** Optional JSON-LD dateModified string (YYYY-MM-DD). */
+  dateModified?: string;
 };
 
-export default function LocaleToolPage({ path, title, lead, mainPage, groups, mode, buttonLabel, howTo, faq, copy, siblings, englishHref = "/", extra, showLocaleSwitcher = false, tryNext }: Props) {
+export default function LocaleToolPage({ path, title, lead, mainPage, groups, mode, buttonLabel, howTo, faq, copy, siblings, englishHref = "/", extra, showLocaleSwitcher = false, tryNext, quickLinks, dateModified }: Props) {
   const total = groups.reduce((n, g) => n + g.topics.length, 0);
   return (
     <>
@@ -54,6 +58,7 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
             inLanguage: copy.lang,
             applicationCategory: "EducationalApplication",
             operatingSystem: "Any",
+            ...(dateModified ? { dateModified } : {}),
             offers: { "@type": "Offer", price: "0", priceCurrency: copy.currency },
           }),
         }}
@@ -71,6 +76,20 @@ export default function LocaleToolPage({ path, title, lead, mainPage, groups, mo
             </p>
           )}
           <p className="mt-2 text-xs text-[var(--text-muted)]">{copy.meta.replace("{n}", String(total))}</p>
+          {quickLinks && quickLinks.length > 0 && (
+            <nav aria-label={copy.siblingsHeading} className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+              {quickLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
+                >
+                  {item.emoji ? <span aria-hidden="true">{item.emoji}</span> : null}
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </nav>
+          )}
         </header>
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">

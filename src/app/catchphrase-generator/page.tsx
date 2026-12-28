@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import type { Metadata } from "next";
-import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import CatchphraseGenerator from "@/components/generators/CatchphraseGenerator";
 import { CATCH_CATS, CATCH_TOTAL, catchGenerator } from "@/lib/generators/catchphrase";
@@ -8,8 +8,10 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/catchphrase-generator";
-const TITLE = `Catchphrase Generator: ${CATCH_TOTAL.toLocaleString("en-US")} Catchphrases in ${CATCH_CATS.length} Categories`;
-const DESCRIPTION = `Free catchphrase generator with ${CATCH_TOTAL.toLocaleString("en-US")} original lines across ${CATCH_CATS.length} categories: hero, villain, sidekick, streamer, announcer, motto & brand slogan.`;
+// Old title (rollback, 2026-12-28 Item #2333, 57 chars): `Catchphrase Generator: ${CATCH_TOTAL.toLocaleString("en-US")} Catchphrases in ${CATCH_CATS.length} Categories`
+// Old desc  (rollback, 2026-12-28 Item #2333, 139 chars): `Free catchphrase generator with ${CATCH_TOTAL.toLocaleString("en-US")} original lines across ${CATCH_CATS.length} categories: hero, villain, sidekick, streamer, announcer, motto & brand slogan.`
+const TITLE = `Catchphrase Generator: ${CATCH_TOTAL.toLocaleString("en-US")} Original Catchphrases (Free)`;
+const DESCRIPTION = `Free catchphrase generator: roll 10 of ${CATCH_TOTAL.toLocaleString("en-US")} original lines in ${CATCH_CATS.length} styles (hero, villain, funny, streamer, motto & brand slogan). 1 click, no signup.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Catchphrase Generator — signature lines for characters, streamers and brands" });
 
@@ -76,7 +78,8 @@ export default function CatchphraseGeneratorPage() {
       heading={["Catchphrase", "Generator"]}
       intro={`Generate original catchphrases for heroes, villains, streamers, announcers and brands, each with a note on who would say it. ${CATCH_TOTAL.toLocaleString("en-US")} lines, free, no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-11-23"
+      updated="2026-12-28"
+      compactHeroOnMobile
       faq={FAQ}
       inShort={
         <>
@@ -88,9 +91,13 @@ export default function CatchphraseGeneratorPage() {
       }
       related={[
         { href: "/character-name-generator", label: "Character name generator" },
-        { href: "/username-generator", label: "Username generator" },
-        { href: "/charades", label: "Charades word generator" },
+        { href: "/superhero-character-builder", label: "Superhero character builder" },
         { href: "/random-superpower-generator", label: "Random superpower generator" },
+        { href: "/username-generator", label: "Username generator" },
+        { href: "/nickname-generator", label: "Nickname generator" },
+        { href: "/random-character-generator", label: "Random character generator" },
+        { href: "/band-name-generator", label: "Band name generator" },
+        { href: "/charades", label: "Charades word generator" },
       ]}
       content={
         <>
@@ -128,16 +135,18 @@ export default function CatchphraseGeneratorPage() {
             Pick the version that sounds most like how the speaker already talks, then use it consistently. A streamer might say the
             same sign-off every night, a villain should deliver the line at the same dramatic moment, and a brand should print it in the
             same place. If you are building the character first, the{" "}
-            <Link prefetch={false} href="/character-name-generator" className={linkClass}>character name generator</Link> and the{" "}
-            <Link prefetch={false} href="/random-superpower-generator" className={linkClass}>random superpower generator</Link> give you a name and an ability to build the
+            <a href="/character-name-generator" className={linkClass}>character name generator</a>,{" "}
+            <a href="/superhero-character-builder" className={linkClass}>superhero character builder</a> and{" "}
+            <a href="/random-superpower-generator" className={linkClass}>random superpower generator</a> give you a name, profile and ability to build the
             voice around.
           </p>
           <SectionTitle>Streamer and online-handle ideas</SectionTitle>
           <p>
-            Building a channel? Pair your sign-off with a handle from the{" "}
-            <Link prefetch={false} href="/username-generator" className={linkClass}>username generator</Link>. And if you were looking for
+            Building a channel or band? Pair your sign-off with a handle from the{" "}
+            <a href="/username-generator" className={linkClass}>username generator</a> or{" "}
+            <a href="/band-name-generator" className={linkClass}>band name generator</a>. And if you were looking for
             the party game with a similar name, where you describe a word without saying it, the{" "}
-            <Link prefetch={false} href="/charades" className={linkClass}>charades word generator</Link> has prompts for that.
+            <a href="/charades" className={linkClass}>charades word generator</a> has prompts for that.
           </p>
           <SectionTitle>Examples</SectionTitle>
           <GeneratorExamples note="Real output for three categories:" sets={EXAMPLES} />

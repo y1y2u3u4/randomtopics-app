@@ -1,9 +1,10 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- cross-tool links use native <a href> for full-document Mediavine navigation (PR #410) */
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import FaqSchema from "@/components/FaqSchema";
 import TurkishTopicPicker from "@/components/TurkishTopicPicker";
+import TryNext from "@/components/TryNext";
 import type { TurkishTopicGroup } from "@/data/turkishTopics";
 import { TR_PAGES } from "@/data/trPageCopy";
 import { SITE_URL } from "@/i18n/config";
@@ -30,6 +31,8 @@ type Props = {
   siblings?: { href: string; label: string; detail: string }[];
   /** Optional above-the-fold quick links to high-frequency Turkish sibling tools. */
   quickLinks?: { href: string; label: string; emoji?: string }[];
+  /** Optional static SSR "Play next / Try next" retention bar directly under the tool. */
+  tryNext?: { href: string; label: string; emoji: string }[];
   /** Optional WebApplication description + updated date metadata. */
   description?: string;
   updatedLabel?: string;
@@ -47,6 +50,7 @@ export default function TurkishToolPage({
   faq,
   siblings = TR_PAGES,
   quickLinks,
+  tryNext,
   description,
   updatedLabel = "19 Ekim 2026'da yayımlandı",
   dateModified,
@@ -99,6 +103,10 @@ export default function TurkishToolPage({
           <TurkishTopicPicker groups={groups} mode={mode} buttonLabel={buttonLabel} />
         </section>
 
+        {tryNext && tryNext.length > 0 && (
+          <TryNext path={path} tools={tryNext} locale="tr" />
+        )}
+
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-4">Diğer Türkçe araçlar</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -138,7 +146,7 @@ export default function TurkishToolPage({
               </div>
             ))}
             <p className="pt-4 text-xs text-[var(--text-muted)]">
-              İngilizce konu üretici için <Link prefetch={false} href="/" className="text-[var(--neon-cyan)] hover:underline">Random Topics</Link> ana sayfasına göz atın.
+              İngilizce konu üretici için <a href="/" className="text-[var(--neon-cyan)] hover:underline">Random Topics</a> ana sayfasına göz atın.
             </p>
           </div>
         </article>

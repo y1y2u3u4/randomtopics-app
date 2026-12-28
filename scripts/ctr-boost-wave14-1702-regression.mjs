@@ -85,14 +85,14 @@ const pages = [
     src: foodSrc,
     title: extractConst(foodSrc, "TITLE", { "FOODS.length": foodsCount }),
     desc: extractConst(foodSrc, "DESCRIPTION", { "FOODS.length": foodsCount, "Object.keys(CUISINES).length": cuisinesCount }),
-    titleHooks: ["What Should I Eat?", "Random Food Generator", `${foodsCount} Free Meals`],
+    titleHooks: ["What Should I Eat?", "Random Food Generator", `${foodsCount} Dinner Ideas`],
     descHooks: ["what should i eat tonight?", "1-click", "random food generator", "dinner, lunch & meals", `${foodsCount} dishes`, `${cuisinesCount} cuisines`, "diet filters", "no login"],
     extra: () =>
       foodSrc.includes('heading={["What Should I Eat? Random Food Generator", `1-Click Dinner & Lunch Picker (${FOODS.length} Dishes)`]}') &&
       foodSrc.includes("What should I eat for dinner or lunch tonight?") &&
       foodSrc.includes("Can I use this random food generator in 1 click with no signup?") &&
       foodSrc.includes('href: "/food-wheel"') &&
-      foodSrc.includes('updated="2026-12-19"') &&
+      foodSrc.includes('updated="2026-12-28"') &&
       !foodSrc.includes("next/link"),
   },
   {

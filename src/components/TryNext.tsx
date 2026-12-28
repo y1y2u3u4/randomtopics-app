@@ -18,8 +18,10 @@ export const HOME_TRY_NEXT: TryNextTool[] = [
 ];
 export const ES_TRY_NEXT: TryNextTool[] = [
   { href: "/es/spin-the-wheel", label: "Ruleta de temas", emoji: "🎡" },
+  { href: "/es/generador-de-temas-para-investigar", label: "Temas para investigar", emoji: "🔎" },
+  { href: "/es/nombres-de-free-fire", label: "Nombres para Free Fire", emoji: "🔥" },
   { href: "/es/most-likely-to", label: "Quién es más probable", emoji: "👉" },
-  { href: "/es/conversation", label: "Temas de conversación", emoji: "💬" },
+  { href: "/es/ruleta-de-numeros", label: "Ruleta de números", emoji: "🔢" },
   { href: "/es/generador-de-palabras-aleatorias", label: "Palabras aleatorias", emoji: "🔠" },
 ];
 

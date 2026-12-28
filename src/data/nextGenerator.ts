@@ -121,6 +121,9 @@ const SHIP_DYNAMIC = card("/ship-dynamic-template", "Ship Dynamic Template", "�
 const RANDOM_IDEA = card("/random-idea-generator", "Random Idea Generator", "💡");
 const RANDOM_LEARN = card("/random-learning-topic-generator", "Random Learning Topics", "🧠");
 const RANDOM_OBJECT = card("/random-object-generator", "Random Object Generator", "🎲");
+const FOOD_WHEEL = card("/food-wheel", "Food Wheel Spinner", "🎡");
+const RANDOM_RECIPE = card("/random-recipe-generator", "Random Recipe Generator", "🍳");
+const RANDOM_DESSERT = card("/random-dessert-generator", "Random Dessert Generator", "🍰");
 const FANTASY_CITY = card("/fantasy-city-name-generator", "Fantasy City Names", "🏰");
 const VAMPIRE_NAME = card("/vampire-name-generator", "Vampire Name Generator", "🧛");
 const DRAGON_NAME = card("/dragon-name-generator", "Dragon Name Generator", "🐲");
@@ -244,4 +247,6 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/random-person-generator": [CHARACTER, CHARACTER_NAME, SUPERPOWER],
   "/march-madness-bracket-generator": [BRACKET_MAKER, RANDOM_NBA_TEAM, SUPER_BOWL_SQUARES],
   "/spin-the-bottle": [WYR, WHEEL_OF_NAMES, THIS_OR_THAT],
+  "/random-food-generator": [FOOD_WHEEL, RANDOM_RECIPE, RANDOM_DESSERT],
+  "/catchphrase-generator": [CHARACTER_NAME, SUPERPOWER, USERNAME_GEN],
 };

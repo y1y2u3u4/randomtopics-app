@@ -15,7 +15,8 @@ const PATH = "/random-food-generator";
 // Old desc  (rollback, 2026-12-17 Wave-14, 147 chars): `Can't decide what to eat for dinner or lunch? 1-click random food generator picks from ${FOODS.length}+ dishes (${Object.keys(CUISINES).length} cuisines) & diet filters. Free, no signup.`
 // Old title (rollback, 2026-12-18 Wave-23, 57 chars): "What Should I Eat? Random Food Generator (Dinner & Meals)"
 // Old desc  (rollback, 2026-12-18 Wave-23, 148 chars): `What should I eat? Instant random food generator for dinner, lunch & meal ideas—${FOODS.length} dishes across ${Object.keys(CUISINES).length} cuisines & diet filters. Free, no signup.`
-const TITLE = `What Should I Eat? Random Food Generator: ${FOODS.length} Free Meals`;
+// Old title (rollback, 2026-12-28 Item #2333, 56 chars): `What Should I Eat? Random Food Generator: ${FOODS.length} Free Meals`
+const TITLE = `What Should I Eat? Random Food Generator: ${FOODS.length} Dinner Ideas`;
 const DESCRIPTION = `What should I eat tonight? 1-click random food generator picks dinner, lunch & meals from ${FOODS.length} dishes (${Object.keys(CUISINES).length} cuisines) + diet filters. Free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "random-food-generator", title: TITLE, description: DESCRIPTION, alt: "What Should I Eat? Random Food Generator — instant dinner and meal ideas from around the world" });
@@ -93,7 +94,7 @@ export default function RandomFoodGeneratorPage() {
       heading={["What Should I Eat? Random Food Generator", `1-Click Dinner & Lunch Picker (${FOODS.length} Dishes)`]}
       intro={`Can't decide what to eat? Tap Generate for instant dinner, lunch, breakfast, or snack ideas from ${FOODS.length} real dishes across ${Object.keys(CUISINES).length} cuisines with vegetarian, vegan & gluten-free filters—no repeats, free & no login.`}
       description={DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-28"
       faq={FAQ}
       compactHeroOnMobile
       inShort={
@@ -107,6 +108,7 @@ export default function RandomFoodGeneratorPage() {
       }
       related={[
         { href: "/food-wheel", label: "Food wheel spinner" },
+        { href: "/random-recipe-generator", label: "Random recipe generator" },
         { href: "/random-dessert-generator", label: "Random dessert generator" },
         { href: "/random-cocktail-generator", label: "Random cocktail generator" },
         { href: "/decision-maker", label: "Decision maker" },
@@ -139,8 +141,9 @@ export default function RandomFoodGeneratorPage() {
             <li><strong>Learn to cook</strong> — pick one new dish a week from a cuisine you&apos;ve never tried.</li>
             <li><strong>Party games</strong> — food rounds of <a href="/this-or-that" className={linkClass}>this or that</a> or{" "}
               <a href="/would-you-rather" className={linkClass}>would you rather</a>.</li>
-            <li><strong>Complete the menu</strong> — pair your main dish with a sweet pick from the{" "}
-              <a href="/random-dessert-generator" className={linkClass}>random dessert generator</a> or a drink from the{" "}
+            <li><strong>Complete the menu</strong> — get step-by-step cooking ideas from the{" "}
+              <a href="/random-recipe-generator" className={linkClass}>random recipe generator</a>, add a sweet pick from the{" "}
+              <a href="/random-dessert-generator" className={linkClass}>random dessert generator</a> or pair a drink from the{" "}
               <a href="/random-cocktail-generator" className={linkClass}>random cocktail generator</a>.</li>
           </ul>
           <SectionTitle>Examples</SectionTitle>

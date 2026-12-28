@@ -150,6 +150,7 @@ export const EXTRA_CATEGORY_FAMILIES: NextTool[][] = [
   [t("/writing", "Writing prompts", "✍️"), t("/writing-topic-generator", "Writing topics", "🖋️"), t("/story-prompt-generator", "Story prompts", "📖"), t("/journal-prompts", "Journal prompts", "📓"), t("/essay-topic-generator", "Essay topics", "📝")],
   [t("/icebreaker", "Icebreakers", "🧊"), t("/two-truths-and-a-lie", "Two Truths", "🕵️"), t("/hot-seat-questions", "Hot Seat", "🔥"), t("/morning-meeting-questions", "Morning meeting", "🌅"), t("/question-of-the-day-for-work", "For work", "💼")],
   [t("/funny", "Funny topics", "🤪"), t("/funny-question-of-the-day", "Funny daily", "😄"), t("/topics/funny-conversation-topics", "Funny conversation", "😂"), t("/yo-mama-randomizer", "Yo Mama", "😂"), t("/debate/funny", "Funny debates", "🎤")],
+  [t("/random-food-generator", "Random food", "🍜"), t("/food-wheel", "Food wheel", "🎡"), t("/random-recipe-generator", "Random recipes", "🍳"), t("/random-dessert-generator", "Random desserts", "🍰"), t("/random-cocktail-generator", "Random cocktails", "🍹")],
 ];
 
 // Coin and wheel phrasing pages (2026-10-28).
@@ -157,6 +158,7 @@ NEXT_STEPS["/toss-a-coin"] = { next: t("/dice-roller", "Roll a dice next", "🎲
 NEXT_STEPS["/heads-or-tails"] = { next: t("/yes-or-no-wheel", "Spin the yes or no wheel", "✅"), collection: t("/decision-maker", "Choose between 3 or more options", "🧭") };
 NEXT_STEPS["/picker-wheel"] = { next: t("/decision-maker", "Let it decide: Decision Maker", "🧭"), collection: t("/random-name-picker", "Draw several names at once", "🎩") };
 NEXT_STEPS["/food-wheel"] = { next: t("/random-food-generator", "Get a dish idea", "🍜"), collection: t("/decision-maker", "Choose between 3 or more options", "🧭") };
+NEXT_STEPS["/random-food-generator"] = { next: t("/food-wheel", "Spin your takeout picks on Food Wheel", "🎡"), collection: t("/random-recipe-generator", "Get a full random recipe next", "🍳") };
 NEXT_STEPS["/funny-question-of-the-day"] = { next: t("/would-you-rather", "Play Would You Rather next", "🤔"), collection: t("/question-of-the-day", "General question of the day", "📅") };
 NEXT_STEPS["/name-wheel"] = { next: t("/random-name-picker", "Draw several names at once", "🎩"), collection: t("/raffle-wheel", "Run a raffle draw", "🎟️") };
 NEXT_STEPS["/spin-the-wheel-custom"] = { next: t("/picker-wheel", "Saved lists: Picker Wheel", "🎡"), collection: t("/spin-the-wheel", "Spin the topic wheel", "🎡") };

@@ -71,7 +71,7 @@ assert.ok(foodDesc.length >= 140 && foodDesc.length <= 148, `/random-food-genera
 assert.ok(foodTitle.startsWith("What Should I Eat? Random Food Generator"), `/random-food-generator title prefix: ${foodTitle}`);
 assert.ok(!foodTitle.includes("| RandomTopics"), "/random-food-generator must not append brand suffix");
 assert.match(foodSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-food-generator must use title.absolute");
-for (const h of ["What Should I Eat?", "Random Food Generator", `${FOODS.length} Free Meals`]) {
+for (const h of ["What Should I Eat?", "Random Food Generator", `${FOODS.length} Dinner Ideas`]) {
   assert.ok(foodTitle.includes(h), `/random-food-generator title missing "${h}" -> ${foodTitle}`);
 }
 for (const h of ["what should i eat tonight?", "1-click random food generator", "dinner, lunch & meals", "391 dishes", "20 cuisines", "diet filters", "free, no login"]) {
@@ -81,7 +81,7 @@ assert.ok(foodSrc.includes('heading={["What Should I Eat? Random Food Generator"
 assert.ok(foodSrc.includes("compactHeroOnMobile"), "/random-food-generator compactHeroOnMobile intact");
 assert.ok(foodSrc.includes("inShort="), "/random-food-generator inShort direct answer present");
 assert.ok(foodSrc.includes("Can I get instant dinner and meal ideas with vegetarian, vegan or gluten-free filters?"), "/random-food-generator Wave-23 FAQ present");
-assert.ok(foodSrc.includes('updated="2026-12-19"'), "/random-food-generator updated date fresh");
+assert.ok(foodSrc.includes('updated="2026-12-28"'), "/random-food-generator updated date fresh");
 assert.ok(!foodSrc.includes("next/link"), "/random-food-generator must use native <a href> for Mediavine full-document loads");
 assert.equal((foodSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-food-generator delegates single <FaqSchema> to GeneratorPageShell");
 for (const href of ["/food-wheel", "/decision-maker", "/yes-or-no-wheel", "/spin-the-wheel", "/date-ideas-generator", "/this-or-that", "/would-you-rather", "/categories/food-travel"]) {

@@ -90,8 +90,8 @@ assert.ok(draw.includes('<a href="/es/ideas-para-dibujar"'), "/random-drawing-ge
 const esHome = read("src/app/es/page.tsx");
 assert.ok(esHome.includes('href: "/es/ideas-para-dibujar", native: true'), "/es must render native <a> to /es/ideas-para-dibujar");
 assert.ok(
-  esHome.includes('const ES_TITLE = "Generador de Temas Aleatorios: 500+ Temas al Azar (Gratis)";'),
-  "/es title must remain unchanged",
+  esHome.includes('const ES_TITLE = "Generador de Temas Aleatorios: Ruleta y 500+ Temas al Azar";'),
+  "/es title must match Item #2333 tightened dual-engine title",
 );
 
 // 7. public/llms.txt refreshed to 2026-12-25
