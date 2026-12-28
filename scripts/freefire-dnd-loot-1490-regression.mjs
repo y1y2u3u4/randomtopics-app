@@ -125,8 +125,8 @@ const ROUTES = [
     locale: "es",
     file: "src/app/es/nombres-de-free-fire/page.tsx",
     component: "src/components/generators/FreeFireNameGenerator.tsx",
-    expectedTitle: "Nombres para Free Fire — Generador de Nombres con Símbolos (Copiar y Pegar)",
-    checkTitleMax60: false, // Existing page title preserved untouched per SOP 3.0
+    expectedTitle: "Nombres para Free Fire: Letras y Símbolos (Copiar y Pegar)",
+    checkTitleMax60: true, // Tightened to 58 chars in Item #2333 (2026-12-28)
     expectedNext: ["/es/generador-de-apellidos", "/es/generador-de-equipos-aleatorios", "/es/ruleta-de-nombres"],
   },
   {

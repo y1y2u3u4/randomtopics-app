@@ -99,7 +99,7 @@ assert.ok(foodTitle.length >= 50 && foodTitle.length <= 58, `/random-food-genera
 assert.ok(foodDesc.length >= 140 && foodDesc.length <= 148, `/random-food-generator desc ${foodDesc.length}/140-148: ${foodDesc}`);
 assert.ok(foodTitle.startsWith("What Should I Eat? Random Food Generator:"), `/random-food-generator title prefix: ${foodTitle}`);
 assert.match(foodSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-food-generator must use title.absolute");
-for (const h of ["What Should I Eat?", "Random Food Generator", `${FOODS.length} Free Meals`]) {
+for (const h of ["What Should I Eat?", "Random Food Generator", `${FOODS.length} Dinner Ideas`]) {
   assert.ok(foodTitle.includes(h), `/random-food-generator title missing "${h}" -> ${foodTitle}`);
 }
 for (const h of ["what should i eat tonight?", "1-click random food generator", "dinner, lunch & meals", `${FOODS.length} dishes`, `${Object.keys(CUISINES).length} cuisines`, "diet filters", "free, no login"]) {
@@ -109,7 +109,7 @@ assert.ok(foodSrc.includes('heading={["What Should I Eat? Random Food Generator"
 assert.ok(foodSrc.includes("Can't decide what to eat? Tap Generate"), "/random-food-generator ATF hook mismatch");
 assert.ok(foodSrc.includes("How do I decide what I should eat right now when nothing sounds good?"), "/random-food-generator Wave-39 FAQ missing");
 assert.ok(foodSrc.includes("compactHeroOnMobile"), "/random-food-generator compactHeroOnMobile intact");
-assert.ok(foodSrc.includes('updated="2026-12-19"'), "/random-food-generator updated must be 2026-12-19");
+assert.ok(foodSrc.includes('updated="2026-12-28"'), "/random-food-generator updated must be 2026-12-28");
 assert.ok(!foodSrc.includes("next/link"), "/random-food-generator must use native <a href>");
 assert.equal((foodSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-food-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(foodSrc.includes("alternates: { canonical: PATH, languages: hreflangAlternates(PATH) }"), "/random-food-generator canonical/hreflang intact");

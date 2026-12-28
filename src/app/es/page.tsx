@@ -12,18 +12,22 @@ import type { Metadata } from "next";
 
 // Old title (rollback, 2026-12-18 Wave-26, 61 chars): "Generador de Temas Aleatorios: Más de 500 Ideas Gratis (2026)"
 // Old desc  (rollback, 2026-12-18 Wave-26, 162 chars): "Generador de temas aleatorios y al azar gratis con más de 500 ideas. Consigue temas para conversar, escribir, debatir y practicar en 16 categorías. Sin registro."
-const ES_TITLE = "Generador de Temas Aleatorios: 500+ Temas al Azar (Gratis)";
+// Old title (rollback, 2026-12-28 Item #2333, 58 chars): "Generador de Temas Aleatorios: 500+ Temas al Azar (Gratis)"
+// Old desc  (rollback, 2026-12-28 Item #2333, 148 chars): "Genera temas aleatorios y temas al azar en 1 clic: 500+ ideas para conversar, debatir, exponer o investigar en 16 categorías. Gratis y sin registro."
+const ES_TITLE = "Generador de Temas Aleatorios: Ruleta y 500+ Temas al Azar";
 const ES_DESCRIPTION =
-  "Genera temas aleatorios y temas al azar en 1 clic: 500+ ideas para conversar, debatir, exponer o investigar en 16 categorías. Gratis y sin registro.";
+  "Generador y ruleta de temas aleatorios, temas random y temas al azar en 1 clic: 500+ ideas para investigar, exponer, debatir o conversar. Sin registro.";
 
 export const metadata: Metadata = {
   title: { absolute: ES_TITLE },
   description: ES_DESCRIPTION,
   keywords: [
     "temas aleatorios",
+    "temas random",
     "temas al azar",
     "generador de temas aleatorios",
     "generador de temas al azar",
+    "ruleta de temas para investigar",
     "temas para hablar",
     "temas para exponer",
     "temas aleatorios para investigar",
@@ -55,6 +59,7 @@ const ES_QUICK_LINKS = [
   { emoji: "⚔️", label: "Temas de Debate", href: "/es/debate" },
   { emoji: "👉", label: "Quién Es Más Probable", href: "/es/most-likely-to" },
   { emoji: "🔥", label: "Nombres Free Fire", href: "/es/nombres-de-free-fire" },
+  { emoji: "🔢", label: "Ruleta de Números", href: "/es/ruleta-de-numeros" },
 ];
 
 const COLLECTIONS = [
@@ -79,6 +84,7 @@ const POPULAR_TOOLS = [
   { emoji: "🔎", title: "Temas Aleatorios para Investigar", detail: "Pregunta + alcance por nivel", href: "/es/generador-de-temas-para-investigar" },
   { emoji: "🧠", title: "Temas para Estudiar", detail: "Materia + dificultad", href: "/es/generador-de-temas-para-estudiar" },
   { emoji: "🔥", title: "Nombres para Free Fire", detail: "Letras bonitas, símbolos y estilos Pro", href: "/es/nombres-de-free-fire" },
+  { emoji: "🔢", title: "Ruleta de Números 1–100", detail: "Sortea números al azar sin repetir", href: "/es/ruleta-de-numeros" },
   { emoji: "✏️", title: "Ideas para Dibujar", detail: "Retos y bocetos al azar sin registro", href: "/es/ideas-para-dibujar", native: true },
 ];
 
@@ -123,15 +129,14 @@ export default function HomeEs() {
           heroLinks={
             <nav aria-label="Accesos rápidos de herramientas" className="mt-4 flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
               {ES_QUICK_LINKS.map((item) => (
-                <Link
-                  prefetch={false}
+                <a
                   key={item.href}
                   href={item.href}
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)] transition-colors"
                 >
                   <span aria-hidden="true">{item.emoji}</span>
                   <span>{item.label}</span>
-                </Link>
+                </a>
               ))}
             </nav>
           }
@@ -148,12 +153,12 @@ export default function HomeEs() {
                 Elige área y nivel (secundaria, bachillerato o universidad) para recibir una pregunta investigable con alcance inicial.
               </p>
             </div>
-            <Link prefetch={false}
+            <a
               href="/es/generador-de-temas-para-investigar"
               className="text-sm font-semibold text-[var(--neon-cyan)] whitespace-nowrap hover:underline"
             >
               Temas aleatorios para investigar →
-            </Link>
+            </a>
           </div>
         </section>
 
@@ -181,33 +186,19 @@ export default function HomeEs() {
             Herramientas populares
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {POPULAR_TOOLS.map((tool) =>
-              "native" in tool && tool.native ? (
-                <a
-                  key={tool.href}
-                  href={tool.href}
-                  className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group"
-                >
-                  <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
-                  <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
-                    {tool.title}
-                  </p>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
-                </a>
-              ) : (
-                <Link prefetch={false}
-                  key={tool.href}
-                  href={tool.href}
-                  className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group"
-                >
-                  <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
-                  <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
-                    {tool.title}
-                  </p>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
-                </Link>
-              )
-            )}
+            {POPULAR_TOOLS.map((tool) => (
+              <a
+                key={tool.href}
+                href={tool.href}
+                className="glass-card p-4 hover:border-[var(--neon-cyan)]/30 transition-all group"
+              >
+                <span className="text-2xl" aria-hidden="true">{tool.emoji}</span>
+                <p className="text-sm font-bold text-[var(--text-primary)] mt-2 group-hover:text-[var(--neon-cyan)]">
+                  {tool.title}
+                </p>
+                <p className="text-xs text-[var(--text-muted)] mt-1">{tool.detail}</p>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -319,7 +310,7 @@ export default function HomeEs() {
               applicationCategory: "UtilityApplication",
               operatingSystem: "Any",
               inLanguage: "es",
-              dateModified: "2026-12-18",
+              dateModified: "2026-12-28",
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
               description: ES_DESCRIPTION,
             }),

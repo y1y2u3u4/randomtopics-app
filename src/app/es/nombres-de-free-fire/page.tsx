@@ -5,8 +5,11 @@ import FreeFireNameGenerator, { FreeFireSymbols } from "@/components/generators/
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/es/nombres-de-free-fire";
-const TITLE = "Nombres para Free Fire — Generador de Nombres con Símbolos (Copiar y Pegar)";
-const DESCRIPTION = "Crea nombres para Free Fire con letras bonitas y símbolos. Prueba siete estilos, revisa el límite de 12 caracteres y copia tu favorito con un toque.";
+// Old title (rollback, 2026-12-28 Item #2333, 75 chars): "Nombres para Free Fire — Generador de Nombres con Símbolos (Copiar y Pegar)"
+// Old desc  (rollback, 2026-12-28 Item #2333, 148 chars): "Crea nombres para Free Fire con letras bonitas y símbolos. Prueba siete estilos, revisa el límite de 12 caracteres y copia tu favorito con un toque."
+const TITLE = "Nombres para Free Fire: Letras y Símbolos (Copiar y Pegar)";
+const DESCRIPTION =
+  "Generador gratis de nombres para Free Fire con letras bonitas y símbolos (꧁༒, ★, ツ, 亗): 7 estilos Pro, Clan y Tryhard, límite 12 letras, sin registro.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -42,13 +45,15 @@ export default function NombresDeFreeFirePage() {
       intro="Escribe tu apodo o genera ideas al azar en estilos Pro, Clan, Chica, Chico y Tryhard con símbolos (꧁༒...༒꧂, ★, ツ, 么), copia en un toque y guarda tus favoritos."
       compactHeroOnMobile
       description={DESCRIPTION}
-      updated="2026-12-14"
+      updated="2026-12-28"
       faq={FAQ}
       inShort="Escribe tu apodo o pulsa «Generar nombre al azar» para obtener 24 nombres insanos para Free Fire con letras bonitas y bordes como ꧁༒...༒꧂, ★, ツ y 么 en estilos Pro, Clan, Chica, Chico y Tryhard. Comprueba el límite de 12 caracteres, guarda tus favoritos en el navegador y copia con un clic."
       related={[
         { href: "/es/generador-de-apellidos", label: "Generador de apellidos" },
         { href: "/es/generador-de-equipos-aleatorios", label: "Generador de equipos" },
         { href: "/es/ruleta-de-nombres", label: "Ruleta de nombres" },
+        { href: "/es/ruleta-de-numeros", label: "Ruleta de números" },
+        { href: "/es/spin-the-wheel", label: "Ruleta de temas" },
         { href: "/es/generador-de-palabras-aleatorias", label: "Generador de palabras" },
       ]}
       content={
@@ -83,7 +88,9 @@ export default function NombresDeFreeFirePage() {
             Si estás organizando salas privadas o torneos con tu escuadra, prueba el{" "}
             <a href="/es/generador-de-equipos-aleatorios" className={linkClass}>generador de equipos aleatorios</a>,
             sortea turnos con la{" "}
-            <a href="/es/ruleta-de-nombres" className={linkClass}>ruleta de nombres</a>, busca ideas en el{" "}
+            <a href="/es/ruleta-de-nombres" className={linkClass}>ruleta de nombres</a> o la{" "}
+            <a href="/es/ruleta-de-numeros" className={linkClass}>ruleta de números</a>, saca ideas rápidas en el{" "}
+            <a href="/es" className={linkClass}>generador de temas aleatorios</a>, busca inspiración en el{" "}
             <a href="/es/generador-de-apellidos" className={linkClass}>generador de apellidos</a> o consulta la versión
             en inglés en{" "}
             <a href="/free-fire-name-generator" className={linkClass}>Free Fire Name Generator</a>.

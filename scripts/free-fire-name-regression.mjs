@@ -47,7 +47,7 @@ const { keepPlaying } = load("src/data/relatedTools.ts");
 assert.ok(keepPlaying(en).some(tool => tool.href === "/roblox-font-generator"));
 for (const [locale, path, title, heading, copy] of [
   ["en", en, "Free Fire Name Generator: Stylish FF Symbols (Copy Paste)", "Free Fire Name Generator", "Copy"],
-  ["es", es, "Nombres para Free Fire — Generador de Nombres con Símbolos (Copiar y Pegar)", "Generador de nombres para Free Fire", "Copiar"],
+  ["es", es, "Nombres para Free Fire: Letras y Símbolos (Copiar y Pegar)", "Generador de nombres para Free Fire", "Copiar"],
 ]) {
   const neighbor = locale === "es" ? "es/generador-de-apellidos" : "roblox-font-generator";
   const inbound = renderToStaticMarkup(load(`src/app/${neighbor}/page.tsx`).default());

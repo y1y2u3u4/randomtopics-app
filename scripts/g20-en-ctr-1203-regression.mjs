@@ -63,7 +63,7 @@ const pages = [
     path: "/random-food-generator",
     title: foodTitle,
     description: foodDesc,
-    expectedTitle: `What Should I Eat? Random Food Generator: ${foodsCount} Free Meals`,
+    expectedTitle: `What Should I Eat? Random Food Generator: ${foodsCount} Dinner Ideas`,
     expectedDesc: `What should I eat tonight? 1-click random food generator picks dinner, lunch & meals from ${foodsCount} dishes (${cuisinesCount} cuisines) + diet filters. Free, no login.`,
     sitemapToken: "random-food-generator",
   },

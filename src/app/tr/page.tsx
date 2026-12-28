@@ -8,9 +8,11 @@ import { allLocaleSiblings } from "@/lib/localePages";
 const path = "/tr";
 // Old title (rollback, 2026-12-18 Wave-26, 67 chars): "Rastgele Konu Seçici — Ücretsiz Türkçe Konu Üretici | Random Topics"
 // Old desc  (rollback, 2026-12-18 Wave-26, 139 chars): "Rastgele konu seçici: tek tıkla Türkçe sohbet, tartışma, kompozisyon ve sunum konusu. 72 konu, 6 kategori, tekrar yok, kayıt yok, ücretsiz."
-const TITLE = "Rastgele Konu Seçici: 72 Ücretsiz Türkçe Konu (Tek Tıkla)";
+// Old title (rollback, 2026-12-28 Item #2333, 57 chars): "Rastgele Konu Seçici: 72 Ücretsiz Türkçe Konu (Tek Tıkla)"
+// Old desc  (rollback, 2026-12-28 Item #2333, 144 chars): "Ücretsiz rastgele konu seçici: tek tıkla 72 Türkçe sohbet, münazara, sunum ve ödev konusu çek. 6 kategori, tekrarsız deste, anında ve kayıt yok."
+const TITLE = "Rastgele Konu Seçici: 72 Türkçe Konu & Çark (Tek Tıkla)";
 const DESCRIPTION =
-  "Ücretsiz rastgele konu seçici: tek tıkla 72 Türkçe sohbet, münazara, sunum ve ödev konusu çek. 6 kategori, tekrarsız deste, anında ve kayıt yok.";
+  "Ücretsiz rastgele konu seçici ve çark: tek tıkla 72 Türkçe sohbet, münazara, sunum ve araştırma konusu çek. 6 kategori, tekrarsız deste, kayıt yok.";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: TITLE },
@@ -35,6 +37,15 @@ const TR_QUICK_LINKS = [
   { emoji: "☀️", label: "Günün Sorusu", href: "/tr/gunun-sorusu" },
 ];
 
+const TR_TRY_NEXT = [
+  { href: "/tr/rastgele-konu-carki", label: "Rastgele Konu Çarkı", emoji: "🎡" },
+  { href: "/tr/bu-mu-su-mu", label: "O mu Bu mu?", emoji: "⚖️" },
+  { href: "/tr/gunun-sorusu", label: "Günün Sorusu", emoji: "📅" },
+  { href: "/tr/hangisini-tercih-edersin", label: "Hangisini Tercih Edersin?", emoji: "🤔" },
+  { href: "/tr/1-dakika-konusma-konulari", label: "1 Dakika Konuşma", emoji: "⏱️" },
+  { href: "/tr/rastgele-arastirma-konulari", label: "Araştırma Konuları", emoji: "🔎" },
+];
+
 export default function TurkishTopicPickerPage() {
   return (
     <TurkishToolPage
@@ -42,11 +53,12 @@ export default function TurkishTopicPickerPage() {
       groups={TR_GENERAL_TOPICS}
       siblings={allLocaleSiblings("tr")}
       quickLinks={TR_QUICK_LINKS}
+      tryNext={TR_TRY_NEXT}
       title="Rastgele Konu Seçici: 72 Ücretsiz Türkçe Konu"
       lead="Tek tıkla rastgele konu çek: sohbet, sınıf münazarası, 1 dakikalık konuşma, kompozisyon veya sunum için 6 kategoride 72 ücretsiz Türkçe konu — deste bitene kadar tekrar yok, kayıt yok."
       description={DESCRIPTION}
-      updatedLabel="18 Aralık 2026'da güncellendi"
-      dateModified="2026-12-18"
+      updatedLabel="28 Aralık 2026'da güncellendi"
+      dateModified="2026-12-28"
       howTo={[
         "İstersen bir kategori seç (Günlük hayat, Teknoloji, Eğitim, Çevre, Eğlenceli, Toplum) ya da Tümü seçeneğinde kal.",
         "“Rastgele konu seç” butonuna bas; konu kartta görünür.",

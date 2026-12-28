@@ -107,20 +107,20 @@ const esSrc = read("src/app/es/page.tsx");
 const esTitle = extractConst(esSrc, "ES_TITLE");
 const esDesc = extractConst(esSrc, "ES_DESCRIPTION");
 assert.ok(esTitle.length >= 50 && esTitle.length <= 58, `/es title ${esTitle.length}/50-58: ${esTitle}`);
-assert.ok(esDesc.length >= 140 && esDesc.length <= 148, `/es desc ${esDesc.length}/140-148: ${esDesc}`);
+assert.ok(esDesc.length >= 140 && esDesc.length <= 155, `/es desc ${esDesc.length}/140-155: ${esDesc}`);
 assert.ok(esTitle.startsWith("Generador de Temas Aleatorios:"), `/es title prefix: ${esTitle}`);
 assert.ok(!esTitle.includes("| RandomTopics") && !esTitle.includes("| Random Topics"), "/es must not append brand suffix");
 assert.match(esSrc, /title:\s*\{\s*absolute:\s*ES_TITLE\s*\}/, "/es must use title.absolute");
-for (const h of ["Generador de Temas Aleatorios", "500+", "Temas al Azar", "Gratis"]) {
+for (const h of ["Generador de Temas Aleatorios", "Ruleta", "500+", "Temas al Azar"]) {
   assert.ok(esTitle.includes(h), `/es title missing "${h}" -> ${esTitle}`);
 }
-for (const h of ["temas aleatorios", "temas al azar", "1 clic", "500+ ideas", "conversar", "debatir", "exponer", "investigar", "16 categorías", "gratis y sin registro"]) {
+for (const h of ["temas aleatorios", "temas random", "temas al azar", "1 clic", "500+ ideas", "conversar", "debatir", "exponer", "investigar", "sin registro"]) {
   assert.ok(esDesc.toLowerCase().includes(h), `/es desc missing "${h}" -> ${esDesc}`);
 }
 assert.ok(esSrc.includes('title="Generador de Temas Aleatorios y Temas al Azar"'), "/es H1 aligned");
 assert.ok(esSrc.includes("compactMobileHero"), "/es compactMobileHero intact");
 assert.ok(esSrc.includes('mv-content mv-content-home'), "/es Mediavine semantic main class intact");
-assert.ok(esSrc.includes('dateModified: "2026-12-18"'), "/es dateModified fresh");
+assert.ok(esSrc.includes('dateModified: "2026-12-28"'), "/es dateModified fresh");
 assert.ok(esSrc.includes('canonical: "/es"') && esSrc.includes('hreflangAlternates("/")'), "/es canonical/hreflang intact");
 assert.equal((esSrc.match(/"@type":\s*"FAQPage"/g) || []).length, 1, "/es must have exactly one FAQPage schema");
 assert.ok(
@@ -145,18 +145,18 @@ const trSrc = read("src/app/tr/page.tsx");
 const trTitle = extractConst(trSrc, "TITLE");
 const trDesc = extractConst(trSrc, "DESCRIPTION");
 assert.ok(trTitle.length >= 50 && trTitle.length <= 58, `/tr title ${trTitle.length}/50-58: ${trTitle}`);
-assert.ok(trDesc.length >= 140 && trDesc.length <= 148, `/tr desc ${trDesc.length}/140-148: ${trDesc}`);
+assert.ok(trDesc.length >= 140 && trDesc.length <= 155, `/tr desc ${trDesc.length}/140-155: ${trDesc}`);
 assert.ok(trTitle.startsWith("Rastgele Konu Seçici:"), `/tr title prefix: ${trTitle}`);
 assert.ok(!trTitle.includes("| RandomTopics") && !trTitle.includes("| Random Topics"), "/tr must not append brand suffix");
 assert.match(trSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/tr must use title.absolute");
-for (const h of ["Rastgele Konu Seçici", "72", "Ücretsiz", "Türkçe Konu", "Tek Tıkla"]) {
+for (const h of ["Rastgele Konu Seçici", "72", "Türkçe Konu", "Çark", "Tek Tıkla"]) {
   assert.ok(trTitle.includes(h), `/tr title missing "${h}" -> ${trTitle}`);
 }
-for (const h of ["ücretsiz rastgele konu seçici", "tek tıkla", "72 türkçe", "sohbet", "münazara", "sunum", "6 kategori", "tekrarsız deste", "kayıt yok"]) {
+for (const h of ["ücretsiz rastgele konu seçici", "çark", "tek tıkla", "72 türkçe", "sohbet", "münazara", "sunum", "araştırma", "6 kategori", "tekrarsız deste", "kayıt yok"]) {
   assert.ok(trDesc.toLowerCase().includes(h), `/tr desc missing "${h}" -> ${trDesc}`);
 }
 assert.ok(trSrc.includes('title="Rastgele Konu Seçici: 72 Ücretsiz Türkçe Konu"'), "/tr H1 aligned");
-assert.ok(trSrc.includes('dateModified="2026-12-18"'), "/tr dateModified fresh");
+assert.ok(trSrc.includes('dateModified="2026-12-28"'), "/tr dateModified fresh");
 assert.ok(trSrc.includes('alternates: { canonical: path, languages: hreflangAlternates("/") }'), "/tr canonical/hreflang intact");
 assert.equal((trSrc.match(/<FaqSchema\b/g) || []).length, 0, "/tr delegates single <FaqSchema> to TurkishToolPage");
 const trFaqCount = (trSrc.match(/question:\s*"/g) || []).length;
