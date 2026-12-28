@@ -104,6 +104,7 @@ const expected = [
   "/scattergories-list-generator",
   "/seating-chart-generator",
   "/speech",
+  "/spin-the-bottle",
   "/spin-the-wheel",
   "/star-wars-name-generator",
   "/stopwatch",

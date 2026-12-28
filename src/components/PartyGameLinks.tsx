@@ -5,6 +5,7 @@ const PARTY_GAMES = [
   { href: "/trivia-questions", emoji: "❓", label: "Trivia Questions", detail: "Host mode, timer & scoreboard" },
   { href: "/this-or-that", emoji: "⚖️", label: "This or That", detail: "Fast everyday choices" },
   { href: "/most-likely-to", emoji: "👉", label: "Most Likely To", detail: "Vote on the group" },
+  { href: "/spin-the-bottle", emoji: "🌀", label: "Spin the Bottle", detail: "Clean 2–16 player bottle spinner" },
 ];
 
 export default function PartyGameLinks({ currentPath }: { currentPath: string }) {

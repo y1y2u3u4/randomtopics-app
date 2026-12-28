@@ -1541,6 +1541,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Viking Age Old Norse lexicon, Younger Futhark runes, pronunciation & PNG card" },
     crossLinkOnly: true,
   },
+  {
+    href: "/spin-the-bottle",
+    emoji: "🌀",
+    label: { en: "Spin the Bottle Online" },
+    detail: { en: "2–16 player bottle spinner with 128 clean party, Truth or Dare, NYE 2027 & classroom ideas" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
