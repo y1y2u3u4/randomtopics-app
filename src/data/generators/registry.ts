@@ -1547,6 +1547,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Spin the Bottle Online" },
     detail: { en: "2–16 player bottle spinner with 128 clean party, Truth or Dare, NYE 2027 & classroom ideas" },
   },
+  {
+    href: "/ascii-art-generator",
+    emoji: "⌨️",
+    label: { en: "ASCII Art Generator" },
+    detail: { en: "8 FIGlet & Unicode banner fonts + local Canvas image-to-ASCII with copy & PNG export" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

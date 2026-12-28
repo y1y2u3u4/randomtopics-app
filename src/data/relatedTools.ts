@@ -317,6 +317,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/old-english-translator", label: "Old English Translator", emoji: "📜", blurb: "Browser-local Anglo-Saxon lexicon & phrase translator with pronunciation, reverse lookup & PNG card", groups: ["creative", "text"] },
   { href: "/old-norse-translator", label: "Old Norse Translator", emoji: "ᚱ", blurb: "Browser-local Old Norse lexicon, saga phrases, 16-rune Younger Futhark & downloadable PNG card", groups: ["creative", "text"] },
   { href: "/spin-the-bottle", label: "Spin the Bottle Online", emoji: "🌀", blurb: "2–16 player virtual bottle spinner with 128 clean party, Truth or Dare, NYE 2027 & classroom ideas", groups: ["party", "classroom"] },
+  { href: "/ascii-art-generator", label: "ASCII Art Generator", emoji: "⌨️", blurb: "Zero-AI 8-font FIGlet text banner & browser-local Canvas image-to-ASCII converter with PNG export", groups: ["text", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
