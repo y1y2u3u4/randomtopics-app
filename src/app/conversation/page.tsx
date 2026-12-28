@@ -219,7 +219,8 @@ export default function ConversationPage() {
                 Even close friends can fall into conversational ruts. Break the pattern with hypothetical
                 questions (&quot;If you could live in any era, when?&quot;), nostalgia prompts, or deep
                 questions about life goals. For fresh ideas,
-                explore <Link prefetch={false} href="/topics/random-questions-to-ask-friends" className="text-[var(--neon-cyan)] hover:underline">random questions to ask friends</Link>.
+                explore <Link prefetch={false} href="/topics/random-questions-to-ask-friends" className="text-[var(--neon-cyan)] hover:underline">random questions to ask friends</Link>. Closing out the year together? Try the
+                <Link prefetch={false} href="/end-of-year-questions" className="text-[var(--neon-cyan)] hover:underline"> end of year questions</Link>.
               </p>
 
               <h4 className="text-base font-semibold text-[var(--neon-pink)] pt-2">With Family</h4>

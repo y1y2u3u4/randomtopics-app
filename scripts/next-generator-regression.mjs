@@ -38,6 +38,7 @@ const expected = [
   "/dnd-loot-generator",
   "/drag-name-generator",
   "/druid-name-generator",
+  "/end-of-year-questions",
   "/es/nombres-de-free-fire",
   "/es/topics/most-likely-to-questions",
   "/family-feud-game-maker",

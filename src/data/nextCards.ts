@@ -313,4 +313,5 @@ NEXT_STEPS["/march-madness-bracket-generator"] = { next: t("/bracket-maker", "Bu
 NEXT_STEPS["/old-english-translator"] = { next: t("/old-norse-translator", "Compare with Old Norse & Younger Futhark", "ᚱ"), collection: t("/fantasy-name-generator", "Generate fantasy character names", "🗡️") };
 NEXT_STEPS["/old-norse-translator"] = { next: t("/viking-name-generator", "Generate authentic Old Norse Viking names", "🛡️"), collection: t("/old-english-translator", "Compare with Anglo-Saxon Old English", "📜") };
 NEXT_STEPS["/spin-the-bottle"] = { next: t("/truth-or-dare", "Play Clean Truth or Dare next", "🎭"), collection: t("/wheel-of-names", "Spin up to 200 names on the Wheel", "🎡") };
+NEXT_STEPS["/end-of-year-questions"] = { next: t("/word-of-the-year-generator", "Pick your word for 2027", "🔤"), collection: t("/new-years-resolution-generator", "Roll realistic 2027 resolutions", "🎆") };
 NEXT_STEPS["/ascii-art-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };

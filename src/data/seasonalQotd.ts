@@ -640,6 +640,7 @@ CHRISTMAS_QOTD_CONFIG.relatedLinks = [
 ];
 NEW_YEAR_QOTD_CONFIG.relatedLinks = [
   ...NEW_YEAR_QOTD_CONFIG.relatedLinks,
+  { label: "End of year questions 2026", href: "/end-of-year-questions", description: "168 year-end reflection questions for you, friends, couples, family, students and work, plus a 7-question recap card." },
   { label: "Word of the year generator", href: "/word-of-the-year-generator", description: "Draw one word for 2027 or answer five questions and compare cards with a friend." },
   { label: "2027 bingo card template", href: "/2027-bingo-card", description: "Interactive 2027 goal bingo card with 168 ideas, 4 themes, PDF/PNG export & friend compare." },
   { label: "2027 prediction generator", href: "/2027-prediction-generator", description: "180 fun 2027 predictions across 5 categories with time capsule lock & PNG share card." },
