@@ -91,9 +91,11 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
   const [category, setCategory] = useState<Category | "all">("all");
   const [difficulty, setDifficulty] = useState<0 | 1 | 2 | 3>(0);
   const [timerLength, setTimerLength] = useState(defaultTimer);
-  const [current, setCurrent] = useState<Word | null>(null);
+  const starter = locale === "en" && !deck ? WORDS[0] : null;
+  const [current, setCurrent] = useState<Word | null>(starter);
+  const [hasDealt, setHasDealt] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [usedKeys, setUsedKeys] = useState<Set<string>>(new Set());
+  const [usedKeys, setUsedKeys] = useState<Set<string>>(new Set(starter ? [starter.w] : []));
   const [secondsLeft, setSecondsLeft] = useState(defaultTimer);
   const [timerState, setTimerState] = useState<"ready" | "running" | "paused" | "complete">("ready");
   const deadline = useRef<number | null>(null);
@@ -205,7 +207,8 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
     if (!pool.length) return;
     const params = { ...eventParams, generator_category: category, generator_difficulty: difficulty || "any", requested_count: 1 };
     track("generate_start", params);
-    if (current) track("repeat_generate", params);
+    if (hasDealt) track("repeat_generate", params);
+    setHasDealt(true);
     const draw = drawUnseen(pool, usedKeys, (word) => word.w);
     const pick = draw.picked[0];
     setUsedKeys(draw.used);
@@ -221,6 +224,9 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
   const timeUp = timerState === "complete";
   const best = Math.max(...scores.slice(0, teamCount || 1));
   const leaderIndex = scores.indexOf(best);
+  const dealButton = (
+    <button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {hasDealt ? t.next : t.deal}</button>
+  );
   const scoreboard = teamCount > 0 && <div data-charades-scoreboard className="mb-4 flex flex-wrap items-center justify-center gap-2">
     {scores.slice(0, teamCount).map((score, index) => <span key={index} className={`rounded-xl border px-3 py-2 text-sm tabular-nums ${index === turn ? selectedClass : "border-white/10 text-[var(--text-secondary)]"}`}>{teamName(index)} <strong className="text-lg">{score}</strong></span>)}
     <button type="button" onClick={() => { setScores([0, 0, 0, 0]); setTurn(0); setTurnNote(""); track("score_reset", eventParams); }} className={`${buttonClass} ${idleClass}`}>{t.resetScores}</button>
@@ -247,6 +253,7 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
               {!hidden && <p className="text-xs text-[var(--text-muted)]">{resultCategory?.emoji} {resultCategory?.label} · {DIFFICULTIES[current.d].label}</p>}
             </> : <p className="text-base sm:text-lg text-[var(--text-muted)]">{t.empty}</p>}
           </div>
+          {starter && !big && <div className="mt-3">{dealButton}</div>}
           {current && <button type="button" aria-pressed={hidden} onClick={() => {
             setHidden(!hidden); track(hidden ? "charades_word_reveal" : "charades_word_hide", eventParams);
           }} className={`${buttonClass} ${idleClass} mt-4`}>{hidden ? t.reveal : t.hide}</button>}
@@ -269,7 +276,7 @@ export default function CharadesGenerator({ locale = "en", deck }: { locale?: "e
           {big && <div className="mt-6 flex justify-center"><button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {current ? t.next : t.deal}</button></div>}
         </div>
         <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <button type="button" onClick={deal} className="btn-generate disabled:opacity-40" disabled={!pool.length}>🎭 {current ? t.next : t.deal}</button>
+          {!starter && dealButton}
           <button type="button" onClick={enterBig} className={`${buttonClass} ${idleClass}`} data-charades-fullscreen>{t.fullscreen}</button>
           {pool.length > 0 && <PrintButton heading={t.printHeading} items={pool.map((word) => `${word.w} — ${DIFFICULTIES[word.d].label}`)} intro={deckLevels ? `${pool.length} words · ${category === "all" ? t.allCategories : CATEGORIES.find((item) => item.id === category)?.label ?? ""} · ${DIFFICULTIES[difficulty].label}. Print and cut into cards.` : t.printIntro(pool.length, category === "all" ? t.allCategories : CATEGORIES.find((item) => item.id === category)?.label ?? "", DIFFICULTIES[difficulty].label)} label={t.printLabel} />}
         </div>

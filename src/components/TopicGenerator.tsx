@@ -270,6 +270,7 @@ export default function TopicGenerator({
   }, [contentSource, generatedTopics, locale]);
 
   const coachEnabled = speechFeedback && locale === "en" && process.env.NEXT_PUBLIC_SPEECH_COACH_ENABLED === "true";
+  const conversationPreview = locale === "es" && initialMode === "conversation" && !initialCategory;
   const showModeSelector = !initialMode;
   const showCategorySelector = !initialCategory;
 
@@ -296,7 +297,10 @@ export default function TopicGenerator({
             {directAnswer}
           </p>
         ) : null}
-        {heroLinks}
+        {conversationPreview && !hasGenerated && (
+          <p className="mt-3 font-semibold">¿Qué fue lo mejor que te pasó esta semana?</p>
+        )}
+        {!conversationPreview && heroLinks}
       </div>
 
       {/* Controls */}
@@ -320,6 +324,7 @@ export default function TopicGenerator({
               : (locale === "es" ? "Elegir filtros y cantidad" : "Choose filters & count")}
           </button>
         </div>
+        {conversationPreview && heroLinks}
         <div id={filtersId} className={`${showFilters ? "block" : "hidden sm:block"} space-y-7`}>
         {/* Mode selector */}
         {showModeSelector && (

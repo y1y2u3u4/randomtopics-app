@@ -172,7 +172,10 @@ export type WheelOfNamesOptions = {
 
 export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOptions } = {}) {
   const locale: WheelLocale = extended?.locale === "es" ? "es" : "en";
-  const ui = WHEEL_UI[locale];
+  const letterWheel = extended?.pageId === "ruleta_de_letras";
+  const ui = letterWheel
+    ? { ...WHEEL_UI.es, pressSpin: "Pulsa Girar para elegir una letra", namesExtended: "Letras en la ruleta (", placeholder: "Una letra por línea" }
+    : WHEEL_UI[locale];
   const starter = extended?.preset ?? (locale === "es" ? SAMPLE_ES : SAMPLE);
   const quick = extended?.quick ?? (locale === "es" ? QUICK_ES : QUICK);
   const savedKey = locale === "es" ? SAVED_KEY_ES : SAVED_KEY;
@@ -349,6 +352,9 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     <section className="max-w-4xl mx-auto px-4 sm:px-6">
       <div className="glass-card p-4 sm:p-8 grid md:grid-cols-2 gap-6 items-start">
         <div className="flex flex-col">
+          {letterWheel && text === starter && !winner && !spins && !spinning && (
+            <p className="mb-3 text-center">Letra para empezar: <strong>M</strong> · Marta, mono, mesa.</p>
+          )}
           {(classroomAttendance ? names.length >= 2 && shownEntries.length >= 1 : shownEntries.length >= 2) ? (
             <div className="order-2 w-full max-w-[250px] sm:max-w-[320px] mx-auto">
             <SpinWheel segments={segments} target={target} onDone={done} ariaLabel={ui.aria(shownEntries.length)} />

@@ -245,6 +245,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
         : "border-[rgba(255,255,255,0.08)] text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"
     }`;
 
+  const previewFirst = locale === "en" && (toolType === "last_name_generator" || toolType === "random_country_generator");
   const shown = results.length ? results : [];
 
   return (
@@ -278,7 +279,7 @@ export default function GeneratorUI(props: GeneratorUIProps) {
           </p>
         </div>
 
-        <div aria-live="polite" className={shown.length > 0 ? "order-2 mt-5" : "order-4 mt-5"} data-generator-results>
+        <div aria-live="polite" className={shown.length > 0 || previewFirst ? "order-2 mt-5" : "order-4 mt-5"} data-generator-results>
           {shown.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 text-center">
               <p className="text-[var(--text-muted)] text-sm mb-3">{strings.empty}</p>
@@ -286,8 +287,9 @@ export default function GeneratorUI(props: GeneratorUIProps) {
                 <ul className="text-left max-w-md mx-auto space-y-2 opacity-70">
                   {preview.map((r) => (
                     <li key={r.key} className="text-sm text-[var(--text-secondary)]">
-                      <strong className="text-[var(--text-primary)]">{r.title}</strong>
+                      <strong className="text-[var(--text-primary)]">{previewFirst && r.emoji ? r.emoji + " " : ""}{r.title}</strong>
                       {r.subtitle ? ` · ${r.subtitle}` : ""}
+                      {previewFirst && toolType === "last_name_generator" && r.detail ? ` — ${r.detail}` : ""}
                     </li>
                   ))}
                 </ul>

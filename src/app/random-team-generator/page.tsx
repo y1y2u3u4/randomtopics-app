@@ -163,6 +163,7 @@ export default function RandomTeamGeneratorPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li>Classroom group work, debates and review games — pair it with our <Link prefetch={false} href="/debate" className={linkClass}>debate topic generator</Link>.</li>
             <li>PE lessons, five-a-side football, pickup basketball and office sports days.</li>
+            <li>For a geography quiz, use the <Link prefetch={false} href="/random-country-generator" className={linkClass}>random country generator</Link> to give each team a flag and ask for the capital.</li>
             <li>Trivia nights, escape rooms and party games like <Link prefetch={false} href="/charades" className={linkClass}>charades</Link>.</li>
             <li>Breakout rooms in online meetings and workshop tables.</li>
             <li>Grouping a class? The <Link prefetch={false} href="/random-group-generator" className={linkClass}>random group generator</Link> keeps chosen students together or apart and hands out group roles.</li>

@@ -1,3 +1,4 @@
+import { CharadesAnswer } from "@/components/GeneratorAnswers";
 import { FREE_RULE, POPULAR_GENERATORS } from "@/data/popularGenerators";
 
 /**
@@ -20,6 +21,7 @@ export default function AnswerFirst({
   const others = POPULAR_GENERATORS.filter((g) => g.href !== path);
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-6" aria-labelledby="answer-first">
+      {path === "/charades" && <div className="mb-4"><CharadesAnswer /></div>}
       <div className="glass-card p-5 sm:p-6 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
         <h2 id="answer-first" className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">{question}</h2>
         <p>{answer}</p>

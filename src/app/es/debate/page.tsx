@@ -108,6 +108,7 @@ export default function DebatePageEs() {
                 nuestra guía de <Link prefetch={false} href="/es/topics/debate-topics-for-students" className="text-[var(--neon-cyan)] hover:underline">temas de debate para estudiantes</Link>.
               </p>
 
+              <p>Para calentar antes del debate, giren la <Link prefetch={false} href="/es/ruleta-de-letras" className="text-[var(--neon-cyan)] hover:underline">ruleta de letras</Link> y busquen un argumento que empiece con esa inicial. Con la M, por ejemplo, pueden empezar con «Me preocupa que…».</p>
               <h3
                 className="text-lg font-semibold text-[var(--text-primary)] pt-3"
                 style={{ fontFamily: "var(--font-display)" }}

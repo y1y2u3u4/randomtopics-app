@@ -1,3 +1,4 @@
+import { GeneratorAnswer } from "@/components/GeneratorAnswers";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import SubEntryFor from "@/components/subs/SubEntryFor";
@@ -109,6 +110,7 @@ export default function GeneratorPageShell(props: Props) {
             )}
 
             {children}
+            <GeneratorAnswer path={path} />
             <TryOneMoreBar path={path} />
             {NEXT_GENERATORS[path] && <NextGenerator path={path} />}
             <SubEntryFor path={path} />
