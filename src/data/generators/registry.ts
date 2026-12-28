@@ -1115,6 +1115,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "5-in-1 % of number, % change, discount/tax/tip & reverse % with formula steps" },
   },
   {
+    href: "/phone-down-challenge",
+    emoji: "📵",
+    label: { en: "Phone Down Challenge" },
+    detail: { en: "One QR code for a phone-free dinner or a solo focus timer" },
+  },
+  {
     href: "/imposter-game",
     emoji: "🕵️",
     label: { en: "Imposter Word Game" },

@@ -4,7 +4,7 @@ export const evergreenPaths = [
   "/mcu-team-generator", "/charades/actions", "/charades/adults", "/es/charades/adultos",
 ];
 
-export const partyPaths = ["/super-bowl-prop-bets", "/valentines-day-bingo", "/leprechaun-trap-ideas", "/all-about-my-mom-printable"];
+export const partyPaths = ["/phone-down-challenge", "/super-bowl-prop-bets", "/valentines-day-bingo", "/leprechaun-trap-ideas", "/all-about-my-mom-printable"];
 
 export function assertSitemap(entries) {
   const urls = new Set(entries.map(({ url }) => url));
