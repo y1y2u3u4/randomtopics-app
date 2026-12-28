@@ -1,11 +1,16 @@
 import type { ToyPlayNextItem } from "@/components/toy/ToyPlayNextBar";
 
-// Curated 3-card "Play Next" toy recommendations for the Top 3 core tools.
-// Every target is an uncooled, high-RPM US English interactive tool.
-export const TOY_PLAY_NEXT: Record<
-  "/wheel-of-names" | "/random-marvel-character-generator" | "/question-of-the-day",
-  readonly ToyPlayNextItem[]
-> = {
+// Curated 3-card "Play Next" toy recommendations for upgraded doodles.toys tools.
+// Every target is an active, high-RPM US English interactive tool (zero banned routes).
+export type ToyPlayNextRoute =
+  | "/wheel-of-names"
+  | "/random-marvel-character-generator"
+  | "/question-of-the-day"
+  | "/random-movie-generator"
+  | "/random-country-generator"
+  | "/aesthetic-bio-maker";
+
+export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
     {
       href: "/coin-flip",
@@ -72,6 +77,75 @@ export const TOY_PLAY_NEXT: Record<
       emoji: "🎡",
       title: "Wheel of Names",
       tagline: "Spin to pick who answers",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-movie-generator": [
+    {
+      href: "/wheel-of-names",
+      emoji: "🎡",
+      title: "Wheel of Names",
+      tagline: "Spin who picks tonight's film",
+      accent: "#ffe234",
+    },
+    {
+      href: "/question-of-the-day",
+      emoji: "✨",
+      title: "Question of the Day",
+      tagline: "Daily poll & warm-up debate",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/my-9-movies",
+      emoji: "🎞️",
+      title: "My 9 Movies Grid",
+      tagline: "Build & share your 3×3 favorites",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-country-generator": [
+    {
+      href: "/random-city-generator",
+      emoji: "🏙️",
+      title: "Random City Picker",
+      tagline: "World cities with flags & maps",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/wheel-of-names",
+      emoji: "🎡",
+      title: "Wheel of Names",
+      tagline: "Spin a bucket-list trip wheel",
+      accent: "#ffe234",
+    },
+    {
+      href: "/question-of-the-day",
+      emoji: "✨",
+      title: "Question of the Day",
+      tagline: "Daily poll & instant streak",
+      accent: "#ff2d78",
+    },
+  ],
+  "/aesthetic-bio-maker": [
+    {
+      href: "/aesthetic-username-generator",
+      emoji: "🌸",
+      title: "Aesthetic Usernames",
+      tagline: "Soft & cute handles for IG/TikTok",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/fancy-text-generator",
+      emoji: "🔤",
+      title: "Fancy Text Fonts",
+      tagline: "40+ copy-paste Unicode styles",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/question-of-the-day",
+      emoji: "💬",
+      title: "Question of the Day",
+      tagline: "Daily prompt for stories & bios",
       accent: "#ffe234",
     },
   ],
