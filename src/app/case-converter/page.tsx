@@ -122,6 +122,7 @@ export default function CaseConverterPage() {
         { href: "/random-sentence-generator", label: "Random Sentence Generator" },
         { href: "/freaky-font-generator", label: "Freaky Font Generator" },
         { href: "/instagram-font-generator", label: "Instagram Font Generator" },
+        { href: "/ascii-art-generator", label: "ASCII Art Generator" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={

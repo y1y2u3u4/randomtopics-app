@@ -119,6 +119,7 @@ export default function CharacterCounterPage() {
         { href: "/percentage-calculator", label: "Percentage Calculator (5-in-1)" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
         { href: "/instagram-font-generator", label: "Instagram Font Generator" },
+        { href: "/ascii-art-generator", label: "ASCII Art Generator" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={

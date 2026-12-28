@@ -12,6 +12,7 @@ const { NEXT_GENERATORS } = load("src/data/nextGenerator.ts");
 const expected = [
   "/age-calculator",
   "/art-prompt-generator",
+  "/ascii-art-generator",
   "/auto-loan-calculator",
   "/bakery-name-generator",
   "/bingo-card-generator",

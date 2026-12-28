@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { load } from "./lib/load-typescript.mjs";
+import { assertSitemap } from "./lib/assert-sitemap.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
 
@@ -251,7 +252,7 @@ console.log(`PASS 3/4: Metadata (title=${TITLE.length}c, desc=${DESCRIPTION.leng
 // =========================================================================
 // Sitemap & EN_ONLY_PATHS & adPublicPaths.json
 assert.ok(EN_ONLY_PATHS.has("/spin-the-bottle"), "/spin-the-bottle must be in EN_ONLY_PATHS");
-assert.equal(sitemap.length, 664, `Expected 664 sitemap URLs, got ${sitemap.length}`);
+assertSitemap(sitemap);
 assert.ok(sitemap.some((e) => e.url === "https://randomtopics.app/spin-the-bottle"), "sitemap missing /spin-the-bottle");
 assert.ok(sitemap.every((e) => !/localhost/i.test(e.url)), "sitemap must not contain localhost");
 

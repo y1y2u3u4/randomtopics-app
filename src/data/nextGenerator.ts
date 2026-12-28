@@ -102,6 +102,7 @@ const WIZARD_NAME = card("/wizard-name-generator", "Wizard Name Generator", "�
 const FREAKY_FONT = card("/freaky-font-generator", "Freaky Font Generator", "𝓕");
 const INSTAGRAM_FONT = card("/instagram-font-generator", "Instagram Font Generator", "✨");
 const FANCY_TEXT = card("/fancy-text-generator", "Fancy Text Generator", "✍️");
+const PIXEL_FONT = card("/pixel-font-generator", "Pixel Font Generator", "👾");
 const ROBLOX_FONT = card("/roblox-font-generator", "Roblox Font Generator", "🎮");
 const DND_CHARACTER = card("/dnd-character-generator", "D&D Character Generator", "🐉");
 const DND_NAME = card("/dnd-name-generator", "D&D Name Generator", "⚔️");
@@ -261,4 +262,5 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/god-name-generator": [FANTASY_WORLD, DND_NAME, WIZARD_NAME],
   "/random-4-digit-number-generator": [RANDOM_NUMBER, RANDOM_PASSWORD, DICE_ROLLER],
   "/roast-me-in-one-sentence": [YO_MAMA, MOST_LIKELY_TO, INCORRECT_QUOTE],
+  "/ascii-art-generator": [PIXEL_FONT, FANCY_TEXT, CASE_CONVERTER],
 };

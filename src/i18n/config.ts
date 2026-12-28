@@ -414,6 +414,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/old-english-translator",
   "/old-norse-translator",
   "/spin-the-bottle",
+  "/ascii-art-generator",
   "/superhero-character-builder",
   "/word-of-the-year-generator",
   "/random-city-generator",
