@@ -7,6 +7,12 @@ import { track } from "@/lib/track";
 import { parseNames } from "@/lib/randomGenerators";
 import { secureInt, weightedIndex } from "@/lib/generators/secure";
 import { buildWheelShareParams, effectiveWeight, parseWheelShareParams, resolveImportedWeights } from "@/lib/wheelWeights";
+import { launchToyConfetti } from "@/lib/toy/confetti";
+import { playToyClick, playToyTick, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderWheelWinnerCardBlob } from "@/lib/toy/shareCard";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
 import {
   EMPTY_ATTENDANCE,
   getAttendanceSummary,
@@ -60,6 +66,10 @@ const WHEEL_UI = {
     clear: "Clear",
     linkCopied: "Link copied ✓",
     copyLink: "Copy link to this wheel",
+    saveCard: "Save winner card",
+    cardSaved: "1080×1350 card saved ✓",
+    cardCopiedSaved: "Card copied & saved ✓",
+    cardBusy: "Rendering…",
     savedLists: "Saved lists (kept in this browser)",
     nameThis: "Name this list",
     listName: "List name",
@@ -114,6 +124,10 @@ const WHEEL_UI = {
     clear: "Vaciar",
     linkCopied: "Enlace copiado ✓",
     copyLink: "Copiar enlace de esta ruleta",
+    saveCard: "Guardar tarjeta PNG",
+    cardSaved: "Tarjeta 1080×1350 guardada ✓",
+    cardCopiedSaved: "Tarjeta copiada y guardada ✓",
+    cardBusy: "Creando…",
     savedLists: "Listas guardadas (se quedan en este navegador)",
     nameThis: "Ponle nombre a la lista",
     listName: "Nombre de la lista",
@@ -198,6 +212,8 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   const [history, setHistory] = useState<string[]>([]);
   const [tally, setTally] = useState<Record<string, number>>({});
   const [flash, setFlash] = useState("");
+  const [cardBusy, setCardBusy] = useState(false);
+  const [cardMsg, setCardMsg] = useState("");
   const names = useMemo(() => parseNames(text).slice(0, MAX), [text]);
   const summary = useMemo(() => getAttendanceSummary(names, attendance), [names, attendance]);
   const activeEntries = useMemo<ClassRosterEntry[]>(
@@ -287,11 +303,13 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
   };
   const spin = () => {
     if (!canSpin) return;
+    playToyClick();
     const index = useWeights
       ? weightedIndex(activeEntries.map((e) => weightOf(e.name)))
       : secureInt(activeEntries.length);
     setFrozen(activeEntries);
     setWinner("");
+    setCardMsg("");
     setSpinning(true);
     setTarget({ index, nonce: Date.now() });
   };
@@ -309,6 +327,8 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     setSpins((n) => n + 1);
     setSpinning(false);
     setFrozen(null);
+    playToyWin();
+    launchToyConfetti({ originY: 0.34 });
     if (removeWinner) {
       if (classroomAttendance) {
         setAttendance((prev) => markPickedStudent(prev, entry.index, names.length));
@@ -320,7 +340,28 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     if (extended) track(`${extended.pageId}_use`, { ...ev, result_count: 1, entries: activeEntries.length });
   };
   const flashMsg = (m: string) => { setFlash(m); window.setTimeout(() => setFlash(""), 1500); };
+  const saveWinnerCard = async () => {
+    if (!winner || cardBusy) return;
+    playToyClick();
+    setCardBusy(true);
+    try {
+      const blob = await renderWheelWinnerCardBlob({ winner, entries: names, spinCount: Math.max(1, spins), locale });
+      const res = await exportToyCardBlob(
+        blob,
+        `wheel-winner-${Date.now()}.png`,
+        `🎡 Wheel of Names winner: ${winner} — https://randomtopics.app/wheel-of-names`,
+      );
+      if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
+        setCardMsg(res.status === "copied_and_downloaded" ? ui.cardCopiedSaved : ui.cardSaved);
+        window.setTimeout(() => setCardMsg(""), 2400);
+        track("toy_share_card", { ...ev, share_method: res.status });
+      }
+    } finally {
+      setCardBusy(false);
+    }
+  };
   const share = async () => {
+    playToyClick();
     const url = `${window.location.origin}${window.location.pathname}${buildWheelShareParams(names, { pro, useWeights, weights, removeWinner })}`;
     if (await copyText(url)) { flashMsg("link"); track("copy_result", ev); if (extended) track(`${extended.pageId}_share`, { ...ev, share_method: "link" }); }
   };
@@ -343,7 +384,8 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     setImportMsg(ui.imported(res.names.length, file.name.slice(0, 40)));
   };
   const tallyRows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-  const btn = "px-3 py-1.5 rounded-lg text-xs border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors";
+  const btn = "toy-press px-3 py-1.5 rounded-lg text-xs border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors";
+  const showPlayNext = extended?.pageId === "wheel_of_names";
 
   return (
     <section className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -351,7 +393,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
         <div className="flex flex-col">
           {(classroomAttendance ? names.length >= 2 && shownEntries.length >= 1 : shownEntries.length >= 2) ? (
             <div className="order-2 w-full max-w-[250px] sm:max-w-[320px] mx-auto">
-            <SpinWheel segments={segments} target={target} onDone={done} ariaLabel={ui.aria(shownEntries.length)} />
+            <SpinWheel segments={segments} target={target} onDone={done} onTick={playToyTick} onWheelClick={canSpin ? spin : undefined} ariaLabel={ui.aria(shownEntries.length)} />
             </div>
           ) : classroomAttendance && summary.allAbsent ? (
             <div data-all-absent-state className="order-2 aspect-square w-full max-w-[250px] sm:max-w-[320px] mx-auto rounded-full border-2 border-dashed border-amber-400/50 bg-amber-500/5 flex flex-col items-center justify-center text-center p-6 sm:p-8 gap-3">
@@ -384,13 +426,35 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           ) : (
             <div className={`${extended ? "order-2 " : ""}aspect-square max-w-[360px] mx-auto rounded-full border-2 border-dashed border-white/15 flex items-center justify-center text-center p-8 text-[var(--text-muted)]`}>{ui.needTwo}</div>
           )}
-          <div className="text-center order-3 mt-3 min-h-16" aria-live="polite">
-            {spinning ? <p className="text-xl text-[var(--text-muted)]">{ui.spinning}</p>
-              : winner ? <><p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{ui.winner}</p><p className="text-3xl sm:text-4xl font-extrabold gradient-text break-words" style={{ fontFamily: "var(--font-display)" }} data-wheel-winner>{winner}</p></>
+          <div className="text-center order-3 mt-3 min-h-[116px] flex flex-col items-center justify-center" aria-live="polite">
+            {spinning ? <p className="text-xl font-semibold text-[var(--neon-cyan)] animate-pulse">{ui.spinning}</p>
+              : winner ? (
+                <div key={`${winner}-${spins}`} className="toy-reveal toy-winner-glow w-full rounded-2xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-3">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--neon-yellow)]">🏆 {ui.winner} · #{spins}</p>
+                  <p className="mt-0.5 text-3xl sm:text-4xl font-extrabold gradient-text break-words" style={{ fontFamily: "var(--font-display)" }} data-wheel-winner>{winner}</p>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={saveWinnerCard}
+                      disabled={cardBusy}
+                      data-toy-share-card="wheel_of_names"
+                      className="toy-press inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/45 bg-[rgba(0,229,255,0.12)] px-3.5 py-1.5 text-xs font-bold text-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.2)] disabled:opacity-60"
+                    >
+                      <span aria-hidden="true">📸</span>
+                      <span>{cardBusy ? ui.cardBusy : cardMsg || ui.saveCard}</span>
+                    </button>
+                  </div>
+                </div>
+              )
               : <p className="text-[var(--text-muted)]">{ui.pressSpin}</p>}
           </div>
           {/* Keep Spin CTA at top of wheel column on both mobile & desktop so bottom adhesion ads never occlude it. */}
-          <div className="flex justify-center order-1 mb-3"><button type="button" className="btn-generate" disabled={!canSpin} onClick={spin}>🎡 {winner ? ui.spinAgain : ui.spin}</button></div>
+          <div className="flex justify-center order-1 mb-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" className="btn-generate toy-press" disabled={!canSpin} onClick={spin}>🎡 {winner ? ui.spinAgain : ui.spin}</button>
+              <ToySoundToggle toolType={ev.tool_type} locale={locale} />
+            </div>
+          </div>
         </div>
         <div>
           <label htmlFor="wheel-names" className="block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">{extended ? ui.namesExtended : ui.names}{names.length}{names.length >= MAX ? `, max ${MAX}` : ""})</label>
@@ -517,6 +581,15 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           <p className="text-xs text-[var(--text-muted)] mt-3">{extended ? ui.privacyExtended : ui.privacy}{ui.fair}</p>
         </div>
       </div>
+      {showPlayNext && (
+        <ToyPlayNextBar
+          from="/wheel-of-names"
+          toolType="wheel_of_names"
+          items={TOY_PLAY_NEXT["/wheel-of-names"]}
+          heading="Play Next · More Crowd Favorites"
+          locale={locale}
+        />
+      )}
     </section>
   );
 }

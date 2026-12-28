@@ -4,6 +4,9 @@ import { qotdChoices } from "@/data/qotdAnswers";
 import { localDayKey } from "@/lib/qotd/vote";
 import { recordCheckIn, untilTomorrow, type Streak } from "@/lib/qotd/streak";
 import { track } from "@/lib/track";
+import { launchToyConfetti } from "@/lib/toy/confetti";
+import { playToyClick, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderQotdShareCardBlob } from "@/lib/toy/shareCard";
 
 // Daily ritual under today's question: answer (anonymous vote), see how
 // everyone answered, keep a streak, share a card, and a countdown to the
@@ -25,48 +28,6 @@ function voterId() {
     try { localStorage.setItem(VOTER_KEY, id); } catch { /* per-visit id */ }
   }
   return id;
-}
-function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
-  const lines: string[] = [];
-  let line = "";
-  for (const word of text.split(" ")) {
-    const next = line ? `${line} ${word}` : word;
-    if (ctx.measureText(next).width > width && line) { lines.push(line); line = word; } else line = next;
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-async function shareCardBlob(question: string, answer: string, dateLabel: string, streak: number, agreed: number | null) {
-  const size = 1080, canvas = document.createElement("canvas");
-  canvas.width = size; canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-  const bg = ctx.createLinearGradient(0, 0, size, size);
-  bg.addColorStop(0, "#0b1026"); bg.addColorStop(0.55, "#1d1145"); bg.addColorStop(1, "#3b0d3a");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
-  const glow = ctx.createRadialGradient(size * 0.85, size * 0.1, 0, size * 0.85, size * 0.1, 520);
-  glow.addColorStop(0, "rgba(0,229,255,0.28)"); glow.addColorStop(1, "rgba(0,229,255,0)");
-  ctx.fillStyle = glow; ctx.fillRect(0, 0, size, size);
-  const font = getComputedStyle(document.body).fontFamily || "sans-serif";
-  ctx.fillStyle = "#00e5ff"; ctx.font = `700 34px ${font}`;
-  ctx.fillText(`QUESTION OF THE DAY · ${dateLabel.toUpperCase()}`, 80, 130);
-  ctx.fillStyle = "#ffffff"; ctx.font = `700 64px ${font}`;
-  const qLines = wrap(ctx, question, size - 160).slice(0, 6);
-  qLines.forEach((line, i) => ctx.fillText(line, 80, 240 + i * 80));
-  const top = 240 + qLines.length * 80 + 50;
-  ctx.fillStyle = "rgba(255,255,255,0.08)";
-  ctx.beginPath(); ctx.roundRect(80, top, size - 160, 190, 28); ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.font = `600 32px ${font}`;
-  ctx.fillText("My answer", 120, top + 62);
-  ctx.fillStyle = "#ffd166"; ctx.font = `700 52px ${font}`;
-  ctx.fillText(wrap(ctx, answer, size - 240)[0] ?? answer, 120, top + 135);
-  ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.font = `500 34px ${font}`;
-  const facts = [agreed !== null ? `${agreed}% answered the same` : "", streak > 1 ? `🔥 ${streak}-day streak` : ""].filter(Boolean).join("   ·   ");
-  if (facts) ctx.fillText(facts, 80, top + 270);
-  ctx.fillStyle = "#ffffff"; ctx.font = `700 36px ${font}`;
-  ctx.fillText("What's yours? randomtopics.app/question-of-the-day", 80, size - 90);
-  return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
 }
 
 export default function QotdDailyRitual({ questionIndex, question, dateLabel, source = "qotd_hub" }: { questionIndex: number; question: string; dateLabel: string; source?: string }) {
@@ -131,6 +92,12 @@ export default function QotdDailyRitual({ questionIndex, question, dateLabel, so
     write(ANSWERS_KEY, Object.fromEntries(Object.entries(answers).sort().slice(-14)));
     const checkedIn = recordCheckIn(read<Streak>(STREAK_KEY) ?? streak, key);
     write(STREAK_KEY, checkedIn); setStreak(checkedIn);
+    if (first) {
+      playToyWin();
+      launchToyConfetti({ originY: 0.42, count: 44 });
+    } else {
+      playToyClick();
+    }
     track("qotd_answer", { tool_type: "question_of_the_day", content_source: source, answer_choice: choice, first_today: first, streak_days: checkedIn.count, locale: "en" });
     try {
       const res = await fetch("/api/qotd/vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ day: key, q: questionIndex, choice, voter: voterId() }) });
@@ -146,23 +113,26 @@ export default function QotdDailyRitual({ questionIndex, question, dateLabel, so
 
   async function shareCard() {
     if (mine === null) return;
-    const blob = await shareCardBlob(question, choices[mine], dateLabel, streak.count, counts && total ? pct(counts[mine]) : null);
-    if (!blob) { setStatus("This browser cannot create the image."); return; }
-    const file = new File([blob], `question-of-the-day-${day}.png`, { type: "image/png" });
+    playToyClick();
+    const blob = await renderQotdShareCardBlob({
+      question,
+      badge: `Question of the Day · ${dateLabel}`,
+      answer: choices[mine],
+      agreedPct: counts && total ? pct(counts[mine]) : null,
+      streakDays: streak.count,
+    });
     const text = `Question of the day: ${question}\nMy answer: ${choices[mine]}\nWhat's yours? https://randomtopics.app/question-of-the-day`;
-    try {
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text });
-        track("qotd_share_card", { tool_type: "question_of_the_day", content_source: source, share_method: "native", locale: "en" });
-        return;
-      }
-    } catch (error) { if ((error as Error)?.name === "AbortError") return; }
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url; link.download = file.name; link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("Card saved as an image. Post it with your answer.");
+    const res = await exportToyCardBlob(blob, `question-of-the-day-${day || "today"}.png`, text);
+    if (res.status === "aborted") return;
+    if (res.status === "failed") { setStatus("This browser cannot create the image."); return; }
+    if (res.status === "native") {
+      track("qotd_share_card", { tool_type: "question_of_the_day", content_source: source, share_method: "native", locale: "en" });
+      track("toy_share_card", { tool_type: "question_of_the_day", share_method: "native", locale: "en" });
+      return;
+    }
+    setStatus(res.status === "copied_and_downloaded" ? "1080×1350 card copied & saved. Post it with your answer." : "1080×1350 card saved. Post it with your answer.");
     track("qotd_share_card", { tool_type: "question_of_the_day", content_source: source, share_method: "download", locale: "en" });
+    track("toy_share_card", { tool_type: "question_of_the_day", share_method: res.status, locale: "en" });
   }
 
   if (!choices.length) return null;
@@ -175,8 +145,8 @@ export default function QotdDailyRitual({ questionIndex, question, dateLabel, so
       {choices.map((label, i) => {
         const chosen = mine === i, showBar = mine !== null && counts && total > 0;
         return <button key={label} type="button" onClick={() => answer(i)} disabled={busy} aria-pressed={chosen}
-          className={`relative min-h-11 overflow-hidden rounded-xl border px-3 py-2 text-left text-sm transition-colors ${chosen ? "border-[var(--neon-cyan)] text-[var(--text-primary)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}>
-          {showBar && <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-[rgba(0,229,255,0.12)]" style={{ width: `${pct(counts[i])}%` }} />}
+          className={`toy-press relative min-h-11 overflow-hidden rounded-xl border px-3 py-2 text-left text-sm transition-colors ${chosen ? "border-[var(--neon-cyan)] text-[var(--text-primary)]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40"}`}>
+          {showBar && <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-[rgba(0,229,255,0.14)] transition-[width] duration-500 ease-out" style={{ width: `${pct(counts[i])}%` }} />}
           <span className="relative flex items-center justify-between gap-2"><span>{chosen ? "✓ " : ""}{label}{showBar && top === i ? " · top answer" : ""}</span>{showBar && <span className="text-xs font-semibold">{pct(counts[i])}%</span>}</span>
         </button>;
       })}
@@ -185,7 +155,7 @@ export default function QotdDailyRitual({ questionIndex, question, dateLabel, so
       {counts && total > 0 ? `${total.toLocaleString("en-US")} anonymous ${total === 1 ? "answer" : "answers"} so far today. Tap another choice to change yours.` : resultsDown ? "Everyone's answers are not available right now; yours is saved in this browser." : "Counting answers…"}
     </div>}
     {mine !== null && <div className="mt-3 flex flex-wrap gap-2">
-      <button type="button" onClick={shareCard} className="min-h-11 rounded-xl border border-[var(--neon-cyan)]/40 px-4 py-2 text-sm font-semibold text-[var(--neon-cyan)]">🖼️ Share my answer card</button>
+      <button type="button" onClick={shareCard} className="toy-press min-h-11 rounded-xl border border-[var(--neon-cyan)]/40 bg-[rgba(0,229,255,0.08)] px-4 py-2 text-sm font-semibold text-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.15)]">🖼️ Share my answer card</button>
     </div>}
     <p className="mt-2 text-xs text-[var(--neon-cyan)]" role="status">{status}</p>
     <p className="mt-3 border-t border-white/10 pt-3 text-xs text-[var(--text-secondary)]">
