@@ -38,6 +38,12 @@ function fixture(blocked = false) {
     if(id==='@/data/questionOfTheDay')return questions;
     if(id==='@/lib/topicPool')return pool;
     if(id==='@/lib/track')return {track:(name,params)=>events.push({name,params})};
+    if(id==='@/lib/toy/sfx')return {playToyClick(){},playToyFlip(){},playToyTick(){},playToyWin(){}};
+    if(id==='@/lib/toy/confetti')return {launchToyConfetti(){}};
+    if(id==='@/lib/toy/shareCard')return {renderQotdShareCardBlob:async()=>null,exportToyCardBlob:async()=>({status:'failed'})};
+    if(id==='@/components/toy/ToySoundToggle')return {default:'sound-toggle'};
+    if(id==='@/components/toy/ToyPlayNextBar')return {default:'play-next'};
+    if(id==='@/data/toyPlayNext')return {TOY_PLAY_NEXT:{'/question-of-the-day':[]}};
     return require(id);
   },target,target.exports,{setTimeout:fn=>{fn();return 1;},setInterval:fn=>{refresh=fn;return 2;},clearTimeout(){},clearInterval(){}},{getItem:key=>storage.get(key)||null,setItem:(key,value)=>{if(blocked)throw Error('blocked');storage.set(key,value);}});
   const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];

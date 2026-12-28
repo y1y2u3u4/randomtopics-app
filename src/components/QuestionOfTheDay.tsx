@@ -16,6 +16,11 @@ import {
   parseQotdPreference,
 } from "@/data/questionOfTheDay";
 import { track } from "@/lib/track";
+import { playToyClick, playToyFlip } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderQotdShareCardBlob } from "@/lib/toy/shareCard";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
 
 interface QuestionOfTheDayProps {
   /** Server-computed (UTC) index so today's question is in the static HTML. */
@@ -46,6 +51,9 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
   const [category, setCategory] = useState<QotdCategory | "all">("all");
   const [randomQ, setRandomQ] = useState<{ q: string; c: QotdCategory } | null>(null);
   const [used, setUsed] = useState<Set<string>>(new Set());
+  const [drawCount, setDrawCount] = useState(0);
+  const [cardBusy, setCardBusy] = useState(false);
+  const [cardMsg, setCardMsg] = useState("");
 
   useEffect(() => {
     try { dailyCategoryRef.current = parseQotdPreference(localStorage.getItem("rt-qotd-daily-category")); } catch { /* Keep the in-memory choice when storage is blocked. */ }
@@ -70,6 +78,7 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
 
   const deal = useCallback(() => {
     if (pool.length === 0) return;
+    playToyFlip();
     if (randomQ) track("repeat_generate", { tool_type: "question_of_the_day", content_source: "qotd_hub", locale: "en" });
     track("generate_start", {
       tool_type: "question_of_the_day",
@@ -82,6 +91,8 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
     const pick = draw.picked[0];
     setUsed(draw.used);
     setRandomQ(pick);
+    setDrawCount((n) => n + 1);
+    setCardMsg("");
     setTimeout(revealCard, 0);
     track("generate_success", {
       tool_type: "question_of_the_day",
@@ -95,6 +106,7 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
   }, [pool, used, category, randomQ, todayIdx]);
 
   const changeCategory = useCallback((nextCategory: QotdCategory | "all") => {
+    playToyClick();
     setCategory(nextCategory);
     track("filter_select", {
       tool_type: "question_of_the_day",
@@ -108,6 +120,32 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
   const shown = randomQ ?? QOTD_QUESTIONS[todayIdx];
   const catMeta = shown ? QOTD_CATEGORIES.find((c) => c.id === shown.c) : null;
   const isToday = randomQ === null;
+
+  const saveQuestionCard = useCallback(async () => {
+    if (!shown || cardBusy) return;
+    playToyClick();
+    setCardBusy(true);
+    try {
+      const badge = isToday ? `Question of the Day · ${dateLabel}` : `Random Question of the Day`;
+      const blob = await renderQotdShareCardBlob({
+        question: shown.q,
+        badge,
+        categoryLabel: catMeta ? `${catMeta.emoji} ${catMeta.label}` : undefined,
+      });
+      const res = await exportToyCardBlob(
+        blob,
+        `qotd-card-${Date.now()}.png`,
+        `💬 ${badge}\n${shown.q}\nhttps://randomtopics.app/question-of-the-day`,
+      );
+      if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
+        setCardMsg(res.status === "copied_and_downloaded" ? "Card copied & saved ✓" : "1080×1350 card saved ✓");
+        window.setTimeout(() => setCardMsg(""), 2400);
+        track("toy_share_card", { tool_type: "question_of_the_day", share_method: res.status, locale: "en" });
+      }
+    } finally {
+      setCardBusy(false);
+    }
+  }, [shown, cardBusy, isToday, dateLabel, catMeta]);
 
   function chooseDailyCategory(value: QotdCategory | "all") {
     dailyCategoryRef.current = value;
@@ -131,31 +169,34 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
   return (
     <section id="qotd-generator" aria-label="Daily and random question generator" className="max-w-3xl mx-auto px-4 sm:px-6 scroll-mt-24">
       <div className="glass-card p-6 sm:p-8">
-        <label className="mb-4 block text-sm text-[var(--text-secondary)]">
-          Today’s question for
-          <select value={dailyCategory} onChange={(event) => chooseDailyCategory(event.target.value as QotdCategory | "all")} className="mt-2 block min-h-11 w-full rounded-xl border border-white/15 bg-[var(--bg-primary)] px-3 py-3">
-            <option value="all">Everyone · mixed categories</option>
-            {QOTD_CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-          </select>
-        </label>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <label className="min-w-0 flex-1 text-sm text-[var(--text-secondary)]">
+            Today’s question for
+            <select value={dailyCategory} onChange={(event) => chooseDailyCategory(event.target.value as QotdCategory | "all")} className="mt-2 block min-h-11 w-full rounded-xl border border-white/15 bg-[var(--bg-primary)] px-3 py-3">
+              <option value="all">Everyone · mixed categories</option>
+              {QOTD_CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
+          <ToySoundToggle toolType="question_of_the_day" locale="en" className="shrink-0 mb-0.5" />
+        </div>
         <p className="mb-4 text-xs leading-relaxed text-[var(--text-muted)]">One question per local day in your chosen category. We remember your choice in this browser; you can change it any time.</p>
         <p role="status" className="mb-3 text-xs text-[var(--neon-cyan)]">{preferenceStatus}</p>
         {/* Question card */}
         <div
           ref={cardRef}
-          className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)] p-6 sm:p-8 text-center min-h-[11rem] flex flex-col items-center justify-center"
+          className={`rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)] p-6 sm:p-8 text-center min-h-[11rem] flex flex-col items-center justify-center ${drawCount > 0 && !isToday ? "toy-winner-glow border-[var(--neon-cyan)]/35" : ""}`}
           aria-live="polite"
         >
           {shown ? (
             <motion.div
-              key={shown.q + (isToday ? "-t" : "-r")}
+              key={`${shown.q}-${isToday ? "t" : `r-${drawCount}`}`}
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22 }}
-              className="flex flex-col items-center gap-4"
+              className={`flex flex-col items-center gap-4 ${drawCount > 0 && !isToday ? "toy-card-flip" : ""}`}
             >
               <h2 className="text-xs uppercase tracking-widest text-[var(--neon-cyan)]">
-                {isToday ? `✨ Today's Question · ${dateLabel}` : "🎲 Random Question"}
+                {isToday ? `✨ Today's Question · ${dateLabel}` : `🎲 Random Question${drawCount > 1 ? ` · #${drawCount}` : ""}`}
               </h2>
               <p
                 className="text-xl sm:text-3xl font-semibold text-[var(--text-primary)] leading-snug max-w-xl"
@@ -191,6 +232,18 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
             isPostGenerate={!isToday}
             showSavedLink
           />
+          <div className="mt-2.5 flex justify-center">
+            <button
+              type="button"
+              onClick={saveQuestionCard}
+              disabled={cardBusy}
+              data-toy-share-card="question_of_the_day"
+              className="toy-press inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--neon-pink)]/45 bg-[rgba(255,45,120,0.1)] px-4 py-1.5 text-xs font-bold text-[var(--neon-pink)] hover:bg-[rgba(255,45,120,0.18)] disabled:opacity-60"
+            >
+              <span aria-hidden="true">📸</span>
+              <span>{cardBusy ? "Rendering…" : cardMsg || "Save 1080×1350 card"}</span>
+            </button>
+          </div>
         </div> : null}
 
         <p className="mt-3 text-center text-xs text-[var(--text-muted)]">Copy includes the question and an invitation to answer or pass. No signup needed.</p>
@@ -216,7 +269,7 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
           <button
             onClick={() => changeCategory("all")}
             aria-pressed={category === "all"}
-            className={`min-h-11 text-xs px-3 py-1.5 rounded-full border transition-all ${
+            className={`toy-press min-h-11 text-xs px-3 py-1.5 rounded-full border transition-all ${
               category === "all"
                 ? "border-[var(--neon-cyan)] text-[var(--neon-cyan)] bg-[rgba(0,229,255,0.08)]"
                 : "border-[rgba(255,255,255,0.08)] text-[var(--text-muted)] hover:border-[var(--neon-cyan)]/40"
@@ -229,7 +282,7 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
               key={c.id}
               onClick={() => changeCategory(c.id)}
               aria-pressed={category === c.id}
-              className={`min-h-11 text-xs px-3 py-1.5 rounded-full border transition-all ${
+              className={`toy-press min-h-11 text-xs px-3 py-1.5 rounded-full border transition-all ${
                 category === c.id
                   ? "border-[var(--neon-cyan)] text-[var(--neon-cyan)] bg-[rgba(0,229,255,0.08)]"
                   : "border-[rgba(255,255,255,0.08)] text-[var(--text-muted)] hover:border-[var(--neon-cyan)]/40"
@@ -241,13 +294,13 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
         </div>
         {/* Controls for choosing a different question */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
-          <button onClick={deal} className="btn-generate">
+          <button onClick={deal} className="btn-generate toy-press">
             <span>🎲</span> Random Question
           </button>
           {randomQ && (
             <button
-              onClick={() => { setRandomQ(null); track("qotd_return_today", { tool_type: "question_of_the_day", content_source: "qotd_hub", locale: "en" }); }}
-              className="px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors"
+              onClick={() => { playToyClick(); setRandomQ(null); track("qotd_return_today", { tool_type: "question_of_the_day", content_source: "qotd_hub", locale: "en" }); }}
+              className="toy-press px-5 py-2.5 rounded-xl text-sm border border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50 transition-colors"
             >
               ✨ Back to today&apos;s
             </button>
@@ -273,6 +326,12 @@ export default function QuestionOfTheDay({ initialIdx, initialDateLabel }: Quest
           </div>
         </div>
       </div>
+      <ToyPlayNextBar
+        from="/question-of-the-day"
+        toolType="question_of_the_day"
+        items={TOY_PLAY_NEXT["/question-of-the-day"]}
+        heading="Play Next · Keep the Group Talking"
+      />
     </section>
   );
 }
