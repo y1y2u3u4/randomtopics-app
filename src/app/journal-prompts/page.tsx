@@ -1,3 +1,4 @@
+import DirectAnswer from "@/components/DirectAnswer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -14,10 +15,14 @@ import { hreflangAlternates } from "@/i18n/config";
 import SubEntryFor from "@/components/subs/SubEntryFor";
 import TryNext from "@/components/TryNext";
 
+// Old title (rollback, 2026-12-28, 63+16=79 chars): "Journal Prompt Generator — Daily Journal Prompts by Style, Free"
+// Old desc  (rollback, 2026-12-28, 191 chars): "Free journal prompt generator with 95+ reflection prompts — self-discovery, gratitude, morning pages, evening review, goals and creative sparks. One click for today's prompt, printable, no signup."
+const TITLE = `Journal Prompt Generator: ${JOURNAL_PROMPTS.length}+ Daily Reflection Prompts`;
+const DESCRIPTION = `Free daily journal prompt generator with ${JOURNAL_PROMPTS.length}+ reflection prompts in 6 styles: gratitude, morning pages, evening review & goals. Printable, no signup.`;
+
 export const metadata: Metadata = withSocial({
-  title: "Journal Prompt Generator — Daily Journal Prompts by Style, Free",
-  description:
-    "Free journal prompt generator with 95+ reflection prompts — self-discovery, gratitude, morning pages, evening review, goals and creative sparks. One click for today's prompt, printable, no signup.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: [
     "journal prompt generator",
     "journal prompts",
@@ -88,6 +93,9 @@ export default function JournalPromptsPage() {
         </section>
 
         <JournalPromptGenerator />
+        <DirectAnswer question="What is a daily journal prompt generator?">
+          A daily journal prompt generator gives you one focused reflection question in a single click so you can start writing immediately instead of staring at a blank page. Draw from {JOURNAL_PROMPTS.length}+ hand-written prompts across six styles—Self-Discovery, Gratitude, Morning Pages, Evening Reflection, Growth &amp; Goals, and Creative Sparks—printable and free with no signup.
+        </DirectAnswer>
         <TryNext path="/journal-prompts" />
         <div className="max-w-3xl mx-auto px-4 sm:px-6"><SubEntryFor path="/journal-prompts" /></div>
         <p className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 text-center text-sm">
@@ -140,7 +148,13 @@ export default function JournalPromptsPage() {
 
               <p className="pt-2">
                 Want story starters instead of reflection questions? Try the{" "}
-                <Link prefetch={false} href="/writing" className="text-[var(--neon-cyan)] hover:underline">writing prompt generator</Link>.
+                <Link prefetch={false} href="/writing" className="text-[var(--neon-cyan)] hover:underline">writing prompt generator</Link>{" "}
+                or spark a full fictional setting with the{" "}
+                <Link prefetch={false} href="/fantasy-world-generator" className="text-[var(--neon-cyan)] hover:underline">fantasy world generator</Link>.
+                Setting New Year goals too? Turn your reflections into a{" "}
+                <Link prefetch={false} href="/2027-bingo-card" className="text-[var(--neon-cyan)] hover:underline">2027 bingo card template</Link>{" "}
+                or lock a time capsule with our{" "}
+                <Link prefetch={false} href="/2027-prediction-generator" className="text-[var(--neon-cyan)] hover:underline">2027 prediction generator</Link>.
                 Journaling with a partner or group? Our{" "}
                 <Link prefetch={false} href="/topics/deep-questions-to-ask-your-partner" className="text-[var(--neon-cyan)] hover:underline">deep questions for your partner</Link>{" "}
                 and{" "}

@@ -6,9 +6,11 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/fantasy-map-maker";
-const TITLE = "Fantasy Map Maker — Random Fantasy Map Generator, Free PNG";
+// Old title (rollback, 2026-12-28, 58 chars): "Fantasy Map Maker — Random Fantasy Map Generator, Free PNG"
+// Old desc  (rollback, 2026-12-28, 225 chars): "Free random fantasy map generator: one click makes a new continent, island chain or supercontinent with coasts, forests, mountains and named realms. Colored or parchment style, download as PNG, share by map number. No signup."
+const TITLE = "Fantasy Map Maker: Free Random World Map Generator (PNG)";
 const DESCRIPTION =
-  "Free random fantasy map generator: one click makes a new continent, island chain or supercontinent with coasts, forests, mountains and named realms. Colored or parchment style, download as PNG, share by map number. No signup.";
+  "Free random fantasy map maker: generate continents, islands or supercontinents with named realms in 1 click. Color or parchment style, PNG download.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-map-maker", title: TITLE, description: DESCRIPTION, alt: "Fantasy Map Maker — parchment map with compass" });
 
@@ -53,15 +55,23 @@ export default function FantasyMapMakerPage() {
       heading={["Fantasy Map", "Maker"]}
       intro="A new fantasy world in one click — coasts, forests, mountains and named realms. Colored or parchment, download as PNG."
       description={DESCRIPTION}
-      updated="2026-10-11"
+      updated="2026-12-28"
       faq={FAQ}
+      inShort={
+        <>
+          This free browser-based <strong>fantasy map maker</strong> generates a new continent, island archipelago, or supercontinent
+          in one click with coastlines, forests, mountains, and five named realms. Switch between colored terrain and parchment style,
+          share any world by its seed number, or download a clean PNG—no login required.
+        </>
+      }
       related={[
+        { href: "/fantasy-world-generator", label: "Fantasy world generator" },
         { href: "/planet-name-generator", label: "Planet name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
         { href: "/country-name-generator", label: "Country name generator" },
         { href: "/random-character-generator", label: "Random character generator" },
-        { href: "/fantasy-world-generator", label: "Fantasy world generator" },
+        { href: "/writing", label: "Writing prompts generator" },
       ]}
       content={
         <>

@@ -8,8 +8,10 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/fantasy-world-generator";
-const TITLE = `Fantasy World Generator — Full World Ideas with Magic, Factions & Story Hooks`;
-const DESCRIPTION = `Free fantasy world generator: ${WORLD_NAMES.length} world names with meanings, plus land, climate, a magic system with a cost, a central conflict, two factions, a wonder and a story hook. Choose the tone and the size. 10 worlds per click, no sign-up.`;
+// Old title (rollback, 2026-12-28, 77 chars): `Fantasy World Generator — Full World Ideas with Magic, Factions & Story Hooks`
+// Old desc  (rollback, 2026-12-28, 231 chars): `Free fantasy world generator: ${WORLD_NAMES.length} world names with meanings, plus land, climate, a magic system with a cost, a central conflict, two factions, a wonder and a story hook. Choose the tone and the size. 10 worlds per click, no sign-up.`
+const TITLE = `Fantasy World Generator: ${WORLD_NAMES.length} Magic Worlds & Story Hooks`;
+const DESCRIPTION = `Free fantasy world generator: roll ${WORLD_NAMES.length} worlds with land, climate, magic systems, factions & story hooks. 5 tones, 10 per click, free & no signup.`;
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "Fantasy World Generator — world name, magic, factions and story hook" });
 
@@ -70,13 +72,14 @@ export default function FantasyWorldGeneratorPage() {
       heading={["Fantasy World", "Generator"]}
       intro={`Generate a complete fantasy world in one click: a name with its meaning, the land, a magic system with a cost, a conflict, two factions, a wonder and a story hook. Pick a tone, then draw ${WORLD_NAMES.length} different worlds from a hand-written library.`}
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-28"
       faq={FAQ}
       inShort={
         <>
-          A fantasy world generator creates a setting you can build a story or campaign on. This one gives each world a name with a meaning, a
-          geography, a climate, a magic system with a source and a price, a conflict, two factions, a strange wonder and a first story hook,
-          in five tones from high fantasy to whimsical. It is free, needs no sign-up, and you can copy any world.
+          This free <strong>fantasy world generator</strong> builds a complete setting in one click from {WORLD_NAMES.length} named
+          worlds across five tones (high fantasy, dark, steampunk, mythic, whimsical). Every world includes geography, climate, a magic
+          system with a source and cost, a central conflict, two factions, a wonder, and an opening story hook—10 worlds per click, no
+          sign-up required.
         </>
       }
       related={[
@@ -87,6 +90,8 @@ export default function FantasyWorldGeneratorPage() {
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/city-name-generator", label: "City name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
+        { href: "/writing", label: "Writing prompts generator" },
+        { href: "/story-prompt-generator", label: "Story prompt generator" },
       ]}
       content={
         <>

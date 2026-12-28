@@ -139,7 +139,7 @@ export default function JournalPromptGenerator() {
                 )}
               </motion.div>
             ) : (
-              <p className="text-lg text-[var(--text-muted)]">
+              <p className="text-lg text-[var(--text-secondary)]">
                 Pick a style — or leave it on All — and deal your first prompt 📓
               </p>
             )}

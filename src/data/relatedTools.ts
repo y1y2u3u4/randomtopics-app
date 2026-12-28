@@ -308,6 +308,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-recipe-generator", label: "Random Recipe Generator", emoji: "🍳", blurb: "120 curated meal & baking recipes filterable by ingredient keyword, meal type, cuisine, diet & prep time", groups: ["party", "creative"] },
   { href: "/hunger-games-district-quiz", label: "Hunger Games District Quiz", emoji: "🧭", blurb: "Find your district and share your arena advantage", groups: ["creative"] },
   { href: "/hunger-games-name-generator", label: "Hunger Games Name Generator", emoji: "🎟️", blurb: "Original Panem names by district, gender & style", groups: ["names", "creative"] },
+  { href: "/2027-bingo-card", label: "2027 Bingo Card Maker", emoji: "🎯", blurb: "168 New Year goal ideas, 3×3/4×4/5×5 grids, friend compare & printable PDF/PNG", groups: ["party", "creative"] },
   { href: "/2027-prediction-generator", label: "2027 Prediction Generator", emoji: "🔮", blurb: "180 fun 2027 predictions, time capsule lock & PNG card", groups: ["party", "creative"] },
   { href: "/new-year-trivia-generator", label: "New Year Trivia Generator", emoji: "🎆", blurb: "120 original NYE trivia questions, Solo/Party Host scoreboard & printable cards", groups: ["party", "creative"] },
   { href: "/superhero-character-builder", label: "Superhero Character Builder", emoji: "🦸", blurb: "Original superhero OC creator: powers, weaknesses, origins, suit colors, lock/reroll & PNG card", groups: ["creative", "names"] },

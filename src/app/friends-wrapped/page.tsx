@@ -68,6 +68,9 @@ export default function FriendsWrappedIdeasPage() {
       faq={FAQ}
       compactHeroOnMobile
       related={[
+        { href: "/2027-bingo-card", label: "2027 bingo card template (goals)" },
+        { href: "/2027-prediction-generator", label: "2027 prediction generator" },
+        { href: "/new-year-trivia-generator", label: "New Year trivia generator" },
         { href: "/oscar-ballot", label: "2027 Oscar ballot & party scoreboard" },
         { href: "/most-likely-to", label: "Most likely to questions" },
         { href: "/topics/random-questions-to-ask-friends", label: "Questions to ask friends" },
@@ -145,7 +148,10 @@ export default function FriendsWrappedIdeasPage() {
             More for your next hangout:{" "}
             <Link prefetch={false} href="/most-likely-to" className={linkClass}>most likely to questions</Link>,{" "}
             <Link prefetch={false} href="/topics/random-questions-to-ask-friends" className={linkClass}>random questions to ask friends</Link> and{" "}
-            <Link prefetch={false} href="/group-date-ideas" className={linkClass}>group hangout ideas</Link>. Doing a music recap too? Make a{" "}
+            <Link prefetch={false} href="/group-date-ideas" className={linkClass}>group hangout ideas</Link>. Planning the new year with your group too? Build a{" "}
+            <Link prefetch={false} href="/2027-bingo-card" className={linkClass}>2027 bingo card</Link>, seal a{" "}
+            <Link prefetch={false} href="/2027-prediction-generator" className={linkClass}>2027 prediction time capsule</Link>, or host{" "}
+            <Link prefetch={false} href="/new-year-trivia-generator" className={linkClass}>New Year trivia</Link>. Doing a music recap too? Make a{" "}
             <Link prefetch={false} href="/my-9-albums" className={linkClass}>My 9 albums grid</Link>.
           </p>
           <p className="text-xs text-[var(--text-muted)]">Friends Wrapped is an independent idea, not affiliated with or endorsed by Spotify.</p>

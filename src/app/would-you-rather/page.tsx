@@ -106,7 +106,10 @@ export default function WouldYouRatherPage() {
               <a href="/spin-the-wheel" className="text-[var(--neon-cyan)] hover:underline">spin the wheel</a> to pick who goes first.
               For the holidays, play <a href="/would-you-rather/thanksgiving" className="text-[var(--neon-cyan)] hover:underline">Thanksgiving</a>,{" "}
               <a href="/would-you-rather/christmas" className="text-[var(--neon-cyan)] hover:underline">Christmas</a>, or{" "}
-              <a href="/would-you-rather/new-year" className="text-[var(--neon-cyan)] hover:underline">New Year&apos;s Eve would you rather</a>.
+              <a href="/would-you-rather/new-year" className="text-[var(--neon-cyan)] hover:underline">New Year&apos;s Eve would you rather</a>, or build a{" "}
+              <a href="/2027-bingo-card" className="text-[var(--neon-cyan)] hover:underline">2027 bingo card</a>, lock{" "}
+              <a href="/2027-prediction-generator" className="text-[var(--neon-cyan)] hover:underline">2027 predictions</a>, or host{" "}
+              <a href="/new-year-trivia-generator" className="text-[var(--neon-cyan)] hover:underline">New Year trivia</a>.
             </p>
 
             {/* SEO Content */}
