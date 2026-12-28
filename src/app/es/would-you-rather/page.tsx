@@ -115,6 +115,7 @@ export default function WouldYouRatherPageEs() {
                 <li><strong>Círculo clásico:</strong> todos responden la misma pregunta y luego el grupo interroga a quien haya hecho la elección más polémica.</li>
                 <li><strong>Manda la mayoría:</strong> votad a la vez a la de tres; la minoría debe defender su elección durante 30 segundos.</li>
                 <li><strong>Adivina a tu amigo:</strong> intenta acertar qué elegirá la persona de al lado antes de que lo revele. Suma un punto por cada predicción correcta.</li>
+                <li>¿Los dos eligieron lo mismo? Prueben estos <Link prefetch={false} href="/es/conversation" className="text-[var(--neon-cyan)] hover:underline">temas de conversación</Link> para descubrir qué experiencias los llevaron a esa respuesta.</li>
                 <li><strong>Semilla de debate en clase:</strong> usa una pregunta como mini propuesta de escritura persuasiva —un párrafo defendiendo tu bando. Genial como continuación con nuestro <Link prefetch={false} href="/es/debate/middle-school" className="text-[var(--neon-cyan)] hover:underline">generador de debate para secundaria</Link>.</li>
               </ul>
 

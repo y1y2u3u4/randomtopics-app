@@ -110,6 +110,7 @@ export default function FantasyNameGeneratorPage() {
             into nicknames players will actually use, and let the meaning hint at a flaw or a secret. A character whose name means &lsquo;keeper of ash&rsquo; has questions to answer.
           </p>
           <SectionTitle>Go deeper</SectionTitle>
+          <p>For a family of merchants, pair a fantasy first name with a trade or place name from the <Link prefetch={false} href="/last-name-generator" className={linkClass}>last name generator</Link>.</p>
           <p>
             For a single race with longer lists use the <Link prefetch={false} href="/elf-name-generator" className={linkClass}>elf name generator</Link>,
             the <Link prefetch={false} href="/dnd-name-generator" className={linkClass}>D&amp;D name generator</Link> the <Link prefetch={false} href="/viking-name-generator" className={linkClass}>Viking name generator</Link>,

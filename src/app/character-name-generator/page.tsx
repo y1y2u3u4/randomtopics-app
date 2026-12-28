@@ -113,6 +113,7 @@ export default function CharacterNameGeneratorPage() {
             <li>Check the meaning — then decide whether irony or a hint works better.</li>
             <li>Search the full name once so you don&apos;t accidentally name a famous person.</li>
           </ol>
+          <p>Playing a character at a party? Draw an action from the <Link prefetch={false} href="/charades" className={linkClass}>charades generator</Link> and mime it in character while your friends guess.</p>
           <p>Naming a real baby rather than a character? Browse cowboy, country and Southern names with meanings in the <Link prefetch={false} href="/western-baby-name-generator" className={linkClass}>Western baby name generator</Link>.</p>
           <p>Need dozens of ordinary, modern names for background characters or test data? The <Link prefetch={false} href="/fake-name-generator" className={linkClass}>fake name generator</Link> makes up to 100 at once by country, with optional profiles.</p>
           <p>
