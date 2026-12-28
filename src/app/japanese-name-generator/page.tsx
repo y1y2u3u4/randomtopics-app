@@ -12,9 +12,9 @@ import AnswerFirst from "@/components/AnswerFirst";
 import { spreadPick } from "@/data/popularGenerators";
 
 const PATH = "/japanese-name-generator";
-const TITLE = "Japanese Name Generator: Male, Female & Surnames + Kanji";
+const TITLE = "Japanese Name Generator: Random Names, Surnames & Kanji";
 const DESCRIPTION =
-  "Generate male, female & neutral Japanese first and last names with kanji, romaji & meanings. Story & fake Japanese name ideas, instant & free.";
+  "Free random Japanese name generator: real male, female & neutral first and last names with kanji, romaji, meanings & audio. Story & fake names, free.";
 
 const SOCIAL = generatorSocial({ card: "japanese-name-generator", title: TITLE, description: DESCRIPTION, alt: "Japanese Name Generator — cherry blossoms, torii gate and Mount Fuji" });
 
@@ -117,11 +117,11 @@ export default function JapaneseNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Japanese Name Generator"
-      heading={["Japanese Name", "Generator"]}
-      intro={`Random Japanese names in one click: ${JP_GIVEN.length}+ real boy, girl and neutral first names and ${JP_FAMILY.length}+ last names, in kanji, hiragana and romaji — with what the kanji mean. Free, no sign-up.`}
+      heading={["Japanese Name Generator:", "Random Names & Kanji"]}
+      intro={`Roll random Japanese first names and surnames in 1 click: ${JP_GIVEN.length}+ real male, female & neutral given names and ${JP_FAMILY.length}+ family names with kanji, hiragana, romaji, audio & meanings. Free, no signup.`}
       description={DESCRIPTION}
       hero={{ src: "/generators/hero/japanese.webp", alt: "Cherry blossom branches, a red torii gate by a lake and Mount Fuji" }}
-      updated="2026-10-11"
+      updated="2026-12-28"
       faq={[...FAQ, ...faqForSchema(JAPANESE_BOOST.faq)]}
       afterTool={ANSWER}
       related={[

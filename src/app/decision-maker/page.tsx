@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/decision-maker";
-const TITLE = "Decision Maker: Free Instant Wheel, Lots & Yes/No Picker";
+const TITLE = "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No";
 const DESCRIPTION =
-  "Can't decide? Enter custom options to spin a free instant decision wheel, draw lots with no repeats, or flip a yes/no coin. Weighted odds, no login.";
+  "Can't decide? Use this free instant decision wheel & choice maker: spin weighted odds, draw lots with no repeats, or flip yes/no. Free, no login.";
 
 const SOCIAL = generatorSocial({ card: "decision-maker", title: TITLE, description: DESCRIPTION, alt: "Decision maker — a decision wheel, a cup of drawing lots and a yes-or-no coin" });
 
@@ -46,10 +46,10 @@ export default function DecisionMakerPage() {
       locale="en"
       path={PATH}
       name="Decision Maker"
-      heading={["Decision", "Maker"]}
-      intro="Can't decide? Type your options and let the wheel, a cup of lots or a yes-or-no coin choose — weighted if you like, free and no signup."
+      heading={["Decision Maker", "& Choice Wheel"]}
+      intro="Can't decide? Enter your choices and let this free decision maker & choice wheel spin weighted odds, draw lots with no repeats, or flip yes/no — instant, no signup."
       description={DESCRIPTION}
-      updated="2026-12-13"
+      updated="2026-12-28"
       faq={FAQ}
       hero={{ src: "/generators/hero/decide.webp", alt: "A spinning decision wheel, a cup of drawing lots and a tossed coin" }}
       heroHideOnShort

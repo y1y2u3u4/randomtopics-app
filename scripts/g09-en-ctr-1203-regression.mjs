@@ -67,9 +67,10 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Random 4 Digit Number Generator (0000–9999, Free)",
+    // Updated by Wave-47 Item #2352 (2026-12-28)
+    expectedTitle: "Random 4 Digit Number Generator: 0000–9999 PINs (1-Click)",
     expectedDesc:
-      "Generate 1 to 100 random 4-digit numbers (0000–9999 or 1000–9999) with no repeats or weak PINs. Secure browser RNG, free & instant.",
+      "Free 4 digit random number & PIN generator: roll 1–100 codes (0000–9999 or 1000–9999) with no repeats, no weak PINs & 1-click copy. Crypto RNG, free.",
   },
   {
     path: "/writing",

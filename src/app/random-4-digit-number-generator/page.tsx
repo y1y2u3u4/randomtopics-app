@@ -8,9 +8,9 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-4-digit-number-generator";
-const TITLE = "Random 4 Digit Number Generator (0000–9999, Free)";
+const TITLE = "Random 4 Digit Number Generator: 0000–9999 PINs (1-Click)";
 const DESCRIPTION =
-  "Generate 1 to 100 random 4-digit numbers (0000–9999 or 1000–9999) with no repeats or weak PINs. Secure browser RNG, free & instant.";
+  "Free 4 digit random number & PIN generator: roll 1–100 codes (0000–9999 or 1000–9999) with no repeats, no weak PINs & 1-click copy. Crypto RNG, free.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random 4 digit number generator — PIN-style numbers from 0000 to 9999" });
 
@@ -74,10 +74,10 @@ export default function RandomFourDigitNumberGeneratorPage() {
       locale="en"
       path={PATH}
       name="Random 4 Digit Number Generator"
-      heading={["Random 4 Digit Number", "Generator"]}
-      intro="This random 4 digit number generator makes 1 to 100 numbers at once, from 0000–9999 or 1000–9999, with options to skip repeats and weak PINs. Free, private and no sign-up."
+      heading={["Random 4 Digit Number", "& PIN Generator"]}
+      intro="Roll 1 to 100 random 4-digit numbers or PIN codes (0000–9999 or 1000–9999) in 1 click — skip repeats, birth years & weak PINs with local crypto RNG. Free, no login."
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-28"
       faq={FAQ}
       inShort={
         <>
@@ -89,6 +89,9 @@ export default function RandomFourDigitNumberGeneratorPage() {
       related={[
         { href: "/random-number-generator", label: "Random number generator" },
         { href: "/number-randomizer", label: "Number randomizer" },
+        { href: "/1-or-2", label: "1 or 2 picker" },
+        { href: "/random-password-generator", label: "Random password generator" },
+        { href: "/random-string-generator", label: "Random string generator" },
         { href: "/dice-roller", label: "Dice roller" },
         { href: "/random-word-generator", label: "Random word generator" },
       ]}

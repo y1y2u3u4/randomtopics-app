@@ -51,9 +51,10 @@ const pages = [
     path: "/username-generator",
     title: usernameTitle,
     description: usernameDesc,
-    expectedTitle: "Username Generator: Gaming, Cool & Aesthetic Names (Free)",
+    // Updated by Wave-47 Item #2352 (2026-12-28)
+    expectedTitle: "Username Generator: Cool Gaming & Social Usernames (Free)",
     expectedDesc:
-      "Generate unique gaming, social, cool & aesthetic usernames in one click. Customize style, format & keywords to fit any platform. Free, no signup.",
+      "Free username generator: roll cool gaming, cute & aesthetic usernames in 1 click with live Roblox, Discord, TikTok & Instagram rule checks. No login.",
     sitemapToken: "username-generator",
   },
   {

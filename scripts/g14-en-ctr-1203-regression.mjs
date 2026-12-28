@@ -32,9 +32,10 @@ const pages = [
   {
     path: "/decision-maker",
     pageFile: "src/app/decision-maker/page.tsx",
-    expectedTitle: "Decision Maker: Free Instant Wheel, Lots & Yes/No Picker",
+    // Updated by Wave-47 Item #2352 (2026-12-28)
+    expectedTitle: "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No",
     expectedDesc:
-      "Can't decide? Enter custom options to spin a free instant decision wheel, draw lots with no repeats, or flip a yes/no coin. Weighted odds, no login.",
+      "Can't decide? Use this free instant decision wheel & choice maker: spin weighted odds, draw lots with no repeats, or flip yes/no. Free, no login.",
     inSitemap: "decision-maker",
   },
   {

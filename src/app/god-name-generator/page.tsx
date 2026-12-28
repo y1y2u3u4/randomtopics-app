@@ -9,9 +9,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/god-name-generator";
-const TITLE = "God Name Generator: 703 Deity Names & Meanings (Free)";
+const TITLE = "God Name Generator: 703 Goddess & Fantasy Deities (Free)";
 const DESCRIPTION =
-  "Generate 703 original god, goddess & deity names across 12 domains with meanings, epithets & symbols for D&D and fantasy. Free, no signup.";
+  "Free god & goddess name generator: roll 703 original fantasy deity names across 12 domains with meanings, epithets & holy symbols for D&D. No login.";
 
 const SOCIAL = generatorSocial({ card: "fantasy-name-generator", title: TITLE, description: DESCRIPTION, alt: "God Name Generator — gods and goddesses with domains and meanings" });
 
@@ -80,10 +80,10 @@ export default function GodNameGeneratorPage() {
       locale="en"
       path={PATH}
       name="God Name Generator"
-      heading={["God Name", "Generator"]}
-      intro={`Get ${GOD_NAMES.length} god and goddess names across ${GOD_DOMAINS.length} domains, each with a meaning, epithet and holy symbol. Pick domains and a deity type, then generate 10 at a time — free, no sign-up.`}
+      heading={["God & Goddess", "Name Generator"]}
+      intro={`Roll ${GOD_NAMES.length} original fantasy god, goddess & deity names across ${GOD_DOMAINS.length} domains — each with a meaning, epithet & holy symbol for D&D and worldbuilding. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-28"
       faq={FAQ}
       inShort={
         <>
@@ -98,6 +98,9 @@ export default function GodNameGeneratorPage() {
         { href: "/fantasy-world-generator", label: "Fantasy world generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/wizard-name-generator", label: "Wizard name generator" },
+        { href: "/dragonborn-name-generator", label: "Dragonborn name generator" },
+        { href: "/dwarf-name-generator", label: "Dwarf name generator" },
+        { href: "/fantasy-map-maker", label: "Fantasy map maker" },
       ]}
       content={
         <>

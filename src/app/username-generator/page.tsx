@@ -9,9 +9,9 @@ import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
 
 const PATH = "/username-generator";
-const TITLE = "Username Generator: Gaming, Cool & Aesthetic Names (Free)";
+const TITLE = "Username Generator: Cool Gaming & Social Usernames (Free)";
 const DESCRIPTION =
-  "Generate unique gaming, social, cool & aesthetic usernames in one click. Customize style, format & keywords to fit any platform. Free, no signup.";
+  "Free username generator: roll cool gaming, cute & aesthetic usernames in 1 click with live Roblox, Discord, TikTok & Instagram rule checks. No login.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Username Generator — gaming, cute, cool and Instagram usernames" });
 
@@ -85,15 +85,17 @@ export default function UsernameGeneratorPage() {
       locale="en"
       path={PATH}
       name="Username Generator"
-      heading={["Username", "Generator"]}
-      intro="Gaming, cute, cool and Instagram usernames — pick a length and format, and see which platforms each name fits."
+      heading={["Username Generator:", "Cool & Gaming Ideas"]}
+      intro="Roll cool gaming, cute & aesthetic usernames in 1 click — filter by style, length & format with live Roblox, Discord, TikTok & Instagram rule checks."
       description={DESCRIPTION}
-      updated="2026-10-22"
+      updated="2026-12-28"
       faq={FAQ}
       hero={{ src: "/generators/hero/username-generator.webp", alt: "Gamer holding a phone covered in colorful avatar badges" }}
       inShort="Pick a style (gaming, cute, cool or Instagram), set the length, numbers and format, then tap Generate. Every username shows its length and which platforms' rules it fits, so you only try names that will be accepted."
       related={[
+        { href: "/aesthetic-username-generator", label: "Aesthetic username generator" },
         { href: "/discord-name-generator", label: "Discord name generator" },
+        { href: "/stylish-name-generator", label: "Stylish name generator" },
         { href: "/roll-a-username-codes", label: "Roll a Username codes" },
         { href: "/nickname-generator", label: "Nickname generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },

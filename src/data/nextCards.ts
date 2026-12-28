@@ -151,6 +151,12 @@ export const EXTRA_CATEGORY_FAMILIES: NextTool[][] = [
   [t("/icebreaker", "Icebreakers", "🧊"), t("/two-truths-and-a-lie", "Two Truths", "🕵️"), t("/hot-seat-questions", "Hot Seat", "🔥"), t("/morning-meeting-questions", "Morning meeting", "🌅"), t("/question-of-the-day-for-work", "For work", "💼")],
   [t("/funny", "Funny topics", "🤪"), t("/funny-question-of-the-day", "Funny daily", "😄"), t("/topics/funny-conversation-topics", "Funny conversation", "😂"), t("/yo-mama-randomizer", "Yo Mama", "😂"), t("/debate/funny", "Funny debates", "🎤")],
   [t("/random-food-generator", "Random food", "🍜"), t("/food-wheel", "Food wheel", "🎡"), t("/random-recipe-generator", "Random recipes", "🍳"), t("/random-dessert-generator", "Random desserts", "🍰"), t("/random-cocktail-generator", "Random cocktails", "🍹")],
+  [t("/username-generator", "Usernames", "🎮"), t("/aesthetic-username-generator", "Aesthetic usernames", "✨"), t("/discord-name-generator", "Discord names", "💬"), t("/xbox-username-generator", "Xbox gamertags", "🕹️"), t("/stylish-name-generator", "Stylish names", "🖋️")],
+  [t("/japanese-name-generator", "Japanese names", "🇯🇵"), t("/japanese-name-converter", "Katakana converter", "🈷️"), t("/chinese-name-generator", "Chinese names", "🏮"), t("/korean-name-generator", "Korean names", "🇰🇷"), t("/french-name-generator", "French names", "🇫🇷"), t("/italian-name-generator", "Italian names", "🇮🇹")],
+  [t("/decision-maker", "Decision maker", "🧭"), t("/yes-or-no-wheel", "Yes or No wheel", "✅"), t("/heads-or-tails", "Heads or Tails", "🪙"), t("/magic-8-ball", "Magic 8 Ball", "🎱"), t("/random-name-picker", "Name picker", "🎩")],
+  [t("/god-name-generator", "God names", "⚡"), t("/fantasy-name-generator", "Fantasy names", "✨"), t("/dnd-name-generator", "D&D names", "⚔️"), t("/wizard-name-generator", "Wizard names", "🧙"), t("/dragonborn-name-generator", "Dragonborn names", "🐉")],
+  [t("/random-4-digit-number-generator", "4-digit PINs", "🔢"), t("/random-number-generator", "Number generator", "🎯"), t("/number-randomizer", "Number randomizer", "🎲"), t("/1-or-2", "1 or 2 picker", "⚖️"), t("/random-password-generator", "Passwords", "🔐")],
+  [t("/roast-me-in-one-sentence", "One-line roasts", "🔥"), t("/incorrect-quote-generator", "Incorrect quotes", "💬"), t("/hot-seat-questions", "Hot Seat", "🌶️"), t("/most-likely-to", "Most Likely To", "👉"), t("/two-truths-and-a-lie", "Two Truths", "🕵️")],
 ];
 
 // Coin and wheel phrasing pages (2026-10-28).
@@ -176,6 +182,11 @@ NEXT_STEPS["/random-team-generator"] = { next: t("/spin-the-wheel", "Spin the wh
 NEXT_STEPS["/decision-maker"] = { next: t("/spin-the-wheel", "Spin the topic wheel next", "🎡"), collection: t("/yes-or-no-wheel", "Spin the yes or no wheel", "✅") };
 NEXT_STEPS["/number-randomizer"] = { next: t("/1-or-2", "1-tap 1 or 2 picker", "🔢"), collection: t("/random-number-generator", "Random number generator 1–100", "🔢") };
 NEXT_STEPS["/random-number-generator"] = { next: t("/spin-the-wheel", "Spin the wheel instead", "🎡"), collection: t("/number-randomizer", "Pick a number: 1 or 2, 1–10", "🔢") };
+NEXT_STEPS["/username-generator"] = { next: t("/aesthetic-username-generator", "Try aesthetic usernames next", "✨"), collection: t("/discord-name-generator", "Discord & gaming names", "💬") };
+NEXT_STEPS["/japanese-name-generator"] = { next: t("/japanese-name-converter", "Write your name in katakana", "🇯🇵"), collection: t("/chinese-name-generator", "Chinese name generator", "🏮") };
+NEXT_STEPS["/god-name-generator"] = { next: t("/fantasy-world-generator", "Build a world for your pantheon", "🌍"), collection: t("/dnd-name-generator", "More D&D & fantasy names", "⚔️") };
+NEXT_STEPS["/random-4-digit-number-generator"] = { next: t("/random-number-generator", "Pick any custom number range", "🔢"), collection: t("/random-password-generator", "Generate a strong password", "🔐") };
+NEXT_STEPS["/roast-me-in-one-sentence"] = { next: t("/most-likely-to", "Play Most Likely To next", "👉"), collection: t("/yo-mama-randomizer", "648 clean Yo Mama jokes", "😂") };
 
 // ---------------------------------------------------------------- other languages
 export type LocaleCode = "es" | "pt" | "fr" | "tr" | "de" | "ja";
