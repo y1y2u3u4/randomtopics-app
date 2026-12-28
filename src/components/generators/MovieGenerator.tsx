@@ -20,7 +20,7 @@ import {
 const TOOL = "random_movie_generator";
 const PATH = "/random-movie-generator";
 const HISTORY = 6;
-const REEL_DURATION_MS = 460;
+const REEL_DURATION_MS = 380;
 
 const chip = (active: boolean) =>
   `toy-press text-sm px-3 py-1.5 rounded-lg border transition-all ${
