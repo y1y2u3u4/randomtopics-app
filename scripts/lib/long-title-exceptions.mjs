@@ -2,7 +2,6 @@
 // Only the exact page/title pairs below are exempt from the per-test bounds (hard cap 85).
 export const LONG_TITLE_EXCEPTIONS = {
   "/fake-person-generator": "Fake Person Generator: Random People With Personality (Free), No Sign-Up",
-  "/random-learning-topic-generator": "Random Learning Topic Generator — Learn Something New, Free, No Sign-Up",
   "/charades": "Charades Generator: 621 Free Words, Timer & Printable, No Sign-Up",
   "/random-marvel-character-generator": "Random Marvel Character Generator: 337 Heroes, Free Wheel, No Sign-Up",
   "/wheel-of-names": "Wheel of Names: Free Random Name Picker (Spin in 1 Click), No Sign-Up",
