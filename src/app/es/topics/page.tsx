@@ -61,6 +61,7 @@ export default function TopicsIndexPageEs() {
               { href: "/es/ruleta-si-o-no", title: "Ruleta sí o no", detail: "Sí, no o tal vez, con la misma probabilidad" },
               { href: "/es/ruleta-de-letras", title: "Ruleta de letras", detail: "Abecedario con Ñ para Basta o Stop" },
               { href: "/es/ruleta-de-numeros", title: "Ruleta de números", detail: "Del 1 al 20, o el rango que escribas" },
+              { href: "/es/ruleta-de-preguntas", title: "Ruleta de preguntas", detail: "42 preguntas para amigos, parejas o una fiesta" },
             ].map((item) => (
               <Link prefetch={false} key={item.href} href={item.href} className="glass-card p-6 transition-all duration-300 hover:translate-y-[-3px] group hover:border-[var(--neon-cyan)]/40">
                 <h3 className="text-base font-bold mb-2 group-hover:text-[var(--neon-cyan)] transition-colors leading-snug" style={{ fontFamily: "var(--font-display)" }}>{item.title}</h3>

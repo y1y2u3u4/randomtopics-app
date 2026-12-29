@@ -474,6 +474,7 @@ export const ES_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/topics/preguntas-para-mi-novio",
   "/topics/temas-de-conversacion-con-mi-novia",
   "/topics/yo-nunca-nunca-amigos",
+  "/ruleta-de-preguntas",
 ]);
 
 export function isEsOnly(rootPath: string): boolean {

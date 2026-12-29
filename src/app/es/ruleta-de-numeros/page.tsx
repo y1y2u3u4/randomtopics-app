@@ -55,6 +55,7 @@ export default function RuletaDeNumerosPage() {
         { href: "/es/ruleta-de-nombres", label: "Ruleta de nombres" },
         { href: "/es/ruleta-de-letras", label: "Ruleta de letras" },
         { href: "/es/ruleta-si-o-no", label: "Ruleta sí o no" },
+        { href: "/es/ruleta-de-preguntas", label: "Ruleta de preguntas" },
         { href: "/es/spin-the-wheel", label: "Ruleta de temas" },
         { href: "/es/generador-de-equipos-aleatorios", label: "Generador de equipos" },
       ]}

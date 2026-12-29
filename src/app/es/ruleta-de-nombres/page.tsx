@@ -47,6 +47,7 @@ export default function RuletaDeNombresPage() {
       inShort="Un nombre por línea, pulsa Girar y la ruleta cae en un ganador al azar. Activa quitar al ganador para no repetir, mezcla u ordena la lista y copia un enlace que abre la misma ruleta. Es gratis, no pide registro y los nombres no salen de tu navegador."
       related={[
         { href: "/es/ruleta-si-o-no", label: "Ruleta sí o no" },
+        { href: "/es/ruleta-de-preguntas", label: "Ruleta de preguntas" },
         { href: "/es/ruleta-de-letras", label: "Ruleta de letras" },
         { href: "/es/ruleta-de-numeros", label: "Ruleta de números" },
         { href: "/es/spin-the-wheel", label: "Ruleta de temas" },
