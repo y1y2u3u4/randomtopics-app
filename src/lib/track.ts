@@ -114,11 +114,13 @@ const TOY_UPGRADE_EVENT = /^toy_(sfx_toggle|share_card|next_click|play_complete)
 // 2026-12-29: /book-bracket share loop: link opened -> friend answers -> friend has their own -> sends it back.
 // 2026-12-30: /crossword-puzzle-maker: make -> print / share link -> friend opens -> solves.
 const CROSSWORD_EVENT = /^crossword_(generate|shuffle|print|share|open|solved)$/;
+// 2026-12-30: /word-search-maker: make -> print / share link -> friend opens -> finds every word.
+const WORD_SEARCH_EVENT = /^word_search_(generate|shuffle|print|share|open|solved)$/;
 
 const BOOK_BRACKET_EVENT = /^book_bracket_(open|answer|invitee_create|complete|share|download)$/;
 
 export function umamiDirectEvent(eventName: string): boolean {
-  return UMAMI_DIRECT_EVENTS.has(eventName) || BOOK_BRACKET_EVENT.test(eventName) || CROSSWORD_EVENT.test(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName) || CUP_DRAW_EVENT.test(eventName) || CFP_BRACKET_EVENT.test(eventName) || HANDOFF_PRESENT_EVENT.test(eventName) || MIXTAPE_REORDER_EVENT.test(eventName) || TRIVIA_PRINT_EVENT.test(eventName) || EMBED_BREAKOUT_EVENT.test(eventName) || BINGO_EVENT.test(eventName) || SQUARES_EVENT.test(eventName) || SCATTERGORIES_EVENT.test(eventName) || TOY_UPGRADE_EVENT.test(eventName);
+  return UMAMI_DIRECT_EVENTS.has(eventName) || BOOK_BRACKET_EVENT.test(eventName) || CROSSWORD_EVENT.test(eventName) || WORD_SEARCH_EVENT.test(eventName) || SMALL_TOOL_EVENT.test(eventName) || PAGE_USE_SHARE_EVENT.test(eventName) || WHEEL_USE_SHARE_EVENT.test(eventName) || NEXT_EVENT.test(eventName) || RESULT_ACTION_EVENT.test(eventName) || SUB_EVENT.test(eventName) || SUB_USAGE_EVENTS.has(eventName) || HOW_WE_SEE_EVENT.test(eventName) || IDIOMS_PRACTICE_EVENT.test(eventName) || CUP_DRAW_EVENT.test(eventName) || CFP_BRACKET_EVENT.test(eventName) || HANDOFF_PRESENT_EVENT.test(eventName) || MIXTAPE_REORDER_EVENT.test(eventName) || TRIVIA_PRINT_EVENT.test(eventName) || EMBED_BREAKOUT_EVENT.test(eventName) || BINGO_EVENT.test(eventName) || SQUARES_EVENT.test(eventName) || SCATTERGORIES_EVENT.test(eventName) || TOY_UPGRADE_EVENT.test(eventName);
 }
 
 /** generate_success count in this browser tab session (drives the Host mode entry). */

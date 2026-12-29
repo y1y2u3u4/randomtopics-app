@@ -18,6 +18,7 @@ export const sitemapAdditions = [
   "/oscar-ballot",
   "/book-bracket",
   "/crossword-puzzle-maker",
+  "/word-search-maker",
   "/march-madness-bracket-generator",
   "/old-english-translator",
   "/old-norse-translator",
