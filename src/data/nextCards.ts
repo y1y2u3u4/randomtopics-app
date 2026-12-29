@@ -310,6 +310,7 @@ NEXT_STEPS["/2027-prediction-generator"] = { next: t("/2027-bingo-card", "Turn p
 NEXT_STEPS["/new-year-trivia-generator"] = { next: t("/2027-prediction-generator", "Lock your 2027 Predictions time capsule", "🔮"), collection: t("/2027-bingo-card", "Build a 2027 Bingo Card", "🎯") };
 NEXT_STEPS["/superhero-character-builder"] = { next: t("/random-marvel-character-generator", "Spin the Random Marvel Character Wheel", "🦸"), collection: t("/random-superpower-generator", "Roll 100+ random superpowers", "⚡") };
 NEXT_STEPS["/oscar-ballot"] = { next: t("/bracket-maker", "Run a movie showdown bracket", "🏆"), collection: t("/random-celebrity-generator", "Play celebrity party charades", "🌟") };
+NEXT_STEPS["/crossword-puzzle-maker"] = { next: t("/bingo-card-generator", "Same word list, as bingo cards", "🎱"), collection: t("/random-word-generator", "Need more words? Random word generator", "🔤") };
 NEXT_STEPS["/book-bracket"] = { next: t("/my-9-books", "Make a grid of the 9 books that made you", "📚"), collection: t("/2027-bingo-card", "Put reading goals on a 2027 bingo card", "🎯") };
 NEXT_STEPS["/march-madness-bracket-generator"] = { next: t("/bracket-maker", "Build a custom 4–64 team bracket", "🏆"), collection: t("/random-nba-team-generator", "Roll random NBA teams & matchups", "🏀") };
 NEXT_STEPS["/old-english-translator"] = { next: t("/old-norse-translator", "Compare with Old Norse & Younger Futhark", "ᚱ"), collection: t("/fantasy-name-generator", "Generate fantasy character names", "🗡️") };

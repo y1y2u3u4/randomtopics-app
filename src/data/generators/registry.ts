@@ -1570,6 +1570,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/crossword-puzzle-maker",
+    emoji: "✏️",
+    label: { en: "Crossword Puzzle Maker" },
+    detail: { en: "Your words and clues into a printable crossword with an answer key. Free PDF, no sign-up" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/book-bracket",
     emoji: "📖",
     label: { en: "Book Bracket" },

@@ -98,6 +98,7 @@ export default function BingoCardGeneratorPage() {
         </>
       }
       related={[
+        { href: "/crossword-puzzle-maker", label: "Crossword puzzle maker" },
         { href: "/valentines-day-bingo", label: "Valentine's Day Bingo" },
         { href: "/super-bowl-bingo", label: "Super Bowl Bingo" },
         { href: "/2027-bingo-card", label: "2027 bingo card template (goals)" },
