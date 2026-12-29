@@ -22,7 +22,10 @@ export type ToyPlayNextRoute =
   | "/random-number-generator"
   | "/last-name-generator"
   | "/oc-name-generator"
-  | "/woman-name-generator";
+  | "/woman-name-generator"
+  | "/random-nba-player-generator"
+  | "/random-theme-generator"
+  | "/warrior-cat-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -483,6 +486,75 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Middle Name Generator",
       tagline: "Pair smooth middle names fast",
       accent: "#ffe234",
+    },
+  ],
+  "/random-nba-player-generator": [
+    {
+      href: "/random-nba-team-generator",
+      emoji: "🏀",
+      title: "Random NBA Team",
+      tagline: "Spin any of the 30 franchises",
+      accent: "#ff6b35",
+    },
+    {
+      href: "/random-mlb-team-generator",
+      emoji: "⚾",
+      title: "Random MLB Team",
+      tagline: "Pick a pro baseball club fast",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/bracket-maker",
+      emoji: "🏆",
+      title: "Bracket Maker",
+      tagline: "Run a 2–64 team showdown",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-theme-generator": [
+    {
+      href: "/random-color-generator",
+      emoji: "🎨",
+      title: "Random Color Picker",
+      tagline: "Instant hex swatches & palettes",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-drawing-generator",
+      emoji: "✏️",
+      title: "Drawing Ideas",
+      tagline: "Fresh sketch prompts in 1 click",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/art-prompt-generator",
+      emoji: "🖼️",
+      title: "Art Prompt Studio",
+      tagline: "Scene, mood & style combos",
+      accent: "#ffe234",
+    },
+  ],
+  "/warrior-cat-name-generator": [
+    {
+      href: "/dragon-name-generator",
+      emoji: "🐉",
+      title: "Dragon Names",
+      tagline: "Mythic drakes & fire-clan titles",
+      accent: "#ff6b35",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ fantasy & story aliases",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/fantasy-name-generator",
+      emoji: "⚔️",
+      title: "Fantasy Names",
+      tagline: "Elves, realms & epic surnames",
+      accent: "#b14eff",
     },
   ],
 };

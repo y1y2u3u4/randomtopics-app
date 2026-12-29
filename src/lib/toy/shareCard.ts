@@ -2418,6 +2418,645 @@ export async function renderWomanNameCardBlob(input: NameStudioCardInput): Promi
   return canvasToPngBlob(canvas);
 }
 
+export interface NbaDraftCardPlayer {
+  name: string;
+  pos: string;
+  number: number | null;
+  teams: readonly string[];
+  years: string;
+  honors: readonly string[];
+  active: boolean;
+  primaryColor: string;
+  secondaryColor: string;
+  textColor: string;
+}
+
+export interface NbaDraftCardInput {
+  players: readonly NbaDraftCardPlayer[];
+  filterLabel?: string;
+  rollNumber: number;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG card for /random-nba-player-generator.
+ * Unofficial jersey-inspired draft board with zero official logos or domain watermarks.
+ */
+export async function renderNbaDraftCardBlob(input: NbaDraftCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
+  const list = input.players.length
+    ? input.players
+    : [
+        {
+          name: "Random Draft Lineup",
+          pos: "PG",
+          number: 23,
+          teams: ["All-Time Pool"],
+          years: "1950–Present",
+          honors: ["Draft Pick"],
+          active: true,
+          primaryColor: "#ff6b35",
+          secondaryColor: "#ffe234",
+          textColor: "#ffffff",
+        },
+      ];
+  const lead = list[0];
+
+  // Hardwood stadium backdrop tinted by lead player's jersey accent
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b0d17");
+  bg.addColorStop(0.5, "#151126");
+  bg.addColorStop(1, "#090c14");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 340, 20, w / 2, 340, 440);
+  glow.addColorStop(0, `${lead.primaryColor}55`);
+  glow.addColorStop(0.6, `${lead.secondaryColor}20`);
+  glow.addColorStop(1, "rgba(11,13,23,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, 820);
+
+  // Subtle court center-circle arc motif
+  ctx.save();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(w / 2, 330, 230, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Outer card frame
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(255, 107, 53, 0.36)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top header pill
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const topLabel = input.filterLabel
+    ? `NBA DRAFT ROLL #${Math.max(1, input.rollNumber)}  ·  ${input.filterLabel.toUpperCase()}`
+    : `NBA DRAFT ROLL #${Math.max(1, input.rollNumber)}  ·  ${list.length} ${list.length === 1 ? "PICK" : "PICKS"}`;
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 160, ctx.measureText(topLabel).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 102, pillW, 58, 29);
+  ctx.fillStyle = "rgba(255, 107, 53, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 107, 53, 0.5)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd9c7";
+  ctx.fillText(topLabel, w / 2, 131);
+
+  // Lead spotlight player banner
+  roundRectPath(ctx, 88, 196, w - 176, 310, 32);
+  const spotGrad = ctx.createLinearGradient(88, 196, w - 88, 506);
+  spotGrad.addColorStop(0, `${lead.primaryColor}48`);
+  spotGrad.addColorStop(1, "rgba(15, 20, 36, 0.94)");
+  ctx.fillStyle = spotGrad;
+  ctx.fill();
+  ctx.strokeStyle = lead.secondaryColor;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Stylized jersey badge on left side of spotlight
+  const jx = 128;
+  const jy = 236;
+  const jw = 186;
+  const jh = 226;
+  roundRectPath(ctx, jx, jy, jw, jh, 28);
+  ctx.fillStyle = lead.primaryColor;
+  ctx.fill();
+  ctx.strokeStyle = lead.secondaryColor;
+  ctx.lineWidth = 5;
+  ctx.stroke();
+
+  ctx.fillStyle = lead.textColor;
+  ctx.font = `900 ${lead.number !== null ? 92 : 64}px ${family}`;
+  ctx.fillText(lead.number !== null ? `#${lead.number}` : lead.pos, jx + jw / 2, jy + jh / 2 - 8);
+  ctx.font = `800 24px ${mono}`;
+  ctx.fillText(lead.pos, jx + jw / 2, jy + jh - 32);
+
+  // Lead player details on right side
+  ctx.textAlign = "left";
+  const tx = 346;
+  const maxTextW = w - tx - 116;
+
+  let nameSize = 54;
+  ctx.font = `900 ${nameSize}px ${family}`;
+  while (nameSize > 34 && ctx.measureText(lead.name).width > maxTextW) {
+    nameSize -= 3;
+    ctx.font = `900 ${nameSize}px ${family}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(lead.name, tx, 266);
+
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `700 24px ${mono}`;
+  ctx.fillText(`${lead.active ? "ACTIVE" : "RETIRED"}  ·  ${lead.years}`, tx, 322);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `600 25px ${family}`;
+  const teamLine = wrapCanvasLines(ctx, lead.teams.join(" · "), maxTextW, 1)[0] || "";
+  ctx.fillText(teamLine, tx, 368);
+
+  if (lead.honors.length > 0) {
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `700 22px ${family}`;
+    const honorsLine = wrapCanvasLines(ctx, lead.honors.slice(0, 3).join("  •  "), maxTextW, 2);
+    honorsLine.forEach((line, idx) => {
+      ctx.fillText(line, tx, 424 + idx * 32);
+    });
+  }
+
+  // Remaining lineup roster rows (up to 4 additional picks for Starting Five look)
+  ctx.textAlign = "center";
+  const rest = list.slice(1, 5);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(list.length === 5 ? "FULL STARTING FIVE LINEUP" : "REST OF THIS DRAW", w / 2, 558);
+
+    const rowX = 88;
+    const rowW = w - 176;
+    const rowH = 122;
+    const gap = 18;
+    rest.forEach((p, idx) => {
+      const y = 594 + idx * (rowH + gap);
+      roundRectPath(ctx, rowX, y, rowW, rowH, 22);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.fill();
+      ctx.strokeStyle = `${p.primaryColor}80`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Position & number chip
+      roundRectPath(ctx, rowX + 20, y + 22, 96, 78, 16);
+      ctx.fillStyle = p.primaryColor;
+      ctx.fill();
+      ctx.strokeStyle = p.secondaryColor;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = p.textColor;
+      ctx.font = `900 30px ${mono}`;
+      ctx.fillText(p.number !== null ? `#${p.number}` : p.pos, rowX + 68, y + 52);
+      ctx.font = `800 18px ${mono}`;
+      ctx.fillText(p.pos, rowX + 68, y + 82);
+
+      // Name + teams
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 32px ${family}`;
+      const fittedName = wrapCanvasLines(ctx, p.name, rowW - 340, 1)[0] || p.name;
+      ctx.fillText(fittedName, rowX + 138, y + 46);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 22px ${family}`;
+      const sub = `${p.teams.slice(0, 2).join(" · ")}  ·  ${p.years}`;
+      ctx.fillText(wrapCanvasLines(ctx, sub, rowW - 340, 1)[0] || sub, rowX + 138, y + 86);
+
+      // Top honor pill on right
+      if (p.honors[0]) {
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffe234";
+        ctx.font = `700 20px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, p.honors[0], 200, 1)[0] || p.honors[0], rowX + rowW - 26, y + 62);
+      }
+    });
+  } else {
+    // Single-player extended bio box
+    roundRectPath(ctx, 88, 566, w - 176, 490, 30);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `800 26px ${family}`;
+    ctx.fillText("CAREER SNAPSHOT", w / 2, 640);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `700 34px ${family}`;
+    const franchiseLines = wrapCanvasLines(ctx, `Franchises: ${lead.teams.join(", ")}`, w - 280, 2);
+    franchiseLines.forEach((l, i) => ctx.fillText(l, w / 2, 725 + i * 48));
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `600 30px ${family}`;
+    const honorStr = lead.honors.length ? lead.honors.join("  ·  ") : "Curated NBA Draft Pool";
+    const honorLines = wrapCanvasLines(ctx, honorStr, w - 280, 3);
+    honorLines.forEach((l, i) => ctx.fillText(l, w / 2, 865 + i * 46));
+  }
+
+  // Clean watermark-free footer bar
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 108, h - 186, w - 216, 78, 39);
+  ctx.fillStyle = "rgba(255, 107, 53, 0.15)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 107, 53, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd9c7";
+  ctx.font = `800 23px ${family}`;
+  ctx.fillText("UNOFFICIAL FAN DRAFT CARD  ·  ALL 30 FRANCHISES", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface ThemeMoodboardEntry {
+  title: string;
+  subtitle?: string;
+  detail?: string;
+  swatches: readonly string[];
+}
+
+export interface ThemeMoodboardCardInput {
+  entries: readonly ThemeMoodboardEntry[];
+  isShortlist?: boolean;
+  filterLabel?: string;
+  rollNumber: number;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG creative moodboard card for /random-theme-generator.
+ */
+export async function renderThemeMoodboardCardBlob(input: ThemeMoodboardCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const list = input.entries.length
+    ? input.entries
+    : [
+        {
+          title: "Neon Jungle",
+          subtitle: "Party · Bold & loud",
+          detail: "Glow sticks, leafy table runners and animal-print outfits under blacklights.",
+          swatches: ["#ff2d78", "#00e5ff", "#ffe234", "#00ff88"],
+        },
+      ];
+  const lead = list[0];
+  const swatches = lead.swatches.length ? lead.swatches : ["#ff2d78", "#00e5ff", "#ffe234", "#b14eff"];
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090c18");
+  bg.addColorStop(0.5, "#151232");
+  bg.addColorStop(1, "#0b1120");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 310, 24, w / 2, 310, 460);
+  glow.addColorStop(0, `${swatches[0]}45`);
+  glow.addColorStop(0.6, `${swatches[1] ?? "#00e5ff"}1a`);
+  glow.addColorStop(1, "rgba(9,12,24,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, 780);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = `${swatches[0]}66`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const topLabel = input.isShortlist
+    ? `THEME MOODBOARD  ·  ${list.length} SAVED`
+    : input.filterLabel
+      ? `THEME ROLL #${Math.max(1, input.rollNumber)}  ·  ${input.filterLabel.toUpperCase()}`
+      : `CREATIVE THEME MOODBOARD  ·  ROLL #${Math.max(1, input.rollNumber)}`;
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 160, ctx.measureText(topLabel).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 106, pillW, 60, 30);
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  ctx.fill();
+  ctx.strokeStyle = `${swatches[0]}88`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillText(topLabel, w / 2, 136);
+
+  // Mood color palette strip
+  const swatchCount = Math.min(4, swatches.length);
+  const swW = 186;
+  const swGap = 20;
+  const totalSwW = swatchCount * swW + (swatchCount - 1) * swGap;
+  const swStartX = (w - totalSwW) / 2;
+  for (let i = 0; i < swatchCount; i++) {
+    const sx = swStartX + i * (swW + swGap);
+    roundRectPath(ctx, sx, 206, swW, 74, 20);
+    ctx.fillStyle = swatches[i];
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // Lead theme title
+  let leadSize = 86;
+  ctx.font = `900 ${leadSize}px ${serif}`;
+  while (leadSize > 44 && ctx.measureText(lead.title).width > w - 180) {
+    leadSize -= 4;
+    ctx.font = `900 ${leadSize}px ${serif}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  const titleLines = wrapCanvasLines(ctx, lead.title, w - 180, 2);
+  const titleStartY = titleLines.length === 1 ? 366 : 344;
+  titleLines.forEach((line, idx) => ctx.fillText(line, w / 2, titleStartY + idx * (leadSize + 10)));
+
+  if (lead.subtitle) {
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `800 26px ${family}`;
+    ctx.fillText(lead.subtitle.toUpperCase(), w / 2, titleLines.length === 1 ? 452 : 482);
+  }
+
+  // Starter idea panel
+  if (lead.detail) {
+    roundRectPath(ctx, 102, 514, w - 204, 152, 26);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `500 30px ${family}`;
+    const ideaLines = wrapCanvasLines(ctx, lead.detail, w - 270, 3);
+    const ideaStartY = 590 - ((ideaLines.length - 1) * 40) / 2;
+    ideaLines.forEach((line, idx) => ctx.fillText(line, w / 2, ideaStartY + idx * 40));
+  }
+
+  // Bonus themes grid (up to 4 more)
+  const rest = list.slice(1, 5);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(input.isShortlist ? "MORE SHORTLISTED THEMES" : "MORE IDEAS FROM THIS ROLL", w / 2, 718);
+
+    const rowX = 102;
+    const rowW = w - 204;
+    const rowH = 92;
+    const gap = 16;
+    rest.forEach((entry, idx) => {
+      const y = 752 + idx * (rowH + gap);
+      roundRectPath(ctx, rowX, y, rowW, rowH, 20);
+      ctx.fillStyle = "rgba(255,255,255,0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Tiny color dot
+      ctx.beginPath();
+      ctx.arc(rowX + 36, y + rowH / 2, 12, 0, Math.PI * 2);
+      ctx.fillStyle = entry.swatches[0] ?? "#00e5ff";
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 28px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, entry.title, rowW - 110, 1)[0] || entry.title, rowX + 68, y + 34);
+
+      if (entry.subtitle || entry.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `500 20px ${family}`;
+        const sub = entry.detail || entry.subtitle || "";
+        ctx.fillText(wrapCanvasLines(ctx, sub, rowW - 110, 1)[0] || sub, rowX + 68, y + 66);
+      }
+      ctx.textAlign = "center";
+    });
+  }
+
+  // Clean watermark-free footer bar
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#d8f8ff";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText("CURATED CREATIVE THEMES  ·  NO REPEATS", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface WarriorCatCardEntry {
+  title: string;
+  subtitle?: string;
+  detail?: string;
+  accent?: string;
+}
+
+export interface WarriorCatCardInput {
+  entries: readonly WarriorCatCardEntry[];
+  isShortlist?: boolean;
+  filterLabel?: string;
+  rollNumber: number;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG clan warrior card for /warrior-cat-name-generator.
+ */
+export async function renderWarriorCatCardBlob(input: WarriorCatCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const list = input.entries.length
+    ? input.entries
+    : [
+        {
+          title: "Emberclaw",
+          subtitle: "Warrior · Fire & embers",
+          detail: "Ember: glowing orange tabby · -claw: fierce hunter",
+          accent: "#ff6b35",
+        },
+      ];
+  const lead = list[0];
+  const accent = lead.accent || "#00ff88";
+
+  // Starlit forest night sky backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#071019");
+  bg.addColorStop(0.5, "#101e2b");
+  bg.addColorStop(1, "#090f1a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 310, 20, w / 2, 310, 440);
+  glow.addColorStop(0, `${accent}44`);
+  glow.addColorStop(0.6, "rgba(0, 229, 255, 0.12)");
+  glow.addColorStop(1, "rgba(7, 16, 25, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, 780);
+
+  // Subtle starfield dots
+  const stars = [
+    [136, 178, 4], [248, 140, 3], [842, 164, 5], [936, 228, 3],
+    [172, 412, 3], [912, 396, 4], [790, 260, 3], [295, 250, 4],
+  ] as const;
+  for (const [sx, sy, sr] of stars) {
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 232, 145, 0.65)";
+    ctx.fill();
+  }
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = `${accent}66`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const topLabel = input.isShortlist
+    ? `CLAN SHORTLIST  ·  ${list.length} WARRIOR CATS`
+    : input.filterLabel
+      ? `CLAN NAMING ROLL #${Math.max(1, input.rollNumber)}  ·  ${input.filterLabel.toUpperCase()}`
+      : `CLAN NAMING CEREMONY  ·  ROLL #${Math.max(1, input.rollNumber)}`;
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 160, ctx.measureText(topLabel).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 108, pillW, 60, 30);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+  ctx.fill();
+  ctx.strokeStyle = `${accent}88`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2fdf5";
+  ctx.fillText(topLabel, w / 2, 138);
+
+  // Crescent & star clan crest medallion
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(w / 2, 238, 44, 0, Math.PI * 2);
+  ctx.fillStyle = `${accent}26`;
+  ctx.fill();
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 44px ${family}`;
+  ctx.fillText("✦", w / 2, 240);
+  ctx.restore();
+
+  // Lead warrior name
+  let leadSize = 96;
+  ctx.font = `900 ${leadSize}px ${serif}`;
+  while (leadSize > 44 && ctx.measureText(lead.title).width > w - 170) {
+    leadSize -= 4;
+    ctx.font = `900 ${leadSize}px ${serif}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(lead.title, w / 2, 356);
+
+  if (lead.subtitle) {
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `800 26px ${family}`;
+    ctx.fillText(lead.subtitle.replace(/^[^\w]+/, "").toUpperCase(), w / 2, 434);
+  }
+
+  // Lore breakdown box
+  if (lead.detail) {
+    roundRectPath(ctx, 102, 476, w - 204, 160, 26);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `italic 400 28px ${serif}`;
+    const loreLines = wrapCanvasLines(ctx, lead.detail, w - 270, 3);
+    const loreStartY = 556 - ((loreLines.length - 1) * 38) / 2;
+    loreLines.forEach((line, idx) => ctx.fillText(line, w / 2, loreStartY + idx * 38));
+  }
+
+  // Additional clan cats (up to 6 more in 2x3 grid)
+  const rest = list.slice(1, 7);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(input.isShortlist ? "MORE CLAN FAVORITES" : "CLANMATES FROM THIS ROLL", w / 2, 684);
+
+    const padX = 100;
+    const gap = 20;
+    const cardW = (w - padX * 2 - gap) / 2;
+    const cardH = 122;
+    rest.forEach((entry, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = padX + col * (cardW + gap);
+      const y = 716 + row * (cardH + gap);
+
+      roundRectPath(ctx, x, y, cardW, cardH, 20);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 28px ${serif}`;
+      ctx.fillText(wrapCanvasLines(ctx, entry.title, cardW - 42, 1)[0] || entry.title, x + 22, y + 38);
+
+      if (entry.subtitle) {
+        ctx.fillStyle = "#ffe234";
+        ctx.font = `700 18px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.subtitle.replace(/^[^\w]+/, ""), cardW - 42, 1)[0] || entry.subtitle, x + 22, y + 70);
+      }
+      if (entry.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `400 18px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.detail, cardW - 42, 1)[0] || entry.detail, x + 22, y + 98);
+      }
+    });
+    ctx.textAlign = "center";
+  }
+
+  // Clean watermark-free footer bar
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = `${accent}22`;
+  ctx.fill();
+  ctx.strokeStyle = `${accent}66`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText("ORIGINAL CLAN CAT NAMES  ·  KIT TO LEADER", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
