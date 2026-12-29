@@ -50,10 +50,12 @@ const path = "/yo-mama-randomizer";
 // Old desc  (rollback, 2026-12-20 Wave-44 pre-Wave-45, 142 chars): `Free Yo Mama randomizer & Yo Mama joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—no repeats, easy copy, no login.`
 // Old title (rollback, 2026-12-21 Wave-45 #1930, 51 chars): `Yo Mama Randomizer: ${totalJokes} Free Funny Jokes (No Login)`
 // Old desc  (rollback, 2026-12-21 Wave-45 #1930, 147 chars): `Free yo mama randomizer & joke generator: roll ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes across 6 themes—1-click copy, no repeats & no login.`
+// Old title (rollback, 2026-12-21 Wave-46 #1965, 56 chars): `Yo Mama Randomizer: Spin ${totalJokes} Funny Jokes Free (1-Click)`
+// Old desc  (rollback, 2026-12-21 Wave-46 #1965, 145 chars): `Spin this free yo mama randomizer & joke generator: ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—1-click copy, no repeats, no login.`
 const combinations = YO_MAMA_SETUPS.length * YO_MAMA_ENDINGS.length;
 const totalJokes = YO_MAMA_JOKES.length + combinations;
-const title = `Yo Mama Randomizer: Spin ${totalJokes} Funny Jokes Free (1-Click)`;
-const description = `Spin this free yo mama randomizer & joke generator: ${YO_MAMA_JOKES.length} clean funny jokes or ${combinations} absurd remixes in 6 themes—1-click copy, no repeats, no login.`;
+const title = `Yo Mama Randomizer: ${totalJokes} Funny Jokes — Free, No Sign-Up`;
+const description = `Spin ${YO_MAMA_JOKES.length} clean, family-friendly Yo Mama jokes or ${combinations} absurd remixes in 1 tap. Filter 6 themes, save a 1080×1350 PNG card & copy free—no sign-up.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: path, languages: hreflangAlternates(path) },
@@ -80,9 +82,9 @@ export default function Page() {
       <div className="min-w-0 flex-1 xl:max-w-[calc(100%-332px)]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 pb-12">
           <header className="py-3 sm:py-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Instant 1-click yo mama randomizer · {totalJokes} clean jokes &amp; remixes · Free, no login</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--neon-pink)]">Instant 1-click yo mama randomizer · {totalJokes} clean jokes &amp; remixes · Free, no sign-up</p>
             <h1 className="mt-1.5 text-2xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-display)" }}>Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>
-            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Tap Another joke below to spin an instant clean Yo Mama joke from {YO_MAMA_JOKES.length} funny one-liners—or switch to Absurd remix for {combinations} wild combos across 6 themes with 1-click copy and zero repeats.</p>
+            <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">Tap Another joke below to spin {YO_MAMA_JOKES.length} clean, family-friendly Yo Mama one-liners or remix {combinations} playful absurd pairs across 6 themes. Every pick includes 1-click copy, roll history, and a clean 1080×1350 PNG share card—free with no sign-up and zero repeats.</p>
           </header>
           <YoMamaRandomizer />
           <TryOneMoreBar path="/yo-mama-randomizer" />

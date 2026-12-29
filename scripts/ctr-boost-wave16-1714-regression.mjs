@@ -75,10 +75,10 @@ const esConvDesc = esConvSrc.match(/description:\s*\n\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["320 Ideas", "320 Ideas"]) {
+for (const h of ["320 Preguntas", "Sin Registro"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["temas de conversación gratis con 320 preguntas", "copia al instante", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["320 temas de conversación gratis en 1 clic", "tarjeta png 1080×1350", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");

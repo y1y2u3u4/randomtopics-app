@@ -47,9 +47,11 @@ export const metadata: Metadata = {
   // Old desc  (rollback, 2026-12-20 #1883 Wave-42, 146 chars): "¿Sin tema para hablar? Genera 320 temas de conversación al instante (16 categorías) para pareja, amigos, citas o WhatsApp. Gratis y sin registro."
   // Old title (rollback, 2026-12-22 Wave-46 #1987, 57 chars): "Temas de Conversación Gratis: 320 Ideas (Pareja y Amigos)"
   // Old desc  (rollback, 2026-12-22 Wave-46 #1987, 143 chars): "Generador de temas de conversación gratis: 320 preguntas en 16 categorías para pareja, amigos, citas o WhatsApp. Copia en 1 clic, sin registro."
-  title: { absolute: "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)" },
+  // Old title (rollback, 2026-12-22 Wave-47 #1970, 57 chars): "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)"
+  // Old desc  (rollback, 2026-12-22 Wave-47 #1970, 149 chars): "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro."
+  title: { absolute: "Temas de Conversación: 320 Preguntas Gratis, Sin Registro" },
   description:
-    "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro.",
+    "Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp con tarjeta PNG 1080×1350. Sin registro.",
   keywords: [
     "iniciadores de conversación",
     "temas de conversación",
@@ -69,9 +71,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/conversation"),
   },
   openGraph: {
-    title: "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)",
+    title: "Temas de Conversación: 320 Preguntas Gratis, Sin Registro",
     description:
-      "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro.",
+      "Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp con tarjeta PNG 1080×1350. Sin registro.",
     url: `${SITE_URL}/es/conversation`,
     siteName: "Random Topics",
     locale: "es_ES",
@@ -161,7 +163,12 @@ export default function ConversationPageEs() {
           locale="es"
           compactMobileHero
           title="Temas de Conversación Gratis: 320 Ideas para Hablar"
-          subtitle="Elige entre 320 temas de conversación al azar en 16 categorías (pareja, amigos, citas, fiestas o WhatsApp) — pulsa Generar y copia en 1 clic, gratis y sin registro."
+          subtitle="Pulsa Generar para sacar al instante uno de 320 temas de conversación en español filtrados por 16 categorías y profundidad para pareja, amigos o WhatsApp. Copia cada pregunta en 1 clic o guarda una tarjeta PNG 1080×1350 gratis y sin registro."
+          toyMode={{
+            route: "/es/conversation",
+            toolType: "es_conversation",
+            playNextHeading: "Play Next · Sigue Jugando",
+          }}
           heroLinks={
             <nav aria-label="Empieza a conversar" className="mt-3 flex flex-wrap justify-center gap-3 text-sm">
               <a href="#preguntas-para-conversar" className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-[var(--neon-cyan)] hover:underline">Ver 12 preguntas y repreguntas</a>
@@ -399,7 +406,7 @@ export default function ConversationPageEs() {
             name: "Temas de Conversación",
             url: `${SITE_URL}/es/conversation`,
             description:
-              "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro.",
+              "Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp con tarjeta PNG 1080×1350. Sin registro.",
             applicationCategory: "UtilitiesApplication",
             operatingSystem: "Any",
             inLanguage: "es",

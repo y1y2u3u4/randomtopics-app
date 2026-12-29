@@ -33,28 +33,28 @@ const baseline = {
     "Random Country Generator: Pick 1–20 of 195 Countries, Flags & Map"
   ],
   "es/ruleta-de-letras": [
-    "Ruleta de Letras: Abecedario para Basta y Stop (Gratis)",
-    "Ruleta de letras del abecedario con Ñ gratis online. Gira para jugar Basta, Stop o Tutti Frutti, quita letras repetidas y comparte enlace sin registro.",
+    "Ruleta de Letras para Basta y Stop — Gratis, Sin Registro",
+    "Gira la ruleta de letras del abecedario con Ñ para Basta, Stop o Tutti Frutti. Quita repetidas, guarda tarjeta PNG 1080×1350 gratis, sin registro.",
     "Ruleta de letras"
   ],
   "es/conversation": [
-    "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)",
-    "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro.",
+    "Temas de Conversación: 320 Preguntas Gratis, Sin Registro",
+    "Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp con tarjeta PNG 1080×1350. Sin registro.",
     "Temas de Conversación Gratis: 320 Ideas para Hablar"
   ],
   "speech": [
-    "Speech Topic Generator: 296 Free Instant Topics + Timer",
-    "Instant free speech topic generator: get 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & timer. No login.",
+    "Speech Topic Generator: Free Topics & Timer (No Sign-Up)",
+    "Roll 1–10 of 296 persuasive, informative & impromptu speech topics in 1 tap—3-point outlines, 1–5m timer & 1080×1350 PNG card. Free, no sign-up.",
     "Speech Topic Generator: 296 Free Instant Topics & Timer"
   ],
   "yo-mama-randomizer": [
-    "Yo Mama Randomizer: Spin 648 Funny Jokes Free (1-Click)",
-    "Spin this free yo mama randomizer & joke generator: 72 clean funny jokes or 576 absurd remixes in 6 themes—1-click copy, no repeats, no login.",
+    "Yo Mama Randomizer: 648 Funny Jokes — Free, No Sign-Up",
+    "Spin 72 clean, family-friendly Yo Mama jokes or 576 absurd remixes in 1 tap. Filter 6 themes, save a 1080×1350 PNG card & copy free—no sign-up.",
     "Yo Mama Randomizer: Spin 648 Clean & Funny Jokes"
   ],
   "wu-tang-name-generator": [
-    "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)",
-    "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.",
+    "Wu Tang Name Generator: Your Clan Name — Free, No Sign-Up",
+    "Type any name or roll random for a Wu-Tang Clan alias (25,500 combos) with origin legend, 1-click copy & 1080×1350 PNG card. Free, no sign-up.",
     "Wu Tang Name Generator: Free Classic Wu-Tang Clan Name (1-Click Copy)"
   ],
   "character-name-generator": [

@@ -80,8 +80,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu Tang Name Generator",
-    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
-    descHooks: ["Wu Tang Clan", "Wu Tang Clan", "25,500", "No login"],
+    titleHooks: ["Free", "Your Clan Name", "No Sign-Up"],
+    descHooks: ["Wu-Tang Clan", "25,500", "1080×1350 PNG", "no sign-up"],
     h1Check: () =>
       wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("Wutang name generator"),
@@ -94,8 +94,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
-    descHooks: ["Yo Mama randomizer", "joke generator", "72", "576", "1-click copy", "no login"],
+    titleHooks: ["648 Funny Jokes — Free", "648"],
+    descHooks: ["Yo Mama jokes", "absurd remixes", "72", "576", "1080×1350 png card", "no sign-up"],
     h1Check: () =>
       ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
       ymSrc.includes("<FaqSchema"),
@@ -122,8 +122,8 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320 Ideas", "320 Ideas"],
-    descHooks: ["temas de conversación gratis con 320 preguntas", "copia al instante", "16 categorías", "WhatsApp", "sin registro"],
+    titleHooks: ["320 Preguntas", "Sin Registro"],
+    descHooks: ["320 temas de conversación gratis en 1 clic", "tarjeta png 1080×1350", "16 categorías", "WhatsApp", "sin registro"],
     h1Check: () =>
       esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("<FaqSchema"),

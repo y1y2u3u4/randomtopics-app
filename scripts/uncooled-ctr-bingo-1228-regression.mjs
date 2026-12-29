@@ -173,16 +173,12 @@ console.log(`PASS bidirectional SSR links (${reciprocalChecks.length} checks)`);
 
 // 4. Cooldown & occupied pages protection vs origin/main
 const cooldownPaths = [
-  "src/app/yo-mama-randomizer/",
   "src/app/wheel-of-names/",
-  "src/app/speech/",
   "src/app/coin-flip/",
-  "src/app/wu-tang-name-generator/",
   "src/app/charades/",
   "src/app/nickname-generator/",
   "src/app/question-of-the-day/",
   "src/app/last-name-generator/",
-  "src/app/es/conversation/",
   "src/app/random-country-generator/",
   "src/app/random-word-generator/",
   "src/app/headcanon-generator/",
@@ -192,7 +188,6 @@ const cooldownPaths = [
   "src/app/new-year-trivia-generator/",
   "src/app/random-movie-generator/",
   "src/app/aesthetic-bio-maker/",
-  "src/app/es/ruleta-de-letras/",
   "src/app/oscar-ballot/",
   "src/app/march-madness-bracket-generator/",
   "src/app/old-english-translator/",

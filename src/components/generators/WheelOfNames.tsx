@@ -9,7 +9,7 @@ import { secureInt, weightedIndex } from "@/lib/generators/secure";
 import { buildWheelShareParams, effectiveWeight, parseWheelShareParams, resolveImportedWeights } from "@/lib/wheelWeights";
 import { launchToyConfetti } from "@/lib/toy/confetti";
 import { playToyClick, playToyTick, playToyWin } from "@/lib/toy/sfx";
-import { exportToyCardBlob, renderWheelWinnerCardBlob } from "@/lib/toy/shareCard";
+import { exportToyCardBlob, renderRuletaLetrasCardBlob, renderWheelWinnerCardBlob } from "@/lib/toy/shareCard";
 import ToySoundToggle from "@/components/toy/ToySoundToggle";
 import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
 import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
@@ -341,21 +341,45 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     }
     track("generate_success", { ...ev, result_count: 1, entries: activeEntries.length });
     if (extended) track(`${extended.pageId}_use`, { ...ev, result_count: 1, entries: activeEntries.length });
+    if (letterWheel) track("toy_play_complete", { ...ev, action: "letter_spin" });
   };
   const flashMsg = (m: string) => { setFlash(m); window.setTimeout(() => setFlash(""), 1500); };
+  const copyWinnerLetter = async () => {
+    if (!winner) return;
+    playToyClick();
+    if (await copyText(`Letra ganadora: ${winner} — Basta / Stop`)) {
+      flashMsg("winner");
+      track("copy_result", { ...ev, result_type: "letter" });
+    }
+  };
   const saveWinnerCard = async () => {
     if (!winner || cardBusy) return;
     playToyClick();
     setCardBusy(true);
     try {
-      const blob = await renderWheelWinnerCardBlob({ winner, entries: names, spinCount: Math.max(1, spins), locale });
+      const blob = letterWheel
+        ? await renderRuletaLetrasCardBlob({
+            letter: winner,
+            spinCount: Math.max(1, spins),
+            remainingCount: names.length,
+            modeLabel: names.length <= 5 ? "Vocales" : names.length <= 21 ? "Sin letras difíciles" : "Abecedario con Ñ",
+          })
+        : await renderWheelWinnerCardBlob({ winner, entries: names, spinCount: Math.max(1, spins), locale });
       const res = await exportToyCardBlob(
         blob,
-        `wheel-winner-${Date.now()}.png`,
-        `🎡 Wheel of Names winner: ${winner} — https://randomtopics.app/wheel-of-names`,
+        letterWheel ? `ruleta-letra-${winner.toLowerCase()}-${Date.now()}.png` : `wheel-winner-${Date.now()}.png`,
+        letterWheel
+          ? `🎡 Ruleta de Letras · Letra ganadora: ${winner}`
+          : `🎡 Wheel of Names winner: ${winner} — https://randomtopics.app/wheel-of-names`,
       );
       if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
-        setCardMsg(res.status === "copied_and_downloaded" ? ui.cardCopiedSaved : ui.cardSaved);
+        setCardMsg(
+          letterWheel
+            ? "PNG guardada ✓"
+            : res.status === "copied_and_downloaded"
+              ? ui.cardCopiedSaved
+              : ui.cardSaved,
+        );
         window.setTimeout(() => setCardMsg(""), 2400);
         track("toy_share_card", { ...ev, share_method: res.status });
       }
@@ -394,8 +418,14 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     <section className="max-w-4xl mx-auto px-4 sm:px-6">
       <div className="glass-card p-4 sm:p-8 grid md:grid-cols-2 gap-6 items-start">
         <div className="flex flex-col">
-          {letterWheel && text === starter && !winner && !spins && !spinning && (
-            <p className="mb-3 text-center">Letra para empezar: <strong>M</strong> · Marta, mono, mesa.</p>
+          {letterWheel && (
+            <p className="mb-3 min-h-[28px] text-center text-sm text-[var(--text-secondary)]">
+              {text === starter && !winner && !spins && !spinning ? (
+                <>Letra para empezar: <strong className="text-[var(--text-primary)]">M</strong> · Marta, mono, mesa.</>
+              ) : (
+                <>Ronda activa · {names.length} letras en la ruleta</>
+              )}
+            </p>
           )}
           {(classroomAttendance ? names.length >= 2 && shownEntries.length >= 1 : shownEntries.length >= 2) ? (
             <div className="order-2 w-full max-w-[250px] sm:max-w-[320px] mx-auto">
@@ -432,23 +462,33 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           ) : (
             <div className={`${extended ? "order-2 " : ""}aspect-square max-w-[360px] mx-auto rounded-full border-2 border-dashed border-white/15 flex items-center justify-center text-center p-8 text-[var(--text-muted)]`}>{ui.needTwo}</div>
           )}
-          <div className="text-center order-3 mt-3 min-h-[116px] flex flex-col items-center justify-center" aria-live="polite">
+          <div className={`text-center order-3 mt-3 ${letterWheel ? "min-h-[184px]" : "min-h-[116px]"} flex flex-col items-center justify-center`} aria-live="polite">
             {spinning ? <p className="text-xl font-semibold text-[var(--neon-cyan)] animate-pulse">{ui.spinning}</p>
               : winner ? (
                 <div key={`${winner}-${spins}`} className="toy-reveal toy-winner-glow w-full rounded-2xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.06)] px-4 py-3">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--neon-yellow)]">🏆 {ui.winner} · #{spins}</p>
                   <p className="mt-0.5 text-3xl sm:text-4xl font-extrabold gradient-text break-words" style={{ fontFamily: "var(--font-display)" }} data-wheel-winner>{winner}</p>
-                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                  <div className={letterWheel ? "mt-2.5 grid grid-cols-2 gap-2 w-full max-w-[320px] mx-auto" : "mt-2.5 flex flex-wrap items-center justify-center gap-2"}>
                     <button
                       type="button"
                       onClick={saveWinnerCard}
                       disabled={cardBusy}
-                      data-toy-share-card="wheel_of_names"
-                      className="toy-press inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/45 bg-[rgba(0,229,255,0.12)] px-3.5 py-1.5 text-xs font-bold text-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.2)] disabled:opacity-60"
+                      data-toy-share-card={letterWheel ? "ruleta_de_letras" : "wheel_of_names"}
+                      className="toy-press inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/45 bg-[rgba(0,229,255,0.12)] px-3 py-1.5 text-xs font-bold text-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.2)] disabled:opacity-60 whitespace-nowrap"
                     >
                       <span aria-hidden="true">📸</span>
-                      <span>{cardBusy ? ui.cardBusy : cardMsg || ui.saveCard}</span>
+                      <span>{cardBusy ? ui.cardBusy : cardMsg || (letterWheel ? "Tarjeta PNG" : ui.saveCard)}</span>
                     </button>
+                    {letterWheel && (
+                      <button
+                        type="button"
+                        onClick={copyWinnerLetter}
+                        className="toy-press inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--neon-yellow)]/60 whitespace-nowrap"
+                      >
+                        <span aria-hidden="true">📋</span>
+                        <span>{flash === "winner" ? "Copiada ✓" : "Copiar letra"}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               )
@@ -573,14 +613,22 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
             </div>
           )}
           <label className="flex items-center gap-2 mt-3 text-sm text-[var(--text-secondary)]"><input type="checkbox" checked={removeWinner} onChange={(e) => setRemoveWinner(e.target.checked)} /> {ui.remove}</label>
-          {pro && spins > 0 && (
-            <div className="mt-3 rounded-xl border border-white/10 p-3 text-sm text-[var(--text-secondary)]" data-wheel-history>
+          {pro && (spins > 0 || letterWheel) && (
+            <div className="mt-3 min-h-[80px] rounded-xl border border-white/10 p-3 text-sm text-[var(--text-secondary)]" data-wheel-history>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{ui.history(spins)}</span>
-                <button type="button" className="text-xs text-[var(--text-muted)] hover:text-white" onClick={() => { setHistory([]); setTally({}); setSpins(0); }}>{ui.clearHistory}</button>
+                {spins > 0 && (
+                  <button type="button" className="text-xs text-[var(--text-muted)] hover:text-white" onClick={() => { setHistory([]); setTally({}); setSpins(0); }}>{ui.clearHistory}</button>
+                )}
               </div>
-              <p>{tallyRows.map(([n, c]) => `${n} ×${c}`).join(" · ")}</p>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{ui.latest} {history.slice(0, 10).join(" → ")}</p>
+              {spins > 0 ? (
+                <>
+                  <p>{tallyRows.map(([n, c]) => `${n} ×${c}`).join(" · ")}</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{ui.latest} {history.slice(0, 10).join(" → ")}</p>
+                </>
+              ) : (
+                <p className="text-xs text-[var(--text-muted)]">Las letras que salgan aparecerán aquí para llevar la cuenta de la partida.</p>
+              )}
             </div>
           )}
           {!pro && history.length > 0 && <p className="text-sm text-[var(--text-secondary)] mt-3"><span className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{ui.past}</span>{history.join(" · ")}</p>}
@@ -594,6 +642,15 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           items={TOY_PLAY_NEXT["/wheel-of-names"]}
           heading="Play Next · More Crowd Favorites"
           locale={locale}
+        />
+      )}
+      {letterWheel && (
+        <ToyPlayNextBar
+          from="/es/ruleta-de-letras"
+          toolType="ruleta_de_letras"
+          items={TOY_PLAY_NEXT["/es/ruleta-de-letras"]}
+          heading="Play Next · Más Juegos en Español"
+          locale="es"
         />
       )}
     </section>

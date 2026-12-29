@@ -42,16 +42,16 @@ const esConvDesc = esConvSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["320 Ideas", "320 Ideas"]) {
+for (const h of ["320 Preguntas", "Sin Registro"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["generador de temas de conversación gratis con 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["genera 320 temas de conversación gratis en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title must match metadata title");
 assert.ok(esConvSrc.includes(`"${esConvDesc}"`), "/es/conversation openGraph/JSON-LD description must match metadata description");
 assert.ok(esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"'), "/es/conversation H1 mismatch");
-assert.ok(esConvSrc.includes("copia en 1 clic, gratis y sin registro."), "/es/conversation above-the-fold hook mismatch");
+assert.ok(esConvSrc.includes("tarjeta PNG 1080×1350 gratis y sin registro."), "/es/conversation above-the-fold hook mismatch");
 assert.equal((esConvSrc.match(/<FaqSchema\b/g) || []).length, 1, "/es/conversation must mount single <FaqSchema>");
 assert.ok(esConvSrc.includes("mv-content-conversation") && esConvSrc.includes("xl:max-w-[calc(100%-332px)]"), "/es/conversation Mediavine/CLS intact");
 assert.ok(!esConvSrc.includes("next/link"), "/es/conversation must use native <a href>");

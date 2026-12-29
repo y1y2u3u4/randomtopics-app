@@ -17,6 +17,16 @@ import { getDict, MODE_LABELS, CATEGORY_LABELS } from "@/i18n/dictionaries";
 import { recordRecentTopics } from "@/lib/topicLibrary";
 import { drawUnseen, filterTopicPool } from "@/lib/topicPool";
 import { readTopicResult, saveTopicResult } from "@/lib/topicResultSession";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT, type ToyPlayNextRoute } from "@/data/toyPlayNext";
+import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
+import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sfx";
+import {
+  exportToyCardBlob,
+  renderConversationEsCardBlob,
+  renderSpeechTopicCardBlob,
+} from "@/lib/toy/shareCard";
 
 const SpeechPracticePanel = dynamic(() => import("./SpeechPracticePanel"));
 const SpeechCoachEntry = dynamic(() => import("./SpeechCoachEntry"));
@@ -41,6 +51,12 @@ interface TopicGeneratorProps {
   compactMobileHero?: boolean;
   /** Homepage only: scroll a few decoy titles before each new topic settles. */
   rollOnGenerate?: boolean;
+  /** Opt-in doodles.toys tactile upgrade (SFX, rAF roll, history, 1080x1350 PNG, Play Next). */
+  toyMode?: {
+    route: ToyPlayNextRoute;
+    toolType: string;
+    playNextHeading: string;
+  };
 }
 
 const DEPTH_KEYS: Record<Depth, "depthLight" | "depthMedium" | "depthDeep"> = {
@@ -76,6 +92,7 @@ export default function TopicGenerator({
   directAnswer,
   compactMobileHero = false,
   rollOnGenerate = false,
+  toyMode,
 }: TopicGeneratorProps) {
   const t = getDict(locale);
   const [selectedMode, setSelectedMode] = useState<Mode | null>(initialMode);
@@ -91,9 +108,21 @@ export default function TopicGenerator({
   const [copyingAll, setCopyingAll] = useState(false);
   // Decoy titles per new topic id for the draw animation; empty for restored results.
   const [rollDecoys, setRollDecoys] = useState<Record<string, string[]>>({});
+  const [toyStreak, setToyStreak] = useState(0);
+  const [toyRollingText, setToyRollingText] = useState<string | null>(null);
+  const [toyHistory, setToyHistory] = useState<Topic[]>([]);
+  const [toyCardBusy, setToyCardBusy] = useState(false);
+  const [toyCardMsg, setToyCardMsg] = useState("");
+  const toyRafRef = useRef<number>(0);
   const copyInFlight = useRef(false);
   const copyVersion = useRef(0);
-  useEffect(() => () => { copyVersion.current++; }, []);
+  useEffect(() => () => {
+    copyVersion.current++;
+    if (toyRafRef.current) {
+      window.cancelAnimationFrame(toyRafRef.current);
+      toyRafRef.current = 0;
+    }
+  }, []);
   const usedStatic = useRef(new Set<string>());
   const generating = useRef(false);
   const [filterNotice, setFilterNotice] = useState("");
@@ -166,6 +195,60 @@ export default function TopicGenerator({
     setHasGenerated(true);
     setCopiedAll(false);
     setManualCopyText(null);
+    if (toyMode && nextTopics.length > 0) {
+      setToyCardMsg("");
+      const nextCount = toyStreak + 1;
+      setToyStreak(nextCount);
+      setToyHistory((prev) => {
+        const merged = [...nextTopics, ...prev];
+        const unique: Topic[] = [];
+        const seenIds = new Set<string>();
+        for (const item of merged) {
+          if (!seenIds.has(item.id)) {
+            seenIds.add(item.id);
+            unique.push(item);
+          }
+          if (unique.length >= 8) break;
+        }
+        return unique;
+      });
+      if (toyRafRef.current) {
+        window.cancelAnimationFrame(toyRafRef.current);
+        toyRafRef.current = 0;
+      }
+      if (prefersReducedMotion() || typeof window === "undefined" || staticPool.length < 2) {
+        setToyRollingText(null);
+        playToyFlip();
+      } else {
+        const start = performance.now();
+        let lastTick = 0;
+        const step = (now: number) => {
+          const raw = Math.min(1, (now - start) / 340);
+          if (raw < 1) {
+            if (now - lastTick >= 55) {
+              lastTick = now;
+              const sample = staticPool[Math.floor(Math.random() * staticPool.length)];
+              setToyRollingText(sample.text);
+              playToyTick(raw);
+            }
+            toyRafRef.current = window.requestAnimationFrame(step);
+          } else {
+            toyRafRef.current = 0;
+            setToyRollingText(null);
+            playToyWin();
+            if (nextCount === 1 || nextCount % 3 === 0) {
+              launchToyConfetti({ originX: 0.5, originY: 0.36, count: 38 });
+            }
+          }
+        };
+        toyRafRef.current = window.requestAnimationFrame(step);
+      }
+      track("toy_play_complete", {
+        tool_type: toyMode.toolType,
+        action: "topic_draw",
+        locale: locale === "es" ? "es" : "en",
+      });
+    }
     track(nextTopics.length > 0 ? "generate_success" : "generate_error", {
       tool_type: "topic_generator",
       generator_mode: selectedMode ?? "any",
@@ -181,12 +264,13 @@ export default function TopicGenerator({
       locale,
     });
     return nextTopics;
-  }, [selectedMode, selectedCategory, selectedDepth, count, contentSource, locale, sessionScope, rollOnGenerate, staticPool]);
+  }, [selectedMode, selectedCategory, selectedDepth, count, contentSource, locale, sessionScope, rollOnGenerate, staticPool, toyMode, toyStreak]);
 
   const generate = useCallback(async () => {
     if (generating.current || !staticPool.length) return [];
     generating.current = true;
     setIsSpinning(true);
+    if (toyMode) playToyClick();
 
     track("generate_start", {
       tool_type: "topic_generator",
@@ -206,7 +290,60 @@ export default function TopicGenerator({
       generating.current = false;
       setIsSpinning(false);
     }
-  }, [selectedMode, selectedCategory, selectedDepth, count, generateFromStatic, finishGeneration, contentSource, locale, staticPool.length]);
+  }, [selectedMode, selectedCategory, selectedDepth, count, generateFromStatic, finishGeneration, contentSource, locale, staticPool.length, toyMode]);
+
+  const exportToyShareCard = useCallback(async () => {
+    if (!toyMode || toyCardBusy || generatedTopics.length === 0) return;
+    playToyClick();
+    setToyCardBusy(true);
+    try {
+      const top = generatedTopics[0];
+      const cat = CATEGORIES.find((c) => c.id === top.category);
+      const catLabel = CATEGORY_LABELS[locale]?.[top.category]?.label ?? top.category;
+      const depthLabel = t.generator[DEPTH_KEYS[top.depth]];
+      const blob =
+        locale === "es"
+          ? await renderConversationEsCardBlob({
+              topic: top.text,
+              categoryLabel: catLabel,
+              categoryEmoji: cat?.emoji ?? "💬",
+              depthLabel,
+              drawNumber: Math.max(1, toyStreak),
+            })
+          : await renderSpeechTopicCardBlob({
+              topic: top.text,
+              categoryLabel: catLabel,
+              categoryEmoji: cat?.emoji ?? "🎤",
+              depthLabel,
+              talkingPoints: top.talkingPoints,
+              drawNumber: Math.max(1, toyStreak),
+            });
+      const res = await exportToyCardBlob(
+        blob,
+        locale === "es" ? `tema-conversacion-${Date.now()}.png` : `speech-topic-${Date.now()}.png`,
+        top.text,
+      );
+      if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
+        setToyCardMsg(
+          locale === "es"
+            ? res.status === "copied_and_downloaded"
+              ? "PNG copiada y guardada ✓"
+              : "Tarjeta 1080×1350 guardada ✓"
+            : res.status === "copied_and_downloaded"
+              ? "PNG copied & saved ✓"
+              : "1080×1350 PNG saved ✓",
+        );
+        window.setTimeout(() => setToyCardMsg(""), 2400);
+        track("toy_share_card", {
+          tool_type: toyMode.toolType,
+          share_method: res.status,
+          locale: locale === "es" ? "es" : "en",
+        });
+      }
+    } finally {
+      setToyCardBusy(false);
+    }
+  }, [toyMode, toyCardBusy, generatedTopics, locale, t.generator, toyStreak]);
 
   const generateAgain = useCallback(() => {
     if (generating.current || !staticPool.length) return;
@@ -297,8 +434,10 @@ export default function TopicGenerator({
             {directAnswer}
           </p>
         ) : null}
-        {conversationPreview && !hasGenerated && (
-          <p className="mt-3 font-semibold">¿Qué fue lo mejor que te pasó esta semana?</p>
+        {conversationPreview && (
+          <p className="mt-3 min-h-[28px] font-semibold">
+            {hasGenerated ? "Tema listo abajo · pulsa Generar para cambiar." : "¿Qué fue lo mejor que te pasó esta semana?"}
+          </p>
         )}
         {!conversationPreview && heroLinks}
       </div>
@@ -306,12 +445,23 @@ export default function TopicGenerator({
       {/* Controls */}
       <div className={`glass-card ${compactMobileHero ? "p-4" : "p-6"} sm:p-8 lg:p-10 mb-10 space-y-7`}>
         <div className="text-center">
-          <button onClick={generate} disabled={isSpinning || !staticPool.length}
-            className={`btn-generate ${compactMobileHero ? "speech-compact-generate" : ""} animate-pulse-glow disabled:opacity-70 w-full sm:w-auto text-lg px-10 py-4`}>
-            <span>{isSpinning ? "🎰" : "🎲"}</span> {isSpinning ? t.generator.spinning : t.generator.generate}
-          </button>
-          <p className="mt-3 text-sm text-[var(--text-muted)]" role="status">
-            {locale === "es" ? `${staticPool.length} temas disponibles · hasta ${Math.min(count, staticPool.length)} por selección.` : `${staticPool.length} topics available · up to ${Math.min(count, staticPool.length)} per draw.`}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button onClick={generate} disabled={isSpinning || !staticPool.length}
+              className={`btn-generate toy-press ${compactMobileHero ? "speech-compact-generate" : ""} animate-pulse-glow disabled:opacity-70 w-full sm:w-auto text-lg px-10 py-4`}>
+              <span>{isSpinning ? "🎰" : "🎲"}</span> {isSpinning ? t.generator.spinning : t.generator.generate}
+            </button>
+            {toyMode && (
+              <ToySoundToggle toolType={toyMode.toolType} locale={locale === "es" ? "es" : "en"} />
+            )}
+          </div>
+          <p className="mt-3 text-sm text-[var(--text-muted)] truncate" role="status">
+            {toyMode && toyRollingText ? (
+              <span className="font-semibold text-[var(--neon-cyan)]">🎰 {toyRollingText}</span>
+            ) : locale === "es" ? (
+              `${staticPool.length} temas disponibles · hasta ${Math.min(count, staticPool.length)} por selección.`
+            ) : (
+              `${staticPool.length} topics available · up to ${Math.min(count, staticPool.length)} per draw.`
+            )}
           </p>
           {selectedMode || selectedCategory || selectedDepth ? <p className="mt-1 text-xs text-[var(--text-muted)] sm:hidden">
             {[selectedMode && MODE_LABELS[locale][selectedMode].short, selectedCategory && CATEGORY_LABELS[locale][selectedCategory].label, selectedDepth && t.generator[DEPTH_KEYS[selectedDepth]]].filter(Boolean).join(" · ")}
@@ -453,7 +603,7 @@ export default function TopicGenerator({
           never discards an in-progress recording or its feedback. */}
       <AnimatePresence mode="wait">
         {hasGenerated && (!coachEnabled || generatedTopics.length === 0) && <motion.div key={generatedTopics.map((t) => t.id).join(",")}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mb-4 space-y-4">
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`mb-4 space-y-4 ${toyMode ? "toy-card-flip" : ""}`}>
           {generatedTopics.length > 0 ? generatedTopics.map((topic, i) => (
             <TopicCard key={topic.id} topic={topic} index={i} locale={locale} contentSource={contentSource} actionContext="generated_result" rollFrom={rollDecoys[topic.id]} afterTitle={contentSource === "homepage" ? <PracticeSelectedTopic topic={topic} source="home" /> : contentSource === "debate_hub" ? <><DebatePreparation topic={topic} />{locale === "en" && <PracticeSelectedTopic topic={topic} source="debate" label="Argue it out loud — free AI feedback →" />}</> : undefined} />
           )) : (
@@ -504,14 +654,57 @@ export default function TopicGenerator({
                       onClick={copyAllGenerated}
                       disabled={copyingAll}
                       aria-busy={copyingAll}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)]"
+                      className="toy-press inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--neon-cyan)]/40 hover:text-[var(--neon-cyan)]"
                     >
                       <span aria-hidden="true">{copiedAll ? "✓" : "⧉"}</span>
                       {copyingAll ? (locale === "es" ? "Copiando…" : "Copying…") : copiedAll
                         ? (locale === "es" ? "Copiados" : "Copied")
                         : (locale === "es" ? "Copiar resultados" : "Copy results")}
                     </button>
+                    {toyMode && (
+                      <button
+                        type="button"
+                        onClick={exportToyShareCard}
+                        disabled={toyCardBusy}
+                        data-toy-share-card={toyMode.toolType}
+                        className="toy-press inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--neon-cyan)]/45 bg-[rgba(0,229,255,0.12)] px-5 py-2.5 text-sm font-bold text-[var(--neon-cyan)] transition-colors hover:bg-[rgba(0,229,255,0.2)] disabled:opacity-60"
+                      >
+                        <span aria-hidden="true">📸</span>
+                        {toyCardBusy
+                          ? (locale === "es" ? "Creando PNG…" : "Rendering…")
+                          : toyCardMsg || (locale === "es" ? "Tarjeta PNG 1080×1350" : "Save 1080×1350 PNG")}
+                      </button>
+                    )}
                   </div>
+                  {toyMode && toyHistory.length > 1 && (
+                    <div className="mt-4 border-t border-white/10 pt-3" data-toy-topic-history>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                        {locale === "es"
+                          ? `Historial reciente · toca para volver (${toyHistory.length})`
+                          : `Recent draws · tap to replay (${toyHistory.length})`}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {toyHistory.map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              playToyClick();
+                              setGeneratedTopics([item]);
+                              setToyCardMsg("");
+                            }}
+                            className={`toy-press max-w-[230px] truncate rounded-lg border px-2.5 py-1 text-xs transition-colors ${
+                              generatedTopics[0]?.id === item.id
+                                ? "border-[var(--neon-cyan)]/60 bg-[var(--neon-cyan)]/15 text-[var(--text-primary)]"
+                                : "border-white/10 bg-white/[0.03] text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50"
+                            }`}
+                          >
+                            {item.text}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {manualCopyText ? (
                     <div className="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-300/20 bg-amber-300/5 p-3">
                       <label className="text-xs text-amber-100" htmlFor="manual-copy-generated-topics">
@@ -584,8 +777,20 @@ export default function TopicGenerator({
 
       {speechPractice ? <SpeechPracticePanel key={practiceBatch} topics={generatedTopics} contentSource={contentSource} /> : null}
 
+      {toyMode && (
+        <div className="mb-8">
+          <ToyPlayNextBar
+            from={toyMode.route}
+            toolType={toyMode.toolType}
+            items={TOY_PLAY_NEXT[toyMode.route]}
+            heading={toyMode.playNextHeading}
+            locale={locale === "es" ? "es" : "en"}
+          />
+        </div>
+      )}
+
       {/* Pre-generate prompt */}
-      {!hasGenerated && !speechPractice && !coachEnabled && (
+      {!hasGenerated && !speechPractice && !coachEnabled && !toyMode && (
         <motion.div
           className="text-center py-20"
           initial={{ opacity: 0, y: 20 }}

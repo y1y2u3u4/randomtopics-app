@@ -1156,6 +1156,574 @@ export async function renderBioPreviewCardBlob(input: BioPreviewCardInput): Prom
   return canvasToPngBlob(canvas);
 }
 
+export interface YoMamaCardInput {
+  joke: string;
+  themeLabel: string;
+  themeEmoji: string;
+  style: "clean" | "remix";
+  rollNumber: number;
+}
+
+/**
+ * Clean, family-friendly, watermark-free 1080x1350 PNG comedy stage card for /yo-mama-randomizer.
+ */
+export async function renderYoMamaCardBlob(input: YoMamaCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#140b26");
+  bg.addColorStop(0.52, "#1c1138");
+  bg.addColorStop(1, "#0b1224");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glowA = ctx.createRadialGradient(w * 0.24, 240, 20, w * 0.24, 240, 480);
+  glowA.addColorStop(0, "rgba(255, 45, 120, 0.28)");
+  glowA.addColorStop(1, "rgba(255, 45, 120, 0)");
+  ctx.fillStyle = glowA;
+  ctx.fillRect(0, 0, w, h);
+
+  const glowB = ctx.createRadialGradient(w * 0.78, h - 280, 20, w * 0.78, h - 280, 500);
+  glowB.addColorStop(0, "rgba(0, 229, 255, 0.22)");
+  glowB.addColorStop(1, "rgba(0, 229, 255, 0)");
+  ctx.fillStyle = glowB;
+  ctx.fillRect(0, 0, w, h);
+
+  // Outer card frame
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 46);
+  ctx.fillStyle = "rgba(12, 16, 34, 0.74)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top theme pill
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const pill = `${input.themeEmoji || "😂"}  ${input.themeLabel.toUpperCase()}  ·  ${
+    input.style === "remix" ? "ABSURD REMIX" : "CLEAN JOKE"
+  }`;
+  ctx.font = "800 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const pillW = Math.min(w - 180, ctx.measureText(pill).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 132, pillW, 64, 32);
+  ctx.fillStyle = "rgba(255, 45, 120, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.52)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd1e3";
+  ctx.fillText(pill, w / 2, 164);
+
+  // Center quote panel
+  roundRectPath(ctx, 108, 260, w - 216, 780, 38);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.30)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Oversized playful quotation mark
+  ctx.fillStyle = "rgba(255, 226, 52, 0.28)";
+  ctx.font = "900 140px Georgia, serif";
+  ctx.fillText("“", 184, 368);
+
+  const fontSize = input.joke.length > 125 ? 46 : input.joke.length > 85 ? 54 : 62;
+  ctx.font = `800 ${fontSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+  const lines = wrapCanvasLines(ctx, input.joke, w - 320, 7);
+  const lineH = Math.round(fontSize * 1.36);
+  const blockH = lines.length * lineH;
+  const startY = 260 + (780 - blockH) / 2 + fontSize * 0.45;
+  ctx.fillStyle = "#ffffff";
+  lines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, startY + idx * lineH);
+  });
+
+  // Clean bottom stage chip (zero watermark)
+  const footerText = `ROUND #${Math.max(1, input.rollNumber)}  ·  100% CLEAN & FAMILY-FRIENDLY`;
+  roundRectPath(ctx, 132, h - 220, w - 264, 78, 39);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#b8f6ff";
+  ctx.font = "800 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(footerText, w / 2, h - 181);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface SpeechTopicCardInput {
+  topic: string;
+  categoryLabel: string;
+  categoryEmoji: string;
+  depthLabel: string;
+  talkingPoints?: readonly string[];
+  drawNumber: number;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG presenter cue card for /speech.
+ */
+export async function renderSpeechTopicCardBlob(input: SpeechTopicCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#071424");
+  bg.addColorStop(0.55, "#0d2038");
+  bg.addColorStop(1, "#08101c");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 310, 30, w / 2, 340, 560);
+  glow.addColorStop(0, "rgba(0, 229, 255, 0.24)");
+  glow.addColorStop(1, "rgba(0, 229, 255, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 44);
+  ctx.fillStyle = "rgba(9, 18, 34, 0.78)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const badge = `${input.categoryEmoji || "🎤"}  ${input.categoryLabel.toUpperCase()}  ·  ${input.depthLabel.toUpperCase()}`;
+  ctx.font = "800 25px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const pillW = Math.min(w - 180, ctx.measureText(badge).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 126, pillW, 62, 31);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#8bf2ff";
+  ctx.fillText(badge, w / 2, 157);
+
+  // Prompt heading box
+  const hasPoints = Boolean(input.talkingPoints && input.talkingPoints.length > 0);
+  const promptBoxH = hasPoints ? 410 : 720;
+  roundRectPath(ctx, 104, 232, w - 208, promptBoxH, 34);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  const topicSize = input.topic.length > 105 ? 44 : input.topic.length > 70 ? 50 : 58;
+  ctx.font = `800 ${topicSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+  const topicLines = wrapCanvasLines(ctx, input.topic, w - 300, 5);
+  const topicLineH = Math.round(topicSize * 1.32);
+  const topicBlockH = topicLines.length * topicLineH;
+  const topicStartY = 232 + (promptBoxH - topicBlockH) / 2 + topicSize * 0.44;
+  ctx.fillStyle = "#ffffff";
+  topicLines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, topicStartY + idx * topicLineH);
+  });
+
+  // 3-point outline cards
+  if (hasPoints && input.talkingPoints) {
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffe234";
+    ctx.font = "800 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText("3-POINT SPEAKING OUTLINE", 112, 694);
+
+    input.talkingPoints.slice(0, 3).forEach((pt, idx) => {
+      const cardY = 728 + idx * 124;
+      roundRectPath(ctx, 104, cardY, w - 208, 104, 24);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.24)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Number circle
+      ctx.beginPath();
+      ctx.arc(154, cardY + 52, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0, 229, 255, 0.20)";
+      ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "900 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      ctx.fillText(String(idx + 1), 154, cardY + 53);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#eef4ff";
+      ctx.font = "600 28px ui-sans-serif, system-ui, -apple-system, sans-serif";
+      const ptLines = wrapCanvasLines(ctx, pt, w - 340, 2);
+      const ptY = ptLines.length === 1 ? cardY + 53 : cardY + 38;
+      ptLines.forEach((l, li) => {
+        ctx.fillText(l, 202, ptY + li * 34);
+      });
+    });
+  }
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 148, h - 206, w - 296, 74, 37);
+  ctx.fillStyle = "rgba(255, 226, 52, 0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 226, 52, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#fff1a8";
+  ctx.font = "800 25px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(`SPEECH CUE #${Math.max(1, input.drawNumber)}  ·  1–5 MIN PRACTICE`, w / 2, h - 169);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface ConversationEsCardInput {
+  topic: string;
+  categoryLabel: string;
+  categoryEmoji: string;
+  depthLabel: string;
+  drawNumber: number;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG Spanish conversation prompt card for /es/conversation.
+ */
+export async function renderConversationEsCardBlob(input: ConversationEsCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#190d29");
+  bg.addColorStop(0.55, "#23123a");
+  bg.addColorStop(1, "#0d1629");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.5, 420, 40, w * 0.5, 420, 580);
+  glow.addColorStop(0, "rgba(255, 79, 163, 0.25)");
+  glow.addColorStop(1, "rgba(255, 79, 163, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 46);
+  ctx.fillStyle = "rgba(13, 14, 30, 0.78)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.36)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const badge = `${input.categoryEmoji || "💬"}  ${input.categoryLabel.toUpperCase()}  ·  ${input.depthLabel.toUpperCase()}`;
+  ctx.font = "800 25px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const pillW = Math.min(w - 180, ctx.measureText(badge).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 136, pillW, 64, 32);
+  ctx.fillStyle = "rgba(255, 79, 163, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 79, 163, 0.48)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd2ea";
+  ctx.fillText(badge, w / 2, 168);
+
+  roundRectPath(ctx, 104, 268, w - 208, 760, 38);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(0, 229, 255, 0.30)";
+  ctx.font = "900 120px Georgia, serif";
+  ctx.fillText("¿?", w / 2, 368);
+
+  const fontSize = input.topic.length > 105 ? 46 : input.topic.length > 70 ? 54 : 62;
+  ctx.font = `800 ${fontSize}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+  const lines = wrapCanvasLines(ctx, input.topic, w - 300, 6);
+  const lineH = Math.round(fontSize * 1.35);
+  const blockH = lines.length * lineH;
+  const startY = 430 + (540 - blockH) / 2 + fontSize * 0.44;
+  ctx.fillStyle = "#ffffff";
+  lines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, startY + idx * lineH);
+  });
+
+  roundRectPath(ctx, 148, h - 220, w - 296, 76, 38);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#b8f6ff";
+  ctx.font = "800 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(`CARTA #${Math.max(1, input.drawNumber)}  ·  TEMA DE CONVERSACIÓN`, w / 2, h - 182);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface WuTangCardInput {
+  first: string;
+  second: string;
+  flourish?: string | null;
+  origin: string;
+  inputName?: string | null;
+  rollNumber: number;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 4:5 black-and-gold poster PNG card for /wu-tang-name-generator.
+ */
+export async function renderWuTangCardBlob(input: WuTangCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const gold = "#f5c518";
+  const family = "Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif";
+
+  ctx.fillStyle = "#09090b";
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, h * 0.42, 40, w / 2, h * 0.42, w * 0.72);
+  glow.addColorStop(0, "rgba(245, 197, 24, 0.24)");
+  glow.addColorStop(1, "rgba(245, 197, 24, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle diagonal gold bands
+  ctx.save();
+  ctx.globalAlpha = 0.055;
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 20;
+  for (let x = -h; x < w + h; x += 78) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + h, h);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Double gold poster border
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = 10;
+  ctx.strokeRect(44, 44, w - 88, h - 88);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(68, 68, w - 136, h - 136);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Kicker
+  ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+  ctx.font = `700 32px ${family}`;
+  const rawKicker = input.inputName
+    ? `${input.inputName.toUpperCase()} IS NOW KNOWN AS`
+    : `RANDOM WU-STYLE ALIAS  ·  #${Math.max(1, input.rollNumber)}`;
+  ctx.fillText(rawKicker.length > 42 ? "MY WU-STYLE ALIAS IS" : rawKicker, w / 2, 198);
+
+  // Fit 2-line display name
+  const maxW = w - 200;
+  const firstText = input.first.toUpperCase();
+  const secondText = input.second.toUpperCase();
+  let size = 186;
+  ctx.font = `900 ${size}px ${family}`;
+  while (
+    size > 56 &&
+    (ctx.measureText(firstText).width > maxW || ctx.measureText(secondText).width > maxW)
+  ) {
+    size -= 4;
+    ctx.font = `900 ${size}px ${family}`;
+  }
+
+  ctx.shadowColor = "rgba(0,0,0,0.65)";
+  ctx.shadowBlur = 24;
+  ctx.fillStyle = gold;
+  ctx.fillText(firstText, w / 2, 446);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(secondText, w / 2, 446 + size * 1.06);
+  ctx.shadowBlur = 0;
+
+  let y = 446 + size * 1.06 + size * 0.74;
+  if (input.flourish) {
+    ctx.fillStyle = gold;
+    ctx.font = `700 50px ${family}`;
+    ctx.fillText(input.flourish.toUpperCase(), w / 2, y);
+    y += 88;
+  }
+
+  // Origin legend card
+  const legendY = Math.max(y, 840);
+  roundRectPath(ctx, 112, legendY - 36, w - 224, 210, 26);
+  ctx.fillStyle = "rgba(245, 197, 24, 0.08)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(245, 197, 24, 0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+  ctx.font = "italic 400 34px Georgia, 'Times New Roman', serif";
+  const originLines = wrapCanvasLines(ctx, input.origin, w - 290, 3);
+  const originStart = legendY + 70 - ((originLines.length - 1) * 46) / 2;
+  originLines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, originStart + idx * 46);
+  });
+
+  // Clean gold footer bar (zero watermark)
+  ctx.fillStyle = gold;
+  ctx.fillRect(68, h - 186, w - 136, 118);
+  ctx.fillStyle = "#09090b";
+  ctx.font = `900 40px ${family}`;
+  ctx.fillText("90s KUNG-FU RAP ALIAS CARD", w / 2, h - 144);
+  ctx.font = `700 24px ${family}`;
+  ctx.fillText(`CLASSIC EDITION  ·  ROLL #${Math.max(1, input.rollNumber)}`, w / 2, h - 98);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface RuletaLetrasCardInput {
+  letter: string;
+  spinCount: number;
+  remainingCount: number;
+  modeLabel?: string;
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG Spanish letter-wheel card for /es/ruleta-de-letras.
+ */
+export async function renderRuletaLetrasCardBlob(input: RuletaLetrasCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1028");
+  bg.addColorStop(0.5, "#16143a");
+  bg.addColorStop(1, "#0a182b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 560, 40, w / 2, 560, 460);
+  glow.addColorStop(0, "rgba(0, 229, 255, 0.28)");
+  glow.addColorStop(0.6, "rgba(255, 79, 163, 0.14)");
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 46);
+  ctx.fillStyle = "rgba(10, 14, 30, 0.78)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Top Spanish round badge
+  const topLabel = `🎡  RULETA DE LETRAS  ·  RONDA #${Math.max(1, input.spinCount)}`;
+  ctx.font = "800 27px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const topW = Math.min(w - 180, ctx.measureText(topLabel).width + 68);
+  roundRectPath(ctx, (w - topW) / 2, 132, topW, 66, 33);
+  ctx.fillStyle = "rgba(255, 79, 163, 0.18)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 79, 163, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd2ea";
+  ctx.fillText(topLabel, w / 2, 165);
+
+  // Giant glowing letter medallion
+  ctx.beginPath();
+  ctx.arc(w / 2, 560, 250, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 226, 52, 0.58)";
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(w / 2, 560, 224, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  const letterText = input.letter.trim().toUpperCase() || "A";
+  const letterFont = letterText.length > 2 ? 150 : 280;
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `900 ${letterFont}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+  ctx.shadowColor = "rgba(255, 226, 52, 0.35)";
+  ctx.shadowBlur = 28;
+  ctx.fillText(letterText, w / 2, 574);
+  ctx.shadowBlur = 0;
+
+  // Quick Basta / Stop categories cue
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "700 28px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText("BASTA  ·  STOP  ·  TUTTI FRUTTI", w / 2, 900);
+
+  const cats = ["Nombre", "Animal", "Cosa", "Fruta", "País"];
+  const chipW = 158;
+  const gap = 18;
+  const totalW = cats.length * chipW + (cats.length - 1) * gap;
+  const startX = (w - totalW) / 2;
+  cats.forEach((cat, i) => {
+    const cx = startX + i * (chipW + gap);
+    roundRectPath(ctx, cx, 954, chipW, 60, 20);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "700 24px ui-sans-serif, system-ui, -apple-system, sans-serif";
+    ctx.fillText(cat, cx + chipW / 2, 985);
+  });
+
+  // Clean bottom info pill (zero watermark)
+  roundRectPath(ctx, 132, h - 220, w - 264, 78, 39);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#b8f6ff";
+  ctx.font = "800 26px ui-sans-serif, system-ui, -apple-system, sans-serif";
+  ctx.fillText(
+    `${(input.modeLabel || "ABECEDARIO CON Ñ").toUpperCase()}  ·  ${Math.max(0, input.remainingCount)} LETRAS EN RULETA`,
+    w / 2,
+    h - 181,
+  );
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available

@@ -94,14 +94,14 @@ assert.ok(speechTitle && speechTitle.length >= 50 && speechTitle.length <= 58, `
 assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 148, `/speech desc ${speechDesc?.length}/140-148: ${speechDesc}`);
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title prefix: ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech title must not contain competitor brand: ${speechTitle}`);
-for (const h of ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"]) {
+for (const h of ["Speech Topic Generator", "Free Topics & Timer", "No Sign-Up"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["instant free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"]) {
+for (const h of ["296 persuasive, informative & impromptu speech topics", "1 tap", "3-point outlines", "timer", "1080×1350 png card", "no sign-up"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
 assert.ok(speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"'), "/speech H1 mismatch");
-assert.ok(speechSrc.includes("Click Generate for an instant speech topic from 296 impromptu, persuasive & informative prompts"), "/speech ATF subtitle mismatch");
+assert.ok(speechSrc.includes("Tap Generate for an instant speech topic from 296 persuasive, informative, and impromptu prompts"), "/speech ATF subtitle mismatch");
 assert.ok(speechSrc.includes("compactMobileHero"), "/speech compactMobileHero intact");
 assert.equal((speechSrc.match(/<FaqSchema\b/g) || []).length, 1, "/speech must mount single <FaqSchema>");
 assert.ok(speechSrc.includes("mv-content-speech"), "/speech mv-content-speech intact");

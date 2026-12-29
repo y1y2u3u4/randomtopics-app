@@ -7,9 +7,9 @@ const PAGES = [
   {
     route: "/yo-mama-randomizer",
     file: "src/app/yo-mama-randomizer/page.tsx",
-    expectedTitle: "Yo Mama Randomizer: Spin 648 Funny Jokes Free (1-Click)",
+    expectedTitle: "Yo Mama Randomizer: 648 Funny Jokes — Free, No Sign-Up",
     expectedDesc:
-      "Spin this free yo mama randomizer & joke generator: 72 clean funny jokes or 576 absurd remixes in 6 themes—1-click copy, no repeats, no login.",
+      "Spin 72 clean, family-friendly Yo Mama jokes or 576 absurd remixes in 1 tap. Filter 6 themes, save a 1080×1350 PNG card & copy free—no sign-up.",
   },
   {
     route: "/wheel-of-names",
@@ -21,9 +21,9 @@ const PAGES = [
   {
     route: "/speech",
     file: "src/app/speech/page.tsx",
-    expectedTitle: "Speech Topic Generator: 296 Free Instant Topics + Timer",
+    expectedTitle: "Speech Topic Generator: Free Topics & Timer (No Sign-Up)",
     expectedDesc:
-      "Instant free speech topic generator: get 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & timer. No login.",
+      "Roll 1–10 of 296 persuasive, informative & impromptu speech topics in 1 tap—3-point outlines, 1–5m timer & 1080×1350 PNG card. Free, no sign-up.",
   },
   {
     route: "/coin-flip",
@@ -35,9 +35,9 @@ const PAGES = [
   {
     route: "/wu-tang-name-generator",
     file: "src/app/wu-tang-name-generator/page.tsx",
-    expectedTitle: "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)",
+    expectedTitle: "Wu Tang Name Generator: Your Clan Name — Free, No Sign-Up",
     expectedDesc:
-      "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.",
+      "Type any name or roll random for a Wu-Tang Clan alias (25,500 combos) with origin legend, 1-click copy & 1080×1350 PNG card. Free, no sign-up.",
   },
 ];
 

@@ -92,8 +92,8 @@ const pages = [
     title: esTitle,
     desc: esDesc,
     startsWith: "Temas de Conversación",
-    titleHooks: ["320 Ideas", "320 Ideas"],
-    descHooks: ["temas de conversación gratis con 320 preguntas", "copia al instante", "16 categorías", "pareja", "amigos", "WhatsApp", "sin registro"],
+    titleHooks: ["320 Preguntas", "Sin Registro"],
+    descHooks: ["320 temas de conversación gratis en 1 clic", "tarjeta png 1080×1350", "16 categorías", "pareja", "amigos", "WhatsApp", "sin registro"],
     atfCheck: () =>
       esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"') &&
       esConvSrc.includes("compactMobileHero") &&
