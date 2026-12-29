@@ -69,6 +69,10 @@ const RETIREMENT_CALC = card("/retirement-calculator", "Retirement Calculator", 
 const FRACTION_CALC = card("/fraction-calculator", "Fraction Calculator", "➗");
 const INCHES_CALC = card("/inches-calculator", "Inches Calculator", "📐");
 const HOURS_FROM_NOW_CALC = card("/hours-from-now-calculator", "Hours From Now Calculator", "⏰");
+const TIME_ZONE_CONVERTER = card("/time-zone-converter", "Time Zone Converter", "🌐");
+const UTC_TO_PST = card("/utc-to-pst", "UTC to PST Converter", "🕗");
+const EST_TO_PST = card("/est-to-pst", "EST to PST Converter", "🕘");
+const IST_TO_EST = card("/ist-to-est", "IST to EST Converter", "🕣");
 const CREDIT_CARD_PAYOFF_CALC = card("/credit-card-payoff-calculator", "Credit Card Payoff Calculator", "💳");
 const BUDGET_CALC = card("/budget-calculator", "50/30/20 Budget Calculator", "📊");
 const INVESTMENT_CALC = card("/investment-calculator", "Investment Calculator", "📈");
@@ -214,7 +218,11 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/retirement-calculator": [COMPOUND_INTEREST_CALC, SAVINGS_CALC, BUDGET_CALC],
   "/fraction-calculator": [INCHES_CALC, PERCENTAGE_CALC, UNIT_CONVERTER],
   "/inches-calculator": [FRACTION_CALC, UNIT_CONVERTER, PERCENTAGE_CALC],
-  "/hours-from-now-calculator": [DATE_CALC, TIME_DURATION_CALC, COUNTDOWN_TIMER],
+  "/hours-from-now-calculator": [TIME_ZONE_CONVERTER, DATE_CALC, TIME_DURATION_CALC],
+  "/time-zone-converter": [HOURS_FROM_NOW_CALC, EST_TO_PST, IST_TO_EST],
+  "/utc-to-pst": [TIME_ZONE_CONVERTER, EST_TO_PST, HOURS_FROM_NOW_CALC],
+  "/est-to-pst": [TIME_ZONE_CONVERTER, UTC_TO_PST, IST_TO_EST],
+  "/ist-to-est": [TIME_ZONE_CONVERTER, EST_TO_PST, HOURS_FROM_NOW_CALC],
   "/credit-card-payoff-calculator": [BUDGET_CALC, LOAN_CALC, SAVINGS_CALC],
   "/budget-calculator": [PAYCHECK_CALC, CREDIT_CARD_PAYOFF_CALC, INVESTMENT_CALC],
   "/investment-calculator": [RETIREMENT_CALC, COMPOUND_INTEREST_CALC, PAYCHECK_CALC],

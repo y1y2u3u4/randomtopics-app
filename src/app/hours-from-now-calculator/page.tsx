@@ -108,6 +108,7 @@ export default function HoursFromNowPage() {
         </>
       }
       related={[
+        { href: "/time-zone-converter", label: "Time Zone Converter & Meeting Planner" },
         { href: "/date-calculator", label: "Date Calculator (days & business days)" },
         { href: "/time-duration-calculator", label: "Time Duration Calculator" },
         { href: "/countdown-timer", label: "Countdown Timer" },
