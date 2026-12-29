@@ -158,6 +158,7 @@ export const EXTRA_CATEGORY_FAMILIES: NextTool[][] = [
   [t("/random-4-digit-number-generator", "4-digit PINs", "🔢"), t("/random-number-generator", "Number generator", "🎯"), t("/number-randomizer", "Number randomizer", "🎲"), t("/1-or-2", "1 or 2 picker", "⚖️"), t("/random-password-generator", "Passwords", "🔐")],
   [t("/roast-me-in-one-sentence", "One-line roasts", "🔥"), t("/incorrect-quote-generator", "Incorrect quotes", "💬"), t("/hot-seat-questions", "Hot Seat", "🌶️"), t("/most-likely-to", "Most Likely To", "👉"), t("/two-truths-and-a-lie", "Two Truths", "🕵️")],
   [t("/morse-code-generator", "Morse Code", "📡"), t("/ascii-art-generator", "ASCII Art", "⌨️"), t("/pixel-font-generator", "Pixel Fonts", "👾"), t("/fancy-text-generator", "Fancy Text", "✨"), t("/glitch-text-generator", "Glitch Text", "⚡"), t("/small-caps-generator", "Small Caps", "🔡")],
+  [t("/tier-list-maker", "Tier List Maker", "🏆"), t("/bracket-maker", "Bracket Maker", "⚔️"), t("/ship-tier-list", "Ship Tier List", "💞"), t("/my-9-movies", "My 9 Movies", "🎞️"), t("/my-9-albums", "My 9 Albums", "💿"), t("/my-9-books", "My 9 Books", "📚")],
 ];
 
 // Coin and wheel phrasing pages (2026-10-28).
@@ -316,3 +317,4 @@ NEXT_STEPS["/spin-the-bottle"] = { next: t("/truth-or-dare", "Play Clean Truth o
 NEXT_STEPS["/end-of-year-questions"] = { next: t("/word-of-the-year-generator", "Pick your word for 2027", "🔤"), collection: t("/new-years-resolution-generator", "Roll realistic 2027 resolutions", "🎆") };
 NEXT_STEPS["/ascii-art-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };
 NEXT_STEPS["/morse-code-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };
+NEXT_STEPS["/tier-list-maker"] = { next: t("/bracket-maker", "Run a 2–64 team tournament bracket", "🏆"), collection: t("/ship-tier-list", "Rank fandom ships & romance tropes", "💞") };

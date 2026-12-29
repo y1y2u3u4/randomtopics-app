@@ -1572,6 +1572,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Morse Code Generator" },
     detail: { en: "Live text ↔ Morse translator, brass telegraph key, Web Audio + flashlight, WAV & PNG export" },
   },
+  {
+    href: "/tier-list-maker",
+    emoji: "🏆",
+    label: { en: "Tier List Maker" },
+    detail: { en: "Drag local photos or text cards into custom S–F tiers with 4 presets & watermark-free HD PNG" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

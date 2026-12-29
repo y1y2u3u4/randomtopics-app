@@ -67,6 +67,7 @@ export default function ShipTierListPage() {
       updated="2026-11-10"
       faq={FAQ}
       related={[
+        { href: "/tier-list-maker", label: "Free Tier List Maker (All Topics)" },
         { href: "/otp-prompt-generator", label: "OTP Prompt Generator" },
         { href: "/ship-dynamic-template", label: "My Favorite Ship Dynamic" },
         { href: "/4-characters-i-like", label: "4 Characters I Like" },
