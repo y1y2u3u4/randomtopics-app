@@ -321,6 +321,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/spin-the-bottle", label: "Spin the Bottle Online", emoji: "🌀", blurb: "2–16 player virtual bottle spinner with 128 clean party, Truth or Dare, NYE 2027 & classroom ideas", groups: ["party", "classroom"] },
   { href: "/ascii-art-generator", label: "ASCII Art Generator", emoji: "⌨️", blurb: "Zero-AI 8-font FIGlet text banner & browser-local Canvas image-to-ASCII converter with PNG export", groups: ["text", "creative"] },
   { href: "/morse-code-generator", label: "Morse Code Generator", emoji: "📡", blurb: "Bidirectional text ↔ Morse translator, tactile brass telegraph key, Web Audio + flashlight, WAV & 1080×1350 PNG export", groups: ["text", "creative"] },
+  { href: "/tier-list-maker", label: "Tier List Maker", emoji: "🏆", blurb: "Drag local photos or text cards into custom S–F rows, try 4 presets & export watermark-free HD PNG", groups: ["party", "creative", "my9"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

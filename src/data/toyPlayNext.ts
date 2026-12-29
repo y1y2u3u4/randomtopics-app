@@ -14,7 +14,8 @@ export type ToyPlayNextRoute =
   | "/speech"
   | "/es/conversation"
   | "/wu-tang-name-generator"
-  | "/es/ruleta-de-letras";
+  | "/es/ruleta-de-letras"
+  | "/tier-list-maker";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -291,6 +292,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Palabras Aleatorias",
       tagline: "Ideas para Basta y Pictionary",
       accent: "#ffe234",
+    },
+  ],
+  "/tier-list-maker": [
+    {
+      href: "/bracket-maker",
+      emoji: "🏆",
+      title: "Bracket Maker",
+      tagline: "2–64 team head-to-head showdown",
+      accent: "#ffe234",
+    },
+    {
+      href: "/ship-tier-list",
+      emoji: "💞",
+      title: "Ship Tier List",
+      tagline: "Rank fandom ships & romance tropes",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/my-9-movies",
+      emoji: "🎞️",
+      title: "My 9 Movies Grid",
+      tagline: "Build a 3×3 poster collage free",
+      accent: "#00e5ff",
     },
   ],
 };

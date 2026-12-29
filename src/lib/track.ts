@@ -46,6 +46,7 @@ const UMAMI_DIRECT_EVENTS = new Set([
   "old_norse_translator_use", "old_norse_translator_download",
   "ascii_art_generator_use", "ascii_art_generator_download",
   "morse_code_generator_use", "morse_code_generator_download",
+  "tier_list_maker_use", "tier_list_maker_download",
   "end_of_year_use", "end_of_year_seven_start", "end_of_year_seven_complete", "end_of_year_download", "end_of_year_link_copy", "end_of_year_link_open",
   "val_create", "val_share_click", "val_link_open", "val_complete", "val_recipient_create", "val_checkout_click", "val_paid",
   "host_entry_view", "host_entry_click", "host_trial_start", "host_trial_end", "host_paywall_view",
