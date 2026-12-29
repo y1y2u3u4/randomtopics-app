@@ -13,7 +13,7 @@ const PATH = "/random-superpower-generator";
 // Old desc  (rollback, 2026-12-19 Wave-39, 151 chars): `Roll from ${POWERS.length} random superpowers with plain explanations, power levels & weaknesses. Filter elemental, mind, body, cosmic or funny. Free, no signup.`
 // Old title (rollback, 2026-12-19 Wave-39, 58 chars): `Random Superpower Generator: ${POWERS.length} Powers, Weaknesses (Free)`
 // Old desc  (rollback, 2026-12-19 Wave-39, 145 chars): `Roll 10 random superpowers in 1 click from ${POWERS.length} abilities with power levels & weaknesses. Filter elemental, mind, cosmic or funny. Free, no login.`
-const TITLE = `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses`;
+const TITLE = `Random Superpower Generator: ${POWERS.length} Powers & Weaknesses, Free`;
 const DESCRIPTION = `Roll 10 random superpowers in 1 click from ${POWERS.length} abilities with power levels & weaknesses. Filter elemental, mind, cosmic or funny—free, no login.`;
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "Random Superpower Generator — powers, levels and weaknesses" });

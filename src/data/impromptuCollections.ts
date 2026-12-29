@@ -23,7 +23,7 @@ export const IMPROMPTU_COLLECTIONS: ImpromptuCollection[] = [
     slug: "students",
     path: "/impromptu-speech-topics/students",
     h1: "Impromptu Speech Topics for Students",
-    title: "Impromptu Speech Topics for Students: 60 Ideas + Timer",
+    title: "Impromptu Speech Topics for Students: 60 Ideas + Timer, Free",
     description: "60 impromptu speech topics for students in middle school, high school and speech class: school life, opinions, stories and fun prompts. Random picker, 2-minute timer, free.",
     keywords: ["impromptu speech topics for students", "impromptu speech topics for high school students", "impromptu speech topics for middle school", "impromptu topics for students", "speech class impromptu topics"],
     lead: "Every topic here is something a student already knows enough about: school, friends, opinions and everyday life. No research, no notes. Draw one, take 30 seconds to think and speak until the timer ends.",

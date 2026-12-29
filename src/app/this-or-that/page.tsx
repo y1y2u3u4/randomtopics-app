@@ -22,7 +22,7 @@ import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar"
 import { THIS_OR_THAT_CATEGORIES } from "@/data/thisOrThatCategories";
 
 export const metadata: Metadata = withSocial({
-  title: { absolute: "This or That Questions: 182 Picks + a Random Generator" },
+  title: { absolute: "This or That Questions: 182 Picks + a Random Generator, Free" },
   description:
     "Free This or That question generator: fun either/or prompts for parties, classrooms, road trips, and icebreakers. One click per question, no repeats — clean and party-safe. No signup.",
   keywords: [

@@ -38,7 +38,7 @@ export const PURPOSE_GENERATORS = {
     name: "Random Learning Topic Generator",
     emoji: "🧠",
     title: "Random Learning Topic Generator",
-    metaTitle: "Random Learning Topic Generator — Learn Something New",
+    metaTitle: "Random Learning Topic Generator — Learn Something New, Free",
     metaDescription:
       "Generate a random topic to learn about by subject and difficulty. Get a focused learning question plus a practical starting angle. Free, instant, no signup.",
     subtitle:
@@ -107,7 +107,7 @@ export const PURPOSE_GENERATORS = {
     name: "Writing Topic Generator",
     emoji: "✍️",
     title: "Writing Topic Generator",
-    metaTitle: "Writing Topic Generator — Random Topics to Write About",
+    metaTitle: "Writing Topic Generator — Random Topics to Write About, Free",
     metaDescription:
       "Generate random topics to write about for essays, journals, stories, and blogs. Filter by writing type and depth, then copy a focused angle. Free and instant.",
     subtitle:

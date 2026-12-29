@@ -53,7 +53,7 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Random City Generator: Real Cities in 176 Countries",
+    expectedTitle: "Random City Generator: Real Cities in 176 Countries, Free",
     expectedDesc:
       "Generate a random real city from 176 countries. Filter by continent, country, or capitals only, and draw up to 20 at once. Free, no signup.",
     inSitemap: "random-city-generator",

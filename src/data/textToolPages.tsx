@@ -68,7 +68,7 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
     toolType: "fancy_text_generator",
     name: "Fancy Text Generator",
     heading: ["Fancy Text", "Generator"],
-    title: "Fancy Text Generator — 34 Font Styles to Copy & Paste",
+    title: "Fancy Text Generator — 34 Font Styles to Copy & Paste, Free",
     description:
       "Free fancy text generator: type once and see 34 font styles at the same time — bold, cursive, Old English, bubble, vaporwave, small caps, upside down and more. Tap any style to copy it for Instagram, TikTok, Discord or X.",
     keywords: ["fancy text generator", "fancy text", "fancy font generator", "cool text generator", "copy and paste fonts", "instagram fonts", "cursive text generator", "bold text generator"],

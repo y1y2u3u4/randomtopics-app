@@ -144,7 +144,7 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
   {
     slug: "spin-the-wheel-custom",
     pageId: "spin_the_wheel_custom",
-    title: "Spin the Wheel Custom — Make Your Own Wheel Online",
+    title: "Spin the Wheel Custom — Make Your Own Wheel Online, Free",
     description:
       "Make a custom spin the wheel in seconds: type your own entries, import a CSV, set weights, remove winners and share the wheel by link. Free, no signup, no app.",
     heading: ["Custom Spin", "the Wheel"],
@@ -280,7 +280,7 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
   {
     slug: "raffle-wheel",
     pageId: "raffle_wheel",
-    title: "Raffle Wheel — Pick Giveaway Winners with a Spin",
+    title: "Raffle Wheel — Pick Giveaway Winners with a Spin, Free",
     description:
       "A raffle wheel for giveaways and prize draws. Paste your entrants, spin for each prize, remove winners so nobody wins twice, and share the entry list by link. Free, no signup.",
     heading: ["Raffle", "Wheel"],

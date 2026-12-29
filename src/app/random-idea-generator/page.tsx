@@ -13,7 +13,7 @@ import { SITE_URL } from "@/i18n/config";
 
 const path = "/random-idea-generator";
 const UPDATED = "2026-10-18";
-const title = `Random Idea Generator: ${IDEA_ITEMS.length} Things to Do When Bored`;
+const title = `Random Idea Generator: ${IDEA_ITEMS.length} Things to Do When Bored, Free`;
 const description = `Free random idea generator: ${IDEA_ITEMS.length} things to do, make, draw, write, cook and build, each with a first step. Filter by type, no repeats, print the list.`;
 export const metadata: Metadata = {
   title: { absolute: title }, description,
