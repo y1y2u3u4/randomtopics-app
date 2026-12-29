@@ -1271,6 +1271,30 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Add, subtract, × & ÷ inches, feet & 1/16 fractions with tape view, cm & mm" },
   },
   {
+    href: "/time-zone-converter",
+    emoji: "🌐",
+    label: { en: "Time Zone Converter" },
+    detail: { en: "Compare up to 8 cities, drag to plan meetings, shared working hours, DST-aware" },
+  },
+  {
+    href: "/utc-to-pst",
+    emoji: "🕗",
+    label: { en: "UTC to PST Converter" },
+    detail: { en: "UTC to Pacific Time (PST/PDT) live clocks and hourly table" },
+  },
+  {
+    href: "/est-to-pst",
+    emoji: "🕘",
+    label: { en: "EST to PST Converter" },
+    detail: { en: "Eastern to Pacific Time: live clocks, 3-hour table, meeting window" },
+  },
+  {
+    href: "/ist-to-est",
+    emoji: "🕣",
+    label: { en: "IST to EST Converter" },
+    detail: { en: "India to US Eastern (EST/EDT) live clocks and hourly table" },
+  },
+  {
     href: "/hours-from-now-calculator",
     emoji: "⏰",
     label: { en: "Hours From Now Calculator" },
