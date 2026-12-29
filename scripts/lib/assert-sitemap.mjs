@@ -17,6 +17,7 @@ export const sitemapAdditions = [
   "/superhero-character-builder",
   "/oscar-ballot",
   "/book-bracket",
+  "/crossword-puzzle-maker",
   "/march-madness-bracket-generator",
   "/old-english-translator",
   "/old-norse-translator",
