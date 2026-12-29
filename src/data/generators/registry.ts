@@ -1570,6 +1570,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/book-bracket",
+    emoji: "📖",
+    label: { en: "Book Bracket" },
+    detail: { en: "One favorite book a month, twelve go in, one wins. Send it to a friend who reads" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/march-madness-bracket-generator",
     emoji: "🏀",
     label: { en: "March Madness Bracket Generator" },

@@ -321,6 +321,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/new-year-trivia-generator", label: "New Year Trivia Generator", emoji: "🎆", blurb: "120 original NYE trivia questions, Solo/Party Host scoreboard & printable cards", groups: ["party", "creative"] },
   { href: "/superhero-character-builder", label: "Superhero Character Builder", emoji: "🦸", blurb: "Original superhero OC creator: powers, weaknesses, origins, suit colors, lock/reroll & PNG card", groups: ["creative", "names"] },
   { href: "/oscar-ballot", label: "2027 Oscar Ballot", emoji: "🎬", blurb: "Printable 24-category PDF ballot, fictional demo, live friends scoreboard & 1080×1350 PNG card", groups: ["party"] },
+  { href: "/book-bracket", label: "Book Bracket", emoji: "📖", blurb: "One favorite book a month, twelve go in, one wins", groups: ["my9"] },
   { href: "/march-madness-bracket-generator", label: "March Madness Bracket Generator", emoji: "🏀", blurb: "2027 64-team random bracket with Chaos Slider, step rounds, print PDF, 1080×1350 PNG card & share link", groups: ["party"] },
   { href: "/old-english-translator", label: "Old English Translator", emoji: "📜", blurb: "Browser-local Anglo-Saxon lexicon & phrase translator with pronunciation, reverse lookup & PNG card", groups: ["creative", "text"] },
   { href: "/old-norse-translator", label: "Old Norse Translator", emoji: "ᚱ", blurb: "Browser-local Old Norse lexicon, saga phrases, 16-rune Younger Futhark & downloadable PNG card", groups: ["creative", "text"] },

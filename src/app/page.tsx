@@ -282,6 +282,7 @@ export default function Home() {
                 { emoji: "🎧", label: "Random Album Generator", detail: "128 classic albums + listened tracker", href: "/random-album-generator" },
                 { emoji: "🏒", label: "Random NHL Team Generator", detail: "All 32 NHL teams, divisions & 1v1 spin", href: "/random-nhl-team-generator" },
                 { emoji: "🏆", label: "Bracket Maker", detail: "Tournament brackets, 4–64", href: "/bracket-maker" },
+                { emoji: "📖", label: "Book Bracket", detail: "Your 12 favorite reads of the year, one winner", href: "/book-bracket", native: true },
                 { emoji: "🏀", label: "March Madness Bracket Generator", detail: "2027 64-team random bracket, Chaos Slider, PDF & PNG card", href: "/march-madness-bracket-generator", native: true },
                 { emoji: "🎁", label: "Secret Santa Generator", detail: "Private links, exclusions", href: "/secret-santa-generator" },
                 { emoji: "🔮", label: "2027 Prediction Generator", detail: "180 fun predictions, time capsule & PNG card", href: "/2027-prediction-generator", native: true },
