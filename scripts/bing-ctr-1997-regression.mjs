@@ -85,12 +85,12 @@ assert.ok(feudSrc.includes('const UPDATED = "2026-12-22"'), "/family-feud-game-m
 const rngSrc = read("src/app/random-number-generator/page.tsx");
 const rngTitle = extractConst(rngSrc, "TITLE");
 const rngDesc = extractConst(rngSrc, "DESCRIPTION");
-assert.equal(rngTitle, "Random Number Generator 1-100: Free Instant (No Signup)");
+assert.equal(rngTitle, "Random Number Generator: Free 1-100 & Dice (No Sign-Up)");
 assert.ok(rngTitle.length >= 50 && rngTitle.length <= 58, `/random-number-generator title len=${rngTitle.length}`);
 assert.ok(rngDesc.length >= 140 && rngDesc.length <= 148, `/random-number-generator desc len=${rngDesc.length}`);
 assert.ok(rngSrc.includes('heading={["Random Number Generator 1-100:", "Free Online Instant Picker"]}'), "/random-number-generator H1 mismatch");
 assert.ok(rngSrc.includes("Use this free online number generator 1-100 for instant results with zero signup:"), "/random-number-generator intro promise mismatch");
-assert.ok(rngSrc.includes('updated="2026-12-22"'), "/random-number-generator updated date mismatch");
+assert.ok(rngSrc.includes('updated="2026-12-29"'), "/random-number-generator updated date mismatch");
 
 // Uniqueness + sitemap + guardrails
 const allTitles = [headsTitle, personTitle, esDrawTitle, feudTitle, rngTitle];

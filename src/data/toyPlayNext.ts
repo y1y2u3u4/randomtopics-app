@@ -17,7 +17,12 @@ export type ToyPlayNextRoute =
   | "/es/ruleta-de-letras"
   | "/tier-list-maker"
   | "/raffle-ticket-maker"
-  | "/ambigram-generator";
+  | "/ambigram-generator"
+  | "/number-randomizer"
+  | "/random-number-generator"
+  | "/last-name-generator"
+  | "/oc-name-generator"
+  | "/woman-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -363,6 +368,121 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Pixel Font Generator",
       tagline: "Crisp 8-bit bitmap PNG letters",
       accent: "#ff2d78",
+    },
+  ],
+  "/number-randomizer": [
+    {
+      href: "/1-or-2",
+      emoji: "⚖️",
+      title: "1 or 2 Picker",
+      tagline: "Instant 50/50 & Best-of rounds",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-name-picker",
+      emoji: "🎯",
+      title: "Random Name Picker",
+      tagline: "Draw winners with no repeats",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/dice-roller",
+      emoji: "🎲",
+      title: "Dice Roller",
+      tagline: "Roll d4–d100 dice with totals",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-number-generator": [
+    {
+      href: "/dice-roller",
+      emoji: "🎲",
+      title: "Dice Roller",
+      tagline: "Roll d6, d20 & multi-dice sums",
+      accent: "#ffe234",
+    },
+    {
+      href: "/coin-flip",
+      emoji: "🪙",
+      title: "3D Coin Flip",
+      tagline: "50/50 physics toss + streak",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-letter-generator",
+      emoji: "🔤",
+      title: "Random Letter Picker",
+      tagline: "A–Z draws for games & raffles",
+      accent: "#ff2d78",
+    },
+  ],
+  "/last-name-generator": [
+    {
+      href: "/random-name-generator",
+      emoji: "🪪",
+      title: "Full Name Generator",
+      tagline: "Pair first + last names fast",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/middle-name-generator",
+      emoji: "✨",
+      title: "Middle Name Generator",
+      tagline: "Smooth middle names by style",
+      accent: "#ffe234",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ story & RPG aliases",
+      accent: "#ff2d78",
+    },
+  ],
+  "/oc-name-generator": [
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ story & RPG aliases",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/fantasy-name-generator",
+      emoji: "🐉",
+      title: "Fantasy Names",
+      tagline: "Elves, realms & epic surnames",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-person-generator",
+      emoji: "🎭",
+      title: "Random Person",
+      tagline: "Full profile, job & secret",
+      accent: "#ffe234",
+    },
+  ],
+  "/woman-name-generator": [
+    {
+      href: "/last-name-generator",
+      emoji: "📜",
+      title: "Last Name Generator",
+      tagline: "485 real surnames + meanings",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/oc-name-generator",
+      emoji: "🎨",
+      title: "OC Name Generator",
+      tagline: "Original names, quirks & palettes",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/middle-name-generator",
+      emoji: "✨",
+      title: "Middle Name Generator",
+      tagline: "Pair smooth middle names fast",
+      accent: "#ffe234",
     },
   ],
 };

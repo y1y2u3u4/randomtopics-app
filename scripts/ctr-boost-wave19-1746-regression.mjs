@@ -96,15 +96,15 @@ const lnDesc = extractConst(lnSrc, "DESCRIPTION");
 assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator title ${lnTitle.length}/50-58: ${lnTitle}`);
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
-for (const h of ["485", "Surnames", "485 Real"]) {
+for (const h of ["485", "Surnames", "Free", "No Sign-Up"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["free last name generator: roll 1–20", "1–20", "meanings", "22 origins", "22 origins", "no login"]) {
+for (const h of ["free last name generator: roll 485", "meanings", "22 origins", "1080×1350 png", "no sign-up"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
 assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 aligned");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
-assert.ok(lnSrc.includes('updated="2026-12-21"'), "/last-name-generator updated date fresh");
+assert.ok(lnSrc.includes('updated="2026-12-29"'), "/last-name-generator updated date fresh");
 assert.ok(
   lnSrc.includes("Can I copy random last names with their origins and meanings in one click?"),
   "/last-name-generator Wave-19 FAQ present",

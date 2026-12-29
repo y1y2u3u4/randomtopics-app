@@ -66,8 +66,8 @@ const pages = [
     title: extractConst(lnSrc, "TITLE"),
     desc: extractConst(lnSrc, "DESCRIPTION"),
     startsWith: "Last Name Generator",
-    titleHooks: [`${lastNamesCount}`, "Surnames", "485 Real"],
-    descHooks: [`${lastNamesCount}`, `${lastNamesOrigins} origins`, "No login"],
+    titleHooks: [`${lastNamesCount}`, "Surnames", "Free", "No Sign-Up"],
+    descHooks: [`${lastNamesCount}`, `${lastNamesOrigins} origins`, "No sign-up"],
     h1Check: () => lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'),
   },
   {

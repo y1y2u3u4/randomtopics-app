@@ -164,18 +164,18 @@ const rngTitle = extractConst(rngSrc, "TITLE");
 const rngDesc = extractConst(rngSrc, "DESCRIPTION");
 assert.ok(rngTitle.length >= 50 && rngTitle.length <= 58, `/random-number-generator title ${rngTitle.length}/50-58: ${rngTitle}`);
 assert.ok(rngDesc.length >= 140 && rngDesc.length <= 148, `/random-number-generator desc ${rngDesc.length}/140-148: ${rngDesc}`);
-assert.ok(rngTitle.startsWith("Random Number Generator 1-100:"), `/random-number-generator title prefix: ${rngTitle}`);
+assert.ok(rngTitle.startsWith("Random Number Generator:"), `/random-number-generator title prefix: ${rngTitle}`);
 assert.match(rngSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/random-number-generator must use title.absolute");
-for (const h of ["Random Number Generator 1-100:", "Free Instant", "(No Signup)"]) {
+for (const h of ["Random Number Generator:", "1-100", "Dice", "Free", "No Sign-Up"]) {
   assert.ok(rngTitle.includes(h), `/random-number-generator title missing "${h}" -> ${rngTitle}`);
 }
-for (const h of ["free online number generator 1-100", "custom range", "1 or 2", "1–1,000 unique numbers", "no repeats", "sort & csv", "no signup"]) {
+for (const h of ["free instant random number generator", "1–100", "dice", "1,000", "no repeats", "1080×1350 png", "no sign-up"]) {
   assert.ok(rngDesc.toLowerCase().includes(h), `/random-number-generator desc missing "${h}" -> ${rngDesc}`);
 }
 assert.ok(rngSrc.includes('heading={["Random Number Generator 1-100:", "Free Online Instant Picker"]}'), "/random-number-generator H1 mismatch");
 assert.ok(rngSrc.includes("Use this free online number generator 1-100 for instant results with zero signup:"), "/random-number-generator ATF hook mismatch");
 assert.ok(rngSrc.includes("compactHeroOnMobile"), "/random-number-generator compactHeroOnMobile intact");
-assert.ok(rngSrc.includes('updated="2026-12-22"'), "/random-number-generator updated must be 2026-12-22");
+assert.ok(rngSrc.includes('updated="2026-12-29"'), "/random-number-generator updated must be 2026-12-29");
 assert.equal((rngSrc.match(/<FaqSchema\b/g) || []).length, 0, "/random-number-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!rngSrc.includes("next/link"), "/random-number-generator must use native <a href>");
 for (const href of ["/1-or-2", "/number-randomizer", "/coin-flip", "/random-date-generator", "/percentage-calculator", "/spin-the-wheel", "/dice-roller", "/flip-a-coin", "/random-letter-generator", "/wheel-of-names", "/heads-or-tails", "/yes-or-no-wheel"]) {

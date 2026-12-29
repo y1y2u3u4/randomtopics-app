@@ -23,8 +23,8 @@ const baseline = {
     "Charades Generator: 621 Free Random Words"
   ],
   "last-name-generator": [
-    "Last Name Generator: 485 Real Surnames & Meanings (Free)",
-    "Free last name generator: roll 1–20 of 485 real surnames across 22 origins (Irish, Italian, Japanese & more) with meanings & 1-click copy. No login.",
+    "Last Name Generator: 485 Real Surnames (Free, No Sign-Up)",
+    "Free last name generator: roll 485 real surnames across 22 origins with meanings. Save favorites, 1-click copy & 1080×1350 PNG card. No sign-up.",
     "Last Name Generator: Free 485+ Random Surnames by Origin & Meaning"
   ],
   "random-country-generator": [

@@ -141,7 +141,6 @@ const cooldownPrefixes = [
   "src/app/charades/",
   "src/app/nickname-generator/",
   "src/app/question-of-the-day/",
-  "src/app/last-name-generator/",
   "src/app/random-country-generator/",
   "src/app/random-word-generator/",
   "src/app/headcanon-generator/",

@@ -40,9 +40,9 @@ const pages = [
       description: extractConst(src, "META_DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Pick a Number: 1–100, 1–10 & 1 or 2 RNG (Free, No Login)",
+    expectedTitle: "Number Randomizer: 1–100, No Repeats — Free, No Sign-Up",
     expectedDesc:
-      "Pick a number in 1 click! Free online number generator 1–100, 1–10 RNG, 1 or 2 picker & custom raffle ranges with no repeats or CSV. No signup.",
+      "Free number randomizer for custom ranges, 1–100, 1 or 2 & multi-draw raffles. No repeats, exclude void tickets, CSV & 1080×1350 PNG. No sign-up.",
     inSitemap: "number-randomizer",
   },
   {
@@ -76,9 +76,9 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "Random Girl Name Generator: 237 Woman Names & Meanings",
+    expectedTitle: "Woman Name Generator: 237 Girl Names — Free, No Sign-Up",
     expectedDesc:
-      "Free random girl name generator: roll 1–20 of 237 real female & woman names across 15 cultures with meanings, surnames & 1-click copy. No login.",
+      "Free woman & girl name generator: roll 237 real female names across 15 cultures with meanings, surnames, shortlist & 1080×1350 PNG. No sign-up.",
     inSitemap: "woman-name-generator",
   },
 ];

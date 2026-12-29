@@ -151,17 +151,17 @@ const womanTitle = extractConst(womanSrc, "TITLE");
 const womanDesc = extractConst(womanSrc, "DESCRIPTION");
 assert.ok(womanTitle.length >= 50 && womanTitle.length <= 58, `/woman-name-generator title ${womanTitle.length}/50-58: ${womanTitle}`);
 assert.ok(womanDesc.length >= 140 && womanDesc.length <= 148, `/woman-name-generator desc ${womanDesc.length}/140-148: ${womanDesc}`);
-assert.ok(womanTitle.startsWith("Random Girl Name Generator:"), `/woman-name-generator title must front-load exact query: ${womanTitle}`);
+assert.ok(womanTitle.startsWith("Woman Name Generator:"), `/woman-name-generator title must front-load exact query: ${womanTitle}`);
 assert.ok(!womanTitle.includes("| RandomTopics"), "/woman-name-generator must not append brand suffix");
 assert.match(womanSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/woman-name-generator must use title.absolute");
-for (const h of ["Random Girl Name Generator", "237", "Woman Names", "Meanings"]) {
+for (const h of ["Woman Name Generator", "237", "Girl Names", "Free", "No Sign-Up"]) {
   assert.ok(womanTitle.includes(h), `/woman-name-generator title missing "${h}" -> ${womanTitle}`);
 }
-for (const h of ["free random girl name generator", "237 real female & woman names", "15 cultures", "meanings, surnames", "1-click copy", "roll 1–20", "no login"]) {
+for (const h of ["free woman & girl name generator", "237 real female names", "15 cultures", "meanings, surnames", "shortlist", "1080×1350 png", "no sign-up"]) {
   assert.ok(womanDesc.toLowerCase().includes(h), `/woman-name-generator desc missing "${h}" -> ${womanDesc}`);
 }
 assert.ok(womanSrc.includes('heading={["Random Girl Name Generator:", "237 Real Woman Names & Meanings (15 Cultures)"]}'), "/woman-name-generator H1 mismatch");
-assert.ok(womanSrc.includes('updated="2026-12-19"'), "/woman-name-generator updated must be 2026-12-19");
+assert.ok(womanSrc.includes('updated="2026-12-29"'), "/woman-name-generator updated must be 2026-12-29");
 assert.ok(womanSrc.includes("compactHeroOnMobile"), "/woman-name-generator must enable compactHeroOnMobile");
 assert.ok(womanSrc.includes("How many random girl and woman name combinations can this generator make?"), "/woman-name-generator missing Wave-21 pool-size FAQ");
 assert.equal((womanSrc.match(/<FaqSchema\b/g) || []).length, 0, "/woman-name-generator must rely on GeneratorPageShell FaqSchema");
