@@ -38,7 +38,7 @@ export const PURPOSE_GENERATORS = {
     name: "Random Learning Topic Generator",
     emoji: "🧠",
     title: "Random Learning Topic Generator",
-    metaTitle: "Random Learning Topic Generator — Learn Something New, Free, No Sign-Up",
+    metaTitle: "Random Learning Topic Generator — Learn Something New, Free",
     metaDescription:
       "Generate a random topic to learn about by subject and difficulty. Get a focused learning question plus a practical starting angle. Free, instant, no signup.",
     subtitle:
