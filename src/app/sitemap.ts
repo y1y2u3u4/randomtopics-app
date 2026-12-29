@@ -575,6 +575,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/es/topics/preguntas-para-mi-novio",
     "/es/topics/temas-de-conversacion-con-mi-novia",
     "/es/topics/yo-nunca-nunca-amigos",
+    "/es/ruleta-de-preguntas",
   ]) {
     const url = abs(path);
     result.push({

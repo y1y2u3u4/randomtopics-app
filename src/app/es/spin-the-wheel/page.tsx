@@ -146,8 +146,9 @@ export default function SpinTheWheelPageEs() {
                 ¿Quieres otra ruleta? Prueba la{" "}
                 <Link prefetch={false} href="/es/ruleta-de-nombres" className="text-[var(--neon-cyan)] hover:underline">ruleta de nombres</Link>,{" "}
                 la <Link prefetch={false} href="/es/ruleta-si-o-no" className="text-[var(--neon-cyan)] hover:underline">ruleta sí o no</Link>,{" "}
-                la <Link prefetch={false} href="/es/ruleta-de-letras" className="text-[var(--neon-cyan)] hover:underline">ruleta de letras</Link> o{" "}
-                la <Link prefetch={false} href="/es/ruleta-de-numeros" className="text-[var(--neon-cyan)] hover:underline">ruleta de números</Link>.
+                la <Link prefetch={false} href="/es/ruleta-de-letras" className="text-[var(--neon-cyan)] hover:underline">ruleta de letras</Link>,{" "}
+                la <Link prefetch={false} href="/es/ruleta-de-numeros" className="text-[var(--neon-cyan)] hover:underline">ruleta de números</Link> o{" "}
+                la <Link prefetch={false} href="/es/ruleta-de-preguntas" className="text-[var(--neon-cyan)] hover:underline">ruleta de preguntas</Link>.
                 ¿Prefieres un mazo fijo? Prueba{" "}
                 <Link prefetch={false} href="/es/would-you-rather" className="text-[var(--neon-cyan)] hover:underline">
                   Qué Prefieres
