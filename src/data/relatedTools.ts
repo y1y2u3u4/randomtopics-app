@@ -322,6 +322,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/ascii-art-generator", label: "ASCII Art Generator", emoji: "⌨️", blurb: "Zero-AI 8-font FIGlet text banner & browser-local Canvas image-to-ASCII converter with PNG export", groups: ["text", "creative"] },
   { href: "/morse-code-generator", label: "Morse Code Generator", emoji: "📡", blurb: "Bidirectional text ↔ Morse translator, tactile brass telegraph key, Web Audio + flashlight, WAV & 1080×1350 PNG export", groups: ["text", "creative"] },
   { href: "/tier-list-maker", label: "Tier List Maker", emoji: "🏆", blurb: "Drag local photos or text cards into custom S–F rows, try 4 presets & export watermark-free HD PNG", groups: ["party", "creative", "my9"] },
+  { href: "/raffle-ticket-maker", label: "Raffle Ticket Maker", emoji: "🎟️", blurb: "Create printable sequential raffle tickets (up to 500) with 4 presets, tear stubs & PDF/PNG export", groups: ["party", "classroom", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

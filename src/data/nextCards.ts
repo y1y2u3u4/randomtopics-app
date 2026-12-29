@@ -318,3 +318,4 @@ NEXT_STEPS["/end-of-year-questions"] = { next: t("/word-of-the-year-generator", 
 NEXT_STEPS["/ascii-art-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };
 NEXT_STEPS["/morse-code-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };
 NEXT_STEPS["/tier-list-maker"] = { next: t("/bracket-maker", "Run a 2–64 team tournament bracket", "🏆"), collection: t("/ship-tier-list", "Rank fandom ships & romance tropes", "💞") };
+NEXT_STEPS["/raffle-ticket-maker"] = { next: t("/raffle-wheel", "Spin the raffle wheel to draw a winner", "🎡"), collection: t("/random-number-generator", "Draw a random winning ticket number", "🔢") };

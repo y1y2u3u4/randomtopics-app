@@ -1578,6 +1578,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Tier List Maker" },
     detail: { en: "Drag local photos or text cards into custom S–F tiers with 4 presets & watermark-free HD PNG" },
   },
+  {
+    href: "/raffle-ticket-maker",
+    emoji: "🎟️",
+    label: { en: "Raffle Ticket Maker" },
+    detail: { en: "Printable numbered raffle tickets (up to 500) with 4 event presets, tear stubs & PDF/PNG export" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

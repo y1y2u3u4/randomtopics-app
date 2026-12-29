@@ -15,7 +15,8 @@ export type ToyPlayNextRoute =
   | "/es/conversation"
   | "/wu-tang-name-generator"
   | "/es/ruleta-de-letras"
-  | "/tier-list-maker";
+  | "/tier-list-maker"
+  | "/raffle-ticket-maker";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -314,6 +315,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🎞️",
       title: "My 9 Movies Grid",
       tagline: "Build a 3×3 poster collage free",
+      accent: "#00e5ff",
+    },
+  ],
+  "/raffle-ticket-maker": [
+    {
+      href: "/raffle-wheel",
+      emoji: "🎡",
+      title: "Raffle Wheel",
+      tagline: "Spin to draw winning ticket #",
+      accent: "#ffe234",
+    },
+    {
+      href: "/wheel-of-names",
+      emoji: "🎯",
+      title: "Wheel of Names",
+      tagline: "Random winner picker wheel",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-number-generator",
+      emoji: "🔢",
+      title: "Random Number Picker",
+      tagline: "Draw sequential ticket numbers",
       accent: "#00e5ff",
     },
   ],
