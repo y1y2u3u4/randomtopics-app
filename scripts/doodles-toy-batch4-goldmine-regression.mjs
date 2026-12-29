@@ -247,10 +247,17 @@ const PROTECTED_COOLDOWN = [
   "src/app/games-that-shaped-me/",
 ];
 
+// Steward-ordered edits to a cooldown page. Each entry names the queue item; title/H1/meta must stay
+// unchanged (the page's own regression test asserts that).
+const COOLDOWN_EXCEPTIONS = new Map([
+  ["src/app/es/ruleta-de-preguntas/page.tsx", "queue #504: question-wheel hint only (es-conocer-alguien-504-regression)"],
+]);
+
 try {
   const diffFiles = execSync("git diff --name-only origin/main", { encoding: "utf8" })
     .split("\n")
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((df) => !COOLDOWN_EXCEPTIONS.has(df));
   for (const df of diffFiles) {
     for (const cp of PROTECTED_COOLDOWN) {
       assert.ok(!df.startsWith(cp), `Protected/cooldown file modified: ${df} (rule: ${cp})`);

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Sibling git worktrees (their own builds and node_modules) live here.
+    ".claude/**",
   ]),
 ]);
 

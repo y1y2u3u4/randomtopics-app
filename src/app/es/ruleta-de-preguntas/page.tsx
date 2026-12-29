@@ -69,7 +69,7 @@ export default function RuletaDePreguntasPage() {
         </>
       }
     >
-      <WheelOfNames extended={{ pageId: "ruleta_de_preguntas", pro: true, locale: "es", preset: RULETA_PREGUNTAS.join("\n"), removeDefault: true }} />
+      <WheelOfNames extended={{ pageId: "ruleta_de_preguntas", pro: true, locale: "es", preset: RULETA_PREGUNTAS.join("\n"), removeDefault: true, hint: "Pulsa Girar para sacar una pregunta al azar" }} />
     </GeneratorPageShell>
   );
 }

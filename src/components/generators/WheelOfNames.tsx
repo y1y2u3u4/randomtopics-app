@@ -182,14 +182,17 @@ export type WheelOfNamesOptions = {
   quick?: { label: string; text: string }[];
   /** Enables pre-class "Skip for this class (Absent)" and "Restore full class" controls. */
   classroomAttendance?: boolean;
+  /** Replaces the idle "Press Spin to pick a name" line (e.g. question or letter wheels). */
+  hint?: string;
 };
 
 export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOptions } = {}) {
   const locale: WheelLocale = extended?.locale === "es" ? "es" : "en";
   const letterWheel = extended?.pageId === "ruleta_de_letras";
-  const ui = letterWheel
+  const baseUi = letterWheel
     ? { ...WHEEL_UI.es, pressSpin: "Pulsa Girar para elegir una letra", namesExtended: "Letras en la ruleta (", placeholder: "Una letra por línea" }
     : WHEEL_UI[locale];
+  const ui = extended?.hint ? { ...baseUi, pressSpin: extended.hint } : baseUi;
   const starter = extended?.preset ?? (locale === "es" ? SAMPLE_ES : SAMPLE);
   const quick = extended?.quick ?? (locale === "es" ? QUICK_ES : QUICK);
   const savedKey = locale === "es" ? SAVED_KEY_ES : SAVED_KEY;
