@@ -325,6 +325,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/morse-code-generator", label: "Morse Code Generator", emoji: "📡", blurb: "Bidirectional text ↔ Morse translator, tactile brass telegraph key, Web Audio + flashlight, WAV & 1080×1350 PNG export", groups: ["text", "creative"] },
   { href: "/tier-list-maker", label: "Tier List Maker", emoji: "🏆", blurb: "Drag local photos or text cards into custom S–F rows, try 4 presets & export watermark-free HD PNG", groups: ["party", "creative", "my9"] },
   { href: "/raffle-ticket-maker", label: "Raffle Ticket Maker", emoji: "🎟️", blurb: "Create printable sequential raffle tickets (up to 500) with 4 presets, tear stubs & PDF/PNG export", groups: ["party", "classroom", "creative"] },
+  { href: "/ambigram-generator", label: "Ambigram Generator", emoji: "🔄", blurb: "Zero-AI 180° rotational ambigram studio for 1 or 2 words in 3 styles with spring flip & watermark-free SVG/PNG export", groups: ["text", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

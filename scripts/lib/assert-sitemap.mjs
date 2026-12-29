@@ -8,7 +8,7 @@ export const partyPaths = ["/phone-down-challenge", "/super-bowl-prop-bets", "/v
 
 export function assertSitemap(entries) {
   const urls = new Set(entries.map(({ url }) => url));
-  const additions = ["/will-you-be-my-valentine", "/super-bowl-bingo", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder", "/oscar-ballot", "/march-madness-bracket-generator", "/old-english-translator", "/old-norse-translator", "/spin-the-bottle", "/ascii-art-generator", "/end-of-year-questions", "/morse-code-generator", "/tier-list-maker", "/raffle-ticket-maker", "/hours-from-now-calculator", "/inches-calculator", "/es/ruleta-de-preguntas",
+  const additions = ["/will-you-be-my-valentine", "/super-bowl-bingo", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder", "/oscar-ballot", "/march-madness-bracket-generator", "/old-english-translator", "/old-norse-translator", "/spin-the-bottle", "/ascii-art-generator", "/end-of-year-questions", "/morse-code-generator", "/tier-list-maker", "/raffle-ticket-maker", "/hours-from-now-calculator", "/inches-calculator", "/es/ruleta-de-preguntas", "/ambigram-generator",
     ...partyPaths,
     ...evergreenPaths,
   ];

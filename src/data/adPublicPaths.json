@@ -15,6 +15,7 @@
  "/age-calculator",
  "/ai-metadata-remover",
  "/ai-prompt-generator",
+ "/ambigram-generator",
  "/apa-citation-generator",
  "/argument-generator",
  "/art-prompt-generator",
