@@ -12,10 +12,12 @@ const PATH = "/number-randomizer";
 // Old desc  (rollback, 2026-12-03 G-11, 138 chars): "Pick a random number in one click: 1 or 2, 1–10, 1–100, dice, or any custom range with no repeats. Free online number randomizer, no signup."
 // Old title (rollback, 2026-12-19 pre-Wave-32, 55 chars): "Pick a Number 1–10 or Any Range — Free RNG (No Signup)"
 // Old desc  (rollback, 2026-12-19 pre-Wave-32, 147 chars): "Pick a number instantly in one click! Free online number randomizer for 1–10, 1–100, dice, or any custom range with no repeats. Try now—no signup."
-const TITLE = "Pick a Number: 1–100, 1–10 & 1 or 2 RNG (Free, No Login)";
+// Old title (rollback, 2026-12-29 pre-Batch-4, 56 chars): "Pick a Number: 1–100, 1–10 & 1 or 2 RNG (Free, No Login)"
+// Old desc  (rollback, 2026-12-29 pre-Batch-4, 141 chars): "Pick a number in 1 click! Free online number generator 1–100, 1–10 RNG, 1 or 2 picker & custom raffle ranges with no repeats or CSV. No signup."
+const TITLE = "Number Randomizer: 1–100, No Repeats — Free, No Sign-Up";
 // Meta, Open Graph, and Twitter only. WebApplication JSON-LD keeps the previous description.
 const META_DESCRIPTION =
-  "Pick a number in 1 click! Free online number generator 1–100, 1–10 RNG, 1 or 2 picker & custom raffle ranges with no repeats or CSV. No signup.";
+  "Free number randomizer for custom ranges, 1–100, 1 or 2 & multi-draw raffles. No repeats, exclude void tickets, CSV & 1080×1350 PNG. No sign-up.";
 const SCHEMA_DESCRIPTION =
   "Free number randomizer: pick one or up to 1,000 random numbers in any range, with or without repeats, sorted or not. Presets for 1–10, 1–100, 1–1000 and dice. Raffles, classroom picks, games. No signup.";
 
@@ -55,7 +57,7 @@ export default function NumberRandomizerPage() {
       heading={["Pick a Number Randomizer:", "1–10, 1–100 & 1 or 2"]}
       intro="Generate 1–100, RNG 1 to 10, or pick 1 or 2 in one tap—draw up to 1,000 numbers in any range with no repeats, void-ticket exclusions & CSV export. Free, no signup."
       description={SCHEMA_DESCRIPTION}
-      updated="2026-12-19"
+      updated="2026-12-29"
       faq={FAQ}
       inShort="Set the range and how many numbers you need, then press Generate. Keep No repeats on for raffle-style draws, or turn it off for dice-style rolls. Results can be sorted and copied, and a link shares the same settings. It is free, needs no signup, and handles up to 1,000 numbers at once."
       related={[

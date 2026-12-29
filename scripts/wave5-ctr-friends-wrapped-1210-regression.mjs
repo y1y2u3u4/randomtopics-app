@@ -57,7 +57,7 @@ const ctrPages = [
     path: "/number-randomizer",
     title: numTitle,
     desc: numDesc,
-    startsWith: "Pick a Number",
+    startsWith: "Number Randomizer:",
     h1Check: () => numSrc.includes('heading={["Pick a Number Randomizer:", "1–10, 1–100 & 1 or 2"]}'),
   },
   {

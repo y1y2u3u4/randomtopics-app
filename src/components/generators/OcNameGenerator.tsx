@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { ocFilters, ocGenerator } from "@/lib/generators/oc";
 
 export default function OcNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="oc_name_generator"
-      locale="en"
+      playNextRoute="/oc-name-generator"
+      playNextHeading="Play Next · Expand Your OC Cast"
+      theme="oc"
+      badgeEmoji="🎨"
+      badgeLabel="OC Studio · Names, Quirks & Palettes"
       strings={GENERATOR_STRINGS_EN}
       filters={ocFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function OcNameGenerator() {
       poolSize={ocGenerator.poolSize}
       generate={ocGenerator.generate}
       resolve={ocGenerator.resolve}
-      layout="list"
     />
   );
 }

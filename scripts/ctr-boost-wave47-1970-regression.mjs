@@ -38,13 +38,13 @@ const PAGES = [
   {
     route: "/last-name-generator",
     file: "src/app/last-name-generator/page.tsx",
-    expectedTitle: "Last Name Generator: 485 Real Surnames & Meanings (Free)",
+    expectedTitle: "Last Name Generator: 485 Real Surnames (Free, No Sign-Up)",
     expectedDesc:
-      "Free last name generator: roll 1–20 of 485 real surnames across 22 origins (Irish, Italian, Japanese & more) with meanings & 1-click copy. No login.",
+      "Free last name generator: roll 485 real surnames across 22 origins with meanings. Save favorites, 1-click copy & 1080×1350 PNG card. No sign-up.",
     needles: [
       'heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}',
       "Roll 1–20 real random last names in 1 click",
-      'updated="2026-12-21"',
+      'updated="2026-12-29"',
     ],
   },
   {

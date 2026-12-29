@@ -99,18 +99,18 @@ const numTitle = extractConst(numSrc, "TITLE");
 const numDesc = extractConst(numSrc, "META_DESCRIPTION");
 assert.ok(numTitle.length >= 50 && numTitle.length <= 58, `/number-randomizer title ${numTitle.length}/50-58: ${numTitle}`);
 assert.ok(numDesc.length >= 140 && numDesc.length <= 148, `/number-randomizer desc ${numDesc.length}/140-148: ${numDesc}`);
-assert.ok(numTitle.startsWith("Pick a Number:"), `/number-randomizer title prefix: ${numTitle}`);
+assert.ok(numTitle.startsWith("Number Randomizer:"), `/number-randomizer title prefix: ${numTitle}`);
 assert.ok(!numTitle.includes("| RandomTopics") && !numTitle.includes("| Random Topics"), "/number-randomizer must not append brand suffix");
 assert.match(numSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/number-randomizer must use title.absolute");
-for (const h of ["Pick a Number", "1–100", "1–10", "1 or 2", "RNG", "Free", "No Login"]) {
+for (const h of ["Number Randomizer", "1–100", "No Repeats", "Free", "No Sign-Up"]) {
   assert.ok(numTitle.includes(h), `/number-randomizer title missing "${h}" -> ${numTitle}`);
 }
-for (const h of ["pick a number", "1 click", "number generator 1–100", "1–10 rng", "1 or 2", "raffle", "no repeats", "csv", "no signup"]) {
+for (const h of ["number randomizer", "1–100", "1 or 2", "raffle", "no repeats", "csv", "1080×1350 png", "no sign-up"]) {
   assert.ok(numDesc.toLowerCase().includes(h), `/number-randomizer desc missing "${h}" -> ${numDesc}`);
 }
 assert.ok(numSrc.includes('heading={["Pick a Number Randomizer:", "1–10, 1–100 & 1 or 2"]}'), "/number-randomizer H1 mismatch");
 assert.ok(numSrc.includes("compactHeroOnMobile"), "/number-randomizer must enable compactHeroOnMobile");
-assert.ok(numSrc.includes('updated="2026-12-19"'), "/number-randomizer updated must be 2026-12-19");
+assert.ok(numSrc.includes('updated="2026-12-29"'), "/number-randomizer updated must be 2026-12-29");
 assert.ok(numSrc.includes("How does the number generator 1–100 work for raffles, games, and classroom draws?"), "/number-randomizer missing Wave-32 FAQ");
 assert.ok(!numSrc.includes("next/link"), "/number-randomizer must use native <a href>");
 assert.equal((numSrc.match(/<FaqSchema\b/g) || []).length, 0, "/number-randomizer must rely on GeneratorPageShell FaqSchema");

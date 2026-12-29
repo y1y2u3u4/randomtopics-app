@@ -1724,6 +1724,700 @@ export async function renderRuletaLetrasCardBlob(input: RuletaLetrasCardInput): 
   return canvasToPngBlob(canvas);
 }
 
+export interface NumberDrawCardInput {
+  numbers: readonly number[];
+  min: number;
+  max: number;
+  unique: boolean;
+  sorted: boolean;
+  excludedCount: number;
+  drawNumber: number;
+  variant: "randomizer" | "generator";
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG mechanical flip-card for
+ * /number-randomizer and /random-number-generator.
+ */
+export async function renderNumberDrawCardBlob(input: NumberDrawCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const isGen = input.variant === "generator";
+  const accent = isGen ? "#ffe234" : "#00e5ff";
+  const accentSoft = isGen ? "rgba(255, 226, 52, 0.22)" : "rgba(0, 229, 255, 0.22)";
+  const accentBorder = isGen ? "rgba(255, 226, 52, 0.55)" : "rgba(0, 229, 255, 0.55)";
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  // Deep vault gradient
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#070914");
+  bg.addColorStop(0.5, isGen ? "#14112c" : "#0c1630");
+  bg.addColorStop(1, "#080b18");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Radial glow
+  const glow = ctx.createRadialGradient(w / 2, 540, 40, w / 2, 540, 460);
+  glow.addColorStop(0, accentSoft);
+  glow.addColorStop(0.55, "rgba(255, 45, 120, 0.10)");
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Outer frame
+  roundRectPath(ctx, 52, 52, w - 104, h - 104, 44);
+  ctx.fillStyle = "rgba(10, 14, 28, 0.80)";
+  ctx.fill();
+  ctx.strokeStyle = accentBorder;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Top mode pill
+  const headerLabel = isGen
+    ? `RANDOM NUMBER GENERATOR  ·  ROLL #${Math.max(1, input.drawNumber)}`
+    : `NUMBER RANDOMIZER  ·  DRAW #${Math.max(1, input.drawNumber)}`;
+  ctx.font = `800 26px ${family}`;
+  const pillW = Math.min(w - 170, ctx.measureText(headerLabel).width + 68);
+  roundRectPath(ctx, (w - pillW) / 2, 118, pillW, 64, 32);
+  ctx.fillStyle = accentSoft;
+  ctx.fill();
+  ctx.strokeStyle = accentBorder;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillText(headerLabel, w / 2, 150);
+
+  // Range subtitle
+  const fmtNum = (n: number) => n.toLocaleString("en-US");
+  const rangeMeta = `RANGE ${fmtNum(input.min)} – ${fmtNum(input.max)}  ·  ${
+    input.unique ? "NO REPEATS" : "REPEATS ON"
+  }${input.sorted ? "  ·  SORTED" : ""}`;
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `700 25px ${family}`;
+  ctx.fillText(rangeMeta, w / 2, 232);
+
+  // Main display stage
+  const nums = input.numbers.length ? input.numbers : [0];
+  if (nums.length === 1) {
+    // Mechanical split-flap display card
+    const fx = 136;
+    const fy = 310;
+    const fw = w - 272;
+    const fh = 520;
+    roundRectPath(ctx, fx, fy, fw, fh, 42);
+    const flapBg = ctx.createLinearGradient(0, fy, 0, fy + fh);
+    flapBg.addColorStop(0, "#181d38");
+    flapBg.addColorStop(0.49, "#11152c");
+    flapBg.addColorStop(0.51, "#0d1124");
+    flapBg.addColorStop(1, "#161b34");
+    ctx.fillStyle = flapBg;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Giant numeral
+    const valStr = fmtNum(nums[0]);
+    let fontSize = 260;
+    ctx.font = `900 ${fontSize}px ${family}`;
+    while (fontSize > 72 && ctx.measureText(valStr).width > fw - 96) {
+      fontSize -= 8;
+      ctx.font = `900 ${fontSize}px ${family}`;
+    }
+    ctx.shadowColor = accentSoft;
+    ctx.shadowBlur = 32;
+    ctx.fillStyle = accent;
+    ctx.fillText(valStr, w / 2, fy + fh / 2 + 8);
+    ctx.shadowBlur = 0;
+
+    // Mechanical split-flap horizontal hinge
+    ctx.fillStyle = "rgba(4, 6, 16, 0.72)";
+    ctx.fillRect(fx + 10, fy + fh / 2 - 3, fw - 20, 6);
+    // Side hinge pins
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    roundRectPath(ctx, fx - 6, fy + fh / 2 - 22, 16, 44, 6);
+    ctx.fill();
+    roundRectPath(ctx, fx + fw - 10, fy + fh / 2 - 22, 16, 44, 6);
+    ctx.fill();
+  } else {
+    // Batch raffle tile grid (up to 16 tiles shown cleanly)
+    const shown = nums.slice(0, 16);
+    const cols = shown.length <= 4 ? 2 : shown.length <= 9 ? 3 : 4;
+    const rows = Math.ceil(shown.length / cols);
+    const padX = 112;
+    const gap = 22;
+    const gridW = w - padX * 2;
+    const cellW = (gridW - gap * (cols - 1)) / cols;
+    const cellH = Math.min(168, Math.floor((580 - gap * (rows - 1)) / rows));
+    const totalH = rows * cellH + (rows - 1) * gap;
+    const startY = 300 + Math.max(0, (580 - totalH) / 2);
+
+    shown.forEach((n, idx) => {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const x = padX + c * (cellW + gap);
+      const y = startY + r * (cellH + gap);
+      roundRectPath(ctx, x, y, cellW, cellH, 24);
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fill();
+      ctx.strokeStyle = idx === 0 ? accentBorder : "rgba(255,255,255,0.16)";
+      ctx.lineWidth = idx === 0 ? 3 : 2;
+      ctx.stroke();
+
+      const label = fmtNum(n);
+      let fs = Math.min(72, Math.floor(cellH * 0.48));
+      ctx.font = `800 ${fs}px ${family}`;
+      while (fs > 26 && ctx.measureText(label).width > cellW - 28) {
+        fs -= 4;
+        ctx.font = `800 ${fs}px ${family}`;
+      }
+      ctx.fillStyle = idx === 0 ? accent : "#f8fafc";
+      ctx.fillText(label, x + cellW / 2, y + cellH / 2 + 2);
+    });
+
+    if (nums.length > shown.length) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `700 28px ${family}`;
+      ctx.fillText(`+ ${nums.length - shown.length} MORE NUMBERS IN FULL DRAW`, w / 2, 926);
+    }
+  }
+
+  // Stats metadata strip
+  const statsY = 986;
+  const statItems = [
+    `${nums.length} ${nums.length === 1 ? "NUMBER DRAWN" : "NUMBERS DRAWN"}`,
+    input.excludedCount > 0 ? `${fmtNum(input.excludedCount)} EXCLUDED` : "FULL RANGE POOL",
+    "UNBIASED RNG",
+  ];
+  const sW = 286;
+  const sGap = 20;
+  const sStart = (w - (sW * 3 + sGap * 2)) / 2;
+  statItems.forEach((st, i) => {
+    const sx = sStart + i * (sW + sGap);
+    roundRectPath(ctx, sx, statsY, sW, 64, 18);
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `700 21px ${family}`;
+    ctx.fillText(st, sx + sW / 2, statsY + 32);
+  });
+
+  // Clean bottom footer pill (zero watermark)
+  roundRectPath(ctx, 118, h - 208, w - 236, 86, 43);
+  ctx.fillStyle = accentSoft;
+  ctx.fill();
+  ctx.strokeStyle = accentBorder;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 28px ${family}`;
+  ctx.fillText(
+    isGen ? "INSTANT RANGE & DICE RESULT CARD" : "FAIR UNBIASED NUMBER DRAW CARD",
+    w / 2,
+    h - 165,
+  );
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface NameCardEntry {
+  title: string;
+  subtitle?: string;
+  detail?: string;
+}
+
+export interface NameStudioCardInput {
+  entries: readonly NameCardEntry[];
+  isShortlist: boolean;
+  filterLabel?: string;
+  rollNumber: number;
+}
+
+function resolveColorHex(word: string): string {
+  const s = word.toLowerCase();
+  if (s.includes("sakura") || s.includes("strawberry") || s.includes("rose") || s.includes("pink")) return "#ff6ba8";
+  if (s.includes("coral") || s.includes("peach")) return "#ff8566";
+  if (s.includes("crimson") || s.includes("blood") || s.includes("wine") || s.includes("red")) return "#e11d48";
+  if (s.includes("amber") || s.includes("mustard") || s.includes("honey") || s.includes("gold") || s.includes("yellow") || s.includes("lemon") || s.includes("butter")) return "#fbbf24";
+  if (s.includes("orange") || s.includes("ember") || s.includes("rust") || s.includes("bronze")) return "#f97316";
+  if (s.includes("mint") || s.includes("matcha") || s.includes("lime") || s.includes("sage") || s.includes("moss") || s.includes("olive") || s.includes("green")) return "#34d399";
+  if (s.includes("teal") || s.includes("cyan") || s.includes("sky") || s.includes("ice") || s.includes("powder") || s.includes("baby blue")) return "#38bdf8";
+  if (s.includes("navy") || s.includes("midnight") || s.includes("space") || s.includes("denim") || s.includes("blue")) return "#3b82f6";
+  if (s.includes("lilac") || s.includes("lavender") || s.includes("violet") || s.includes("purple") || s.includes("plum")) return "#a855f7";
+  if (s.includes("silver") || s.includes("chrome") || s.includes("metal") || s.includes("ash") || s.includes("steel") || s.includes("grey") || s.includes("gray") || s.includes("graphite")) return "#94a3b8";
+  if (s.includes("cream") || s.includes("ivory") || s.includes("bone") || s.includes("parchment") || s.includes("pearl") || s.includes("sand") || s.includes("white")) return "#f1f5f9";
+  if (s.includes("tan") || s.includes("brown") || s.includes("driftwood")) return "#b48a64";
+  if (s.includes("black") || s.includes("charcoal") || s.includes("ink")) return "#1e293b";
+  return "#00e5ff";
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG card for /last-name-generator.
+ */
+export async function renderLastNameCardBlob(input: NameStudioCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#080b18");
+  bg.addColorStop(0.5, "#11182f");
+  bg.addColorStop(1, "#0a0d1c");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 360, 40, w / 2, 360, 440);
+  glow.addColorStop(0, "rgba(0, 229, 255, 0.22)");
+  glow.addColorStop(0.6, "rgba(255, 226, 52, 0.08)");
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 52, 52, w - 104, h - 104, 44);
+  ctx.fillStyle = "rgba(10, 14, 28, 0.82)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const topLabel = input.isShortlist
+    ? `SURNAME SHORTLIST  ·  ${input.entries.length} SAVED`
+    : `SURNAME ROLL #${Math.max(1, input.rollNumber)}  ·  ${(input.filterLabel || "22 ORIGINS").toUpperCase()}`;
+  ctx.font = `800 25px ${family}`;
+  const pillW = Math.min(w - 170, ctx.measureText(topLabel).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 114, pillW, 62, 31);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.48)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#b8f6ff";
+  ctx.fillText(topLabel, w / 2, 145);
+
+  const list = input.entries.length ? input.entries : [{ title: "Hawthorne", subtitle: "English", detail: "dweller by the hawthorn hedge" }];
+  const lead = list[0];
+
+  // Featured lead surname
+  let leadSize = 128;
+  ctx.font = `900 ${leadSize}px ${serif}`;
+  while (leadSize > 56 && ctx.measureText(lead.title).width > w - 200) {
+    leadSize -= 6;
+    ctx.font = `900 ${leadSize}px ${serif}`;
+  }
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillText(lead.title, w / 2, 294);
+
+  if (lead.subtitle) {
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `700 32px ${family}`;
+    ctx.fillText(lead.subtitle.toUpperCase(), w / 2, 384);
+  }
+
+  if (lead.detail) {
+    roundRectPath(ctx, 116, 426, w - 232, 118, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `italic 400 30px ${serif}`;
+    const lines = wrapCanvasLines(ctx, lead.detail, w - 300, 2);
+    const startY = 485 - ((lines.length - 1) * 40) / 2;
+    lines.forEach((l, i) => ctx.fillText(l, w / 2, startY + i * 40));
+  }
+
+  // Additional surnames in 2-column ledger (up to 6 more)
+  const rest = list.slice(1, 7);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(input.isShortlist ? "MORE SAVED SURNAMES" : "MORE FROM THIS ROLL", w / 2, 606);
+
+    const padX = 104;
+    const gap = 22;
+    const cardW = (w - padX * 2 - gap) / 2;
+    const cardH = 128;
+    rest.forEach((entry, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = padX + col * (cardW + gap);
+      const y = 644 + row * (cardH + gap);
+
+      roundRectPath(ctx, x, y, cardW, cardH, 22);
+      ctx.fillStyle = "rgba(255,255,255,0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 34px ${serif}`;
+      ctx.fillText(wrapCanvasLines(ctx, entry.title, cardW - 44, 1)[0] || entry.title, x + 24, y + 40);
+
+      if (entry.subtitle) {
+        ctx.fillStyle = "#00e5ff";
+        ctx.font = `700 20px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.subtitle, cardW - 44, 1)[0] || entry.subtitle, x + 24, y + 74);
+      }
+      if (entry.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `400 20px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.detail, cardW - 44, 1)[0] || entry.detail, x + 24, y + 104);
+      }
+    });
+    ctx.textAlign = "center";
+  }
+
+  // Clean footer bar (zero watermark)
+  roundRectPath(ctx, 118, h - 196, w - 236, 82, 41);
+  ctx.fillStyle = "rgba(255, 226, 52, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 226, 52, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#fef08a";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText("REAL SURNAMES & ETYMOLOGY  ·  WRITER'S CARD", w / 2, h - 155);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG OC Character Sheet card for /oc-name-generator.
+ */
+export async function renderOcCardBlob(input: NameStudioCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const list = input.entries.length
+    ? input.entries
+    : [{ title: "Haruka Hoshikawa", subtitle: "Anime · female · fiercely loyal", detail: "Quirk: hums when concentrating · Palette: sakura pink, cream, navy · Signature item: a crescent moon hairpin" }];
+  const lead = list[0];
+
+  // Parse OC detail fields cleanly
+  const segments = (lead.detail || "").split(" · ").map((s) => s.trim()).filter(Boolean);
+  const quirk = segments.find((s) => s.startsWith("Quirk:"))?.replace(/^Quirk:\s*/i, "") ?? "";
+  const paletteRaw = segments.find((s) => s.startsWith("Palette:"))?.replace(/^Palette:\s*/i, "") ?? "";
+  const sigItem = segments.find((s) => s.startsWith("Signature item:"))?.replace(/^Signature item:\s*/i, "") ?? "";
+  const meanings = segments.filter((s) => !s.startsWith("Quirk:") && !s.startsWith("Palette:") && !s.startsWith("Signature item:"));
+  const swatches = paletteRaw ? paletteRaw.split(",").map((c) => c.trim()).filter(Boolean).slice(0, 3) : [];
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#10081f");
+  bg.addColorStop(0.5, "#1a1036");
+  bg.addColorStop(1, "#0b1124");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 340, 30, w / 2, 340, 440);
+  glow.addColorStop(0, "rgba(255, 45, 120, 0.28)");
+  glow.addColorStop(0.55, "rgba(0, 229, 255, 0.14)");
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 52, 52, w - 104, h - 104, 44);
+  ctx.fillStyle = "rgba(11, 12, 26, 0.84)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.48)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const topLabel = input.isShortlist
+    ? `OC CHARACTER SHEET  ·  ${list.length} SHORTLISTED`
+    : `ORIGINAL CHARACTER SHEET  ·  ROLL #${Math.max(1, input.rollNumber)}`;
+  ctx.font = `800 25px ${family}`;
+  const pillW = Math.min(w - 170, ctx.measureText(topLabel).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 112, pillW, 60, 30);
+  ctx.fillStyle = "rgba(255, 45, 120, 0.18)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.52)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd6e7";
+  ctx.fillText(topLabel, w / 2, 142);
+
+  // Giant OC name
+  let nameSize = 108;
+  ctx.font = `900 ${nameSize}px ${family}`;
+  while (nameSize > 48 && ctx.measureText(lead.title).width > w - 180) {
+    nameSize -= 5;
+    ctx.font = `900 ${nameSize}px ${family}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(lead.title, w / 2, 272);
+
+  if (lead.subtitle) {
+    ctx.fillStyle = "#00e5ff";
+    ctx.font = `700 28px ${family}`;
+    const subLine = wrapCanvasLines(ctx, lead.subtitle, w - 200, 1)[0] || lead.subtitle;
+    ctx.fillText(subLine, w / 2, 350);
+  }
+
+  // Color palette swatch strip
+  if (swatches.length > 0) {
+    roundRectPath(ctx, 108, 400, w - 216, 136, 26);
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 20px ${family}`;
+    ctx.fillText("SIGNATURE COLOR PALETTE", w / 2, 430);
+
+    const swW = (w - 280) / swatches.length;
+    swatches.forEach((colorName, idx) => {
+      const cx = 140 + swW * idx + swW / 2;
+      ctx.beginPath();
+      ctx.arc(cx, 476, 22, 0, Math.PI * 2);
+      ctx.fillStyle = resolveColorHex(colorName);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `600 21px ${family}`;
+      const cLabel = wrapCanvasLines(ctx, colorName, swW - 18, 1)[0] || colorName;
+      ctx.fillText(cLabel, cx, 515);
+    });
+  }
+
+  // Quirk & Signature Item cards
+  const boxY = 564;
+  const boxes = [
+    { label: "CHARACTER QUIRK", value: quirk || "A memorable habit that reveals who they really are", accent: "#ffe234" },
+    { label: "SIGNATURE ITEM", value: sigItem || "A keepsake they never leave behind", accent: "#00e5ff" },
+    { label: "NAME MEANING", value: meanings.join("  ·  ") || "Original character name seed", accent: "#ff6ba8" },
+  ];
+  boxes.forEach((b, idx) => {
+    const y = boxY + idx * 140;
+    roundRectPath(ctx, 108, y, w - 216, 120, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.045)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = b.accent;
+    ctx.font = `800 20px ${family}`;
+    ctx.fillText(b.label, 140, y + 34);
+
+    ctx.fillStyle = "#f1f5f9";
+    ctx.font = `600 26px ${family}`;
+    const lines = wrapCanvasLines(ctx, b.value, w - 280, 2);
+    lines.forEach((ln, li) => ctx.fillText(ln, 140, y + 68 + li * 30));
+  });
+  ctx.textAlign = "center";
+
+  // Cast strip if additional saved/drawn OCs exist
+  const extraNames = list.slice(1, 5).map((e) => e.title);
+  if (extraNames.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `700 21px ${family}`;
+    ctx.fillText(
+      `CAST SHORTLIST:  ${wrapCanvasLines(ctx, extraNames.join("  ·  "), w - 260, 1)[0] || ""}`,
+      w / 2,
+      1038,
+    );
+  }
+
+  // Clean footer bar (zero watermark)
+  roundRectPath(ctx, 118, h - 200, w - 236, 82, 41);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#b8f6ff";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText("OC DESIGN SEED  ·  ART & STORY SHEET", w / 2, h - 159);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Clean, watermark-free 1080x1350 PNG card for /woman-name-generator.
+ */
+export async function renderWomanNameCardBlob(input: NameStudioCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#120a1f");
+  bg.addColorStop(0.5, "#1d1236");
+  bg.addColorStop(1, "#0b0e1e");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 350, 30, w / 2, 350, 440);
+  glow.addColorStop(0, "rgba(255, 107, 168, 0.24)");
+  glow.addColorStop(0.6, "rgba(177, 78, 255, 0.12)");
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 52, 52, w - 104, h - 104, 44);
+  ctx.fillStyle = "rgba(12, 10, 26, 0.84)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 107, 168, 0.44)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const topLabel = input.isShortlist
+    ? `CHARACTER NAME SHORTLIST  ·  ${input.entries.length} SAVED`
+    : `WOMAN & GIRL NAME ROLL #${Math.max(1, input.rollNumber)}  ·  15 CULTURES`;
+  ctx.font = `800 25px ${family}`;
+  const pillW = Math.min(w - 170, ctx.measureText(topLabel).width + 64);
+  roundRectPath(ctx, (w - pillW) / 2, 114, pillW, 62, 31);
+  ctx.fillStyle = "rgba(255, 107, 168, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 107, 168, 0.48)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd6e7";
+  ctx.fillText(topLabel, w / 2, 145);
+
+  const list = input.entries.length ? input.entries : [{ title: "Astrid Lindqvist", subtitle: "Scandinavian · classic", detail: 'Astrid: Old Norse, "divinely beautiful"' }];
+  const lead = list[0];
+
+  let leadSize = 104;
+  ctx.font = `900 ${leadSize}px ${serif}`;
+  while (leadSize > 48 && ctx.measureText(lead.title).width > w - 180) {
+    leadSize -= 5;
+    ctx.font = `900 ${leadSize}px ${serif}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(lead.title, w / 2, 286);
+
+  if (lead.subtitle) {
+    ctx.fillStyle = "#ffd166";
+    ctx.font = `700 28px ${family}`;
+    ctx.fillText(lead.subtitle.toUpperCase(), w / 2, 370);
+  }
+
+  if (lead.detail) {
+    roundRectPath(ctx, 116, 414, w - 232, 120, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#f1f5f9";
+    ctx.font = `italic 400 30px ${serif}`;
+    const lines = wrapCanvasLines(ctx, lead.detail, w - 300, 2);
+    const startY = 474 - ((lines.length - 1) * 40) / 2;
+    lines.forEach((l, i) => ctx.fillText(l, w / 2, startY + i * 40));
+  }
+
+  // Additional names (up to 6 more)
+  const rest = list.slice(1, 7);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(input.isShortlist ? "MORE FAVORITE NAMES" : "MORE FROM THIS ROLL", w / 2, 598);
+
+    const padX = 104;
+    const gap = 22;
+    const cardW = (w - padX * 2 - gap) / 2;
+    const cardH = 128;
+    rest.forEach((entry, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = padX + col * (cardW + gap);
+      const y = 638 + row * (cardH + gap);
+
+      roundRectPath(ctx, x, y, cardW, cardH, 22);
+      ctx.fillStyle = "rgba(255,255,255,0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 30px ${serif}`;
+      ctx.fillText(wrapCanvasLines(ctx, entry.title, cardW - 44, 1)[0] || entry.title, x + 24, y + 40);
+
+      if (entry.subtitle) {
+        ctx.fillStyle = "#ff85b3";
+        ctx.font = `700 19px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.subtitle, cardW - 44, 1)[0] || entry.subtitle, x + 24, y + 74);
+      }
+      if (entry.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `400 19px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.detail, cardW - 44, 1)[0] || entry.detail, x + 24, y + 104);
+      }
+    });
+    ctx.textAlign = "center";
+  }
+
+  // Clean footer bar (zero watermark)
+  roundRectPath(ctx, 118, h - 196, w - 236, 82, 41);
+  ctx.fillStyle = "rgba(255, 107, 168, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 107, 168, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffd6e7";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText("237 REAL FEMALE NAMES  ·  15 CULTURES", w / 2, h - 155);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available

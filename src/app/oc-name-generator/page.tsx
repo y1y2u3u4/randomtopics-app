@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import OcNameGenerator from "@/components/generators/OcNameGenerator";
-import { OC_FIRST, OC_LAST, ocGenerator } from "@/lib/generators/oc";
+import { ocGenerator } from "@/lib/generators/oc";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
@@ -12,9 +12,11 @@ const PATH = "/oc-name-generator";
 // G-01 title (54): `OC Name Generator: ${OC_FIRST.length + OC_LAST.length} Unique OC Name Ideas + Meanings`
 // G-01 desc  (145): "Free OC name generator for anime, fantasy, sci-fi & gothic OCs. Every name includes meanings, quirk & color palette. Get 10 per click, no signup."
 // Orig title (66): `OC Name Generator — ${OC_FIRST.length + OC_LAST.length} Original Character Names + Quirk & Palette`
-const TITLE = `OC Name Generator — ${OC_FIRST.length + OC_LAST.length} Original Character Names + Quirk`;
+// Old title (rollback, 2026-12-29 pre-Batch-4): `OC Name Generator — ${OC_FIRST.length + OC_LAST.length} Original Character Names + Quirk`
+// Old desc  (rollback, 2026-12-29 pre-Batch-4, 147 chars): "Free OC name generator: original character names for anime, fantasy, sci-fi, modern, gothic & cute OCs with meaning, quirk, palette & item. 10/click."
+const TITLE = "OC Name Generator: Free OC Names & Quirks (No Sign-Up)";
 const DESCRIPTION =
-  "Free OC name generator: original character names for anime, fantasy, sci-fi, modern, gothic & cute OCs with meaning, quirk, palette & item. 10/click.";
+  "Free OC name generator for anime, fantasy, sci-fi & gothic characters: meanings, quirks, palettes, shortlist & 1080×1350 PNG card. No sign-up.";
 
 const SOCIAL = generatorSocial({ card: "character-name-generator", title: TITLE, description: DESCRIPTION, alt: "OC Name Generator — original character names with a quirk, palette and signature item" });
 
@@ -51,7 +53,8 @@ export default function OcNameGeneratorPage() {
       heading={["OC Name", "Generator"]}
       intro={`Get original character names for any OC, each with its meaning, a trait, a quirk, a color palette and a signature item. Pick a genre and gender, then generate 10 at a time — free, no sign-up.`}
       description={DESCRIPTION}
-      updated="2026-11-02"
+      updated="2026-12-29"
+      compactHeroOnMobile
       faq={FAQ}
       inShort={
         <>

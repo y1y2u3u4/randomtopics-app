@@ -120,10 +120,9 @@ for (const [file, needle] of linkChecks) {
 }
 
 // Cooldown protection: ensure remaining protected pages are untouched vs origin/main
-// (2026-12-29: /yo-mama-randomizer, /es/conversation, /wu-tang-name-generator, /speech exited 7-day cooldown)
+// (2026-12-29: Batch 3 + Batch 4 pages including /last-name-generator exited 7-day cooldown)
 const cooldownPaths = [
   "src/app/charades/page.tsx",
-  "src/app/last-name-generator/",
   "src/app/headcanon-generator/",
   "src/app/random-country-generator/",
   "src/app/question-of-the-day/",

@@ -38,9 +38,11 @@ const PATH = "/last-name-generator";
 // Old desc  (rollback, 2026-12-20 #1913 Wave-44, 144 chars): "Generate 1–20 random last names in 1 click from 485+ real surnames across 22 origins with meanings—ideal for stories, RPGs & characters. No login."
 // Old title (rollback, 2026-12-22 Wave-46 #1987, 56 chars): "Last Name Generator: Free 485+ Random Surnames (1-Click)"
 // Old desc  (rollback, 2026-12-22 Wave-46 #1987, 141 chars): "Free last name generator: roll 1–20 of 485+ real random surnames across 22 origins with meanings & 1-click copy for stories & RPGs. No login."
-const TITLE = "Last Name Generator: 485 Real Surnames & Meanings (Free)";
+// Old title (rollback, 2026-12-29 pre-Batch-4, 56 chars): "Last Name Generator: 485 Real Surnames & Meanings (Free)"
+// Old desc  (rollback, 2026-12-29 pre-Batch-4, 147 chars): "Free last name generator: roll 1–20 of 485 real surnames across 22 origins (Irish, Italian, Japanese & more) with meanings & 1-click copy. No login."
+const TITLE = "Last Name Generator: 485 Real Surnames (Free, No Sign-Up)";
 const DESCRIPTION =
-  "Free last name generator: roll 1–20 of 485 real surnames across 22 origins (Irish, Italian, Japanese & more) with meanings & 1-click copy. No login.";
+  "Free last name generator: roll 485 real surnames across 22 origins with meanings. Save favorites, 1-click copy & 1080×1350 PNG card. No sign-up.";
 
 const SOCIAL = generatorSocial({ card: "last-name-generator", title: TITLE, description: DESCRIPTION, alt: "Last Name Generator — 485+ real surnames by origin and meaning" });
 
@@ -172,7 +174,7 @@ export default function LastNameGeneratorPage() {
       heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}
       intro={`Roll 1–20 real random last names in 1 click from ${LAST_NAMES.length}+ surnames across ${Object.keys(ORIGIN_LABELS).length} origins—filter by culture, view meanings & copy instantly for stories, RPGs, or characters. Free, no login.`}
       description={DESCRIPTION}
-      updated="2026-12-21"
+      updated="2026-12-29"
       compactHeroOnMobile
       inShort={
         <>

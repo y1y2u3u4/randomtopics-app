@@ -119,16 +119,16 @@ assert.ok(lnTitle.length >= 50 && lnTitle.length <= 58, `/last-name-generator ti
 assert.ok(lnDesc.length >= 140 && lnDesc.length <= 148, `/last-name-generator desc ${lnDesc.length}/140-148: ${lnDesc}`);
 assert.ok(lnTitle.startsWith("Last Name Generator:"), `/last-name-generator title prefix: ${lnTitle}`);
 assert.match(lnSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/last-name-generator must use title.absolute");
-for (const h of ["485 Real", "485 Real Surnames", "(Free)"]) {
+for (const h of ["485 Real", "485 Real Surnames", "Free", "No Sign-Up"]) {
   assert.ok(lnTitle.includes(h), `/last-name-generator title missing "${h}" -> ${lnTitle}`);
 }
-for (const h of ["free last name generator: roll 1–20 of 485 real surnames", "485 real surnames", "22 origins", "irish, italian, japanese", "no login"]) {
+for (const h of ["free last name generator: roll 485 real surnames", "485 real surnames", "22 origins", "1080×1350 png", "no sign-up"]) {
   assert.ok(lnDesc.toLowerCase().includes(h), `/last-name-generator desc missing "${h}" -> ${lnDesc}`);
 }
 assert.ok(lnSrc.includes('heading={["Last Name Generator:", "Free 485+ Random Surnames by Origin & Meaning"]}'), "/last-name-generator H1 mismatch");
 assert.ok(lnSrc.includes("Roll 1–20 real random last names in 1 click"), "/last-name-generator ATF hook mismatch");
 assert.ok(lnSrc.includes("compactHeroOnMobile"), "/last-name-generator compactHeroOnMobile intact");
-assert.ok(lnSrc.includes('updated="2026-12-21"'), "/last-name-generator updated date mismatch");
+assert.ok(lnSrc.includes('updated="2026-12-29"'), "/last-name-generator updated date mismatch");
 for (const href of ["/italian-name-generator", "/roman-name-generator", "/viking-name-generator", "/wheel-of-names"]) {
   assert.ok(lnSrc.includes(`href: "${href}"`), `/last-name-generator missing cross-link ${href}`);
 }

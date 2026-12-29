@@ -25,9 +25,9 @@ const pages = [
   {
     path: "/random-number-generator",
     pageFile: "src/app/random-number-generator/page.tsx",
-    expectedTitle: "Random Number Generator 1-100: Free Instant (No Signup)",
+    expectedTitle: "Random Number Generator: Free 1-100 & Dice (No Sign-Up)",
     expectedDesc:
-      "Free online number generator 1-100 & custom range (plus 1 or 2): instant results for 1–1,000 unique numbers with No Repeats, sort & CSV. No signup.",
+      "Free instant random number generator for 1–100, dice (d6/d20) & batch draws up to 1,000. Flip animation, no repeats & 1080×1350 PNG. No sign-up.",
     inSitemap: "random-number-generator",
   },
   {

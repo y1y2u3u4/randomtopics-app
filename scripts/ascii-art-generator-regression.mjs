@@ -241,12 +241,10 @@ const cooldownPageDirs = [
   "src/app/charades/",
   "src/app/nickname-generator/",
   "src/app/question-of-the-day/",
-  "src/app/last-name-generator/",
   "src/app/random-country-generator/",
   "src/app/random-word-generator/",
   "src/app/headcanon-generator/",
   "src/app/german-name-generator/",
-  "src/app/number-randomizer/",
   "src/app/my-9-games/",
   "src/app/games-that-shaped-me/",
 ];
