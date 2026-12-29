@@ -24,7 +24,7 @@ export const revalidate = 3600;
 
 // Old title (rollback, 2026-12-22 Item #2000, 62 chars): "Random Conversation Generator: 320 Topics to Talk About (2026)"
 // Old desc  (rollback, 2026-12-22 Item #2000, 161 chars): "Today's conversation starter is ready at the top. Tap for 320 random conversation topics for dates, friends, work, parties and ESL, each with follow-up points. Free."
-const TITLE = "Random Conversation Generator: 320 Topics to Talk About";
+const TITLE = "Random Conversation Generator: 320 Topics to Talk About, Free, No Sign-Up";
 const DESCRIPTION =
   "Need topics to talk about? Free random conversation generator with 320 instant starters & follow-up points for dates, friends, work & ESL. No login.";
 

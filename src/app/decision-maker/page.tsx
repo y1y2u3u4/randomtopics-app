@@ -8,7 +8,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/decision-maker";
-const TITLE = "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No";
+const TITLE = "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No, No Sign-Up";
 const DESCRIPTION =
   "Can't decide? Use this free instant decision wheel & choice maker: spin weighted odds, draw lots with no repeats, or flip yes/no. Free, no login.";
 

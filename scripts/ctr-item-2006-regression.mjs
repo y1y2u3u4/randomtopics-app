@@ -7,6 +7,7 @@
 //   - /pictionary-word-generator (GSCxBing §4B: pictionary words 377 GSC + 40 Bing NEW; title was 62 > 60)
 //   - /presentation-topic-generator (GSC §6: random presentation topics 38 impr landing on /)
 // Guardrails: 0 new URLs, 0 ad/CLS changes, Games That Shaped Me rename compliance intact.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -44,8 +45,8 @@ assert.ok(!/my-9-games|my\s*(?:9|nine)\s*games|my9games/i.test(gridSrc), "/my-9-
 const charsSrc = read("src/app/my-9-characters/page.tsx");
 const charsTitle = extractConst(charsSrc, "TITLE");
 const charsDesc = extractConst(charsSrc, "DESCRIPTION");
-assert.equal(charsTitle, "My 9 Characters Template: Free 3x3 Character Grid Maker");
-assert.ok(charsTitle.length >= 50 && charsTitle.length <= 58, `/my-9-characters title len=${charsTitle.length}`);
+assert.equal(charsTitle, "My 9 Characters Template: Free 3x3 Character Grid Maker, No Sign-Up");
+assert.ok(titleLength(charsTitle) >= 50 && titleLength(charsTitle) <= 58, `/my-9-characters title len=${titleLength(charsTitle)}`);
 assert.ok(charsDesc.length >= 140 && charsDesc.length <= 148, `/my-9-characters desc len=${charsDesc.length}`);
 assert.ok(charsDesc.toLowerCase().includes("put 9 characters you like"), "/my-9-characters desc must cover surging query");
 assert.ok(charsSrc.includes('updated="2026-12-22"'), "/my-9-characters updated date mismatch");

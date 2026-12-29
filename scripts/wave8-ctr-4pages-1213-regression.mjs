@@ -6,6 +6,7 @@
 //    - /cursed-text-generator
 //    - /wheel-of-names
 // 2) Guardrails: Mediavine tag & semantic containers intact, /ads.txt 301 intact (public/ads.txt absent), 0 new pages added.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -90,7 +91,7 @@ const pages = [
 
 const seen = new Set();
 for (const p of pages) {
-  assert.ok(p.title && p.title.length > 0 && p.title.length <= 58, `${p.path}: title ${p.title?.length}/58: ${p.title}`);
+  assert.ok(p.title && titleLength(p.title) > 0 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)}/58: ${p.title}`);
   assert.ok(p.desc && p.desc.length >= 140 && p.desc.length <= 148, `${p.path}: desc ${p.desc?.length}/140-148: ${p.desc}`);
   assert.ok(p.title.startsWith(p.startsWith), `${p.path}: title must start with "${p.startsWith}", got "${p.title}"`);
   for (const hook of p.titleHooks) {

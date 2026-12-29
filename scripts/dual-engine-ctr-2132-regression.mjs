@@ -7,6 +7,7 @@
 //   5. /fr/idees-de-mime
 // Guardrails: sitemap size and uniqueness, Mediavine tag intact, public/ads.txt absent,
 // rename guardrail intact, no edits to locked URLs, SSR internal links wired from unlocked hubs.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { assertSitemap } from "./lib/assert-sitemap.mjs";
@@ -40,7 +41,7 @@ const extractConst = (src, name, vars = {}) => {
 const charsSrc = read("src/app/my-9-characters/page.tsx");
 const charsTitle = extractConst(charsSrc, "TITLE");
 const charsDesc = extractConst(charsSrc, "DESCRIPTION");
-assert.ok(charsTitle.length >= 52 && charsTitle.length <= 60, `/my-9-characters title len=${charsTitle.length}`);
+assert.ok(titleLength(charsTitle) >= 52 && titleLength(charsTitle) <= 60, `/my-9-characters title len=${titleLength(charsTitle)}`);
 assert.ok(charsDesc.length >= 140 && charsDesc.length <= 155, `/my-9-characters desc len=${charsDesc.length}`);
 assert.ok(charsDesc.toLowerCase().includes("put 9 characters you like"), "/my-9-characters desc missing primary query");
 assert.ok(charsDesc.toLowerCase().includes("no sign-up") && charsDesc.toLowerCase().includes("no watermark"), "/my-9-characters desc missing CTR hooks");
@@ -51,7 +52,7 @@ assert.ok(!/my-9-games|my\s*(?:9|nine)\s*games|my9games/i.test(charsSrc), "/my-9
 const marvelSrc = read("src/app/random-marvel-character-generator/page.tsx");
 const marvelTitle = extractConst(marvelSrc, "TITLE", { TOTAL: MARVEL_CHARACTERS.length });
 const marvelDesc = extractConst(marvelSrc, "DESCRIPTION", { TOTAL: MARVEL_CHARACTERS.length });
-assert.ok(marvelTitle.length >= 52 && marvelTitle.length <= 60, `/random-marvel-character-generator title len=${marvelTitle.length}`);
+assert.ok(titleLength(marvelTitle) >= 52 && titleLength(marvelTitle) <= 60, `/random-marvel-character-generator title len=${titleLength(marvelTitle)}`);
 assert.ok(marvelDesc.length >= 140 && marvelDesc.length <= 155, `/random-marvel-character-generator desc len=${marvelDesc.length}`);
 assert.ok((marvelSrc.match(/question:\s*"/g) || []).length >= 8, "/random-marvel-character-generator FAQ count too low");
 

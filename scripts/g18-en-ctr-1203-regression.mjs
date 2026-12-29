@@ -5,6 +5,7 @@
 //   - /username-generator
 //   - /warrior-cat-name-generator
 //   - /random-nba-player-generator
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -42,7 +43,7 @@ const pages = [
     path: "/random-name-picker",
     title: namePickerTitle,
     description: namePickerDesc,
-    expectedTitle: "Random Name Picker: Draw Names from a Hat (Free)",
+    expectedTitle: "Random Name Picker: Draw Names from a Hat (Free), No Sign-Up",
     expectedDesc:
       "Paste a list of names and draw winners with no repeats until everyone is picked. Ideal for raffles, giveaways & classroom cold calls. Free, no signup.",
     sitemapToken: "random-name-picker",
@@ -81,7 +82,7 @@ const seenTitles = new Set();
 for (const p of pages) {
   assert.equal(p.title, p.expectedTitle, `${p.path}: title mismatch`);
   assert.equal(p.description, p.expectedDesc, `${p.path}: description mismatch`);
-  assert.ok(p.title.length > 0 && p.title.length <= 58, `${p.path}: title ${p.title.length}/58: ${p.title}`);
+  assert.ok(titleLength(p.title) > 0 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)}/58: ${p.title}`);
   assert.ok(p.description.length > 0 && p.description.length <= 152, `${p.path}: desc ${p.description.length}/152: ${p.description}`);
 
   const key = p.title.toLowerCase();

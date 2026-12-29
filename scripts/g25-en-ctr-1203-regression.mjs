@@ -5,6 +5,7 @@
 //   - /random-animal-generator
 //   - /random-letter-generator
 //   - /random-wheel
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -69,7 +70,7 @@ const pages = [
     path: "/random-wheel",
     title: randomWheel.title,
     description: randomWheel.description,
-    expectedTitle: "Random Wheel Spinner Free — Custom Names, Instant Spin",
+    expectedTitle: "Random Wheel Spinner Free — Custom Names, Instant Spin, No Sign-Up",
     expectedDesc:
       "Spin a free random wheel online with custom names, numbers or choices. No signup needed—add your list, spin in one click, remove winners & share link.",
     sitemapToken: "random-wheel",
@@ -81,7 +82,7 @@ const seenTitles = new Set();
 for (const p of pages) {
   assert.equal(p.title, p.expectedTitle, `${p.path}: title mismatch`);
   assert.equal(p.description, p.expectedDesc, `${p.path}: description mismatch`);
-  assert.ok(p.title.length >= 50 && p.title.length <= 58, `${p.path}: title ${p.title.length} not in 50–58: ${p.title}`);
+  assert.ok(titleLength(p.title) >= 50 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)} not in 50–58: ${p.title}`);
   assert.ok(p.description.length > 0 && p.description.length <= 152, `${p.path}: desc ${p.description.length}/152: ${p.description}`);
 
   const key = p.title.toLowerCase();

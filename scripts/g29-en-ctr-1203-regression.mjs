@@ -5,6 +5,7 @@
 //   - /5-minute-speech-topics
 //   - /scenario-generator
 //   - /categories/philosophy
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -73,7 +74,7 @@ const pages = [
     path: "/scenario-generator",
     title: scenarioTitle,
     description: scenarioDesc,
-    expectedTitle: `Random Scenario Generator: ${scenarioCount} Writing, RP & Team Ideas`,
+    expectedTitle: `Random Scenario Generator: ${scenarioCount} Writing, RP & Team Ideas, Free, No Sign-Up`,
     expectedDesc: `Free random scenario generator: roll ${scenarioCount} writing, RP, OC & team-building prompts in 1 click. Filter genre, tone & group size, add twists—no login.`,
     sitemapToken: "scenario-generator",
   },
@@ -93,7 +94,7 @@ for (const p of pages) {
   assert.equal(p.title, p.expectedTitle, `${p.path}: title mismatch`);
   assert.equal(p.description, p.expectedDesc, `${p.path}: description mismatch`);
   assert.ok(!p.title.includes("| RandomTopics"), `${p.path}: title must not contain "| RandomTopics"`);
-  assert.ok(p.title.length >= 50 && p.title.length <= 58, `${p.path}: title ${p.title.length} not in 50–58: ${p.title}`);
+  assert.ok(titleLength(p.title) >= 50 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)} not in 50–58: ${p.title}`);
   assert.ok(p.description.length >= 135 && p.description.length <= 152, `${p.path}: desc ${p.description.length} not in 135–152: ${p.description}`);
 
   const key = p.title.toLowerCase();

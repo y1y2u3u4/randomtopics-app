@@ -10,7 +10,7 @@ const N = SCENARIOS.length;
 // Rollback 2026-12-20 (Item #1876 pre-Wave-41):
 // old title (55): `Random Scenario Generator: ${N} OC, RP & Writing Ideas`
 // old desc  (146): `Free random scenario generator with ${N} original OC, roleplay & writing prompts. Filter by genre, tone & cast, add names & a twist, then copy.`
-const TITLE = `Random Scenario Generator: ${N} Writing, RP & Team Ideas`;
+const TITLE = `Random Scenario Generator: ${N} Writing, RP & Team Ideas, Free, No Sign-Up`;
 const DESCRIPTION = `Free random scenario generator: roll ${N} writing, RP, OC & team-building prompts in 1 click. Filter genre, tone & group size, add twists—no login.`;
 
 export const metadata: Metadata = {

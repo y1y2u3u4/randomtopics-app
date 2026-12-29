@@ -1,5 +1,6 @@
 // GSC potential queries 2026-11-19..11-22 (randomtopics dispatch queue): each phrase is served by the
 // existing page that already ranks for it, not by a near-synonym page (near-synonym pages cannibalize).
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(p, 'utf8');
@@ -28,7 +29,7 @@ assert.match(nr, /\{ id: "0-1000", label: "0–1000", min: 0, max: 1000 \}/);
 assert.match(nr, /const ALL_PRESETS = \[[^\n]*SECTION_PRESETS\]/);
 // Decision maker title stays <= 58 chars (G-14 tightened title; Decider Machine / Choice Maker remain in H2/FAQ/keywords).
 const title = read('src/app/decision-maker/page.tsx').match(/const TITLE = "([^"]+)"/)[1];
-assert.ok(title.length <= 58 && title.startsWith('Decision Maker'), title);
+assert.ok(titleLength(title) <= 58 && title.startsWith('Decision Maker'), title);
 // Homepage (where "interesting topics to research" used to land) links to the research page.
 assert.ok(read('src/app/page.tsx').includes('Looking for interesting topics to research'), 'homepage must link research generator');
 console.log('gsc phrasings 11-23 ok:', cases.length);

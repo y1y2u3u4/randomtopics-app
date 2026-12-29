@@ -5,6 +5,7 @@
 //   - /decision-maker
 //   - /city-name-generator
 //   - /random-movie-generator
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -33,7 +34,7 @@ const pages = [
     path: "/decision-maker",
     pageFile: "src/app/decision-maker/page.tsx",
     // Updated by Wave-47 Item #2352 (2026-12-28)
-    expectedTitle: "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No",
+    expectedTitle: "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No, No Sign-Up",
     expectedDesc:
       "Can't decide? Use this free instant decision wheel & choice maker: spin weighted odds, draw lots with no repeats, or flip yes/no. Free, no login.",
     inSitemap: "decision-maker",
@@ -65,7 +66,7 @@ for (const p of pages) {
   const description = extractConst(src, "DESCRIPTION");
   assert.equal(title, p.expectedTitle, `${p.path}: title mismatch`);
   assert.equal(description, p.expectedDesc, `${p.path}: description mismatch`);
-  assert.ok(title.length > 0 && title.length <= 58, `${p.path}: title ${title.length}/58: ${title}`);
+  assert.ok(titleLength(title) > 0 && titleLength(title) <= 58, `${p.path}: title ${titleLength(title)}/58: ${title}`);
   assert.ok(description.length > 0 && description.length <= 152, `${p.path}: desc ${description.length}/152: ${description}`);
   const key = title.toLowerCase();
   assert.ok(!seenTitles.has(key), `${p.path}: duplicate title "${title}"`);

@@ -190,7 +190,7 @@ export const WHEEL_TEMPLATES: WheelTemplate[] = [
   {
     slug: "random-wheel",
     pageId: "random_wheel",
-    title: "Random Wheel Spinner Free — Custom Names, Instant Spin",
+    title: "Random Wheel Spinner Free — Custom Names, Instant Spin, No Sign-Up",
     description:
       "Spin a free random wheel online with custom names, numbers or choices. No signup needed—add your list, spin in one click, remove winners & share link.",
     heading: ["Random", "Wheel"],
