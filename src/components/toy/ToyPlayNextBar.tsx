@@ -43,7 +43,9 @@ export default function ToyPlayNextBar({
         <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--neon-cyan)]">
           {heading}
         </p>
-        <span className="text-[11px] text-[var(--text-secondary)]">3 quick toys →</span>
+        <span className="text-[11px] text-[var(--text-secondary)]">
+          {locale === "es" ? "3 juegos rápidos →" : "3 quick toys →"}
+        </span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {items.slice(0, 3).map((item, idx) => (

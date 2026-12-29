@@ -132,16 +132,16 @@ const esConvDesc = esConvSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
 assert.ok(esConvTitle && esConvTitle.length >= 50 && esConvTitle.length <= 58, `/es/conversation title ${esConvTitle?.length}/50-58: ${esConvTitle}`);
 assert.ok(esConvDesc && esConvDesc.length >= 140 && esConvDesc.length <= 148, `/es/conversation desc ${esConvDesc?.length}/140-148: ${esConvDesc}`);
 assert.ok(esConvTitle.startsWith("Temas de Conversación"), `/es/conversation title prefix: ${esConvTitle}`);
-for (const h of ["320 Ideas", "320 Ideas"]) {
+for (const h of ["320 Preguntas", "Sin Registro"]) {
   assert.ok(esConvTitle.includes(h), `/es/conversation title missing "${h}" -> ${esConvTitle}`);
 }
-for (const h of ["generador de temas de conversación gratis con 320 preguntas", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
+for (const h of ["genera 320 temas de conversación gratis en 1 clic", "16 categorías", "pareja", "amigos", "citas", "whatsapp", "sin registro"]) {
   assert.ok(esConvDesc.toLowerCase().includes(h), `/es/conversation desc missing "${h}" -> ${esConvDesc}`);
 }
 assert.ok(esConvSrc.includes(`title: "${esConvTitle}"`), "/es/conversation openGraph.title synced");
 assert.ok(esConvSrc.split(`"${esConvDesc}"`).length - 1 >= 3, "/es/conversation metadata/OG/WebApplication description synced");
 assert.ok(esConvSrc.includes('title="Temas de Conversación Gratis: 320 Ideas para Hablar"'), "/es/conversation H1 mismatch");
-assert.ok(esConvSrc.includes("Elige entre 320 temas de conversación al azar en 16 categorías"), "/es/conversation ATF hook mismatch");
+assert.ok(esConvSrc.includes("Pulsa Generar para sacar al instante uno de 320 temas de conversación en español"), "/es/conversation ATF hook mismatch");
 assert.ok(esConvSrc.includes("compactMobileHero"), "/es/conversation compactMobileHero intact");
 assert.ok(esConvSrc.includes('dateModified: "2026-12-21"'), "/es/conversation dateModified must be 2026-12-20");
 assert.equal((esConvSrc.match(/<FaqSchema\b/g) || []).length, 1, "/es/conversation must mount single <FaqSchema>");

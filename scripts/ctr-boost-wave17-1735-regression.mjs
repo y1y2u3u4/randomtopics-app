@@ -87,8 +87,8 @@ const pages = [
     title: speechTitle,
     desc: speechDesc,
     startsWith: "Speech Topic Generator:",
-    titleHooks: ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"],
-    descHooks: ["instant free speech topic generator", "1 click", "296", "impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
+    titleHooks: ["Speech Topic Generator", "Free Topics & Timer", "No Sign-Up"],
+    descHooks: ["296 persuasive, informative & impromptu speech topics", "1 tap", "3-point outlines", "timer", "1080×1350 png card", "no sign-up"],
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
       speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"') &&
@@ -107,8 +107,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
-    descHooks: ["free yo mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
+    titleHooks: ["648 Funny Jokes — Free", "648"],
+    descHooks: ["72 clean, family-friendly yo mama jokes", "576 absurd remixes", "6 themes", "1080×1350 png card", "no sign-up"],
     extra: () =>
       ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
       ymSrc.includes('dateTime="2026-12-21"') &&
@@ -127,8 +127,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu Tang Name Generator:",
-    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
-    descHooks: ["wu tang clan", "Wu Tang Clan", "25,500", "png card", "no login"],
+    titleHooks: ["Free", "Your Clan Name", "No Sign-Up"],
+    descHooks: ["wu-tang clan", "25,500", "1080×1350 png card", "no sign-up"],
     extra: () =>
       wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&

@@ -9,7 +9,12 @@ export type ToyPlayNextRoute =
   | "/random-movie-generator"
   | "/random-country-generator"
   | "/aesthetic-bio-maker"
-  | "/morse-code-generator";
+  | "/morse-code-generator"
+  | "/yo-mama-randomizer"
+  | "/speech"
+  | "/es/conversation"
+  | "/wu-tang-name-generator"
+  | "/es/ruleta-de-letras";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -170,6 +175,121 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🔠",
       title: "Case Converter",
       tagline: "8 instant text case formats",
+      accent: "#ffe234",
+    },
+  ],
+  "/yo-mama-randomizer": [
+    {
+      href: "/funny-question-of-the-day",
+      emoji: "😂",
+      title: "Funny QOTD",
+      tagline: "Daily clean laugh + live poll",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/this-or-that",
+      emoji: "⚖️",
+      title: "This or That",
+      tagline: "182 rapid-fire group picks",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/hot-seat-questions",
+      emoji: "🔥",
+      title: "Hot Seat Questions",
+      tagline: "Fast party rapid-fire rounds",
+      accent: "#ffe234",
+    },
+  ],
+  "/speech": [
+    {
+      href: "/table-topics-generator",
+      emoji: "🎙️",
+      title: "Table Topics",
+      tagline: "Toastmasters 1–2 min drills",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/1-minute-speech-topics",
+      emoji: "⏱️",
+      title: "1-Minute Speech",
+      tagline: "60-second warm-up timer",
+      accent: "#ffe234",
+    },
+    {
+      href: "/presentation-topic-generator",
+      emoji: "📊",
+      title: "Presentation Ideas",
+      tagline: "Slide-ready angles by group",
+      accent: "#ff2d78",
+    },
+  ],
+  "/es/conversation": [
+    {
+      href: "/es/icebreaker",
+      emoji: "🧊",
+      title: "Rompehielos",
+      tagline: "Preguntas para amigos o equipo",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/es/preguntas-profundas",
+      emoji: "🌊",
+      title: "Preguntas Profundas",
+      tagline: "Charlas largas en pareja o cita",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/es/this-or-that",
+      emoji: "⚖️",
+      title: "Esto o Aquello",
+      tagline: "Dilemas rápidos en 1 clic",
+      accent: "#ffe234",
+    },
+  ],
+  "/wu-tang-name-generator": [
+    {
+      href: "/nickname-generator",
+      emoji: "🏷️",
+      title: "Nickname Generator",
+      tagline: "Cool handles for games & chat",
+      accent: "#ffe234",
+    },
+    {
+      href: "/band-name-generator",
+      emoji: "🎸",
+      title: "Band Name Generator",
+      tagline: "Instant rock, indie & rap names",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ fantasy & story aliases",
+      accent: "#00e5ff",
+    },
+  ],
+  "/es/ruleta-de-letras": [
+    {
+      href: "/es/ruleta-de-nombres",
+      emoji: "🎡",
+      title: "Ruleta de Nombres",
+      tagline: "Sortea participantes sin repetir",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/es/ruleta-de-numeros",
+      emoji: "🔢",
+      title: "Ruleta de Números",
+      tagline: "Sorteos rápidos del 1 al 100",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/es/generador-de-palabras-aleatorias",
+      emoji: "🔤",
+      title: "Palabras Aleatorias",
+      tagline: "Ideas para Basta y Pictionary",
       accent: "#ffe234",
     },
   ],

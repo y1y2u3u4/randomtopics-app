@@ -63,14 +63,14 @@ assert.ok(ymTitle.length >= 50 && ymTitle.length <= 58, `/yo-mama-randomizer tit
 assert.ok(ymDesc.length >= 140 && ymDesc.length <= 148, `/yo-mama-randomizer desc ${ymDesc.length}/140-148: ${ymDesc}`);
 assert.ok(ymTitle.startsWith("Yo Mama Randomizer:"), `/yo-mama-randomizer title prefix: ${ymTitle}`);
 assert.match(ymSrc, /title:\s*\{\s*absolute:\s*title\s*\}/, "/yo-mama-randomizer must use title.absolute");
-for (const h of ["Yo Mama Randomizer:", "Spin 648 Funny Jokes Free", "648"]) {
+for (const h of ["Yo Mama Randomizer:", "648 Funny Jokes — Free", "648"]) {
   assert.ok(ymTitle.includes(h), `/yo-mama-randomizer title missing "${h}" -> ${ymTitle}`);
 }
-for (const h of ["spin this free yo mama randomizer & joke generator", "72 clean funny jokes", "576 absurd remixes", "6 themes", "no repeats", "1-click copy", "no login"]) {
+for (const h of ["spin 72 clean, family-friendly yo mama jokes", "576 absurd remixes", "6 themes", "1080×1350 png card", "no sign-up"]) {
   assert.ok(ymDesc.toLowerCase().includes(h), `/yo-mama-randomizer desc missing "${h}" -> ${ymDesc}`);
 }
 assert.ok(ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>"), "/yo-mama-randomizer H1 mismatch");
-assert.ok(ymSrc.includes("Tap Another joke below to spin an instant clean Yo Mama joke"), "/yo-mama-randomizer ATF hook mismatch");
+assert.ok(ymSrc.includes("Tap Another joke below to spin {YO_MAMA_JOKES.length} clean, family-friendly Yo Mama one-liners"), "/yo-mama-randomizer ATF hook mismatch");
 assert.ok(ymSrc.includes("mv-content-yo-mama-randomizer"), "/yo-mama-randomizer mv-content class intact");
 assert.ok(ymSrc.includes("<ToolSidebar") && ymSrc.includes("xl:max-w-[calc(100%-332px)]"), "/yo-mama-randomizer CLS reservation intact");
 assert.equal((ymSrc.match(/<FaqSchema\b/g) || []).length, 1, "/yo-mama-randomizer must mount single <FaqSchema>");
@@ -89,14 +89,14 @@ assert.ok(wuTitle.length >= 50 && wuTitle.length <= 58, `/wu-tang-name-generator
 assert.ok(wuDesc.length >= 140 && wuDesc.length <= 148, `/wu-tang-name-generator desc ${wuDesc.length}/140-148: ${wuDesc}`);
 assert.ok(wuTitle.startsWith("Wu Tang Name Generator:"), `/wu-tang-name-generator title prefix: ${wuTitle}`);
 assert.match(wuSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wu-tang-name-generator must use title.absolute");
-for (const h of ["Wu Tang Name Generator:", "Classic Wu-Tang Clan Name", "Classic", "Free"]) {
+for (const h of ["Wu Tang Name Generator:", "Your Clan Name", "No Sign-Up", "Free"]) {
   assert.ok(wuTitle.includes(h), `/wu-tang-name-generator title missing "${h}" -> ${wuTitle}`);
 }
-for (const h of ["free instant wu tang clan name generator", "free instant wu tang clan name generator", "25,500 combos", "png card", "no login"]) {
+for (const h of ["wu-tang clan alias", "25,500 combos", "1080×1350 png card", "no sign-up"]) {
   assert.ok(wuDesc.toLowerCase().includes(h), `/wu-tang-name-generator desc missing "${h}" -> ${wuDesc}`);
 }
 assert.ok(wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}'), "/wu-tang-name-generator H1 mismatch");
-assert.ok(wuSrc.includes("Type your name (or tap Random) in this free instant Wu Tang Clan name generator"), "/wu-tang-name-generator ATF hook mismatch");
+assert.ok(wuSrc.includes("Type your name (or tap Random) to generate a classic two-word Wu-Tang Clan style alias"), "/wu-tang-name-generator ATF hook mismatch");
 assert.ok(wuSrc.includes("compactHeroOnMobile"), "/wu-tang-name-generator compactHeroOnMobile intact");
 assert.equal((wuSrc.match(/<FaqSchema\b/g) || []).length, 0, "/wu-tang-name-generator delegates <FaqSchema> to GeneratorPageShell");
 assert.ok(!wuSrc.includes("next/link"), "/wu-tang-name-generator must use native <a href>");

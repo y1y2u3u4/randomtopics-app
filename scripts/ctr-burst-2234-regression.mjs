@@ -48,8 +48,8 @@ const targets = [
     path: "/es/ruleta-de-letras",
     file: "src/app/es/ruleta-de-letras/page.tsx",
     vars: {},
-    titleMust: ["Ruleta de Letras", "Abecedario", "Basta", "Stop"],
-    descMust: ["Basta", "Stop", "Tutti Frutti", "gratis"],
+    titleMust: ["Ruleta de Letras", "Basta", "Stop", "Gratis", "Sin Registro"],
+    descMust: ["Basta", "Stop", "Tutti Frutti", "gratis", "sin registro"],
   },
   {
     path: "/aesthetic-bio-maker",
@@ -119,18 +119,15 @@ for (const [file, needle] of linkChecks) {
   assert.ok(read(file).includes(needle), `${file}: missing reciprocal link ${needle}`);
 }
 
-// Cooldown protection: ensure none of the Wave-45/46 or PR #507-#512 pages are touched vs origin/main
+// Cooldown protection: ensure remaining protected pages are untouched vs origin/main
+// (2026-12-29: /yo-mama-randomizer, /es/conversation, /wu-tang-name-generator, /speech exited 7-day cooldown)
 const cooldownPaths = [
-  "src/app/yo-mama-randomizer/",
   "src/app/charades/page.tsx",
-  "src/app/es/conversation/",
   "src/app/last-name-generator/",
-  "src/app/wu-tang-name-generator/",
   "src/app/headcanon-generator/",
   "src/app/random-country-generator/",
   "src/app/question-of-the-day/",
   "src/app/wheel-of-names/",
-  "src/app/speech/",
   "src/app/nickname-generator/",
   "src/app/2027-bingo-card/",
   "src/app/stylish-name-generator/",

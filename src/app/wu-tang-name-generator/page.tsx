@@ -38,9 +38,11 @@ const PATH = "/wu-tang-name-generator";
 // Old desc  (rollback, 2026-12-20 pre-Wave-45, 143 chars): "Find your Wu-Tang Clan name in 1 second! Free Wu-Tang & Wutang name generator turns any name into 1 of 25,500 rap aliases + PNG card. No login."
 // Old title (rollback, 2026-12-21 #1930 Wave-45, 56 chars): "Wu-Tang Name Generator: Get Your Clan Name Free (25,500)"
 // Old desc  (rollback, 2026-12-21 #1930 Wave-45, 141 chars): "Free Wu-Tang name generator: type any name to reveal your Wu-Tang Clan alias from 25,500 rap combos, plus origin legend & PNG card. No login."
-const TITLE = "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)";
+// Old title (rollback, 2026-12-22 #1970 Wave-47, 56 chars): "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)"
+// Old desc  (rollback, 2026-12-22 #1970 Wave-47, 144 chars): "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login."
+const TITLE = "Wu Tang Name Generator: Your Clan Name — Free, No Sign-Up";
 const DESCRIPTION =
-  "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.";
+  "Type any name or roll random for a Wu-Tang Clan alias (25,500 combos) with origin legend, 1-click copy & 1080×1350 PNG card. Free, no sign-up.";
 
 const SOCIAL = generatorSocial({ card: "wu-tang-name-generator", title: TITLE, description: DESCRIPTION, alt: "Wu-Tang Clan Name Generator — a bold black and gold name card" });
 
@@ -123,7 +125,7 @@ export default function WuTangNameGeneratorPage() {
       name="Wu-Tang Name Generator"
       heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}
       compactHeroOnMobile
-      intro="Type your name (or tap Random) in this free instant Wu Tang Clan name generator—get a classic 90s kung-fu alias from 25,500 combos with 1-click copy & PNG card, no login."
+      intro="Type your name (or tap Random) to generate a classic two-word Wu-Tang Clan style alias from 25,500 combinations with a custom origin legend. Copy in 1 click, browse your crew roll history, or save a clean 1080×1350 PNG poster card—100% free with no sign-up."
       description={DESCRIPTION}
       updated="2026-12-21"
       faq={FAQ}

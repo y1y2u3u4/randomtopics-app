@@ -37,9 +37,11 @@ export const metadata: Metadata = withSocial({
   // Old desc  (rollback, 2026-12-20 pre-Wave-45, 148 chars): "Free speech topic generator: draw 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & 1–5 min timer. No login."
   // Old title (rollback, 2026-12-21 Wave-45 #1930, 57 chars): "Speech Topic Generator: 296 Free Topics + Outline & Timer"
   // Old desc  (rollback, 2026-12-21 Wave-45 #1930, 146 chars): "Free speech topic generator: draw 1–10 of 296 persuasive, informative & impromptu topics in 1 click with 3-point outlines & 1–5 min timer. No login."
-  title: { absolute: "Speech Topic Generator: 296 Free Instant Topics + Timer" },
+  // Old title (rollback, 2026-12-21 Wave-46 #1965, 55 chars): "Speech Topic Generator: 296 Free Instant Topics + Timer"
+  // Old desc  (rollback, 2026-12-21 Wave-46 #1965, 147 chars): "Instant free speech topic generator: get 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & timer. No login."
+  title: { absolute: "Speech Topic Generator: Free Topics & Timer (No Sign-Up)" },
   description:
-    "Instant free speech topic generator: get 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & timer. No login.",
+    "Roll 1–10 of 296 persuasive, informative & impromptu speech topics in 1 tap—3-point outlines, 1–5m timer & 1080×1350 PNG card. Free, no sign-up.",
   keywords: [
     "free speech topic generator",
     "speech topic gen",
@@ -208,12 +210,17 @@ export default function SpeechPage() {
         <TopicGenerator
           initialMode="speech"
           title="Speech Topic Generator: 296 Free Instant Topics & Timer"
-          subtitle="Click Generate for an instant speech topic from 296 impromptu, persuasive & informative prompts—every pick includes a 3-point outline and built-in 1–5 min practice timer. Free, no login."
+          subtitle="Tap Generate for an instant speech topic from 296 persuasive, informative, and impromptu prompts with a 3-point outline. Practice with the built-in 1–5 minute timer and save a clean 1080×1350 PNG cue card—100% free with no sign-up."
           contentSource="speech_hub"
           compactMobileHero
           speechPractice
           nextActions="speech"
-          directAnswer="Tap Generate to draw 1–10 random speech topics instantly from 296 prompts across 16 categories—built for 1-minute drills, impromptu practice, class speeches, and Toastmasters. Includes 3 talking points, a 1–5 min timer, and optional 60-second clarity feedback—free, no login."
+          toyMode={{
+            route: "/speech",
+            toolType: "speech_topic_generator",
+            playNextHeading: "Play Next · More Speaking Tools",
+          }}
+          directAnswer="Tap Generate to draw 1–10 random speech topics instantly from 296 prompts across 16 categories—built for 1-minute drills, impromptu practice, class speeches, and Toastmasters. Includes 3 talking points, a 1–5 min timer, and optional 60-second clarity feedback—free, no sign-up."
         />
         <TryOneMoreBar path="/speech" />
         <NextGenerator path="/speech" />

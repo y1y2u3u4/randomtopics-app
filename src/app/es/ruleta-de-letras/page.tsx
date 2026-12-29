@@ -8,9 +8,11 @@ import { generatorSocial } from "@/lib/generatorSocial";
 const PATH = "/es/ruleta-de-letras";
 // Old title (rollback, 2026-12-26 Item #2234, 50 chars): "Ruleta de Letras — Gira y Saldrá una Letra al Azar"
 // Old desc  (rollback, 2026-12-26 Item #2234, 180 chars): "Ruleta del abecedario en español, con la Ñ incluida. Gira para Basta, Stop, categorías o una palabra que empiece por esa letra. Quita la letra ganadora para no repetir. Gratis y sin registro."
-const TITLE = "Ruleta de Letras: Abecedario para Basta y Stop (Gratis)";
+// Old title (rollback, 2026-12-29 pre-toy upgrade, 55 chars): "Ruleta de Letras: Abecedario para Basta y Stop (Gratis)"
+// Old desc  (rollback, 2026-12-29 pre-toy upgrade, 151 chars): "Ruleta de letras del abecedario con Ñ gratis online. Gira para jugar Basta, Stop o Tutti Frutti, quita letras repetidas y comparte enlace sin registro."
+const TITLE = "Ruleta de Letras para Basta y Stop — Gratis, Sin Registro";
 const DESCRIPTION =
-  "Ruleta de letras del abecedario con Ñ gratis online. Gira para jugar Basta, Stop o Tutti Frutti, quita letras repetidas y comparte enlace sin registro.";
+  "Gira la ruleta de letras del abecedario con Ñ para Basta, Stop o Tutti Frutti. Quita repetidas, guarda tarjeta PNG 1080×1350 gratis, sin registro.";
 
 const LETTERS = "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nÑ\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ";
 const EASY = "A\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nL\nM\nN\nÑ\nO\nP\nR\nS\nT\nU\nV";
@@ -44,7 +46,7 @@ export default function RuletaDeLetrasPage() {
       path={PATH}
       name="Ruleta de letras"
       heading={["Ruleta de", "letras"]}
-      intro="Gira el abecedario, con Ñ, y usa la letra para Basta, categorías o una palabra nueva."
+      intro="Gira la ruleta del abecedario con Ñ incluida para sacar una letra al azar para Basta, Stop, Tutti Frutti o juegos de categorías sin repetir. Activa el sonido opcional, copia la letra en 1 clic o guarda tu tarjeta PNG 1080×1350 gratis y sin registro."
       description={DESCRIPTION}
       updated="2026-12-26"
       faq={FAQ}

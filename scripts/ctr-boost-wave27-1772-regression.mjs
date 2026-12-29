@@ -65,8 +65,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer:",
-    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
-    descHooks: ["spin this free yo mama randomizer & joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
+    titleHooks: ["648 Funny Jokes — Free", "648"],
+    descHooks: ["spin 72 clean, family-friendly yo mama jokes", "72", "576", "6 themes", "1080×1350 png card", "no sign-up"],
     relatedHrefs: ["/funny", "/funny-question-of-the-day", "/roast-me-in-one-sentence", "/would-you-rather", "/this-or-that", "/wheel-of-names", "/wu-tang-name-generator", "/truth-or-dare"],
     extra: () =>
       ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
@@ -86,8 +86,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu Tang Name Generator:",
-    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
-    descHooks: ["free instant wu tang clan name generator", "25,500 combos", "png card", "no login"],
+    titleHooks: ["Free", "Your Clan Name", "No Sign-Up"],
+    descHooks: ["wu-tang clan alias", "25,500 combos", "1080×1350 png card", "no sign-up"],
     relatedHrefs: ["/character-name-generator", "/nickname-generator", "/username-generator", "/random-name-generator", "/superhero-name-generator", "/japanese-name-generator", "/viking-name-generator", "/wheel-of-names", "/yo-mama-randomizer", "/games-that-shaped-me"],
     extra: () =>
       wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&

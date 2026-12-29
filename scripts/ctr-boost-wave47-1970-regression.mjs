@@ -14,9 +14,9 @@ const PAGES = [
   {
     route: "/wu-tang-name-generator",
     file: "src/app/wu-tang-name-generator/page.tsx",
-    expectedTitle: "Wu Tang Name Generator: Classic Wu-Tang Clan Name (Free)",
+    expectedTitle: "Wu Tang Name Generator: Your Clan Name — Free, No Sign-Up",
     expectedDesc:
-      "Free instant Wu Tang Clan name generator: type any name for a classic 90s kung-fu rap alias (25,500 combos), 1-click copy & PNG card. No login.",
+      "Type any name or roll random for a Wu-Tang Clan alias (25,500 combos) with origin legend, 1-click copy & 1080×1350 PNG card. Free, no sign-up.",
     needles: [
       'heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}',
       "Can I copy my classic Wu Tang Clan name in 1 click for free?",
@@ -73,12 +73,12 @@ const PAGES = [
   {
     route: "/es/conversation",
     file: "src/app/es/conversation/page.tsx",
-    expectedTitle: "Temas de Conversación: 320 Ideas para Hablar Hoy (Gratis)",
+    expectedTitle: "Temas de Conversación: 320 Preguntas Gratis, Sin Registro",
     expectedDesc:
-      "Generador de temas de conversación gratis con 320 preguntas en 16 categorías para amigos, pareja, citas o WhatsApp. Copia al instante, sin registro.",
+      "Genera 320 temas de conversación gratis en 1 clic: 16 categorías para pareja, amigos, citas o WhatsApp con tarjeta PNG 1080×1350. Sin registro.",
     needles: [
       'title="Temas de Conversación Gratis: 320 Ideas para Hablar"',
-      "Elige entre 320 temas de conversación al azar en 16 categorías",
+      "Pulsa Generar para sacar al instante uno de 320 temas de conversación en español",
       'dateModified: "2026-12-21"',
     ],
   },

@@ -81,10 +81,10 @@ assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 152, `/
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title must front-load "Speech Topic Generator:": ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech must not put competitor brand in title: ${speechTitle}`);
 assert.ok(!speechTitle.includes("| RandomTopics"), "/speech must not append brand suffix");
-for (const h of ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"]) {
+for (const h of ["Speech Topic Generator", "Free Topics & Timer", "No Sign-Up"]) {
   assert.ok(speechTitle.includes(h), `/speech title missing "${h}" -> ${speechTitle}`);
 }
-for (const h of ["instant free speech topic generator", "1 click", "296", "impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"]) {
+for (const h of ["296 persuasive, informative & impromptu speech topics", "1 tap", "3-point outlines", "timer", "1080×1350 png card", "no sign-up"]) {
   assert.ok(speechDesc.toLowerCase().includes(h), `/speech desc missing "${h}" -> ${speechDesc}`);
 }
 assert.ok(speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"'), "/speech H1 mismatch");

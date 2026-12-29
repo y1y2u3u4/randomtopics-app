@@ -136,16 +136,12 @@ assert.ok(esHtml.includes("Prueba también"), "/es must render SSR TryNext chips
 
 // 3. Cooldown & occupied pages protection vs origin/main
 const cooldownPrefixes = [
-  "src/app/yo-mama-randomizer/",
   "src/app/wheel-of-names/",
-  "src/app/speech/",
   "src/app/coin-flip/",
-  "src/app/wu-tang-name-generator/",
   "src/app/charades/",
   "src/app/nickname-generator/",
   "src/app/question-of-the-day/",
   "src/app/last-name-generator/",
-  "src/app/es/conversation/",
   "src/app/random-country-generator/",
   "src/app/random-word-generator/",
   "src/app/headcanon-generator/",
@@ -169,7 +165,6 @@ const cooldownPrefixes = [
   "src/app/super-bowl-bingo/",
   "src/app/super-bowl-squares/",
   "src/app/random-movie-generator/",
-  "src/app/es/ruleta-de-letras/",
   "src/app/aesthetic-bio-maker/",
   "src/app/my-9-grid/",
   "src/app/my-9-anime/",

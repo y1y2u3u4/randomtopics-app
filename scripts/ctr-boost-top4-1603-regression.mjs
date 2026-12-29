@@ -69,8 +69,8 @@ const pages = [
     title: extractConst(wuSrc, "TITLE"),
     desc: extractConst(wuSrc, "DESCRIPTION"),
     startsWith: "Wu Tang Name Generator",
-    titleHooks: ["Free", "Classic Wu-Tang Clan Name", "Classic"],
-    descHooks: ["Wu Tang Clan", "Wu Tang Clan", "25,500", "PNG card", "No login"],
+    titleHooks: ["Free", "Your Clan Name", "No Sign-Up"],
+    descHooks: ["Wu-Tang Clan", "25,500", "1080×1350 PNG card", "no sign-up"],
     atfCheck: () =>
       wuSrc.includes('heading={["Wu Tang Name Generator:", "Free Classic Wu-Tang Clan Name (1-Click Copy)"]}') &&
       wuSrc.includes("compactHeroOnMobile") &&
@@ -84,8 +84,8 @@ const pages = [
     title: extractConst(ymSrc, "title", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     desc: extractConst(ymSrc, "description", { "YO_MAMA_JOKES.length": 72, combinations: 576, totalJokes: 648 }),
     startsWith: "Yo Mama Randomizer",
-    titleHooks: ["Spin 648 Funny Jokes Free", "648"],
-    descHooks: ["Yo Mama randomizer", "joke generator", "72", "576", "6 themes", "1-click copy", "no login"],
+    titleHooks: ["648 Funny Jokes — Free", "648"],
+    descHooks: ["Yo Mama jokes", "absurd remixes", "72", "576", "6 themes", "1080×1350 png card", "no sign-up"],
     atfCheck: () =>
       ymSrc.includes(">Yo Mama Randomizer: Spin {totalJokes} Clean &amp; Funny Jokes</h1>") &&
       ymSrc.includes("<FaqSchema") &&

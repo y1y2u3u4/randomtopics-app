@@ -122,14 +122,14 @@ const pages = [
     title: speechTitle,
     desc: speechDesc,
     startsWith: "Speech Topic Generator:",
-    titleHooks: ["Speech Topic Generator", "296 Free Instant Topics", "Instant Topics + Timer"],
-    descHooks: ["instant free speech topic generator", "1 click", "296 impromptu, persuasive & informative topics", "3-point outlines", "timer", "no login"],
+    titleHooks: ["Speech Topic Generator", "Free Topics & Timer", "No Sign-Up"],
+    descHooks: ["296 persuasive, informative & impromptu speech topics", "1 tap", "3-point outlines", "timer", "1080×1350 png card", "no sign-up"],
     linkTargets: ["/speech/informative", "/speech/persuasive", "/table-topics-generator", "/1-minute-speech-topics", "/5-minute-speech-topics", "/impromptu-speech-topics", "/debate", "/question-of-the-day", "/would-you-rather"],
     linkAttr: "href",
     extra: () =>
       !/speechtopicgen|speech topic gen\b/i.test(speechTitle || "") &&
       speechSrc.includes('title="Speech Topic Generator: 296 Free Instant Topics & Timer"') &&
-      speechSrc.includes("Click Generate for an instant speech topic from 296 impromptu") &&
+      speechSrc.includes("Tap Generate for an instant speech topic from 296 persuasive") &&
       speechSrc.includes("compactMobileHero") &&
       speechSrc.includes('dateModified: "2026-12-21"') &&
       (speechSrc.match(/<FaqSchema\b/g) || []).length === 1 &&
