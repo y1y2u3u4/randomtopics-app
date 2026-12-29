@@ -253,6 +253,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/countdown-timer", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
   entries.push({ path: "/stopwatch", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
   entries.push({ path: "/percentage-calculator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });
+  entries.push({ path: "/phone-down-challenge", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-29" });
   entries.push({ path: "/imposter-game", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/wavelength-game", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-14" });
   entries.push({ path: "/seating-chart-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-13" });

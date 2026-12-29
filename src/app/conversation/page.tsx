@@ -221,6 +221,7 @@ export default function ConversationPage() {
                 questions about life goals. For fresh ideas,
                 explore <Link prefetch={false} href="/topics/random-questions-to-ask-friends" className="text-[var(--neon-cyan)] hover:underline">random questions to ask friends</Link>. Closing out the year together? Try the
                 <Link prefetch={false} href="/end-of-year-questions" className="text-[var(--neon-cyan)] hover:underline"> end of year questions</Link>.
+                Keep everyone at dinner off their screens with the <Link prefetch={false} href="/phone-down-challenge" className="text-[var(--neon-cyan)] hover:underline">Phone Down Challenge</Link>.
               </p>
 
               <h4 className="text-base font-semibold text-[var(--neon-pink)] pt-2">With Family</h4>

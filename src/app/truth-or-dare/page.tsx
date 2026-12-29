@@ -113,6 +113,7 @@ export default function TruthOrDarePage() {
                 <Link prefetch={false} href="/charades" className="text-[var(--neon-cyan)] hover:underline">Charades</Link>,{" "}
                 <Link prefetch={false} href="/hot-seat-questions" className="text-[var(--neon-cyan)] hover:underline">Hot Seat</Link>, or the{" "}
                 <Link prefetch={false} href="/question-generator" className="text-[var(--neon-cyan)] hover:underline">random question generator</Link>.
+                Ready for a phone-free round? Try the <Link prefetch={false} href="/phone-down-challenge" className="text-[var(--neon-cyan)] hover:underline">Phone Down Challenge</Link>.
                 Playing in teams? Split the group fairly with the <Link prefetch={false} href="/random-team-generator" className="text-[var(--neon-cyan)] hover:underline">random team generator</Link>.
               </p>
 

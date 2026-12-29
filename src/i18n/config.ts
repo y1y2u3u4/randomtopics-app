@@ -229,6 +229,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/countdown-timer",
   "/stopwatch",
   "/percentage-calculator",
+  "/phone-down-challenge",
   "/imposter-game",
   "/wavelength-game",
   "/seating-chart-generator",

@@ -22,6 +22,7 @@ const walk = (d) =>
   });
 
 const evergreenRoutes = new Map([
+  ["/phone-down-challenge", "/truth-or-dare"],
   ["/mcu-team-generator", "/random-marvel-character-generator"],
   ["/charades/actions", "/charades"],
   ["/charades/adults", "/charades"],
@@ -78,12 +79,41 @@ async function runWithServer(baseUrl, urls, inlinks) {
   await Promise.all(workers);
 }
 
+const phoneSources = ["/truth-or-dare", "/conversation", "/conversation-starters"];
+const phonePath = "/phone-down-challenge";
+let urls;
+if (process.env.INLINKS_OFFLINE === "phone-down") {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { createRequire } = await import("node:module");
+  const navigation = createRequire(import.meta.url)("next/navigation");
+  urls = load("src/app/sitemap.ts").default().map(entry => new URL(entry.url).pathname);
+  const cache = new Map();
+  let pathname;
+  const overrides = { "next/navigation": {
+    ...navigation, useRouter: () => ({}), useSearchParams: () => new URLSearchParams(), usePathname: () => pathname,
+  } };
+  const links = new Map();
+  for (pathname of [phonePath, ...phoneSources]) {
+    assert.equal(urls.filter(p => p === pathname).length, 1, pathname);
+    const page = load("src/app" + pathname + "/page.tsx", overrides, cache);
+    const html = renderToStaticMarkup(createElement(page.default));
+    if (pathname === phonePath) {
+      assert.equal(page.metadata.alternates.canonical, phonePath);
+      assert.ok(html.includes('"@type":"WebApplication"') && html.includes('"@type":"FAQPage"'));
+    } else recordLinks(pathname, html, links);
+  }
+  assert.deepEqual(existingSources.get(phonePath), new Set(phoneSources));
+  console.log("PASS offline React render: /phone-down-challenge canonical metadata, schema, sitemap and 3 party inlinks (scoped, no full crawl)");
+  process.exit(0);
+}
+
 const sitemap = join(root, "sitemap.xml.body");
 if (!existsSync(sitemap) || !existsSync(".next/BUILD_ID")) {
   execFileSync("npm", ["run", "build"], { stdio: "inherit" });
 }
 const xml = readFileSync(sitemap, "utf8");
-const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => norm(new URL(url).pathname));
+urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => norm(new URL(url).pathname));
 if (!urls.includes("/")) throw new Error("Sitemap crawl must include the homepage");
 const modeCategoryUrls = MODES.flatMap((m) =>
   CATEGORIES.map((c) => `/${m.slug}/${c.id}`),
@@ -134,6 +164,8 @@ for (const [path, hub] of evergreenRoutes) {
   assert.ok(sources.includes(hub) && sources.length >= 3, `${path} linked from ${sources}`);
   console.log(`PASS ${path} canonical, schema, sitemap, ${sources.length} existing inbound links`);
 }
+
+for (const source of phoneSources) assert.ok(existingSources.get(phonePath).has(source), source);
 
 const weak = urls.filter((u) => (inlinks.get(u)?.size ?? 0) < MIN).map((u) => `${inlinks.get(u)?.size ?? 0} ${u}`);
 console.log(`${urls.length} sitemap URLs, min inlinks ${MIN}, weak: ${weak.length}`);
