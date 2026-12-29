@@ -43,7 +43,7 @@ export default function ToyPlayNextBar({
         <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--neon-cyan)]">
           {heading}
         </p>
-        <span className="text-[11px] text-[var(--text-muted)]">3 quick toys →</span>
+        <span className="text-[11px] text-[var(--text-secondary)]">3 quick toys →</span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {items.slice(0, 3).map((item, idx) => (
@@ -77,7 +77,7 @@ export default function ToyPlayNextBar({
               <span className="block truncate text-sm font-bold leading-tight text-[var(--text-primary)] group-hover:text-[var(--neon-cyan)]">
                 {item.title}
               </span>
-              <span className="mt-0.5 block truncate text-xs leading-tight text-[var(--text-muted)]">
+              <span className="mt-0.5 block truncate text-xs leading-tight text-[var(--text-secondary)]">
                 {item.tagline}
               </span>
             </span>
