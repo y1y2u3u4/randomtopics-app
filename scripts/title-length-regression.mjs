@@ -52,3 +52,15 @@ console.log('article titles ok:', n);
   }
   console.log('generator titles ok:', chTitle.length, ym.length, gd.length);
 }
+
+// 2026-12-29 (#389): seo-audit's per-page titleMax (58/65) failed CI on main for owner-locked "No Sign-Up" titles
+// (/charades 65, /conversation 73). seo-audit now exempts only exact locked page/title pairs; prove a one-word edit is not exempt.
+import { isLockedLongTitle, LONG_TITLE_EXCEPTIONS } from './lib/long-title-exceptions.mjs';
+const lockedCharades = LONG_TITLE_EXCEPTIONS['/charades'];
+assert.ok(isLockedLongTitle('/charades', lockedCharades), '/charades locked title must be exempt');
+assert.ok(!isLockedLongTitle('/charades', lockedCharades.replace('Free', 'Fun')), 'edited /charades title must not be exempt');
+assert.ok(!isLockedLongTitle('/conversation', lockedCharades), 'locked title only counts on its own page');
+assert.ok(!isLockedLongTitle('/charades', lockedCharades + ' '.repeat(90)), 'hard cap 85 still applies');
+const auditSrc = readFileSync('scripts/seo-audit.mjs', 'utf8');
+assert.ok(auditSrc.includes('!isLockedLongTitle(check.path, title)'), 'seo-audit titleMax must use isLockedLongTitle');
+console.log('locked long-title exemption regression ok');
