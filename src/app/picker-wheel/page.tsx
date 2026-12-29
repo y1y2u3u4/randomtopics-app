@@ -7,7 +7,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/picker-wheel";
-const TITLE = "Picker Wheel — Random Name & Choice Picker, Lists Saved Free";
+const TITLE = "Picker Wheel — Random Name & Choice Picker, Lists Saved Free, No Sign-Up";
 const DESCRIPTION =
   "A random picker wheel for names and choices. Type your options, spin, and get a winner. Save lists in your browser, remove winners after each spin and share a link. Free, no app, no signup.";
 

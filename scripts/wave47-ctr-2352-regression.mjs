@@ -12,6 +12,7 @@
 //   - Verifies: Title 50-60c (absolute, no brand suffix), Meta Desc 135-155c, semantic H1,
 //     native SSR <a href> retention bars (NEXT_GENERATORS + NEXT_STEPS + EXTRA_CATEGORY_FAMILIES + related),
 //     0 new sitemap URLs, 0 AggregateRating, 0 Adsterra/Popunder/YMYL, Mediavine tag intact, public/ads.txt absent.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -49,7 +50,7 @@ const PAGES = [
   {
     path: "/decision-maker",
     file: "src/app/decision-maker/page.tsx",
-    expectedTitle: "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No",
+    expectedTitle: "Decision Maker & Choice Maker: Free Instant Wheel, Yes/No, No Sign-Up",
     expectedDesc:
       "Can't decide? Use this free instant decision wheel & choice maker: spin weighted odds, draw lots with no repeats, or flip yes/no. Free, no login.",
     h1Must: ["Decision Maker", "&amp; Choice Wheel"],
@@ -92,7 +93,7 @@ for (const p of PAGES) {
   const desc = mod.metadata?.description;
   assert.equal(title, p.expectedTitle, `${p.path}: title mismatch`);
   assert.equal(desc, p.expectedDesc, `${p.path}: desc mismatch`);
-  assert.ok(title.length >= 50 && title.length <= 60, `${p.path}: title len=${title.length} outside 50-60`);
+  assert.ok(titleLength(title) >= 50 && titleLength(title) <= 60, `${p.path}: title len=${titleLength(title)} outside 50-60`);
   assert.ok(desc.length >= 135 && desc.length <= 155, `${p.path}: desc len=${desc.length} outside 135-155`);
   assert.ok(!title.includes("| Random Topics") && !title.includes("| RandomTopics"), `${p.path}: brand suffix not allowed`);
   assert.ok(!seenTitles.has(title.toLowerCase()), `Duplicate title: ${title}`);

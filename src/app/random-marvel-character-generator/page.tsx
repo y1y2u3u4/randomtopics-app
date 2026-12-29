@@ -16,7 +16,7 @@ const TOTAL = MARVEL_CHARACTERS.length;
 // Rollback 2026-12-18 (Item #1766 Wave-25):
 // old title (55): `Random Marvel Character Generator: ${TOTAL} Heroes (1-Click)`
 // old desc  (146): `1-click random Marvel character generator: ${TOTAL} heroes, villains & anti-heroes with powers, wheel spinner, daily guess & instant copy. No login.`
-const TITLE = `Random Marvel Character Generator: ${TOTAL} Heroes, Free Wheel`;
+const TITLE = `Random Marvel Character Generator: ${TOTAL} Heroes, Free Wheel, No Sign-Up`;
 const DESCRIPTION = `Free random Marvel character generator: roll ${TOTAL} heroes, villains & anti-heroes in 1 click with powers, wheel spinner & daily guess. No signup.`;
 
 const SOCIAL = generatorSocial({ card: "random-marvel-character-generator", title: TITLE, description: DESCRIPTION, alt: "Random Marvel Character Generator — comic books, a prize wheel and dice" });

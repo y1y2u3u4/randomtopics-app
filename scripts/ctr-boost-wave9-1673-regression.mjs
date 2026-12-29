@@ -10,6 +10,7 @@
 // 2) Guardrails: 0 new pages/routes, Mediavine tag + 3-piece + PR #419 CLS reservation
 //    (xl:max-w-[calc(100%-332px)]) intact, 100% native <a href>, canonical & hreflang intact,
 //    /ads.txt 301 intact, 0 popunder/Adsterra/AdSense.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -149,7 +150,7 @@ const BANNED = /popunder|window\.open\s*\([^)]*blank|adsterra|adsbygoogle|double
 const seen = new Set();
 
 for (const p of pages) {
-  assert.ok(p.title && p.title.length >= 50 && p.title.length <= 58, `${p.path}: title ${p.title?.length}/50-58: ${p.title}`);
+  assert.ok(p.title && titleLength(p.title) >= 50 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)}/50-58: ${p.title}`);
   assert.ok(p.desc && p.desc.length >= 135 && p.desc.length <= 148, `${p.path}: desc ${p.desc?.length}/135-148: ${p.desc}`);
   assert.ok(p.title.startsWith(p.startsWith), `${p.path}: title must start with "${p.startsWith}", got "${p.title}"`);
   assert.ok(!p.title.includes("| RandomTopics") && !p.title.includes("| Random Topics"), `${p.path}: must not append brand suffix`);

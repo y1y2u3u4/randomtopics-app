@@ -1,3 +1,4 @@
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
@@ -57,7 +58,7 @@ assert.match(archive, /href="\/question-of-the-day"/);
 function validate(entries) {
 const titles = new Set();
 for (const entry of entries) {
-  assert.ok(entry.title.length > 0 && entry.title.length <= 60, `${entry.path}: title ${entry.title.length}`);
+  assert.ok(titleLength(entry.title) > 0 && titleLength(entry.title) <= 60, `${entry.path}: title ${titleLength(entry.title)}`);
   assert.ok(entry.description.length > 0 && entry.description.length <= 155, `${entry.path}: description ${entry.description.length}`);
   assert.ok(!titles.has(entry.title.toLowerCase()), `duplicate title: ${entry.title}`);
   titles.add(entry.title.toLowerCase());

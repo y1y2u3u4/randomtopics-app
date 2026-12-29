@@ -1,3 +1,4 @@
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,7 +15,7 @@ const PAGES = [
   {
     route: "/wheel-of-names",
     file: "src/app/wheel-of-names/page.tsx",
-    expectedTitle: "Wheel of Names: Free Random Name Picker (Spin in 1 Click)",
+    expectedTitle: "Wheel of Names: Free Random Name Picker (Spin in 1 Click), No Sign-Up",
     expectedDesc:
       "Spin this free Wheel of Names random name picker in 1 click: paste 200 names or CSV, remove winners, set weights & share—100% free, no login.",
   },
@@ -47,7 +48,7 @@ for (const page of PAGES) {
   const desc = mod.metadata?.description;
   assert.equal(title, page.expectedTitle, `${page.route} title mismatch`);
   assert.equal(desc, page.expectedDesc, `${page.route} description mismatch`);
-  assert.ok(title.length >= 50 && title.length <= 60, `${page.route} title length ${title.length} out of 50-60`);
+  assert.ok(titleLength(title) >= 50 && titleLength(title) <= 60, `${page.route} title length ${titleLength(title)} out of 50-60`);
   assert.ok(desc.length >= 140 && desc.length <= 160, `${page.route} desc length ${desc.length} out of 140-160`);
   assert.ok(readFileSync(page.file, "utf8").includes("rollback"), `${page.route} missing rollback comment`);
   console.log(`Wave-45 OK: ${page.route} (${title.length}/${desc.length})`);

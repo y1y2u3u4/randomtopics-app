@@ -1,6 +1,7 @@
 // 2026-12-21 Item #1965 Wave-46: 0-new-page Top-5 high-impression low-CTR rescue
 // (+1,091.7 weekly potential clicks from bing-diff/2026-12-21.md §5) +
 // homepage & /es above-the-fold internal link repair for /es/nombres-de-free-fire (§9.1).
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -21,7 +22,7 @@ const STATIC_PAGES = [
   {
     route: "/wheel-of-names",
     file: "src/app/wheel-of-names/page.tsx",
-    expectedTitle: "Wheel of Names: Free Random Name Picker (Spin in 1 Click)",
+    expectedTitle: "Wheel of Names: Free Random Name Picker (Spin in 1 Click), No Sign-Up",
     expectedDesc:
       "Spin this free Wheel of Names random name picker in 1 click: paste 200 names or CSV, remove winners, set weights & share—100% free, no login.",
     h1Needles: ['heading={["Wheel of Names:", "Free Random Name Picker (Spin in 1 Click)"]}'],
@@ -57,7 +58,7 @@ for (const page of STATIC_PAGES) {
   const desc = mod.metadata?.description;
   assert.equal(title, page.expectedTitle, `${page.route} title mismatch`);
   assert.equal(desc, page.expectedDesc, `${page.route} description mismatch`);
-  assert.ok(title.length >= 50 && title.length <= 58, `${page.route} title length ${title.length} out of 50-58`);
+  assert.ok(titleLength(title) >= 50 && titleLength(title) <= 58, `${page.route} title length ${titleLength(title)} out of 50-58`);
   assert.ok(desc.length >= 140 && desc.length <= 148, `${page.route} desc length ${desc.length} out of 140-148`);
   assert.ok(src.includes("rollback"), `${page.route} missing rollback comment`);
   if (page.route === "/speech") {

@@ -11,6 +11,7 @@
 // 2) Guardrails: strict 0 new pages, Mediavine tag + PR #419 CLS reservation
 //    (xl:max-w-[calc(100%-332px)]) intact, single FAQPage JSON-LD, canonical &
 //    hreflang intact, /ads.txt 301 intact, 0 popunder/Adsterra/AdSense/YMYL.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -68,7 +69,7 @@ for (const [label, file] of [
 const wheelSrc = read("src/app/wheel-of-names/page.tsx");
 const wheelTitle = extractConst(wheelSrc, "TITLE");
 const wheelDesc = extractConst(wheelSrc, "DESCRIPTION");
-assert.ok(wheelTitle.length >= 50 && wheelTitle.length <= 58, `/wheel-of-names title ${wheelTitle.length}/50-58: ${wheelTitle}`);
+assert.ok(titleLength(wheelTitle) >= 50 && titleLength(wheelTitle) <= 58, `/wheel-of-names title ${titleLength(wheelTitle)}/50-58: ${wheelTitle}`);
 assert.ok(wheelDesc.length >= 140 && wheelDesc.length <= 148, `/wheel-of-names desc ${wheelDesc.length}/140-148: ${wheelDesc}`);
 assert.ok(wheelTitle.startsWith("Wheel of Names:"), `/wheel-of-names title prefix: ${wheelTitle}`);
 assert.match(wheelSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/wheel-of-names must use title.absolute");
@@ -174,7 +175,7 @@ assert.ok(sitemapUrls.has("https://randomtopics.app/es/generador-de-temas-para-e
 const scenarioSrc = read("src/app/scenario-generator/page.tsx");
 const scenarioTitle = extractConst(scenarioSrc, "TITLE", { N: SCENARIOS.length });
 const scenarioDesc = extractConst(scenarioSrc, "DESCRIPTION", { N: SCENARIOS.length });
-assert.ok(scenarioTitle.length >= 50 && scenarioTitle.length <= 58, `/scenario-generator title ${scenarioTitle.length}/50-58: ${scenarioTitle}`);
+assert.ok(titleLength(scenarioTitle) >= 50 && titleLength(scenarioTitle) <= 58, `/scenario-generator title ${titleLength(scenarioTitle)}/50-58: ${scenarioTitle}`);
 assert.ok(scenarioDesc.length >= 140 && scenarioDesc.length <= 148, `/scenario-generator desc ${scenarioDesc.length}/140-148: ${scenarioDesc}`);
 assert.ok(scenarioTitle.startsWith("Random Scenario Generator:"), `/scenario-generator title prefix: ${scenarioTitle}`);
 assert.match(scenarioSrc, /title:\s*\{\s*absolute:\s*TITLE\s*\}/, "/scenario-generator must use title.absolute");

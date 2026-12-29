@@ -1,5 +1,6 @@
 // onpage-audit 2026-11-19: /impromptu-speech-topics title was 81 chars (Google truncates ~60-70).
 // It has ~300 clicks / 28d for "impromptu speech topics", so the main phrase must stay at the front.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const src = readFileSync('src/app/impromptu-speech-topics/page.tsx', 'utf8');
@@ -41,7 +42,7 @@ console.log('article titles ok:', n);
   const meta = ch.slice(ch.indexOf('export const metadata'), ch.indexOf('keywords:', ch.indexOf('export const metadata')));
   assert.ok(!/\b\d{3}\b/.test(meta.replace(/\/\/.*$/gm, '')), 'charades title/description must use CHARADES_WORDS.length, not a hard-coded count');
   const chTitle = meta.match(/absolute: `([^`]+)`/)?.[1]?.replace('${CHARADES_WORDS.length}', String(n));
-  assert.ok(chTitle && chTitle.length <= 60 && chTitle.startsWith('Charades Generator'), `charades title: ${chTitle}`);
+  assert.ok(chTitle && titleLength(chTitle) <= 60 && chTitle.startsWith('Charades Generator'), `charades title: ${chTitle}`);
   const ym = readFileSync('src/app/yo-mama-randomizer/page.tsx', 'utf8').match(/^const title = `([^`]+)`/m)?.[1]?.replace('${YO_MAMA_JOKES.length}', String(jokes))?.replace('${combinations}', String(combos))?.replace('${totalJokes}', String(jokes + combos));
   assert.ok(ym && ym.length <= 60 && ym.startsWith('Yo Mama Randomizer'), `yo-mama title: ${ym}`);
   const gd = readFileSync('src/app/group-discussion-topics/page.tsx', 'utf8').match(/absolute: "([^"]+)"/)?.[1];

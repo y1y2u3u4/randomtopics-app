@@ -12,7 +12,7 @@ import { hreflangAlternates } from "@/i18n/config";
 import SubEntry from "@/components/subs/SubEntry";
 
 export const metadata: Metadata = withSocial({
-  title: { absolute: "Random Subject Generator: 16 School Subjects, No Signup" },
+  title: { absolute: "Random Subject Generator: 16 School Subjects, No Signup, Free" },
   description:
     "Free random subject generator & school subject picker. Pick from 16 subjects for study, essays, presentations or revision — instant, no signup.",
   keywords: [
