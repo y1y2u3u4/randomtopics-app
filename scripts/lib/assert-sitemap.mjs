@@ -6,13 +6,41 @@ export const evergreenPaths = [
 
 export const partyPaths = ["/phone-down-challenge", "/super-bowl-prop-bets", "/valentines-day-bingo", "/leprechaun-trap-ideas", "/all-about-my-mom-printable"];
 
+// Pages added after the original 645-URL CTR baseline. Single source of truth:
+// add every new sitemap URL here (both assertSitemap and the CTR regression read it).
+export const SITEMAP_BASELINE = 645;
+export const sitemapAdditions = [
+  "/will-you-be-my-valentine",
+  "/super-bowl-bingo",
+  "/2027-prediction-generator",
+  "/new-year-trivia-generator",
+  "/superhero-character-builder",
+  "/oscar-ballot",
+  "/march-madness-bracket-generator",
+  "/old-english-translator",
+  "/old-norse-translator",
+  "/spin-the-bottle",
+  "/ascii-art-generator",
+  "/end-of-year-questions",
+  "/morse-code-generator",
+  "/tier-list-maker",
+  "/raffle-ticket-maker",
+  "/hours-from-now-calculator",
+  "/inches-calculator",
+  "/time-zone-converter",
+  "/utc-to-pst",
+  "/est-to-pst",
+  "/ist-to-est",
+  "/es/ruleta-de-preguntas",
+  "/ambigram-generator",
+  "/hieroglyphics-translator",
+  ...partyPaths,
+  ...evergreenPaths,
+];
+
 export function assertSitemap(entries) {
   const urls = new Set(entries.map(({ url }) => url));
-  const additions = ["/will-you-be-my-valentine", "/super-bowl-bingo", "/2027-prediction-generator", "/new-year-trivia-generator", "/superhero-character-builder", "/oscar-ballot", "/march-madness-bracket-generator", "/old-english-translator", "/old-norse-translator", "/spin-the-bottle", "/ascii-art-generator", "/end-of-year-questions", "/morse-code-generator", "/tier-list-maker", "/raffle-ticket-maker", "/hours-from-now-calculator", "/inches-calculator", "/time-zone-converter", "/utc-to-pst", "/est-to-pst", "/ist-to-est", "/es/ruleta-de-preguntas", "/ambigram-generator",
-    ...partyPaths,
-    ...evergreenPaths,
-  ];
-  for (const path of additions) assert.ok(entries.some(e => new URL(e.url).pathname === path), path);
-  assert.equal(entries.length, 646 + additions.length, "Unexpected sitemap size");
+  for (const path of sitemapAdditions) assert.ok(entries.some(e => new URL(e.url).pathname === path), path);
+  assert.equal(entries.length, SITEMAP_BASELINE + sitemapAdditions.length, "Unexpected sitemap size");
   assert.equal(urls.size, entries.length, "Duplicate sitemap URL");
 }

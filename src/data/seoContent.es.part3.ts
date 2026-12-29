@@ -739,10 +739,55 @@ export const seoArticlesEsPart3: SeoArticle[] = [
     heroSubtitle:
       "Ve más allá del \"¿A qué te dedicas?\" con preguntas que generan conversaciones de verdad y conexiones genuinas.",
     intro:
-      "Como adultos, conocemos gente nueva constantemente: en eventos de trabajo, en cenas, a través de amigos en común, en un barrio nuevo, pero de algún modo las conversaciones nunca parecen pasar de las cortesías superficiales. \"¿A qué te dedicas?\" desemboca en un cargo. \"¿De dónde eres?\" desemboca en el nombre de una ciudad. Y luego, silencio. Estas 65 preguntas están pensadas para saltarse la charla trivial e ir a lo interesante: lo que a la gente le importa de verdad, lo que la marcó y lo que la mueve. Sirven para primeras citas, eventos de networking, cenas o cualquier situación en la que quieras una conversación real en lugar de una cortés.",
+      "¿Buscas preguntas para conocer a alguien de verdad? Como adultos, conocemos gente nueva constantemente: en eventos de trabajo, en cenas, a través de amigos en común, en un barrio nuevo, pero de algún modo las conversaciones nunca parecen pasar de las cortesías superficiales. \"¿A qué te dedicas?\" desemboca en un cargo. \"¿De dónde eres?\" desemboca en el nombre de una ciudad. Y luego, silencio. Estas 65 preguntas están pensadas para saltarse la charla trivial e ir a lo interesante: lo que a la gente le importa de verdad, lo que la marcó y lo que la mueve. Sirven para primeras citas, eventos de networking, cenas o cualquier situación en la que quieras una conversación real en lugar de una cortés. Justo debajo tienes tres listas cortas según la situación: la primera vez que hablas con alguien, una cita y un compañero de trabajo.",
     publishDate: "2026-04-05",
-    lastModified: "2026-04-08",
+    lastModified: "2026-12-29",
     sections: [
+      {
+        heading: "Preguntas para conocer a alguien por primera vez",
+        description:
+          "Para los primeros cinco minutos con alguien nuevo: en una fiesta, en clase o a través de un amigo en común. Fáciles de contestar y con espacio para una segunda pregunta.",
+        items: [
+          "¿Cómo conociste a la persona que nos presentó?",
+          "¿Qué te ha traído hoy por aquí?",
+          "¿Vives cerca o has venido desde lejos?",
+          "¿Qué es lo mejor que te ha pasado esta semana?",
+          "¿Cuál es tu plan perfecto para un domingo?",
+          "¿Qué recomendarías a alguien que acaba de llegar a tu ciudad?",
+          "¿Hay algo que estés aprendiendo ahora mismo?",
+          "¿Qué tema podrías estar explicando una hora sin cansarte?",
+        ],
+      },
+      {
+        heading: "Preguntas para conocer a alguien en una cita",
+        description:
+          "Para una primera o segunda cita: más personales que la charla trivial, pero sin convertir la cena en una entrevista. Contesta tú también.",
+        items: [
+          "¿Qué es lo que más te hace reír últimamente?",
+          "¿Cómo sería para ti un día perfecto de principio a fin?",
+          "¿Qué es algo que la gente suele suponer de ti y no es verdad?",
+          "¿Cuál es un recuerdo de tu infancia que todavía te hace sonreír?",
+          "¿Qué te hace sentir como en casa en un lugar nuevo?",
+          "¿Eres más de planes tranquilos o de improvisar a última hora?",
+          "¿Qué es algo que te gustaría hacer este año y aún no has hecho?",
+          "¿Qué valoras más en tus amistades más cercanas?",
+        ],
+      },
+      {
+        heading: "Preguntas para conocer a un compañero de trabajo",
+        description:
+          "Para el primer café con alguien del equipo o para romper el hielo en una reunión. Profesionales, cercanas y sin entrar en temas delicados.",
+        items: [
+          "¿Qué parte de tu trabajo disfrutas más en una semana normal?",
+          "¿Cómo llegaste a este puesto?",
+          "¿Prefieres trabajar con música, en silencio o con ruido de fondo?",
+          "¿Qué herramienta o truco te ahorra más tiempo en el trabajo?",
+          "¿Cuál es el mejor equipo en el que has trabajado y por qué funcionaba?",
+          "¿Qué te gusta hacer al salir del trabajo para desconectar?",
+          "¿Cómo prefieres que te pidan ayuda o te den feedback?",
+          "¿Qué es algo que te gustaría aprender de otro departamento?",
+        ],
+      },
       {
         heading: "Comienzos ligeros y sencillos",
         description:
@@ -845,6 +890,11 @@ export const seoArticlesEsPart3: SeoArticle[] = [
       },
     ],
     faq: [
+      {
+        question: "¿Qué preguntas hacer para conocer a alguien?",
+        answer:
+          "Empieza por preguntas abiertas y fáciles sobre el presente (qué te ha traído aquí, qué estás aprendiendo, tu plan perfecto para un domingo) y escucha para hacer una segunda pregunta. Cuando haya confianza, pasa a experiencias y valores. En una cita, contesta tú también; con un compañero de trabajo, quédate en gustos, forma de trabajar y aficiones.",
+      },
       {
         question: "¿Cuáles son buenas preguntas para conocerse entre adultos?",
         answer:
