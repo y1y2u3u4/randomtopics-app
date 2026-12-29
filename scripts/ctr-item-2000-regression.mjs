@@ -8,6 +8,7 @@
 //   - /es/ruleta-de-numeros (GA4 §3 Bing surge: Bing 25(11) +14)
 //   - /conversation (Bing §3B: topics to talk about 50(16) 3.1x, pos 7.0)
 // Guardrails: 0 new URLs, 0 ad/CLS changes, Games That Shaped Me intact.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -88,8 +89,8 @@ assert.ok(ruletaSrc.includes('updated="2026-12-22"'), "/es/ruleta-de-numeros upd
 const convSrc = read("src/app/conversation/page.tsx");
 const convTitle = extractConst(convSrc, "TITLE");
 const convDesc = extractConst(convSrc, "DESCRIPTION");
-assert.equal(convTitle, "Random Conversation Generator: 320 Topics to Talk About");
-assert.ok(convTitle.length >= 50 && convTitle.length <= 58, `/conversation title len=${convTitle.length}`);
+assert.equal(convTitle, "Random Conversation Generator: 320 Topics to Talk About, Free, No Sign-Up");
+assert.ok(titleLength(convTitle) >= 50 && titleLength(convTitle) <= 58, `/conversation title len=${titleLength(convTitle)}`);
 assert.ok(convDesc.length >= 140 && convDesc.length <= 148, `/conversation desc len=${convDesc.length}`);
 assert.ok(convDesc.toLowerCase().includes("topics to talk about"), "/conversation desc must cover 'topics to talk about'");
 

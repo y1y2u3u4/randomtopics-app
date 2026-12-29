@@ -18,7 +18,7 @@ const h1 = html => plain(html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1]);
 // Rendered from origin/main 659f6b0e before content changes, including the three other cooled pages and all sources.
 const baseline = {
   "charades": [
-    "Charades Generator: 621 Free Words, Timer & Printable",
+    "Charades Generator: 621 Free Words, Timer & Printable, No Sign-Up",
     "Instant free charades generator: 621 actable words in 13 categories (kids & adults) with hide-word timer, team scores & printable cards. No login.",
     "Charades Generator: 621 Free Random Words"
   ],
@@ -43,7 +43,7 @@ const baseline = {
     "Temas de Conversación Gratis: 320 Ideas para Hablar"
   ],
   "speech": [
-    "Speech Topic Generator: 296 Free Instant Topics + Timer",
+    "Speech Topic Generator: 296 Free Instant Topics + Timer, No Sign-Up",
     "Instant free speech topic generator: get 1–10 of 296 impromptu, persuasive & informative topics in 1 click—with 3-point outlines & timer. No login.",
     "Speech Topic Generator: 296 Free Instant Topics & Timer"
   ],

@@ -11,7 +11,7 @@ import { generatorSocial } from "@/lib/generatorSocial";
 const PATH = "/my-9-characters";
 // Old title (rollback, 2026-12-22 Item #2006, 73 chars): "My 9 Characters Template — Make a 3×3 Grid of Your 9 Favorite Characters"
 // Old desc  (rollback, 2026-12-22 Item #2006, 196 chars): "Free My 9 Characters template: search any anime or manga character, pick your 9 favorite characters and download a 1080×1080 3×3 grid or story image. Art from AniList, no signup, no watermark."
-const TITLE = "My 9 Characters Template: Free 3x3 Character Grid Maker";
+const TITLE = "My 9 Characters Template: Free 3x3 Character Grid Maker, No Sign-Up";
 const DESCRIPTION =
   "Free My 9 Characters 3×3 template (Put 9 Characters You Like): search 100k+ anime, game or TV uploads, no sign-up, instant HD PNG with no watermark.";
 

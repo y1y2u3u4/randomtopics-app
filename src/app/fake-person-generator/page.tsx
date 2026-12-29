@@ -7,7 +7,7 @@ import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/fake-person-generator";
-const TITLE = "Fake Person Generator: Random People With Personality (Free)";
+const TITLE = "Fake Person Generator: Random People With Personality (Free), No Sign-Up";
 const COUNTRIES = NATIONALITIES.length;
 const DESCRIPTION = `Free fake person generator: random people from ${COUNTRIES} countries with a name, job, personality, hobby, height and star sign. Up to 100 at once, CSV/JSON.`;
 

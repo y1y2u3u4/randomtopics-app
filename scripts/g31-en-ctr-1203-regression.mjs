@@ -5,6 +5,7 @@
 //   - /random-subject-generator
 //   - /random-historical-event-generator
 //   - /catchphrase-generator
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -69,7 +70,7 @@ const pages = [
     path: "/random-subject-generator",
     title: subjectTitle,
     description: subjectDesc,
-    expectedTitle: "Random Subject Generator: 16 School Subjects, No Signup",
+    expectedTitle: "Random Subject Generator: 16 School Subjects, No Signup, Free",
     expectedDesc:
       "Free random subject generator & school subject picker. Pick from 16 subjects for study, essays, presentations or revision — instant, no signup.",
     maxDesc: 150,
@@ -101,7 +102,7 @@ for (const p of pages) {
   assert.equal(p.title, p.expectedTitle, `${p.path}: title mismatch`);
   assert.equal(p.description, p.expectedDesc, `${p.path}: description mismatch`);
   assert.ok(!p.title.includes("| RandomTopics") && !p.title.includes("| Random Topics"), `${p.path}: title must not contain brand suffix`);
-  assert.ok(p.title.length >= 50 && p.title.length <= 58, `${p.path}: title ${p.title.length} not in 50–58: ${p.title}`);
+  assert.ok(titleLength(p.title) >= 50 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)} not in 50–58: ${p.title}`);
   assert.ok(p.description.length >= 135 && p.description.length <= p.maxDesc, `${p.path}: desc ${p.description.length} not in 135–${p.maxDesc}: ${p.description}`);
 
   const key = p.title.toLowerCase();

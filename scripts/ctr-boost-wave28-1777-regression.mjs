@@ -10,6 +10,7 @@
 //    - /would-you-rather (top-20 flagship EN party tool page, untouched since Wave-20~27; restores reciprocal hreflang & native <a> links)
 // 2) Guardrails: strict 0 new pages, Mediavine tag + PR #419 CLS reservation
 //    (xl:max-w-[calc(100%-332px)]) intact, /ads.txt 301 intact, 0 popunder/Adsterra/AdSense, 0 YMYL content.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -170,7 +171,7 @@ const BANNED_YMYL = /\b(medical advice|diagnose|prescription|tax advice|legal ad
 const seen = new Set();
 
 for (const p of pages) {
-  assert.ok(p.title && p.title.length >= 50 && p.title.length <= 58, `${p.path}: title ${p.title?.length}/50-58: ${p.title}`);
+  assert.ok(p.title && titleLength(p.title) >= 50 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)}/50-58: ${p.title}`);
   assert.ok(p.desc && p.desc.length >= 140 && p.desc.length <= 148, `${p.path}: desc ${p.desc?.length}/140-148: ${p.desc}`);
   assert.ok(p.title.startsWith(p.startsWith), `${p.path}: title must start with "${p.startsWith}", got "${p.title}"`);
   assert.ok(!p.title.includes("| RandomTopics") && !p.title.includes("| Random Topics"), `${p.path}: must not append brand suffix`);

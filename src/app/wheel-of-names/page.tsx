@@ -33,7 +33,7 @@ const PATH = "/wheel-of-names";
 // Old desc  (rollback, 2026-12-20 Wave-44, 147 chars): "Spin this free Wheel of Names right now: paste up to 200 names or CSV, pick a fair winner in 1 click, remove winners, set weights & share—no login."
 // Old title (rollback, 2026-12-21 Wave-45 #1930, 55 chars): "Wheel of Names: Free Spinner — Pick a Winner in 1 Click"
 // Old desc  (rollback, 2026-12-21 Wave-45 #1930, 147 chars): "Free Wheel of Names spinner: paste 200 names or import CSV, spin for a fair winner in 1 click, remove winners, set weights & share—free, no login."
-const TITLE = "Wheel of Names: Free Random Name Picker (Spin in 1 Click)";
+const TITLE = "Wheel of Names: Free Random Name Picker (Spin in 1 Click), No Sign-Up";
 const DESCRIPTION =
   "Spin this free Wheel of Names random name picker in 1 click: paste 200 names or CSV, remove winners, set weights & share—100% free, no login.";
 

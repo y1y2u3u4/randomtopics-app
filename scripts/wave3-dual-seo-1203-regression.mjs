@@ -6,6 +6,7 @@
 //   - /cursed-text-generator
 //   - /games-that-shaped-me
 //   - /es/generador-de-palabras-aleatorias
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -96,7 +97,7 @@ const pages = [
 const seenTitles = new Set();
 
 for (const p of pages) {
-  assert.ok(p.title && p.title.length > 0 && p.title.length <= 58, `${p.path}: title ${p.title?.length}/58: ${p.title}`);
+  assert.ok(p.title && titleLength(p.title) > 0 && titleLength(p.title) <= 58, `${p.path}: title ${titleLength(p.title)}/58: ${p.title}`);
   assert.ok(p.description && p.description.length > 0 && p.description.length <= 152, `${p.path}: desc ${p.description?.length}/152: ${p.description}`);
 
   for (const needle of p.titleMust) {

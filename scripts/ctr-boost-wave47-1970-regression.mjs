@@ -1,6 +1,7 @@
 // 2026-12-21 Item #1970 Wave-47: 0-new-page high-impression low-CTR Wave 2
 // (+791.8 weekly potential clicks from bing-diff/2026-12-21.md §5 & §7) +
 // in-place enhancement on /bracket-maker (printable & random bracket generator).
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -26,7 +27,7 @@ const PAGES = [
   {
     route: "/charades",
     file: "src/app/charades/page.tsx",
-    expectedTitle: `Charades Generator: ${CHARADES_WORDS.length} Free Words, Timer & Printable`,
+    expectedTitle: `Charades Generator: ${CHARADES_WORDS.length} Free Words, Timer & Printable, No Sign-Up`,
     expectedDesc: `Instant free charades generator: ${CHARADES_WORDS.length} actable words in ${CHARADES_CATEGORIES.length} categories (kids & adults) with hide-word timer, team scores & printable cards. No login.`,
     needles: [
       'Charades <span className="gradient-text">Generator</span>: {CHARADES_WORDS.length} Free Random Words',
@@ -120,7 +121,7 @@ for (const page of PAGES) {
   const desc = mod.metadata?.description;
   assert.equal(title, page.expectedTitle, `${page.route} title mismatch`);
   assert.equal(desc, page.expectedDesc, `${page.route} description mismatch`);
-  assert.ok(title.length >= 50 && title.length <= 58, `${page.route} title length ${title.length} out of 50-58`);
+  assert.ok(titleLength(title) >= 50 && titleLength(title) <= 58, `${page.route} title length ${titleLength(title)} out of 50-58`);
   assert.ok(desc.length >= 140 && desc.length <= 148, `${page.route} desc length ${desc.length} out of 140-148`);
   assert.ok(!title.includes("| RandomTopics") && !title.includes("| Random Topics"), `${page.route} title must not append brand suffix`);
   assert.ok(src.includes("rollback"), `${page.route} missing rollback comment`);

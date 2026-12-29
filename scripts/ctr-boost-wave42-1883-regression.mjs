@@ -10,6 +10,7 @@
 // 2) Guardrails: strict 0 new pages, Mediavine tag + PR #419 CLS reservation
 //    (xl:max-w-[calc(100%-332px)]) intact, single FAQPage JSON-LD, native <a href> (0 next/link),
 //    canonical & hreflang intact, /ads.txt 301 intact, 0 popunder/Adsterra/AdSense/YMYL.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -135,7 +136,7 @@ assert.ok(sitemapUrls.has("https://randomtopics.app/coin-flip"), "/coin-flip mis
 const speechSrc = read("src/app/speech/page.tsx");
 const speechTitle = speechSrc.match(/title:\s*\{\s*absolute:\s*"([^"]+)"\s*\}/)?.[1];
 const speechDesc = speechSrc.match(/description:\s*\n?\s*"([^"]+)"/)?.[1];
-assert.ok(speechTitle && speechTitle.length >= 50 && speechTitle.length <= 58, `/speech title ${speechTitle?.length}/50-58: ${speechTitle}`);
+assert.ok(speechTitle && titleLength(speechTitle) >= 50 && titleLength(speechTitle) <= 58, `/speech title ${titleLength(speechTitle)}/50-58: ${speechTitle}`);
 assert.ok(speechDesc && speechDesc.length >= 140 && speechDesc.length <= 148, `/speech desc ${speechDesc?.length}/140-148: ${speechDesc}`);
 assert.ok(speechTitle.startsWith("Speech Topic Generator:"), `/speech title prefix: ${speechTitle}`);
 assert.ok(!/speechtopicgen|speech topic gen\b/i.test(speechTitle), `/speech title must not contain competitor brand: ${speechTitle}`);

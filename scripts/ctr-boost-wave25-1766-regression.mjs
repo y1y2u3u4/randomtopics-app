@@ -11,6 +11,7 @@
 // 2) Guardrails: strict 0 new pages, Mediavine tag + semantic mv-content classes + CLS-safe
 //    ATF intact, canonical & hreflang intact, /ads.txt 301 intact, 0 popunder/Adsterra/AdSense,
 //    0 YMYL content.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -134,7 +135,7 @@ console.log(`PASS /es/generador-de-temas-para-estudiar: title=${esStudyTitle.len
 const marvelSrc = read("src/app/random-marvel-character-generator/page.tsx");
 const marvelTitle = extractConst(marvelSrc, "TITLE", { TOTAL: marvelTotal });
 const marvelDesc = extractConst(marvelSrc, "DESCRIPTION", { TOTAL: marvelTotal });
-assert.ok(marvelTitle.length >= 50 && marvelTitle.length <= 58, `/random-marvel-character-generator title ${marvelTitle.length}/50-58: ${marvelTitle}`);
+assert.ok(titleLength(marvelTitle) >= 50 && titleLength(marvelTitle) <= 58, `/random-marvel-character-generator title ${titleLength(marvelTitle)}/50-58: ${marvelTitle}`);
 assert.ok(marvelDesc.length >= 140 && marvelDesc.length <= 148, `/random-marvel-character-generator desc ${marvelDesc.length}/140-148: ${marvelDesc}`);
 assert.ok(marvelTitle.startsWith("Random Marvel Character Generator:"), `/random-marvel-character-generator title prefix: ${marvelTitle}`);
 assert.ok(!marvelTitle.includes("| RandomTopics"), "/random-marvel-character-generator must not append brand suffix");

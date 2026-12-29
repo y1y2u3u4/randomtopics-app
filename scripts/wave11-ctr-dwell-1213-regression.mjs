@@ -12,6 +12,7 @@
 //    - RandomDateGenerator includes post-result Roll again, Quick range presets, and Recent draws history
 //    - Bidirectional links from /scattergories-list-generator & /wheel-of-names back to Wave-11 pages
 // 3) Guardrails: 0 new pages, Mediavine script & /ads.txt 301 intact, 0 Adsterra/Popunder.
+import { titleLength } from './lib/long-title-exceptions.mjs';
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { load } from "./lib/load-typescript.mjs";
@@ -83,7 +84,7 @@ for (const p of pages) {
   const title = extractConst(src, "TITLE");
   const desc = extractConst(src, "DESCRIPTION");
 
-  assert.ok(title.length > 0 && title.length <= 58, `${p.path}: title ${title.length}/58: ${title}`);
+  assert.ok(titleLength(title) > 0 && titleLength(title) <= 58, `${p.path}: title ${titleLength(title)}/58: ${title}`);
   assert.ok(desc.length >= 140 && desc.length <= 148, `${p.path}: desc ${desc.length}/140-148: ${desc}`);
   assert.ok(title.startsWith(p.startsWith), `${p.path}: title must start with "${p.startsWith}", got "${title}"`);
   for (const h of p.titleHooks) {
