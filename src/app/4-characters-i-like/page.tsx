@@ -6,7 +6,7 @@ import { EXAMPLES } from "@/lib/generators/fourCharacters";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/4-characters-i-like";
-const TITLE = "4 Characters I Like Template — Free 2×2 Maker";
+const TITLE = "4 Characters I Like Template — Free 2×2 Maker, No Sign-Up";
 const DESCRIPTION =
   "Free 4 Characters I Like template: fill a 2×2 card with four favorite characters from anime, games, movies or books, add a one-line reason for each, then download a PNG or send a share link. No signup, no watermark.";
 

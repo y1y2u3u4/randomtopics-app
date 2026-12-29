@@ -6,7 +6,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/random-city-generator";
-const TITLE = "Random City Generator: Real Cities in 176 Countries";
+const TITLE = "Random City Generator: Real Cities in 176 Countries, Free";
 const DESCRIPTION =
   "Generate a random real city from 176 countries. Filter by continent, country, or capitals only, and draw up to 20 at once. Free, no signup.";
 

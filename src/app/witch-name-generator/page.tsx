@@ -7,7 +7,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
 
 const PATH = "/witch-name-generator";
-const TITLE = "Witch Name Generator: Gothic, Herbal & Moon Names";
+const TITLE = "Witch Name Generator: Gothic, Herbal & Moon Names, Free";
 const DESCRIPTION =
   "Free witch name generator for gothic, green, celestial, cozy & folklore covens. Roll 1–10 witch names with familiars, copy & save favorites.";
 

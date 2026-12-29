@@ -94,7 +94,7 @@ assert.ok(home.includes('const HOME_TITLE = "Random Topic Generator: Topic Rando
 assert.ok(home.includes('href: "/stylish-name-generator", native: true'), "Homepage must have native SSR link to /stylish-name-generator");
 
 const fancyData = read("src/data/textToolPages.tsx");
-assert.ok(fancyData.includes('title: "Fancy Text Generator — 34 Font Styles to Copy & Paste"'));
+assert.ok(fancyData.includes('title: "Fancy Text Generator — 34 Font Styles to Copy & Paste, Free"'));
 assert.ok(fancyData.includes('<a className="underline" href="/stylish-name-generator">'), "Fancy text page must have native <a> link");
 
 const igPage = read("src/app/instagram-font-generator/page.tsx");

@@ -14,11 +14,11 @@ import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 import TryNext from "@/components/TryNext";
 
 const PATH = "/riddles-for-kids";
-const TITLE = `${RIDDLES_FOR_KIDS.length} Riddles for Kids with Answers (Easy to Hard)`;
+const TITLE = `${RIDDLES_FOR_KIDS.length} Riddles for Kids with Answers (Easy to Hard), Free`;
 const DESCRIPTION = `${RIDDLES_FOR_KIDS.length} riddles for kids with answers, sorted easy, medium and hard. Tap to reveal the answer, filter by type, and project them for a classroom riddle race. Free, no sign-up.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | Random Topics` },
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["riddles for kids", "riddles for kids with answers", "easy riddles for kids", "hard riddles for kids", "funny riddles for kids", "riddles for the classroom"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },

@@ -7,7 +7,7 @@ import { withSocial } from "@/lib/metadata/social";
 import { hreflangAlternates } from "@/i18n/config";
 
 const PATH = "/random-zip-code-generator";
-const TITLE = "Random ZIP Code Generator: Real US ZIP Codes by State";
+const TITLE = "Random ZIP Code Generator: Real US ZIP Codes by State, Free";
 const TOTAL = ZIP_TOTAL.toLocaleString("en-US");
 const DESCRIPTION = `Free random ZIP code generator: ${TOTAL} real US ZIP codes with city, county and state. Filter by state, make up to 50 at once, copy or download CSV.`;
 

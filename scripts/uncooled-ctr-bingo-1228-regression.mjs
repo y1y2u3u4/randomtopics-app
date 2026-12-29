@@ -148,7 +148,7 @@ for (const t of targets) {
 
 // /writing verified optimal (52c/140c) + reciprocal SSR links
 const writingSrc = read("src/app/writing/page.tsx");
-assert.ok(writingSrc.includes('absolute: "Writing Prompts Generator: 500+ Story & Essay Topics"'), "/writing optimal title preserved");
+assert.ok(writingSrc.includes('absolute: "Writing Prompts Generator: 500+ Story & Essay Topics, Free"'), "/writing optimal title preserved");
 assert.ok(writingSrc.includes("<DirectAnswer"), "/writing must keep DirectAnswer");
 
 // 3. Bidirectional SSR links across optimized cluster

@@ -14,11 +14,11 @@ import { KIDS_GRADES, KIDS_THEMES, KIDS_THIS_OR_THAT } from "@/data/kidsQuestion
 import { hreflangAlternates, SITE_URL } from "@/i18n/config";
 
 const PATH = "/this-or-that/kids";
-const TITLE = `This or That for Kids: ${KIDS_THIS_OR_THAT.length} Questions + Projector Mode`;
+const TITLE = `This or That for Kids: ${KIDS_THIS_OR_THAT.length} Questions + Projector Mode, Free`;
 const DESCRIPTION = `${KIDS_THIS_OR_THAT.length} kid-friendly this or that questions for grades K–6 (ages 5–12). One click per question, filter by grade and theme, and project it so kids pick a side of the room. Free, no sign-up.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | Random Topics` },
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["this or that for kids", "this or that questions for kids", "this or that game for kids", "this or that questions for students", "classroom this or that"],
   alternates: { canonical: PATH, languages: hreflangAlternates(PATH) },

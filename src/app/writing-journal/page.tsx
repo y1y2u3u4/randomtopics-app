@@ -7,7 +7,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { SUB_PRODUCTS, usd } from "@/lib/subs/products";
 
 const PATH = "/writing-journal";
-const TITLE = "Daily Writing Prompts Journal — A New Prompt Every Day";
+const TITLE = "Daily Writing Prompts Journal — A New Prompt Every Day, Free";
 const DESCRIPTION = "A daily writing prompts journal: get a fresh prompt every day, write it down, and keep a writing streak. 3 free entries, then " + usd(SUB_PRODUCTS.journal.monthly) + "/month. Private, syncs across devices.";
 
 export const metadata: Metadata = {

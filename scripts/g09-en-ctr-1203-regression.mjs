@@ -76,8 +76,8 @@ const pages = [
     path: "/writing",
     pageFile: "src/app/writing/page.tsx",
     getMeta: (src) => extractWritingMeta(src),
-    absoluteRe: /title:\s*\{\s*absolute:\s*"Writing Prompts Generator: 500\+ Story & Essay Topics"\s*\}/,
-    expectedTitle: "Writing Prompts Generator: 500+ Story & Essay Topics",
+    absoluteRe: /title:\s*\{\s*absolute:\s*"Writing Prompts Generator: 500\+ Story & Essay Topics, Free"\s*\}/,
+    expectedTitle: "Writing Prompts Generator: 500+ Story & Essay Topics, Free",
     expectedDesc:
       "Need a topic to write about? Tap once for 500+ random writing prompts for stories, essays, journaling and blogs. Free, unlimited, no signup.",
   },
