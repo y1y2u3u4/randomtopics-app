@@ -161,6 +161,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/2027-prediction-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-27" });
   entries.push({ path: "/new-year-trivia-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-27" });
   entries.push({ path: "/oscar-ballot", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-27" });
+  entries.push({ path: "/book-bracket", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-30" });
   entries.push({ path: "/march-madness-bracket-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-27" });
   entries.push({ path: "/old-english-translator", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-27" });
   entries.push({ path: "/old-norse-translator", changeFrequency: "monthly", priority: 0.88, lastModified: "2026-12-27" });

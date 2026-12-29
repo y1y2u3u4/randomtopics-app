@@ -93,6 +93,7 @@ export default function BracketMakerPage() {
         </>
       }
       related={[
+        { href: "/book-bracket", label: "Book bracket: your best read of every month" },
         { href: "/march-madness-bracket-generator", label: "2027 March Madness bracket generator (64-team)" },
         { href: "/oscar-ballot", label: "2027 Oscar ballot & party scoreboard" },
         { href: "/random-team-generator", label: "Random team generator" },

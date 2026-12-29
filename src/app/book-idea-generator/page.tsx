@@ -75,6 +75,7 @@ export default function BookIdeaGeneratorPage() {
         { href: "/story-prompt-generator", label: "Story prompt generator" },
         { href: "/random-idea-generator", label: "Random idea generator" },
         { href: "/my-9-books", label: "My 9 books" },
+        { href: "/book-bracket", label: "Book bracket for your reading year" },
         { href: "/random-character-generator", label: "Random character generator" },
       ]}
       content={

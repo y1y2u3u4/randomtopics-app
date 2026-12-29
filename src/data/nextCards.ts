@@ -158,7 +158,7 @@ export const EXTRA_CATEGORY_FAMILIES: NextTool[][] = [
   [t("/random-4-digit-number-generator", "4-digit PINs", "🔢"), t("/random-number-generator", "Number generator", "🎯"), t("/number-randomizer", "Number randomizer", "🎲"), t("/1-or-2", "1 or 2 picker", "⚖️"), t("/random-password-generator", "Passwords", "🔐")],
   [t("/roast-me-in-one-sentence", "One-line roasts", "🔥"), t("/incorrect-quote-generator", "Incorrect quotes", "💬"), t("/hot-seat-questions", "Hot Seat", "🌶️"), t("/most-likely-to", "Most Likely To", "👉"), t("/two-truths-and-a-lie", "Two Truths", "🕵️")],
   [t("/morse-code-generator", "Morse Code", "📡"), t("/ascii-art-generator", "ASCII Art", "⌨️"), t("/pixel-font-generator", "Pixel Fonts", "👾"), t("/fancy-text-generator", "Fancy Text", "✨"), t("/glitch-text-generator", "Glitch Text", "⚡"), t("/small-caps-generator", "Small Caps", "🔡")],
-  [t("/tier-list-maker", "Tier List Maker", "🏆"), t("/bracket-maker", "Bracket Maker", "⚔️"), t("/ship-tier-list", "Ship Tier List", "💞"), t("/my-9-movies", "My 9 Movies", "🎞️"), t("/my-9-albums", "My 9 Albums", "💿"), t("/my-9-books", "My 9 Books", "📚")],
+  [t("/tier-list-maker", "Tier List Maker", "🏆"), t("/bracket-maker", "Bracket Maker", "⚔️"), t("/ship-tier-list", "Ship Tier List", "💞"), t("/my-9-movies", "My 9 Movies", "🎞️"), t("/my-9-albums", "My 9 Albums", "💿"), t("/my-9-books", "My 9 Books", "📚"), t("/book-bracket", "Book Bracket", "📖")],
 ];
 
 // Coin and wheel phrasing pages (2026-10-28).
@@ -310,6 +310,7 @@ NEXT_STEPS["/2027-prediction-generator"] = { next: t("/2027-bingo-card", "Turn p
 NEXT_STEPS["/new-year-trivia-generator"] = { next: t("/2027-prediction-generator", "Lock your 2027 Predictions time capsule", "🔮"), collection: t("/2027-bingo-card", "Build a 2027 Bingo Card", "🎯") };
 NEXT_STEPS["/superhero-character-builder"] = { next: t("/random-marvel-character-generator", "Spin the Random Marvel Character Wheel", "🦸"), collection: t("/random-superpower-generator", "Roll 100+ random superpowers", "⚡") };
 NEXT_STEPS["/oscar-ballot"] = { next: t("/bracket-maker", "Run a movie showdown bracket", "🏆"), collection: t("/random-celebrity-generator", "Play celebrity party charades", "🌟") };
+NEXT_STEPS["/book-bracket"] = { next: t("/my-9-books", "Make a grid of the 9 books that made you", "📚"), collection: t("/2027-bingo-card", "Put reading goals on a 2027 bingo card", "🎯") };
 NEXT_STEPS["/march-madness-bracket-generator"] = { next: t("/bracket-maker", "Build a custom 4–64 team bracket", "🏆"), collection: t("/random-nba-team-generator", "Roll random NBA teams & matchups", "🏀") };
 NEXT_STEPS["/old-english-translator"] = { next: t("/old-norse-translator", "Compare with Old Norse & Younger Futhark", "ᚱ"), collection: t("/fantasy-name-generator", "Generate fantasy character names", "🗡️") };
 NEXT_STEPS["/old-norse-translator"] = { next: t("/viking-name-generator", "Generate authentic Old Norse Viking names", "🛡️"), collection: t("/old-english-translator", "Compare with Anglo-Saxon Old English", "📜") };
