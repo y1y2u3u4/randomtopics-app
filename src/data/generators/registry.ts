@@ -1566,6 +1566,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "ASCII Art Generator" },
     detail: { en: "8 FIGlet & Unicode banner fonts + local Canvas image-to-ASCII with copy & PNG export" },
   },
+  {
+    href: "/morse-code-generator",
+    emoji: "📡",
+    label: { en: "Morse Code Generator" },
+    detail: { en: "Live text ↔ Morse translator, brass telegraph key, Web Audio + flashlight, WAV & PNG export" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

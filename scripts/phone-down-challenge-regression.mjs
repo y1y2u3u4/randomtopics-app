@@ -134,7 +134,7 @@ const page = load("src/app/phone-down-challenge/page.tsx", {
   "next/navigation": { ...createRequire(import.meta.url)("next/navigation"), useRouter: () => ({}),
     useSearchParams: () => new URLSearchParams("r=" + id), usePathname: () => path },
 });
-assert.equal(page.metadata.title.absolute, "Phone Down Challenge — First to Touch Their Phone Pays");
+assert.equal(page.metadata.title.absolute, "Phone Down Challenge — Free, No App, No Sign-Up");
 assert.equal(page.metadata.description, "One QR code, every phone face down. The first person who picks up, unlocks or switches apps loses — and pays. Free, no app, works on iPhone and Android.");
 const html = renderToStaticMarkup(createElement(page.default));
 assert.equal(html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ""), "First one to touch their phone loses");

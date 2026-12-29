@@ -5,7 +5,7 @@ import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import Challenge from "./Challenge";
 
 const path = "/phone-down-challenge";
-const title = "Phone Down Challenge — First to Touch Their Phone Pays";
+const title = "Phone Down Challenge — Free, No App, No Sign-Up";
 const description = "One QR code, every phone face down. The first person who picks up, unlocks or switches apps loses — and pays. Free, no app, works on iPhone and Android.";
 export const metadata: Metadata = {
   title: { absolute: title }, description,

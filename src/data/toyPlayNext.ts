@@ -8,7 +8,8 @@ export type ToyPlayNextRoute =
   | "/question-of-the-day"
   | "/random-movie-generator"
   | "/random-country-generator"
-  | "/aesthetic-bio-maker";
+  | "/aesthetic-bio-maker"
+  | "/morse-code-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -146,6 +147,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "💬",
       title: "Question of the Day",
       tagline: "Daily prompt for stories & bios",
+      accent: "#ffe234",
+    },
+  ],
+  "/morse-code-generator": [
+    {
+      href: "/pixel-font-generator",
+      emoji: "👾",
+      title: "Pixel Font Generator",
+      tagline: "8-bit bitmap PNG & copy text",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/fancy-text-generator",
+      emoji: "✨",
+      title: "Fancy Text Generator",
+      tagline: "34 copy-paste Unicode fonts",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/case-converter",
+      emoji: "🔠",
+      title: "Case Converter",
+      tagline: "8 instant text case formats",
       accent: "#ffe234",
     },
   ],
