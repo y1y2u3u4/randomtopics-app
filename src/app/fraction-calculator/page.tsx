@@ -114,6 +114,7 @@ export default function FractionCalculatorPage() {
         { href: "/savings-calculator", label: "High-Yield Savings Calculator" },
         { href: "/compound-interest-calculator", label: "Compound Interest Calculator" },
         { href: "/auto-loan-calculator", label: "US Auto Loan & Car Payment Calculator" },
+        { href: "/inches-calculator", label: "Inches Calculator (tape-measure fractions)" },
         { href: "/unit-converter", label: "All-in-One Unit Converter" },
         { href: "/", label: "Random Topic Generator" },
       ]}

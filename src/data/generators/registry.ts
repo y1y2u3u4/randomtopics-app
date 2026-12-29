@@ -1265,6 +1265,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Add, subtract, multiply & divide fractions & mixed numbers with GCD steps" },
   },
   {
+    href: "/inches-calculator",
+    emoji: "📐",
+    label: { en: "Inches Calculator" },
+    detail: { en: "Add, subtract, × & ÷ inches, feet & 1/16 fractions with tape view, cm & mm" },
+  },
+  {
+    href: "/hours-from-now-calculator",
+    emoji: "⏰",
+    label: { en: "Hours From Now Calculator" },
+    detail: { en: "What time it will be in 8, 12, 24, 48 or 72 hours (or hours ago), local time zone" },
+  },
+  {
     href: "/credit-card-payoff-calculator",
     emoji: "💳",
     label: { en: "Credit Card Payoff Calculator" },

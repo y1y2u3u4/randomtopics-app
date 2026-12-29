@@ -67,6 +67,8 @@ const AUTO_LOAN_CALC = card("/auto-loan-calculator", "Auto Loan Calculator", "�
 const SAVINGS_CALC = card("/savings-calculator", "Savings Calculator", "💰");
 const RETIREMENT_CALC = card("/retirement-calculator", "Retirement Calculator", "🏖️");
 const FRACTION_CALC = card("/fraction-calculator", "Fraction Calculator", "➗");
+const INCHES_CALC = card("/inches-calculator", "Inches Calculator", "📐");
+const HOURS_FROM_NOW_CALC = card("/hours-from-now-calculator", "Hours From Now Calculator", "⏰");
 const CREDIT_CARD_PAYOFF_CALC = card("/credit-card-payoff-calculator", "Credit Card Payoff Calculator", "💳");
 const BUDGET_CALC = card("/budget-calculator", "50/30/20 Budget Calculator", "📊");
 const INVESTMENT_CALC = card("/investment-calculator", "Investment Calculator", "📈");
@@ -199,7 +201,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/loan-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, SALARY_CALC],
   "/mortgage-calculator": [LOAN_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
   "/salary-calculator": [MORTGAGE_CALC, COMPOUND_INTEREST_CALC, PERCENTAGE_CALC],
-  "/date-calculator": [AGE_CALC, COUNTDOWN_TIMER, PERCENTAGE_CALC],
+  "/date-calculator": [HOURS_FROM_NOW_CALC, AGE_CALC, COUNTDOWN_TIMER],
   "/calorie-calculator": [BMI_CALC, AGE_CALC, PERCENTAGE_CALC],
   "/discount-calculator": [SALES_TAX_CALC, PERCENTAGE_CALC, TIP_CALC],
   "/sales-tax-calculator": [DISCOUNT_CALC, PERCENTAGE_CALC, TIP_CALC],
@@ -210,7 +212,9 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/auto-loan-calculator": [LOAN_CALC, SAVINGS_CALC, MORTGAGE_CALC],
   "/savings-calculator": [COMPOUND_INTEREST_CALC, RETIREMENT_CALC, AUTO_LOAN_CALC],
   "/retirement-calculator": [COMPOUND_INTEREST_CALC, SAVINGS_CALC, BUDGET_CALC],
-  "/fraction-calculator": [PERCENTAGE_CALC, GPA_CALC, UNIT_CONVERTER],
+  "/fraction-calculator": [INCHES_CALC, PERCENTAGE_CALC, UNIT_CONVERTER],
+  "/inches-calculator": [FRACTION_CALC, UNIT_CONVERTER, PERCENTAGE_CALC],
+  "/hours-from-now-calculator": [DATE_CALC, TIME_DURATION_CALC, COUNTDOWN_TIMER],
   "/credit-card-payoff-calculator": [BUDGET_CALC, LOAN_CALC, SAVINGS_CALC],
   "/budget-calculator": [PAYCHECK_CALC, CREDIT_CARD_PAYOFF_CALC, INVESTMENT_CALC],
   "/investment-calculator": [RETIREMENT_CALC, COMPOUND_INTEREST_CALC, PAYCHECK_CALC],

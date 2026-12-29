@@ -109,6 +109,7 @@ export default function DateCalculatorPage() {
         </>
       }
       related={[
+        { href: "/hours-from-now-calculator", label: "Hours From Now Calculator" },
         { href: "/time-duration-calculator", label: "Time Duration & Work Hours Calculator" },
         { href: "/gpa-calculator", label: "College & High School GPA Calculator" },
         { href: "/age-calculator", label: "Exact Age Calculator" },
