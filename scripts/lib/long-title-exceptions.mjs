@@ -19,3 +19,6 @@ const EXEMPT = new Set(Object.values(LONG_TITLE_EXCEPTIONS));
 
 /** Length to feed the per-test bounds: exempt titles count as in range (58), everything else is real length. */
 export const titleLength = (title) => (EXEMPT.has(title) && title.length <= 85 ? 58 : title.length);
+
+/** True only when this exact page/title pair is locked above and fits the 85-char hard cap (used by seo-audit). */
+export const isLockedLongTitle = (path, title) => LONG_TITLE_EXCEPTIONS[path] === title && title.length <= 85;

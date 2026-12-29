@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { load } from "./lib/load-typescript.mjs";
+import { isLockedLongTitle } from "./lib/long-title-exceptions.mjs";
 
 const baseUrl = (process.env.SEO_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 const buildDir = process.env.SEO_BUILD_DIR ? resolve(process.env.SEO_BUILD_DIR) : null;
@@ -302,7 +303,8 @@ async function checkPage(check) {
     fail(`${check.path}: expected X-Robots-Tag noindex header`);
   }
   if (check.titleHas && !title.includes(check.titleHas)) fail(`${check.path}: title misses “${check.titleHas}”`);
-  if (check.titleMax && title.length > check.titleMax) fail(`${check.path}: title is ${title.length} chars (max ${check.titleMax})`);
+  // Owner-locked titles (exact page/title pairs, hard cap 85) are exempt from the per-page cap; any other text is not.
+  if (check.titleMax && !isLockedLongTitle(check.path, title) && title.length > check.titleMax) fail(`${check.path}: title is ${title.length} chars (max ${check.titleMax})`);
   if (check.es) {
     if (response.headers.get("content-language") !== "es") fail(`${check.path}: missing Content-Language: es`);
     if (!/\blang=["']es["']/i.test(html)) fail(`${check.path}: missing server-rendered lang=es boundary`);
