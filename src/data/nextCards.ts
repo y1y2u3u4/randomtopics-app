@@ -157,7 +157,7 @@ export const EXTRA_CATEGORY_FAMILIES: NextTool[][] = [
   [t("/god-name-generator", "God names", "⚡"), t("/fantasy-name-generator", "Fantasy names", "✨"), t("/dnd-name-generator", "D&D names", "⚔️"), t("/wizard-name-generator", "Wizard names", "🧙"), t("/dragonborn-name-generator", "Dragonborn names", "🐉")],
   [t("/random-4-digit-number-generator", "4-digit PINs", "🔢"), t("/random-number-generator", "Number generator", "🎯"), t("/number-randomizer", "Number randomizer", "🎲"), t("/1-or-2", "1 or 2 picker", "⚖️"), t("/random-password-generator", "Passwords", "🔐")],
   [t("/roast-me-in-one-sentence", "One-line roasts", "🔥"), t("/incorrect-quote-generator", "Incorrect quotes", "💬"), t("/hot-seat-questions", "Hot Seat", "🌶️"), t("/most-likely-to", "Most Likely To", "👉"), t("/two-truths-and-a-lie", "Two Truths", "🕵️")],
-  [t("/ascii-art-generator", "ASCII Art", "⌨️"), t("/pixel-font-generator", "Pixel Fonts", "👾"), t("/fancy-text-generator", "Fancy Text", "✨"), t("/glitch-text-generator", "Glitch Text", "⚡"), t("/small-caps-generator", "Small Caps", "🔡")],
+  [t("/morse-code-generator", "Morse Code", "📡"), t("/ascii-art-generator", "ASCII Art", "⌨️"), t("/pixel-font-generator", "Pixel Fonts", "👾"), t("/fancy-text-generator", "Fancy Text", "✨"), t("/glitch-text-generator", "Glitch Text", "⚡"), t("/small-caps-generator", "Small Caps", "🔡")],
 ];
 
 // Coin and wheel phrasing pages (2026-10-28).
@@ -315,3 +315,4 @@ NEXT_STEPS["/old-norse-translator"] = { next: t("/viking-name-generator", "Gener
 NEXT_STEPS["/spin-the-bottle"] = { next: t("/truth-or-dare", "Play Clean Truth or Dare next", "🎭"), collection: t("/wheel-of-names", "Spin up to 200 names on the Wheel", "🎡") };
 NEXT_STEPS["/end-of-year-questions"] = { next: t("/word-of-the-year-generator", "Pick your word for 2027", "🔤"), collection: t("/new-years-resolution-generator", "Roll realistic 2027 resolutions", "🎆") };
 NEXT_STEPS["/ascii-art-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };
+NEXT_STEPS["/morse-code-generator"] = { next: t("/pixel-font-generator", "Make 8-bit bitmap PNG text next", "👾"), collection: t("/fancy-text-generator", "Browse 34 copy-paste Unicode fonts", "✨") };

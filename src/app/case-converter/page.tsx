@@ -123,6 +123,7 @@ export default function CaseConverterPage() {
         { href: "/freaky-font-generator", label: "Freaky Font Generator" },
         { href: "/instagram-font-generator", label: "Instagram Font Generator" },
         { href: "/ascii-art-generator", label: "ASCII Art Generator" },
+        { href: "/morse-code-generator", label: "Morse Code Generator" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={
