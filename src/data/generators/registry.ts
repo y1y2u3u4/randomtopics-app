@@ -1596,6 +1596,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Raffle Ticket Maker" },
     detail: { en: "Printable numbered raffle tickets (up to 500) with 4 event presets, tear stubs & PDF/PNG export" },
   },
+  {
+    href: "/ambigram-generator",
+    emoji: "🔄",
+    label: { en: "Ambigram Generator" },
+    detail: { en: "180° rotational ambigrams for 1 or 2 words in 3 vector styles with spring flip & watermark-free SVG/PNG" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

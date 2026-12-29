@@ -40,6 +40,7 @@ export default function PixelFontGeneratorPage() {
       compactHeroOnMobile
       faq={FAQ}
       related={[
+        { href: "/ambigram-generator", label: "Ambigram generator" },
         { href: "/morse-code-generator", label: "Morse code generator" },
         { href: "/ascii-art-generator", label: "ASCII art generator" },
         { href: "/fancy-text-generator", label: "Fancy text generator" },

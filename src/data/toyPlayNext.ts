@@ -16,7 +16,8 @@ export type ToyPlayNextRoute =
   | "/wu-tang-name-generator"
   | "/es/ruleta-de-letras"
   | "/tier-list-maker"
-  | "/raffle-ticket-maker";
+  | "/raffle-ticket-maker"
+  | "/ambigram-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -339,6 +340,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Random Number Picker",
       tagline: "Draw sequential ticket numbers",
       accent: "#00e5ff",
+    },
+  ],
+  "/ambigram-generator": [
+    {
+      href: "/ascii-art-generator",
+      emoji: "⌨️",
+      title: "ASCII Art Generator",
+      tagline: "8 FIGlet fonts & photo-to-ASCII",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/morse-code-generator",
+      emoji: "📡",
+      title: "Morse Code Generator",
+      tagline: "Brass key, audio & flashlight",
+      accent: "#ffe234",
+    },
+    {
+      href: "/pixel-font-generator",
+      emoji: "👾",
+      title: "Pixel Font Generator",
+      tagline: "Crisp 8-bit bitmap PNG letters",
+      accent: "#ff2d78",
     },
   ],
 };

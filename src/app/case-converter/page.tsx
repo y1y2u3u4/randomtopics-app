@@ -124,6 +124,7 @@ export default function CaseConverterPage() {
         { href: "/instagram-font-generator", label: "Instagram Font Generator" },
         { href: "/ascii-art-generator", label: "ASCII Art Generator" },
         { href: "/morse-code-generator", label: "Morse Code Generator" },
+        { href: "/ambigram-generator", label: "Ambigram Generator" },
         { href: "/", label: "Random Topic Generator" },
       ]}
       content={
