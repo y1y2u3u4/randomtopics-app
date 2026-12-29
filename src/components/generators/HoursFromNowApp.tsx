@@ -315,7 +315,7 @@ export default function HoursFromNowApp() {
 
         {/* Result */}
         <div className="rounded-2xl border border-white/10 bg-[rgba(8,8,15,0.6)] p-5 flex flex-col sm:flex-row md:flex-col lg:flex-row items-center gap-4" data-hours-result aria-live="polite">
-          <div className="w-40 h-40 shrink-0">
+          <div className="w-28 h-28 sm:w-40 sm:h-40 shrink-0">
             {result?.valid && now !== null ? (
               <Dial
                 nowMin={minutesOfDay(now, tz)}
