@@ -4,6 +4,10 @@ import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/genera
 import CrosswordPuzzleMaker from "@/components/generators/CrosswordPuzzleMaker";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
+import { seasonalThemeId } from "@/lib/seasonalTheme";
+
+// The default word list follows the calendar (seasonalThemeId), so the page is rebuilt every hour.
+export const revalidate = 3600;
 
 const PATH = "/crossword-puzzle-maker";
 const TITLE = "Free Crossword Puzzle Maker — No Sign-Up, Printable PDF";
@@ -62,6 +66,7 @@ export default function CrosswordPuzzleMakerPage() {
       updated="2026-12-30"
       faq={FAQ}
       related={[
+        { href: "/word-search-maker", label: "Word search maker" },
         { href: "/bingo-card-generator", label: "Bingo card generator" },
         { href: "/pictionary-words", label: "Pictionary words" },
         { href: "/random-word-generator", label: "Random word generator" },
@@ -84,13 +89,13 @@ export default function CrosswordPuzzleMakerPage() {
             <li><strong>The letter count is printed for you</strong> after every clue, so don&apos;t add it yourself.</li>
           </ul>
           <SectionTitle>Using it in class</SectionTitle>
-          <p>Paste a vocabulary list with definitions and you have a review sheet for the end of a unit. Print one per student with the answer key for you, or send the link so students solve on a Chromebook or phone and tell you their time. For a whole-class game, a <a className={linkClass} href="/bingo-card-generator">bingo card generator</a> uses the same word list. Short on words? Pull some from the <a className={linkClass} href="/random-word-generator">random word generator</a>.</p>
+          <p>Paste a vocabulary list with definitions and you have a review sheet for the end of a unit. Print one per student with the answer key for you, or send the link so students solve on a Chromebook or phone and tell you their time. The same list makes a <a className={linkClass} href="/word-search-maker">word search</a> for early finishers, and the <a className={linkClass} href="/bingo-card-generator">bingo card generator</a> turns it into a whole-class game. Short on words? Pull some from the <a className={linkClass} href="/random-word-generator">random word generator</a>.</p>
           <SectionTitle>How this compares with other crossword makers</SectionTitle>
           <p>Many makers ask you to sign up before you can download, or keep the PDF and answer key behind a paid plan. Here both are free, nothing is added to the printout, and your words stay in your browser. The share link carries the puzzle itself, after the # sign, which browsers don&apos;t send to our server.</p>
         </>
       }
     >
-      <CrosswordPuzzleMaker />
+      <CrosswordPuzzleMaker defaultThemeId={seasonalThemeId(new Date())} />
     </GeneratorPageShell>
   );
 }

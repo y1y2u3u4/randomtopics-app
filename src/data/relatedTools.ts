@@ -270,6 +270,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/all-about-my-mom-printable", label: "All About My Mom Printable", emoji: "💌", blurb: "Fill in a keepsake for Mom or Dad", groups: ["classroom", "party"] },
   { href: "/valentines-day-bingo", label: "Valentine’s Day Bingo", emoji: "💌", blurb: "Print classroom or party cards", groups: ["party", "classroom"] },
   { href: "/crossword-puzzle-maker", label: "Crossword Puzzle Maker", emoji: "✏️", blurb: "Your words and clues, printable with answer key", groups: ["classroom", "party"] },
+  { href: "/word-search-maker", label: "Word Search Maker", emoji: "🔎", blurb: "Your words hidden in a printable grid, answer key free", groups: ["classroom", "party"] },
   { href: "/bingo-card-generator", label: "Bingo Card Generator", emoji: "🎱", blurb: "Custom cards, caller, phone play", groups: ["party", "classroom"] },
   { href: "/yes-or-no-wheel", label: "Yes or No Wheel", emoji: "✅", blurb: "Spin for yes, no or maybe", groups: ["party"] },
   { href: "/random-city-generator", label: "Random City Generator", emoji: "🏙️", blurb: "A random real city", groups: ["classroom", "creative"] },

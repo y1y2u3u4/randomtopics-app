@@ -188,8 +188,8 @@ function Solver({ puzzle, cw, onMakeOwn }: { puzzle: SharedPuzzle; cw: Crossword
   );
 }
 
-export default function CrosswordPuzzleMaker() {
-  const first = CROSSWORD_THEMES[0];
+export default function CrosswordPuzzleMaker({ defaultThemeId }: { defaultThemeId: string }) {
+  const first = useMemo(() => CROSSWORD_THEMES.find((t) => t.id === defaultThemeId) ?? CROSSWORD_THEMES[0], [defaultThemeId]);
   const [title, setTitle] = useState(first.title);
   const [text, setText] = useState(toText(first.entries));
   const [themeId, setThemeId] = useState<string | null>(first.id);

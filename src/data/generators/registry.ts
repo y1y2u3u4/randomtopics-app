@@ -1577,6 +1577,13 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     crossLinkOnly: true,
   },
   {
+    href: "/word-search-maker",
+    emoji: "🔎",
+    label: { en: "Word Search Maker" },
+    detail: { en: "Your words hidden in a printable grid: easy, diagonal or backwards, heart shape, large print. Free answer key" },
+    crossLinkOnly: true,
+  },
+  {
     href: "/book-bracket",
     emoji: "📖",
     label: { en: "Book Bracket" },
