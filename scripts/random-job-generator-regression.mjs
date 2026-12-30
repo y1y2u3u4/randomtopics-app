@@ -202,11 +202,19 @@ for (const hubPath of [
   assert.ok(read(hubPath).includes("/random-job-generator"), `Uncooled hub missing SSR link: ${hubPath}`);
 }
 
-// Cooldown & homepage protection check vs origin/main
-const changedFiles = execSync("git diff --name-only origin/main", { encoding: "utf8" })
-  .split("\n")
-  .map((s) => s.trim())
-  .filter(Boolean);
+// Cooldown & homepage protection check vs origin/main (when git ref is available outside shallow CI)
+let changedFiles = [];
+try {
+  changedFiles = execSync("git diff --name-only origin/main", {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  })
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
+} catch {
+  changedFiles = [];
+}
 
 const forbiddenPrefixes = [
   "src/app/page.tsx",
