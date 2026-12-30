@@ -115,6 +115,17 @@ assert.equal(w.words.length, 12);
 assert.ok(w.words.every((x) => x.bank === "imagery" || x.bank === "feelings"));
 assert.equal(new Set(w.words.map((x) => x.word)).size, 12, "No duplicate words in a set");
 assert.equal(w.titles.length, 3);
+// Title sparks read as titles: first letter capped, articles lowercase, no bare "in Parking Lot" (12-30 Chrome check).
+const placesBank = m.SONG_WORD_BANKS.find((b) => b.id === "places").words;
+for (const place of ["parking lot", "motel", "rooftop", "hallway", "backseat"]) {
+  assert.ok(!placesBank.includes(place), `Place "${place}" needs an article for title templates`);
+}
+for (let i = 0; i < 200; i++) {
+  for (const t of m.generateSongWords(1, [], rng).titles) {
+    assert.match(t, /^[A-Z0-9“"]/, `Title spark must start capitalised: ${t}`);
+    assert.doesNotMatch(t, / (The|A|An) /, `Articles stay lowercase mid-title: ${t}`);
+  }
+}
 assert.ok(w.prompt.includes(w.words[0].word));
 assert.equal(m.generateSongWords(500, [], rng).words.length, m.MAX_SONG_WORDS);
 for (const b of m.SONG_WORD_BANKS) {

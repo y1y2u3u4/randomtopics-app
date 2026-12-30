@@ -562,9 +562,9 @@ export const SONG_WORD_BANKS = [
     label: "Places & Time",
     emoji: "🗺️",
     words: [
-      "midnight", "summer", "backseat", "rooftop", "kitchen floor", "small town", "city lights", "Sunday morning",
-      "last call", "December", "the coast", "hallway", "dance floor", "train station", "motel", "parking lot",
-      "golden hour", "the suburbs", "first snow", "2 a.m.", "the bleachers", "an empty room", "the county fair",
+      "midnight", "summer", "the backseat", "the rooftop", "the kitchen floor", "a small town", "city lights", "Sunday morning",
+      "last call", "December", "the coast", "the hallway", "the dance floor", "the train station", "the motel", "the parking lot",
+      "golden hour", "the suburbs", "the first snow", "2 a.m.", "the bleachers", "an empty room", "the county fair",
       "a red light", "the shoreline", "a long drive", "high school", "the attic", "a rainy Tuesday", "the airport",
     ],
   },
@@ -580,8 +580,14 @@ const TITLE_TEMPLATES: ((p: (bank: SongWordBank) => string) => string)[] = [
   (p) => `${cap(p("imagery"))} & ${cap(p("imagery"))}`,
 ];
 
-function cap(word: string): string {
-  return word.replace(/(^|\s)([a-z])/g, (_, sp: string, ch: string) => sp + ch.toUpperCase());
+const SMALL_WORDS = new Set(["a", "an", "the", "at", "in", "on", "of", "like"]);
+
+/** Title case for one slot; articles stay lowercase (the template capitalizes the first word). */
+function cap(phrase: string): string {
+  return phrase
+    .split(" ")
+    .map((w) => (SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
 }
 
 export interface SongWordSet {
@@ -602,7 +608,10 @@ export function generateSongWords(count: number, banks: readonly SongWordBank[],
     const list = SONG_WORD_BANKS.find((b) => b.id === bank)!.words;
     return list[Math.floor(rng() * list.length)];
   };
-  const titles = [0, 1, 2].map(() => TITLE_TEMPLATES[Math.floor(rng() * TITLE_TEMPLATES.length)](pick));
+  const titles = [0, 1, 2].map(() => {
+    const t = TITLE_TEMPLATES[Math.floor(rng() * TITLE_TEMPLATES.length)](pick);
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  });
   const hook = words[0]?.word ?? pick("imagery");
   const prompt = `Write a verse set in ${pick("places")} that feels ${pick("feelings")}, and land the word “${hook}” in the chorus.`;
   return { words, titles, prompt };

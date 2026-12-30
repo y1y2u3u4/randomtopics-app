@@ -338,7 +338,7 @@ export default function RandomSongGeneratorTool() {
 
             <div className="mt-6">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--neon-cyan)] mb-3">
-                {isSample ? "Sample picks — press the button for yours" : `Your songs · Roll #${rolls}`}
+                {isSample ? "Sample picks — press the button for yours" : rolls === 0 ? "Shared songs — press the button for your own" : `Your songs · Roll #${rolls}`}
               </p>
               <ol className="grid gap-3 sm:grid-cols-2" aria-live="polite">
                 {songs.map((s, i) => (
