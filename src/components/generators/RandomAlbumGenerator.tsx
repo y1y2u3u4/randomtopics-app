@@ -21,6 +21,15 @@ import {
   type ClassicAlbum,
 } from "@/data/randomAlbums";
 import { track } from "@/lib/track";
+import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
+import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderRandomAlbumCardBlob } from "@/lib/toy/shareCard";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
+
+const TOOL = "random_album_generator";
+const PATH = "/random-album-generator";
 
 const STORAGE_KEY = "rt_random_album_listened_v1";
 const STORAGE_CHANGE_EVENT = "rt:album-listened-change";
@@ -82,8 +91,13 @@ export default function RandomAlbumGenerator() {
 
   const [picked, setPicked] = useState<ClassicAlbum[]>([ALL_ALBUMS[0]]);
   const [seenIds, setSeenIds] = useState<string[]>([ALL_ALBUMS[0].id]);
+  const [flippedMap, setFlippedMap] = useState<Record<string, boolean>>({});
+  const [spinning, setSpinning] = useState(false);
+  const [cardBusy, setCardBusy] = useState(false);
+  const [drawKey, setDrawKey] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const rawListened = useSyncExternalStore(
     subscribeListened,
@@ -95,6 +109,7 @@ export default function RandomAlbumGenerator() {
   useEffect(() => {
     return () => {
       if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
@@ -134,30 +149,129 @@ export default function RandomAlbumGenerator() {
         drawCount,
         seenIds,
       );
-      setPicked(drawn);
-      setSeenIds(nextSeen);
-      if (reshuffled) {
-        showFeedback("You toured every matching album — reshuffled fresh crates!");
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
-      track("generate_success", {
-        tool_type: "random_album_generator",
-        count: drawn.length,
-        decade,
-        genre,
-      });
+
+      const finishDraw = () => {
+        setSpinning(false);
+        setPicked(drawn);
+        setSeenIds(nextSeen);
+        setFlippedMap({});
+        setDrawKey((k) => k + 1);
+        playToyFlip();
+        if (reshuffled) {
+          showFeedback("You toured every matching album — reshuffled fresh crates!");
+        }
+        track("generate_success", {
+          tool_type: TOOL,
+          count: drawn.length,
+          decade,
+          genre,
+        });
+        track("toy_play_complete", {
+          tool_type: TOOL,
+          count: drawn.length,
+          locale: "en",
+        });
+      };
+
+      if (prefersReducedMotion() || pool.length <= 1) {
+        finishDraw();
+        return;
+      }
+
+      setSpinning(true);
+      const start = performance.now();
+      const duration = 360;
+      let lastStep = -1;
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const step = Math.floor(progress * 5);
+        if (step !== lastStep && progress < 1) {
+          lastStep = step;
+          playToyTick(progress);
+          const previewIdx = (step * 7 + seenIds.length) % pool.length;
+          setPicked(
+            Array.from({ length: Math.min(drawCount, pool.length) }, (_, idx) => pool[(previewIdx + idx) % pool.length]),
+          );
+        }
+        if (progress < 1) {
+          rafRef.current = window.requestAnimationFrame(tick);
+        } else {
+          rafRef.current = null;
+          finishDraw();
+        }
+      };
+      rafRef.current = window.requestAnimationFrame(tick);
     },
     [count, pool, seenIds, decade, genre, showFeedback],
   );
 
+  const toggleFlip = useCallback((albumId: string) => {
+    setFlippedMap((prev) => ({ ...prev, [albumId]: !prev[albumId] }));
+    playToyFlip();
+  }, []);
+
   const toggleListened = useCallback(
     (albumId: string) => {
-      const next = listenedIds.includes(albumId)
-        ? listenedIds.filter((id) => id !== albumId)
-        : [...listenedIds, albumId];
+      const adding = !listenedIds.includes(albumId);
+      const next = adding
+        ? [...listenedIds, albumId]
+        : listenedIds.filter((id) => id !== albumId);
       writeListenedIds(next);
+      if (adding) {
+        playToyWin();
+      } else {
+        playToyClick();
+      }
     },
     [listenedIds],
   );
+
+  const handleSaveCard = useCallback(async () => {
+    if (picked.length === 0 || cardBusy) return;
+    setCardBusy(true);
+    try {
+      const lead = picked[0];
+      const style = ALBUM_GENRE_STYLE[lead.genre];
+      const blob = await renderRandomAlbumCardBlob({
+        album: {
+          title: lead.title,
+          artist: lead.artist,
+          year: lead.year,
+          decade: lead.decade,
+          genre: lead.genre,
+          highlight: lead.highlight,
+          accent: style.accent,
+          badge: style.badge,
+        },
+        extras: picked.slice(1).map((a) => ({ title: a.title, artist: a.artist, year: a.year })),
+        listenedCount: listenedIds.length,
+        totalCatalog: ALL_ALBUMS.length,
+        isListened: listenedSet.has(lead.id),
+      });
+      const slug = lead.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "random-album";
+      const res = await exportToyCardBlob(blob, `${slug}-vinyl-1080x1350.png`, `${lead.title} — ${lead.artist} (${lead.year})`, { preferDownload: true });
+      if (res.status === "failed") {
+        showFeedback("Could not create the 1080×1350 vinyl card PNG.");
+      } else if (res.status !== "aborted") {
+        playToyWin();
+        if (!prefersReducedMotion()) {
+          launchToyConfetti({ originY: 0.36, count: 44 });
+        }
+        showFeedback(
+          res.status === "copied_and_downloaded"
+            ? "1080×1350 Vinyl Card PNG saved & copied ✓ (no watermark)"
+            : "1080×1350 Vinyl Card PNG saved ✓ (no watermark)",
+        );
+        track("toy_share_card", { tool_type: TOOL, count: picked.length, genre: lead.genre, locale: "en" });
+      }
+    } finally {
+      setCardBusy(false);
+    }
+  }, [picked, cardBusy, listenedIds.length, listenedSet, showFeedback]);
 
   const handleCopy = useCallback(async () => {
     if (picked.length === 0) return;
@@ -203,7 +317,7 @@ export default function RandomAlbumGenerator() {
                 {listenedIds.length} / {ALL_ALBUMS.length} Listened
               </span>
             </div>
-            <div className="flex items-center gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
               <button
                 type="button"
                 onClick={() => setShowChecklist((v) => !v)}
@@ -215,11 +329,12 @@ export default function RandomAlbumGenerator() {
                 <button
                   type="button"
                   onClick={handleClearChecklist}
-                  className="text-[var(--text-muted)] hover:text-white underline"
+                  className="text-slate-300 hover:text-white underline"
                 >
                   Reset
                 </button>
               )}
+              <ToySoundToggle toolType={TOOL} />
             </div>
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
@@ -310,16 +425,26 @@ export default function RandomAlbumGenerator() {
             <button
               type="button"
               onClick={() => handleGenerate()}
+              disabled={spinning}
               data-album-generate
-              className="rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-fuchsia-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:opacity-95 transition-opacity"
+              className="toy-press rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-fuchsia-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:opacity-95 transition-opacity disabled:opacity-70"
             >
-              🎲 {count === 1 ? "Pick Random Album" : "Pick 3 Random Albums"}
+              🎲 {spinning ? "Flipping Crates…" : count === 1 ? "Pick Random Album" : "Pick 3 Random Albums"}
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleSaveCard()}
+              disabled={cardBusy}
+              data-album-png-btn
+              className="toy-press rounded-xl border border-[var(--neon-cyan)]/50 bg-[rgba(0,229,255,0.12)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#d8fbff] hover:border-[var(--neon-cyan)] disabled:opacity-60"
+            >
+              🖼️ {cardBusy ? "Rendering…" : "Save 1080×1350 Vinyl PNG"}
             </button>
             <button
               type="button"
               onClick={handleCopy}
               data-album-copy
-              className="rounded-xl border border-white/15 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40"
+              className="toy-press rounded-xl border border-white/15 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40"
             >
               📋 Copy List
             </button>
@@ -338,19 +463,26 @@ export default function RandomAlbumGenerator() {
           </div>
         </div>
 
-        {feedback && (
-          <p
-            role="status"
-            data-album-feedback
-            className="rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.08)] px-3.5 py-2 text-xs font-semibold text-[var(--neon-cyan)]"
-          >
-            {feedback}
-          </p>
-        )}
+        <div className="min-h-[38px] flex items-center" aria-live="polite">
+          {feedback ? (
+            <p
+              role="status"
+              data-album-feedback
+              className="w-full rounded-xl border border-[var(--neon-cyan)]/35 bg-[rgba(0,229,255,0.08)] px-3.5 py-2 text-xs font-semibold text-[var(--neon-cyan)]"
+            >
+              {feedback}
+            </p>
+          ) : (
+            <p className="text-xs text-slate-300">
+              Tap any vinyl sleeve to flip for liner notes, or save a clean 1080×1350 vinyl card PNG.
+            </p>
+          )}
+        </div>
 
-        {/* Result Cards */}
+        {/* Result Cards with Tactile Vinyl Sleeve Flip */}
         <div
-          className={`grid gap-3 ${
+          key={drawKey}
+          className={`grid gap-4 ${
             picked.length === 1 ? "grid-cols-1" : "grid-cols-1 md:grid-cols-3"
           }`}
           data-album-results
@@ -358,57 +490,142 @@ export default function RandomAlbumGenerator() {
           {picked.map((album) => {
             const style = ALBUM_GENRE_STYLE[album.genre];
             const isListened = listenedSet.has(album.id);
+            const isFlipped = Boolean(flippedMap[album.id]);
             return (
               <article
                 key={album.id}
-                className="rounded-2xl border border-white/15 bg-slate-900/90 p-4 sm:p-5 flex flex-col justify-between gap-4"
+                className="group rounded-2xl border border-white/15 bg-slate-900/90 p-4 sm:p-5 flex flex-col justify-between gap-4"
                 style={{ boxShadow: `inset 4px 0 0 ${style.accent}` }}
+                data-sleeve-open={isFlipped ? "true" : "false"}
               >
-                <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
-                      style={{ backgroundColor: `${style.accent}33`, border: `1px solid ${style.accent}66` }}
+                <div className="music-flip-scene">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => toggleFlip(album.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggleFlip(album.id);
+                      }
+                    }}
+                    aria-label={`Flip vinyl sleeve for ${album.title} by ${album.artist}`}
+                    data-album-vinyl-sleeve={album.id}
+                    data-flipped={isFlipped ? "true" : "false"}
+                    className="music-flip-card min-h-[244px] w-full cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--neon-cyan)]"
+                  >
+                    {/* Front Vinyl Sleeve */}
+                    <div
+                      aria-hidden={isFlipped}
+                      className="music-flip-face relative flex min-h-[244px] flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-gradient-to-br from-slate-900 via-[#151a2e] to-[#0b0e18] p-4"
                     >
-                      {style.badge}
-                    </span>
-                    <span className="text-xs font-mono font-semibold text-[var(--text-muted)]">
-                      {album.year} · {album.decade}
-                    </span>
-                  </div>
+                      {/* Peeking Grooved Vinyl Disc */}
+                      <div
+                        aria-hidden="true"
+                        className="music-vinyl-disc pointer-events-none absolute -right-12 top-1/2 -mt-16 h-32 w-32 rounded-full border border-white/15 bg-[#0c0d13] shadow-xl flex items-center justify-center"
+                      >
+                        <div className="music-vinyl-spin h-28 w-28 rounded-full border border-white/10 flex items-center justify-center" style={{ background: "repeating-radial-gradient(circle, #14161f 0px, #14161f 3px, #0b0c12 4px, #0b0c12 6px)" }}>
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full" style={{ backgroundColor: style.accent }}>
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#0b0e18]" />
+                          </span>
+                        </div>
+                      </div>
 
-                  <div>
-                    <h2
-                      className="text-lg sm:text-xl font-extrabold text-white leading-snug"
-                      style={{ fontFamily: "var(--font-display)" }}
+                      <div className="relative z-10 pr-16 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                            style={{ backgroundColor: `${style.accent}33`, border: `1px solid ${style.accent}88` }}
+                          >
+                            {style.badge}
+                          </span>
+                          <span className="text-xs font-mono font-semibold text-slate-300">
+                            {album.year} · {album.decade}
+                          </span>
+                        </div>
+
+                        <h2
+                          className="text-lg sm:text-xl font-extrabold text-white leading-snug"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          {album.title}
+                        </h2>
+                        <p className="text-sm font-semibold text-[var(--neon-cyan)]">
+                          {album.artist}
+                        </p>
+                      </div>
+
+                      <div className="relative z-10 mt-4 flex items-center justify-between gap-2 pr-14 pt-3 border-t border-white/10">
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300">
+                          33⅓ RPM · LP SLEEVE
+                        </span>
+                        <span className="text-xs font-bold text-[var(--neon-cyan)]">
+                          ↻ Flip sleeve
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Back Vinyl Sleeve (Liner Notes) */}
+                    <div
+                      aria-hidden={!isFlipped}
+                      className="music-flip-back flex min-h-[244px] flex-col justify-between rounded-xl border p-4 bg-[#101424]"
+                      style={{ borderColor: `${style.accent}77` }}
                     >
-                      {album.title}
-                    </h2>
-                    <p className="text-sm font-semibold text-[var(--neon-cyan)] mt-0.5">
-                      {album.artist}
-                    </p>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ color: style.accent }}>
+                            Back Sleeve · Liner Notes
+                          </span>
+                          <span className="text-[11px] font-mono text-slate-300">
+                            {album.year}
+                          </span>
+                        </div>
+                        <p className="text-sm font-bold text-white">
+                          {album.title} — {album.artist}
+                        </p>
+                        <p className="text-xs sm:text-sm leading-relaxed text-slate-200">
+                          {album.highlight}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/10 text-xs">
+                        <span className="font-mono text-slate-300">STEREO · {album.genre.toUpperCase()}</span>
+                        <span className="font-bold text-[var(--neon-cyan)]">↻ Front cover</span>
+                      </div>
+                    </div>
                   </div>
-
-                  <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {album.highlight}
-                  </p>
                 </div>
 
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleListened(album.id)}
-                    data-album-listened-btn={album.id}
-                    aria-pressed={isListened}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                      isListened
-                        ? "bg-emerald-500/20 border border-emerald-400/50 text-emerald-300"
-                        : "border border-white/15 bg-white/5 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/40 hover:text-white"
-                    }`}
-                  >
-                    {isListened ? "Listened ✓" : "Mark Listened ✓"}
-                  </button>
-                  <span className="text-[11px] text-[var(--text-muted)]">
+                {/* Always-visible highlight excerpt for instant scannability + SEO */}
+                <p className="min-h-[3.75rem] text-xs sm:text-sm leading-relaxed text-slate-200">
+                  {album.highlight}
+                </p>
+
+                <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleListened(album.id)}
+                      data-album-listened-btn={album.id}
+                      aria-pressed={isListened}
+                      className={`toy-press rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                        isListened
+                          ? "bg-emerald-500/20 border border-emerald-400/50 text-emerald-200"
+                          : "border border-white/15 bg-white/5 text-slate-200 hover:border-[var(--neon-cyan)]/40 hover:text-white"
+                      }`}
+                    >
+                      {isListened ? "Listened ✓" : "Mark Listened ✓"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleFlip(album.id)}
+                      data-album-flip-btn={album.id}
+                      aria-pressed={isFlipped}
+                      className="toy-press rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:border-[var(--neon-cyan)]/50 hover:text-[var(--neon-cyan)]"
+                    >
+                      ↻ {isFlipped ? "Front" : "Liner Notes"}
+                    </button>
+                  </div>
+                  <span className="text-[11px] text-slate-300">
                     Saved locally
                   </span>
                 </div>
@@ -420,11 +637,11 @@ export default function RandomAlbumGenerator() {
         {/* Optional Expanded Checklist */}
         {showChecklist && (
           <div className="pt-3 border-t border-white/10 space-y-2" data-album-checklist>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-300">
               Your Listened Albums ({listenedAlbums.length})
             </h3>
             {listenedAlbums.length === 0 ? (
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-slate-300">
                 No albums checked off yet. Tap &ldquo;Mark Listened ✓&rdquo; on any pick to track your challenge progress.
               </p>
             ) : (
@@ -440,7 +657,7 @@ export default function RandomAlbumGenerator() {
                     <button
                       type="button"
                       onClick={() => toggleListened(a.id)}
-                      className="shrink-0 text-[11px] text-[var(--text-muted)] hover:text-rose-300"
+                      className="shrink-0 text-[11px] text-slate-300 hover:text-rose-300"
                     >
                       Remove
                     </button>
@@ -450,6 +667,13 @@ export default function RandomAlbumGenerator() {
             )}
           </div>
         )}
+
+        <ToyPlayNextBar
+          from={PATH}
+          toolType={TOOL}
+          items={TOY_PLAY_NEXT[PATH]}
+          heading="Play Next · Music Matrix Loop"
+        />
       </div>
     </section>
   );

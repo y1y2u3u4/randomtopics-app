@@ -3,77 +3,121 @@
 import { useEffect, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
-import { wrapLines } from "@/lib/shareImage";
+import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
+import { playToyClick, playToyFlip, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderMixtapeCardBlob } from "@/lib/toy/shareCard";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
 import {
-  STYLES, EXAMPLES, MAX_TRACKS, MIN_SUGGESTED, MAX_SHARE_CODE_LENGTH, MOBILE_REORDER_BOARD_KEY, LIMITS, styleById, blankMix, cloneMix, normalize,
+  STYLES, LABEL_STICKERS, EXAMPLES, MAX_TRACKS, MIN_SUGGESTED, MAX_SHARE_CODE_LENGTH, MOBILE_REORDER_BOARD_KEY, LIMITS, styleById, stickerById, blankMix, cloneMix, normalize,
   decodeMix, buildShareCode, shareCodeErrorMessage, rawMixCodeFromLocation,
   sides, moveTrack, searchLinks, cassetteSvg, safeMusicUrl, type Mixtape, type Track,
 } from "@/lib/generators/mixtape";
 
 const TOOL = "mixtape_for_you";
 const PATH = "/mixtape-for-you";
-const FONT = "ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif";
 
-const input = "w-full min-w-0 rounded-lg border border-white/15 bg-black/30 px-2.5 py-1.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--neon-cyan)]";
+const input = "w-full min-w-0 rounded-lg border border-white/15 bg-black/35 px-2.5 py-1.5 text-sm text-[var(--text-primary)] placeholder:text-slate-400 outline-none focus:border-[var(--neon-cyan)]";
 
-async function renderCard(m: Mixtape): Promise<Blob | null> {
+async function renderCard(m: Mixtape, side: "A" | "B"): Promise<Blob | null> {
   const n = normalize(m);
   const s = styleById(n.style);
-  const W = 1080, H = 1350;
-  const c = document.createElement("canvas");
-  c.width = W; c.height = H;
-  const ctx = c.getContext("2d");
-  if (!ctx) return null;
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#15151c"); g.addColorStop(1, "#0b0b10");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = s.shell; ctx.globalAlpha = 0.16; ctx.beginPath(); ctx.arc(W - 120, 140, 320, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-
-  const svg = cassetteSvg(n);
-  const img = new Image();
-  img.decoding = "async";
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  try { await img.decode(); } catch { return null; }
-  ctx.drawImage(img, 120, 70, 840, 532);
-
-  let y = 650;
-  ctx.textAlign = "center";
-  if (n.note) {
-    ctx.fillStyle = "#f3ead7"; ctx.font = `italic 600 34px ${FONT}`;
-    for (const line of wrapLines(ctx, `“${n.note}”`, 900).slice(0, 3)) { ctx.fillText(line, W / 2, y); y += 46; }
-    y += 14;
-  }
+  const st = stickerById(n.sticker);
+  const customSticker = st.id !== "match";
   const [a, b] = sides(n.tracks);
-  const colW = 450;
-  const drawSide = (label: string, list: Track[], x: number, start: number) => {
-    ctx.textAlign = "left";
-    ctx.fillStyle = s.stripe; ctx.font = `800 30px ${FONT}`; ctx.fillText(label, x, y);
-    let yy = y + 50;
-    list.forEach((tr, i) => {
-      ctx.fillStyle = "#ffffff"; ctx.font = `700 27px ${FONT}`;
-      const num = `${start + i}. `;
-      let title = tr.title || tr.artist;
-      while (ctx.measureText(num + title).width > colW - 10 && title.length > 4) title = `${title.slice(0, -2)}…`;
-      ctx.fillText(num + title, x, yy);
-      if (tr.title && tr.artist) {
-        ctx.fillStyle = "#a9a7b5"; ctx.font = `500 22px ${FONT}`;
-        let artist = tr.artist;
-        while (ctx.measureText(artist).width > colW - 50 && artist.length > 4) artist = `${artist.slice(0, -2)}…`;
-        ctx.fillText(artist, x + 36, yy + 30);
-      }
-      yy += 70;
-    });
-  };
-  drawSide("SIDE A", a, 90, 1);
-  if (b.length) drawSide("SIDE B", b, 560, a.length + 1);
-
-  ctx.textAlign = "center"; ctx.fillStyle = "#77758a"; ctx.font = `500 24px ${FONT}`;
-  ctx.fillText("Make one back: randomtopics.app/mixtape-for-you", W / 2, H - 48);
-  return new Promise((r) => { try { c.toBlob((bl) => r(bl), "image/png"); } catch { r(null); } });
+  return renderMixtapeCardBlob({
+    title: n.title || "A mixtape for you",
+    to: n.to,
+    from: n.from,
+    note: n.note,
+    shellColor: s.shell,
+    stripeColor: customSticker ? st.stripe : s.stripe,
+    accentColor: customSticker ? st.accent : s.accent,
+    stickerLabel: customSticker ? st.label : s.label,
+    side,
+    cassetteSvgMarkup: cassetteSvg(n, { side }),
+    sideATracks: a,
+    sideBTracks: b,
+  });
 }
 
-function Cassette({ mix, spin }: { mix: Mixtape; spin?: boolean }) {
-  return <div className="mx-auto w-full max-w-[22rem] sm:max-w-md drop-shadow-xl" dangerouslySetInnerHTML={{ __html: cassetteSvg(normalize(mix), { spin }) }} />;
+function CassetteDeck({
+  mix,
+  side,
+  spin,
+  onFlip,
+  onToggleSpin,
+}: {
+  mix: Mixtape;
+  side: "A" | "B";
+  spin: boolean;
+  onFlip: () => void;
+  onToggleSpin: () => void;
+}) {
+  const n = normalize(mix);
+  const [sideA, sideB] = sides(n.tracks);
+  const flipped = side === "B";
+  return (
+    <div className="space-y-2.5" data-mixtape-cassette-deck>
+      <div className="mx-auto w-full max-w-[22rem] sm:max-w-md music-flip-scene">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={onFlip}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onFlip();
+            }
+          }}
+          aria-label={`Flip cassette to Side ${flipped ? "A" : "B"}`}
+          data-mixtape-flip-card
+          data-flipped={flipped ? "true" : "false"}
+          className="music-flip-card aspect-[600/380] w-full cursor-pointer drop-shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--neon-cyan)] rounded-[22px]"
+        >
+          <div
+            className="music-flip-face h-full w-full"
+            aria-hidden={flipped}
+            dangerouslySetInnerHTML={{ __html: cassetteSvg(n, { spin, side: "A" }) }}
+          />
+          <div
+            className="music-flip-back h-full w-full"
+            aria-hidden={!flipped}
+            dangerouslySetInnerHTML={{ __html: cassetteSvg(n, { spin, side: "B" }) }}
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={onFlip}
+          data-mixtape-flip-btn
+          aria-pressed={flipped}
+          className="toy-press inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/50 bg-[rgba(0,229,255,0.12)] px-3.5 py-1.5 text-xs font-bold text-[#d6fbff] hover:border-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.2)]"
+        >
+          <span aria-hidden="true">🔄</span>
+          <span>{flipped ? `Side B (${sideB.length}) · Flip to Side A` : `Side A (${sideA.length}) · Flip to Side B`}</span>
+        </button>
+        <button
+          type="button"
+          onClick={onToggleSpin}
+          data-mixtape-spin-btn
+          aria-pressed={spin}
+          className={`toy-press inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+            spin
+              ? "border-amber-300/60 bg-amber-300/15 text-amber-200"
+              : "border-white/15 bg-white/[0.04] text-slate-200 hover:border-white/30"
+          }`}
+        >
+          <span aria-hidden="true">{spin ? "⏸" : "▶"}</span>
+          <span>{spin ? "Pause reels" : "Spin reels"}</span>
+        </button>
+        <ToySoundToggle toolType={TOOL} />
+      </div>
+    </div>
+  );
 }
 
 function TrackList({ mix }: { mix: Mixtape }) {
@@ -109,10 +153,23 @@ function TrackList({ mix }: { mix: Mixtape }) {
 export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGTH }: { maxShareCodeLength?: number } = {}) {
   const [mix, setMix] = useState<Mixtape>(() => cloneMix(EXAMPLES[0].mix));
   const [received, setReceived] = useState<Mixtape | null>(null);
+  const [side, setSide] = useState<"A" | "B">("A");
+  const [spin, setSpin] = useState(false);
   const [linkRows, setLinkRows] = useState<Record<number, boolean>>({});
   const [note, setNote] = useState("");
   const [noteTone, setNoteTone] = useState<"info" | "error">("info");
   const [busy, setBusy] = useState(false);
+
+  const flipSide = () => {
+    setSide((prev) => (prev === "A" ? "B" : "A"));
+    playToyFlip();
+    track("toy_play_complete", { tool_type: TOOL, action: "cassette_flip", locale: "en" });
+  };
+
+  const toggleSpin = () => {
+    setSpin((prev) => !prev);
+    playToyClick();
+  };
 
   const flash = (text: string, ms = 2400, tone: "info" | "error" = "info") => {
     setNote(text);
@@ -214,31 +271,28 @@ export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGT
   const exportPng = async (m: Mixtape, mode: "download" | "share") => {
     if (!ready(m)) { flash("Add at least one song first."); return; }
     setBusy(true);
-    const blob = await renderCard(m);
+    const blob = await renderCard(m, side);
     setBusy(false);
     if (!blob) { flash("Could not create the image."); return; }
     const n = normalize(m);
-    const name = `${(n.title || "mixtape-for-you").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "mixtape-for-you"}.png`;
-    const file = new File([blob], name, { type: "image/png" });
+    const name = `${(n.title || "mixtape-for-you").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "mixtape-for-you"}-1080x1350.png`;
     track("generate_success", { tool_type: TOOL, generator_mode: mode, result_count: n.tracks.length, locale: "en" });
-    if (mode === "share" && navigator.canShare?.({ files: [file] })) {
-      const share = buildShareCode(m, maxShareCodeLength);
-      try {
-        await navigator.share({
-          files: [file],
-          title: n.title || "A mixtape for you",
-          ...(share.ok ? { url: `${window.location.origin}${PATH}#m=${share.code}` } : {}),
-        });
-        return;
-      } catch { /* cancelled → download */ }
+    track("toy_share_card", { tool_type: TOOL, mode, side, sticker: n.sticker ?? "match", locale: "en" });
+    const res = await exportToyCardBlob(blob, name, n.title || "A mixtape for you", { preferDownload: mode === "download" });
+    if (res.status === "failed") {
+      flash("Could not save the PNG image.");
+      return;
     }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (res.status !== "aborted") {
+      playToyWin();
+      if (!prefersReducedMotion()) {
+        launchToyConfetti({ originY: 0.34, count: 44 });
+      }
+      flash(res.status === "copied_and_downloaded" ? "1080×1350 PNG saved & copied ✓ (no watermark)" : "1080×1350 PNG saved ✓ (no watermark)");
+    }
   };
 
-  const btn = "rounded-lg px-3 py-2 text-sm font-bold transition-colors disabled:opacity-60";
+  const btn = "toy-press rounded-lg px-3.5 py-2 text-sm font-bold transition-colors disabled:opacity-60";
   const primary = `${btn} bg-[var(--neon-cyan)] text-[#0a0a12] hover:brightness-110`;
   const ghost = `${btn} border border-white/20 text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/60`;
 
@@ -249,15 +303,21 @@ export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGT
         <style>{`@keyframes mtspin{to{transform:rotate(360deg)}}.mt-reel{animation:mtspin 3.5s linear infinite}@media (prefers-reduced-motion:reduce){.mt-reel{animation:none}}`}</style>
         <div className="glass-card p-4 sm:p-7 space-y-4">
           <p className="text-center text-sm font-semibold text-[var(--neon-cyan)]">🎁 {n.from ? `${n.from} made you a mixtape` : "Someone made you a mixtape"}{n.to ? `, ${n.to}` : ""}</p>
-          <Cassette mix={n} spin />
+          <CassetteDeck mix={n} side={side} spin={true} onFlip={flipSide} onToggleSpin={toggleSpin} />
           {n.note && <p className="text-center italic text-[var(--text-primary)]">“{n.note}”</p>}
           <TrackList mix={n} />
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <button type="button" className={primary} onClick={() => { window.history.replaceState(null, "", PATH); setReceived(null); startBlank(); }}>Make one back</button>
-            <button type="button" className={ghost} disabled={busy} onClick={() => exportPng(n, "download")}>Save as PNG</button>
+            <button type="button" className={ghost} disabled={busy} onClick={() => exportPng(n, "download")}>🖼️ Save 1080×1350 PNG</button>
             <button type="button" className={ghost} onClick={() => { setMix(cloneMix(n)); window.history.replaceState(null, "", PATH); setReceived(null); }}>Edit a copy</button>
           </div>
-          {note && <p className={`text-center text-xs ${noteTone === "error" ? "text-amber-300" : "text-[var(--neon-cyan)]"}`} role={noteTone === "error" ? "alert" : "status"}>{note}</p>}
+          <p className={`min-h-4 text-center text-xs ${noteTone === "error" ? "text-amber-300" : "text-[var(--neon-cyan)]"}`} role={noteTone === "error" ? "alert" : "status"}>{note}</p>
+          <ToyPlayNextBar
+            from={PATH}
+            toolType={TOOL}
+            items={TOY_PLAY_NEXT[PATH]}
+            heading="Play Next · Music Matrix Loop"
+          />
         </div>
       </section>
     );
@@ -265,14 +325,15 @@ export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGT
 
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-6">
+      <style>{`@keyframes mtspin{to{transform:rotate(360deg)}}.mt-reel{animation:mtspin 3.5s linear infinite}@media (prefers-reduced-motion:reduce){.mt-reel{animation:none}}`}</style>
       <div className="glass-card p-4 sm:p-7 space-y-4">
-        <Cassette mix={mix} />
+        <CassetteDeck mix={mix} side={side} spin={spin} onFlip={flipSide} onToggleSpin={toggleSpin} />
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button type="button" className={primary} onClick={copyLink}>🔗 Copy share link</button>
-          <button type="button" className={ghost} disabled={busy} onClick={() => exportPng(mix, "download")}>Download PNG</button>
+          <button type="button" className={ghost} disabled={busy} data-mixtape-png-btn onClick={() => exportPng(mix, "download")}>🖼️ {busy ? "Rendering PNG…" : "Download 1080×1350 PNG"}</button>
           <button type="button" className={`${ghost} sm:hidden`} disabled={busy} onClick={() => exportPng(mix, "share")}>Share</button>
         </div>
-        {note && <p className={`text-center text-xs ${noteTone === "error" ? "text-amber-300" : "text-[var(--neon-cyan)]"}`} role={noteTone === "error" ? "alert" : "status"}>{note}</p>}
+        <p className={`min-h-4 text-center text-xs ${noteTone === "error" ? "text-amber-300" : "text-[var(--neon-cyan)]"}`} role={noteTone === "error" ? "alert" : "status"}>{note}</p>
 
         <div className="grid grid-cols-2 gap-2">
           <label className="col-span-2 block text-xs text-[var(--text-muted)]">Mixtape title
@@ -365,30 +426,72 @@ export default function MixtapeMaker({ maxShareCodeLength = MAX_SHARE_CODE_LENGT
         </label>
 
         <div>
-          <p className="mb-1.5 text-xs font-semibold text-[var(--text-secondary)]">Cassette</p>
+          <p className="mb-1.5 text-xs font-semibold text-slate-200">Cassette shell</p>
           <div className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {STYLES.map((s) => (
-              <button key={s.id} type="button" aria-pressed={mix.style === s.id} onClick={() => set("style", s.id)}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${mix.style === s.id ? "border-[var(--neon-cyan)] text-[var(--text-primary)]" : "border-white/15 text-[var(--text-secondary)]"}`}>
+              <button key={s.id} type="button" aria-pressed={mix.style === s.id} onClick={() => { set("style", s.id); playToyClick(); }}
+                className={`toy-press flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${mix.style === s.id ? "border-[var(--neon-cyan)] bg-[rgba(0,229,255,0.1)] text-[var(--text-primary)]" : "border-white/15 text-slate-200"}`}>
                 <span className="h-3 w-3 rounded-full" style={{ background: s.shell, boxShadow: `inset 0 0 0 2px ${s.stripe}` }} />{s.label}
               </button>
             ))}
           </div>
         </div>
 
+        <div data-mixtape-sticker-picker>
+          <p className="mb-1.5 text-xs font-semibold text-slate-200">Handwritten label sticker palette</p>
+          <div className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
+            {LABEL_STICKERS.map((st) => {
+              const active = (mix.sticker ?? "match") === st.id;
+              const swatchPaper = st.id === "match" ? styleById(mix.style).label2 : st.paper;
+              const swatchStripe = st.id === "match" ? styleById(mix.style).stripe : st.stripe;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  data-mixtape-sticker={st.id}
+                  aria-pressed={active}
+                  onClick={() => {
+                    set("sticker", st.id === "match" ? undefined : st.id);
+                    playToyClick();
+                  }}
+                  className={`toy-press flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                    active
+                      ? "border-amber-300 bg-amber-300/15 text-amber-100"
+                      : "border-white/15 text-slate-200 hover:border-white/30"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-3 w-3 rounded-sm border border-black/25"
+                    style={{ background: swatchPaper, boxShadow: `inset 0 -3px 0 ${swatchStripe}` }}
+                  />
+                  {st.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div>
-          <p className="mb-1.5 text-xs font-semibold text-[var(--text-secondary)]">Start from an example</p>
+          <p className="mb-1.5 text-xs font-semibold text-slate-200">Start from an example</p>
           <div className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {EXAMPLES.map((e) => (
-              <button key={e.id} type="button" onClick={() => applyExample(e.id)} className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/60">{e.label}</button>
+              <button key={e.id} type="button" onClick={() => { applyExample(e.id); playToyFlip(); }} className="toy-press shrink-0 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[var(--neon-cyan)]/60">{e.label}</button>
             ))}
           </div>
         </div>
 
         <div className="border-t border-white/10 pt-4">
-          <p className="mb-2 text-xs font-semibold text-[var(--text-secondary)]">What they will see</p>
+          <p className="mb-2 text-xs font-semibold text-slate-200">What they will see</p>
           <TrackList mix={mix} />
         </div>
+
+        <ToyPlayNextBar
+          from={PATH}
+          toolType={TOOL}
+          items={TOY_PLAY_NEXT[PATH]}
+          heading="Play Next · Music Matrix Loop"
+        />
       </div>
     </section>
   );

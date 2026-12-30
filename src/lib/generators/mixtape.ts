@@ -2,8 +2,31 @@
 // The whole mixtape lives in the share link (#m=…, never sent to a server). Pure functions only.
 
 export interface Track { title: string; artist: string; url?: string }
-export interface Mixtape { style: string; title: string; to: string; from: string; note: string; tracks: Track[] }
+export interface Mixtape { style: string; title: string; to: string; from: string; note: string; tracks: Track[]; sticker?: string }
 export interface TapeStyle { id: string; label: string; shell: string; label2: string; ink: string; accent: string; window: string; stripe: string }
+export interface LabelStickerPalette {
+  id: string;
+  label: string;
+  paper: string;
+  lines: string;
+  ink: string;
+  stripe: string;
+  accent: string;
+  tape: string;
+  badge: string;
+}
+
+export const LABEL_STICKERS: LabelStickerPalette[] = [
+  { id: "match", label: "Tape Default", paper: "", lines: "rgba(0,0,0,0.08)", ink: "", stripe: "", accent: "", tape: "rgba(255,255,255,0.28)", badge: "C-60" },
+  { id: "cream-lined", label: "Vintage Paper", paper: "#faf3e0", lines: "#d9ccb0", ink: "#241d15", stripe: "#d94e34", accent: "#2b6e58", tape: "#f0d799", badge: "HI-FI" },
+  { id: "mint-washi", label: "Mint Washi", paper: "#e6fbf2", lines: "#b3e5d1", ink: "#0f3328", stripe: "#149c73", accent: "#0d6b52", tape: "#8ee6c5", badge: "MINT" },
+  { id: "peach-doodle", label: "Peach Tape", paper: "#fff0e5", lines: "#f2cbb2", ink: "#441c0c", stripe: "#e85d3f", accent: "#b82e52", tape: "#ffc59e", badge: "LOVE" },
+  { id: "lilac-ink", label: "Lilac Ink", paper: "#f3ecff", lines: "#d5c4f7", ink: "#251447", stripe: "#7c4dff", accent: "#c22b86", tape: "#cbb4ff", badge: "DREAM" },
+  { id: "butter-note", label: "Butter Note", paper: "#fff9d6", lines: "#ead88a", ink: "#362a07", stripe: "#e59400", accent: "#b54816", tape: "#ffe47a", badge: "SUNNY" },
+  { id: "noir-gold", label: "Midnight Foil", paper: "#181b2c", lines: "#2e3554", ink: "#f7eed2", stripe: "#f5c451", accent: "#38e8ff", tape: "#f5c451", badge: "GOLD" },
+];
+export const stickerById = (id: string | undefined): LabelStickerPalette =>
+  LABEL_STICKERS.find((p) => p.id === id) ?? LABEL_STICKERS[0];
 
 export const MAX_TRACKS = 12;
 export const MIN_SUGGESTED = 6;
@@ -85,7 +108,8 @@ export function normalize(m: Partial<Mixtape>): Mixtape {
     .filter((x) => x.title || x.artist)
     .slice(0, MAX_TRACKS)
     .map((x) => (x.url ? x : { title: x.title, artist: x.artist }));
-  return {
+  const sticker = typeof m.sticker === "string" ? stickerById(m.sticker).id : "match";
+  const base: Mixtape = {
     style: styleById(typeof m.style === "string" ? m.style : "").id,
     title: clip(m.title, LIMITS.title),
     to: clip(m.to, LIMITS.to),
@@ -93,6 +117,7 @@ export function normalize(m: Partial<Mixtape>): Mixtape {
     note: clip(m.note, LIMITS.note),
     tracks,
   };
+  return sticker !== "match" ? { ...base, sticker } : base;
 }
 
 // ---- share link: compact JSON array → UTF-8 → base64url ----
@@ -112,7 +137,8 @@ export type ShareCodeResult =
 
 export function encodeMix(m: Mixtape): string {
   const n = normalize(m);
-  const data = [1, n.style, n.title, n.to, n.from, n.note, n.tracks.map((x) => (x.url ? [x.title, x.artist, x.url] : [x.title, x.artist]))];
+  const data: unknown[] = [1, n.style, n.title, n.to, n.from, n.note, n.tracks.map((x) => (x.url ? [x.title, x.artist, x.url] : [x.title, x.artist]))];
+  if (n.sticker && n.sticker !== "match") data.push(n.sticker);
   return toB64Url(new TextEncoder().encode(JSON.stringify(data)));
 }
 
@@ -124,6 +150,7 @@ export function decodeMix(code: string, maxLength = MAX_SHARE_CODE_LENGTH): Mixt
     const mix = normalize({
       style: d[1], title: d[2], to: d[3], from: d[4], note: d[5],
       tracks: d[6].filter(Array.isArray).map((x: unknown[]) => ({ title: x[0] as string, artist: x[1] as string, url: x[2] as string | undefined })),
+      ...(typeof d[7] === "string" ? { sticker: d[7] } : {}),
     });
     return mix.tracks.length ? mix : null;
   } catch {
@@ -204,31 +231,58 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** The cassette as an SVG string (viewBox 0 0 600 380). Used for the on-page preview and drawn into the PNG. */
-export function cassetteSvg(m: Mixtape, opts: { spin?: boolean } = {}): string {
+export function cassetteSvg(m: Mixtape, opts: { spin?: boolean; side?: "A" | "B" } = {}): string {
   const s = styleById(m.style);
+  const st = stickerById(m.sticker);
+  const customSticker = st.id !== "match";
+  const paper = customSticker ? st.paper : s.label2;
+  const ink = customSticker ? st.ink : s.ink;
+  const stripe = customSticker ? st.stripe : s.stripe;
+  const accent = customSticker ? st.accent : s.accent;
+  const side = opts.side === "B" ? "B" : "A";
+  const [sideA, sideB] = sides(m.tracks);
   const title = esc(cut(m.title || "A mixtape for you", 28));
-  const sub = esc(cut([m.to && `for ${m.to}`, m.from && `from ${m.from}`].filter(Boolean).join(" · ") || "made with love", 40));
+  const sub = side === "A"
+    ? esc(cut([m.to && `for ${m.to}`, m.from && `from ${m.from}`].filter(Boolean).join(" · ") || "made with love", 40))
+    : esc(cut(
+      m.note
+        ? `“${m.note}”`
+        : sideB.length
+          ? `Side B: ${sideB.slice(0, 2).map((x) => x.title || x.artist).join(" · ")}`
+          : "Flip back for Side A tracks",
+      44,
+    ));
   const font = "ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif";
+  const handFont = "'Bradley Hand', 'Segoe Print', 'Chalkboard SE', ui-rounded, cursive, sans-serif";
+  const sideCountLabel = side === "A"
+    ? `${m.tracks.length || 0} songs`
+    : `${sideB.length} on Side B`;
   const reel = (cx: number) => {
     const teeth = [0, 60, 120, 180, 240, 300]
       .map((a) => `<rect x="${cx - 3}" y="${222 - 22}" width="6" height="10" rx="2" fill="${s.window}" transform="rotate(${a} ${cx} 222)"/>`)
       .join("");
     return `<g${opts.spin ? ` class="mt-reel" style="transform-origin:${cx}px 222px"` : ""}><circle cx="${cx}" cy="222" r="34" fill="#f7f3ea"/><circle cx="${cx}" cy="222" r="24" fill="#d9d2c3"/>${teeth}<circle cx="${cx}" cy="222" r="9" fill="${s.window}"/></g>`;
   };
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="${title} cassette">
+  const ruledLines = `<line x1="74" y1="122" x2="526" y2="122" stroke="${st.lines}" stroke-width="1.5"/><line x1="74" y1="156" x2="526" y2="156" stroke="${st.lines}" stroke-width="1.5"/>`;
+  const stickerDecor = customSticker
+    ? `<rect x="44" y="34" width="64" height="18" rx="4" fill="${st.tape}" opacity="0.88" transform="rotate(-11 76 43)"/><rect x="492" y="34" width="64" height="18" rx="4" fill="${st.tape}" opacity="0.88" transform="rotate(11 524 43)"/><rect x="470" y="68" width="66" height="24" rx="12" fill="${accent}"/><text x="503" y="84" text-anchor="middle" font-family="${font}" font-size="12" font-weight="800" fill="${paper}">${st.badge}</text>`
+    : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="${title} cassette side ${side}">
 <rect x="6" y="6" width="588" height="368" rx="30" fill="${s.shell}"/>
-<rect x="6" y="6" width="588" height="368" rx="30" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="4"/>
-<circle cx="34" cy="34" r="7" fill="#000" fill-opacity=".2"/><circle cx="566" cy="34" r="7" fill="#000" fill-opacity=".2"/>
-<circle cx="34" cy="346" r="7" fill="#000" fill-opacity=".2"/><circle cx="566" cy="346" r="7" fill="#000" fill-opacity=".2"/>
-<rect x="52" y="40" width="496" height="244" rx="16" fill="${s.label2}"/>
-<rect x="52" y="40" width="496" height="16" fill="${s.stripe}"/><rect x="52" y="60" width="496" height="6" fill="${s.accent}"/>
-<text x="300" y="112" text-anchor="middle" font-family="${font}" font-size="38" font-weight="800" fill="${s.ink}">${title}</text>
-<text x="300" y="146" text-anchor="middle" font-family="${font}" font-size="20" fill="${s.ink}" fill-opacity=".75">${sub}</text>
+<rect x="6" y="6" width="588" height="368" rx="30" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="4"/>
+<circle cx="34" cy="34" r="7" fill="#000" fill-opacity=".22"/><circle cx="566" cy="34" r="7" fill="#000" fill-opacity=".22"/>
+<circle cx="34" cy="346" r="7" fill="#000" fill-opacity=".22"/><circle cx="566" cy="346" r="7" fill="#000" fill-opacity=".22"/>
+<rect x="52" y="40" width="496" height="244" rx="16" fill="${paper}"/>
+<rect x="52" y="40" width="496" height="16" rx="4" fill="${stripe}"/><rect x="52" y="60" width="496" height="6" fill="${accent}"/>
+${ruledLines}
+${stickerDecor}
+<text x="300" y="112" text-anchor="middle" font-family="${customSticker ? handFont : font}" font-size="36" font-weight="800" fill="${ink}">${title}</text>
+<text x="300" y="146" text-anchor="middle" font-family="${customSticker ? handFont : font}" font-size="19" fill="${ink}" fill-opacity=".82">${sub}</text>
 <rect x="150" y="178" width="300" height="88" rx="44" fill="${s.window}"/>
 <rect x="232" y="196" width="136" height="52" rx="8" fill="#000" fill-opacity=".35"/>
 ${reel(196)}${reel(404)}
-<text x="76" y="268" font-family="${font}" font-size="22" font-weight="800" fill="${s.accent}">A</text>
-<text x="510" y="268" font-family="${font}" font-size="16" font-weight="700" fill="${s.ink}" fill-opacity=".6">${m.tracks.length || 0} songs</text>
+<rect x="68" y="242" width="34" height="32" rx="8" fill="${accent}"/><text x="85" y="265" text-anchor="middle" font-family="${font}" font-size="20" font-weight="800" fill="${paper}">${side}</text>
+<text x="530" y="266" text-anchor="end" font-family="${font}" font-size="15" font-weight="700" fill="${ink}" fill-opacity=".75">${sideCountLabel} · ${sideA.length}A/${sideB.length}B</text>
 <path d="M150 374 L178 306 H422 L450 374 Z" fill="#000" fill-opacity=".18"/>
 <circle cx="230" cy="344" r="9" fill="#000" fill-opacity=".3"/><circle cx="370" cy="344" r="9" fill="#000" fill-opacity=".3"/>
 </svg>`;

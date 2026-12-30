@@ -32,7 +32,11 @@ export type ToyPlayNextRoute =
   | "/random-object-generator"
   | "/random-state-generator"
   | "/random-job-generator"
-  | "/random-song-generator";
+  | "/random-song-generator"
+  | "/mixtape-for-you"
+  | "/my-9-songs"
+  | "/band-name-generator"
+  | "/random-album-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -722,6 +726,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🎸",
       title: "Band Names",
       tagline: "Name your band in one click",
+      accent: "#ff2d78",
+    },
+  ],
+  "/mixtape-for-you": [
+    {
+      href: "/random-song-generator",
+      emoji: "🎧",
+      title: "Random Song Picker",
+      tagline: "Draw 1–10 hits by decade & mood",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/my-9-songs",
+      emoji: "🎵",
+      title: "My 9 Songs Grid",
+      tagline: "3×3 vinyl sleeve cover art card",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-album-generator",
+      emoji: "💿",
+      title: "Random Album Spinner",
+      tagline: "128 classic records by era",
+      accent: "#ff2d78",
+    },
+  ],
+  "/my-9-songs": [
+    {
+      href: "/random-song-generator",
+      emoji: "🎧",
+      title: "Random Song Picker",
+      tagline: "Spin 1–10 songs & lyric words",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/mixtape-for-you",
+      emoji: "📼",
+      title: "Mixtape for You",
+      tagline: "Flip-side cassette playlist card",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-album-generator",
+      emoji: "💿",
+      title: "Random Album Spinner",
+      tagline: "128 classic vinyl sleeves",
+      accent: "#ffe234",
+    },
+  ],
+  "/band-name-generator": [
+    {
+      href: "/random-song-generator",
+      emoji: "🎧",
+      title: "Random Song Picker",
+      tagline: "Draw hits & songwriting words",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/mixtape-for-you",
+      emoji: "📼",
+      title: "Mixtape for You",
+      tagline: "Custom cassette tape for a friend",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-album-generator",
+      emoji: "💿",
+      title: "Random Album Spinner",
+      tagline: "128 classic vinyl records by era",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-album-generator": [
+    {
+      href: "/random-song-generator",
+      emoji: "🎧",
+      title: "Random Song Picker",
+      tagline: "Draw 1–10 hits by genre & mood",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/my-9-songs",
+      emoji: "🎵",
+      title: "My 9 Songs Grid",
+      tagline: "3×3 cover art & vinyl flip card",
+      accent: "#ffe234",
+    },
+    {
+      href: "/mixtape-for-you",
+      emoji: "📼",
+      title: "Mixtape for You",
+      tagline: "Flip-side cassette playlist card",
       accent: "#ff2d78",
     },
   ],
