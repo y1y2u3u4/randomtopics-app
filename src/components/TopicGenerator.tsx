@@ -25,6 +25,7 @@ import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sf
 import {
   exportToyCardBlob,
   renderConversationEsCardBlob,
+  renderDebateTopicCardBlob,
   renderSpeechTopicCardBlob,
 } from "@/lib/toy/shareCard";
 
@@ -56,6 +57,7 @@ interface TopicGeneratorProps {
     route: ToyPlayNextRoute;
     toolType: string;
     playNextHeading: string;
+    cardTheme?: "speech" | "debate" | "conversation_es";
   };
 }
 
@@ -301,8 +303,9 @@ export default function TopicGenerator({
       const cat = CATEGORIES.find((c) => c.id === top.category);
       const catLabel = CATEGORY_LABELS[locale]?.[top.category]?.label ?? top.category;
       const depthLabel = t.generator[DEPTH_KEYS[top.depth]];
+      const cardTheme = toyMode.cardTheme ?? (locale === "es" ? "conversation_es" : "speech");
       const blob =
-        locale === "es"
+        cardTheme === "conversation_es"
           ? await renderConversationEsCardBlob({
               topic: top.text,
               categoryLabel: catLabel,
@@ -310,19 +313,30 @@ export default function TopicGenerator({
               depthLabel,
               drawNumber: Math.max(1, toyStreak),
             })
-          : await renderSpeechTopicCardBlob({
-              topic: top.text,
-              categoryLabel: catLabel,
-              categoryEmoji: cat?.emoji ?? "🎤",
-              depthLabel,
-              talkingPoints: top.talkingPoints,
-              drawNumber: Math.max(1, toyStreak),
-            });
-      const res = await exportToyCardBlob(
-        blob,
-        locale === "es" ? `tema-conversacion-${Date.now()}.png` : `speech-topic-${Date.now()}.png`,
-        top.text,
-      );
+          : cardTheme === "debate"
+            ? await renderDebateTopicCardBlob({
+                topic: top.text,
+                categoryLabel: catLabel,
+                categoryEmoji: cat?.emoji ?? "⚖️",
+                depthLabel,
+                talkingPoints: top.talkingPoints,
+                drawNumber: Math.max(1, toyStreak),
+              })
+            : await renderSpeechTopicCardBlob({
+                topic: top.text,
+                categoryLabel: catLabel,
+                categoryEmoji: cat?.emoji ?? "🎤",
+                depthLabel,
+                talkingPoints: top.talkingPoints,
+                drawNumber: Math.max(1, toyStreak),
+              });
+      const filename =
+        cardTheme === "conversation_es"
+          ? `tema-conversacion-${Date.now()}.png`
+          : cardTheme === "debate"
+            ? `debate-motion-${Date.now()}.png`
+            : `speech-topic-${Date.now()}.png`;
+      const res = await exportToyCardBlob(blob, filename, top.text);
       if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
         setToyCardMsg(
           locale === "es"

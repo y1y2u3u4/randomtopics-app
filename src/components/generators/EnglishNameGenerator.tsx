@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { englishFilters, englishGenerator } from "@/lib/generators/englishNames";
 
 export default function EnglishNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="english_name_generator"
-      locale="en"
+      playNextRoute="/english-name-generator"
+      playNextHeading="Play Next · More Historical & Character Name Tools"
+      theme="english"
+      badgeEmoji="👑"
+      badgeLabel="English Era Name Studio"
       strings={GENERATOR_STRINGS_EN}
       filters={englishFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function EnglishNameGenerator() {
       poolSize={englishGenerator.poolSize}
       generate={englishGenerator.generate}
       resolve={englishGenerator.resolve}
-      layout="list"
     />
   );
 }
