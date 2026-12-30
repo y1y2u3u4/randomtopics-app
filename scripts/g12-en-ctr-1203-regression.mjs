@@ -76,9 +76,9 @@ const pages = [
     pageFile: "src/app/random-state-generator/page.tsx",
     getMeta: () => extractPickerStateMeta(),
     absoluteRe: /pickerMetadata\("state"\)/,
-    expectedTitle: "Random State Generator: Pick Any of 50 US States (Free)",
+    expectedTitle: "Random State Generator: 50 US States & Capitals (Free)",
     expectedDesc:
-      "Pick a random US state from all 50 with capital, region & abbreviation. Filter by Census region or lower 48, no repeats. Free, no signup.",
+      "Spin any of 50 US states with region & lower-48 filters, tap-to-reveal capitals quiz, no repeats & 1080×1350 state postcard PNG. Free, no sign-up.",
     inSitemap: "random-state-generator",
   },
 ];

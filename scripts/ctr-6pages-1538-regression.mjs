@@ -150,9 +150,9 @@ const pages = [
     usesShell: true,
     title: cursedBlock.match(/title:\s*"([^"]+)"/)?.[1],
     desc: cursedBlock.match(/description:\s*\n?\s*"([^"]+)"/)?.[1],
-    startsWith: "Zalgo Text Generator",
-    titleHooks: ["Cursed Text", "1-Tap Copy", "No Login"],
-    descHooks: ["Type & 1-tap copy Zalgo text", "cursed glitch fonts", "1–10", "Discord, TikTok & Reddit", "no login"],
+    startsWith: "Cursed Text & Zalgo Text Generator",
+    titleHooks: ["Cursed Text", "Zalgo Text Generator", "1-Tap Copy", "Free"],
+    descHooks: ["Type & 1-tap copy cursed & Zalgo text", "creepy glitch styles", "1–10", "Discord & TikTok", "no login"],
     h1Check: () =>
       cursedBlock.includes('heading: ["Zalgo Text Generator", "& Cursed Text"]') &&
       cursedBlock.includes("Type once to generate Zalgo text & cursed glitch fonts"),

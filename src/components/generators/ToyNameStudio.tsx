@@ -14,12 +14,13 @@ import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
 import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sfx";
 import {
   exportToyCardBlob,
+  renderEnglishNameCardBlob,
   renderLastNameCardBlob,
   renderOcCardBlob,
   renderWomanNameCardBlob,
 } from "@/lib/toy/shareCard";
 
-export type ToyNameTheme = "last_name" | "oc" | "woman";
+export type ToyNameTheme = "last_name" | "oc" | "woman" | "english";
 
 export interface ToyNameStudioProps {
   toolType: string;
@@ -200,7 +201,9 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                 ? ["#ff2d78", "#00e5ff", "#ffe234", "#b14eff"]
                 : theme === "woman"
                   ? ["#ff6ba8", "#ffe234", "#b14eff", "#00e5ff"]
-                  : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
+                  : theme === "english"
+                    ? ["#34d399", "#ffe234", "#00e5ff", "#f8fafc"]
+                    : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
           });
         }
       };
@@ -330,10 +333,19 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
           ? await renderOcCardBlob(payload)
           : theme === "woman"
             ? await renderWomanNameCardBlob(payload)
-            : await renderLastNameCardBlob(payload);
+            : theme === "english"
+              ? await renderEnglishNameCardBlob(payload)
+              : await renderLastNameCardBlob(payload);
 
       const leadSlug = targetList[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "names";
-      const filePrefix = theme === "oc" ? "oc-sheet" : theme === "woman" ? "woman-names" : "last-names";
+      const filePrefix =
+        theme === "oc"
+          ? "oc-sheet"
+          : theme === "woman"
+            ? "woman-names"
+            : theme === "english"
+              ? "english-names"
+              : "last-names";
       const res = await exportToyCardBlob(
         blob,
         `${leadSlug}-${filePrefix}-1080x1350.png`,

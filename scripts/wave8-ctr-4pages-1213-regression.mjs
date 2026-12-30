@@ -73,9 +73,9 @@ const pages = [
     path: "/cursed-text-generator",
     title: cursedTitle,
     desc: cursedDesc,
-    startsWith: "Zalgo Text Generator",
-    titleHooks: ["Cursed Text", "1-Tap Copy", "No Login"],
-    descHooks: ["Type & 1-tap copy Zalgo text", "1–10", "cursed glitch fonts", "no login"],
+    startsWith: "Cursed Text & Zalgo Text Generator",
+    titleHooks: ["Cursed Text", "Zalgo Text Generator", "1-Tap Copy", "Free"],
+    descHooks: ["Type & 1-tap copy cursed & Zalgo text", "1–10", "creepy glitch styles", "no login"],
     h1Check: () => cursedBlock.includes('heading: ["Zalgo Text Generator", "& Cursed Text"]'),
   },
   {

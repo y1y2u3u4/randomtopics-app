@@ -96,7 +96,19 @@ export default function TextToolPage({ variant }: { variant: Exclude<Variant, "p
         </>
       }
     >
-      <UnicodeTextTool variant={variant} toolType={p.toolType} />
+      <UnicodeTextTool
+        variant={variant}
+        toolType={p.toolType}
+        toyMode={
+          variant === "cursed"
+            ? {
+                route: "/cursed-text-generator",
+                toolType: p.toolType,
+                playNextHeading: "Play Next · More Glitch & Weird Font Toys",
+              }
+            : undefined
+        }
+      />
     </GeneratorPageShell>
   );
 }

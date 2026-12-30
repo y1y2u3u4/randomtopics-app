@@ -26,9 +26,11 @@ const DEBATE_DEPTH_COUNTS = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: "Debate Topic Generator: 308 Random Debate Topics (2026)" },
+  // Old title (rollback, 2026-12-30, 55 chars): "Debate Topic Generator: 308 Random Debate Topics (2026)"
+  // Old desc  (rollback, 2026-12-30, 171 chars): "Free debate topic generator: 308 random debate topics for 2026 with pro and con talking points for classrooms, clubs and practice rounds. One click, no repeats, no signup."
+  title: { absolute: "Debate Topic Generator: 308 Free Topics & Pro/Con (1-Tap)" },
   description:
-    "Free debate topic generator: 308 random debate topics for 2026 with pro and con talking points for classrooms, clubs and practice rounds. One click, no repeats, no signup.",
+    "Roll 308 random debate topics & motions in 1 tap with pro/con talking points, depth filters & 1080×1350 PNG cue card for class or clubs. Free, no sign-up.",
   keywords: [
     "debate topic generator",
     "random debate topic generator",
@@ -47,9 +49,9 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/debate"),
   },
   openGraph: {
-    title: "Debate Topic Generator: 308 Random Debate Topics (2026)",
+    title: "Debate Topic Generator: 308 Free Topics & Pro/Con (1-Tap)",
     description:
-      "Free debate topic generator: 300+ random debate topics with pro and con talking points for classrooms, clubs and practice rounds.",
+      "Roll 308 random debate topics & motions in 1 tap with pro/con talking points, depth filters & 1080×1350 PNG cue card for class or clubs. Free, no sign-up.",
     url: `${SITE_URL}/debate`,
     siteName: "Random Topics",
     type: "website",
@@ -107,7 +109,13 @@ export default function DebatePage() {
           contentSource="debate_hub"
           nextActions="debate"
           title="Debate Topic Generator"
-          subtitle="Find thought-provoking debate topics with clear arguments for both sides."
+          subtitle="Roll an arguable debate motion with pro & con talking points, save a clean 1080×1350 PNG cue card, and spin again with no repeats."
+          toyMode={{
+            route: "/debate",
+            toolType: "debate_topic_generator",
+            playNextHeading: "Play Next · More Debate & Argument Tools",
+            cardTheme: "debate",
+          }}
           directAnswer="Looking for a good debate topic? Tap Generate for a random, arguable motion with pro and con talking points, drawn from 308 debate topics for classrooms, debate clubs, and practice rounds. Filter by category and by depth, from light warm-ups to deep motions, and no topic repeats until you have seen them all. Free, with no signup."
         />
         <NextGenerator path="/debate" />

@@ -3057,6 +3057,705 @@ export async function renderWarriorCatCardBlob(input: WarriorCatCardInput): Prom
   return canvasToPngBlob(canvas);
 }
 
+export interface DebateTopicCardInput {
+  topic: string;
+  categoryLabel: string;
+  categoryEmoji?: string;
+  depthLabel: string;
+  talkingPoints?: readonly string[];
+  drawNumber: number;
+}
+
+/**
+ * Watermark-free 1080x1350 Debate Motion Cue Card with Pro/Con talking points.
+ */
+export async function renderDebateTopicCardBlob(input: DebateTopicCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090d1f");
+  bg.addColorStop(0.5, "#151133");
+  bg.addColorStop(1, "#0b1326");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glowLeft = ctx.createRadialGradient(220, 320, 20, 220, 320, 420);
+  glowLeft.addColorStop(0, "rgba(0, 229, 255, 0.22)");
+  glowLeft.addColorStop(1, "rgba(9, 13, 31, 0)");
+  ctx.fillStyle = glowLeft;
+  ctx.fillRect(0, 0, w, h);
+
+  const glowRight = ctx.createRadialGradient(w - 220, 920, 20, w - 220, 920, 420);
+  glowRight.addColorStop(0, "rgba(255, 45, 120, 0.22)");
+  glowRight.addColorStop(1, "rgba(9, 13, 31, 0)");
+  ctx.fillStyle = glowRight;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.28)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(`DEBATE MOTION  ·  ROUND #${Math.max(1, input.drawNumber)}`, w / 2, 118);
+
+  // Category & depth pill
+  const pillText = `${input.categoryLabel.toUpperCase()}  ·  ${input.depthLabel.toUpperCase()}`;
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 180, ctx.measureText(pillText).width + 80);
+  roundRectPath(ctx, (w - pillW) / 2, 158, pillW, 56, 28);
+  ctx.fillStyle = "rgba(255, 45, 120, 0.18)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#ffe4ef";
+  ctx.fillText(pillText, w / 2, 186);
+
+  // Motion box
+  roundRectPath(ctx, 92, 258, w - 184, 380, 32);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  let fontSize = 56;
+  ctx.font = `900 ${fontSize}px ${family}`;
+  let motionLines = wrapCanvasLines(ctx, input.topic, w - 260, 5);
+  while (motionLines.length > 4 && fontSize > 38) {
+    fontSize -= 4;
+    ctx.font = `900 ${fontSize}px ${family}`;
+    motionLines = wrapCanvasLines(ctx, input.topic, w - 260, 5);
+  }
+  const lineH = Math.round(fontSize * 1.24);
+  const startY = 448 - ((motionLines.length - 1) * lineH) / 2;
+  ctx.fillStyle = "#ffffff";
+  motionLines.forEach((line, idx) => ctx.fillText(line, w / 2, startY + idx * lineH));
+
+  // Talking points (Pro / Con / Framing)
+  const pts = (input.talkingPoints ?? []).filter(Boolean).slice(0, 3);
+  if (pts.length > 0) {
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `800 24px ${family}`;
+    ctx.fillText("PRO & CON TALKING POINTS", w / 2, 696);
+
+    pts.forEach((pt, idx) => {
+      const y = 738 + idx * 126;
+      roundRectPath(ctx, 92, y, w - 184, 108, 22);
+      ctx.fillStyle = idx === 0 ? "rgba(0, 229, 255, 0.08)" : idx === 1 ? "rgba(255, 45, 120, 0.08)" : "rgba(255, 226, 52, 0.08)";
+      ctx.fill();
+      ctx.strokeStyle = idx === 0 ? "rgba(0, 229, 255, 0.35)" : idx === 1 ? "rgba(255, 45, 120, 0.35)" : "rgba(255, 226, 52, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const tag = idx === 0 ? "PRO" : idx === 1 ? "CON" : "ANGLE";
+      ctx.textAlign = "left";
+      ctx.fillStyle = idx === 0 ? "#00e5ff" : idx === 1 ? "#ff6ba8" : "#ffe234";
+      ctx.font = `900 20px ${family}`;
+      ctx.fillText(tag, 122, y + 32);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `600 24px ${family}`;
+      const pLines = wrapCanvasLines(ctx, pt, w - 256, 2);
+      pLines.forEach((line, li) => ctx.fillText(line, 122, y + 62 + li * 30));
+      ctx.textAlign = "center";
+    });
+  }
+
+  // Clean watermark-free footer bar
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText("CLASSROOM & CLUB DEBATE CUE CARD", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface CursedTextCardInput {
+  styledText: string;
+  plainText: string;
+  styleLabel: string;
+  strength: number;
+  rollCount: number;
+}
+
+/**
+ * Watermark-free 1080x1350 Cursed / Zalgo Glitch Poster PNG Card.
+ */
+export async function renderCursedTextCardBlob(input: CursedTextCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090612");
+  bg.addColorStop(0.5, "#190826");
+  bg.addColorStop(1, "#080b16");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle CRT scanlines
+  ctx.fillStyle = "rgba(255, 255, 255, 0.025)";
+  for (let y = 50; y < h - 50; y += 12) {
+    ctx.fillRect(44, y, w - 88, 2);
+  }
+
+  const glow = ctx.createRadialGradient(w / 2, 540, 30, w / 2, 540, 440);
+  glow.addColorStop(0, "rgba(255, 45, 120, 0.28)");
+  glow.addColorStop(0.55, "rgba(0, 229, 255, 0.12)");
+  glow.addColorStop(1, "rgba(9, 6, 18, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.4)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ff4d94";
+  ctx.font = `800 26px ${mono}`;
+  ctx.fillText(`ZALGO & CURSED TEXT  ·  CHAOS ${input.strength}/10`, w / 2, 120);
+
+  // Style pill
+  const styleTag = input.styleLabel.toUpperCase();
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 200, ctx.measureText(styleTag).width + 80);
+  roundRectPath(ctx, (w - pillW) / 2, 162, pillW, 56, 28);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.5)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e0fbff";
+  ctx.fillText(styleTag, w / 2, 190);
+
+  // Main cursed display frame
+  roundRectPath(ctx, 84, 272, w - 168, 560, 32);
+  ctx.fillStyle = "rgba(10, 8, 22, 0.85)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  const rawDisplay = (input.styledText || input.plainText || "Cursed Text").slice(0, 180);
+  let fontSize = rawDisplay.length > 48 ? 44 : 62;
+  ctx.font = `800 ${fontSize}px ${family}`;
+  let lines = wrapCanvasLines(ctx, rawDisplay, w - 240, 4);
+  while (lines.length > 3 && fontSize > 34) {
+    fontSize -= 4;
+    ctx.font = `800 ${fontSize}px ${family}`;
+    lines = wrapCanvasLines(ctx, rawDisplay, w - 240, 4);
+  }
+  const lh = Math.round(fontSize * 1.45);
+  const startY = 552 - ((lines.length - 1) * lh) / 2;
+
+  // Chromatic aberration echo for poster vibe
+  ctx.fillStyle = "rgba(0, 229, 255, 0.45)";
+  lines.forEach((line, idx) => ctx.fillText(line, w / 2 - 3, startY + idx * lh));
+  ctx.fillStyle = "rgba(255, 45, 120, 0.45)";
+  lines.forEach((line, idx) => ctx.fillText(line, w / 2 + 3, startY + idx * lh));
+  ctx.fillStyle = "#ffffff";
+  lines.forEach((line, idx) => ctx.fillText(line, w / 2, startY + idx * lh));
+
+  // Chaos strength meter (10 blocks)
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `700 22px ${mono}`;
+  ctx.fillText("CHAOS INTENSITY METER", w / 2, 888);
+
+  const barCount = 10;
+  const barW = 62;
+  const barGap = 14;
+  const totalBarW = barCount * barW + (barCount - 1) * barGap;
+  const barStartX = (w - totalBarW) / 2;
+  for (let i = 0; i < barCount; i++) {
+    const active = i < input.strength;
+    roundRectPath(ctx, barStartX + i * (barW + barGap), 918, barW, 28, 8);
+    ctx.fillStyle = active ? (i >= 7 ? "#ff2d78" : i >= 4 ? "#ffe234" : "#00e5ff") : "rgba(255, 255, 255, 0.1)";
+    ctx.fill();
+  }
+
+  // Plain source phrase caption
+  if (input.plainText) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `600 26px ${family}`;
+    const caption = wrapCanvasLines(ctx, `“${input.plainText.slice(0, 90)}”`, w - 200, 2);
+    caption.forEach((line, idx) => ctx.fillText(line, w / 2, 1004 + idx * 36));
+  }
+
+  // Clean watermark-free footer bar
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = "rgba(255, 45, 120, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 24px ${mono}`;
+  ctx.fillText(`UNICODE GLITCH POSTER  ·  EDIT #${Math.max(1, input.rollCount)}`, w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Watermark-free 1080x1350 English Name Era Crest Card.
+ */
+export async function renderEnglishNameCardBlob(input: NameStudioCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const list = input.entries.slice(0, 7);
+  if (!list.length) return null;
+
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const accent = "#34d399";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#08141c");
+  bg.addColorStop(0.5, "#0d2228");
+  bg.addColorStop(1, "#09101a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 340, 20, w / 2, 340, 440);
+  glow.addColorStop(0, "rgba(52, 211, 153, 0.24)");
+  glow.addColorStop(0.55, "rgba(255, 226, 52, 0.1)");
+  glow.addColorStop(1, "rgba(8, 20, 28, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(52, 211, 153, 0.35)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = accent;
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(
+    input.isShortlist
+      ? `ENGLISH NAME SHORTLIST  ·  ${list.length} SAVED`
+      : `ENGLISH NAME GENERATOR  ·  ROLL #${Math.max(1, input.rollNumber)}`,
+    w / 2,
+    118,
+  );
+
+  if (input.filterLabel) {
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `700 22px ${family}`;
+    ctx.fillText(input.filterLabel.toUpperCase(), w / 2, 162);
+  }
+
+  const lead = list[0];
+  let leadSize = 86;
+  ctx.font = `900 ${leadSize}px ${serif}`;
+  while (leadSize > 42 && ctx.measureText(lead.title).width > w - 170) {
+    leadSize -= 4;
+    ctx.font = `900 ${leadSize}px ${serif}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(lead.title, w / 2, 294);
+
+  if (lead.subtitle) {
+    ctx.fillStyle = "#ffe234";
+    ctx.font = `800 26px ${family}`;
+    ctx.fillText(lead.subtitle.toUpperCase(), w / 2, 370);
+  }
+
+  if (lead.detail) {
+    roundRectPath(ctx, 100, 418, w - 200, 154, 24);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.28)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `italic 400 26px ${serif}`;
+    const lines = wrapCanvasLines(ctx, lead.detail, w - 260, 3);
+    const startY = 495 - ((lines.length - 1) * 36) / 2;
+    lines.forEach((line, idx) => ctx.fillText(line, w / 2, startY + idx * 36));
+  }
+
+  const rest = list.slice(1, 7);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(input.isShortlist ? "MORE SAVED ENGLISH NAMES" : "MORE NAMES FROM THIS ROLL", w / 2, 626);
+
+    const padX = 100;
+    const gap = 20;
+    const cardW = (w - padX * 2 - gap) / 2;
+    const cardH = 132;
+    rest.forEach((entry, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = padX + col * (cardW + gap);
+      const y = 660 + row * (cardH + gap);
+
+      roundRectPath(ctx, x, y, cardW, cardH, 20);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 28px ${serif}`;
+      ctx.fillText(wrapCanvasLines(ctx, entry.title, cardW - 42, 1)[0] || entry.title, x + 22, y + 40);
+
+      if (entry.subtitle) {
+        ctx.fillStyle = "#ffe234";
+        ctx.font = `700 18px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.subtitle, cardW - 42, 1)[0] || entry.subtitle, x + 22, y + 74);
+      }
+      if (entry.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `400 18px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, entry.detail, cardW - 42, 1)[0] || entry.detail, x + 22, y + 104);
+      }
+    });
+    ctx.textAlign = "center";
+  }
+
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = "rgba(52, 211, 153, 0.15)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText("MODERN · VICTORIAN · OLD ENGLISH NAMES", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface RandomObjectCardInput {
+  items: readonly { name: string; group: string; detail?: string }[];
+  rollNumber: number;
+}
+
+/**
+ * Watermark-free 1080x1350 Random Object Sketch & Pictionary Challenge PNG Card.
+ */
+export async function renderRandomObjectCardBlob(input: RandomObjectCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const list = input.items.slice(0, 6);
+  if (!list.length) return null;
+
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1024");
+  bg.addColorStop(0.5, "#191538");
+  bg.addColorStop(1, "#0b1626");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 420, 30, w / 2, 420, 440);
+  glow.addColorStop(0, "rgba(0, 229, 255, 0.25)");
+  glow.addColorStop(0.55, "rgba(255, 226, 52, 0.12)");
+  glow.addColorStop(1, "rgba(11, 16, 36, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.32)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(`RANDOM OBJECT CHALLENGE  ·  DRAW #${Math.max(1, input.rollNumber)}`, w / 2, 118);
+
+  const lead = list[0];
+  const pillText = lead.group.toUpperCase();
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 200, ctx.measureText(pillText).width + 80);
+  roundRectPath(ctx, (w - pillW) / 2, 162, pillW, 56, 28);
+  ctx.fillStyle = "rgba(255, 226, 52, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 226, 52, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#fef08a";
+  ctx.fillText(pillText, w / 2, 190);
+
+  // Lead object card
+  roundRectPath(ctx, 92, 266, w - 184, 340, 32);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  let titleSize = 86;
+  ctx.font = `900 ${titleSize}px ${family}`;
+  while (titleSize > 44 && ctx.measureText(lead.name).width > w - 250) {
+    titleSize -= 4;
+    ctx.font = `900 ${titleSize}px ${family}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(lead.name, w / 2, 396);
+
+  if (lead.detail) {
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `600 28px ${family}`;
+    const dLines = wrapCanvasLines(ctx, lead.detail, w - 260, 2);
+    dLines.forEach((line, idx) => ctx.fillText(line, w / 2, 488 + idx * 38));
+  }
+
+  // Remaining items in batch OR sketch prompt ideas
+  const rest = list.slice(1, 6);
+  if (rest.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText(`MORE OBJECTS IN THIS BATCH (${list.length} TOTAL)`, w / 2, 666);
+
+    rest.forEach((item, idx) => {
+      const y = 706 + idx * 82;
+      roundRectPath(ctx, 108, y, w - 216, 68, 18);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 28px ${family}`;
+      ctx.fillText(item.name, 138, y + 34);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = `700 20px ${family}`;
+      ctx.fillText(item.group.toUpperCase(), w - 138, y + 34);
+      ctx.textAlign = "center";
+    });
+  } else {
+    roundRectPath(ctx, 108, 668, w - 216, 250, 28);
+    ctx.fillStyle = "rgba(255, 45, 120, 0.08)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 45, 120, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ff6ba8";
+    ctx.font = `800 24px ${family}`;
+    ctx.fillText("60-SECOND SKETCH / PICTIONARY MODE", w / 2, 728);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `600 28px ${family}`;
+    const promptLines = wrapCanvasLines(
+      ctx,
+      `Draw “${lead.name}” in 60 seconds without letters or numbers — or build a 3-sentence story around it!`,
+      w - 280,
+      3,
+    );
+    promptLines.forEach((line, idx) => ctx.fillText(line, w / 2, 792 + idx * 42));
+  }
+
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText("72 EVERYDAY OBJECTS  ·  NO REPEATS", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface RandomStateCardInput {
+  stateName: string;
+  abbr: string;
+  region: string;
+  capital?: string;
+  includeCapital: boolean;
+  rollNumber: number;
+  extras?: readonly { name: string; abbr: string }[];
+}
+
+/**
+ * Watermark-free 1080x1350 US State Road-Trip & Capital Quiz Postcard PNG.
+ */
+export async function renderRandomStateCardBlob(input: RandomStateCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0a1228");
+  bg.addColorStop(0.5, "#142042");
+  bg.addColorStop(1, "#0b1324");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 370, 20, w / 2, 370, 420);
+  glow.addColorStop(0, "rgba(255, 107, 74, 0.25)");
+  glow.addColorStop(0.55, "rgba(0, 229, 255, 0.14)");
+  glow.addColorStop(1, "rgba(10, 18, 40, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(255, 226, 52, 0.36)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(`US STATE ROAD-TRIP DRAW  ·  STOP #${Math.max(1, input.rollNumber)}`, w / 2, 118);
+
+  // USPS Stamp emblem
+  roundRectPath(ctx, w / 2 - 124, 178, 248, 210, 32);
+  ctx.fillStyle = "rgba(255, 107, 74, 0.18)";
+  ctx.fill();
+  ctx.strokeStyle = "#ff6b4a";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 116px ${family}`;
+  ctx.fillText(input.abbr.toUpperCase(), w / 2, 286);
+
+  // State name
+  let nameSize = 86;
+  ctx.font = `900 ${nameSize}px ${family}`;
+  while (nameSize > 44 && ctx.measureText(input.stateName).width > w - 160) {
+    nameSize -= 4;
+    ctx.font = `900 ${nameSize}px ${family}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(input.stateName, w / 2, 476);
+
+  // Region pill
+  const regionTag = `${input.region.toUpperCase()} REGION  ·  USA`;
+  ctx.font = `800 24px ${family}`;
+  const rW = Math.min(w - 180, ctx.measureText(regionTag).width + 80);
+  roundRectPath(ctx, (w - rW) / 2, 540, rW, 56, 28);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.5)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e0fbff";
+  ctx.fillText(regionTag, w / 2, 568);
+
+  // Capital box (either revealed or quiz prompt)
+  roundRectPath(ctx, 112, 650, w - 224, 186, 28);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.includeCapital && input.capital ? "STATE CAPITAL" : "CAPITAL QUIZ CHALLENGE", w / 2, 706);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 44px ${family}`;
+  ctx.fillText(
+    input.includeCapital && input.capital ? input.capital : "Can you name the capital?",
+    w / 2,
+    770,
+  );
+
+  // Extra states in batch if multi-draw
+  const extras = (input.extras ?? []).slice(0, 4);
+  if (extras.length > 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText("ALSO DRAWN IN THIS ROUND", w / 2, 886);
+    const pillGap = 18;
+    const cols = 2;
+    const boxW = (w - 224 - pillGap) / cols;
+    extras.forEach((st, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = 112 + col * (boxW + pillGap);
+      const y = 920 + row * 84;
+      roundRectPath(ctx, x, y, boxW, 68, 18);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `700 26px ${family}`;
+      ctx.fillText(`${st.name} (${st.abbr})`, x + boxW / 2, y + 34);
+    });
+  }
+
+  roundRectPath(ctx, 118, h - 186, w - 236, 78, 39);
+  ctx.fillStyle = "rgba(255, 226, 52, 0.15)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 226, 52, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText("ALL 50 US STATES  ·  NO REPEATS", w / 2, h - 147);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available

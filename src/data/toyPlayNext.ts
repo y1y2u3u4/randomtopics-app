@@ -25,7 +25,12 @@ export type ToyPlayNextRoute =
   | "/woman-name-generator"
   | "/random-nba-player-generator"
   | "/random-theme-generator"
-  | "/warrior-cat-name-generator";
+  | "/warrior-cat-name-generator"
+  | "/debate"
+  | "/cursed-text-generator"
+  | "/english-name-generator"
+  | "/random-object-generator"
+  | "/random-state-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -555,6 +560,121 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Fantasy Names",
       tagline: "Elves, realms & epic surnames",
       accent: "#b14eff",
+    },
+  ],
+  "/debate": [
+    {
+      href: "/debate/motions",
+      emoji: "🏛️",
+      title: "Debate Motions",
+      tagline: "100+ This House Would rounds",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/argument-generator",
+      emoji: "⚖️",
+      title: "Argument Generator",
+      tagline: "Draw a side & build your case",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/pro-and-con-debate-topics",
+      emoji: "📋",
+      title: "Pro & Con Topics",
+      tagline: "100 balanced classroom lists",
+      accent: "#ffe234",
+    },
+  ],
+  "/cursed-text-generator": [
+    {
+      href: "/creepy-text-generator",
+      emoji: "👻",
+      title: "Creepy Text",
+      tagline: "10 eerie & dripping styles",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/glitch-text-generator",
+      emoji: "⚡",
+      title: "Glitch Text",
+      tagline: "9 corrupted signal fonts",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/weird-text-generator",
+      emoji: "🌀",
+      title: "Weird Text",
+      tagline: "15 rune & alternating styles",
+      accent: "#ffe234",
+    },
+  ],
+  "/english-name-generator": [
+    {
+      href: "/french-name-generator",
+      emoji: "⚜️",
+      title: "French Names",
+      tagline: "Classic & modern French picks",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/surname-generator",
+      emoji: "📜",
+      title: "Surname Generator",
+      tagline: "Global last names + meanings",
+      accent: "#ffe234",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ story & RPG aliases",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-object-generator": [
+    {
+      href: "/random-drawing-generator",
+      emoji: "✏️",
+      title: "Drawing Ideas",
+      tagline: "Instant sketch & art prompts",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/pictionary-word-generator",
+      emoji: "🎨",
+      title: "Pictionary Words",
+      tagline: "Fast draw-and-guess rounds",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-animal-generator",
+      emoji: "🦊",
+      title: "Random Animal",
+      tagline: "Spin wildlife & creature ideas",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-state-generator": [
+    {
+      href: "/random-city-generator",
+      emoji: "🏙️",
+      title: "Random City",
+      tagline: "World cities with flags & maps",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-zip-code-generator",
+      emoji: "📮",
+      title: "Random ZIP Code",
+      tagline: "Real US ZIP codes by state",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-place-generator",
+      emoji: "🧭",
+      title: "Random Place",
+      tagline: "Spin real-world destinations",
+      accent: "#ff2d78",
     },
   ],
 };
