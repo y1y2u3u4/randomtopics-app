@@ -4,10 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
 import { NEXT_GENERATOR_RESULT_EVENT } from "@/data/nextGenerator";
+import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
+import { playToyClick, playToyFlip, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderMy9SongsCardBlob } from "@/lib/toy/shareCard";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
 import {
   KINDS, SLOT_COUNT, coverCrop, decodeShare, encodeShare, gridLayout, lookupItems, placeItem, searchItems, swapSlots,
   type GridItem, type GridKind, type Slots,
 } from "@/lib/generators/nineGrid";
+
+const VINYL_ACCENTS = ["#ff2d78", "#00e5ff", "#ffe234", "#b14eff", "#00ff88", "#ff6b35", "#38bdf8", "#f472b6", "#facc15"] as const;
 
 const empty = (): Slots => Array.from({ length: SLOT_COUNT }, () => null);
 
@@ -79,8 +87,12 @@ async function renderGrid(slots: Slots, kind: GridKind, title: string, byline: s
 
 export default function NineGridMaker({ kind }: { kind: GridKind }) {
   const cfg = KINDS[kind];
+  const isSongsMatrix = kind === "songs";
   const [slots, setSlots] = useState<Slots>(empty);
   const [selected, setSelected] = useState<number | null>(null);
+  const [flippedSlots, setFlippedSlots] = useState<Record<number, boolean>>({});
+  const [lastPlacedIdx, setLastPlacedIdx] = useState<number | null>(null);
+  const [vinylCardBusy, setVinylCardBusy] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<GridItem[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "empty">("idle");
@@ -146,7 +158,21 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
     if (!placed) { flash("Your grid is full — remove one (×) or pick a square to replace."); return; }
     commit(placed.slots);
     setSelected(null);
-    setAdded(`Added “${item.title}” to square ${placed.index + 1} · ${placed.slots.filter(Boolean).length}/9`);
+    const totalFilled = placed.slots.filter(Boolean).length;
+    setAdded(`Added “${item.title}” to square ${placed.index + 1} · ${totalFilled}/9`);
+    if (isSongsMatrix) {
+      setLastPlacedIdx(placed.index);
+      setFlippedSlots((prev) => ({ ...prev, [placed.index]: false }));
+      if (totalFilled === SLOT_COUNT) {
+        playToyWin();
+        if (!prefersReducedMotion()) {
+          launchToyConfetti({ originY: 0.36, count: 52 });
+        }
+        track("toy_play_complete", { tool_type: cfg.toolType, filled: totalFilled, locale: "en" });
+      } else {
+        playToyFlip();
+      }
+    }
     track("generator_pick", { tool_type: cfg.toolType, slot: placed.index + 1, locale: "en" });
     window.dispatchEvent(new Event(NEXT_GENERATOR_RESULT_EVENT));
   };
@@ -201,6 +227,56 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
   };
 
+  const toggleFlipSlot = (i: number) => {
+    setFlippedSlots((prev) => ({ ...prev, [i]: !prev[i] }));
+    playToyFlip();
+  };
+
+  const allFilledFlipped = isSongsMatrix && slots.some(Boolean) && slots.every((s, idx) => !s || Boolean(flippedSlots[idx]));
+
+  const toggleFlipAllSongs = () => {
+    const nextVal = !allFilledFlipped;
+    const nextMap: Record<number, boolean> = {};
+    slots.forEach((s, idx) => {
+      if (s) nextMap[idx] = nextVal;
+    });
+    setFlippedSlots(nextMap);
+    playToyFlip();
+  };
+
+  const exportVinylShareCard = async () => {
+    if (!slots.some(Boolean)) { flash(`Add at least one ${cfg.noun} first.`); return; }
+    if (vinylCardBusy) return;
+    setVinylCardBusy(true);
+    try {
+      const blob = await renderMy9SongsCardBlob({
+        title: title.trim() || cfg.defaultTitle,
+        byline: byline.trim(),
+        light,
+        captions,
+        slots,
+      });
+      const name = `${(title.trim() || cfg.defaultTitle).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-9-songs"}-vinyl-1080x1350.png`;
+      const res = await exportToyCardBlob(blob, name, title.trim() || cfg.defaultTitle, { preferDownload: true });
+      if (res.status === "failed") {
+        flash("Could not create the 1080×1350 vinyl card PNG.");
+      } else if (res.status !== "aborted") {
+        playToyWin();
+        if (!prefersReducedMotion()) {
+          launchToyConfetti({ originY: 0.36, count: 48 });
+        }
+        flash(
+          res.status === "copied_and_downloaded"
+            ? "1080×1350 Vinyl Card PNG saved & copied ✓ (no watermark)"
+            : "1080×1350 Vinyl Card PNG saved ✓ (no watermark)",
+        );
+        track("toy_share_card", { tool_type: cfg.toolType, filled: slots.filter(Boolean).length, locale: "en" });
+      }
+    } finally {
+      setVinylCardBusy(false);
+    }
+  };
+
   const copyLink = async () => {
     if (await copyText(window.location.href)) {
       flash(slots.some((s) => s && !s.id) ? "Link copied — uploaded pictures are not included in links." : "Link copied ✓");
@@ -228,9 +304,82 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
           </div>
 
           <div className="order-2">
+          {isSongsMatrix && (
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2" data-songs-vinyl-bar>
+              <button
+                type="button"
+                onClick={toggleFlipAllSongs}
+                data-songs-vinyl-flip-all
+                aria-pressed={allFilledFlipped}
+                className="toy-press inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/50 bg-[rgba(0,229,255,0.12)] px-3.5 py-1.5 text-xs font-bold text-[#d8fbff] hover:border-[var(--neon-cyan)]"
+              >
+                <span aria-hidden="true">💿</span>
+                <span>{allFilledFlipped ? "Flip Sleeves to Covers" : "Flip Vinyl Sleeves ↻"}</span>
+              </button>
+              <ToySoundToggle toolType={cfg.toolType} />
+            </div>
+          )}
           <ul className={`grid grid-cols-3 gap-2 ${cfg.aspect === 1 ? "max-w-[20rem]" : "max-w-[16.5rem]"} sm:max-w-none mx-auto`} aria-label={`Your ${cfg.defaultTitle} grid`} data-nine-grid>
-            {slots.map((slot, i) => (
-              <li key={i} className="relative">
+            {slots.map((slot, i) => {
+              const isFlipped = isSongsMatrix && Boolean(slot && flippedSlots[i]);
+              return (
+              <li key={i} className={`relative ${isSongsMatrix ? "music-flip-scene" : ""}`}>
+                {isSongsMatrix ? (
+                  <div
+                    data-songs-vinyl-slot={i + 1}
+                    data-flipped={isFlipped ? "true" : "false"}
+                    className={`music-flip-card ${aspectClass} w-full ${lastPlacedIdx === i && slot ? "toy-card-flip" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => tapSlot(i)}
+                      aria-pressed={selected === i}
+                      aria-label={slot ? `Square ${i + 1}: ${slot.title}. Tap, then tap another square to swap.` : `Square ${i + 1}: empty. Tap to choose where the next ${cfg.noun} goes.`}
+                      draggable={Boolean(slot)}
+                      onDragStart={() => { dragFrom.current = i; }}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => { e.preventDefault(); if (dragFrom.current !== null && dragFrom.current !== i) { commit(swapSlots(slots, dragFrom.current, i)); playToyClick(); } dragFrom.current = null; }}
+                      className={`music-flip-face relative h-full w-full rounded-lg overflow-hidden border-2 flex items-center justify-center text-2xl text-slate-300 bg-white/[0.04] transition-colors ${selected === i ? "border-[var(--neon-cyan)]" : "border-white/10 hover:border-white/30"}`}
+                    >
+                      {slot ? (
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- remote cover, drawn into the PNG with CORS */}
+                          <img src={slot.image} alt={slot.title} crossOrigin="anonymous" className="w-full h-full object-cover" draggable={false} />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-2 right-0 w-2 rounded-l-full opacity-90 shadow-md"
+                            style={{ background: `linear-gradient(180deg, #10121a 15%, ${VINYL_ACCENTS[i % VINYL_ACCENTS.length]} 50%, #10121a 85%)` }}
+                          />
+                        </>
+                      ) : <span aria-hidden="true">{i + 1}</span>}
+                    </button>
+                    {slot && (
+                      <div
+                        aria-hidden={!isFlipped}
+                        onClick={() => toggleFlipSlot(i)}
+                        className="music-flip-back flex flex-col justify-between rounded-lg border-2 p-2 text-left bg-[#101424] cursor-pointer overflow-hidden"
+                        style={{ borderColor: VINYL_ACCENTS[i % VINYL_ACCENTS.length] }}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[10px] font-mono font-extrabold uppercase" style={{ color: VINYL_ACCENTS[i % VINYL_ACCENTS.length] }}>
+                            #{i + 1} · 45 RPM
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[11px] sm:text-xs font-extrabold leading-tight text-white line-clamp-2">
+                            {slot.title}
+                          </p>
+                          {slot.subtitle && (
+                            <p className="mt-0.5 text-[10px] text-slate-300 truncate">
+                              {slot.subtitle}
+                            </p>
+                          )}
+                        </div>
+                        <span className="text-[10px] font-bold text-[var(--neon-cyan)]">↻ Cover</span>
+                      </div>
+                    )}
+                  </div>
+                ) : (
                 <button type="button" onClick={() => tapSlot(i)} aria-pressed={selected === i}
                   aria-label={slot ? `Square ${i + 1}: ${slot.title}. Tap, then tap another square to swap.` : `Square ${i + 1}: empty. Tap to choose where the next ${cfg.noun} goes.`}
                   draggable={Boolean(slot)}
@@ -243,12 +392,25 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
                     <img src={slot.image} alt={slot.title} crossOrigin="anonymous" className="w-full h-full object-cover" draggable={false} />
                   ) : <span aria-hidden="true">{i + 1}</span>}
                 </button>
+                )}
                 {slot && (
                   <button type="button" onClick={() => remove(i)} aria-label={`Remove ${slot.title}`}
-                    className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white text-sm leading-6">×</button>
+                    className="absolute top-1 right-1 z-10 w-6 h-6 rounded-full bg-black/80 text-white text-sm leading-6">×</button>
+                )}
+                {isSongsMatrix && slot && (
+                  <button
+                    type="button"
+                    onClick={() => toggleFlipSlot(i)}
+                    aria-label={`Flip vinyl sleeve for ${slot.title}`}
+                    aria-pressed={isFlipped}
+                    className="absolute bottom-1 right-1 z-10 w-6 h-6 rounded-full border border-white/30 bg-slate-950/90 text-[11px] font-bold text-[var(--neon-cyan)] leading-5"
+                  >
+                    ↻
+                  </button>
                 )}
               </li>
-            ))}
+              );
+            })}
           </ul>
           <p className="text-xs text-[var(--text-muted)] mt-2">{filled}/9 · tap a square, then another to swap (or drag) · × removes · picking a square first puts the next {cfg.noun} there.</p>
           </div>
@@ -262,9 +424,20 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
           <div className="order-3">
           <div className="flex flex-wrap items-center gap-3 lg:mt-5">
             <button type="button" className="btn-generate" disabled={busy} onClick={() => exportPng("download")}><span aria-hidden="true">⬇️</span> {busy ? "Making image…" : "Download PNG"}</button>
+            {isSongsMatrix && (
+              <button
+                type="button"
+                data-songs-vinyl-card-btn
+                disabled={vinylCardBusy}
+                onClick={() => void exportVinylShareCard()}
+                className="toy-press inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--neon-cyan)]/50 bg-[rgba(0,229,255,0.12)] px-4 py-2 text-sm font-bold text-[#d8fbff] hover:border-[var(--neon-cyan)] disabled:opacity-50"
+              >
+                <span aria-hidden="true">🖼️</span> {vinylCardBusy ? "Rendering…" : "1080×1350 Vinyl PNG"}
+              </button>
+            )}
             <button type="button" className={ghost} disabled={busy} onClick={() => exportPng("share")}>Share image</button>
             {kind !== "any" && <button type="button" className={ghost} onClick={copyLink}>Copy link</button>}
-            <button type="button" className={ghost} onClick={() => { commit(empty()); setSelected(null); }}>Clear</button>
+            <button type="button" className={ghost} onClick={() => { commit(empty()); setSelected(null); setFlippedSlots({}); }}>Clear</button>
           </div>
           <p className="text-sm text-[var(--neon-cyan)] mt-3 min-h-5" aria-live="polite">{note}</p>
           </div>
@@ -311,6 +484,14 @@ export default function NineGridMaker({ kind }: { kind: GridKind }) {
           )}
         </div>
       </div>
+      {isSongsMatrix && (
+        <ToyPlayNextBar
+          from="/my-9-songs"
+          toolType={cfg.toolType}
+          items={TOY_PLAY_NEXT["/my-9-songs"]}
+          heading="Play Next · Music Matrix Loop"
+        />
+      )}
     </section>
   );
 }

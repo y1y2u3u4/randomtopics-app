@@ -3756,6 +3756,712 @@ export async function renderRandomStateCardBlob(input: RandomStateCardInput): Pr
   return canvasToPngBlob(canvas);
 }
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// Pool A Music Matrix (Item #2521) — 4 Watermark-Free 1080×1350 PNG Share Cards
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export interface MixtapeCardInput {
+  title: string;
+  to: string;
+  from: string;
+  note: string;
+  shellColor: string;
+  stripeColor: string;
+  accentColor: string;
+  stickerLabel: string;
+  side: "A" | "B";
+  cassetteSvgMarkup: string;
+  sideATracks: readonly { title: string; artist: string }[];
+  sideBTracks: readonly { title: string; artist: string }[];
+}
+
+/**
+ * Watermark-free 1080×1350 Cassette Mixtape Share Card PNG.
+ */
+export async function renderMixtapeCardBlob(input: MixtapeCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#12111d");
+  bg.addColorStop(0.55, "#191529");
+  bg.addColorStop(1, "#0b0b12");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Ambient cassette shell glow
+  const glow = ctx.createRadialGradient(w * 0.8, 170, 30, w * 0.8, 170, 420);
+  glow.addColorStop(0, `${input.shellColor}55`);
+  glow.addColorStop(0.6, `${input.stripeColor}1c`);
+  glow.addColorStop(1, "rgba(11,11,18,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Clean outer editorial border
+  roundRectPath(ctx, 40, 40, w - 80, h - 80, 40);
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top header pills
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 22px ${family}`;
+  const headerTag = [
+    `SIDE ${input.side} EDITION`,
+    input.stickerLabel.toUpperCase(),
+    input.to ? `FOR ${input.to.toUpperCase()}` : "",
+  ].filter(Boolean).join("  ·  ");
+  ctx.fillText(headerTag, w / 2, 92);
+
+  // Draw cassette SVG artwork
+  const img = new Image();
+  img.decoding = "async";
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(input.cassetteSvgMarkup)}`;
+  try {
+    await img.decode();
+    ctx.drawImage(img, 140, 124, 800, 506);
+  } catch {
+    roundRectPath(ctx, 140, 124, 800, 506, 32);
+    ctx.fillStyle = input.shellColor;
+    ctx.fill();
+  }
+
+  let y = 668;
+  if (input.note.trim()) {
+    const noteLines = wrapCanvasLines(ctx, `“${input.note.trim()}”`, 840, 2);
+    ctx.font = `italic 600 30px ${family}`;
+    const boxH = noteLines.length * 42 + 34;
+    roundRectPath(ctx, 84, y - 18, w - 168, boxH, 22);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = `${input.stripeColor}66`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#f7eed8";
+    ctx.textAlign = "center";
+    noteLines.forEach((line, idx) => {
+      ctx.fillText(line, w / 2, y + 18 + idx * 40);
+    });
+    y += boxH + 22;
+  } else {
+    y += 14;
+  }
+
+  const colW = 440;
+  const drawSide = (label: string, list: readonly { title: string; artist: string }[], x: number, start: number) => {
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = input.stripeColor;
+    ctx.font = `800 26px ${family}`;
+    ctx.fillText(label, x, y);
+    let yy = y + 44;
+    list.slice(0, 6).forEach((tr, i) => {
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 25px ${family}`;
+      const prefix = `${start + i}. `;
+      let titleText = tr.title || tr.artist;
+      while (ctx.measureText(prefix + titleText).width > colW - 8 && titleText.length > 4) {
+        titleText = `${titleText.slice(0, -2)}…`;
+      }
+      ctx.fillText(prefix + titleText, x, yy);
+      if (tr.title && tr.artist) {
+        ctx.fillStyle = "#b7bdd4";
+        ctx.font = `500 20px ${family}`;
+        let artistText = tr.artist;
+        while (ctx.measureText(artistText).width > colW - 40 && artistText.length > 4) {
+          artistText = `${artistText.slice(0, -2)}…`;
+        }
+        ctx.fillText(artistText, x + 32, yy + 27);
+      }
+      yy += 66;
+    });
+  };
+
+  drawSide("SIDE A", input.sideATracks, 88, 1);
+  if (input.sideBTracks.length > 0) {
+    drawSide("SIDE B", input.sideBTracks, 560, input.sideATracks.length + 1);
+  }
+
+  // Zero-watermark analog cassette footer badge
+  const totalTracks = input.sideATracks.length + input.sideBTracks.length;
+  const fromLine = input.from ? `CURATED BY ${input.from.toUpperCase()}  ·  ` : "";
+  roundRectPath(ctx, 110, h - 134, w - 220, 64, 32);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText(`${fromLine}${totalTracks} TRACKS  ·  C-60 STEREO MIXTAPE`, w / 2, h - 102);
+
+  return canvasToPngBlob(canvas);
+}
+
+export type BandPosterThemeId = "risograph" | "vinyl" | "synthwave" | "velvet";
+
+export interface BandTourPosterCardInput {
+  bandName: string;
+  styleLabel: string;
+  tagline: string;
+  tourTitle: string;
+  cities: readonly string[];
+  theme: BandPosterThemeId;
+}
+
+const BAND_POSTER_THEMES: Record<
+  BandPosterThemeId,
+  { bg1: string; bg2: string; accent: string; secondary: string; ink: string; muted: string; paper: string }
+> = {
+  risograph: { bg1: "#18101c", bg2: "#2d1122", accent: "#ff3b6b", secondary: "#ffe234", ink: "#fff8f0", muted: "#f2c6d4", paper: "rgba(255,59,107,0.18)" },
+  vinyl: { bg1: "#12151f", bg2: "#1c2438", accent: "#f5b841", secondary: "#38e8ff", ink: "#f7f3e8", muted: "#cbd5e1", paper: "rgba(245,184,65,0.16)" },
+  synthwave: { bg1: "#0d0a24", bg2: "#24104a", accent: "#00e5ff", secondary: "#ff2d78", ink: "#eef2ff", muted: "#c4d0f5", paper: "rgba(0,229,255,0.15)" },
+  velvet: { bg1: "#121c18", bg2: "#1b2e26", accent: "#4ade80", secondary: "#facc15", ink: "#f4faf6", muted: "#c7e2d1", paper: "rgba(74,222,128,0.15)" },
+};
+
+/**
+ * Watermark-free 1080×1350 Band Tour Poster Preview Card PNG.
+ */
+export async function renderBandTourPosterCardBlob(input: BandTourPosterCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const t = BAND_POSTER_THEMES[input.theme] ?? BAND_POSTER_THEMES.risograph;
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, t.bg1);
+  bg.addColorStop(1, t.bg2);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Stage spotlight rays
+  const spot = ctx.createRadialGradient(w / 2, 340, 40, w / 2, 340, 520);
+  spot.addColorStop(0, `${t.accent}44`);
+  spot.addColorStop(0.55, `${t.secondary}18`);
+  spot.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = spot;
+  ctx.fillRect(0, 0, w, h);
+
+  // Poster double-frame border
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 34);
+  ctx.strokeStyle = t.accent;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  roundRectPath(ctx, 64, 64, w - 128, h - 128, 24);
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Top tour header pill
+  const tourLabel = (input.tourTitle.trim() || "LIVE CLUB TOUR").toUpperCase();
+  ctx.font = `900 24px ${family}`;
+  const pillW = Math.min(w - 200, ctx.measureText(tourLabel).width + 88);
+  roundRectPath(ctx, (w - pillW) / 2, 106, pillW, 56, 28);
+  ctx.fillStyle = t.accent;
+  ctx.fill();
+  ctx.fillStyle = "#0b0b12";
+  ctx.fillText(tourLabel, w / 2, 134);
+
+  // Stylized graphic vinyl/amp sunburst emblem
+  ctx.save();
+  ctx.translate(w / 2, 315);
+  for (let r = 104; r >= 44; r -= 20) {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.strokeStyle = r === 104 ? t.secondary : "rgba(255,255,255,0.22)";
+    ctx.lineWidth = r === 104 ? 4 : 2;
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, 34, 0, Math.PI * 2);
+  ctx.fillStyle = t.accent;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 0, 10, 0, Math.PI * 2);
+  ctx.fillStyle = t.bg1;
+  ctx.fill();
+  ctx.restore();
+
+  // Headliner Band Name (auto-fit up to 2 lines)
+  let nameSize = 98;
+  ctx.font = `900 ${nameSize}px ${family}`;
+  while (nameSize > 48 && ctx.measureText(input.bandName).width > w - 190 * 1.45) {
+    nameSize -= 6;
+    ctx.font = `900 ${nameSize}px ${family}`;
+  }
+  const nameLines = wrapCanvasLines(ctx, input.bandName.toUpperCase(), w - 180, 2);
+  ctx.fillStyle = t.ink;
+  const startY = nameLines.length === 1 ? 520 : 492;
+  nameLines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, startY + idx * (nameSize * 1.08));
+  });
+
+  // Genre + Sound tagline box
+  const boxY = 670;
+  roundRectPath(ctx, 110, boxY, w - 220, 168, 26);
+  ctx.fillStyle = t.paper;
+  ctx.fill();
+  ctx.strokeStyle = `${t.secondary}66`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = t.secondary;
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText(`SOUND  ·  ${input.styleLabel.toUpperCase()}`, w / 2, boxY + 46);
+
+  ctx.fillStyle = t.ink;
+  ctx.font = `600 28px ${family}`;
+  const tagLines = wrapCanvasLines(ctx, input.tagline, w - 280, 2);
+  tagLines.forEach((line, idx) => {
+    ctx.fillText(line, w / 2, boxY + 98 + idx * 38);
+  });
+
+  // Tour stops section
+  ctx.fillStyle = t.muted;
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("FEATURING NIGHTS IN", w / 2, 912);
+
+  const stops = input.cities.slice(0, 6);
+  const row1 = stops.slice(0, 3).join("   ·   ");
+  const row2 = stops.slice(3, 6).join("   ·   ");
+  ctx.fillStyle = t.ink;
+  ctx.font = `900 34px ${family}`;
+  ctx.fillText(row1.toUpperCase(), w / 2, 968);
+  if (row2) {
+    ctx.fillStyle = t.secondary;
+    ctx.font = `800 30px ${family}`;
+    ctx.fillText(row2.toUpperCase(), w / 2, 1020);
+  }
+
+  // Perforated concert stub divider
+  ctx.save();
+  ctx.setLineDash([12, 10]);
+  ctx.beginPath();
+  ctx.moveTo(96, 1110);
+  ctx.lineTo(w - 96, 1110);
+  ctx.strokeStyle = "rgba(255,255,255,0.28)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+
+  // Stub footer (zero prices, zero fake metrics, zero watermark)
+  ctx.fillStyle = t.ink;
+  ctx.font = `800 25px ${family}`;
+  ctx.fillText("ALL AGES  ·  DOORS OPEN AT DUSK  ·  LIVE ON STAGE", w / 2, 1178);
+  ctx.fillStyle = t.muted;
+  ctx.font = `700 20px ${family}`;
+  ctx.fillText("OFFICIAL TOUR POSTER CONCEPT  ·  SPECIAL EDITION", w / 2, 1222);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface RandomAlbumCardInput {
+  album: {
+    title: string;
+    artist: string;
+    year: number;
+    decade: string;
+    genre: string;
+    highlight: string;
+    accent: string;
+    badge: string;
+  };
+  extras?: readonly { title: string; artist: string; year: number }[];
+  listenedCount: number;
+  totalCatalog: number;
+  isListened: boolean;
+}
+
+/**
+ * Watermark-free 1080×1350 Vinyl Sleeve Album Discovery Card PNG.
+ */
+export async function renderRandomAlbumCardBlob(input: RandomAlbumCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const accent = input.album.accent || "#00e5ff";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b0d17");
+  bg.addColorStop(0.5, "#14182b");
+  bg.addColorStop(1, "#090b12");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.56, 400, 30, w * 0.56, 400, 440);
+  glow.addColorStop(0, `${accent}44`);
+  glow.addColorStop(1, "rgba(9,11,18,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 42, 42, w - 84, h - 84, 40);
+  ctx.strokeStyle = `${accent}66`;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top label
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = accent;
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText(`VINYL CRATE PICK  ·  ${input.album.decade.toUpperCase()}  ·  33⅓ RPM`, w / 2, 102);
+
+  // Peeking 12" vinyl disc on right of sleeve
+  const discCx = 682;
+  const discCy = 392;
+  const discR = 205;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(discCx, discCy, discR, 0, Math.PI * 2);
+  ctx.fillStyle = "#111217";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  for (let r = 186; r >= 88; r -= 16) {
+    ctx.beginPath();
+    ctx.arc(discCx, discCy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = r % 32 === 0 ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.04)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(discCx, discCy, 66, 0, Math.PI * 2);
+  ctx.fillStyle = accent;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(discCx, discCy, 14, 0, Math.PI * 2);
+  ctx.fillStyle = "#0b0d17";
+  ctx.fill();
+  ctx.restore();
+
+  // Square vinyl sleeve jacket
+  const sleeveX = 166;
+  const sleeveY = 174;
+  const sleeveSize = 436;
+  ctx.save();
+  roundRectPath(ctx, sleeveX, sleeveY, sleeveSize, sleeveSize, 24);
+  const sleeveGrad = ctx.createLinearGradient(sleeveX, sleeveY, sleeveX + sleeveSize, sleeveY + sleeveSize);
+  sleeveGrad.addColorStop(0, "#1c2238");
+  sleeveGrad.addColorStop(1, "#0f1322");
+  ctx.fillStyle = sleeveGrad;
+  ctx.fill();
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Spine crease + top accent bar
+  ctx.fillStyle = accent;
+  ctx.fillRect(sleeveX + 24, sleeveY + 28, 120, 10);
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.fillRect(sleeveX + 18, sleeveY + 18, 3, sleeveSize - 36);
+
+  // Sleeve typography
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.album.badge.toUpperCase(), sleeveX + 34, sleeveY + 82);
+
+  let titleSize = 46;
+  ctx.font = `900 ${titleSize}px ${family}`;
+  const sleeveTitleLines = wrapCanvasLines(ctx, input.album.title, sleeveSize - 68, 3);
+  if (sleeveTitleLines.length === 3) {
+    titleSize = 38;
+    ctx.font = `900 ${titleSize}px ${family}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  sleeveTitleLines.forEach((line, idx) => {
+    ctx.fillText(line, sleeveX + 34, sleeveY + 158 + idx * (titleSize + 10));
+  });
+
+  ctx.fillStyle = accent;
+  ctx.font = `800 28px ${family}`;
+  const artistLines = wrapCanvasLines(ctx, input.album.artist, sleeveSize - 68, 2);
+  artistLines.forEach((line, idx) => {
+    ctx.fillText(line, sleeveX + 34, sleeveY + sleeveSize - 92 + idx * 34);
+  });
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `700 22px ${family}`;
+  ctx.fillText(`${input.album.year}  ·  ${input.album.genre.toUpperCase()}`, sleeveX + 34, sleeveY + sleeveSize - 28);
+  ctx.restore();
+
+  // Liner notes highlight card
+  const notesY = 664;
+  roundRectPath(ctx, 88, notesY, w - 176, 250, 28);
+  ctx.fillStyle = "rgba(255,255,255,0.05)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = accent;
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isListened ? "LINER NOTES  ·  LISTENED ✓" : "LINER NOTES  ·  NOW SPINNING", 126, notesY + 46);
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `600 30px ${family}`;
+  const highlightLines = wrapCanvasLines(ctx, input.album.highlight, w - 252, 4);
+  highlightLines.forEach((line, idx) => {
+    ctx.fillText(line, 126, notesY + 104 + idx * 40);
+  });
+
+  // Optional 3-album crate extras
+  const extras = (input.extras ?? []).slice(0, 2);
+  if (extras.length > 0) {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `800 21px ${family}`;
+    ctx.fillText("ALSO IN THIS 3-ALBUM CRATE", w / 2, 964);
+    extras.forEach((ex, idx) => {
+      const y = 996 + idx * 78;
+      roundRectPath(ctx, 88, y, w - 176, 62, 18);
+      ctx.fillStyle = "rgba(255,255,255,0.045)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 24px ${family}`;
+      ctx.fillText(`${ex.title} — ${ex.artist} (${ex.year})`, w / 2, y + 31);
+    });
+  }
+
+  // Zero-watermark listening challenge footer badge
+  roundRectPath(ctx, 110, h - 146, w - 220, 70, 35);
+  ctx.fillStyle = `${accent}22`;
+  ctx.fill();
+  ctx.strokeStyle = `${accent}66`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText(`LISTENING CHALLENGE  ·  ${input.listenedCount} / ${input.totalCatalog} LISTENED`, w / 2, h - 111);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface My9SongsCardInput {
+  title: string;
+  byline?: string;
+  light: boolean;
+  captions: boolean;
+  slots: readonly ({ title: string; subtitle?: string; image: string } | null)[];
+}
+
+function loadCorsImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+/**
+ * Watermark-free 1080×1350 My 9 Songs Vinyl-Framed 3×3 Grid Share Card PNG.
+ */
+export async function renderMy9SongsCardBlob(input: My9SongsCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const light = input.light;
+  const ink = light ? "#141824" : "#f8fafc";
+  const muted = light ? "#475569" : "#cbd5e1";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  if (light) {
+    bg.addColorStop(0, "#f8f4ea");
+    bg.addColorStop(1, "#ede6d6");
+  } else {
+    bg.addColorStop(0, "#0b0d17");
+    bg.addColorStop(0.55, "#131729");
+    bg.addColorStop(1, "#090b12");
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 36, 36, w - 72, h - 72, 36);
+  ctx.strokeStyle = light ? "rgba(20,24,36,0.16)" : "rgba(0,229,255,0.28)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Header
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = light ? "#0e7490" : "#00e5ff";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("VINYL SLEEVE EDITION  ·  3×3 TRACKLIST", w / 2, 92);
+
+  ctx.fillStyle = ink;
+  ctx.font = `900 58px ${family}`;
+  const headerTitle = input.title.trim() || "My 9 Songs";
+  ctx.fillText(wrapCanvasLines(ctx, headerTitle, w - 160, 1)[0] ?? headerTitle, w / 2, 152);
+
+  if (input.byline?.trim()) {
+    ctx.fillStyle = muted;
+    ctx.font = `600 26px ${family}`;
+    ctx.fillText(wrapCanvasLines(ctx, input.byline.trim(), w - 180, 1)[0] ?? "", w / 2, 202);
+  }
+
+  const images = await Promise.all(
+    input.slots.slice(0, 9).map((s) => (s?.image ? loadCorsImage(s.image) : Promise.resolve(null))),
+  );
+
+  const tileW = 264;
+  const tileH = 264;
+  const gapX = 56;
+  const gapY = input.captions ? 68 : 30;
+  const startX = Math.round((w - (tileW * 3 + gapX * 2)) / 2) - 10;
+  const startY = input.byline?.trim() ? 242 : 226;
+
+  const vinylColors = ["#ff2d78", "#00e5ff", "#ffe234", "#b14eff", "#00ff88", "#ff6b35", "#38bdf8", "#f472b6", "#facc15"];
+
+  for (let i = 0; i < 9; i++) {
+    const slot = input.slots[i];
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    const x = startX + col * (tileW + gapX);
+    const y = startY + row * (tileH + gapY);
+
+    // Peeking grooved vinyl disc behind filled sleeves
+    if (slot) {
+      const discCx = x + tileW - 18;
+      const discCy = y + tileH / 2;
+      const discR = tileH * 0.44;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(discCx, discCy, discR, 0, Math.PI * 2);
+      ctx.fillStyle = "#11131a";
+      ctx.fill();
+      ctx.strokeStyle = light ? "rgba(20,24,36,0.22)" : "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(discCx, discCy, discR * 0.34, 0, Math.PI * 2);
+      ctx.fillStyle = vinylColors[i % vinylColors.length];
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Sleeve frame
+    ctx.save();
+    roundRectPath(ctx, x, y, tileW, tileH, 16);
+    ctx.fillStyle = light ? "#e3dccb" : "#1a1f33";
+    ctx.fill();
+    ctx.clip();
+
+    const img = images[i];
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      const scale = Math.max(tileW / img.naturalWidth, tileH / img.naturalHeight);
+      const sw = tileW / scale;
+      const sh = tileH / scale;
+      const sx = (img.naturalWidth - sw) / 2;
+      const sy = (img.naturalHeight - sh) / 2;
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, tileW, tileH);
+    } else if (slot) {
+      // Crisp vector vinyl fallback if remote cover failed CORS
+      ctx.fillStyle = "#161b2e";
+      ctx.fillRect(x, y, tileW, tileH);
+      ctx.beginPath();
+      ctx.arc(x + tileW / 2, y + tileH / 2, 74, 0, Math.PI * 2);
+      ctx.fillStyle = "#0b0d14";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + tileW / 2, y + tileH / 2, 26, 0, Math.PI * 2);
+      ctx.fillStyle = vinylColors[i % vinylColors.length];
+      ctx.fill();
+    } else {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = muted;
+      ctx.font = `800 44px ${family}`;
+      ctx.fillText(String(i + 1), x + tileW / 2, y + tileH / 2);
+    }
+    ctx.restore();
+
+    roundRectPath(ctx, x, y, tileW, tileH, 16);
+    ctx.strokeStyle = light ? "rgba(20,24,36,0.18)" : "rgba(255,255,255,0.2)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    if (input.captions && slot) {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = ink;
+      ctx.font = `700 21px ${family}`;
+      const tLine = wrapCanvasLines(ctx, slot.title, tileW + 20, 1)[0] ?? slot.title;
+      ctx.fillText(tLine, x + tileW / 2, y + tileH + 27);
+      if (slot.subtitle) {
+        ctx.fillStyle = muted;
+        ctx.font = `500 17px ${family}`;
+        const sLine = wrapCanvasLines(ctx, slot.subtitle, tileW + 20, 1)[0] ?? slot.subtitle;
+        ctx.fillText(sLine, x + tileW / 2, y + tileH + 49);
+      }
+    }
+  }
+
+  // Zero-watermark footer pill
+  const filledCount = input.slots.filter(Boolean).length;
+  roundRectPath(ctx, 136, h - 122, w - 272, 58, 29);
+  ctx.fillStyle = light ? "rgba(20,24,36,0.08)" : "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = light ? "rgba(20,24,36,0.18)" : "rgba(255,255,255,0.16)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = ink;
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText(`${filledCount} / 9 TRACKS  ·  45 RPM VINYL COLLECTION`, w / 2, h - 93);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
@@ -3765,19 +4471,22 @@ export async function exportToyCardBlob(
   blob: Blob | null,
   filename: string,
   shareText: string,
+  options: { preferDownload?: boolean } = {},
 ): Promise<ExportCardResult> {
   if (!blob || typeof window === "undefined" || typeof document === "undefined") {
     return { status: "failed" };
   }
   const file = new File([blob], filename, { type: "image/png" });
 
-  try {
-    if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], text: shareText });
-      return { status: "native" };
+  if (!options.preferDownload) {
+    try {
+      if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: shareText });
+        return { status: "native" };
+      }
+    } catch (err) {
+      if ((err as Error)?.name === "AbortError") return { status: "aborted" };
     }
-  } catch (err) {
-    if ((err as Error)?.name === "AbortError") return { status: "aborted" };
   }
 
   let copiedImage = false;
@@ -3787,8 +4496,10 @@ export async function exportToyCardBlob(
       navigator.clipboard?.write &&
       typeof ClipboardItem !== "undefined"
     ) {
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-      copiedImage = true;
+      copiedImage = await Promise.race([
+        navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(() => true),
+        new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 600)),
+      ]);
     }
   } catch {
     /* clipboard image write is optional; download still succeeds */

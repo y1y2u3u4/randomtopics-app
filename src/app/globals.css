@@ -578,6 +578,45 @@ footer {
   transform: translateX(110%);
 }
 
+/* Pool A Music Matrix (Item #2521): GPU-only 3D cassette & vinyl sleeve tactile flip (0 CLS). */
+.music-flip-scene {
+  perspective: 1100px;
+}
+.music-flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.music-flip-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.music-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.music-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+@keyframes music-vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.music-vinyl-spin {
+  animation: music-vinyl-spin 6s linear infinite;
+}
+.music-vinyl-disc {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .music-vinyl-disc,
+[data-sleeve-open="true"] .music-vinyl-disc {
+  transform: translateX(18%);
+}
+
 /* Prevent flex-wrap link strips inside QOTD seasonal callout from overflowing 1280px desktop viewport. */
 .mv-content-question-of-the-day .flex-wrap.shrink-0 {
   flex-shrink: 1;
@@ -596,8 +635,13 @@ footer {
   .toy-ticket-land,
   .toy-stamp-fly,
   .toy-bio-morph,
-  .toy-globe-spin {
+  .toy-globe-spin,
+  .music-vinyl-spin {
     animation: none;
+  }
+  .music-flip-card,
+  .music-vinyl-disc {
+    transition: none;
   }
   .toy-press:hover:not(:disabled),
   .toy-press:active:not(:disabled) {
