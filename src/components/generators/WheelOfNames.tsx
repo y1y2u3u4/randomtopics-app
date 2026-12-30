@@ -40,6 +40,13 @@ const QUICK: { label: string; text: string }[] = [
   { label: "1 to 10", text: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10" },
   { label: "Who goes first", text: "Player 1\nPlayer 2\nPlayer 3\nPlayer 4" },
 ];
+const RANDOM_WHEEL_PRESETS: { id: string; emoji: string; label: string; text: string }[] = [
+  { id: "yes-no", emoji: "⚖️", label: "Yes / No", text: "Yes\nNo" },
+  { id: "dinner", emoji: "🍜", label: "Dinner", text: "Pizza\nTacos\nSushi\nBurgers\nPasta\nCurry\nRamen\nSalad" },
+  { id: "movie", emoji: "🎬", label: "Movie", text: "Comedy\nSci-Fi\nThriller\nAction\nDrama\nAnimation\nHorror\nDocumentary" },
+  { id: "classroom", emoji: "🏫", label: "Classroom", text: "Team Alpha\nTeam Bravo\nTeam Charlie\nTeam Delta\nTeam Echo\nTeam Foxtrot\nBonus Question\nWildcard" },
+  { id: "1-12", emoji: "🔢", label: "1 to 12", text: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12" },
+];
 const QUICK_ES: { label: string; text: string }[] = [
   { label: "Sí / No", text: "Sí\nNo" },
   { label: "Cena", text: "Pizza\nTacos\nSushi\nHamburguesa\nPasta\nCurry\nEnsalada\nSalteado" },
@@ -189,6 +196,7 @@ export type WheelOfNamesOptions = {
 export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOptions } = {}) {
   const locale: WheelLocale = extended?.locale === "es" ? "es" : "en";
   const letterWheel = extended?.pageId === "ruleta_de_letras";
+  const isRandomWheel = extended?.pageId === "random_wheel";
   const baseUi = letterWheel
     ? { ...WHEEL_UI.es, pressSpin: "Pulsa Girar para elegir una letra", namesExtended: "Letras en la ruleta (", placeholder: "Una letra por línea" }
     : WHEEL_UI[locale];
@@ -345,6 +353,7 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
     track("generate_success", { ...ev, result_count: 1, entries: activeEntries.length });
     if (extended) track(`${extended.pageId}_use`, { ...ev, result_count: 1, entries: activeEntries.length });
     if (letterWheel) track("toy_play_complete", { ...ev, action: "letter_spin" });
+    if (isRandomWheel) track("toy_play_complete", { ...ev, action: "random_wheel_spin" });
   };
   const flashMsg = (m: string) => { setFlash(m); window.setTimeout(() => setFlash(""), 1500); };
   const copyWinnerLetter = async () => {
@@ -367,13 +376,30 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
             remainingCount: names.length,
             modeLabel: names.length <= 5 ? "Vocales" : names.length <= 21 ? "Sin letras difíciles" : "Abecedario con Ñ",
           })
-        : await renderWheelWinnerCardBlob({ winner, entries: names, spinCount: Math.max(1, spins), locale });
+        : await renderWheelWinnerCardBlob({
+            winner,
+            entries: names,
+            spinCount: Math.max(1, spins),
+            locale,
+            ...(isRandomWheel
+              ? {
+                  badgeLabel: "RANDOM WHEEL  ·  WINNER",
+                  brandLabel: "randomtopics.app/random-wheel",
+                }
+              : {}),
+          });
       const res = await exportToyCardBlob(
         blob,
-        letterWheel ? `ruleta-letra-${winner.toLowerCase()}-${Date.now()}.png` : `wheel-winner-${Date.now()}.png`,
+        letterWheel
+          ? `ruleta-letra-${winner.toLowerCase()}-${Date.now()}.png`
+          : isRandomWheel
+            ? `random-wheel-winner-${Date.now()}.png`
+            : `wheel-winner-${Date.now()}.png`,
         letterWheel
           ? `🎡 Ruleta de Letras · Letra ganadora: ${winner}`
-          : `🎡 Wheel of Names winner: ${winner} — https://randomtopics.app/wheel-of-names`,
+          : isRandomWheel
+            ? `🎡 Random Wheel winner: ${winner} — https://randomtopics.app/random-wheel`
+            : `🎡 Wheel of Names winner: ${winner} — https://randomtopics.app/wheel-of-names`,
       );
       if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
         setCardMsg(
@@ -476,11 +502,11 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
                       type="button"
                       onClick={saveWinnerCard}
                       disabled={cardBusy}
-                      data-toy-share-card={letterWheel ? "ruleta_de_letras" : "wheel_of_names"}
+                      data-toy-share-card={letterWheel ? "ruleta_de_letras" : isRandomWheel ? "random_wheel" : "wheel_of_names"}
                       className="toy-press inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--neon-cyan)]/45 bg-[rgba(0,229,255,0.12)] px-3 py-1.5 text-xs font-bold text-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.2)] disabled:opacity-60 whitespace-nowrap"
                     >
                       <span aria-hidden="true">📸</span>
-                      <span>{cardBusy ? ui.cardBusy : cardMsg || (letterWheel ? "Tarjeta PNG" : ui.saveCard)}</span>
+                      <span>{cardBusy ? ui.cardBusy : cardMsg || (letterWheel ? "Tarjeta PNG" : isRandomWheel ? "Save 1080×1350 PNG" : ui.saveCard)}</span>
                     </button>
                     {letterWheel && (
                       <button
@@ -504,6 +530,41 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
               <ToySoundToggle toolType={ev.tool_type} locale={locale} />
             </div>
           </div>
+          {isRandomWheel && (
+            <div
+              role="group"
+              aria-label="Quick wheel presets"
+              data-random-wheel-presets
+              className="order-1 mb-3 flex flex-wrap items-center justify-center gap-1.5"
+            >
+              {RANDOM_WHEEL_PRESETS.map((p) => {
+                const active = text.trim() === p.text.trim();
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    disabled={spinning}
+                    aria-pressed={active}
+                    data-wheel-preset={p.id}
+                    onClick={() => {
+                      playToyClick();
+                      replaceRoster(p.text);
+                      setWinner("");
+                      setCardMsg("");
+                    }}
+                    className={`toy-press inline-flex min-h-8 items-center gap-1 rounded-full border px-3 py-1 text-xs font-bold transition-colors disabled:opacity-50 ${
+                      active
+                        ? "border-[var(--neon-cyan)] bg-[rgba(0,229,255,0.16)] text-[var(--neon-cyan)]"
+                        : "border-white/15 bg-white/[0.04] text-[#c5cfe6] hover:border-[var(--neon-cyan)]/50 hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    <span aria-hidden="true">{p.emoji}</span>
+                    <span>{p.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
         <div>
           <label htmlFor="wheel-names" className="block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-1">{extended ? ui.namesExtended : ui.names}{names.length}{names.length >= MAX ? `, max ${MAX}` : ""})</label>
@@ -645,6 +706,15 @@ export default function WheelOfNames({ extended }: { extended?: WheelOfNamesOpti
           items={TOY_PLAY_NEXT["/wheel-of-names"]}
           heading="Play Next · More Crowd Favorites"
           locale={locale}
+        />
+      )}
+      {isRandomWheel && (
+        <ToyPlayNextBar
+          from="/random-wheel"
+          toolType="random_wheel"
+          items={TOY_PLAY_NEXT["/random-wheel"]}
+          heading="Play Next · Spin Another Toy"
+          locale="en"
         />
       )}
       {letterWheel && (

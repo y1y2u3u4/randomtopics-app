@@ -617,6 +617,41 @@ footer {
   transform: translateX(18%);
 }
 
+/* Batch 7 tactile keyframes (GPU-only transform/opacity, 0 CLS). */
+@keyframes toy-pokeball-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  22% { transform: rotate(-16deg) scale(1.04); }
+  48% { transform: rotate(14deg) scale(1.04); }
+  74% { transform: rotate(-9deg) scale(1.02); }
+}
+@keyframes toy-animal-flip {
+  0% { opacity: 0.25; transform: perspective(920px) rotateY(-84deg) scale(0.96); }
+  62% { opacity: 1; transform: perspective(920px) rotateY(8deg) scale(1.015); }
+  100% { opacity: 1; transform: perspective(920px) rotateY(0deg) scale(1); }
+}
+@keyframes toy-boarding-stamp {
+  0% { opacity: 0; transform: scale(1.24) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(0.96) rotate(1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes toy-spring-card {
+  0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+  64% { opacity: 1; transform: translateY(-3px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toy-pokeball-wobble {
+  animation: toy-pokeball-wobble 380ms cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+.toy-animal-flip {
+  animation: toy-animal-flip 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toy-boarding-stamp {
+  animation: toy-boarding-stamp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toy-spring-card {
+  animation: toy-spring-card 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 /* Prevent flex-wrap link strips inside QOTD seasonal callout from overflowing 1280px desktop viewport. */
 .mv-content-question-of-the-day .flex-wrap.shrink-0 {
   flex-shrink: 1;
@@ -636,7 +671,11 @@ footer {
   .toy-stamp-fly,
   .toy-bio-morph,
   .toy-globe-spin,
-  .music-vinyl-spin {
+  .music-vinyl-spin,
+  .toy-pokeball-wobble,
+  .toy-animal-flip,
+  .toy-boarding-stamp,
+  .toy-spring-card {
     animation: none;
   }
   .music-flip-card,
