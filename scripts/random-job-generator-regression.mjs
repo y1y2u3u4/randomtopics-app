@@ -44,7 +44,20 @@ for (const job of jobsMod.RANDOM_JOBS) {
   assert.ok(!titles.has(job.title.toLowerCase()), `Duplicate job title: ${job.title}`);
   ids.add(job.id);
   titles.add(job.title.toLowerCase());
-  assert.ok(job.salaryMin >= 30000 && job.salaryMax > job.salaryMin, `Invalid salary range on ${job.id}`);
+  // Pay must come from BLS OEWS (May 2025) or be absent — never an invented range (Item #594, 2026-12-30).
+  assert.ok(!("salaryMin" in job) && !("salaryMax" in job), `Invented salary range fields must not return on ${job.id}`);
+  if (job.mode !== "real") {
+    assert.equal(job.pay, null, `Unusual/fantasy job ${job.id} must not show a salary`);
+    assert.equal(job.salaryTier, null, `Unusual/fantasy job ${job.id} must not sit in a pay band`);
+  }
+  if (job.pay) {
+    assert.match(job.pay.soc, /^\d{2}-\d{4}$/, `Bad SOC code on ${job.id}`);
+    assert.ok(job.pay.occupation.length > 3, `Missing BLS occupation title on ${job.id}`);
+    assert.ok(Number.isInteger(job.pay.median) && job.pay.median >= 25000 && job.pay.median <= 400000, `Implausible BLS median on ${job.id}: ${job.pay.median}`);
+    assert.ok(jobsMod.formatJobPay(job).startsWith("$"), `Pay label must show the median on ${job.id}`);
+  } else {
+    assert.ok(!/\$/.test(jobsMod.formatJobPay(job)), `Job without BLS data must not show a dollar figure: ${job.id}`);
+  }
   assert.ok(job.summary.length >= 35 && job.summary.endsWith("."), `Summary must be a full sentence on ${job.id}`);
   const combined = `${job.title} ${job.summary} ${job.signatureProp} ${job.workplaceVibe}`;
   assert.doesNotMatch(combined, unsafePattern, `Mediavine brand-unsafe copy on ${job.id}: ${combined}`);
@@ -56,7 +69,8 @@ for (const ind of jobsMod.JOB_INDUSTRIES) {
 }
 for (const tier of jobsMod.SALARY_TIERS) {
   const matched = jobsMod.filterJobs({ ...jobsMod.DEFAULT_JOB_FILTERS, salaryTier: tier.id });
-  assert.ok(matched.length >= 10, `Salary tier ${tier.id} too sparse: ${matched.length}`);
+  assert.ok(matched.length >= 5, `Salary tier ${tier.id} too sparse: ${matched.length}`);
+  assert.ok(matched.every((j) => j.pay), `Salary tier ${tier.id} must only contain jobs with BLS pay`);
 }
 for (const edu of jobsMod.EDUCATION_LEVELS) {
   const matched = jobsMod.filterJobs({ ...jobsMod.DEFAULT_JOB_FILTERS, education: edu.id });
@@ -66,6 +80,16 @@ for (const mode of ["real", "quirky", "fantasy"]) {
   const matched = jobsMod.filterJobs({ ...jobsMod.DEFAULT_JOB_FILTERS, mode });
   assert.ok(matched.length >= 24, `Mode ${mode} too sparse: ${matched.length}`);
 }
+
+const paid = jobsMod.RANDOM_JOBS.filter((j) => j.pay);
+assert.ok(paid.length >= 100, `Expected >=100 jobs with BLS pay, got ${paid.length}`);
+assert.equal(jobsMod.BLS_PAY_SOURCE.period, "May 2025");
+assert.match(jobsMod.JOB_PAY_SOURCE_NOTE, /Bureau of Labor Statistics[\s\S]*May 2025/);
+// Spot-check figures against the BLS API pull of 2026-12-30 (OEWS national median, May 2025).
+const byId = Object.fromEntries(jobsMod.RANDOM_JOBS.map((j) => [j.id, j]));
+assert.deepEqual([byId["software-engineer"].pay.soc, byId["software-engineer"].pay.median], ["15-1252", 135980]);
+assert.equal(byId["registered-nurse"].pay.soc, "29-1141");
+assert.equal(byId["ai-ml-engineer"].pay, null, "ML engineer has no close SOC match, must show no pay");
 
 console.log("PASS 1/4: 192 brand-safe unique jobs across 8 industries, 3 modes, 4 salary bands & 4 education levels verified");
 
@@ -103,7 +127,7 @@ const dossier = jobsMod.buildCharacterProfile(sampleJob, {
 assert.equal(dossier.characterName, "Maya Vance");
 assert.ok(dossier.openingSpark.includes("Maya Vance"), "Opening spark must inject custom character name");
 const sheetText = jobsMod.formatCharacterSheetPlainText(dossier);
-assert.ok(sheetText.includes(sampleJob.title) && sheetText.includes("US Salary Ref:"));
+assert.ok(sheetText.includes(sampleJob.title) && sheetText.includes("US Median Pay:"));
 
 // Share card dimensions & filenames (zero watermark)
 assert.equal(shareMod.JOB_SHARE_CARD_WIDTH, 1080);
@@ -168,7 +192,9 @@ assert.ok(!/AggregateRating/i.test(ssrHtml), "Must NOT emit AggregateRating");
 assert.ok(ssrHtml.includes('data-random-job-studio="true"'), "SSR HTML missing interactive studio");
 assert.ok(ssrHtml.includes('data-toy-play-next="/random-job-generator"'), "SSR HTML missing 3-card Play Next bar");
 assert.ok(ssrHtml.includes('data-toy-sfx-toggle="random_job_generator"'), "SSR HTML missing default-muted sound toggle");
-assert.ok(ssrHtml.includes("tabular-nums"), "SSR HTML must use tabular-nums for US salary reference ranges");
+assert.ok(ssrHtml.includes("tabular-nums"), "SSR HTML must use tabular-nums for pay figures");
+assert.ok(ssrHtml.includes('data-pay-source="true"') && /Bureau of Labor Statistics/.test(ssrHtml) && ssrHtml.includes("May 2025"), "SSR HTML must cite BLS OEWS May 2025 next to pay figures");
+assert.ok(!/\(Eq\.\)/.test(ssrHtml), "No fictional salary equivalents");
 assert.ok(ssrHtml.includes("mv-content"), "SSR HTML missing Mediavine .mv-content wrapper");
 assert.ok(!/my-9-games/i.test(ssrHtml), "SSR HTML must never reference banned my-9-games route");
 assert.ok(!/adsterra|popunder|highperformanceformat|profitablecpmrate/i.test(ssrHtml), "Zero Adsterra/popunder allowed");

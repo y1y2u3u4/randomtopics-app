@@ -4,7 +4,8 @@
 import {
   type CharacterJobProfile,
   type JobEntry,
-  formatSalaryRange,
+  formatJobPay,
+  BLS_PAY_SOURCE,
   getEducationMeta,
   getIndustryMeta,
 } from "./randomJobs";
@@ -213,11 +214,11 @@ export async function renderJobShareCardBlob(
     ctx.textAlign = "left";
     ctx.fillStyle = "#94a3b8";
     ctx.font = "700 20px system-ui, -apple-system, sans-serif";
-    ctx.fillText("US ANNUAL SALARY REFERENCE", 136, panelY + 50);
+    ctx.fillText(`US MEDIAN PAY · ${BLS_PAY_SOURCE.shortName} ${BLS_PAY_SOURCE.period.toUpperCase()}`, 136, panelY + 50);
 
     ctx.fillStyle = "#00e5ff";
     ctx.font = "800 44px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(formatSalaryRange(job), 136, panelY + 110);
+    ctx.fillText(formatJobPay(job), 136, panelY + 110);
 
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "600 24px system-ui, -apple-system, sans-serif";
@@ -282,7 +283,7 @@ export async function renderJobShareCardBlob(
 
     ctx.fillStyle = "#00e5ff";
     ctx.font = "700 28px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(`${formatSalaryRange(job)}  ·  ${edu.shortLabel}`, 232, 344);
+    ctx.fillText(`${formatJobPay(job)}  ·  ${edu.shortLabel}`, 232, 344);
 
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "600 22px system-ui, -apple-system, sans-serif";
@@ -361,7 +362,7 @@ export async function renderJobShareCardBlob(
       ctx.textAlign = "right";
       ctx.fillStyle = "#00e5ff";
       ctx.font = "700 24px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.fillText(formatSalaryRange(job), w - 122, curY + 54);
+      ctx.fillText(formatJobPay(job), w - 122, curY + 54);
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#cbd5e1";
@@ -377,7 +378,7 @@ export async function renderJobShareCardBlob(
     ctx.textAlign = "center";
     ctx.fillStyle = "#94a3b8";
     ctx.font = "600 20px system-ui, -apple-system, sans-serif";
-    ctx.fillText("US annual salary ranges shown are approximate reference benchmarks", w / 2, 1256);
+    ctx.fillText(`Pay: ${BLS_PAY_SOURCE.shortName} US annual median wage, ${BLS_PAY_SOURCE.period}`, w / 2, 1256);
   }
 
   return new Promise((resolve) => {
