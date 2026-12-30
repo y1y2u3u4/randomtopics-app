@@ -24,8 +24,10 @@ import {
   filterJobs,
   formatCharacterSheetPlainText,
   formatJobListPlainText,
-  formatSalaryCompact,
-  formatSalaryRange,
+  formatJobPayCompact,
+  formatJobPay,
+  BLS_PAY_SOURCE,
+  JOB_PAY_SOURCE_NOTE,
   getEducationMeta,
   getIndustryMeta,
   rollJobs,
@@ -513,7 +515,7 @@ export default function RandomJobGeneratorTool() {
         setIsSpinning(false);
         playToyWin();
         launchToyConfetti({ originY: 0.34, count: 52 });
-        setStatusMessage(`Wheel landed on ${landedJob.title} (${formatSalaryRange(landedJob)})!`);
+        setStatusMessage(`Wheel landed on ${landedJob.title} (${formatJobPay(landedJob)})!`);
       }
     };
 
@@ -739,10 +741,10 @@ export default function RandomJobGeneratorTool() {
 
             <label className="block text-left">
               <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-200 mb-1">
-                US Salary Range
+                US Median Pay
               </span>
               <select
-                aria-label="Filter by US salary range"
+                aria-label="Filter by US median pay (BLS)"
                 data-filter-salary="true"
                 value={filters.salaryTier}
                 onChange={(e) =>
@@ -750,7 +752,7 @@ export default function RandomJobGeneratorTool() {
                 }
                 className="w-full min-h-10 rounded-xl border border-white/20 bg-[#121528] px-3 py-2 text-sm font-medium text-[#f1f5ff] focus:border-[#00e5ff] focus:outline-none"
               >
-                <option value="all">Any Salary Band</option>
+                <option value="all">Any Pay (incl. no data)</option>
                 {SALARY_TIERS.map((tier) => (
                   <option key={tier.id} value={tier.id}>
                     {tier.label}
@@ -978,9 +980,9 @@ export default function RandomJobGeneratorTool() {
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             className="inline-flex items-center rounded-lg border border-emerald-400/35 bg-[#0b2724] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[#a7f3d0]"
-                            title="Approximate US annual salary reference range"
+                            title={job.pay ? `BLS occupation: ${job.pay.occupation} (SOC ${job.pay.soc}), ${BLS_PAY_SOURCE.period}` : "No official BLS pay figure for this job"}
                           >
-                            💵 {formatSalaryRange(job)}
+                            💵 {formatJobPay(job)}
                           </span>
                           <span className="inline-flex items-center rounded-lg border border-indigo-300/30 bg-[#1a1f3c] px-2.5 py-1 text-xs font-semibold text-[#e0e7ff]">
                             🎓 {edu.shortLabel}
@@ -1024,7 +1026,7 @@ export default function RandomJobGeneratorTool() {
                             type="button"
                             onClick={() =>
                               copyText(
-                                `${job.title} (${formatSalaryRange(job)} · ${edu.shortLabel}) — ${job.summary}`,
+                                `${job.title} (${formatJobPay(job)} · ${edu.shortLabel}) — ${job.summary}`,
                                 job.id,
                                 job.title,
                               )
@@ -1115,7 +1117,7 @@ export default function RandomJobGeneratorTool() {
                         {wheelWinner.title}
                       </h2>
                       <p className="mt-1 font-mono text-sm font-bold tabular-nums text-[#a7f3d0]">
-                        {formatSalaryRange(wheelWinner)}
+                        {formatJobPay(wheelWinner)}
                       </p>
                     </div>
                   </div>
@@ -1145,7 +1147,7 @@ export default function RandomJobGeneratorTool() {
                     type="button"
                     onClick={() =>
                       copyText(
-                        `${wheelWinner.title} (${formatSalaryRange(wheelWinner)}) — ${wheelWinner.summary}`,
+                        `${wheelWinner.title} (${formatJobPay(wheelWinner)}) — ${wheelWinner.summary}`,
                         "wheel",
                         wheelWinner.title,
                       )
@@ -1184,7 +1186,7 @@ export default function RandomJobGeneratorTool() {
                     <span aria-hidden="true">{slot.emoji}</span>
                     <span>{slot.title}</span>
                     <span className="font-mono text-[10px] tabular-nums text-[#a7f3d0]">
-                      {formatSalaryCompact(slot)}
+                      {formatJobPayCompact(slot)}
                     </span>
                   </span>
                 ))}
@@ -1324,7 +1326,7 @@ export default function RandomJobGeneratorTool() {
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   <span className="inline-flex items-center rounded-lg border border-emerald-400/35 bg-[#0b2724] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[#a7f3d0]">
-                    💵 {formatSalaryRange(characterProfile.job)}
+                    💵 {formatJobPay(characterProfile.job)}
                   </span>
                   <span className="inline-flex items-center rounded-lg border border-indigo-300/30 bg-[#1a1f3c] px-2.5 py-1 text-xs font-semibold text-[#e0e7ff]">
                     🎓 {getEducationMeta(characterProfile.job.education).shortLabel}
@@ -1390,8 +1392,11 @@ export default function RandomJobGeneratorTool() {
           <p role="status" aria-live="polite" className="min-w-0">
             {statusMessage}
           </p>
-          <p className="text-[11px] text-slate-300">
-            US annual salary figures are approximate reference ranges (non-advisory).
+          <p className="text-[11px] text-slate-300" data-pay-source="true">
+            {JOB_PAY_SOURCE_NOTE}{" "}
+            <a href={BLS_PAY_SOURCE.url} target="_blank" rel="noopener noreferrer" className="underline">
+              Source
+            </a>
           </p>
         </div>
       </div>

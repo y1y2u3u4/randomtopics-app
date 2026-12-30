@@ -9,7 +9,9 @@ import {
   FEATURED_JOB_SHOWCASE,
   JOB_INDUSTRIES,
   RANDOM_JOBS,
-  formatSalaryRange,
+  formatJobPay,
+  BLS_PAY_SOURCE,
+  JOB_PAY_SOURCE_NOTE,
   getEducationMeta,
   getIndustryMeta,
 } from "@/lib/generators/randomJobs";
@@ -58,7 +60,7 @@ const FAQ = [
   {
     question: "How do I use the random job generator for characters and writing?",
     answer:
-      "Switch to the Character Mode tab above, type an optional character name, pick a story tone (Modern Fiction, Cozy & Quirky, Fantasy & Sci-Fi, or High-Stakes Drama), and hit Assign Random Character Job. Every dossier pairs an occupation and salary reference with career tenure, workplace vibe, signature prop, work quirk, hidden conflict, and a scene-opening spark.",
+      "Switch to the Character Mode tab above, type an optional character name, pick a story tone (Modern Fiction, Cozy & Quirky, Fantasy & Sci-Fi, or High-Stakes Drama), and hit Assign Random Character Job. Every dossier pairs an occupation (with its BLS median pay when one exists) with career tenure, workplace vibe, signature prop, work quirk, hidden conflict, and a scene-opening spark.",
   },
   {
     question: "Does this random job generator have a spin wheel mode?",
@@ -66,14 +68,14 @@ const FAQ = [
       "Yes. Open the Spin Wheel tab to spin an interactive physics-decelerated wheel loaded with up to 10 jobs from your current filters. Enable the optional Sound toggle for tactile peg ticks and a chime on landing, or shuffle fresh slices anytime.",
   },
   {
-    question: "Where do the US annual salary ranges come from?",
+    question: "Where do the US salary figures come from?",
     answer:
-      "Every real-world occupation includes an approximate US annual salary reference range based on typical Bureau of Labor Statistics and industry compensation bands so writers, students, and game designers have grounded context. Fantasy and sci-fi roles display an equivalent fictional guild benchmark marked (Eq.). Figures are for creative and educational reference, not financial advice.",
+      `Pay figures are the US national annual median wage from the ${BLS_PAY_SOURCE.name} (${BLS_PAY_SOURCE.shortName}), ${BLS_PAY_SOURCE.period} estimates. Each real job is matched to its closest official BLS occupation (hover a pay badge to see which one). ${RANDOM_JOBS.filter((j) => j.pay).length} of ${RANDOM_JOBS.length} jobs have a figure; unusual and fantasy jobs, and real jobs without a close BLS match, show no pay rather than a guess.`,
   },
   {
     question: "Can I filter jobs by salary, education level, or unusual and fantasy careers?",
     answer:
-      "Yes. Filter instantly by Career Type (All, Real Careers, Unusual Real, Fantasy & Sci-Fi), 8 Industries, 4 US Salary Bands (Under $50K through $140K+), and 4 Education Levels (No Degree / High School through Master's / Doctorate).",
+      "Yes. Filter instantly by Career Type (All, Real Careers, Unusual Real, Fantasy & Sci-Fi), 8 Industries, 4 US median pay bands (Under $50K through $140K+, BLS data), and 4 Education Levels (No Degree / High School through Master's / Doctorate).",
   },
   {
     question: "Can I copy my list or download a watermark-free share card?",
@@ -84,7 +86,7 @@ const FAQ = [
 
 const COMPARISON_ROWS: readonly [string, string, string][] = [
   ["Jobs Per Click", "1–20 jobs at once + Lock & Single Swap", "1 bare job title at a time"],
-  ["Job Context & Pay", "1-sentence daily role + US salary reference + education", "Job name only, zero context"],
+  ["Job Context & Pay", "1-sentence daily role + BLS median pay + education", "Job name only, zero context"],
   ["Filters", "Career type (Real / Unusual / Fantasy) + 8 industries + salary + education", "None or basic single dropdown"],
   ["Spin Wheel Mode", "Built-in physics wheel with optional muted-by-default SFX", "Separate site required"],
   ["Character Writing Mode", "Full OC occupation dossier (prop, quirk, hidden conflict & opening spark)", "Not included"],
@@ -99,7 +101,7 @@ export default function RandomJobGeneratorPage() {
       schemaType="SoftwareApplication"
       name="Random Job Generator"
       heading={["Random Job Generator", "— Free, No Sign-Up"]}
-      intro={`Roll 1–20 random jobs from ${RANDOM_JOBS.length} curated real, unusual, and fantasy careers—complete with daily work summaries, US annual salary reference ranges, a Spin Wheel mode, Character Mode for writers, and watermark-free 1080×1350 PNG share cards.`}
+      intro={`Roll 1–20 random jobs from ${RANDOM_JOBS.length} curated real, unusual, and fantasy careers—complete with daily work summaries, official BLS median pay for real jobs, a Spin Wheel mode, Character Mode for writers, and watermark-free 1080×1350 PNG share cards.`}
       description={DESCRIPTION}
       updated={UPDATED}
       faq={FAQ}
@@ -110,7 +112,7 @@ export default function RandomJobGeneratorPage() {
           <strong>1–20 occupations at once</strong> from{" "}
           <strong>{RANDOM_JOBS.length} hand-curated careers</strong>—spanning everyday real-world
           professions, unusual niche jobs, and fantasy or sci-fi roles—100% locally in your browser
-          with <strong>zero AI and no sign-up</strong>. Filter by industry, US annual salary band,
+          with <strong>zero AI and no sign-up</strong>. Filter by industry, US median pay band (BLS),
           and education level, spin the built-in <strong>Random Job Wheel</strong>, build complete
           writing dossiers in <strong>Character Mode</strong>, and export a{" "}
           <strong>watermark-free 1080×1350 PNG share card</strong> in one click.
@@ -129,12 +131,12 @@ export default function RandomJobGeneratorPage() {
       content={
         <div className="space-y-6 text-slate-200">
           <SectionTitle>
-            Inside the {RANDOM_JOBS.length}-career database: sample jobs &amp; US salary ranges
+            Inside the {RANDOM_JOBS.length}-career database: sample jobs &amp; BLS median pay
           </SectionTitle>
           <p>
             Unlike single-word randomizer lists that drop a bare title with no context, every entry
             in our generator pairs a real-world or imaginative occupation with what the job looks
-            like day to day, typical education, and a grounded US annual salary reference range:
+            like day to day, typical education, and, for real jobs, the official US median pay:
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs sm:text-sm border-collapse text-left">
@@ -142,7 +144,7 @@ export default function RandomJobGeneratorPage() {
                 <tr className="border-b border-white/20 text-[#eef2ff]">
                   <th scope="col" className="py-2 pr-3">Occupation</th>
                   <th scope="col" className="py-2 pr-3">Category</th>
-                  <th scope="col" className="py-2 pr-3">US Salary Ref.</th>
+                  <th scope="col" className="py-2 pr-3">US Median Pay</th>
                   <th scope="col" className="py-2">Education</th>
                 </tr>
               </thead>
@@ -156,7 +158,7 @@ export default function RandomJobGeneratorPage() {
                       {getIndustryMeta(job.industry).shortLabel}
                     </td>
                     <td className="py-2.5 pr-3 font-mono font-bold tabular-nums text-[#a7f3d0] whitespace-nowrap">
-                      {formatSalaryRange(job)}
+                      {formatJobPay(job)}
                     </td>
                     <td className="py-2.5 text-slate-300 whitespace-nowrap">
                       {getEducationMeta(job.education).shortLabel}
@@ -166,6 +168,12 @@ export default function RandomJobGeneratorPage() {
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-slate-300" data-pay-source="true">
+            {JOB_PAY_SOURCE_NOTE}{" "}
+            <a href={BLS_PAY_SOURCE.url} className="underline" target="_blank" rel="noopener noreferrer">
+              bls.gov/oes
+            </a>
+          </p>
 
           <SectionTitle>8 career pools covered in one zero-AI studio</SectionTitle>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -48,7 +48,8 @@ function readUrlState(search: string) {
   const n = Number(params.get("n"));
   const count = (COUNTS as readonly number[]).includes(n) ? n : DEFAULT_COUNT;
   const keys = decodeShareKeys(params.get("r") ?? "");
-  return { state, count, keys };
+  const flagOnly = params.get("flags") === "1";
+  return { state, count, keys, flagOnly };
 }
 
 const readSearch = () => window.location.search;
@@ -95,11 +96,21 @@ export default function RandomCountryGenerator() {
   const [cardBusy, setCardBusy] = useState(false);
   const [cardMsg, setCardMsg] = useState("");
   const [spinLockH, setSpinLockH] = useState<number | null>(null);
+  const [flagDraft, setFlagOnly] = useState<boolean>();
+  const [revealed, setRevealed] = useState<ReadonlySet<string>>(() => new Set());
   const stageRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number>(0);
 
   const state = stateDraft ?? restored.state;
   const count = countDraft ?? restored.count;
+  // Flag-only mode: show just the flag, country name stays hidden until the player taps Reveal.
+  const flagOnly = flagDraft ?? restored.flagOnly;
+  const isHidden = (key: string) => flagOnly && !revealed.has(key);
+  const reveal = (key: string) => {
+    playToyClick();
+    setRevealed((prev) => new Set(prev).add(key));
+    track("generator_flag_reveal", { tool_type: TOOL, locale: "en" });
+  };
   const results = resultDraft ?? shared;
   const used = useMemo(() => usedDraft ?? shared.map(({ key }) => key), [usedDraft, shared]);
   const size = useMemo(() => countryGenerator.poolSize(state), [state]);
@@ -124,6 +135,7 @@ export default function RandomCountryGenerator() {
     for (const g of countryFilters) if (nextState[g.id]?.length) params.set(g.id, nextState[g.id].join(","));
     if (nextCount !== DEFAULT_COUNT) params.set("n", String(nextCount));
     if (nextResults.length) params.set("r", encodeShareKeys(nextResults.map((r) => r.key)));
+    if (new URLSearchParams(window.location.search).get("flags") === "1") params.set("flags", "1");
     const qs = params.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
   }, []);
@@ -135,6 +147,7 @@ export default function RandomCountryGenerator() {
       setSpinLockH(null);
       setResults(nextResults);
       setUsed(nextUsed);
+      setRevealed(new Set());
       setRollCount((c) => c + 1);
       setLandTick((t) => t + 1);
       setCardMsg("");
@@ -327,6 +340,30 @@ export default function RandomCountryGenerator() {
                 ))}
               </select>
             </label>
+            <button
+              type="button"
+              aria-pressed={flagOnly}
+              data-country-flag-only={flagOnly ? "true" : "false"}
+              onClick={() => {
+                playToyClick();
+                const next = !flagOnly;
+                setFlagOnly(next);
+                setRevealed(new Set());
+                const params = new URLSearchParams(window.location.search);
+                if (next) params.set("flags", "1");
+                else params.delete("flags");
+                const qs = params.toString();
+                window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+                track("generator_flag_only_toggle", { tool_type: TOOL, locale: "en", enabled: next ? "1" : "0" });
+              }}
+              className={`toy-press inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors ${
+                flagOnly
+                  ? "border-[var(--neon-cyan)] bg-[rgba(0,229,255,0.12)] text-[var(--neon-cyan)]"
+                  : "border-white/15 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/50"
+              }`}
+            >
+              <span aria-hidden="true">🏁</span> Flags only{flagOnly ? " ✓" : ""}
+            </button>
             <button type="button" onClick={run} disabled={size === 0} data-country-spin className="btn-generate toy-press disabled:opacity-40">
               <span aria-hidden="true">🌍</span> {spinning ? "Spinning…" : shown.length ? "Generate again" : "Generate"}
             </button>
@@ -356,9 +393,9 @@ export default function RandomCountryGenerator() {
                   Spinning world globe…
                 </p>
                 <p className="mt-1 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] break-words" style={{ fontFamily: "var(--font-display)" }}>
-                  {spotlight.title}
+                  {flagOnly ? "Which country is this?" : spotlight.title}
                 </p>
-                {spotlight.subtitle && <p className="mt-1 text-sm text-[var(--text-secondary)]">{spotlight.subtitle}</p>}
+                {!flagOnly && spotlight.subtitle && <p className="mt-1 text-sm text-[var(--text-secondary)]">{spotlight.subtitle}</p>}
               </div>
             </div>
           ) : shown.length === 0 ? (
@@ -400,7 +437,7 @@ export default function RandomCountryGenerator() {
             >
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
                 <div
-                  className="flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl text-5xl sm:text-6xl shadow-inner"
+                  className={`flex shrink-0 items-center justify-center rounded-2xl shadow-inner ${flagOnly ? "h-32 w-32 sm:h-36 sm:w-36 text-8xl" : "h-20 w-20 sm:h-24 sm:w-24 text-5xl sm:text-6xl"}`}
                   style={{ background: `${spotlightAccent}22`, border: `1px solid ${spotlightAccent}66` }}
                   aria-hidden="true"
                 >
@@ -409,9 +446,9 @@ export default function RandomCountryGenerator() {
                 <div className="min-w-0 flex-1 text-center sm:text-left">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                     <span className="inline-flex items-center rounded-full border border-[#f2d388]/55 bg-[#f2d388]/15 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#f2d388]">
-                      ✦ Passport Stamp · {spotlight.key}
+                      ✦ Passport Stamp{isHidden(spotlight.key) ? "" : ` · ${spotlight.key}`}
                     </span>
-                    {spotlightCountry && (
+                    {spotlightCountry && !isHidden(spotlight.key) && (
                       <span
                         className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
                         style={{ background: `${spotlightAccent}24`, color: spotlightAccent }}
@@ -420,13 +457,30 @@ export default function RandomCountryGenerator() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] break-words" style={{ fontFamily: "var(--font-display)" }}>
-                    <strong>{spotlight.emoji ? `${spotlight.emoji} ` : ""}{spotlight.title}</strong>
-                  </p>
-                  {spotlight.subtitle && <p className="mt-1 text-sm font-semibold text-[var(--neon-cyan)]">{spotlight.subtitle}</p>}
-                  {spotlight.detail && <p className="mt-1 text-sm text-[var(--text-secondary)]">{spotlight.detail}</p>}
+                  {isHidden(spotlight.key) ? (
+                    <div className="mt-2" data-country-flag-hidden="true">
+                      <p className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                        Which country is this?
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => reveal(spotlight.key)}
+                        className="toy-press mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--neon-cyan)]/50 bg-[rgba(0,229,255,0.1)] px-4 py-2 text-sm font-bold text-[var(--neon-cyan)]"
+                      >
+                        👀 Reveal country
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] break-words" style={{ fontFamily: "var(--font-display)" }}>
+                        <strong>{spotlight.emoji ? `${spotlight.emoji} ` : ""}{spotlight.title}</strong>
+                      </p>
+                      {spotlight.subtitle && <p className="mt-1 text-sm font-semibold text-[var(--neon-cyan)]">{spotlight.subtitle}</p>}
+                      {spotlight.detail && <p className="mt-1 text-sm text-[var(--text-secondary)]">{spotlight.detail}</p>}
+                    </>
+                  )}
                   <div className="mt-3.5 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                    <a
+                    {!isHidden(spotlight.key) && <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spotlight.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -434,7 +488,7 @@ export default function RandomCountryGenerator() {
                       className="toy-press inline-flex items-center gap-1.5 rounded-xl border border-[var(--neon-cyan)]/40 bg-[rgba(0,229,255,0.08)] px-3.5 py-1.5 text-xs font-semibold text-[var(--neon-cyan)] hover:bg-[rgba(0,229,255,0.16)] transition-colors"
                     >
                       🗺️ View on Map ↗
-                    </a>
+                    </a>}
                     <button
                       type="button"
                       onClick={savePassportCard}
@@ -457,12 +511,27 @@ export default function RandomCountryGenerator() {
                   className="toy-stamp-fly px-4 sm:px-5 py-3"
                   style={{ animationDelay: `${Math.min(idx, 8) * 35}ms` }}
                 >
-                  <p className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
-                    <strong>{r.emoji ? `${r.emoji} ` : ""}{r.title}</strong>
-                    {r.subtitle && <span className="text-xs font-normal text-[var(--neon-cyan)] ml-2 align-middle">{r.subtitle}</span>}
-                  </p>
-                  {r.detail && <p className="text-sm text-[var(--text-secondary)] mt-0.5 whitespace-pre-line">{r.detail}</p>}
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                  {isHidden(r.key) ? (
+                    <div className="flex items-center gap-4" data-country-flag-hidden="true">
+                      <span className="text-5xl leading-none" role="img" aria-label={`Flag #${idx + 1}`}>{r.emoji ?? "🏳️"}</span>
+                      <button
+                        type="button"
+                        onClick={() => reveal(r.key)}
+                        className="toy-press inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--neon-cyan)]/45 px-3.5 py-1.5 text-sm font-semibold text-[var(--neon-cyan)]"
+                      >
+                        👀 Reveal
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                        <strong>{r.emoji ? `${r.emoji} ` : ""}{r.title}</strong>
+                        {r.subtitle && <span className="text-xs font-normal text-[var(--neon-cyan)] ml-2 align-middle">{r.subtitle}</span>}
+                      </p>
+                      {r.detail && <p className="text-sm text-[var(--text-secondary)] mt-0.5 whitespace-pre-line">{r.detail}</p>}
+                    </>
+                  )}
+                  <div className={`mt-2 flex flex-wrap items-center gap-2 ${isHidden(r.key) ? "hidden" : ""}`}>
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.title)}`}
                       target="_blank"
