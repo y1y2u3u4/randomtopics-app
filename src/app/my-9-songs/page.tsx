@@ -44,7 +44,7 @@ export default function MyNineSongsPage() {
       description={DESCRIPTION}
       updated="2026-11-03"
       faq={FAQ}
-      related={[{ href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/friends-wrapped", label: "Friends Wrapped ideas" }]}
+      related={[{ href: "/random-song-generator", label: "Random song generator" }, { href: "/my-9-albums", label: "My 9 Albums" }, { href: "/my-9-artists", label: "My 9 Artists" }, { href: "/my-9-movies", label: "My 9 Movies" }, { href: "/my-9-shows", label: "My 9 Shows" }, { href: "/my-9-grid", label: "My 9 grid from your own pictures" }, { href: "/friends-wrapped", label: "Friends Wrapped ideas" }]}
       inShort="Search any song, tap nine tracks into the 3×3 grid, reorder them, and download a 1080×1080 PNG or a story-size image with song titles as captions. Cover art comes from the iTunes catalog; upload your own picture for anything missing."
       afterTool={<NineGridExamples kind="songs" path={PATH} examples={EXAMPLES.songs} />}
       content={

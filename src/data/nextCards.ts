@@ -323,4 +323,5 @@ NEXT_STEPS["/morse-code-generator"] = { next: t("/pixel-font-generator", "Make 8
 NEXT_STEPS["/tier-list-maker"] = { next: t("/bracket-maker", "Run a 2–64 team tournament bracket", "🏆"), collection: t("/ship-tier-list", "Rank fandom ships & romance tropes", "💞") };
 NEXT_STEPS["/raffle-ticket-maker"] = { next: t("/raffle-wheel", "Spin the raffle wheel to draw a winner", "🎡"), collection: t("/random-number-generator", "Draw a random winning ticket number", "🔢") };
 NEXT_STEPS["/ambigram-generator"] = { next: t("/ascii-art-generator", "Turn words into 8-font FIGlet ASCII banners", "⌨️"), collection: t("/pixel-font-generator", "Export crisp 8-bit bitmap PNG text", "👾") };
+NEXT_STEPS["/random-song-generator"] = { next: t("/random-album-generator", "Go deeper with a random full album", "💿"), collection: t("/my-9-songs", "Put your 9 favorite songs in a grid", "🎵") };
 NEXT_STEPS["/random-job-generator"] = { next: t("/random-character-generator", "Build a complete character around this career", "🎭"), collection: t("/story-prompt-generator", "Drop your character into a fresh story prompt", "📖") };

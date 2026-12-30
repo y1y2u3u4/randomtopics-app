@@ -92,6 +92,7 @@ export default function MixtapeForYouPage() {
       faq={FAQ}
       related={[
         { href: "/random-album-generator", label: "Random album generator" },
+        { href: "/random-song-generator", label: "Random song generator" },
         { href: "/my-9-songs", label: "My 9 songs grid" },
         { href: "/my-9-albums", label: "My 9 albums grid" },
         { href: "/my-9-artists", label: "My 9 artists grid" },

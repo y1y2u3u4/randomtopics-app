@@ -100,6 +100,7 @@ export default function RandomAlbumGeneratorPage() {
       related={[
         { href: "/my-9-albums", label: "My 9 Albums 3×3 grid maker" },
         { href: "/my-9-songs", label: "My 9 Songs grid" },
+        { href: "/random-song-generator", label: "Random song generator" },
         { href: "/my-9-artists", label: "My 9 Artists grid" },
         { href: "/mixtape-for-you", label: "Mixtape for You cassette maker" },
         { href: "/random-movie-generator", label: "Random movie generator" },

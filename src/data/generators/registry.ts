@@ -1653,6 +1653,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Job Generator" },
     detail: { en: "Roll 1–20 real, unusual, or fantasy jobs with US salary ranges, spin wheel & Character Mode" },
   },
+  {
+    href: "/random-song-generator",
+    emoji: "🎵",
+    label: { en: "Random Song Generator" },
+    detail: { en: "Pick 1–10 real songs by decade, genre, mood or artist, Taylor Swift mode & song words" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

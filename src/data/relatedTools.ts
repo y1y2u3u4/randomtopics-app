@@ -334,6 +334,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/raffle-ticket-maker", label: "Raffle Ticket Maker", emoji: "🎟️", blurb: "Create printable sequential raffle tickets (up to 500) with 4 presets, tear stubs & PDF/PNG export", groups: ["party", "classroom", "creative"] },
   { href: "/ambigram-generator", label: "Ambigram Generator", emoji: "🔄", blurb: "Zero-AI 180° rotational ambigram studio for 1 or 2 words in 3 styles with spring flip & watermark-free SVG/PNG export", groups: ["text", "creative"] },
   { href: "/random-job-generator", label: "Random Job Generator", emoji: "💼", blurb: "Roll 1–20 real, unusual, or fantasy careers with US salary ranges, physics spin wheel, Character Mode & 1080×1350 PNG card", groups: ["creative", "names", "party"] },
+  { href: "/random-song-generator", label: "Random Song Generator", emoji: "🎵", blurb: "Pick 1–10 real songs by decade, genre, mood or artist", groups: ["party", "my9"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */
