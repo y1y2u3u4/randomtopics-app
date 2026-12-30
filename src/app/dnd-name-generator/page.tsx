@@ -69,6 +69,8 @@ export default function DndNameGeneratorPage() {
       updated="2026-10-10"
       faq={FAQ}
       related={[
+        { href: "/tiefling-name-generator", label: "Tiefling name generator" },
+        { href: "/wow-name-generator", label: "WoW name generator" },
         { href: "/demon-name-generator", label: "Demon name generator" },
         { href: "/druid-name-generator", label: "Druid name generator" },
         { href: "/dnd-loot-generator", label: "D&D loot generator" },

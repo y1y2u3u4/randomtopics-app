@@ -138,6 +138,8 @@ export default function RomanNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/greek-name-generator", label: "Greek name generator" },
+        { href: "/medieval-name-generator", label: "Medieval name generator" },
         { href: "/italian-name-generator", label: "Italian name generator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
         { href: "/god-name-generator", label: "God name generator" },

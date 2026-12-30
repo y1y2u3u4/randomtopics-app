@@ -1493,6 +1493,30 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "Original Panem names by district, gender & style" },
   },
   {
+    href: "/wow-name-generator",
+    emoji: "⚔️",
+    label: { en: "WoW Name Generator" },
+    detail: { en: "First & last names for 18 races, 12 letters or fewer" },
+  },
+  {
+    href: "/medieval-name-generator",
+    emoji: "🏰",
+    label: { en: "Medieval Name Generator" },
+    detail: { en: "Real first names by region & rank, with meanings" },
+  },
+  {
+    href: "/tiefling-name-generator",
+    emoji: "😈",
+    label: { en: "Tiefling Name Generator" },
+    detail: { en: "Infernal-style & virtue names with character hooks" },
+  },
+  {
+    href: "/greek-name-generator",
+    emoji: "🏺",
+    label: { en: "Greek Name Generator" },
+    detail: { en: "Ancient & modern names in Greek letters, with meanings" },
+  },
+  {
     href: "/podcast-name-generator",
     emoji: "🎙️",
     label: { en: "Podcast Name Generator" },

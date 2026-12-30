@@ -141,6 +141,7 @@ export default function DemonNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/tiefling-name-generator", label: "Tiefling name generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
         { href: "/vampire-name-generator", label: "Vampire name generator" },
         { href: "/dragon-name-generator", label: "Dragon name generator" },

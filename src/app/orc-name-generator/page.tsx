@@ -82,6 +82,7 @@ export default function OrcNameGeneratorPage() {
         </>
       }
       related={[
+        { href: "/wow-name-generator", label: "WoW name generator" },
         { href: "/fantasy-name-generator", label: "Fantasy name generator" },
         { href: "/username-generator", label: "Username generator" },
         { href: "/dnd-name-generator", label: "D&D name generator" },
