@@ -36,6 +36,7 @@ export const sitemapAdditions = [
   "/ist-to-est",
   "/es/ruleta-de-preguntas",
   "/ambigram-generator",
+  "/random-job-generator",
   "/hieroglyphics-translator",
   ...partyPaths,
   ...evergreenPaths,

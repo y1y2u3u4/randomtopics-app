@@ -438,6 +438,7 @@
  "/random-food-generator",
  "/random-historical-event-generator",
  "/random-idea-generator",
+ "/random-job-generator",
  "/random-learning-topic-generator",
  "/random-letter-generator",
  "/random-marvel-character-generator",

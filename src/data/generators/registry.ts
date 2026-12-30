@@ -1647,6 +1647,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Ambigram Generator" },
     detail: { en: "180° rotational ambigrams for 1 or 2 words in 3 vector styles with spring flip & watermark-free SVG/PNG" },
   },
+  {
+    href: "/random-job-generator",
+    emoji: "💼",
+    label: { en: "Random Job Generator" },
+    detail: { en: "Roll 1–20 real, unusual, or fantasy jobs with US salary ranges, spin wheel & Character Mode" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
