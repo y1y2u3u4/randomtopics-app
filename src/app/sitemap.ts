@@ -325,6 +325,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/podcast-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-21" });
   entries.push({ path: "/hunger-games-district-quiz", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-23" });
   entries.push({ path: "/hunger-games-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-21" });
+  entries.push({ path: "/wow-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
+  entries.push({ path: "/medieval-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
+  entries.push({ path: "/tiefling-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
+  entries.push({ path: "/greek-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
   entries.push({ path: "/random-flower-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-22" });
   entries.push({ path: "/bakery-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-22" });
   entries.push({ path: "/random-dessert-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-23" });

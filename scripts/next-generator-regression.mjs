@@ -51,6 +51,7 @@ const expected = [
   "/french-name-generator",
   "/god-name-generator",
   "/gpa-calculator",
+  "/greek-name-generator",
   "/heads-or-tails",
   "/hours-from-now-calculator",
   "/hunger-games-district-quiz",
@@ -67,6 +68,7 @@ const expected = [
   "/last-name-generator",
   "/loan-calculator",
   "/march-madness-bracket-generator",
+  "/medieval-name-generator",
   "/middle-name-generator",
   "/mortgage-calculator",
   "/my-9-manga",
@@ -124,6 +126,7 @@ const expected = [
   "/surname-generator",
   "/team-name-generator",
   "/this-or-that",
+  "/tiefling-name-generator",
   "/time-duration-calculator",
   "/time-zone-converter",
   "/tip-calculator",
@@ -134,6 +137,7 @@ const expected = [
   "/village-name-generator",
   "/wavelength-game",
   "/witch-name-generator",
+  "/wow-name-generator",
   "/yes-or-no-wheel",
 ];
 assert.deepEqual(Object.keys(NEXT_GENERATORS).sort(), expected);
