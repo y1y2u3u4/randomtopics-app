@@ -439,6 +439,7 @@
  "/random-historical-event-generator",
  "/random-idea-generator",
  "/random-job-generator",
+ "/random-song-generator",
  "/random-learning-topic-generator",
  "/random-letter-generator",
  "/random-marvel-character-generator",

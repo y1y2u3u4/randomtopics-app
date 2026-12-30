@@ -31,7 +31,8 @@ export type ToyPlayNextRoute =
   | "/english-name-generator"
   | "/random-object-generator"
   | "/random-state-generator"
-  | "/random-job-generator";
+  | "/random-job-generator"
+  | "/random-song-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -698,6 +699,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "📖",
       title: "Story Prompts",
       tagline: "Original plots by genre & age",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-song-generator": [
+    {
+      href: "/random-album-generator",
+      emoji: "💿",
+      title: "Random Album",
+      tagline: "A classic record by decade",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/my-9-songs",
+      emoji: "🎵",
+      title: "My 9 Songs",
+      tagline: "Your favorites in a 3×3 grid",
+      accent: "#ffe234",
+    },
+    {
+      href: "/band-name-generator",
+      emoji: "🎸",
+      title: "Band Names",
+      tagline: "Name your band in one click",
       accent: "#ff2d78",
     },
   ],
