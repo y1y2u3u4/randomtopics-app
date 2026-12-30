@@ -36,7 +36,12 @@ export type ToyPlayNextRoute =
   | "/mixtape-for-you"
   | "/my-9-songs"
   | "/band-name-generator"
-  | "/random-album-generator";
+  | "/random-album-generator"
+  | "/random-wheel"
+  | "/random-pokemon-generator"
+  | "/random-animal-generator"
+  | "/random-city-generator"
+  | "/random-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -819,6 +824,121 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Mixtape for You",
       tagline: "Flip-side cassette playlist card",
       accent: "#ff2d78",
+    },
+  ],
+  "/random-wheel": [
+    {
+      href: "/wheel-of-names",
+      emoji: "🎡",
+      title: "Wheel of Names",
+      tagline: "Custom names, weights & CSV import",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/coin-flip",
+      emoji: "🪙",
+      title: "3D Coin Flip",
+      tagline: "50/50 physics toss + streak counter",
+      accent: "#ffe234",
+    },
+    {
+      href: "/dice-roller",
+      emoji: "🎲",
+      title: "Dice Roller",
+      tagline: "Roll d4–d100 dice with instant totals",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-pokemon-generator": [
+    {
+      href: "/random-marvel-character-generator",
+      emoji: "🦸",
+      title: "Marvel Character",
+      tagline: "Spin 100+ heroes, villains & cards",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-animal-generator",
+      emoji: "🦊",
+      title: "Random Animal",
+      tagline: "380+ illustrated wildlife cards",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-superpower-generator",
+      emoji: "⚡",
+      title: "Superpower Picker",
+      tagline: "Roll powers, limits & hero combos",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-animal-generator": [
+    {
+      href: "/random-pokemon-generator",
+      emoji: "🔮",
+      title: "Random Pokémon",
+      tagline: "Roll a 6-Pokémon dream squad",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-bird-generator",
+      emoji: "🦜",
+      title: "Random Bird",
+      tagline: "Wild birds with habitats & facts",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-drawing-generator",
+      emoji: "✏️",
+      title: "Drawing Ideas",
+      tagline: "Instant sketch & character prompts",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-city-generator": [
+    {
+      href: "/time-zone-converter",
+      emoji: "🕒",
+      title: "Time Zone Converter",
+      tagline: "Compare local times across cities",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-country-generator",
+      emoji: "🌍",
+      title: "Random Country",
+      tagline: "195 UN nations & flag quiz mode",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-state-generator",
+      emoji: "🗺️",
+      title: "Random US State",
+      tagline: "50 states, capitals & quick trivia",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-name-generator": [
+    {
+      href: "/last-name-generator",
+      emoji: "📜",
+      title: "Last Name Generator",
+      tagline: "485 real surnames + meanings",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ story & RPG character aliases",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-city-generator",
+      emoji: "🏙️",
+      title: "Random City",
+      tagline: "339 world cities & boarding pass",
+      accent: "#ffe234",
     },
   ],
 };

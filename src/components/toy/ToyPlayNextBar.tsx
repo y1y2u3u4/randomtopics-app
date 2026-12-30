@@ -43,7 +43,7 @@ export default function ToyPlayNextBar({
         <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--neon-cyan)]">
           {heading}
         </p>
-        <span className="text-[11px] text-[var(--text-secondary)]">
+        <span className="text-[11px] text-[#b4bfd8]">
           {locale === "es" ? "3 juegos rápidos →" : "3 quick toys →"}
         </span>
       </div>
@@ -55,11 +55,19 @@ export default function ToyPlayNextBar({
             data-toy-next-card={item.href}
             onClick={() => {
               playToyClick();
+              const slot = `toy_next_${idx + 1}`;
               track("toy_next_click", {
                 tool_type: toolType,
                 from,
                 target_path: item.href,
-                slot: `toy_next_${idx + 1}`,
+                slot,
+                locale,
+              });
+              track("keep_playing_click", {
+                tool_type: toolType,
+                from,
+                target_path: item.href,
+                slot,
                 locale,
               });
             }}
@@ -79,13 +87,13 @@ export default function ToyPlayNextBar({
               <span className="block truncate text-sm font-bold leading-tight text-[var(--text-primary)] group-hover:text-[var(--neon-cyan)]">
                 {item.title}
               </span>
-              <span className="mt-0.5 block truncate text-xs leading-tight text-[var(--text-secondary)]">
+              <span className="mt-0.5 block truncate text-xs leading-tight text-[#b4bfd8]">
                 {item.tagline}
               </span>
             </span>
             <span
               aria-hidden="true"
-              className="shrink-0 text-sm font-bold text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--neon-cyan)]"
+              className="shrink-0 text-sm font-bold text-[#9aa5c2] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--neon-cyan)]"
             >
               →
             </span>

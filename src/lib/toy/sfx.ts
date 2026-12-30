@@ -166,3 +166,26 @@ export function playToyWin(): void {
     /* decorative */
   }
 }
+
+/** Tactile low-pitch ink-stamp thump for passport/boarding-pass landings. */
+export function playToyStamp(): void {
+  if (!isToySfxEnabled()) return;
+  const ctx = ensureContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.exponentialRampToValueAtTime(64, now + 0.085);
+    gain.gain.setValueAtTime(0.11, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.095);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.1);
+  } catch {
+    /* decorative */
+  }
+}
