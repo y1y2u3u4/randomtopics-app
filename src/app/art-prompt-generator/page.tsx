@@ -143,6 +143,7 @@ export default function ArtPromptGeneratorPage() {
       }
       related={[
         { href: "/random-bird-generator", label: "Random bird generator" },
+        { href: "/random-job-generator", label: "Random job generator" },
         { href: "/random-thing-generator", label: "Random thing generator" },
         { href: "/random-drawing-generator", label: "Random drawing generator" },
         { href: "/story-prompt-generator", label: "Story prompt generator" },
@@ -225,6 +226,10 @@ export default function ArtPromptGeneratorPage() {
             , or{" "}
             <a href="/ai-prompt-generator" className={linkClass}>
               AI prompt generator
+            </a>
+            , or roll distinctive costumes and props with the{" "}
+            <a href="/random-job-generator" className={linkClass}>
+              random job generator
             </a>
             .
           </p>

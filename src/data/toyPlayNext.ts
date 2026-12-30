@@ -30,7 +30,8 @@ export type ToyPlayNextRoute =
   | "/cursed-text-generator"
   | "/english-name-generator"
   | "/random-object-generator"
-  | "/random-state-generator";
+  | "/random-state-generator"
+  | "/random-job-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -674,6 +675,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🧭",
       title: "Random Place",
       tagline: "Spin real-world destinations",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-job-generator": [
+    {
+      href: "/random-character-generator",
+      emoji: "🎭",
+      title: "Random Character",
+      tagline: "Full OC name, traits & secret",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-person-generator",
+      emoji: "🪪",
+      title: "Random Person",
+      tagline: "Instant profiles, age & habits",
+      accent: "#ffe234",
+    },
+    {
+      href: "/story-prompt-generator",
+      emoji: "📖",
+      title: "Story Prompts",
+      tagline: "Original plots by genre & age",
       accent: "#ff2d78",
     },
   ],

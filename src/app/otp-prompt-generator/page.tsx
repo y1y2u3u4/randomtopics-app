@@ -137,6 +137,7 @@ export default function OtpPromptGeneratorPage() {
       }
       related={[
         { href: "/art-prompt-generator", label: "Art prompt generator" },
+        { href: "/random-job-generator", label: "Random job generator" },
         { href: "/story-prompt-generator", label: "Story prompt generator" },
         { href: "/ship-dynamic-template", label: "Ship dynamic template" },
         { href: "/ship-tier-list", label: "Ship tier list maker" },
@@ -222,6 +223,10 @@ export default function OtpPromptGeneratorPage() {
             , or set their romance inside a custom realm using our{" "}
             <a href="/fantasy-city-name-generator" className={linkClass}>
               fantasy city name generator
+            </a>{" "}
+            and give both leads memorable careers with the{" "}
+            <a href="/random-job-generator" className={linkClass}>
+              random job generator
             </a>
             .
           </p>
