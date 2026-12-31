@@ -42,7 +42,8 @@ export type ToyPlayNextRoute =
   | "/random-animal-generator"
   | "/random-city-generator"
   | "/random-name-generator"
-  | "/round-robin-generator";
+  | "/round-robin-generator"
+  | "/online-scoreboard";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -962,6 +963,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🎡",
       title: "Random Wheel",
       tagline: "Spin to draw seeds or tiebreakers",
+      accent: "#ff2d78",
+    },
+  ],
+  "/online-scoreboard": [
+    {
+      href: "/round-robin-generator",
+      emoji: "🔄",
+      title: "Round Robin Generator",
+      tagline: "Build fair 2–32 team league schedules",
+      accent: "#ffe234",
+    },
+    {
+      href: "/countdown-timer",
+      emoji: "⏱️",
+      title: "Countdown Timer",
+      tagline: "Fullscreen & multi-timer game clocks",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-team-generator",
+      emoji: "👥",
+      title: "Random Team Generator",
+      tagline: "Split players into balanced squads",
       accent: "#ff2d78",
     },
   ],

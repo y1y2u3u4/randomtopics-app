@@ -1689,6 +1689,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Round Robin Generator" },
     detail: { en: "2–32 team single/double round robin schedules, auto BYE, live standings & watermark-free CSV/PNG/Print" },
   },
+  {
+    href: "/online-scoreboard",
+    emoji: "🔢",
+    label: { en: "Online Scoreboard" },
+    detail: { en: "Free fullscreen flip-card scoreboard for 2–8 teams with countdown buzzer, undo, local save & PNG export" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

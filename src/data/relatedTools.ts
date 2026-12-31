@@ -340,6 +340,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/random-job-generator", label: "Random Job Generator", emoji: "💼", blurb: "Roll 1–20 real, unusual, or fantasy careers with US salary ranges, physics spin wheel, Character Mode & 1080×1350 PNG card", groups: ["creative", "names", "party"] },
   { href: "/random-song-generator", label: "Random Song Generator", emoji: "🎵", blurb: "Pick 1–10 real songs by decade, genre, mood or artist", groups: ["party", "my9"] },
   { href: "/round-robin-generator", label: "Round Robin Generator", emoji: "🔄", blurb: "2–32 team single or double round robin schedule maker with auto BYE, live standings & watermark-free CSV/PNG/Print", groups: ["party", "classroom"] },
+  { href: "/online-scoreboard", label: "Online Scoreboard", emoji: "🔢", blurb: "Free fullscreen flip-card scoreboard for 2–8 teams with countdown clock, buzzer, undo, local auto-save & 1080×1350 PNG card", groups: ["party", "classroom"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

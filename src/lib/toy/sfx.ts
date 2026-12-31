@@ -189,3 +189,31 @@ export function playToyStamp(): void {
     /* decorative */
   }
 }
+
+/** Crisp scoreboard countdown-zero arena buzzer horn (respects global muted-by-default toggle). */
+export function playToyBuzzer(): void {
+  if (!isToySfxEnabled()) return;
+  const ctx = ensureContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    // Dual-detuned sawtooth/square chord through gentle envelope for unmistakable game-clock horn.
+    const freqs = [174.61, 220.0, 261.63];
+    freqs.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx === 0 ? "sawtooth" : "square";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(idx === 0 ? 0.065 : 0.04, now + 0.025);
+      gain.gain.setValueAtTime(idx === 0 ? 0.065 : 0.04, now + 0.56);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.75);
+    });
+  } catch {
+    /* decorative */
+  }
+}
