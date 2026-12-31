@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { germanFilters, germanGenerator } from "@/lib/generators/germanNames";
 
 export default function GermanNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="german_name_generator"
-      locale="en"
+      playNextRoute="/german-name-generator"
+      playNextHeading="Play Next · More Historical & European Name Tools"
+      theme="german"
+      badgeEmoji="🏰"
+      badgeLabel="German Era Name Studio"
       strings={GENERATOR_STRINGS_EN}
       filters={germanFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function GermanNameGenerator() {
       poolSize={germanGenerator.poolSize}
       generate={germanGenerator.generate}
       resolve={germanGenerator.resolve}
-      layout="list"
     />
   );
 }

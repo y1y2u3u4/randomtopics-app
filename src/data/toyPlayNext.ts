@@ -43,7 +43,11 @@ export type ToyPlayNextRoute =
   | "/random-city-generator"
   | "/random-name-generator"
   | "/round-robin-generator"
-  | "/online-scoreboard";
+  | "/online-scoreboard"
+  | "/nickname-generator"
+  | "/german-name-generator"
+  | "/random-word-generator"
+  | "/random-person-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -987,6 +991,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Random Team Generator",
       tagline: "Split players into balanced squads",
       accent: "#ff2d78",
+    },
+  ],
+  "/nickname-generator": [
+    {
+      href: "/username-generator",
+      emoji: "🎮",
+      title: "Username Generator",
+      tagline: "Clean handles for socials & games",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/aesthetic-username-generator",
+      emoji: "🌸",
+      title: "Aesthetic Usernames",
+      tagline: "Soft & cute handles for IG/TikTok",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-name-generator",
+      emoji: "🪪",
+      title: "Random Name Picker",
+      tagline: "First & last names from 24 countries",
+      accent: "#ffe234",
+    },
+  ],
+  "/german-name-generator": [
+    {
+      href: "/french-name-generator",
+      emoji: "⚜️",
+      title: "French Name Generator",
+      tagline: "Classic & modern French names + meanings",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/english-name-generator",
+      emoji: "👑",
+      title: "English Name Studio",
+      tagline: "British & American names by era",
+      accent: "#ffe234",
+    },
+    {
+      href: "/viking-name-generator",
+      emoji: "🪓",
+      title: "Viking Name Generator",
+      tagline: "Old Norse clans, warriors & sagas",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-word-generator": [
+    {
+      href: "/random-letter-generator",
+      emoji: "🔤",
+      title: "Random Letter Picker",
+      tagline: "Spin A–Z tiles for word games",
+      accent: "#ffe234",
+    },
+    {
+      href: "/charades",
+      emoji: "🎭",
+      title: "Charades Generator",
+      tagline: "621 act-out prompts + live timer",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/scattergories-list-generator",
+      emoji: "📋",
+      title: "Scattergories Lists",
+      tagline: "12 categories + letter & countdown",
+      accent: "#00e5ff",
+    },
+  ],
+  "/random-person-generator": [
+    {
+      href: "/random-character-generator",
+      emoji: "🎭",
+      title: "Random Character",
+      tagline: "Full story sheet with flaw & arc",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/nickname-generator",
+      emoji: "✨",
+      title: "Nickname Generator",
+      tagline: "150+ cute, funny & cool nicknames",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/oc-name-generator",
+      emoji: "🎨",
+      title: "OC Name Studio",
+      tagline: "Original names, quirks & palettes",
+      accent: "#ffe234",
     },
   ],
 };

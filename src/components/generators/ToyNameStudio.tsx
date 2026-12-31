@@ -15,12 +15,14 @@ import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sf
 import {
   exportToyCardBlob,
   renderEnglishNameCardBlob,
+  renderGermanNameCardBlob,
   renderLastNameCardBlob,
   renderOcCardBlob,
+  renderRandomPersonCardBlob,
   renderWomanNameCardBlob,
 } from "@/lib/toy/shareCard";
 
-export type ToyNameTheme = "last_name" | "oc" | "woman" | "english";
+export type ToyNameTheme = "last_name" | "oc" | "woman" | "english" | "german" | "person";
 
 export interface ToyNameStudioProps {
   toolType: string;
@@ -203,7 +205,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                   ? ["#ff6ba8", "#ffe234", "#b14eff", "#00e5ff"]
                   : theme === "english"
                     ? ["#34d399", "#ffe234", "#00e5ff", "#f8fafc"]
-                    : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
+                    : theme === "german"
+                      ? ["#facc15", "#e11d48", "#38bdf8", "#f8fafc"]
+                      : theme === "person"
+                        ? ["#00e5ff", "#ffe234", "#34d399", "#ff2d78"]
+                        : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
           });
         }
       };
@@ -335,7 +341,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
             ? await renderWomanNameCardBlob(payload)
             : theme === "english"
               ? await renderEnglishNameCardBlob(payload)
-              : await renderLastNameCardBlob(payload);
+              : theme === "german"
+                ? await renderGermanNameCardBlob(payload)
+                : theme === "person"
+                  ? await renderRandomPersonCardBlob(payload)
+                  : await renderLastNameCardBlob(payload);
 
       const leadSlug = targetList[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "names";
       const filePrefix =
@@ -345,11 +355,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
             ? "woman-names"
             : theme === "english"
               ? "english-names"
-              : "last-names";
+              : theme === "german"
+                ? "german-names"
+                : theme === "person"
+                  ? "person-dossier"
+                  : "last-names";
       const res = await exportToyCardBlob(
         blob,
         `${leadSlug}-${filePrefix}-1080x1350.png`,
-        `${targetList[0].title} — generated name card`,
+        `${targetList[0].title} — generated ${theme === "person" ? "character dossier" : "name"} card`,
       );
       if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
         setCardMsg("PNG saved ✓");
@@ -420,7 +434,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                 ? "Sample picks · press Generate"
                 : isRolling
                   ? "Shuffling cards…"
-                  : `Roll #${Math.max(1, rollNumber)} · ${results.length} ${results.length === 1 ? "name" : "names"}`}
+                  : `Roll #${Math.max(1, rollNumber)} · ${results.length} ${
+                      theme === "person"
+                        ? results.length === 1
+                          ? "person"
+                          : "people"
+                        : results.length === 1
+                          ? "name"
+                          : "names"
+                    }`}
             </p>
             <p className="hidden sm:block text-xs text-[var(--text-secondary)] shrink-0">
               Tap ☆ Save on any card to shortlist

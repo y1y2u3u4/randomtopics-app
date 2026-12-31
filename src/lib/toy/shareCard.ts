@@ -5179,6 +5179,549 @@ export async function renderMy9SongsCardBlob(input: My9SongsCardInput): Promise<
   return canvasToPngBlob(canvas);
 }
 
+// ═════════════════════════════════════════════════════════════════════════════
+// Pool A High-Impression Retention Upgrade (Item #2595)
+// 100% Zero-Watermark 1080x1350 Vertical PNG Cards for:
+//   1. /nickname-generator
+//   2. /german-name-generator
+//   3. /random-word-generator
+//   4. /random-person-generator
+// ═════════════════════════════════════════════════════════════════════════════
+
+export interface NicknameCardEntry {
+  nickname: string;
+  style: string;
+  vibe: string;
+  note?: string;
+}
+
+export interface NicknameShareCardInput {
+  entries: readonly NicknameCardEntry[];
+  baseName?: string;
+  isShortlist?: boolean;
+  styleLabel?: string;
+  rollNumber?: number;
+}
+
+const NICKNAME_STYLE_COLORS: Record<string, { bg: string; border: string; text: string }> = {
+  Cute: { bg: "rgba(244,114,182,0.18)", border: "#f472b6", text: "#fbcfe8" },
+  Funny: { bg: "rgba(251,191,36,0.18)", border: "#fbbf24", text: "#fef08a" },
+  Gaming: { bg: "rgba(167,139,250,0.18)", border: "#a78bfa", text: "#ddd6fe" },
+  Cool: { bg: "rgba(56,189,248,0.18)", border: "#38bdf8", text: "#bae6fd" },
+  "Best Friend": { bg: "rgba(52,211,153,0.18)", border: "#34d399", text: "#a7f3d0" },
+};
+
+export async function renderNicknameCardBlob(input: NicknameShareCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.entries.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090a18");
+  bg.addColorStop(0.5, "#171133");
+  bg.addColorStop(1, "#0b1326");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.78, 220, 20, w * 0.78, 220, 480);
+  glow.addColorStop(0, "rgba(0,229,255,0.24)");
+  glow.addColorStop(0.55, "rgba(255,45,120,0.14)");
+  glow.addColorStop(1, "rgba(9,10,24,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(0,229,255,0.34)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 26px ${family}`;
+  const eyebrow = input.isShortlist
+    ? "SAVED NICKNAME SHORTLIST"
+    : input.baseName
+      ? `CUSTOM NICKNAMES FOR ${input.baseName.toUpperCase()}`
+      : `NICKNAME FORGE  ·  ROLL #${Math.max(1, input.rollNumber ?? 1)}`;
+  ctx.fillText(eyebrow, w / 2, 118);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 62px ${family}`;
+  const titleText = input.baseName ? `${input.baseName}'s Top Picks` : "Top Nickname Picks";
+  ctx.fillText(wrapCanvasLines(ctx, titleText, w - 180, 1)[0] ?? titleText, w / 2, 194);
+
+  const shown = input.entries.slice(0, 5);
+  const rowGap = 20;
+  const rowH = shown.length <= 4 ? 196 : 162;
+  let y = 266;
+
+  for (const item of shown) {
+    const palette = NICKNAME_STYLE_COLORS[item.style] ?? NICKNAME_STYLE_COLORS.Cool;
+    roundRectPath(ctx, 84, y, w - 168, rowH, 28);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Accent bar left
+    roundRectPath(ctx, 84, y, 14, rowH, 10);
+    ctx.fillStyle = palette.border;
+    ctx.fill();
+
+    // Style pill right
+    ctx.font = `800 22px ${family}`;
+    const pillW = Math.min(220, ctx.measureText(item.style).width + 36);
+    roundRectPath(ctx, w - 110 - pillW, y + 26, pillW, 40, 20);
+    ctx.fillStyle = palette.bg;
+    ctx.fill();
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = palette.text;
+    ctx.fillText(item.style, w - 110 - pillW / 2, y + 47);
+
+    // Nickname headline
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${item.nickname.length > 20 ? 38 : 44}px ${family}`;
+    const nickLine = wrapCanvasLines(ctx, item.nickname, w - 260 - pillW, 1)[0] ?? item.nickname;
+    ctx.fillText(nickLine, 124, y + 54);
+
+    // Vibe + note
+    ctx.fillStyle = "#00e5ff";
+    ctx.font = `700 24px ${family}`;
+    const subLine = item.note ? `${item.vibe}  ·  ${item.note}` : item.vibe;
+    const wrapped = wrapCanvasLines(ctx, subLine, w - 240, shown.length <= 4 ? 2 : 1);
+    wrapped.forEach((line, idx) => {
+      ctx.fillStyle = idx === 0 ? "#cbd5e1" : "#94a3b8";
+      ctx.fillText(line, 124, y + 108 + idx * 34);
+    });
+
+    y += rowH + rowGap;
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 130, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,229,255,0.3)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 22px ${family}`;
+  const footerLabel = `${input.entries.length} ${input.entries.length === 1 ? "NICKNAME" : "NICKNAMES"}  ·  ${(input.styleLabel ?? "ALL STYLES").toUpperCase()}`;
+  ctx.fillText(footerLabel, w / 2, h - 99);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface StudioListCardInput {
+  entries: readonly { title: string; subtitle?: string; detail?: string }[];
+  isShortlist?: boolean;
+  filterLabel?: string;
+  rollNumber?: number;
+}
+
+export async function renderGermanNameCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.entries.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1120");
+  bg.addColorStop(0.5, "#151e34");
+  bg.addColorStop(1, "#0d1322");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Warm Prussian gold & crimson ambient accent
+  const glow = ctx.createRadialGradient(w * 0.5, 220, 20, w * 0.5, 220, 460);
+  glow.addColorStop(0, "rgba(250,204,21,0.22)");
+  glow.addColorStop(0.6, "rgba(244,63,94,0.10)");
+  glow.addColorStop(1, "rgba(11,17,32,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle heraldic gold frame + tricolor top stripe
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 42);
+  ctx.strokeStyle = "rgba(250,204,21,0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = "#111827";
+  ctx.fillRect(280, 74, 174, 10);
+  ctx.fillStyle = "#e11d48";
+  ctx.fillRect(454, 74, 174, 10);
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(628, 74, 174, 10);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#facc15";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(
+    input.isShortlist ? "GERMAN NAME SHORTLIST" : `GERMAN ERA NAME STUDIO  ·  ROLL #${Math.max(1, input.rollNumber ?? 1)}`,
+    w / 2,
+    132,
+  );
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 58px ${family}`;
+  ctx.fillText(input.filterLabel ? input.filterLabel : "Authentic German Names", w / 2, 204);
+
+  const shown = input.entries.slice(0, 5);
+  const rowGap = 20;
+  const rowH = shown.length <= 4 ? 192 : 160;
+  let y = 274;
+
+  for (const item of shown) {
+    roundRectPath(ctx, 84, y, w - 168, rowH, 26);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(250,204,21,0.24)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 42px ${family}`;
+    const nameLine = wrapCanvasLines(ctx, item.title, w - 240, 1)[0] ?? item.title;
+    ctx.fillText(nameLine, 122, y + 52);
+
+    if (item.subtitle) {
+      ctx.fillStyle = "#fde047";
+      ctx.font = `700 24px ${family}`;
+      const sub = wrapCanvasLines(ctx, item.subtitle, w - 240, 1)[0] ?? item.subtitle;
+      ctx.fillText(sub, 122, y + 96);
+    }
+    if (item.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 23px ${family}`;
+      const det = wrapCanvasLines(ctx, item.detail, w - 240, 1)[0] ?? item.detail;
+      ctx.fillText(det, 122, y + 134);
+    }
+    y += rowH + rowGap;
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 140, h - 130, w - 280, 62, 31);
+  ctx.fillStyle = "rgba(250,204,21,0.10)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(250,204,21,0.36)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fef08a";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(`${input.entries.length} AUTHENTIC GERMAN NAMES  ·  WITH MEANINGS`, w / 2, h - 99);
+
+  return canvasToPngBlob(canvas);
+}
+
+export async function renderRandomPersonCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.entries.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090e1c");
+  bg.addColorStop(0.5, "#111c33");
+  bg.addColorStop(1, "#0a1020");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.2, 220, 20, w * 0.2, 220, 500);
+  glow.addColorStop(0, "rgba(0,229,255,0.22)");
+  glow.addColorStop(0.6, "rgba(177,78,255,0.12)");
+  glow.addColorStop(1, "rgba(9,14,28,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 42);
+  ctx.strokeStyle = "rgba(0,229,255,0.36)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(
+    input.isShortlist
+      ? "CHARACTER CAST SHORTLIST"
+      : `CHARACTER DOSSIER  ·  FILE #${Math.max(1, input.rollNumber ?? 1)}`,
+    w / 2,
+    118,
+  );
+
+  if (input.entries.length === 1 || !input.isShortlist) {
+    // Spotlight primary character dossier + compact roster hint if >1
+    const lead = input.entries[0];
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${lead.title.length > 22 ? 56 : 66}px ${family}`;
+    ctx.fillText(wrapCanvasLines(ctx, lead.title, w - 180, 1)[0] ?? lead.title, w / 2, 200);
+
+    if (lead.subtitle) {
+      ctx.fillStyle = "#ffe234";
+      ctx.font = `700 30px ${family}`;
+      const subLines = wrapCanvasLines(ctx, lead.subtitle, w - 190, 2);
+      subLines.forEach((line, idx) => ctx.fillText(line, w / 2, 274 + idx * 40));
+    }
+
+    // Parse detail lines (Look / Goal / Secret / Habit)
+    const detailLines = (lead.detail ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
+    const accents = ["#00e5ff", "#34d399", "#ff2d78", "#fbbf24"];
+    let y = 376;
+    const cardH = 166;
+    for (let i = 0; i < Math.min(detailLines.length, 4); i++) {
+      const raw = detailLines[i];
+      const colonIdx = raw.indexOf(":");
+      const label = colonIdx > 0 ? raw.slice(0, colonIdx).toUpperCase() : "DETAIL";
+      const body = colonIdx > 0 ? raw.slice(colonIdx + 1).trim() : raw;
+      const accent = accents[i % accents.length];
+
+      roundRectPath(ctx, 84, y, w - 168, cardH, 26);
+      ctx.fillStyle = "rgba(255,255,255,0.055)";
+      ctx.fill();
+      ctx.strokeStyle = `${accent}55`;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      roundRectPath(ctx, 84, y, 14, cardH, 10);
+      ctx.fillStyle = accent;
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = accent;
+      ctx.font = `900 24px ${family}`;
+      ctx.fillText(label, 122, y + 40);
+
+      ctx.fillStyle = "#eef2ff";
+      ctx.font = `600 31px ${family}`;
+      const wrapped = wrapCanvasLines(ctx, body, w - 250, 2);
+      wrapped.forEach((line, lIdx) => ctx.fillText(line, 122, y + 86 + lIdx * 40));
+
+      y += cardH + 22;
+    }
+  } else {
+    // Shortlist cast roster (up to 4 characters)
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 56px ${family}`;
+    ctx.fillText(`Saved Cast (${input.entries.length})`, w / 2, 194);
+
+    const shown = input.entries.slice(0, 4);
+    let y = 266;
+    const rowH = 216;
+    for (const item of shown) {
+      roundRectPath(ctx, 84, y, w - 168, rowH, 26);
+      ctx.fillStyle = "rgba(255,255,255,0.055)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0,229,255,0.28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 40px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, item.title, w - 240, 1)[0] ?? item.title, 122, y + 48);
+
+      if (item.subtitle) {
+        ctx.fillStyle = "#ffe234";
+        ctx.font = `700 25px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, item.subtitle, w - 240, 1)[0] ?? item.subtitle, 122, y + 94);
+      }
+      if (item.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `600 23px ${family}`;
+        const lines = wrapCanvasLines(ctx, item.detail.replace(/\n+/g, " · "), w - 240, 2);
+        lines.forEach((line, lIdx) => ctx.fillText(line, 122, y + 138 + lIdx * 32));
+      }
+      y += rowH + 22;
+    }
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 130, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,229,255,0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 22px ${family}`;
+  const footer = input.filterLabel
+    ? `${input.entries.length} PROFILE${input.entries.length === 1 ? "" : "S"}  ·  ${input.filterLabel.toUpperCase()}`
+    : `${input.entries.length} CHARACTER PROFILE${input.entries.length === 1 ? "" : "S"}  ·  DOSSIER CARD`;
+  ctx.fillText(footer, w / 2, h - 99);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface WordDeckCardEntry {
+  word: string;
+  subtitle?: string;
+}
+
+export interface WordDeckCardInput {
+  words: readonly WordDeckCardEntry[];
+  modeLabel?: string;
+  isShortlist?: boolean;
+  rollNumber?: number;
+}
+
+export async function renderRandomWordCardBlob(input: WordDeckCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.words.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090a18");
+  bg.addColorStop(0.5, "#151234");
+  bg.addColorStop(1, "#0a1426");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.5, 250, 20, w * 0.5, 250, 520);
+  glow.addColorStop(0, "rgba(255,226,52,0.18)");
+  glow.addColorStop(0.55, "rgba(0,229,255,0.12)");
+  glow.addColorStop(1, "rgba(9,10,24,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 44);
+  ctx.strokeStyle = "rgba(255,226,52,0.34)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 26px ${family}`;
+  ctx.fillText(
+    input.isShortlist
+      ? "PINNED WORD DECK"
+      : `WORD DECK STUDIO  ·  DRAW #${Math.max(1, input.rollNumber ?? 1)}`,
+    w / 2,
+    118,
+  );
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 60px ${family}`;
+  ctx.fillText(input.modeLabel ? input.modeLabel : "Random Word Deck", w / 2, 194);
+
+  const shown = input.words.slice(0, 10);
+  const tileAccents = ["#00e5ff", "#ff2d78", "#ffe234", "#34d399", "#b14eff", "#ff6b35"];
+
+  if (shown.length <= 4) {
+    // Big bold single-column tiles for 1-4 words (great for 3-word stories / Pictionary!)
+    const rowH = shown.length <= 3 ? 258 : 202;
+    const gap = 24;
+    let y = 278;
+    shown.forEach((item, idx) => {
+      const accent = tileAccents[idx % tileAccents.length];
+      roundRectPath(ctx, 92, y, w - 184, rowH, 32);
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fill();
+      ctx.strokeStyle = `${accent}80`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = accent;
+      ctx.font = `800 24px ${family}`;
+      ctx.fillText(`WORD #${idx + 1}`, w / 2, y + 52);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${item.word.length > 12 ? 62 : 76}px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, item.word, w - 260, 1)[0] ?? item.word, w / 2, y + rowH * 0.54);
+
+      if (item.subtitle) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `700 26px ${family}`;
+        ctx.fillText(item.subtitle, w / 2, y + rowH - 42);
+      }
+      y += rowH + gap;
+    });
+  } else {
+    // 2-column crisp arcade tile grid for 5-10 words
+    const cols = 2;
+    const gapX = 24;
+    const gapY = 22;
+    const tileW = (w - 168 - gapX) / cols;
+    const rows = Math.ceil(shown.length / cols);
+    const tileH = Math.min(184, Math.floor((860 - gapY * (rows - 1)) / rows));
+    const startY = 278;
+
+    shown.forEach((item, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = 84 + col * (tileW + gapX);
+      const y = startY + row * (tileH + gapY);
+      const accent = tileAccents[idx % tileAccents.length];
+
+      roundRectPath(ctx, x, y, tileW, tileH, 26);
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fill();
+      ctx.strokeStyle = `${accent}70`;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${item.word.length > 11 ? 38 : 46}px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, item.word, tileW - 44, 1)[0] ?? item.word, x + tileW / 2, y + tileH * 0.44);
+
+      if (item.subtitle) {
+        ctx.fillStyle = accent;
+        ctx.font = `700 22px ${family}`;
+        ctx.fillText(item.subtitle, x + tileW / 2, y + tileH * 0.76);
+      }
+    });
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 130, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,226,52,0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 22px ${family}`;
+  const extra = input.words.length > shown.length ? ` (+${input.words.length - shown.length} MORE)` : "";
+  ctx.fillText(`${input.words.length} WORD${input.words.length === 1 ? "" : "S"}${extra}  ·  WORD DECK CARD`, w / 2, h - 99);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
