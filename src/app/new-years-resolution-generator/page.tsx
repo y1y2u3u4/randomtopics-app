@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FriendPredictions2027Card from "@/components/FriendPredictions2027Card";
 import GeneratorPageShell, { SectionTitle, linkClass } from "@/components/generators/GeneratorPageShell";
 import ResolutionGenerator from "@/components/generators/ResolutionGenerator";
 import GeneratorExamples from "@/components/generators/GeneratorExamples";
+import { isFriendPredictionsLive } from "@/data/friendPredictions2027";
 import { RESOLUTIONS, RES_CATEGORIES, resolutionGenerator } from "@/lib/generators/resolutions";
 import { SITE_URL, hreflangAlternates } from "@/i18n/config";
 import { generatorSocial } from "@/lib/generatorSocial";
+
+export const revalidate = 3600;
 
 const PATH = "/new-years-resolution-generator";
 const REAL = RESOLUTIONS.filter((x) => x.tone === "real").length;
@@ -137,6 +141,7 @@ export default function ResolutionGeneratorPage() {
       }
     >
       <ResolutionGenerator />
+      {isFriendPredictionsLive(PATH, new Date()) && <FriendPredictions2027Card path={PATH} />}
     </GeneratorPageShell>
   );
 }
