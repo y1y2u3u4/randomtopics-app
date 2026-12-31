@@ -7199,6 +7199,379 @@ export async function renderFrenchNamesCardBlob(input: FrenchNamesCardInput): Pr
   return canvasToPngBlob(canvas);
 }
 
+export interface ColorPaletteCardInput {
+  modeLabel: string;
+  colors: { hex: string; rgb: string; ink: string }[];
+}
+
+export interface RandomLettersCardInput {
+  letters: string[];
+  subtitle: string;
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Wizard Name spellbook PNG card.
+ */
+export async function renderWizardNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#120b2d");
+  bg.addColorStop(0.55, "#1f1248");
+  bg.addColorStop(1, "#0d1630");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle arcane glow
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.28, 30, w * 0.5, h * 0.28, 480);
+  glow.addColorStop(0, "rgba(177,78,255,0.28)");
+  glow.addColorStop(0.55, "rgba(255,226,52,0.08)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(250,204,21,0.34)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fde68a";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "ARCANE SHORTLIST" : `ROLL #${input.rollNumber}  ·  SPELLBOOK ARCHIVE`, w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Wizard Name Folio", w / 2, 194);
+
+  ctx.fillStyle = "#c4b5fd";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Traditions & Ranks").toUpperCase(), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 102, y, w - 204, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(196,181,253,0.38)" : "rgba(253,230,138,0.32)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 ${cardH >= 150 ? 40 : 32}px ${serif}`;
+    ctx.fillText(wrapCanvasLines(ctx, it.title, w - 280, 1)[0] ?? it.title, 138, y + (cardH >= 150 ? 50 : 40));
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#fde68a";
+      ctx.font = `700 22px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, it.subtitle, w - 280, 1)[0] ?? it.subtitle, 138, y + (cardH >= 150 ? 94 : 78));
+    }
+    if (it.detail && cardH >= 120) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `500 21px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, it.detail, w - 280, 1)[0] ?? it.detail, 138, y + (cardH >= 150 ? 132 : 108));
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 146, h - 134, w - 292, 62, 31);
+  ctx.fillStyle = "rgba(177,78,255,0.18)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(253,230,138,0.35)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("WIZARD NAMES  ·  ARCANE TITLES & EPITHETS", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Pirate Name nautical PNG card.
+ */
+export async function renderPirateNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#071822");
+  bg.addColorStop(0.55, "#0f2a38");
+  bg.addColorStop(1, "#1b1c22");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(245,158,11,0.45)";
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  roundRectPath(ctx, 74, 74, w - 148, h - 148, 28);
+  ctx.strokeStyle = "rgba(56,189,248,0.22)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fcd34d";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "CREW ROSTER" : `VOYAGE #${input.rollNumber}  ·  HIGH SEAS LOG`, w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Pirate Crew Manifest", w / 2, 194);
+
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "Captains, Nicknames & Ships").toUpperCase(), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 102, y, w - 204, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(252,211,77,0.34)" : "rgba(56,189,248,0.32)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 ${cardH >= 150 ? 40 : 32}px ${serif}`;
+    ctx.fillText(wrapCanvasLines(ctx, it.title, w - 280, 1)[0] ?? it.title, 138, y + (cardH >= 150 ? 50 : 40));
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = `700 22px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, it.subtitle, w - 280, 1)[0] ?? it.subtitle, 138, y + (cardH >= 150 ? 94 : 78));
+    }
+    if (it.detail && cardH >= 120) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `500 21px ${family}`;
+      ctx.fillText(wrapCanvasLines(ctx, it.detail, w - 280, 1)[0] ?? it.detail, 138, y + (cardH >= 150 ? 132 : 108));
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 146, h - 134, w - 292, 62, 31);
+  ctx.fillStyle = "rgba(245,158,11,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(252,211,77,0.38)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#fef3c7";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("PIRATE NAMES  ·  CAPTAINS, EPITHETS & SHIPS", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Color Palette poster PNG card.
+ */
+export async function renderColorPaletteCardBlob(input: ColorPaletteCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
+  ctx.fillStyle = "#0b1020";
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("COLOR PALETTE POSTER", w / 2, 126);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${family}`;
+  ctx.fillText(`${input.modeLabel} Palette`, w / 2, 190);
+
+  ctx.fillStyle = "#b4bfd8";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText(`${input.colors.length} SWATCH${input.colors.length === 1 ? "" : "ES"}  ·  HEX & RGB`, w / 2, 244);
+
+  const visible = input.colors.slice(0, 10);
+  const startY = 296;
+  const gap = visible.length > 6 ? 12 : 18;
+  const availableH = h - 166 - startY;
+  const rowH = Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length));
+
+  visible.forEach((c, idx) => {
+    const y = startY + idx * (rowH + gap);
+    roundRectPath(ctx, 102, y, w - 204, rowH, Math.min(26, Math.floor(rowH * 0.25)));
+    ctx.fillStyle = c.hex;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = c.ink;
+    ctx.font = `900 ${Math.max(24, Math.min(44, Math.floor(rowH * 0.42)))}px ${mono}`;
+    ctx.fillText(c.hex.toUpperCase(), 142, y + rowH / 2);
+
+    ctx.textAlign = "right";
+    ctx.font = `700 ${Math.max(18, Math.min(26, Math.floor(rowH * 0.26)))}px ${family}`;
+    ctx.fillText(c.rgb, w - 142, y + rowH / 2);
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 166, h - 134, w - 332, 62, 31);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 20px ${family}`;
+  ctx.fillText("RANDOM COLOR PALETTE  ·  HEX / RGB / HSL", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Random Letter draw PNG card.
+ */
+export async function renderRandomLettersCardBlob(input: RandomLettersCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1224");
+  bg.addColorStop(0.55, "#11223d");
+  bg.addColorStop(1, "#0d1a2d");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(0,229,255,0.34)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("ALPHABET DRAW", w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${family}`;
+  ctx.fillText("Random Letter Pick", w / 2, 192);
+
+  ctx.fillStyle = "#b4bfd8";
+  ctx.font = `700 24px ${family}`;
+  ctx.fillText(input.subtitle.toUpperCase(), w / 2, 246);
+
+  const list = input.letters.length ? input.letters.slice(0, 26) : ["A"];
+  if (list.length === 1) {
+    roundRectPath(ctx, 210, 350, w - 420, 620, 48);
+    ctx.fillStyle = "rgba(0,229,255,0.12)";
+    ctx.fill();
+    ctx.strokeStyle = "#00e5ff";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 380px ${family}`;
+    ctx.fillText(list[0], w / 2, 675);
+  } else {
+    const cols = list.length <= 4 ? list.length : list.length <= 10 ? 5 : 6;
+    const rows = Math.ceil(list.length / cols);
+    const padX = 110;
+    const startY = 330;
+    const gridW = w - padX * 2;
+    const gridH = h - 520;
+    const gap = 18;
+    const tileW = Math.floor((gridW - gap * (cols - 1)) / cols);
+    const tileH = Math.min(220, Math.floor((gridH - gap * (rows - 1)) / rows));
+    const offsetY = startY + Math.floor((gridH - (tileH * rows + gap * (rows - 1))) / 2);
+
+    list.forEach((ch, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const x = padX + col * (tileW + gap);
+      const y = offsetY + row * (tileH + gap);
+      roundRectPath(ctx, x, y, tileW, tileH, 24);
+      ctx.fillStyle = i % 2 === 0 ? "rgba(0,229,255,0.14)" : "rgba(255,226,52,0.14)";
+      ctx.fill();
+      ctx.strokeStyle = i % 2 === 0 ? "rgba(0,229,255,0.5)" : "rgba(255,226,52,0.5)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${Math.max(42, Math.min(120, Math.floor(tileH * 0.62)))}px ${family}`;
+      ctx.fillText(ch, x + tileW / 2, y + tileH / 2 + 4);
+    });
+  }
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 166, h - 134, w - 332, 62, 31);
+  ctx.fillStyle = "rgba(0,229,255,0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("RANDOM LETTER DRAW  ·  NO REPEATS UNTIL RESET", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available

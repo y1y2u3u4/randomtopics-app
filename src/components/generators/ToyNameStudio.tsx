@@ -18,11 +18,13 @@ import {
   renderGermanNameCardBlob,
   renderLastNameCardBlob,
   renderOcCardBlob,
+  renderPirateNamesCardBlob,
   renderRandomPersonCardBlob,
+  renderWizardNamesCardBlob,
   renderWomanNameCardBlob,
 } from "@/lib/toy/shareCard";
 
-export type ToyNameTheme = "last_name" | "oc" | "woman" | "english" | "german" | "person";
+export type ToyNameTheme = "last_name" | "oc" | "woman" | "english" | "german" | "person" | "wizard" | "pirate";
 
 export interface ToyNameStudioProps {
   toolType: string;
@@ -209,7 +211,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                       ? ["#facc15", "#e11d48", "#38bdf8", "#f8fafc"]
                       : theme === "person"
                         ? ["#00e5ff", "#ffe234", "#34d399", "#ff2d78"]
-                        : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
+                        : theme === "wizard"
+                          ? ["#b14eff", "#ffe234", "#00e5ff", "#f8fafc"]
+                          : theme === "pirate"
+                            ? ["#ffe234", "#00e5ff", "#f97316", "#f8fafc"]
+                            : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
           });
         }
       };
@@ -345,7 +351,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                 ? await renderGermanNameCardBlob(payload)
                 : theme === "person"
                   ? await renderRandomPersonCardBlob(payload)
-                  : await renderLastNameCardBlob(payload);
+                  : theme === "wizard"
+                    ? await renderWizardNamesCardBlob(payload)
+                    : theme === "pirate"
+                      ? await renderPirateNamesCardBlob(payload)
+                      : await renderLastNameCardBlob(payload);
 
       const leadSlug = targetList[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "names";
       const filePrefix =
@@ -359,7 +369,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                 ? "german-names"
                 : theme === "person"
                   ? "person-dossier"
-                  : "last-names";
+                  : theme === "wizard"
+                    ? "wizard-names"
+                    : theme === "pirate"
+                      ? "pirate-names"
+                      : "last-names";
       const res = await exportToyCardBlob(
         blob,
         `${leadSlug}-${filePrefix}-1080x1350.png`,
