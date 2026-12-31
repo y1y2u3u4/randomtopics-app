@@ -1,0 +1,21 @@
+Sources of the drawings used by https://randomtopics.app/coat-of-arms-maker
+
+Every drawing was re-traced into a two-layer outline so it can be recolored.
+Motto lettering: Cinzel, Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel), SIL Open Font License 1.1.
+
+id | license | author | source
+
+lion-passant | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Lion_Passant.svg
+bear | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bear_Passant.svg
+boar | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Boar_Rampant.svg
+bull-head | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull's_Head_Caboshed.svg
+bull | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull_Passant.svg
+wolf-head | Public domain | Unknown, the book this image was taken from is: A complete guide to heraldry, by | https://commons.wikimedia.org/wiki/File:Boar's_head_erased_(scottish_heraldry).svg
+fox | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Fox_Passant.svg
+stag-head | Public domain | Unknown authorUnknown author , the book this image was taken from is: A complet | https://commons.wikimedia.org/wiki/File:Stag's_head_erased_(heraldry).svg
+wolf | CC0 | not stated | https://commons.wikimedia.org/wiki/File:Louve_rampant.svg
+wolf-passant | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wolf_Passant.svg
+ram | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Ram_Statant.svg
+star | Drawn for this site | Random Topics | -
+fleur-de-lis | Drawn for this site | Random Topics | -
+crown | Drawn for this site | Random Topics | -

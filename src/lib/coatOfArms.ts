@@ -171,7 +171,7 @@ export function shieldPolygon(id: ShieldId): [number, number][] {
     else {
       const pts = [p, ...Array.from({ length: n.length / 2 }, (_, i) => [n[i * 2], n[i * 2 + 1]] as [number, number])];
       const size = cmd === "C" ? 3 : 2;
-      for (let i = 0; i + size < pts.length; i += size) for (let k = 1; k <= 24; k++) out.push(bezier(pts.slice(i, i + size + 1), k / 24));
+      for (let i = 0; i + size < pts.length; i += size) for (let k = 1; k <= 12; k++) out.push(bezier(pts.slice(i, i + size + 1), k / 12));
       p = pts[pts.length - 1];
       continue;
     }
@@ -185,42 +185,98 @@ function bezier(pts: [number, number][], t: number): [number, number] {
   while (q.length > 1) q = q.slice(1).map((b, i) => [q[i][0] + (b[0] - q[i][0]) * t, q[i][1] + (b[1] - q[i][1]) * t]);
   return q[0];
 }
-/** True when the point is inside the polygon and at least `margin` away from every edge. */
-export function insideBy(poly: [number, number][], [x, y]: [number, number], margin: number): boolean {
+const nearEdge = (poly: [number, number][], x: number, y: number, margin: number) =>
+  poly.some(([ax, ay], i) => {
+    const [bx, by] = poly[(i + 1) % poly.length];
+    const len = (bx - ax) ** 2 + (by - ay) ** 2;
+    const t = len ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / len)) : 0;
+    return Math.hypot(ax + t * (bx - ax) - x, ay + t * (by - ay) - y) < margin;
+  });
+const contains = (poly: [number, number][], x: number, y: number) => {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const [[ax, ay], [bx, by]] = [poly[i], poly[j]];
     if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
-    const len = (bx - ax) ** 2 + (by - ay) ** 2;
-    const t = len ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / len)) : 0;
-    if (Math.hypot(ax + t * (bx - ax) - x, ay + t * (by - ay) - y) < margin) return false;
   }
   return inside;
-}
+};
+/** Inside the polygon and at least `margin` away from every edge. */
+export const insideBy = (poly: [number, number][], [x, y]: [number, number], margin: number) => contains(poly, x, y) && !nearEdge(poly, x, y, margin);
+/** Outside the polygon and at least `margin` away from every edge. */
+export const outsideBy = (poly: [number, number][], [x, y]: [number, number], margin: number) => !contains(poly, x, y) && !nearEdge(poly, x, y, margin);
 
 export interface Placed { x: number; y: number; scale: number }
-const MARGIN = { bordure: 48, other: 16 };
-export const marginFor = (o: OrdinaryId) => (o === "bordure" ? MARGIN.bordure : MARGIN.other);
+/** Clear space between a charge and the shield edge; the border takes 32 of its 48. */
+export const marginFor = (o: OrdinaryId) => (o === "bordure" ? 48 : 16);
 
-/** Where each charge goes: fill its slot, then shrink until its outline clears the edge of the shield. */
-export function placeCharges(c: CoatConfig, art: FigureArt): Placed[] {
-  const slots = SLOTS[c.ordinary][c.count] ?? SLOTS[c.ordinary][1]!;
+const bands = new Map<OrdinaryId, [number, number][]>();
+/** Outline of a band that crosses the shield; charges placed around it must not touch it. */
+export function bandPolygon(id: OrdinaryId): [number, number][] {
+  const cached = bands.get(id);
+  if (cached) return cached;
+  const out: [number, number][] = [];
+  let p: [number, number] = [0, 0];
+  for (const [, cmd, args] of ORDINARIES.find((o) => o.id === id)!.d.matchAll(/([MLHV])([^MLHVZ]*)/g)) {
+    const n = (args.match(/-?\d+/g) ?? []).map(Number);
+    p = cmd === "H" ? [n[0], p[1]] : cmd === "V" ? [p[0], n[0]] : [n[0], n[1]];
+    out.push(p);
+  }
+  bands.set(id, out);
+  return out;
+}
+/** Does a charge drawn at `p` stay inside the shield and, when it stands beside a band, off that band? */
+export function fits(c: CoatConfig, points: [number, number][]): boolean {
   const poly = shieldPolygon(c.shield);
   const margin = marginFor(c.ordinary);
-  const placed = slots.map(([cx, cy, w, h]) => {
-    let scale = Math.min(w / art.w, h / art.h);
-    for (let i = 0; i < 60; i++) {
-      const x = cx - (art.w * scale) / 2;
-      const y = cy - (art.h * scale) / 2;
-      if (hullPoints(art, { x, y, scale }).every((p) => insideBy(poly, p, margin))) break;
-      scale *= 0.96;
+  if (!points.every((p) => insideBy(poly, p, margin))) return false;
+  if (c.ordinary === "none" || c.ordinary === "bordure" || (c.count === 1 && c.ordinary !== "chief")) return true;
+  return points.every((p) => outsideBy(bandPolygon(c.ordinary), p, 6));
+}
+/** Corners plus points along the edges, so a narrow band can't slip between two corners. */
+function outlinePoints(hull: number[]): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0; i < hull.length; i += 2) {
+    const [ax, ay, bx, by] = [hull[i], hull[i + 1], hull[(i + 2) % hull.length], hull[(i + 3) % hull.length]];
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 160));
+    for (let k = 0; k < n; k++) out.push([ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]);
+  }
+  return out;
+}
+
+/** Where each charge goes: near its slot, as large as the shield and the band leave room for. */
+export function placeCharges(c: CoatConfig, art: FigureArt): Placed[] {
+  const slots = SLOTS[c.ordinary][c.count] ?? SLOTS[c.ordinary][1]!;
+  // Fit the figure together with its mirror image: left and right slots then get the same size and height.
+  const half = outlinePoints(art.hull).map(([x, y]) => [x - art.w / 2, y - art.h / 2] as [number, number]);
+  const shape = [...half, ...half.map(([x, y]) => [-x, y] as [number, number])];
+  const largest = (cx: number, cy: number, max: number, floor: number) => {
+    const middle = cx === 200 ? Infinity : Math.abs(cx - 200) - 5; // a left charge stays left of the middle
+    const ok = (s: number) => (art.w / 2) * s <= middle && fits(c, shape.map(([x, y]) => [cx + x * s, cy + y * s]));
+    if (ok(max)) return max;
+    if (!ok(floor)) return 0;
+    let [lo, hi] = [floor, max];
+    for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+    return lo;
+  };
+  const spots: { cx: number; cy: number; scale: number }[] = [];
+  slots.forEach(([sx, sy, w, h], i) => {
+    const twin = slots.findIndex(([x, y], j) => j < i && x === 400 - sx && y === sy);
+    if (twin >= 0) { spots.push({ ...spots[twin], cx: 400 - spots[twin].cx }); return; }
+    const max = Math.min(w / art.w, h / art.h);
+    let best = { cx: sx, cy: sy, scale: 0, score: -1 };
+    for (let dy = -40; dy <= 40; dy += 20) for (let dx = -40; dx <= 40; dx += 20) {
+      if (sx === 200 && dx) continue;
+      const cost = Math.hypot(dx, dy) * 0.004;
+      const floor = (best.score + cost) * max; // anything smaller can't beat the best so far
+      if (floor >= max) continue;
+      const scale = largest(sx + dx, sy + dy, max, Math.max(floor, max * 0.05));
+      if (scale && scale / max - cost > best.score) best = { cx: sx + dx, cy: sy + dy, scale, score: scale / max - cost };
     }
-    return { cx, cy, scale };
+    spots.push(best);
   });
-  // figures in one row stay the same size
-  const min = Math.min(...placed.map((p) => p.scale));
-  return placed.map(({ cx, cy, scale }) => {
-    const s = Math.min(scale, min * 1.25);
+  const min = Math.min(...spots.map((p) => p.scale));
+  return spots.map(({ cx, cy, scale }) => {
+    const s = Math.min(scale, min * 1.25); // charges on one shield look like a set
     return { x: cx - (art.w * s) / 2, y: cy - (art.h * s) / 2, scale: s };
   });
 }
@@ -279,6 +335,9 @@ export const MOTTOES: [latin: string, meaning: string][] = [
   ["Esto perpetua", "May it last forever"], ["Concordia", "Harmony"], ["Non sibi", "Not for oneself"], ["Vigilans", "Watchful"],
 ];
 
+/** Two strong colors that stay apart next to each other (red with green or blue with purple do not). */
+const COLOR_PAIRS: readonly [TinctureId, TinctureId][] = [["gules", "azure"], ["azure", "gules"], ["gules", "sable"], ["sable", "gules"], ["azure", "sable"], ["vert", "sable"], ["sable", "vert"], ["purpure", "sable"]];
+
 /**
  * A complete design from one number. The number is what people share, so this must never change for v1 numbers:
  * add new charges to CHARGES freely, but not to RANDOM_CHARGES_V1.
@@ -309,7 +368,8 @@ export function randomCoat(seed: number, pools: { charges: readonly string[]; to
   } else if (style < 0.72) {
     // two colors (or both metals) with one contrasting charge
     c.division = pick(["per-pale", "per-fess", "per-bend", "per-saltire", "quarterly", "gyronny", "paly"] as const);
-    c.field2 = pick((metalField ? metals : colors).filter((t) => t !== ground));
+    if (metalField) c.field2 = ground === "or" ? "argent" : "or";
+    else [c.field, c.field2] = pick(COLOR_PAIRS);
     c.count = pick([1, 1, 3] as const);
   } else {
     // an ordinary between charges
@@ -484,7 +544,7 @@ function ribbon(text: string, art: CoatArt, foot: number, fill: string, ink: str
       const f = (s - lengths[k - 1]) / (lengths[k] - lengths[k - 1] || 1);
       const [a, b] = [samples[k - 1], samples[k]];
       const angle = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
-      out += `<path fill="${ink}" transform="translate(${round(a[0] + (b[0] - a[0]) * f)} ${round(a[1] + (b[1] - a[1]) * f)}) rotate(${round(angle)}) scale(${round(scale * 10000) / 10000}) translate(${-round(g[0] / 2)} 350)" d="${g[1]}"/>`;
+      out += `<path fill="${ink}" stroke="${ink}" stroke-width="22" transform="translate(${round(a[0] + (b[0] - a[0]) * f)} ${round(a[1] + (b[1] - a[1]) * f)}) rotate(${round(angle)}) scale(${round(scale * 10000) / 10000}) translate(${-round(g[0] / 2)} 350)" d="${g[1]}"/>`;
     }
     at += adv + TRACK * scale;
   });

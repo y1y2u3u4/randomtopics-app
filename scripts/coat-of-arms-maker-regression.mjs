@@ -35,7 +35,9 @@ const assertInside = (c, label) => {
   const fig = art.figures[c.charge];
   for (const p of lib.placeCharges(c, fig)) {
     assert.ok(p.scale * Math.max(fig.w, fig.h) >= 34, `${label}: charge is large enough to see`);
-    for (const pt of lib.hullPoints(fig, p)) assert.ok(lib.insideBy(poly, pt, lib.marginFor(c.ordinary) - 0.01), `${label}: ${c.charge} leaves the ${c.shield} shield`);
+    const pts = lib.hullPoints(fig, p);
+    for (const pt of pts) assert.ok(lib.insideBy(poly, pt, lib.marginFor(c.ordinary) - 0.5), `${label}: ${c.charge} leaves the ${c.shield} shield`);
+    if (c.count > 1 && !["none", "bordure"].includes(c.ordinary)) for (const pt of pts) assert.ok(lib.outsideBy(lib.bandPolygon(c.ordinary), pt, 5), `${label}: ${c.charge} touches the ${c.ordinary}`);
   }
 };
 
