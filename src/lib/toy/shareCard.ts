@@ -5722,6 +5722,988 @@ export async function renderRandomWordCardBlob(input: WordDeckCardInput): Promis
   return canvasToPngBlob(canvas);
 }
 
+// ═════════════════════════════════════════════════════════════════════════════
+// Batch 8 Uncooled High-Impression Upgrade
+// 100% Zero-Watermark 1080x1350 Vertical PNG Cards for:
+//   1. /city-name-generator
+//   2. /creepy-text-generator
+//   3. /acronym-generator
+//   4. /random-place-generator
+//   5. /japanese-name-converter
+// ═════════════════════════════════════════════════════════════════════════════
+
+export interface CityNameCardEntry {
+  title: string;
+  subtitle?: string;
+  detail?: string;
+  locked?: boolean;
+  saved?: boolean;
+}
+
+export interface CityNameCardInput {
+  entries: readonly CityNameCardEntry[];
+  isShortlist?: boolean;
+  filterLabel?: string;
+  rollNumber?: number;
+}
+
+/**
+ * Watermark-free 1080x1350 Worldbuilding City Atlas Card PNG.
+ */
+export async function renderCityNameCardBlob(input: CityNameCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.entries.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  // Midnight cartographer backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#080d1a");
+  bg.addColorStop(0.5, "#111b33");
+  bg.addColorStop(1, "#090e1c");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Warm compass gold glow + arcane cyan mist
+  const glow1 = ctx.createRadialGradient(w * 0.82, 200, 20, w * 0.82, 200, 440);
+  glow1.addColorStop(0, "rgba(242,211,136,0.22)");
+  glow1.addColorStop(1, "rgba(8,13,26,0)");
+  ctx.fillStyle = glow1;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow2 = ctx.createRadialGradient(w * 0.16, 1080, 20, w * 0.16, 1080, 420);
+  glow2.addColorStop(0, "rgba(0,229,255,0.16)");
+  glow2.addColorStop(1, "rgba(8,13,26,0)");
+  ctx.fillStyle = glow2;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle cartography latitude/longitude hairlines
+  ctx.save();
+  ctx.strokeStyle = "rgba(242,211,136,0.06)";
+  ctx.lineWidth = 1.5;
+  for (let x = 140; x < w; x += 160) {
+    ctx.beginPath();
+    ctx.moveTo(x, 56);
+    ctx.lineTo(x, h - 56);
+    ctx.stroke();
+  }
+  for (let y = 160; y < h; y += 160) {
+    ctx.beginPath();
+    ctx.moveTo(56, y);
+    ctx.lineTo(w - 56, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Gilded double border
+  roundRectPath(ctx, 42, 42, w - 84, h - 84, 42);
+  ctx.strokeStyle = "rgba(242,211,136,0.55)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  roundRectPath(ctx, 60, 60, w - 120, h - 120, 32);
+  ctx.strokeStyle = "rgba(0,229,255,0.22)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Compass rose emblem top-right
+  ctx.save();
+  ctx.translate(w - 134, 146);
+  ctx.beginPath();
+  ctx.arc(0, 0, 42, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(242,211,136,0.5)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -34);
+  ctx.lineTo(9, 0);
+  ctx.lineTo(0, 34);
+  ctx.lineTo(-9, 0);
+  ctx.closePath();
+  ctx.fillStyle = "#f2d388";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-34, 0);
+  ctx.lineTo(0, 9);
+  ctx.lineTo(34, 0);
+  ctx.lineTo(0, -9);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(0,229,255,0.75)";
+  ctx.fill();
+  ctx.restore();
+
+  // Eyebrow header
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#f2d388";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText(
+    input.isShortlist
+      ? "WORLDBUILDING ATLAS  ·  SAVED CITIES"
+      : `WORLDBUILDING ATLAS  ·  CHARTER #${Math.max(1, input.rollNumber ?? 1)}`,
+    92,
+    120,
+  );
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = `700 22px ${family}`;
+  ctx.fillText(input.filterLabel ? input.filterLabel.toUpperCase() : "SETTLEMENT & STORY HOOK CARD", 92, 158);
+
+  // Featured Lead City Charter Card
+  const lead = input.entries[0];
+  const heroY = 210;
+  const heroH = input.entries.length === 1 ? 820 : 374;
+  roundRectPath(ctx, 84, heroY, w - 168, heroH, 32);
+  const heroGrad = ctx.createLinearGradient(84, heroY, w - 84, heroY + heroH);
+  heroGrad.addColorStop(0, "rgba(242,211,136,0.12)");
+  heroGrad.addColorStop(1, "rgba(0,229,255,0.08)");
+  ctx.fillStyle = heroGrad;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(242,211,136,0.5)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 22px ${family}`;
+  const leadBadge = lead.locked ? "🔒 LOCKED CAPITAL PICK" : lead.saved ? "★ FAVORITE SETTLEMENT" : "FEATURED SETTLEMENT";
+  ctx.fillText(leadBadge, w / 2, heroY + 54);
+
+  // Hero City Name
+  ctx.fillStyle = "#ffffff";
+  let titleSize = lead.title.length > 18 ? 60 : 76;
+  ctx.font = `900 ${titleSize}px ${serif}`;
+  while (ctx.measureText(lead.title).width > w - 240 && titleSize > 38) {
+    titleSize -= 4;
+    ctx.font = `900 ${titleSize}px ${serif}`;
+  }
+  ctx.fillText(lead.title, w / 2, heroY + (input.entries.length === 1 ? 210 : 138));
+
+  // Style / Size / Population pill
+  if (lead.subtitle) {
+    ctx.font = `700 26px ${family}`;
+    const pillText = wrapCanvasLines(ctx, lead.subtitle, w - 260, 1)[0] ?? lead.subtitle;
+    const pillW = Math.min(w - 230, ctx.measureText(pillText).width + 64);
+    const pillY = heroY + (input.entries.length === 1 ? 290 : 196);
+    roundRectPath(ctx, (w - pillW) / 2, pillY, pillW, 50, 25);
+    ctx.fillStyle = "rgba(15,23,42,0.78)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0,229,255,0.45)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#e0f7ff";
+    ctx.fillText(pillText, w / 2, pillY + 25);
+  }
+
+  // Story hook
+  if (lead.detail) {
+    ctx.fillStyle = "#f8ecd0";
+    ctx.font = `italic 600 ${input.entries.length === 1 ? 38 : 30}px ${serif}`;
+    const hookLines = wrapCanvasLines(ctx, `“${lead.detail}”`, w - 260, input.entries.length === 1 ? 4 : 2);
+    const hookStartY = heroY + (input.entries.length === 1 ? 440 : 288);
+    hookLines.forEach((line, idx) => {
+      ctx.fillText(line, w / 2, hookStartY + idx * (input.entries.length === 1 ? 52 : 38));
+    });
+  }
+
+  // Additional settlements roster (up to 4)
+  const rest = input.entries.slice(1, 5);
+  if (rest.length > 0) {
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f2d388";
+    ctx.font = `800 22px ${family}`;
+    ctx.fillText("COMPANION SETTLEMENTS ON THIS MAP", 92, 634);
+
+    const rowGap = 18;
+    const rowH = rest.length <= 3 ? 164 : 124;
+    let y = 664;
+    rest.forEach((item, idx) => {
+      roundRectPath(ctx, 84, y, w - 168, rowH, 22);
+      ctx.fillStyle = "rgba(255,255,255,0.05)";
+      ctx.fill();
+      ctx.strokeStyle = item.locked ? "rgba(255,226,52,0.55)" : "rgba(255,255,255,0.14)";
+      ctx.lineWidth = item.locked ? 2.5 : 1.5;
+      ctx.stroke();
+
+      roundRectPath(ctx, 84, y, 12, rowH, 8);
+      ctx.fillStyle = item.locked ? "#ffe234" : idx % 2 === 0 ? "#00e5ff" : "#b14eff";
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${rest.length <= 3 ? 36 : 32}px ${serif}`;
+      ctx.fillText(wrapCanvasLines(ctx, item.title, w - 340, 1)[0] ?? item.title, 118, y + (rest.length <= 3 ? 44 : 36));
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = item.locked ? "#ffe234" : item.saved ? "#f2d388" : "#94a3b8";
+      ctx.font = `800 20px ${family}`;
+      ctx.fillText(item.locked ? "🔒 LOCKED" : item.saved ? "★ SAVED" : `#0${idx + 2}`, w - 112, y + 38);
+
+      ctx.textAlign = "left";
+      if (item.subtitle) {
+        ctx.fillStyle = "#00e5ff";
+        ctx.font = `700 21px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, item.subtitle, w - 240, 1)[0] ?? item.subtitle, 118, y + (rest.length <= 3 ? 86 : 70));
+      }
+      if (item.detail) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `500 20px ${family}`;
+        ctx.fillText(wrapCanvasLines(ctx, item.detail, w - 240, 1)[0] ?? item.detail, 118, y + (rest.length <= 3 ? 126 : 102));
+      }
+      y += rowH + rowGap;
+    });
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 130, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(242,211,136,0.10)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(242,211,136,0.38)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f8ecd0";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(
+    `${input.entries.length} ${input.entries.length === 1 ? "SETTLEMENT" : "SETTLEMENTS"}  ·  WORLDBUILDING MAP CARD`,
+    w / 2,
+    h - 99,
+  );
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface CreepyTextCardInput {
+  styledText: string;
+  plainText: string;
+  styleLabel: string;
+  tierLabel: string;
+  strength: number;
+  favoriteCount: number;
+  rollCount: number;
+}
+
+/**
+ * Watermark-free 1080x1350 Dark Haunted Glitch Art Poster PNG Card.
+ */
+export async function renderCreepyTextCardBlob(input: CreepyTextCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
+  // Obsidian haunted CRT backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#05030a");
+  bg.addColorStop(0.48, "#16071d");
+  bg.addColorStop(1, "#050912");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // CRT scanlines + horizontal glitch bars
+  ctx.fillStyle = "rgba(255, 255, 255, 0.028)";
+  for (let y = 52; y < h - 52; y += 10) {
+    ctx.fillRect(46, y, w - 92, 2);
+  }
+  const slices = [
+    { x: 90, y: 244, sw: 310, sh: 6, color: "rgba(255,45,120,0.45)" },
+    { x: 640, y: 266, sw: 290, sh: 4, color: "rgba(0,229,255,0.4)" },
+    { x: 140, y: 848, sw: 420, sh: 5, color: "rgba(0,229,255,0.35)" },
+    { x: 580, y: 866, sw: 320, sh: 6, color: "rgba(255,45,120,0.4)" },
+  ];
+  for (const s of slices) {
+    ctx.fillStyle = s.color;
+    ctx.fillRect(s.x, s.y, s.sw, s.sh);
+  }
+
+  // Eerie crimson + spectral cyan fog glow
+  const glow = ctx.createRadialGradient(w / 2, 540, 24, w / 2, 540, 480);
+  glow.addColorStop(0, "rgba(255, 45, 120, 0.28)");
+  glow.addColorStop(0.55, "rgba(177, 78, 255, 0.14)");
+  glow.addColorStop(1, "rgba(5, 3, 10, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Outer haunted frame
+  roundRectPath(ctx, 42, 42, w - 84, h - 84, 40);
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.48)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ff4d94";
+  ctx.font = `800 24px ${mono}`;
+  ctx.fillText(`HAUNTED SIGNAL  ·  ${input.tierLabel.toUpperCase()} (${input.strength}/10)`, w / 2, 114);
+
+  // Style badge pill
+  const styleTag = input.styleLabel.toUpperCase();
+  ctx.font = `800 24px ${family}`;
+  const pillW = Math.min(w - 200, ctx.measureText(styleTag).width + 80);
+  roundRectPath(ctx, (w - pillW) / 2, 156, pillW, 54, 27);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e0fbff";
+  ctx.fillText(styleTag, w / 2, 183);
+
+  // Main glitch art stage frame
+  roundRectPath(ctx, 84, 286, w - 168, 536, 30);
+  ctx.fillStyle = "rgba(8, 5, 18, 0.88)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  const rawDisplay = (input.styledText || input.plainText || "something is watching").slice(0, 180);
+  let fontSize = rawDisplay.length > 48 ? 44 : 62;
+  ctx.font = `800 ${fontSize}px ${family}`;
+  let lines = wrapCanvasLines(ctx, rawDisplay, w - 240, 4);
+  while (lines.length > 3 && fontSize > 34) {
+    fontSize -= 4;
+    ctx.font = `800 ${fontSize}px ${family}`;
+    lines = wrapCanvasLines(ctx, rawDisplay, w - 240, 4);
+  }
+  const lh = Math.round(fontSize * 1.46);
+  const startY = 554 - ((lines.length - 1) * lh) / 2;
+
+  // RGB chromatic glitch echo
+  ctx.fillStyle = "rgba(0, 229, 255, 0.5)";
+  lines.forEach((line, idx) => ctx.fillText(line, w / 2 - 4, startY + idx * lh));
+  ctx.fillStyle = "rgba(255, 45, 120, 0.5)";
+  lines.forEach((line, idx) => ctx.fillText(line, w / 2 + 4, startY + idx * lh));
+  ctx.fillStyle = "#ffffff";
+  lines.forEach((line, idx) => ctx.fillText(line, w / 2, startY + idx * lh));
+
+  // Creepiness intensity bar (10 segments)
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `700 22px ${mono}`;
+  ctx.fillText("CREEPINESS DRIP LEVEL", w / 2, 904);
+
+  const barCount = 10;
+  const barW = 62;
+  const barGap = 14;
+  const totalBarW = barCount * barW + (barCount - 1) * barGap;
+  const barStartX = (w - totalBarW) / 2;
+  for (let i = 0; i < barCount; i++) {
+    const active = i < input.strength;
+    roundRectPath(ctx, barStartX + i * (barW + barGap), 934, barW, 28, 8);
+    ctx.fillStyle = active ? (i >= 7 ? "#ff2d78" : i >= 4 ? "#b14eff" : "#00e5ff") : "rgba(255, 255, 255, 0.1)";
+    ctx.fill();
+  }
+
+  // Plain source phrase whisper
+  if (input.plainText) {
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `600 26px ${family}`;
+    const caption = wrapCanvasLines(ctx, `“${input.plainText.slice(0, 90)}”`, w - 200, 2);
+    caption.forEach((line, idx) => ctx.fillText(line, w / 2, 1020 + idx * 36));
+  }
+
+  // Zero-watermark footer badge
+  roundRectPath(ctx, 118, h - 166, w - 236, 72, 36);
+  ctx.fillStyle = "rgba(255, 45, 120, 0.15)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 45, 120, 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 23px ${mono}`;
+  const favBit = input.favoriteCount > 0 ? `  ·  ★ ${input.favoriteCount} SAVED` : "";
+  ctx.fillText(`DARK GLITCH ART POSTER  ·  TAKE #${Math.max(1, input.rollCount)}${favBit}`, w / 2, h - 130);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface AcronymPosterWord {
+  letter: string;
+  word: string;
+  pinned?: boolean;
+}
+
+export interface AcronymPosterCardInput {
+  acronym: string;
+  words: readonly AcronymPosterWord[];
+  mode: "acronym" | "backronym";
+  themeLabel?: string;
+  rollCount?: number;
+}
+
+/**
+ * Watermark-free 1080x1350 Acronym / Backronym Quote Poster PNG Card.
+ */
+export async function renderAcronymPosterCardBlob(input: AcronymPosterCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.words.length) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+
+  // Vibrant poster gradient backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0a0a1a");
+  bg.addColorStop(0.5, "#171236");
+  bg.addColorStop(1, "#0b1428");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.25, 220, 20, w * 0.25, 220, 500);
+  glow.addColorStop(0, "rgba(0,229,255,0.22)");
+  glow.addColorStop(0.55, "rgba(255,45,120,0.14)");
+  glow.addColorStop(1, "rgba(10,10,26,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 42);
+  ctx.strokeStyle = "rgba(0,229,255,0.38)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Header eyebrow + Giant Acronym Hero
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 24px ${family}`;
+  const eyebrow =
+    input.mode === "backronym"
+      ? `${(input.themeLabel ?? "BACKRONYM").toUpperCase()} POSTER  ·  BUILD #${Math.max(1, input.rollCount ?? 1)}`
+      : "ACRONYM QUOTE POSTER";
+  ctx.fillText(eyebrow, w / 2, 114);
+
+  const acroDisplay = input.acronym.toUpperCase();
+  let acroSize = acroDisplay.length > 8 ? 72 : acroDisplay.length > 5 ? 92 : 118;
+  ctx.font = `900 ${acroSize}px ${family}`;
+  while (ctx.measureText(acroDisplay).width > w - 180 && acroSize > 48) {
+    acroSize -= 6;
+    ctx.font = `900 ${acroSize}px ${family}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(acroDisplay, w / 2, 212);
+
+  // Stacked vertical acronym word tiles (supports up to 10 letters cleanly)
+  const items = input.words.slice(0, 10);
+  const availH = 850;
+  const gap = items.length > 6 ? 12 : 18;
+  const rowH = Math.min(132, Math.floor((availH - gap * (items.length - 1)) / items.length));
+  const blockH = items.length * rowH + (items.length - 1) * gap;
+  let y = 304 + Math.max(0, Math.floor((availH - blockH) / 2));
+  const accents = ["#00e5ff", "#ff2d78", "#ffe234", "#34d399", "#b14eff", "#ff6b35"];
+
+  items.forEach((item, idx) => {
+    const accent = item.pinned ? "#ffe234" : accents[idx % accents.length];
+    roundRectPath(ctx, 88, y, w - 176, rowH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = item.pinned ? "rgba(255,226,52,0.72)" : `${accent}55`;
+    ctx.lineWidth = item.pinned ? 3 : 2;
+    ctx.stroke();
+
+    // Letter badge square
+    const badgeSize = Math.min(rowH - 20, 88);
+    const badgeY = y + (rowH - badgeSize) / 2;
+    roundRectPath(ctx, 106, badgeY, badgeSize, badgeSize, 18);
+    ctx.fillStyle = accent;
+    ctx.fill();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#08080f";
+    ctx.font = `900 ${Math.round(badgeSize * 0.56)}px ${family}`;
+    ctx.fillText(item.letter.toUpperCase(), 106 + badgeSize / 2, y + rowH / 2 + 2);
+
+    // Expanded word (first letter highlighted)
+    ctx.textAlign = "left";
+    const wordFont = rowH >= 100 ? 48 : rowH >= 78 ? 38 : 30;
+    ctx.font = `800 ${wordFont}px ${family}`;
+    ctx.fillStyle = "#ffffff";
+    const wordText = wrapCanvasLines(ctx, item.word, w - 340 - badgeSize, 1)[0] ?? item.word;
+    ctx.fillText(wordText, 128 + badgeSize, y + rowH / 2 + 1);
+
+    if (item.pinned) {
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffe234";
+      ctx.font = `800 20px ${family}`;
+      ctx.fillText("📌 PINNED", w - 114, y + rowH / 2);
+    }
+
+    y += rowH + gap;
+  });
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 130, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,229,255,0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 22px ${family}`;
+  const pinnedCount = items.filter((x) => x.pinned).length;
+  const suffix = pinnedCount > 0 ? `  ·  ${pinnedCount} PINNED` : "  ·  ACRONYM POSTER";
+  ctx.fillText(`${items.length} LETTER${items.length === 1 ? "" : "S"}${suffix}`, w / 2, h - 99);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface PlacePostcardEntry {
+  name: string;
+  categoryLabel: string;
+  mood: string;
+  description: string;
+  saved?: boolean;
+}
+
+export interface PlacePostcardInput {
+  lead: PlacePostcardEntry;
+  itinerary?: readonly { name: string; categoryLabel: string; mood: string }[];
+  wishlistCount: number;
+  rollCount: number;
+}
+
+const PLACE_MOOD_COLORS: Record<string, { accent: string; soft: string; badge: string }> = {
+  cozy: { accent: "#fbbf24", soft: "rgba(251,191,36,0.16)", badge: "☕ COZY" },
+  eerie: { accent: "#b14eff", soft: "rgba(177,78,255,0.18)", badge: "🌫️ EERIE" },
+  busy: { accent: "#ff6b35", soft: "rgba(255,107,53,0.16)", badge: "🚦 BUSY" },
+  awe: { accent: "#00e5ff", soft: "rgba(0,229,255,0.16)", badge: "✨ AWE-INSPIRING" },
+};
+
+/**
+ * Watermark-free 1080x1350 Destination Check-In Postcard PNG Card.
+ */
+export async function renderPlacePostcardBlob(input: PlacePostcardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const palette = PLACE_MOOD_COLORS[input.lead.mood] ?? PLACE_MOOD_COLORS.awe;
+
+  // Deep midnight travel desk backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0a1022");
+  bg.addColorStop(0.55, "#141d38");
+  bg.addColorStop(1, "#090d1b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Vintage airmail diagonal border frame around cream postcard
+  const px = 64;
+  const py = 84;
+  const pw = w - 128;
+  const ph = h - 220;
+
+  roundRectPath(ctx, px, py, pw, ph, 38);
+  ctx.fillStyle = "#faf3e3";
+  ctx.fill();
+  ctx.strokeStyle = "#e6d8b9";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Top & bottom airmail barber-pole stripes inside card clip
+  ctx.save();
+  roundRectPath(ctx, px, py, pw, ph, 38);
+  ctx.clip();
+  for (let x = px - 40; x < px + pw + 40; x += 56) {
+    ctx.fillStyle = (Math.floor((x - px) / 56) % 2 === 0) ? "#d9384a" : "#1f4e99";
+    ctx.beginPath();
+    ctx.moveTo(x, py);
+    ctx.lineTo(x + 28, py);
+    ctx.lineTo(x + 14, py + 22);
+    ctx.lineTo(x - 14, py + 22);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x, py + ph - 22);
+    ctx.lineTo(x + 28, py + ph - 22);
+    ctx.lineTo(x + 14, py + ph);
+    ctx.lineTo(x - 14, py + ph);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Postage stamp + circular postmark top-right
+  const stampX = px + pw - 196;
+  const stampY = py + 58;
+  roundRectPath(ctx, stampX, stampY, 138, 158, 14);
+  ctx.fillStyle = "#162344";
+  ctx.fill();
+  ctx.strokeStyle = "#c9b68c";
+  ctx.lineWidth = 4;
+  ctx.setLineDash([8, 6]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = palette.accent;
+  ctx.font = `900 44px ${family}`;
+  ctx.fillText("★", stampX + 69, stampY + 62);
+  ctx.fillStyle = "#faf3e3";
+  ctx.font = `800 18px ${family}`;
+  ctx.fillText("AIR MAIL", stampX + 69, stampY + 112);
+  ctx.fillStyle = "#c8d6f0";
+  ctx.font = `700 16px ${family}`;
+  ctx.fillText(`STOP #${Math.max(1, input.rollCount)}`, stampX + 69, stampY + 136);
+
+  // Circular postmark cancellation
+  ctx.save();
+  ctx.translate(stampX - 44, stampY + 112);
+  ctx.rotate(-0.2);
+  ctx.beginPath();
+  ctx.arc(0, 0, 56, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(185, 28, 28, 0.55)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = "rgba(185, 28, 28, 0.72)";
+  ctx.font = `900 18px ${family}`;
+  ctx.fillText("WISHLIST", 0, -8);
+  ctx.font = `800 16px ${family}`;
+  ctx.fillText("CHECK-IN", 0, 14);
+  ctx.restore();
+
+  // Left postcard header
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#1f4e99";
+  ctx.font = `900 26px ${family}`;
+  ctx.fillText("GREETINGS FROM", px + 54, py + 94);
+
+  // Category & Mood badges
+  const catText = input.lead.categoryLabel.toUpperCase();
+  ctx.font = `800 21px ${family}`;
+  const catW = ctx.measureText(catText).width + 36;
+  roundRectPath(ctx, px + 54, py + 126, catW, 44, 22);
+  ctx.fillStyle = "#162344";
+  ctx.fill();
+  ctx.fillStyle = "#faf3e3";
+  ctx.textAlign = "center";
+  ctx.fillText(catText, px + 54 + catW / 2, py + 148);
+
+  const moodText = palette.badge;
+  const moodW = ctx.measureText(moodText).width + 36;
+  roundRectPath(ctx, px + 68 + catW, py + 126, moodW, 44, 22);
+  ctx.fillStyle = "#e8dcc1";
+  ctx.fill();
+  ctx.fillStyle = "#162344";
+  ctx.fillText(moodText, px + 68 + catW + moodW / 2, py + 148);
+
+  // Destination Hero Title
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#111827";
+  const nameSize = input.lead.name.length > 28 ? 50 : 62;
+  ctx.font = `900 ${nameSize}px ${serif}`;
+  const nameLines = wrapCanvasLines(ctx, input.lead.name, pw - 110, 3);
+  const nameStartY = py + 266;
+  nameLines.forEach((line, idx) => {
+    ctx.fillText(line, px + 54, nameStartY + idx * (nameSize * 1.16));
+  });
+
+  // Scene description quote box
+  const descY = nameStartY + nameLines.length * (nameSize * 1.16) + 28;
+  roundRectPath(ctx, px + 50, descY, pw - 100, 214, 24);
+  ctx.fillStyle = "#f0e5cc";
+  ctx.fill();
+  ctx.strokeStyle = "#d5c49f";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#22304d";
+  ctx.font = `italic 600 32px ${serif}`;
+  const descLines = wrapCanvasLines(ctx, `“${input.lead.description}”`, pw - 168, 4);
+  descLines.forEach((line, idx) => {
+    ctx.fillText(line, px + 84, descY + 56 + idx * 42);
+  });
+
+  // Postcard divider + Wishlist / Itinerary lines
+  const divY = descY + 252;
+  ctx.strokeStyle = "#cfc09f";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(px + 54, divY);
+  ctx.lineTo(px + pw - 54, divY);
+  ctx.stroke();
+
+  ctx.fillStyle = "#617090";
+  ctx.font = `800 21px ${family}`;
+  const extraStops = (input.itinerary ?? []).slice(0, 3);
+  ctx.fillText(extraStops.length > 0 ? "NEXT ON THIS ITINERARY" : "TRAVEL NOTES", px + 54, divY + 42);
+
+  if (extraStops.length > 0) {
+    extraStops.forEach((stop, idx) => {
+      const sy = divY + 86 + idx * 46;
+      ctx.fillStyle = "#162344";
+      ctx.font = `700 26px ${family}`;
+      const line = `${idx + 2}. ${stop.name}  ·  ${stop.categoryLabel}`;
+      ctx.fillText(wrapCanvasLines(ctx, line, pw - 110, 1)[0] ?? line, px + 54, sy);
+    });
+  } else {
+    ctx.fillStyle = "#334155";
+    ctx.font = `600 26px ${family}`;
+    ctx.fillText("Save places to build your dream travel or story itinerary.", px + 54, divY + 92);
+  }
+
+  // Zero-watermark footer pill on dark desk margin
+  roundRectPath(ctx, 136, h - 102, w - 272, 58, 29);
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  ctx.fill();
+  ctx.strokeStyle = `${palette.accent}66`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = `800 21px ${family}`;
+  const wishSuffix = input.wishlistCount > 0 ? `  ·  ♥ ${input.wishlistCount} WISHLIST` : "";
+  ctx.fillText(`DESTINATION POSTCARD${wishSuffix}`, w / 2, h - 73);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface JapaneseWafuKanjiChar {
+  kanji: string;
+  reading: string;
+  meaning: string;
+}
+
+export interface JapaneseWafuCardInput {
+  englishName: string;
+  katakana: string;
+  romaji: string;
+  hiragana: string;
+  orderLabel: string;
+  kanjiString: string;
+  kanjiChars: readonly JapaneseWafuKanjiChar[];
+}
+
+/**
+ * Watermark-free 1080x1350 Japanese Wafu Name Card (Meishi & Hanko Seal) PNG.
+ */
+export async function renderJapaneseWafuCardBlob(input: JapaneseWafuCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined" || !input.katakana) return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "ui-sans-serif, system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif";
+  const serif = "'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif";
+
+  // Deep indigo aizome washi backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1020");
+  bg.addColorStop(0.5, "#151a30");
+  bg.addColorStop(1, "#0c0f1d");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle seigaiha (wave) geometric arcs along top & bottom
+  ctx.save();
+  ctx.strokeStyle = "rgba(245,230,200,0.065)";
+  ctx.lineWidth = 2;
+  for (let row = 0; row < 2; row++) {
+    const cy = row === 0 ? 96 : h - 96;
+    for (let cx = 60; cx <= w - 40; cx += 116) {
+      for (const r of [24, 42, 60]) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+
+  // Vermilion sun glow behind header
+  const glow = ctx.createRadialGradient(w / 2, 340, 20, w / 2, 340, 420);
+  glow.addColorStop(0, "rgba(225, 29, 72, 0.24)");
+  glow.addColorStop(0.6, "rgba(245, 230, 200, 0.06)");
+  glow.addColorStop(1, "rgba(11, 16, 32, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Traditional double gold-ivory washi frame
+  roundRectPath(ctx, 44, 44, w - 88, h - 88, 36);
+  ctx.strokeStyle = "rgba(245, 230, 200, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  roundRectPath(ctx, 64, 64, w - 128, h - 128, 26);
+  ctx.strokeStyle = "rgba(225, 29, 72, 0.42)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Vermilion circular Hanko stamp top-right
+  const sealChar = Array.from(input.kanjiString.replace(/[・\s]/g, "") || input.katakana)[0] ?? "名";
+  ctx.save();
+  ctx.translate(w - 144, 154);
+  ctx.beginPath();
+  ctx.arc(0, 0, 52, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(225, 29, 72, 0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "#e11d48";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fb7185";
+  ctx.font = `900 44px ${serif}`;
+  ctx.fillText(sealChar, 0, 3);
+  ctx.restore();
+
+  // Top label + English name
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#f5e6c8";
+  ctx.font = `800 24px ${family}`;
+  ctx.fillText(`WAFU NAME CARD  ·  ${input.orderLabel.toUpperCase()}`, 96, 126);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `700 32px ${family}`;
+  ctx.fillText(wrapCanvasLines(ctx, input.englishName, w - 320, 1)[0] ?? input.englishName, 96, 174);
+
+  // Centerpiece Katakana + Romaji + Hiragana Comparison Box
+  roundRectPath(ctx, 88, 236, w - 176, 360, 30);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(245, 230, 200, 0.34)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fb7185";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("KATAKANA  ·  カタカナ", w / 2, 286);
+
+  let kataSize = input.katakana.length > 10 ? 64 : 84;
+  ctx.font = `900 ${kataSize}px ${serif}`;
+  while (ctx.measureText(input.katakana).width > w - 240 && kataSize > 40) {
+    kataSize -= 4;
+    ctx.font = `900 ${kataSize}px ${serif}`;
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(input.katakana, w / 2, 386);
+
+  // Romaji & Hiragana comparison pills side-by-side
+  const halfW = (w - 248) / 2;
+  const pillY = 472;
+  roundRectPath(ctx, 112, pillY, halfW, 92, 20);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.10)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0, 229, 255, 0.38)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#00e5ff";
+  ctx.font = `800 18px ${family}`;
+  ctx.fillText("ROMAJI PRONUNCIATION", 112 + halfW / 2, pillY + 28);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 28px ${family}`;
+  ctx.fillText(wrapCanvasLines(ctx, input.romaji, halfW - 36, 1)[0] ?? input.romaji, 112 + halfW / 2, pillY + 64);
+
+  roundRectPath(ctx, 136 + halfW, pillY, halfW, 92, 20);
+  ctx.fillStyle = "rgba(245, 230, 200, 0.09)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(245, 230, 200, 0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f5e6c8";
+  ctx.font = `800 18px ${family}`;
+  ctx.fillText("HIRAGANA  ·  ひらがな", 136 + halfW + halfW / 2, pillY + 28);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `700 26px ${serif}`;
+  ctx.fillText(wrapCanvasLines(ctx, input.hiragana, halfW - 36, 1)[0] ?? input.hiragana, 136 + halfW + halfW / 2, pillY + 64);
+
+  // Selected Ateji Kanji & Meanings Grid
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f5e6c8";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("ATEJI KANJI SPELLING & CHARACTER MEANINGS", w / 2, 650);
+
+  if (input.kanjiString) {
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${input.kanjiString.length > 8 ? 52 : 66}px ${serif}`;
+    ctx.fillText(wrapCanvasLines(ctx, input.kanjiString, w - 200, 1)[0] ?? input.kanjiString, w / 2, 722);
+  }
+
+  const chars = input.kanjiChars.slice(0, 6);
+  if (chars.length > 0) {
+    const cols = chars.length <= 3 ? chars.length : 3;
+    const rows = Math.ceil(chars.length / cols);
+    const gapX = 20;
+    const gapY = 20;
+    const tileW = Math.floor((w - 176 - gapX * (cols - 1)) / cols);
+    const tileH = rows === 1 ? 260 : 184;
+    const startY = rows === 1 ? 820 : 792;
+
+    chars.forEach((c, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const tx = 88 + col * (tileW + gapX);
+      const ty = startY + row * (tileH + gapY);
+
+      roundRectPath(ctx, tx, ty, tileW, tileH, 24);
+      ctx.fillStyle = "rgba(255,255,255,0.055)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(225,29,72,0.42)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${rows === 1 ? 82 : 60}px ${serif}`;
+      ctx.fillText(c.kanji, tx + tileW / 2, ty + (rows === 1 ? 92 : 62));
+
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = `800 22px ${family}`;
+      ctx.fillText(c.reading.toUpperCase(), tx + tileW / 2, ty + (rows === 1 ? 168 : 114));
+
+      ctx.fillStyle = "#f5e6c8";
+      ctx.font = `600 22px ${family}`;
+      const meanLine = wrapCanvasLines(ctx, c.meaning, tileW - 32, 1)[0] ?? c.meaning;
+      ctx.fillText(meanLine, tx + tileW / 2, ty + (rows === 1 ? 212 : 150));
+    });
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 130, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(225, 29, 72, 0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(245, 230, 200, 0.36)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f5e6c8";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("KATAKANA  ·  ROMAJI  ·  ATEJI KANJI  ·  WAFU EDITION", w / 2, h - 99);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
