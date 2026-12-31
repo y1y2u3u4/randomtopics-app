@@ -6704,6 +6704,501 @@ export async function renderJapaneseWafuCardBlob(input: JapaneseWafuCardInput): 
   return canvasToPngBlob(canvas);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Item #2611 — 4 uncooled evergreen tools zero-watermark 1080×1350 PNG cards */
+/* -------------------------------------------------------------------------- */
+
+export interface DiceRollCardInput {
+  dice: number[];
+  sides: number;
+  mod: number;
+  total: number;
+  notation: string;
+  isCriticalMax?: boolean;
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Dice Roller summary PNG card.
+ */
+export async function renderDiceRollCardBlob(input: DiceRollCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const accent = input.isCriticalMax ? "#ffe234" : "#00e5ff";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1020");
+  bg.addColorStop(0.55, "#111830");
+  bg.addColorStop(1, "#090d1a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle glow orb
+  const orb = ctx.createRadialGradient(w / 2, h * 0.36, 40, w / 2, h * 0.36, 440);
+  orb.addColorStop(0, input.isCriticalMax ? "rgba(255,226,52,0.22)" : "rgba(0,229,255,0.18)");
+  orb.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = orb;
+  ctx.fillRect(0, 0, w, h);
+
+  // Outer card frame
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 42);
+  ctx.fillStyle = "rgba(255,255,255,0.03)";
+  ctx.fill();
+  ctx.strokeStyle = input.isCriticalMax ? "rgba(255,226,52,0.48)" : "rgba(0,229,255,0.34)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top label pill
+  roundRectPath(ctx, w / 2 - 190, 114, 380, 56, 28);
+  ctx.fillStyle = input.isCriticalMax ? "rgba(255,226,52,0.16)" : "rgba(0,229,255,0.14)";
+  ctx.fill();
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = accent;
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isCriticalMax ? "NATURAL MAX ROLL" : "TABLETOP DICE ROLL", w / 2, 142);
+
+  // Notation heading
+  ctx.fillStyle = "#b4bfd8";
+  ctx.font = `800 34px ${family}`;
+  ctx.fillText(input.notation.toUpperCase(), w / 2, 232);
+
+  // Big total
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 184px ${family}`;
+  ctx.fillText(String(input.total), w / 2, 392);
+
+  ctx.fillStyle = "#b4bfd8";
+  ctx.font = `700 28px ${family}`;
+  const rawSum = input.dice.reduce((a, b) => a + b, 0);
+  const breakdown =
+    input.mod === 0
+      ? `TOTAL OF ${input.dice.length} × D${input.sides}`
+      : `${rawSum} ${input.mod > 0 ? "+" : "−"} ${Math.abs(input.mod)} MODIFIER`;
+  ctx.fillText(breakdown, w / 2, 514);
+
+  // Dice tiles grid
+  const count = input.dice.length;
+  const cols = count <= 2 ? count : count <= 4 ? 2 : count <= 6 ? 3 : 5;
+  const rows = Math.ceil(count / cols);
+  const gap = 24;
+  const maxTileW = cols <= 2 ? 220 : cols === 3 ? 210 : 156;
+  const tileW = Math.min(maxTileW, Math.floor((w - 200 - gap * (cols - 1)) / cols));
+  const tileH = rows <= 2 ? 180 : 148;
+  const totalW = cols * tileW + (cols - 1) * gap;
+  const startX = (w - totalW) / 2;
+  const gridHeight = rows * tileH + (rows - 1) * gap;
+  const startY = 600 + Math.max(0, (440 - gridHeight) / 2);
+
+  input.dice.forEach((val, idx) => {
+    const r = Math.floor(idx / cols);
+    const c = idx % cols;
+    const tx = startX + c * (tileW + gap);
+    const ty = startY + r * (tileH + gap);
+
+    roundRectPath(ctx, tx, ty, tileW, tileH, 28);
+    ctx.fillStyle = val === input.sides ? "#fff9db" : "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = val === input.sides ? "#ffe234" : "#dbeafe";
+    ctx.lineWidth = val === input.sides ? 5 : 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = `900 ${cols >= 5 ? 58 : 74}px ${family}`;
+    ctx.fillText(String(val), tx + tileW / 2, ty + tileH / 2 - 6);
+
+    ctx.fillStyle = "#475569";
+    ctx.font = `700 20px ${family}`;
+    ctx.fillText(`d${input.sides}`, tx + tileW / 2, ty + tileH - 26);
+  });
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 134, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(180,191,216,0.34)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("FAIR RANDOM ROLL  ·  D4 TO D100  ·  TABLETOP EDITION", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface EmojiComboCardInput {
+  items: { char: string; name: string }[];
+  categoryLabel: string;
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Emoji Drop PNG card.
+ */
+export async function renderEmojiComboCardBlob(input: EmojiComboCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#140b24");
+  bg.addColorStop(0.5, "#1a1136");
+  bg.addColorStop(1, "#0b1224");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const orb1 = ctx.createRadialGradient(240, 280, 20, 240, 280, 420);
+  orb1.addColorStop(0, "rgba(255,45,120,0.22)");
+  orb1.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = orb1;
+  ctx.fillRect(0, 0, w, h);
+
+  const orb2 = ctx.createRadialGradient(w - 220, h - 320, 20, w - 220, h - 320, 420);
+  orb2.addColorStop(0, "rgba(0,229,255,0.18)");
+  orb2.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = orb2;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 42);
+  ctx.fillStyle = "rgba(255,255,255,0.03)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top badge
+  roundRectPath(ctx, w / 2 - 200, 118, 400, 56, 28);
+  ctx.fillStyle = "rgba(255,45,120,0.18)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,45,120,0.6)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ff9fc4";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.categoryLabel.toUpperCase(), w / 2, 146);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 46px ${family}`;
+  ctx.fillText(input.items.length === 1 ? "RANDOM EMOJI DROP" : `${input.items.length}-EMOJI COMBO DROP`, w / 2, 238);
+
+  if (input.items.length === 1) {
+    const single = input.items[0];
+    roundRectPath(ctx, 180, 340, w - 360, 520, 56);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0,229,255,0.4)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.font = `240px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", ${family}`;
+    ctx.fillText(single.char, w / 2, 575);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 44px ${family}`;
+    const nameLines = wrapCanvasLines(ctx, single.name.toUpperCase(), w - 260, 2);
+    nameLines.forEach((line, i) => {
+      ctx.fillText(line, w / 2, 955 + i * 54);
+    });
+  } else {
+    const visible = input.items.slice(0, 20);
+    const cols = visible.length <= 5 ? visible.length : visible.length <= 10 ? 5 : 5;
+    const rows = Math.ceil(visible.length / cols);
+    const gap = 22;
+    const tileW = Math.min(180, Math.floor((w - 192 - gap * (cols - 1)) / cols));
+    const tileH = rows === 1 ? 220 : rows === 2 ? 200 : 148;
+    const totalW = cols * tileW + (cols - 1) * gap;
+    const startX = (w - totalW) / 2;
+    const gridH = rows * tileH + (rows - 1) * gap;
+    const startY = 330 + Math.max(0, (700 - gridH) / 2);
+
+    visible.forEach((e, idx) => {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const tx = startX + c * (tileW + gap);
+      const ty = startY + r * (tileH + gap);
+
+      roundRectPath(ctx, tx, ty, tileW, tileH, 28);
+      ctx.fillStyle = "rgba(255,255,255,0.065)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.font = `${rows <= 2 ? 84 : 66}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", ${family}`;
+      ctx.fillText(e.char, tx + tileW / 2, ty + tileH / 2 + 4);
+    });
+  }
+
+  // Zero-watermark footer pill
+  roundRectPath(ctx, 136, h - 134, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(0,229,255,0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,229,255,0.4)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("EMOJI DROP  ·  ZERO-REPEAT DECK  ·  SHARE CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface TeamNamesCardInput {
+  names: { name: string; categoryLabel: string; emoji: string; vibe: string }[];
+  title: string;
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Team Name Roster PNG card.
+ */
+export async function renderTeamNamesCardBlob(input: TeamNamesCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#09131d");
+  bg.addColorStop(0.55, "#0d1f2d");
+  bg.addColorStop(1, "#09111b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 42);
+  ctx.fillStyle = "rgba(255,255,255,0.025)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,229,255,0.34)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  roundRectPath(ctx, w / 2 - 190, 112, 380, 54, 27);
+  ctx.fillStyle = "rgba(255,226,52,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,226,52,0.6)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffe234";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("TEAM ROSTER PICKS", w / 2, 139);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 44px ${family}`;
+  const titleLines = wrapCanvasLines(ctx, input.title.toUpperCase(), w - 180, 2);
+  titleLines.forEach((line, i) => ctx.fillText(line, w / 2, 224 + i * 50));
+
+  const items = input.names.slice(0, 10);
+  const startY = titleLines.length > 1 ? 330 : 300;
+  const maxListH = h - 170 - startY;
+  const gap = items.length > 6 ? 14 : 20;
+  const rowH = Math.min(items.length === 1 ? 360 : 124, Math.floor((maxListH - gap * Math.max(0, items.length - 1)) / Math.max(1, items.length)));
+
+  if (items.length === 1) {
+    const it = items[0];
+    roundRectPath(ctx, 116, 400, w - 232, 420, 40);
+    ctx.fillStyle = "rgba(0,229,255,0.08)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0,229,255,0.5)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#00e5ff";
+    ctx.font = `800 28px ${family}`;
+    ctx.fillText(`${it.emoji}  ${it.categoryLabel.toUpperCase()}`, w / 2, 505);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 66px ${family}`;
+    const lines = wrapCanvasLines(ctx, it.name, w - 300, 2);
+    lines.forEach((line, i) => ctx.fillText(line, w / 2, 608 + i * 74));
+
+    ctx.fillStyle = "#b4bfd8";
+    ctx.font = `700 26px ${family}`;
+    ctx.fillText(it.vibe.toUpperCase(), w / 2, 756);
+  } else {
+    items.forEach((it, idx) => {
+      const y = startY + idx * (rowH + gap);
+      roundRectPath(ctx, 104, y, w - 208, rowH, 22);
+      ctx.fillStyle = "rgba(255,255,255,0.055)";
+      ctx.fill();
+      ctx.strokeStyle = idx === 0 ? "rgba(255,226,52,0.5)" : "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = `900 ${rowH < 84 ? 26 : 32}px ${family}`;
+      ctx.fillText(String(idx + 1).padStart(2, "0"), 136, y + rowH / 2);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 ${rowH < 84 ? 30 : 38}px ${family}`;
+      const nameLine = wrapCanvasLines(ctx, it.name, w - 470, 1)[0] ?? it.name;
+      ctx.fillText(nameLine, 198, y + rowH / 2 - (rowH < 84 ? 0 : 12));
+
+      if (rowH >= 84) {
+        ctx.fillStyle = "#b4bfd8";
+        ctx.font = `600 22px ${family}`;
+        ctx.fillText(`${it.categoryLabel}  ·  ${it.vibe}`, 198, y + rowH / 2 + 24);
+      }
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffe234";
+      ctx.font = `800 22px ${family}`;
+      ctx.fillText(it.emoji, w - 136, y + rowH / 2);
+    });
+  }
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 136, h - 134, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(0,229,255,0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(0,229,255,0.36)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("TEAM ROSTER  ·  TRIVIA, SPORTS & GAME NIGHT", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+export interface FrenchNamesCardInput {
+  items: {
+    fullName: string;
+    pronunciation: string;
+    gender: string;
+    style: string;
+    meaning: string;
+  }[];
+  subtitle: string;
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark French Name editorial PNG card.
+ */
+export async function renderFrenchNamesCardBlob(input: FrenchNamesCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1024");
+  bg.addColorStop(0.55, "#151a34");
+  bg.addColorStop(1, "#1e1222");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Tricolor top accent strip
+  const stripY = 56;
+  const stripW = (w - 112) / 3;
+  ctx.fillStyle = "#3b82f6";
+  ctx.fillRect(56, stripY, stripW, 10);
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillRect(56 + stripW, stripY, stripW, 10);
+  ctx.fillStyle = "#ef4444";
+  ctx.fillRect(56 + stripW * 2, stripY, stripW, 10);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#93c5fd";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText("NOMS FRANÇAIS", w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${serif}`;
+  ctx.fillText("French Name Shortlist", w / 2, 192);
+
+  ctx.fillStyle = "#b4bfd8";
+  ctx.font = `700 24px ${family}`;
+  ctx.fillText(input.subtitle, w / 2, 246);
+
+  const visible = input.items.slice(0, 6);
+  const startY = 304;
+  const gap = 22;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(240, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 102, y, w - 204, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(147,197,253,0.34)" : "rgba(252,165,165,0.32)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 ${cardH >= 150 ? 42 : 34}px ${serif}`;
+    ctx.fillText(wrapCanvasLines(ctx, it.fullName, w - 420, 1)[0] ?? it.fullName, 138, y + (cardH >= 150 ? 46 : 36));
+
+    ctx.fillStyle = "#00e5ff";
+    ctx.font = `700 22px ${family}`;
+    ctx.fillText(`[${it.pronunciation}]`, 138, y + (cardH >= 150 ? 88 : 70));
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `500 22px ${family}`;
+    const mean = wrapCanvasLines(ctx, it.meaning, w - 280, 1)[0] ?? it.meaning;
+    ctx.fillText(mean, 138, y + (cardH >= 150 ? 126 : 100));
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#fde68a";
+    ctx.font = `800 20px ${family}`;
+    ctx.fillText(`${it.gender.toUpperCase()}  ·  ${it.style.toUpperCase()}`, w - 138, y + (cardH >= 150 ? 46 : 36));
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 136, h - 134, w - 272, 62, 31);
+  ctx.fillStyle = "rgba(147,197,253,0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.28)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("FRENCH NAMES  ·  MEANINGS & PRONUNCIATION GUIDE", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available

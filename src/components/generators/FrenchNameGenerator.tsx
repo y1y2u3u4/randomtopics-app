@@ -12,6 +12,11 @@ import {
   type FrenchStyle,
 } from "@/data/frenchNames";
 import { track } from "@/lib/track";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
+import { playToyClick, playToyFlip, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderFrenchNamesCardBlob } from "@/lib/toy/shareCard";
 
 const STORAGE_KEY = "rt_french_name_favorites_v1";
 const STORAGE_CHANGE_EVENT = "rt:french-name-favorites-change";
@@ -104,6 +109,8 @@ export default function FrenchNameGenerator() {
   const favorites = useMemo(() => parseFavorites(rawFavorites), [rawFavorites]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [drawTick, setDrawTick] = useState(0);
+  const [cardState, setCardState] = useState<"idle" | "saving" | "done" | "error">("idle");
 
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -139,6 +146,9 @@ export default function FrenchNameGenerator() {
       const { drawn, nextUsed, reshuffled } = drawFrenchNames(pool, target, usedIds, noRepeat);
       setResults(drawn);
       setUsedIds(nextUsed);
+      setDrawTick((t) => t + 1);
+      setCardState("idle");
+      playToyFlip();
       if (reshuffled) {
         showFeedback("Every matching French name shown — reshuffled a fresh pool!");
       }
@@ -187,15 +197,50 @@ export default function FrenchNameGenerator() {
     (item: FrenchNameEntry) => {
       const exists = favorites.some((f) => f.id === item.id);
       if (exists) {
+        playToyClick();
         writeFavorites(favorites.filter((f) => f.id !== item.id));
         showFeedback(`Removed "${item.fullName}" from favorites.`);
       } else {
+        playToyWin();
         writeFavorites([item, ...favorites]);
         showFeedback(`Saved "${item.fullName}" to favorites!`);
       }
     },
     [favorites, showFeedback],
   );
+
+  const handleSaveCard = useCallback(async () => {
+    if (results.length === 0 || cardState === "saving") return;
+    playToyClick();
+    setCardState("saving");
+    const subtitleParts = [
+      gender === "all" ? "All Genders" : gender,
+      style === "all" ? "All Styles" : style,
+      includeSurname ? "Full Names" : "First Names",
+    ];
+    const blob = await renderFrenchNamesCardBlob({
+      subtitle: subtitleParts.join("  ·  ").toUpperCase(),
+      items: results.slice(0, 6).map((it) => ({
+        fullName: it.fullName,
+        pronunciation: it.pronunciation,
+        gender: it.gender,
+        style: it.style,
+        meaning: it.lastName ? `${it.firstName}: ${it.firstMeaning} · ${it.lastName}: ${it.surnameMeaning}` : it.firstMeaning,
+      })),
+    });
+    const res = await exportToyCardBlob(
+      blob,
+      `french-names-${results.length}.png`,
+      `French name picks: ${results.slice(0, 4).map((r) => r.fullName).join(", ")}`,
+    );
+    if (res.status === "failed") {
+      setCardState("error");
+    } else {
+      setCardState("done");
+      track("toy_share_card", { tool_type: "french_name_generator", status: res.status });
+      window.setTimeout(() => setCardState("idle"), 2400);
+    }
+  }, [results, cardState, gender, style, includeSurname]);
 
   const handleCopyFavorites = useCallback(async () => {
     if (favorites.length === 0) return;
@@ -222,33 +267,42 @@ export default function FrenchNameGenerator() {
     <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
       <div className="glass-card p-4 sm:p-6 space-y-5">
         {/* Gender Quick Pills */}
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Gender filter">
-          <button
-            type="button"
-            onClick={() => setGender("all")}
-            className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-              gender === "all"
-                ? "bg-[var(--neon-cyan)] text-slate-950"
-                : "border border-white/15 text-[var(--text-secondary)] hover:border-white/30"
-            }`}
-          >
-            All Genders
-          </button>
-          {FRENCH_GENDERS.map((g) => (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Gender filter">
             <button
-              key={g}
               type="button"
-              onClick={() => setGender(g)}
-              data-french-gender={g}
-              className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                gender === g
+              onClick={() => {
+                playToyClick();
+                setGender("all");
+              }}
+              className={`toy-press rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                gender === "all"
                   ? "bg-[var(--neon-cyan)] text-slate-950"
                   : "border border-white/15 text-[var(--text-secondary)] hover:border-white/30"
               }`}
             >
-              {g}
+              All Genders
             </button>
-          ))}
+            {FRENCH_GENDERS.map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => {
+                  playToyClick();
+                  setGender(g);
+                }}
+                data-french-gender={g}
+                className={`toy-press rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  gender === g
+                    ? "bg-[var(--neon-cyan)] text-slate-950"
+                    : "border border-white/15 text-[var(--text-secondary)] hover:border-white/30"
+                }`}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+          <ToySoundToggle toolType="french_name_generator" />
         </div>
 
         {/* Style, Format & Count */}
@@ -325,7 +379,7 @@ export default function FrenchNameGenerator() {
               type="button"
               onClick={() => handleGenerate()}
               data-french-generate
-              className="rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-emerald-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:opacity-95 transition-opacity cursor-pointer"
+              className="toy-press rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-emerald-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:opacity-95 transition-opacity cursor-pointer"
             >
               🇫🇷 Generate French Names
             </button>
@@ -333,9 +387,24 @@ export default function FrenchNameGenerator() {
               type="button"
               onClick={handleCopyAll}
               data-french-copy-all
-              className="rounded-xl border border-white/15 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 cursor-pointer"
+              className="toy-press rounded-xl border border-white/15 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 cursor-pointer"
             >
               📋 Copy All
+            </button>
+            <button
+              type="button"
+              onClick={handleSaveCard}
+              disabled={cardState === "saving" || results.length === 0}
+              data-french-save-card
+              className="toy-press rounded-xl border border-sky-300/45 bg-sky-400/10 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#dbeafe] hover:border-sky-300 disabled:opacity-60 cursor-pointer"
+            >
+              {cardState === "saving"
+                ? "Rendering…"
+                : cardState === "done"
+                  ? "✓ PNG Saved"
+                  : cardState === "error"
+                    ? "Try Again"
+                    : "📸 Save PNG"}
             </button>
           </div>
 
@@ -372,15 +441,16 @@ export default function FrenchNameGenerator() {
         )}
 
         {/* Result Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3" data-french-results>
-          {results.map((item) => {
+        <div key={drawTick} className="grid grid-cols-1 md:grid-cols-2 gap-3" data-french-results>
+          {results.map((item, idx) => {
             const isCopied = copiedId === item.id;
             const isFav = favoriteIds.has(item.id);
             return (
               <div
                 key={item.id}
                 data-french-card={item.id}
-                className={`rounded-2xl border p-4 transition-all flex flex-col justify-between gap-3 ${
+                style={{ animationDelay: `${Math.min(idx * 35, 220)}ms` }}
+                className={`toy-card-flip rounded-2xl border p-4 transition-all flex flex-col justify-between gap-3 ${
                   isCopied
                     ? "border-emerald-400/70 bg-emerald-950/30"
                     : "border-white/15 bg-slate-900/90 hover:border-[var(--neon-cyan)]/45"
@@ -529,6 +599,12 @@ export default function FrenchNameGenerator() {
           )}
         </div>
       </div>
+
+      <ToyPlayNextBar
+        from="/french-name-generator"
+        toolType="french_name_generator"
+        items={TOY_PLAY_NEXT["/french-name-generator"]}
+      />
     </section>
   );
 }
