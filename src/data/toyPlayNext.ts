@@ -56,7 +56,11 @@ export type ToyPlayNextRoute =
   | "/dice-roller"
   | "/random-emoji-generator"
   | "/team-name-generator"
-  | "/french-name-generator";
+  | "/french-name-generator"
+  | "/wizard-name-generator"
+  | "/pirate-name-generator"
+  | "/random-color-generator"
+  | "/random-letter-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1298,6 +1302,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🧙",
       title: "Character Names",
       tagline: "432+ story & RPG aliases",
+      accent: "#ff2d78",
+    },
+  ],
+  "/wizard-name-generator": [
+    {
+      href: "/pirate-name-generator",
+      emoji: "🏴‍☠️",
+      title: "Pirate Name Picker",
+      tagline: "Captains, nicknames & ships",
+      accent: "#ffe234",
+    },
+    {
+      href: "/fantasy-world-generator",
+      emoji: "🗺️",
+      title: "Fantasy World Maker",
+      tagline: "Build kingdoms, lore & factions",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/dice-roller",
+      emoji: "🎲",
+      title: "RPG Dice Roller",
+      tagline: "Roll d4 to d100 with modifiers",
+      accent: "#ff2d78",
+    },
+  ],
+  "/pirate-name-generator": [
+    {
+      href: "/wizard-name-generator",
+      emoji: "🪄",
+      title: "Wizard Name Picker",
+      tagline: "Arcane titles & spellcaster names",
+      accent: "#b14eff",
+    },
+    {
+      href: "/random-place-generator",
+      emoji: "🧭",
+      title: "Random Place Picker",
+      tagline: "Spin a destination for the voyage",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/team-name-generator",
+      emoji: "⚔️",
+      title: "Team Name Picker",
+      tagline: "Name your crew or guild fast",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-color-generator": [
+    {
+      href: "/random-emoji-generator",
+      emoji: "✨",
+      title: "Random Emoji Picker",
+      tagline: "Roll expressive emoji combos",
+      accent: "#ffe234",
+    },
+    {
+      href: "/aesthetic-bio-maker",
+      emoji: "🎨",
+      title: "Aesthetic Bio Maker",
+      tagline: "Match vibes with copy-paste bios",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-letter-generator",
+      emoji: "🔤",
+      title: "Random Letter Picker",
+      tagline: "Draw A–Z tiles with no repeats",
+      accent: "#00e5ff",
+    },
+  ],
+  "/random-letter-generator": [
+    {
+      href: "/random-word-generator",
+      emoji: "📖",
+      title: "Random Word Picker",
+      tagline: "Draw fresh vocabulary decks",
+      accent: "#ffe234",
+    },
+    {
+      href: "/acronym-generator",
+      emoji: "🧩",
+      title: "Acronym Generator",
+      tagline: "Turn letters into punchy names",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/dice-roller",
+      emoji: "🎲",
+      title: "Dice Roller",
+      tagline: "Roll tabletop dice with SFX",
       accent: "#ff2d78",
     },
   ],

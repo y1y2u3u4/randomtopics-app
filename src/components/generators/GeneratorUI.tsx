@@ -106,6 +106,8 @@ export interface GeneratorUIProps {
   pageId?: string;
   /** Quick buttons above the filters; also reachable from QuickSet buttons in the page copy (tool "letters"). */
   presets?: { id: string; label: string; filters: FilterState; count: number }[];
+  /** Optional listener notified whenever generated or reset results change (used by toy share-card wrappers). */
+  onResultsChange?: (results: GeneratorResult[]) => void;
 }
 
 function readUrlState(search: string, filters: FilterGroup[], counts: number[], defaultCount: number) {
@@ -130,7 +132,7 @@ function subscribeSearch(callback: () => void) {
 }
 
 export default function GeneratorUI(props: GeneratorUIProps) {
-  const { toolType, locale, strings, filters, counts, defaultCount, poolSize, generate, resolve, layout = "list", trackToolUse = false, pageId, presets, lockable, renderItemActions } = props;
+  const { toolType, locale, strings, filters, counts, defaultCount, poolSize, generate, resolve, layout = "list", trackToolUse = false, pageId, presets, lockable, renderItemActions, onResultsChange } = props;
   const search = useSyncExternalStore(subscribeSearch, readSearch, emptySearch);
   const restored = useMemo(() => readUrlState(search, filters, counts, defaultCount), [search, filters, counts, defaultCount]);
   const shared = useMemo(() => restored.keys.map((key) => resolve(key, restored.state)).filter((r): r is GeneratorResult => !!r), [restored, resolve]);
@@ -169,13 +171,14 @@ export default function GeneratorUI(props: GeneratorUIProps) {
     setResults(nextResults);
     setUsed(out.used);
     writeUrl(st, n, nextResults);
+    onResultsChange?.(nextResults);
     track("generate_success", { tool_type: toolType, result_count: nextResults.length, result_source: "editorial_pool", locale });
     if (trackToolUse) track("tool_use", { tool_type: toolType, action: "generate", locale });
     if (pageId) {
       track(`${pageId}_use`, { tool_type: toolType, result_count: nextResults.length, content_source: source, locale });
       setHistory((h) => [out.results.map((r) => r.title).join(" "), ...h].slice(0, 12));
     }
-  }, [poolSize, toolType, locale, generate, writeUrl, trackToolUse, pageId, locked, lockedKeys, lockable]);
+  }, [poolSize, toolType, locale, generate, writeUrl, onResultsChange, trackToolUse, pageId, locked, lockedKeys, lockable]);
   const run = useCallback(() => runWith(state, count, used, "button"), [runWith, state, count, used]);
 
   const applyPreset = useCallback((id: string, source: string) => {
@@ -212,9 +215,10 @@ export default function GeneratorUI(props: GeneratorUIProps) {
       writeUrl(next, count, locked);
       setUsed([]);
       setResults(locked);
+      onResultsChange?.(locked);
       track("filter_select", { tool_type: toolType, filter_name: group.id, filter_value: value || "all", locale });
     },
-    [state, count, writeUrl, toolType, locale, locked],
+    [state, count, writeUrl, toolType, locale, locked, onResultsChange],
   );
 
   // Letters and words are copied bare, one per line, ready to paste into a game.
