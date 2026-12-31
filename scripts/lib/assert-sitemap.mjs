@@ -39,6 +39,7 @@ export const sitemapAdditions = [
   "/random-job-generator",
   "/random-song-generator",
   "/round-robin-generator",
+  "/online-scoreboard",
   "/hieroglyphics-translator",
   "/wow-name-generator",
   "/medieval-name-generator",
