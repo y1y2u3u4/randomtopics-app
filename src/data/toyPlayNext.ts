@@ -41,7 +41,8 @@ export type ToyPlayNextRoute =
   | "/random-pokemon-generator"
   | "/random-animal-generator"
   | "/random-city-generator"
-  | "/random-name-generator";
+  | "/random-name-generator"
+  | "/round-robin-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -939,6 +940,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Random City",
       tagline: "339 world cities & boarding pass",
       accent: "#ffe234",
+    },
+  ],
+  "/round-robin-generator": [
+    {
+      href: "/bracket-maker",
+      emoji: "🏆",
+      title: "Bracket Maker",
+      tagline: "Single & double elimination trees",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-team-generator",
+      emoji: "👥",
+      title: "Random Team Generator",
+      tagline: "Split players into balanced squads",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-wheel",
+      emoji: "🎡",
+      title: "Random Wheel",
+      tagline: "Spin to draw seeds or tiebreakers",
+      accent: "#ff2d78",
     },
   ],
 };

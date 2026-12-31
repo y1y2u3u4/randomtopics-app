@@ -51,6 +51,7 @@ const UMAMI_DIRECT_EVENTS = new Set([
   "ambigram_generator_use", "ambigram_generator_flip", "ambigram_generator_download",
   "random_job_generator_use", "random_job_generator_spin", "random_job_generator_character", "random_job_generator_download",
   "random_song_generator_use", "random_song_generator_words",
+  "round_robin_generator_use", "round_robin_generator_score", "round_robin_generator_download",
   "end_of_year_use", "end_of_year_seven_start", "end_of_year_seven_complete", "end_of_year_download", "end_of_year_link_copy", "end_of_year_link_open",
   "val_create", "val_share_click", "val_link_open", "val_complete", "val_recipient_create", "val_checkout_click", "val_paid",
   "host_entry_view", "host_entry_click", "host_trial_start", "host_trial_end", "host_paywall_view",
