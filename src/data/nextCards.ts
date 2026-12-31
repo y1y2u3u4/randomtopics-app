@@ -325,3 +325,4 @@ NEXT_STEPS["/raffle-ticket-maker"] = { next: t("/raffle-wheel", "Spin the raffle
 NEXT_STEPS["/ambigram-generator"] = { next: t("/ascii-art-generator", "Turn words into 8-font FIGlet ASCII banners", "⌨️"), collection: t("/pixel-font-generator", "Export crisp 8-bit bitmap PNG text", "👾") };
 NEXT_STEPS["/random-song-generator"] = { next: t("/random-album-generator", "Go deeper with a random full album", "💿"), collection: t("/my-9-songs", "Put your 9 favorite songs in a grid", "🎵") };
 NEXT_STEPS["/random-job-generator"] = { next: t("/random-character-generator", "Build a complete character around this career", "🎭"), collection: t("/story-prompt-generator", "Drop your character into a fresh story prompt", "📖") };
+NEXT_STEPS["/round-robin-generator"] = { next: t("/bracket-maker", "Run a single or double elimination bracket next", "🏆"), collection: t("/random-team-generator", "Split players into fair random teams first", "👥") };

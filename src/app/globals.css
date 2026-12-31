@@ -1416,6 +1416,131 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
     font-size: 7pt;
     color: #4b5563;
   }
+
+  /* /round-robin-generator: clean ink-friendly, zero-watermark printable schedule + standings */
+  body:has([data-round-robin-print]),
+  body:has([data-round-robin-print]) main {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:has([data-round-robin-print])::before {
+    display: none !important;
+  }
+
+  body:has([data-round-robin-print]) > *:not(:has([data-round-robin-print])),
+  body:has([data-round-robin-print]) main > *:not(:has([data-round-robin-print])),
+  body:has([data-round-robin-print]) [data-round-robin-controls],
+  body:has([data-round-robin-print]) nav,
+  body:has([data-round-robin-print]) header,
+  body:has([data-round-robin-print]) footer,
+  body:has([data-round-robin-print]) aside,
+  body:has([data-round-robin-print]) article,
+  body:has([data-round-robin-print]) iframe,
+  body:has([data-round-robin-print]) .fixed,
+  body:has([data-round-robin-print]) .orb,
+  body:has([data-round-robin-print]) [id*="mediavine"],
+  body:has([data-round-robin-print]) [class*="mediavine"],
+  body:has([data-round-robin-print]) [class*="mv-ad"] {
+    display: none !important;
+  }
+
+  [data-round-robin-print] {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 0;
+    margin: 0;
+  }
+
+  [data-round-robin-print] .rr-print-header {
+    border-bottom: 1.5pt solid #111827;
+    padding-bottom: 6pt;
+    margin-bottom: 10pt;
+  }
+
+  [data-round-robin-print] .rr-print-header h1 {
+    font-size: 15pt;
+    font-weight: 800;
+    margin: 0 0 2pt;
+    color: #111827;
+  }
+
+  [data-round-robin-print] .rr-print-header p {
+    font-size: 9pt;
+    margin: 0;
+    color: #374151;
+  }
+
+  [data-round-robin-print] .rr-print-section {
+    font-size: 10.5pt;
+    font-weight: 800;
+    margin: 10pt 0 5pt;
+    color: #111827;
+  }
+
+  [data-round-robin-print] .rr-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 10pt;
+  }
+
+  [data-round-robin-print] .rr-print-table th,
+  [data-round-robin-print] .rr-print-table td {
+    border: 0.6pt solid #9ca3af;
+    padding: 3.5pt 5pt;
+    text-align: left;
+    color: #111827;
+  }
+
+  [data-round-robin-print] .rr-print-table th {
+    background: #f3f4f6 !important;
+    font-weight: 700;
+  }
+
+  [data-round-robin-print] .rr-print-rounds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+  }
+
+  [data-round-robin-print] .rr-print-round {
+    border: 0.75pt solid #9ca3af;
+    border-radius: 4pt;
+    padding: 5pt 7pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-round-robin-print] .rr-print-round-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    border-bottom: 0.5pt solid #d1d5db;
+    padding-bottom: 2.5pt;
+    margin-bottom: 4pt;
+    color: #111827;
+  }
+
+  [data-round-robin-print] .rr-print-match {
+    display: flex;
+    justify-content: space-between;
+    gap: 8pt;
+    font-size: 8pt;
+    line-height: 1.45;
+    color: #111827;
+  }
+
+  [data-round-robin-print] .rr-print-score {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
 }
 
 @keyframes bingoConfettiFall {

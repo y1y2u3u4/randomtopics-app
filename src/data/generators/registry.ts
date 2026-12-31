@@ -1683,6 +1683,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Random Song Generator" },
     detail: { en: "Pick 1–10 real songs by decade, genre, mood or artist, Taylor Swift mode & song words" },
   },
+  {
+    href: "/round-robin-generator",
+    emoji: "🔄",
+    label: { en: "Round Robin Generator" },
+    detail: { en: "2–32 team single/double round robin schedules, auto BYE, live standings & watermark-free CSV/PNG/Print" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
