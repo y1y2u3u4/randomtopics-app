@@ -106,7 +106,14 @@ export default function TextToolPage({ variant }: { variant: Exclude<Variant, "p
                 toolType: p.toolType,
                 playNextHeading: "Play Next · More Glitch & Weird Font Toys",
               }
-            : undefined
+            : variant === "creepy"
+              ? {
+                  route: "/creepy-text-generator",
+                  toolType: p.toolType,
+                  playNextHeading: "Play Next · More Haunted & Glitch Fonts",
+                  theme: "creepy",
+                }
+              : undefined
         }
       />
     </GeneratorPageShell>

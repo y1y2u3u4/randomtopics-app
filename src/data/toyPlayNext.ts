@@ -47,7 +47,12 @@ export type ToyPlayNextRoute =
   | "/nickname-generator"
   | "/german-name-generator"
   | "/random-word-generator"
-  | "/random-person-generator";
+  | "/random-person-generator"
+  | "/city-name-generator"
+  | "/creepy-text-generator"
+  | "/acronym-generator"
+  | "/random-place-generator"
+  | "/japanese-name-converter";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1083,6 +1088,121 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "OC Name Studio",
       tagline: "Original names, quirks & palettes",
       accent: "#ffe234",
+    },
+  ],
+  "/city-name-generator": [
+    {
+      href: "/fantasy-city-name-generator",
+      emoji: "🏰",
+      title: "Fantasy City Names",
+      tagline: "Kingdom capitals & lore hooks",
+      accent: "#b14eff",
+    },
+    {
+      href: "/planet-name-generator",
+      emoji: "🪐",
+      title: "Planet Name Generator",
+      tagline: "Sci-fi & cosmic worlds in 1 tap",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ story & RPG townsfolk",
+      accent: "#ffe234",
+    },
+  ],
+  "/creepy-text-generator": [
+    {
+      href: "/cursed-text-generator",
+      emoji: "👁️",
+      title: "Cursed & Zalgo Text",
+      tagline: "10 chaotic dripping font styles",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/glitch-text-generator",
+      emoji: "⚡",
+      title: "Glitch Text Fonts",
+      tagline: "9 corrupted signal & static fonts",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/scary-text-generator",
+      emoji: "☠️",
+      title: "Scary Horror Fonts",
+      tagline: "Skulls, bloody drips & dark runes",
+      accent: "#ffe234",
+    },
+  ],
+  "/acronym-generator": [
+    {
+      href: "/random-word-generator",
+      emoji: "🎲",
+      title: "Random Word Deck",
+      tagline: "Draw 1–50 words by type & letter",
+      accent: "#ffe234",
+    },
+    {
+      href: "/band-name-generator",
+      emoji: "🎸",
+      title: "Band Name Generator",
+      tagline: "Instant rock, indie & rap names",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/username-generator",
+      emoji: "🎮",
+      title: "Username Generator",
+      tagline: "Clean handles for clubs & games",
+      accent: "#00e5ff",
+    },
+  ],
+  "/random-place-generator": [
+    {
+      href: "/random-city-generator",
+      emoji: "🏙️",
+      title: "Random World City",
+      tagline: "Real cities & boarding pass card",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/random-country-generator",
+      emoji: "🌍",
+      title: "Random Country",
+      tagline: "195 nations, maps & flag quiz",
+      accent: "#ffe234",
+    },
+    {
+      href: "/fantasy-world-generator",
+      emoji: "🗺️",
+      title: "Fantasy World Builder",
+      tagline: "Realms, lore & magic systems",
+      accent: "#ff2d78",
+    },
+  ],
+  "/japanese-name-converter": [
+    {
+      href: "/japanese-name-generator",
+      emoji: "⛩️",
+      title: "Japanese Name Picker",
+      tagline: "Authentic kanji names & meanings",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/chinese-name-generator",
+      emoji: "🏮",
+      title: "Chinese Name Picker",
+      tagline: "Hanzi names, pinyin & meanings",
+      accent: "#ffe234",
+    },
+    {
+      href: "/korean-name-generator",
+      emoji: "🌸",
+      title: "Korean Name Picker",
+      tagline: "Hangul names, romaja & traits",
+      accent: "#00e5ff",
     },
   ],
 };
