@@ -14,7 +14,7 @@ const PATH = "/coat-of-arms-maker";
 const TITLE = "Free Coat of Arms Maker: No Sign-Up, No Watermark";
 const DESCRIPTION =
   "Free coat of arms maker and family crest generator. Get a finished design in one tap, change every part, download PNG or SVG. No sign-up, no watermark.";
-const FIRST_SEED = 0; // set below the catalog is final
+const FIRST_SEED = 47;
 
 const SOCIAL = generatorSocial({ card: "coat-of-arms-maker", title: TITLE, description: DESCRIPTION, alt: "Three coats of arms made with the free coat of arms maker" });
 

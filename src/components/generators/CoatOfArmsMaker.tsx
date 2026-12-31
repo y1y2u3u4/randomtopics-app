@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { copyText } from "@/lib/clipboard";
 import { track } from "@/lib/track";
@@ -12,7 +13,7 @@ import {
 } from "@/lib/coatOfArms";
 
 const TOOL = "coat_of_arms_maker";
-const TABS = ["Shield", "Colors", "Bands", "Charge", "Crest", "Motto"] as const;
+const TABS = ["Shield", "Colors", "Bands", "Symbol", "Crest", "Motto"] as const;
 type Tab = (typeof TABS)[number];
 const BACKGROUNDS = [
   { id: "none", label: "Transparent", color: undefined },
@@ -42,25 +43,34 @@ async function loadArt(c: CoatConfig): Promise<void> {
 const newSeed = () => 1 + Math.floor(Math.random() * SEED_MAX);
 const fileBase = (c: CoatConfig) => `coat-of-arms-${c.motto.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || c.charge}`;
 
-function save(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+function DownloadLink({ blob, name }: { blob: Blob; name: string }) {
+  const link = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const a = link.current!;
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) a.click();
+    return () => URL.revokeObjectURL(url);
+  }, [blob]);
+  return <a ref={link} download={name} target="_blank" rel="noopener" aria-label={`Save ${name}`} className="ml-2 inline-flex min-h-11 items-center rounded-full border border-[var(--neon-cyan)] px-4 text-sm font-semibold">Save file</a>;
 }
+
 async function toPng(svg: string): Promise<Blob> {
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  const canvas = document.createElement("canvas");
   try {
     const img = new Image();
     await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error("svg")); img.src = url; });
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    canvas.getContext("2d")!.drawImage(img, 0, 0);
+    canvas.width = 2400;
+    canvas.height = Math.round(canvas.width * img.naturalHeight / img.naturalWidth);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas unavailable");
+    context.drawImage(img, 0, 0, canvas.width, canvas.height);
     return await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("png"))), "image/png"));
-  } finally { URL.revokeObjectURL(url); }
+  } finally {
+    canvas.width = canvas.height = 0;
+    URL.revokeObjectURL(url);
+  }
 }
 
 function Swatches({ label, value, onPick }: { label: string; value: TinctureId; onPick: (t: TinctureId) => void }) {
@@ -78,7 +88,7 @@ function Swatches({ label, value, onPick }: { label: string; value: TinctureId; 
 }
 function Tile({ active, label, onClick, children }: { active: boolean; label: string; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={active} title={label} onClick={onClick}
+    <button type="button" aria-label={label} aria-pressed={active} title={label} onClick={onClick}
       className={`flex w-[4.6rem] flex-col items-center gap-1 rounded-xl border p-1.5 text-[11px] leading-tight transition-colors ${active ? "border-[var(--neon-cyan)] bg-[rgba(0,229,255,0.1)] text-[#e0faff]" : "border-white/10 text-[var(--text-secondary)] hover:border-[var(--neon-cyan)]/45"}`}>
       {children}
       <span className="w-full truncate text-center">{label}</span>
@@ -89,8 +99,12 @@ const mini = "h-12 w-10";
 
 export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSvg: string; initialSeed: number }) {
   const [design, setDesign] = useState<{ c: CoatConfig; seed: number | null }>(() => ({ c: randomCoat(initialSeed, RANDOM_POOLS), seed: initialSeed }));
-  const [svg, setSvg] = useState(initialSvg);
-  const [tab, setTab] = useState<Tab>("Charge");
+  const [preview, setPreview] = useState({ config: design.c, svg: initialSvg });
+  const [retry, setRetry] = useState(0);
+  const [file, setFile] = useState<{ blob: Blob; name: string } | null>(null);
+  const [manualLink, setManualLink] = useState("");
+  const action = useRef(0);
+  const [tab, setTab] = useState<Tab>("Symbol");
   const [group, setGroup] = useState<ChargeGroup | "all">("all");
   const [background, setBackground] = useState<(typeof BACKGROUNDS)[number]["id"]>("none");
   const [status, setStatus] = useState("");
@@ -100,7 +114,9 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
   const { c, seed } = design;
 
   useEffect(() => {
-    const restore = async () => {
+    let live = true;
+    const restore = () => {
+      if (!live || touched.current) return;
       const params = new URLSearchParams(window.location.search);
       const s = parseSeed(params.get("seed"));
       const custom = decodeCoat(params, { charges: CHARGE_IDS, tops: TOP_IDS });
@@ -110,6 +126,7 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
       touched.current = true;
     };
     void Promise.resolve().then(restore);
+    return () => { live = false; action.current = -1; };
   }, []);
 
   // The first design arrives as server-rendered SVG, so nothing is fetched until it changes.
@@ -117,10 +134,14 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
     if (!touched.current) return;
     let live = true;
     loadArt(c)
-      .then(() => { if (live) { setSvg(renderCoat(c, art, { idPrefix: "stage", title: blazon(c, chargeById(c.charge)) })); setStatus((s) => (s.startsWith("Couldn't load") ? "" : s)); } })
-      .catch(() => { if (live) setStatus("Couldn't load that figure. Check your connection and try again."); });
+      .then(() => {
+        if (!live) return;
+        const svg = renderCoat(c, art, { idPrefix: "stage", title: blazon(c, chargeById(c.charge)) });
+        setPreview({ config: c, svg });
+      })
+      .catch(() => { if (live) setPreview({ config: c, svg: "" }); });
     return () => { live = false; };
-  }, [c]);
+  }, [c, retry]);
 
   useEffect(() => {
     if (!status) return;
@@ -128,14 +149,33 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
     return () => window.clearTimeout(id);
   }, [status]);
 
+  const resetActions = useCallback(() => {
+    action.current += 1;
+    setStatus("");
+    setManualLink("");
+    setSheet(null);
+    setFile(null);
+  }, []);
+
   const show = useCallback((next: { c: CoatConfig; seed: number | null }) => {
     touched.current = true;
+    resetActions();
     setDesign(next);
-    window.history.replaceState(null, "", `${window.location.pathname}?${next.seed ? `seed=${next.seed}` : encodeCoat(next.c)}`);
-  }, []);
+  }, [resetActions]);
+
+  const query = seed ? `seed=${seed}` : encodeCoat(c);
+  useEffect(() => {
+    if (!touched.current) return;
+    const id = window.setTimeout(() => {
+      window.history.replaceState(null, "", `${window.location.pathname}?${query}`);
+    }, 350);
+    return () => window.clearTimeout(id);
+  }, [query]);
+
   const change = (patch: Partial<CoatConfig>) => {
     const next = { ...c, ...patch };
     if (!countsFor(next.ordinary).includes(next.count)) next.count = countsFor(next.ordinary).find((n) => n > 1) ?? 1;
+    if (encodeCoat(next) === encodeCoat(c)) return;
     setPast((p) => [...p.slice(-29), design]);
     show({ c: next, seed: null });
   };
@@ -152,26 +192,35 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
     show(last);
   };
 
-  const exportSvg = async (width?: number) => {
-    await loadArt(c);
-    return renderCoat(c, art, { width, background: BACKGROUNDS.find((b) => b.id === background)!.color, title: blazon(c, chargeById(c.charge)) });
-  };
   const download = async (kind: "png" | "svg") => {
-    try {
-      const file = await exportSvg(kind === "png" ? 2400 : 1200);
-      save(kind === "png" ? await toPng(file) : new Blob([file], { type: "image/svg+xml" }), `${fileBase(c)}.${kind}`);
-      setStatus(kind === "png" ? "PNG saved, 2400 px wide, no watermark." : "SVG saved. It scales to any size.");
-      track("download_result", { tool_type: TOOL, locale: "en" });
-      track("coat_of_arms_maker_download", { reason: kind });
-    } catch { setStatus("That download didn't work. Please try again."); }
-  };
-  const print = async (blank: boolean) => {
+    resetActions();
+    const request = action.current;
     try {
       await loadArt(c);
+      if (request !== action.current) return;
+      const svg = renderCoat(c, art, {
+        width: kind === "png" ? 2400 : 1200,
+        background: BACKGROUNDS.find((b) => b.id === background)?.color,
+        title: blazon(c, chargeById(c.charge)),
+      });
+      const blob = kind === "png" ? await toPng(svg) : new Blob([svg], { type: "image/svg+xml" });
+      if (request !== action.current) return;
+      setFile({ blob, name: `${fileBase(c)}.${kind}` });
+      setStatus(kind === "png" ? "PNG ready, 2400 px wide." : "SVG ready.");
+      track("download_result", { tool_type: TOOL, locale: "en" });
+      track("coat_of_arms_maker_download", { reason: kind });
+    } catch { if (request === action.current) setStatus("That download didn't work. Please try again."); }
+  };
+  const print = async (blank: boolean) => {
+    resetActions();
+    const request = action.current;
+    try {
+      if (!blank) await loadArt(c);
+      if (request !== action.current) return;
       const design: CoatConfig = blank ? { ...c, division: "plain", ordinary: "none", charge: "none", top: "none", motto: "" } : c;
       setSheet({ svg: renderCoat(design, art, { mode: "outline", idPrefix: "sheet" }), title: blank ? "Design your own coat of arms" : "Color this coat of arms" });
       track("coat_of_arms_maker_download", { reason: blank ? "print_blank" : "print_outline" });
-    } catch { setStatus("Couldn't prepare the page. Please try again."); }
+    } catch { if (request === action.current) setStatus("Couldn't prepare the page. Please try again."); }
   };
   useEffect(() => {
     if (!sheet) return;
@@ -181,8 +230,17 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
     return () => { window.cancelAnimationFrame(id); window.removeEventListener("afterprint", done); };
   }, [sheet]);
   const share = async () => {
-    const url = `${window.location.origin}${window.location.pathname}?${seed ? `seed=${seed}` : encodeCoat(c)}`;
-    setStatus((await copyText(url)) ? "Link copied. It opens this exact design." : "Couldn't copy. The link is in your address bar.");
+    resetActions();
+    const request = action.current;
+    const url = `${window.location.origin}${window.location.pathname}?${query}`;
+    const copied = await copyText(url);
+    if (request !== action.current) return;
+    if (!copied) {
+      setManualLink(url);
+      setStatus("Select and copy the link below.");
+      return;
+    }
+    setStatus("Link copied. It opens this exact design.");
     track("share_result", { tool_type: TOOL, share_method: "link", locale: "en" });
   };
 
@@ -198,18 +256,27 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-7">
           <div className="min-w-0">
             <div className="relative rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_50%_38%,#efe3c8_0%,#d5c096_62%,#ab8f5f_100%)] p-3 sm:p-5">
-              <div data-coat-stage className="mx-auto h-[min(43svh,340px)] lg:h-[430px] [&>svg]:mx-auto [&>svg]:block [&>svg]:h-full [&>svg]:max-w-full [&>svg]:drop-shadow-[0_10px_18px_rgba(40,24,4,0.35)]" dangerouslySetInnerHTML={{ __html: svg }} />
+              <div data-coat-stage className="mx-auto h-[min(43svh,340px)] lg:h-[430px] [&>svg]:mx-auto [&>svg]:block [&>svg]:h-full [&>svg]:max-w-full [&>svg]:drop-shadow-[0_10px_18px_rgba(40,24,4,0.35)]" dangerouslySetInnerHTML={{ __html: preview.config === c ? preview.svg : "" }} />
+              {preview.config !== c ? (
+                <p role="status" className="absolute inset-0 grid place-items-center text-black">Loading design…</p>
+              ) : !preview.svg && (
+                <div role="alert" className="absolute inset-0 grid place-content-center text-center text-black">
+                  Couldn&apos;t load that figure. Check your connection.
+                  <button type="button" className="min-h-11 underline" onClick={() => setRetry((n) => n + 1)}>Retry preview</button>
+                </div>
+              )}
             </div>
             <div className="mt-3 grid grid-cols-[1fr_auto] gap-2 sm:flex sm:flex-wrap sm:justify-center">
               <button type="button" onClick={randomize} className="btn-generate min-h-12"><span aria-hidden="true">🎲</span> Random coat of arms</button>
               <button type="button" onClick={undo} disabled={!past.length} className={ghost} aria-label="Undo">↶ Undo</button>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-2">
-              <button type="button" onClick={() => void download("png")} className={ghost}>PNG ↓</button>
-              <button type="button" onClick={() => void download("svg")} className={ghost}>SVG ↓</button>
+              <button type="button" aria-label="Download PNG" onClick={() => void download("png")} className={ghost}>PNG ↓</button>
+              <button type="button" aria-label="Download SVG" onClick={() => void download("svg")} className={ghost}>SVG ↓</button>
               <button type="button" onClick={() => void share()} className={ghost}>Copy link</button>
             </div>
-            <p role="status" aria-live="polite" className="mt-2 min-h-5 text-center text-xs text-[var(--neon-cyan)]">{status}</p>
+            <p role="status" aria-live="polite" className="mt-2 min-h-5 text-center text-xs text-[var(--neon-cyan)]">{status} {file && <DownloadLink {...file} />}</p>
+            {manualLink && <input aria-label="Design link" readOnly className="w-full" onFocus={(e) => e.target.select()} value={manualLink} />}
           </div>
 
           <div className="min-w-0">
@@ -239,7 +306,7 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
                   </div>
                 </>
               )}
-              {tab === "Charge" && (
+              {tab === "Symbol" && (
                 <>
                   <Swatches label="Color" value={c.chargeColor} onPick={(chargeColor) => change({ chargeColor, counterchange: false })} />
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -297,14 +364,14 @@ export default function CoatOfArmsMaker({ initialSvg, initialSeed }: { initialSv
           {clash.length > 0 && <p className="mt-1.5 text-xs text-[#ffd98a]" data-clash>{clash[0]} is hard to see from a distance. Heraldry pairs gold or silver with a color.</p>}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="text-xs text-[var(--text-muted)]">Background</span>
-            {BACKGROUNDS.map((b) => <button key={b.id} type="button" aria-pressed={background === b.id} onClick={() => setBackground(b.id)} className={chip(background === b.id)}>{b.label}</button>)}
+            {BACKGROUNDS.map((b) => <button key={b.id} type="button" aria-pressed={background === b.id} onClick={() => { resetActions(); setBackground(b.id); }} className={chip(background === b.id)}>{b.label}</button>)}
             <button type="button" aria-pressed={c.shine} onClick={() => change({ shine: !c.shine })} className={chip(c.shine)}>Shading</button>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="text-xs text-[var(--text-muted)]">Coloring page</span>
             <button type="button" onClick={() => void print(false)} className={chip(false)}>Print this design</button>
             <button type="button" onClick={() => void print(true)} className={chip(false)}>Print a blank shield</button>
-            <a href="/classroom-packs" onClick={() => track("coat_of_arms_maker_pack", { slot: "print" })} className="text-xs text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--neon-cyan)]">Teaching? See the printable classroom packs</a>
+            <Link prefetch={false} href="/classroom-packs" onClick={() => track("coat_of_arms_maker_pack", { slot: "print" })} className="text-xs text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--neon-cyan)]">Teaching? See the printable classroom packs</Link>
           </div>
           <p className="mt-3 text-xs text-[var(--text-muted)]">{seed ? `Design #${seed}. The same number always gives the same arms. ` : ""}This is your own design, not a record of a historical family crest or an official grant of arms.</p>
         </div>

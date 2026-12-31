@@ -188,9 +188,11 @@ function bezier(pts: [number, number][], t: number): [number, number] {
 const nearEdge = (poly: [number, number][], x: number, y: number, margin: number) =>
   poly.some(([ax, ay], i) => {
     const [bx, by] = poly[(i + 1) % poly.length];
+    if (x < Math.min(ax, bx) - margin || x > Math.max(ax, bx) + margin ||
+        y < Math.min(ay, by) - margin || y > Math.max(ay, by) + margin) return false;
     const len = (bx - ax) ** 2 + (by - ay) ** 2;
     const t = len ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / len)) : 0;
-    return Math.hypot(ax + t * (bx - ax) - x, ay + t * (by - ay) - y) < margin;
+    return (ax + t * (bx - ax) - x) ** 2 + (ay + t * (by - ay) - y) ** 2 < margin ** 2;
   });
 const contains = (poly: [number, number][], x: number, y: number) => {
   let inside = false;
@@ -340,7 +342,7 @@ const COLOR_PAIRS: readonly [TinctureId, TinctureId][] = [["gules", "azure"], ["
 
 /**
  * A complete design from one number. The number is what people share, so this must never change for v1 numbers:
- * add new charges to CHARGES freely, but not to RANDOM_CHARGES_V1.
+ * add new charges to CHARGES freely, but not to RANDOM_POOLS.
  */
 export function randomCoat(seed: number, pools: { charges: readonly string[]; tops: readonly string[] }): CoatConfig {
   const r = mulberry32(seed);
@@ -401,7 +403,8 @@ export function decodeCoat(params: URLSearchParams, ids: { charges: readonly str
   const [shield, division, field, field2, ordinary, ordinaryColor, charge, chargeColor, count, cc, top, topColor, ribbon, shine] = v;
   const has = (list: readonly { id: string }[], id: string) => list.some((x) => x.id === id);
   const n = Number(count) as 1 | 2 | 3 | 4;
-  const ok = has(SHIELDS, shield) && has(DIVISIONS, division) && has(ORDINARIES, ordinary) && [field, field2, ordinaryColor, chargeColor, topColor, ribbon].every((t) => has(TINCTURES, t))
+  const ok = /^[01]$/.test(cc) && /^[01]$/.test(shine) && String(n) === count
+    && has(SHIELDS, shield) && has(DIVISIONS, division) && has(ORDINARIES, ordinary) && [field, field2, ordinaryColor, chargeColor, topColor, ribbon].every((t) => has(TINCTURES, t))
     && (charge === "none" || ids.charges.includes(charge)) && (top === "none" || ids.tops.includes(top)) && countsFor(ordinary as OrdinaryId).includes(n);
   if (!ok) return null;
   return {
@@ -422,7 +425,7 @@ export function blazon(c: CoatConfig, charge: Charge | undefined): string {
   const field = c.division === "plain" ? t(c.field) : `${names[c.division]} ${t(c.field)} and ${t(c.field2)}`;
   const color = usesCounterchange(c) ? "counterchanged" : t(c.chargeColor);
   const one = charge ? charge.blazon : "";
-  const article = (s: string) => (/^[aeiou]/i.test(s) ? "an " : "a ") + s;
+  const article = (s: string) => (/^[aeiou]/i.test(s) && !s.startsWith("unicorn") ? "an " : "a ") + s;
   const many = charge ? (c.count === 1 ? article(one) : `${NUMBER[c.count]} ${charge.plural ?? `${one}s`}`) : "";
   const ordinary = c.ordinary.replace("-", " ");
   let body = "";
@@ -501,7 +504,7 @@ export function renderCoat(c: CoatConfig, art: CoatArt, o: RenderOptions = {}): 
     body += figure(topArt, { x: (CANVAS_W - topArt.w * scale) / 2, y: shieldY + dip - 6 - topArt.h * scale, scale }, c.topColor);
   }
   body += `<g transform="translate(100 ${shieldY})"><g clip-path="url(#${id}-s)">${inner}</g><path d="${shield.d}" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></g>`;
-  if (motto) body += ribbon(motto, art, shieldY + SHIELD_H, paint(c.ribbon), outline ? INK : isMetal(c.ribbon) ? INK : "#fbf7ea", outline);
+  if (motto) body += ribbon(id, motto, art, shieldY + SHIELD_H, paint(c.ribbon), outline ? INK : isMetal(c.ribbon) ? INK : "#fbf7ea", outline);
 
   const size = o.width ? ` width="${o.width}" height="${Math.round((o.width * height) / CANVAS_W)}"` : "";
   const bg = o.background ? `<rect width="${CANVAS_W}" height="${height}" fill="${esc(o.background)}"/>` : "";
@@ -509,7 +512,7 @@ export function renderCoat(c: CoatConfig, art: CoatArt, o: RenderOptions = {}): 
 }
 
 /** Curved scroll across the foot of the shield; letters are outlines, so the file looks the same without the font. */
-function ribbon(text: string, art: CoatArt, foot: number, fill: string, ink: string, outline: boolean): string {
+function ribbon(id: string, text: string, art: CoatArt, foot: number, fill: string, ink: string, outline: boolean): string {
   const y = foot - 26;
   const H = 58;
   const mid: [number, number][] = [[72, y + H / 2], [300, y + H / 2 + 72], [528, y + H / 2]];
@@ -523,7 +526,7 @@ function ribbon(text: string, art: CoatArt, foot: number, fill: string, ink: str
   if (glyphs.some((g, i) => !g && chars[i] !== " ")) {
     // letters we have no outlines for (Cyrillic, CJK…): let the viewer's own fonts draw the line
     const size = Math.min(30, 640 / Math.max(8, chars.length));
-    return `${out}<path id="motto-line" fill="none" d="M84,${y + H / 2 + 12}Q300,${y + H / 2 + 82} 516,${y + H / 2 + 12}"/><text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${round(size)}" fill="${ink}" text-anchor="middle"><textPath href="#motto-line" startOffset="50%">${esc(text)}</textPath></text>`;
+    return `${out}<path id="${id}-motto-line" fill="none" d="M84,${y + H / 2 + 12}Q300,${y + H / 2 + 82} 516,${y + H / 2 + 12}"/><text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${round(size)}" fill="${ink}" text-anchor="middle"><textPath href="#${id}-motto-line" startOffset="50%">${esc(text)}</textPath></text>`;
   }
   const SPACE = 330;
   const TRACK = 60;

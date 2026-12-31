@@ -1,0 +1,97 @@
+import type { Charge, ChargeGroup } from "@/lib/coatOfArms";
+
+export const CHARGE_GROUPS: { id: ChargeGroup | "all"; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "beasts", label: "Animals" },
+  { id: "birds", label: "Birds" },
+  { id: "mythical", label: "Mythical" },
+  { id: "symbols", label: "Objects" },
+  { id: "nature", label: "Nature" },
+];
+
+export const CHARGES: Charge[] = [
+  { id: "lion", label: "Lion", blazon: "lion rampant", plural: "lions rampant", group: "beasts" },
+  { id: "lion-passant", label: "Walking lion", blazon: "lion passant", plural: "lions passant", group: "beasts" },
+  { id: "wolf", label: "Wolf", blazon: "wolf passant", plural: "wolves passant", group: "beasts" },
+  { id: "bear", label: "Bear", blazon: "bear passant", plural: "bears passant", group: "beasts" },
+  { id: "boar", label: "Boar", blazon: "boar rampant", plural: "boars rampant", group: "beasts" },
+  { id: "boar-head", label: "Boar's head", blazon: "boar's head erased", plural: "boars' heads erased", group: "beasts" },
+  { id: "bull", label: "Bull", blazon: "bull passant", plural: "bulls passant", group: "beasts" },
+  { id: "bull-head", label: "Bull's head", blazon: "bull's head caboshed", plural: "bulls' heads caboshed", group: "beasts" },
+  { id: "stag", label: "Stag", blazon: "stag trippant", plural: "stags trippant", group: "beasts" },
+  { id: "stag-head", label: "Stag's head", blazon: "stag's head erased", plural: "stags' heads erased", group: "beasts" },
+  { id: "horse", label: "Horse", blazon: "horse rampant", plural: "horses rampant", group: "beasts" },
+  { id: "ram", label: "Ram", blazon: "ram passant", plural: "rams passant", group: "beasts" },
+  { id: "fox", label: "Fox", blazon: "fox passant", plural: "foxes passant", group: "beasts" },
+  { id: "greyhound", label: "Greyhound", blazon: "greyhound passant", plural: "greyhounds passant", group: "beasts" },
+  { id: "cat", label: "Cat", blazon: "cat sejant", plural: "cats sejant", group: "beasts" },
+  { id: "elephant", label: "Elephant", blazon: "elephant passant", plural: "elephants passant", group: "beasts" },
+  { id: "badger", label: "Badger", blazon: "badger passant", plural: "badgers passant", group: "beasts" },
+  { id: "hedgehog", label: "Hedgehog", blazon: "hedgehog passant", plural: "hedgehogs passant", group: "beasts" },
+  { id: "rabbit", label: "Rabbit", blazon: "coney", plural: "coneys", group: "beasts" },
+  { id: "squirrel", label: "Squirrel", blazon: "squirrel sejant", plural: "squirrels sejant", group: "beasts" },
+  { id: "dolphin", label: "Dolphin", blazon: "dolphin naiant embowed", plural: "dolphins naiant embowed", group: "beasts" },
+  { id: "serpent", label: "Snake", blazon: "serpent nowed", plural: "serpents nowed", group: "beasts" },
+  { id: "eagle", label: "Eagle", blazon: "eagle displayed", plural: "eagles displayed", group: "birds" },
+  { id: "double-eagle", label: "Two-headed eagle", blazon: "double-headed eagle displayed", plural: "double-headed eagles displayed", group: "birds" },
+  { id: "falcon", label: "Falcon", blazon: "falcon belled", plural: "falcons belled", group: "birds" },
+  { id: "owl", label: "Owl", blazon: "owl close guardant", plural: "owls close guardant", group: "birds" },
+  { id: "raven", label: "Raven", blazon: "raven", plural: "ravens", group: "birds" },
+  { id: "rooster", label: "Rooster", blazon: "cock", plural: "cocks", group: "birds" },
+  { id: "heron", label: "Heron", blazon: "heron", plural: "herons", group: "birds" },
+  { id: "dragon", label: "Dragon", blazon: "dragon rampant", plural: "dragons rampant", group: "mythical" },
+  { id: "wyvern", label: "Wyvern", blazon: "wyvern", plural: "wyverns", group: "mythical" },
+  { id: "griffin", label: "Griffin", blazon: "griffin segreant", plural: "griffins segreant", group: "mythical" },
+  { id: "unicorn", label: "Unicorn", blazon: "unicorn rampant", plural: "unicorns rampant", group: "mythical" },
+  { id: "pegasus", label: "Winged horse", blazon: "pegasus passant", plural: "pegasi passant", group: "mythical" },
+  { id: "phoenix", label: "Phoenix", blazon: "phoenix", plural: "phoenixes", group: "mythical" },
+  { id: "winged-lion", label: "Winged lion", blazon: "winged lion sejant", plural: "winged lions sejant", group: "mythical" },
+  { id: "castle", label: "Castle", blazon: "castle", plural: "castles", group: "symbols" },
+  { id: "tower", label: "Tower", blazon: "tower", plural: "towers", group: "symbols" },
+  { id: "ship", label: "Ship", blazon: "ship", plural: "ships", group: "symbols" },
+  { id: "sword", label: "Sword", blazon: "sword", plural: "swords", group: "symbols" },
+  { id: "axe", label: "Battle axe", blazon: "double-bladed battle-axe", plural: "double-bladed battle-axes", group: "symbols" },
+  { id: "hammer", label: "Hammer", blazon: "hammer", plural: "hammers", group: "symbols" },
+  { id: "arrowhead", label: "Arrowhead", blazon: "pheon", plural: "pheons", group: "symbols" },
+  { id: "anchor", label: "Anchor", blazon: "anchor", plural: "anchors", group: "symbols" },
+  { id: "horn", label: "Hunting horn", blazon: "bugle-horn stringed", plural: "bugle-horns stringed", group: "symbols" },
+  { id: "bell", label: "Bell", blazon: "bell", plural: "bells", group: "symbols" },
+  { id: "book", label: "Book", blazon: "open book", plural: "open books", group: "symbols" },
+  { id: "horseshoe", label: "Horseshoe", blazon: "horseshoe", plural: "horseshoes", group: "symbols" },
+  { id: "sun", label: "Sun", blazon: "sun in his splendour", plural: "suns in their splendour", group: "nature" },
+  { id: "crescent", label: "Crescent moon", blazon: "crescent", plural: "crescents", group: "nature" },
+  { id: "star", label: "Star", blazon: "mullet", plural: "mullets", group: "nature" },
+  { id: "rose", label: "Rose", blazon: "rose", plural: "roses", group: "nature" },
+  { id: "rose-stem", label: "Rose on a stem", blazon: "rose slipped and leaved", plural: "roses slipped and leaved", group: "nature" },
+  { id: "fleur-de-lis", label: "Fleur-de-lis", blazon: "fleur-de-lis", plural: "fleurs-de-lis", group: "nature" },
+  { id: "oak", label: "Oak tree", blazon: "oak tree fructed and eradicated", plural: "oak trees fructed and eradicated", group: "nature" },
+  { id: "acorn", label: "Acorn", blazon: "acorn slipped and leaved", plural: "acorns slipped and leaved", group: "nature" },
+  { id: "thistle", label: "Thistle", blazon: "thistle", plural: "thistles", group: "nature" },
+  { id: "trefoil", label: "Clover", blazon: "trefoil", plural: "trefoils", group: "nature" },
+  { id: "wheat", label: "Wheat sheaf", blazon: "garb", plural: "garbs", group: "nature" },
+  { id: "shell", label: "Shell", blazon: "escallop", plural: "escallops", group: "nature" },
+];
+
+export const TOPS = [
+  { id: "crown", label: "Crown" },
+  { id: "crown-open", label: "Open crown" },
+  { id: "crown-eastern", label: "Eastern crown" },
+  { id: "helmet-barred", label: "Barred helmet" },
+  { id: "helmet-frog", label: "Frog-mouth helmet" },
+  { id: "helmet-great", label: "Great helm" },
+];
+
+export const CHARGE_IDS = CHARGES.map(({ id }) => id);
+export const TOP_IDS = TOPS.map(({ id }) => id);
+export const chargeById = (id: string) => CHARGES.find((charge) => charge.id === id);
+
+export const RANDOM_POOLS = {
+  charges: [
+    "lion", "lion-passant", "wolf", "bear", "boar", "bull", "stag", "stag-head", "horse",
+    "ram", "fox", "cat", "dolphin", "serpent", "eagle", "double-eagle", "falcon", "owl",
+    "raven", "rooster", "dragon", "wyvern", "griffin", "unicorn", "pegasus", "phoenix", "winged-lion",
+    "castle", "tower", "ship", "sword", "axe", "anchor", "horn", "book", "horseshoe",
+    "sun", "crescent", "star", "rose", "fleur-de-lis", "oak", "thistle", "trefoil", "shell",
+  ],
+  tops: ["crown", "crown-open", "crown-eastern", "helmet-barred", "helmet-frog", "helmet-great"],
+} as const;
