@@ -11,6 +11,11 @@ import {
   type TeamNameEntry,
 } from "@/data/teamNames";
 import { track } from "@/lib/track";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
+import { playToyClick, playToyFlip, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderTeamNamesCardBlob } from "@/lib/toy/shareCard";
 
 type BatchSize = 1 | 5 | 10;
 type ActiveTab = "history" | "favorites";
@@ -80,6 +85,8 @@ export default function TeamNameGenerator() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("history");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [drawTick, setDrawTick] = useState(0);
+  const [cardState, setCardState] = useState<"idle" | "saving" | "done" | "error">("idle");
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -181,6 +188,8 @@ export default function TeamNameGenerator() {
       }
 
       setDrawn(picks);
+      setDrawTick((t) => t + 1);
+      setCardState("idle");
       setUsedKeys(nextUsed);
       setHistory((prev) => {
         const seen = new Set(picks.map((p) => p.name.toLowerCase()));
@@ -191,6 +200,7 @@ export default function TeamNameGenerator() {
         showFeedback("All names in this pool drawn — deck reshuffled!");
       }
       if (emitTrack) {
+        playToyFlip();
         track("generate_success", {
           generator: "team-name-generator",
           category: targetCategory,
@@ -232,8 +242,40 @@ export default function TeamNameGenerator() {
     const exists = favorites.some((f) => f.name.toLowerCase() === key);
     const next = exists ? favorites.filter((f) => f.name.toLowerCase() !== key) : [item, ...favorites].slice(0, 100);
     persistFavorites(next);
+    if (!exists) playToyWin();
+    else playToyClick();
     showFeedback(exists ? "Removed from favorites." : `Saved "${item.name}" to favorites!`);
     setFavorites(next);
+  };
+
+  const handleSaveCard = async () => {
+    if (drawn.length === 0 || cardState === "saving") return;
+    playToyClick();
+    setCardState("saving");
+    const blob = await renderTeamNamesCardBlob({
+      title: activeListTitle,
+      names: drawn.map((item) => {
+        const cat = CATEGORY_MAP[item.category];
+        return {
+          name: item.name,
+          categoryLabel: cat.shortLabel,
+          emoji: cat.emoji,
+          vibe: item.vibe,
+        };
+      }),
+    });
+    const res = await exportToyCardBlob(
+      blob,
+      `team-names-${drawn.length}.png`,
+      `${activeListTitle}: ${drawn.map((i) => i.name).join(", ")}`,
+    );
+    if (res.status === "failed") {
+      setCardState("error");
+    } else {
+      setCardState("done");
+      track("toy_share_card", { tool_type: "team_name_generator", status: res.status });
+      window.setTimeout(() => setCardState("idle"), 2400);
+    }
   };
 
   const handleResetDeck = () => {
@@ -258,9 +300,12 @@ export default function TeamNameGenerator() {
             <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
               1. Pick a Category
             </span>
-            <span className="text-xs text-[var(--text-muted)]">
-              {remainingCount} of {activePool.length} fresh in deck
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-xs text-[#b4bfd8]">
+                {remainingCount} of {activePool.length} fresh in deck
+              </span>
+              <ToySoundToggle toolType="team_name_generator" />
+            </div>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Team name categories">
             <button
@@ -389,7 +434,7 @@ export default function TeamNameGenerator() {
             <button
               type="button"
               onClick={() => drawNames(category, batchSize, keyword, usedKeys, true)}
-              className="flex-1 sm:flex-none rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-pink)] px-5 py-2.5 text-sm font-extrabold text-[#0a0a0f] shadow-lg transition-transform active:scale-[0.98]"
+              className="toy-press flex-1 sm:flex-none rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-pink)] px-5 py-2.5 text-sm font-extrabold text-[#0a0a0f] shadow-lg"
             >
               🎲 {batchSize === 1 ? "Generate Name" : `Generate ${batchSize} Names`}
             </button>
@@ -402,9 +447,24 @@ export default function TeamNameGenerator() {
                   `Copied ${drawn.length === 1 ? "team name" : `${drawn.length} team names`}!`,
                 )
               }
-              className="rounded-xl border border-[var(--neon-cyan)]/40 bg-[rgba(0,229,255,0.08)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors"
+              className="toy-press rounded-xl border border-[var(--neon-cyan)]/40 bg-[rgba(0,229,255,0.08)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--neon-cyan)] hover:border-[var(--neon-cyan)] transition-colors"
             >
               {copiedKey === "copy-list" ? "✓ Copied List" : "📋 Copy List"}
+            </button>
+            <button
+              type="button"
+              onClick={handleSaveCard}
+              disabled={cardState === "saving" || drawn.length === 0}
+              data-team-save-card
+              className="toy-press rounded-xl border border-amber-300/45 bg-amber-300/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#fef08a] hover:border-amber-300 disabled:opacity-60 transition-colors"
+            >
+              {cardState === "saving"
+                ? "Rendering…"
+                : cardState === "done"
+                  ? "✓ PNG Saved"
+                  : cardState === "error"
+                    ? "Try Again"
+                    : "📸 Save PNG"}
             </button>
           </div>
         </div>
@@ -421,7 +481,7 @@ export default function TeamNameGenerator() {
         )}
 
         {/* Result Cards */}
-        <div className="space-y-2.5" data-team-name-results>
+        <div key={drawTick} className="space-y-2.5" data-team-name-results>
           {drawn.map((item, idx) => {
             const cat = CATEGORY_MAP[item.category];
             const isFav = favoriteNameSet.has(item.name.toLowerCase());
@@ -429,7 +489,8 @@ export default function TeamNameGenerator() {
             return (
               <div
                 key={item.id}
-                className={`rounded-2xl border border-white/15 bg-[var(--bg-secondary)]/90 ${
+                style={{ animationDelay: `${Math.min(idx * 35, 220)}ms` }}
+                className={`toy-card-flip rounded-2xl border border-white/15 bg-[var(--bg-secondary)]/90 ${
                   isSingle ? "p-6 sm:p-8 text-center" : "p-3.5 sm:p-4"
                 }`}
               >
@@ -659,6 +720,12 @@ export default function TeamNameGenerator() {
           )}
         </div>
       </div>
+
+      <ToyPlayNextBar
+        from="/team-name-generator"
+        toolType="team_name_generator"
+        items={TOY_PLAY_NEXT["/team-name-generator"]}
+      />
     </section>
   );
 }

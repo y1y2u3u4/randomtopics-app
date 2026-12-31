@@ -52,7 +52,11 @@ export type ToyPlayNextRoute =
   | "/creepy-text-generator"
   | "/acronym-generator"
   | "/random-place-generator"
-  | "/japanese-name-converter";
+  | "/japanese-name-converter"
+  | "/dice-roller"
+  | "/random-emoji-generator"
+  | "/team-name-generator"
+  | "/french-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1203,6 +1207,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Korean Name Picker",
       tagline: "Hangul names, romaja & traits",
       accent: "#00e5ff",
+    },
+  ],
+  "/dice-roller": [
+    {
+      href: "/coin-flip",
+      emoji: "🪙",
+      title: "3D Coin Flip",
+      tagline: "50/50 physics toss & streak",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-number-generator",
+      emoji: "🔢",
+      title: "Random Number Picker",
+      tagline: "Draw custom ranges with no repeats",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/online-scoreboard",
+      emoji: "🏆",
+      title: "Online Scoreboard",
+      tagline: "Flip scores & countdown buzzer",
+      accent: "#ff2d78",
+    },
+  ],
+  "/random-emoji-generator": [
+    {
+      href: "/wheel-of-names",
+      emoji: "🎡",
+      title: "Wheel of Names",
+      tagline: "Spin names with tactile sound",
+      accent: "#ffe234",
+    },
+    {
+      href: "/fancy-text-generator",
+      emoji: "✨",
+      title: "Fancy Text Fonts",
+      tagline: "34+ copy-paste Unicode styles",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/pictionary-word-generator",
+      emoji: "🎨",
+      title: "Pictionary Words",
+      tagline: "Fast draw-and-guess rounds",
+      accent: "#ff2d78",
+    },
+  ],
+  "/team-name-generator": [
+    {
+      href: "/round-robin-generator",
+      emoji: "📋",
+      title: "Round Robin Scheduler",
+      tagline: "Auto matchups & live standings",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/online-scoreboard",
+      emoji: "🏆",
+      title: "Online Scoreboard",
+      tagline: "2–8 team flip scores & timer",
+      accent: "#ffe234",
+    },
+    {
+      href: "/bracket-maker",
+      emoji: "⚡",
+      title: "Bracket Maker",
+      tagline: "2–64 team knockout showdown",
+      accent: "#ff2d78",
+    },
+  ],
+  "/french-name-generator": [
+    {
+      href: "/german-name-generator",
+      emoji: "🥨",
+      title: "German Name Picker",
+      tagline: "Classic & modern German names",
+      accent: "#ffe234",
+    },
+    {
+      href: "/english-name-generator",
+      emoji: "👑",
+      title: "English Name Picker",
+      tagline: "Timeless British & modern picks",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/character-name-generator",
+      emoji: "🧙",
+      title: "Character Names",
+      tagline: "432+ story & RPG aliases",
+      accent: "#ff2d78",
     },
   ],
 };
