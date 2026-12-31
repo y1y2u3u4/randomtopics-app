@@ -7,10 +7,14 @@ import { PartyIllustration } from "@/components/CategoryIllustration";
 import FaqSchema from "@/components/FaqSchema";
 import Link from "next/link";
 import type { Metadata } from "next";
+import FriendPredictions2027Card from "@/components/FriendPredictions2027Card";
+import { isFriendPredictionsLive } from "@/data/friendPredictions2027";
 import { withSocial } from "@/lib/metadata/social";
 import { MOST_LIKELY_TO } from "@/data/partyGames";
 import KeepPlaying from "@/components/KeepPlaying";
 import TryNext from "@/components/TryNext";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = withSocial({
   title: { absolute: "Most Likely To Questions Generator — Clean & Funny (Free)" },
@@ -68,6 +72,7 @@ export default function MostLikelyToPage() {
           subtitle="Clean, funny 'who is most likely to…' prompts — one click per question, no repeats until you've seen the whole deck."
           emoji="👉"
         />
+        {isFriendPredictionsLive("/most-likely-to", new Date()) && <FriendPredictions2027Card path="/most-likely-to" />}
         <TryNext path="/most-likely-to" />
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
