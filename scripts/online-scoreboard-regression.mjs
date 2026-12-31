@@ -4,13 +4,13 @@
 //     and plain-text match summary export.
 //  2. SEO/GEO + Mediavine guardrails: exact 54c title, Dec 2026 verification note, default-muted audio,
 //     1080x1350 PNG poster dimensions, zero AI/network/Adsterra/AggregateRating, 3-card Play Next
-//     (/round-robin-generator, /countdown-timer, /random-team-generator), sitemap (689 URLs),
+//     (/round-robin-generator, /countdown-timer, /random-team-generator), sitemap,
 //     adPublicPaths, EN_ONLY_PATHS, llms.txt & global tool registry wiring.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { load } from "./lib/load-typescript.mjs";
-import { assertSitemap } from "./lib/assert-sitemap.mjs";
+import { assertSitemap, SITEMAP_BASELINE, sitemapAdditions } from "./lib/assert-sitemap.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
 const sb = load("src/lib/onlineScoreboard.ts");
@@ -168,7 +168,7 @@ assert.ok(html.includes('href="/"'), "Internal link to main page /");
 
 assert.ok(EN_ONLY_PATHS.has(PATH), "EN_ONLY_PATHS includes /online-scoreboard");
 assert.ok(sitemap.some((e) => e.url === `https://randomtopics.app${PATH}`), "sitemap includes /online-scoreboard");
-assert.equal(sitemap.length, 689, `Expected 689 sitemap URLs, got ${sitemap.length}`);
+assert.equal(sitemap.length, SITEMAP_BASELINE + sitemapAdditions.length, `Expected ${SITEMAP_BASELINE + sitemapAdditions.length} sitemap URLs, got ${sitemap.length}`);
 assert.ok(sitemap.every((e) => !/localhost|127\.0\.0\.1|vercel\.app/i.test(e.url)), "sitemap has zero localhost/vercel.app");
 assertSitemap(sitemap);
 assert.ok(JSON.parse(read("src/data/adPublicPaths.json")).includes(PATH), "adPublicPaths.json includes /online-scoreboard");
@@ -189,4 +189,4 @@ for (const item of playNext) {
   assert.notEqual(item.href, PATH);
   assert.ok(existsSync(`src/app${item.href}/page.tsx`), `Play Next route exists: ${item.href}`);
 }
-console.log("PASS 2: SEO/GEO, exact 54c title, muted audio, Mediavine, Play Next (3 cards), 689 sitemap & site wiring");
+console.log("PASS 2: SEO/GEO, exact 54c title, muted audio, Mediavine, Play Next (3 cards), sitemap & site wiring");

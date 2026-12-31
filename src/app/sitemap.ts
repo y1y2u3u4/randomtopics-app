@@ -177,6 +177,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/random-job-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-30" });
   entries.push({ path: "/random-song-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-30" });
   entries.push({ path: "/round-robin-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
+  entries.push({ path: "/coat-of-arms-maker", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-31" });
   entries.push({ path: "/online-scoreboard", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
   entries.push({ path: "/word-of-the-year-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-26" });
   entries.push({ path: "/aesthetic-bio-maker", changeFrequency: "monthly", priority: 0.85, lastModified: "2026-12-04" });

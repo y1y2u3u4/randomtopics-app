@@ -6,7 +6,7 @@
 //   3. /acronym-generator
 //   4. /random-place-generator
 //   5. /japanese-name-converter
-// Guardrails: 0 new pages (sitemap=689), 0 title/meta/H1 changes, 0 Adsterra/Popunder/AggregateRating,
+// Guardrails: 0 new pages, 0 title/meta/H1 changes, 0 Adsterra/Popunder/AggregateRating,
 // Mediavine/Grow intact, 0 cooldown/page.tsx files touched.
 // Run: node scripts/doodles-toy-batch8-regression.mjs
 import assert from "node:assert/strict";
@@ -16,15 +16,15 @@ import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { renderToStaticMarkup } from "react-dom/server";
 import { load } from "./lib/load-typescript.mjs";
-import { assertSitemap } from "./lib/assert-sitemap.mjs";
+import { assertSitemap, SITEMAP_BASELINE, sitemapAdditions } from "./lib/assert-sitemap.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const read = (p) => readFileSync(resolve(root, p), "utf8");
 
-// 1. Sitemap integrity: exact 689 URLs, 0 localhost, all 5 target routes present.
+// 1. Sitemap integrity: exact registered size, 0 localhost, all 5 target routes present.
 const sitemap = load("src/app/sitemap.ts").default();
 assertSitemap(sitemap);
-assert.equal(sitemap.length, 689, `Sitemap must stay at exact 689 URLs, got ${sitemap.length}`);
+assert.equal(sitemap.length, SITEMAP_BASELINE + sitemapAdditions.length, `Sitemap must stay at exact ${SITEMAP_BASELINE + sitemapAdditions.length} URLs, got ${sitemap.length}`);
 const sitemapUrls = new Set(sitemap.map((entry) => entry.url));
 for (const entry of sitemap) {
   assert.ok(!/localhost|vercel\.app/i.test(entry.url), `Forbidden sitemap URL: ${entry.url}`);
@@ -362,5 +362,5 @@ try {
 }
 
 console.log(
-  `PASS doodles-toy-batch8-regression (5 uncooled pages, sitemap=689, 0 title/meta/H1 changes, sfx=${sfxGzBytes}B gz, 5x 1080x1350 zero-watermark PNGs, 15 Play Next links, Mediavine intact)`,
+  `PASS doodles-toy-batch8-regression (5 uncooled pages, sitemap=${sitemap.length}, 0 title/meta/H1 changes, sfx=${sfxGzBytes}B gz, 5x 1080x1350 zero-watermark PNGs, 15 Play Next links, Mediavine intact)`,
 );
