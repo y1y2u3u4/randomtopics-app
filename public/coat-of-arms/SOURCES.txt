@@ -5,17 +5,69 @@ Motto lettering: Cinzel, Copyright 2020 The Cinzel Project Authors (https://gith
 
 id | license | author | source
 
+lion | Public domain | Inductiveload, (Original from Jiří Louda) traced from here, which is explicitly  | https://commons.wikimedia.org/wiki/File:Lion_rampant_element.svg
+wolf | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wolf_Passant.svg
+ship | Public domain | not stated | https://commons.wikimedia.org/wiki/File:Heraldic_ship.svg
 lion-passant | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Lion_Passant.svg
+winged-lion | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Winged_Lion_Sejant_Guardant.svg
+eagle | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Eagle_Displayed_with_Wings_Inverted.svg
+double-eagle | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Double-Headed_Eagle_Displayed.svg
+falcon | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Falcoln_Belled.svg
+owl | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Owl_Close_Guardant.svg
+raven | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Raven.svg
+rooster | Public domain | not stated | https://commons.wikimedia.org/wiki/File:Meuble_coq.svg
+heron | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Heron.svg
+dragon | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Dragon_Segreant.svg
+wyvern | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wyvern_Rampant.svg
+griffin | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Griffin_1.svg
+unicorn | Public domain | Written and illustrated by John Vinycomb | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Unicorn.svg
+pegasus | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Pegasus_Passant.svg
+phoenix | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Phoenix.svg
 bear | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bear_Passant.svg
 boar | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Boar_Rampant.svg
-bull-head | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull's_Head_Caboshed.svg
+boar-head | Public domain | Unknown, the book this image was taken from is: A complete guide to heraldry, by | https://commons.wikimedia.org/wiki/File:Boar's_head_erased_(scottish_heraldry).svg
 bull | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull_Passant.svg
-wolf-head | Public domain | Unknown, the book this image was taken from is: A complete guide to heraldry, by | https://commons.wikimedia.org/wiki/File:Boar's_head_erased_(scottish_heraldry).svg
-fox | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Fox_Passant.svg
+bull-head | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Bull's_Head_Caboshed.svg
+stag | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Stag_Trippant.svg
 stag-head | Public domain | Unknown authorUnknown author , the book this image was taken from is: A complet | https://commons.wikimedia.org/wiki/File:Stag's_head_erased_(heraldry).svg
-wolf | CC0 | not stated | https://commons.wikimedia.org/wiki/File:Louve_rampant.svg
-wolf-passant | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Wolf_Passant.svg
+horse | CC0 | Gustav Völker | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Horse_Salient.svg
 ram | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Ram_Statant.svg
+fox | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Fox_Passant.svg
+greyhound | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Greyhound_Passant.svg
+cat | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Cat-a-Mountain_Sejant_Guardant.svg
+elephant | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Elephant_Maintaining_a_Tower_on_its_Back.svg
+badger | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Badger_Statant.svg
+hedgehog | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Hedgehog_Statant.svg
+rabbit | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Rabbit_Couchant.svg
+squirrel | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Squirrel_Sejant_Erect.svg
+dolphin | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Dolphin_Naiant.svg
+serpent | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Serpent_Nowed.svg
+castle | CC0 | not stated | https://commons.wikimedia.org/wiki/File:Simple_heraldic_castle.svg
+tower | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Building_Tower_1.svg
+sword | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Sword_v2.svg
+axe | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Double-Bladed_Battle-Axe.svg
+hammer | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Tool_Hammer_v6.svg
+arrowhead | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Arms_Pheon_Arrowhead.svg
+anchor | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Anchor.svg
+horn | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Hunting_Horn_Stringed.svg
+bell | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Tool_Bell.svg
+book | Public domain | Printed by John Guillim in England in 1611. Illustrator unknown. | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Literacy_Book_Open.svg
+horseshoe | Public domain | John Guillim | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Horseshoe.svg
+sun | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Planet_Sun_in_his_Splendor.svg
+crescent | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Planet_Crescent.svg
 star | Drawn for this site | Random Topics | -
+rose | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Rose.svg
+rose-stem | Public domain | Arthur Charles Fox-Davies and Illustrated by Graham Johnston | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Rose_Slipped_and_Leaved.svg
 fleur-de-lis | Drawn for this site | Random Topics | -
+oak | Public domain | Arthur Charles Fox-Davies http://heraldicart.org/a-complete-guide-to-heraldry/ | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Oak_Tree_Fructed_and_Eradicated.svg
+acorn | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Acorn_Slipped_and_Leaved.svg
+thistle | Public domain | Arthur Charles Fox-Davies http://heraldicart.org/fleur-de-lys/ | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Thistle.svg
+trefoil | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Trefoil.svg
+wheat | Public domain | Arthur Charles Fox-Davies https://heraldicart.org/fleur-de-lys/ | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Plant_Garb_of_Wheat.svg
+shell | Public domain | Arthur Charles Fox-Davies | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Animal_Escallop.svg
 crown | Drawn for this site | Random Topics | -
+crown-open | Public domain | Corona heráldica.svg: Asqueladd Derivative work: Hogweard | https://commons.wikimedia.org/wiki/File:Open_crown_or_-_heraldic.svg
+crown-eastern | Public domain | Written and illustrated by Jérôme de Bara in Lyon | https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Symbol_of_Power_Eastern_Crown.svg
+helmet-barred | CC0 | Own work | https://commons.wikimedia.org/wiki/File:Traliehelm_1.svg
+helmet-frog | CC0 | LowlyLiaison | https://commons.wikimedia.org/wiki/File:Frogmouth_helm_profile_argent%2C_or_bordure.svg
+helmet-great | CC0 | SirFranzPaul | https://commons.wikimedia.org/wiki/File:Heraldic_helmet_(14th_century).svg
