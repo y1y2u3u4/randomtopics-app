@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import FriendPredictions2027Card from "@/components/FriendPredictions2027Card";
+import { isFriendPredictionsLive } from "@/data/friendPredictions2027";
 import Link from "next/link";
 import GeneratorPageShell, {
   SectionTitle,
@@ -25,6 +27,8 @@ const SOCIAL = generatorSocial({
   description: DESCRIPTION,
   alt: "Wavelength Game Online — Interactive semicircle spectrum dial party game with 108 original prompts, Psychic peek privacy screen, 2-team and Co-op scoring",
 });
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -223,6 +227,7 @@ export default function WavelengthGamePage() {
       }
     >
       <WavelengthGameApp />
+      {isFriendPredictionsLive("/wavelength-game", new Date()) && <FriendPredictions2027Card path="/wavelength-game" />}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-4 print:hidden">
         <p className="rounded-xl border border-white/10 bg-[var(--bg-secondary)] px-4 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
           <b className="text-[var(--text-secondary)]">Unofficial fan-made spectrum party tool.</b>{" "}

@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { personFilters, personGenerator } from "@/lib/generators/randomPerson";
 
 export default function RandomPersonGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="random_person_generator"
-      locale="en"
+      playNextRoute="/random-person-generator"
+      playNextHeading="Play Next · Build & Name Your Full Cast"
+      theme="person"
+      badgeEmoji="🪪"
+      badgeLabel="Character Dossier Studio"
       strings={GENERATOR_STRINGS_EN}
       filters={personFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function RandomPersonGenerator() {
       poolSize={personGenerator.poolSize}
       generate={personGenerator.generate}
       resolve={personGenerator.resolve}
-      layout="list"
     />
   );
 }
