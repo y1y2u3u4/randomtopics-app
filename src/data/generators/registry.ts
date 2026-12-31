@@ -1690,6 +1690,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "2–32 team single/double round robin schedules, auto BYE, live standings & watermark-free CSV/PNG/Print" },
   },
   {
+    href: "/coat-of-arms-maker",
+    emoji: "🛡️",
+    label: { en: "Coat of Arms Maker" },
+    detail: { en: "Random or custom family crest with shield, symbol, crown & motto; PNG, SVG & coloring page, no watermark" },
+  },
+  {
     href: "/online-scoreboard",
     emoji: "🔢",
     label: { en: "Online Scoreboard" },

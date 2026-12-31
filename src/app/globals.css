@@ -700,6 +700,15 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
 
 /* ── Trivia Printable Quiz Sheet + Separate Answer Key ────────────── */
 @media print {
+  /* /coat-of-arms-maker: the coloring page is portaled to <body>; print it alone */
+  body:has(> [data-coat-print]) > *:not([data-coat-print]) { display: none !important; }
+  body:has(> [data-coat-print]), body:has(> [data-coat-print])::before { background: #fff !important; }
+  [data-coat-print] { display: block !important; color: #111; font-family: Georgia, serif; text-align: center; }
+  [data-coat-print] h1 { font-size: 20pt; margin: 0 0 8pt; }
+  [data-coat-print] svg { height: 160mm; max-width: 100%; margin: 6pt auto; }
+  [data-coat-print] p { display: flex; gap: 6pt; font-size: 12pt; margin: 9pt 0; }
+  [data-coat-print] p span { flex: 1; border-bottom: 1pt solid #111; min-height: 14pt; }
+
   @page {
     size: auto;
     margin: 14mm 14mm 16mm 14mm;
