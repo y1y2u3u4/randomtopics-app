@@ -48,6 +48,9 @@ export const privacyPolicy: Record<"en" | "es", PrivacyPolicyLocaleCopy> = {
         "When you choose speech coaching, the service creates or restores a guest account and a browser sign-in session. If email recovery is available and you choose it, we process your email and verification request so you can recover that account. A guest session can become unrecoverable if you clear browser storage before linking and verifying an email.",
         "Saved practice can include the topic, transcript, feedback, duration, practice purpose, previous-attempt link and usage status. Supabase supplies authentication and private database storage. Allowance and subscription records can include payment-provider identifiers and status. We do not publish your practice as a public topic."
       ] },
+      { id: "historical", title: "Old English and Old Norse", paragraphs: [
+        "Word lookup runs in your browser. Translate sends text through our server to OpenRouter and the model provider unless cached. We store a keyed hash of the input, translated output and word analysis for reuse, plus a keyed IP hash and cost to enforce limits. Share links contain your input. Avoid sensitive information."
+      ] },
       { id: "audio", title: "Recording, transcription and feedback", paragraphs: [
         "Microphone access begins when you choose to record. The recording stays in browser memory until you submit it. Submission sends audio through our server to OpenRouter and the selected model provider for transcription. Feedback uses the topic and transcript you review; comparisons also use the earlier attempt.",
         "Our application does not store the raw audio as a saved recording. That does not promise zero retention by providers: their processing and retention policies also apply. Avoid including sensitive information or other people's personal information in a recording. AI transcription and feedback can be wrong; review the words before relying on the feedback."
@@ -95,6 +98,9 @@ export const privacyPolicy: Record<"en" | "es", PrivacyPolicyLocaleCopy> = {
       { id: "practice", title: "Cuentas y prácticas guardadas", paragraphs: [
         "Cuando eliges la práctica oral con comentarios, el servicio crea o recupera una cuenta de invitado y una sesión de acceso en el navegador. Si la recuperación por correo está disponible y decides usarla, tratamos tu dirección y la solicitud de verificación para que puedas recuperar la cuenta. Una sesión de invitado puede resultar irrecuperable si borras los datos del navegador antes de vincular y verificar un correo.",
         "Una práctica guardada puede incluir el tema, la transcripción, los comentarios, la duración, el objetivo, la referencia al intento anterior y el estado de uso. Supabase proporciona autenticación y almacenamiento privado. Los registros de límites y suscripciones pueden incluir identificadores y estados del proveedor de pagos. No publicamos tu práctica como tema público."
+      ] },
+      { id: "historical", title: "Inglés antiguo y nórdico antiguo", paragraphs: [
+        "La consulta de palabras se realiza en tu navegador. Para traducir frases enviamos el texto a OpenRouter y al proveedor del modelo si no está en caché. Guardamos hashes con clave del texto y de la IP, la traducción, el análisis y el coste para reutilizar resultados y aplicar límites. Los enlaces compartidos contienen tu texto. Evita datos sensibles."
       ] },
       { id: "audio", title: "Grabación, transcripción y comentarios", paragraphs: [
         "El acceso al micrófono comienza cuando decides grabar. El audio permanece en la memoria del navegador hasta que lo envías. Al enviarlo, pasa por nuestro servidor a OpenRouter y al proveedor del modelo seleccionado para su transcripción. Los comentarios utilizan el tema y la transcripción que revisas; las comparaciones también utilizan el intento anterior.",

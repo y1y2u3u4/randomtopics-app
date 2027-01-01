@@ -12,8 +12,8 @@ import {
 
 const PATH = "/old-norse-translator";
 const TITLE = "Old Norse Translator: Viking Lexicon & Younger Futhark";
-const DESCRIPTION = `Free browser-local Old Norse translator with ${OLD_NORSE_STATS.lexiconEntries}+ Zoëga saga words, ${OLD_NORSE_STATS.phrases} phrases, Younger Futhark runes, pronunciation, reverse lookup & PNG card.`;
-const INTRO = `Translate Modern English ↔ Old Norse (Viking Age & Icelandic Sagas, c. 800–1350 CE) locally with ${OLD_NORSE_STATS.lexiconEntries} lexicon entries, ${OLD_NORSE_STATS.phrases} saga phrases, and 16-rune Younger Futhark — zero AI.`;
+const DESCRIPTION = `Free AI-assisted Old Norse translator with ${OLD_NORSE_STATS.lexiconEntries}+ Zoëga saga words, ${OLD_NORSE_STATS.phrases} phrases, Younger Futhark runes, pronunciation, reverse lookup & PNG card.`;
+const INTRO = "Free, no sign-up. Type an English sentence and get an Old Norse draft written by AI, then checked word by word against our dictionary. Drafts can contain grammar mistakes, so have a specialist check anything you plan to engrave or tattoo.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    question: "How accurate is this zero-AI Old Norse translator?",
-    answer: `It runs 100% in your browser using ${OLD_NORSE_STATS.lexiconEntries} normalized Old West Norse headwords (${OLD_NORSE_STATS.searchableForms} English word forms) and ${OLD_NORSE_STATS.phrases} attested saga phrases from Geir T. Zoëga and Cleasby–Vigfússon. It is transparent about coverage — unmatched words stay unchanged instead of being guessed — and approximates rather than fully declines Old Norse's four-case noun grammar and suffixed definite articles.`,
+    question: "How accurate is this Old Norse translator?",
+    answer: "AI drafts can get case endings, verb forms and word order wrong. We check each base word and its English meaning against our dictionary. We mark a word approximate if either check fails. Ask a specialist to review anything permanent.",
   },
   {
     question: "Why does it use Younger Futhark instead of Elder Futhark?",
@@ -87,16 +87,16 @@ export default function OldNorseTranslatorPage() {
       intro={INTRO}
       compactHeroOnMobile
       description={DESCRIPTION}
-      updated="2026-12-27"
+      updated="2027-01-02"
       faq={FAQ}
       afterTool={
         <AnswerFirst
           path={PATH}
           question="How do you translate Modern English into Old Norse and Viking runes?"
-          answer={`Enter any phrase above to translate into normalized Old West Norse using ${OLD_NORSE_STATS.lexiconEntries} dictionary entries and ${OLD_NORSE_STATS.phrases} saga expressions, then view its phonetic Younger Futhark (16-rune Viking Age) rendering and pronunciation guide — all locally in your browser with zero AI.`}
+          answer="Click Translate to send your English text to an AI provider for a draft. Check the forms and meanings in the table. Choose Word by word or the reverse direction for a browser lookup."
         />
       }
-      inShort={`This zero-AI Old Norse translator runs entirely in your browser using ${OLD_NORSE_STATS.lexiconEntries} normalized Old Icelandic / Old West Norse words (${OLD_NORSE_STATS.searchableForms} English lookup forms) and ${OLD_NORSE_STATS.phrases} saga phrases, plus a 16-rune Younger Futhark phonetic converter. Unmatched words stay unchanged and are clearly flagged.`}
+      inShort="We check each base word against the dictionary. The confidence label also takes account of missing grammatical details and untranslated words. Even a high rating can miss errors."
       related={[
         { href: "/viking-name-generator", label: "Viking name generator" },
         { href: "/old-english-translator", label: "Old English translator" },
@@ -187,7 +187,7 @@ export default function OldNorseTranslatorPage() {
             <li>
               <strong>Grammatical limits:</strong> Real Old Norse inflects nouns across four cases, attaches definite
               articles as suffixes (e.g., <em>úlfrinn</em> = &ldquo;the wolf&rdquo;), and changes vowels via u-umlaut
-              and i-umlaut. This browser-local engine matches curated multi-word idioms first, then maps individual words
+              and i-umlaut. Word-by-word lookup matches curated multi-word idioms first, then maps individual words
               using dictionary citation forms — transparent and reliable for worldbuilding, RPGs, and learning, without
               pretending to replace a philologist.
             </li>

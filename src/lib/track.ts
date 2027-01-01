@@ -42,6 +42,7 @@ export function canonicalEventName(eventName: string): string | undefined {
 // Host Pass funnel (2026-10-24): same names in GA4 and Umami.
 const UMAMI_DIRECT_EVENTS = new Set([
   "hieroglyphics_translator_use", "hieroglyphics_translator_download",
+  "old_translator_success", "old_translator_fallback",
   "old_english_translator_use", "old_english_translator_download",
   "old_norse_translator_use", "old_norse_translator_download",
   "ascii_art_generator_use", "ascii_art_generator_download",
@@ -137,7 +138,7 @@ export function sessionGenerateCount(): number {
 function umamiProps(params: GtagParams): Record<string, string | number | boolean> {
   const out: Record<string, string | number | boolean> = {};
   if (typeof params.answer === "string" && ["yes", "no", "think", "friends"].includes(params.answer)) out.answer = params.answer;
-  for (const key of ["tool_type", "locale", "share_method", "content_source", "reason", "page_path", "path", "src", "plan", "generator", "seconds", "product", "entry_page", "slot", "from", "target_path", "locale_from", "generations", "country", "generator_category", "entry_point", "board_key", "enabled"]) {
+  for (const key of ["tool_type", "locale", "share_method", "content_source", "reason", "page_path", "path", "src", "plan", "generator", "seconds", "product", "entry_page", "slot", "from", "target_path", "locale_from", "generations", "country", "generator_category", "entry_point", "board_key", "enabled", "language", "confidence", "cached"]) {
     const value = params[key];
     if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") out[key] = value;
   }
