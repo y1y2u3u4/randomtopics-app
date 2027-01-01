@@ -652,6 +652,41 @@ footer {
   animation: toy-spring-card 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Batch 9 tactile party & utility keyframes (GPU-only transform/opacity, 0 CLS). */
+@keyframes toy-ink-stamp {
+  0% { opacity: 0; transform: scale(1.32) rotate(-10deg) translateY(-8px); }
+  58% { opacity: 1; transform: scale(0.95) rotate(1.5deg) translateY(1px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+}
+@keyframes toy-flap-drop {
+  0% { opacity: 0.5; transform: perspective(680px) rotateX(-64deg) scale(0.98); }
+  68% { opacity: 1; transform: perspective(680px) rotateX(6deg) scale(1.01); }
+  100% { opacity: 1; transform: perspective(680px) rotateX(0deg) scale(1); }
+}
+@keyframes toy-trio-flip {
+  0% { opacity: 0.45; transform: perspective(900px) rotateY(-88deg) scale(0.95); }
+  65% { opacity: 1; transform: perspective(900px) rotateY(7deg) scale(1.02); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+}
+@keyframes toy-coin-spin-3d {
+  0% { transform: perspective(900px) rotateY(0deg) translateY(0) scale(1); }
+  38% { transform: perspective(900px) rotateY(720deg) translateY(-28px) scale(1.1); }
+  78% { transform: perspective(900px) rotateY(1440deg) translateY(-8px) scale(1.03); }
+  100% { transform: perspective(900px) rotateY(1800deg) translateY(0) scale(1); }
+}
+.toy-ink-stamp {
+  animation: toy-ink-stamp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toy-flap-drop {
+  animation: toy-flap-drop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toy-trio-flip {
+  animation: toy-trio-flip 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toy-coin-spin-3d {
+  animation: toy-coin-spin-3d 920ms cubic-bezier(0.24, 0.82, 0.32, 1) both;
+}
+
 /* Prevent flex-wrap link strips inside QOTD seasonal callout from overflowing 1280px desktop viewport. */
 .mv-content-question-of-the-day .flex-wrap.shrink-0 {
   flex-shrink: 1;
@@ -675,7 +710,11 @@ footer {
   .toy-pokeball-wobble,
   .toy-animal-flip,
   .toy-boarding-stamp,
-  .toy-spring-card {
+  .toy-spring-card,
+  .toy-ink-stamp,
+  .toy-flap-drop,
+  .toy-trio-flip,
+  .toy-coin-spin-3d {
     animation: none;
   }
   .music-flip-card,

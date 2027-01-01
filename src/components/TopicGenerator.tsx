@@ -19,6 +19,7 @@ import { drawUnseen, filterTopicPool } from "@/lib/topicPool";
 import { readTopicResult, saveTopicResult } from "@/lib/topicResultSession";
 import ToySoundToggle from "@/components/toy/ToySoundToggle";
 import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import IcebreakerDeckToy from "@/components/toy/IcebreakerDeckToy";
 import { TOY_PLAY_NEXT, type ToyPlayNextRoute } from "@/data/toyPlayNext";
 import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
 import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sfx";
@@ -424,6 +425,14 @@ export default function TopicGenerator({
   const conversationPreview = locale === "es" && initialMode === "conversation" && !initialCategory;
   const showModeSelector = !initialMode;
   const showCategorySelector = !initialCategory;
+
+  if (
+    locale === "en" &&
+    initialMode === "icebreaker" &&
+    title === "Icebreaker Question Generator"
+  ) {
+    return <IcebreakerDeckToy title={title} subtitle={subtitle} />;
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6">

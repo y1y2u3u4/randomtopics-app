@@ -5,6 +5,7 @@ import { pickerItems, pickerPool, pickItems, countryDisplay, type PickerKind, ty
 import { track } from "@/lib/track";
 import ToySoundToggle from "@/components/toy/ToySoundToggle";
 import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import CountryPassportToy from "@/components/toy/CountryPassportToy";
 import { TOY_PLAY_NEXT, type ToyPlayNextRoute } from "@/data/toyPlayNext";
 import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
 import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sfx";
@@ -25,6 +26,9 @@ export interface RandomPickerToyMode {
 }
 
 export default function RandomPicker({ kind, toyMode }: { kind: PickerKind; toyMode?: RandomPickerToyMode }) {
+  if (kind === "country" && toyMode) {
+    return <CountryPassportToy toyMode={toyMode} />;
+  }
   return <PickerSession key={kind} kind={kind} toyMode={toyMode} />;
 }
 

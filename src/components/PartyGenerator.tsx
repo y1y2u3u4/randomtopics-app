@@ -5,6 +5,7 @@ import { track } from "@/lib/track";
 import { motion, AnimatePresence } from "framer-motion";
 import PrintButton from "./PrintButton";
 import GeneratedResultActions from "./GeneratedResultActions";
+import ParanoiaCoinToy from "@/components/toy/ParanoiaCoinToy";
 import { drawUnseen } from "@/lib/topicPool";
 import { Locale, defaultLocale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -70,6 +71,17 @@ export default function PartyGenerator({ questions, title, subtitle, emoji, loca
       filter_value: id,
       locale,
     });
+  }
+
+  if (locale === "en" && title === "Paranoia Questions Generator") {
+    return (
+      <ParanoiaCoinToy
+        questions={questions}
+        title={title}
+        subtitle={subtitle}
+        emoji={emoji}
+      />
+    );
   }
 
   return (

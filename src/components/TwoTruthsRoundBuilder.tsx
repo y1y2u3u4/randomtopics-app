@@ -5,6 +5,7 @@ import { TWO_TRUTHS_IDEA_GROUPS, TWO_TRUTHS_IDEA_COUNT } from "@/data/twoTruthsI
 import { drawStatementIdeas, formatPlayerRound, isCompleteRound } from "@/lib/twoTruthsRound";
 import { track } from "@/lib/track";
 import GeneratedResultActions from "@/components/GeneratedResultActions";
+import TwoTruthsBlindGuessToy from "@/components/toy/TwoTruthsBlindGuessToy";
 
 const SOURCE = "two_truths_ideas_article";
 const ALL_IDEAS = TWO_TRUTHS_IDEA_GROUPS.flatMap((group) => [...group.items]);
@@ -45,7 +46,13 @@ export default function TwoTruthsRoundBuilder() {
   };
 
   return (
-    <section id={`generator-${SOURCE}`} aria-labelledby="two-truths-builder-title" className="glass-card scroll-mt-24 border-[var(--neon-cyan)]/25 p-5 sm:p-8">
+    <div>
+      <TwoTruthsBlindGuessToy
+        customStatements={statements}
+        customLieIndex={lie}
+        customValid={valid}
+      />
+      <section id={`generator-${SOURCE}`} aria-labelledby="two-truths-builder-title" className="glass-card scroll-mt-24 border-[var(--neon-cyan)]/25 p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-[var(--neon-cyan)]">Build your round</p>
@@ -122,6 +129,7 @@ export default function TwoTruthsRoundBuilder() {
           <p className="text-center text-sm text-[var(--text-muted)]">Saving stores only your three statements in this browser — not your answer. Edited statements are not sent in analytics events.</p>
         </div>
       ) : null}
-    </section>
+      </section>
+    </div>
   );
 }
