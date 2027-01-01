@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { characterFilters, characterNameGenerator } from "@/lib/generators/characters";
 
 export default function CharacterNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="character_name_generator"
-      locale="en"
+      playNextRoute="/character-name-generator"
+      playNextHeading="Play Next · Character & Story Tools"
+      theme="character"
+      badgeEmoji="🎭"
+      badgeLabel="Character Cast Sheet"
       strings={GENERATOR_STRINGS_EN}
       filters={characterFilters}
       counts={[1, 3, 5, 10, 20]}

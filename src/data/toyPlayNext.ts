@@ -65,7 +65,11 @@ export type ToyPlayNextRoute =
   | "/aesthetic-username-generator"
   | "/surname-generator"
   | "/italian-name-generator"
-  | "/vampire-name-generator";
+  | "/vampire-name-generator"
+  | "/fantasy-name-generator"
+  | "/dnd-name-generator"
+  | "/elf-name-generator"
+  | "/character-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1515,6 +1519,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Creepy Text Generator",
       tagline: "Zalgo & gothic glitch typography",
       accent: "#ff2d78",
+    },
+  ],
+  "/fantasy-name-generator": [
+    {
+      href: "/dnd-name-generator",
+      emoji: "🐉",
+      title: "D&D Name Generator",
+      tagline: "Ancestry, class & campaign names",
+      accent: "#ffe234",
+    },
+    {
+      href: "/elf-name-generator",
+      emoji: "🧝",
+      title: "Elf Name Generator",
+      tagline: "High, wood & dark elven names",
+      accent: "#34d399",
+    },
+    {
+      href: "/wizard-name-generator",
+      emoji: "🪄",
+      title: "Wizard Name Generator",
+      tagline: "Arcane titles & spellbook names",
+      accent: "#b14eff",
+    },
+  ],
+  "/dnd-name-generator": [
+    {
+      href: "/elf-name-generator",
+      emoji: "🧝",
+      title: "Elf Name Generator",
+      tagline: "Elven names with meanings & lore",
+      accent: "#34d399",
+    },
+    {
+      href: "/dice-roller",
+      emoji: "🎲",
+      title: "Dice Roller",
+      tagline: "Roll d20 & tabletop dice with SFX",
+      accent: "#ffe234",
+    },
+    {
+      href: "/dnd-character-generator",
+      emoji: "🛡️",
+      title: "D&D Character Builder",
+      tagline: "Roll stats, traits & backstory hooks",
+      accent: "#ff2d78",
+    },
+  ],
+  "/elf-name-generator": [
+    {
+      href: "/fantasy-name-generator",
+      emoji: "🏰",
+      title: "Fantasy Name Generator",
+      tagline: "Heroes, mages & mythic surnames",
+      accent: "#b14eff",
+    },
+    {
+      href: "/wizard-name-generator",
+      emoji: "🪄",
+      title: "Wizard Name Generator",
+      tagline: "Arcane titles & spellbook names",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/dnd-name-generator",
+      emoji: "🐉",
+      title: "D&D Name Generator",
+      tagline: "Tabletop names by ancestry",
+      accent: "#ffe234",
+    },
+  ],
+  "/character-name-generator": [
+    {
+      href: "/oc-name-generator",
+      emoji: "✨",
+      title: "OC Name Generator",
+      tagline: "Original character names & palettes",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-person-generator",
+      emoji: "🧑‍🎨",
+      title: "Random Person Generator",
+      tagline: "Full identity, bio & traits",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/fantasy-name-generator",
+      emoji: "🏰",
+      title: "Fantasy Name Generator",
+      tagline: "Heroes, mages & mythic realms",
+      accent: "#ffe234",
     },
   ],
 };
