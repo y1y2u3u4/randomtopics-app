@@ -1,0 +1,494 @@
+[
+  {
+    "id": "OE01",
+    "language": "old-english",
+    "english": "That whale\r\nis much smaller than other whales",
+    "reference": "Sê hwæl bið micle læ:ssa þonne ôðre hwalas",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1024",
+    "requiredLemmas": [
+      "hwæl"
+    ]
+  },
+  {
+    "id": "OE02",
+    "language": "old-english",
+    "english": "And he\r\nsaw two ships",
+    "reference": "Ond hê geseah twâ scipu",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1025",
+    "requiredLemmas": [
+      "scip"
+    ]
+  },
+  {
+    "id": "OE03",
+    "language": "old-english",
+    "english": "Then gallop they all toward\r\nthe property",
+    "reference": "Ðonne ærnað hy: ealle tôweard þæ:m fêo",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1033",
+    "requiredLemmas": [
+      "feoh"
+    ]
+  },
+  {
+    "id": "OE04",
+    "language": "old-english",
+    "english": "but there is mead enough",
+    "reference": "ac þæ:r bið medo genôh",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1034",
+    "requiredLemmas": [
+      "medu"
+    ]
+  },
+  {
+    "id": "OE05",
+    "language": "old-english",
+    "english": "Then comes the man that has the swiftest horse",
+    "reference": "Ðonne cymeð sê man sê þæt\r\nswiftoste hors hafað",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1042",
+    "requiredLemmas": [
+      "hors"
+    ]
+  },
+  {
+    "id": "OE06",
+    "language": "old-english",
+    "english": "Nor did he before find any\r\ncultivated land, after he went from his own home",
+    "reference": "Ne mêtte hê æ:r nân gebûn\r\nland, siþþan hê from his âgnum hâm fôr",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1044",
+    "requiredLemmas": [
+      "land",
+      "hām"
+    ]
+  },
+  {
+    "id": "OE07",
+    "language": "old-english",
+    "english": "They\r\ntook Joseph, and sold him to merchants, and they sold him into Egypt",
+    "reference": "Hy: genâmon Ioseph, ond\r\nhine gesealdon cîpemonnum, ond hy: hine gesealdon in Êgypta lond",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1070",
+    "requiredLemmas": [
+      "Ioseph"
+    ]
+  },
+  {
+    "id": "OE08",
+    "language": "old-english",
+    "english": "Britain is an island of the ocean",
+    "reference": "Breoton is gârsecges\r\nîgland",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1082",
+    "requiredLemmas": [
+      "īegland"
+    ]
+  },
+  {
+    "id": "OE09",
+    "language": "old-english",
+    "english": "Likewise it is\r\nalso rich in ores of metals",
+    "reference": "Swilce hit is êac berende on wecga ôrum",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1084",
+    "requiredLemmas": [
+      "ōra"
+    ]
+  },
+  {
+    "id": "OE10",
+    "language": "old-english",
+    "english": "Ye know the mystery of the kingdom of God",
+    "reference": "Gê witon Godes\r\nrîces gery:ne",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 1086",
+    "requiredLemmas": [
+      "God",
+      "rīċe"
+    ]
+  },
+  {
+    "id": "OE11",
+    "language": "old-english",
+    "english": "And there were taken up of fragments that remained\r\n  there twelve baskets full",
+    "reference": "And man nam þâ gebrotu þe þâr belifon, twelf\r\n  cy:pan fulle",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2282",
+    "requiredLemmas": [
+      "gebrot"
+    ]
+  },
+  {
+    "id": "OE12",
+    "language": "old-english",
+    "english": "And Hæsten's wife and his two\r\n  sons were brought to the king",
+    "reference": "Ond Hæstenes wîf ond hîs suna\r\n  twêgen mon brôhte tô ðæ:m cyninge",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2285",
+    "requiredLemmas": [
+      "wīf",
+      "cyning"
+    ]
+  },
+  {
+    "id": "OE13",
+    "language": "old-english",
+    "english": "Be it unto you according to your faith.",
+    "reference": "Sîe inc æfter incrum\r\n  gelêafan",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2337",
+    "requiredLemmas": [
+      "ġelēafa"
+    ]
+  },
+  {
+    "id": "OE14",
+    "language": "old-english",
+    "english": "Now I know all\r\n  that thou desiredst",
+    "reference": "Nû ic wât eall hwæt ðû woldest",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2388",
+    "requiredLemmas": [
+      "witan"
+    ]
+  },
+  {
+    "id": "OE15",
+    "language": "old-english",
+    "english": "They had eighty ships",
+    "reference": "Hîe hæfdon hundeahtatig scipa",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2698",
+    "requiredLemmas": [
+      "scip"
+    ]
+  },
+  {
+    "id": "OE16",
+    "language": "old-english",
+    "english": "They chose eleven thousand men",
+    "reference": "Hîe\r\nâcuron endlefan ðûsend monna",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2702",
+    "requiredLemmas": [
+      "mann"
+    ]
+  },
+  {
+    "id": "OE17",
+    "language": "old-english",
+    "english": "He was thirty years old",
+    "reference": "Hê wæs ðrîtiges\r\n  gêara eald",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2711",
+    "requiredLemmas": [
+      "ġēar",
+      "eald"
+    ]
+  },
+  {
+    "id": "OE18",
+    "language": "old-english",
+    "english": "Brutus was the first consul",
+    "reference": "Brûtus wæs sê forma consul",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2768",
+    "requiredLemmas": [
+      "consul"
+    ]
+  },
+  {
+    "id": "OE19",
+    "language": "old-english",
+    "english": "Here the first book\r\nends, and the second begins",
+    "reference": "Hêr endað sêo æ:reste bôc, ond onginneð sêo ôðer",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2769",
+    "requiredLemmas": [
+      "bōc"
+    ]
+  },
+  {
+    "id": "OE20",
+    "language": "old-english",
+    "english": "And there\r\nwas gathered unto him a great multitude",
+    "reference": "And him wæs mycel menegu tô gegaderod",
+    "source": "C. Alphonso Smith, An Anglo-Saxon Grammar and Exercise Book (smith-31277.txt)",
+    "url": "https://www.gutenberg.org/ebooks/31277",
+    "locator": "line 2880",
+    "requiredLemmas": [
+      "meniġu"
+    ]
+  },
+  {
+    "id": "ON01",
+    "language": "old-norse",
+    "english": "he chanted strength into the Æsir",
+    "reference": "afl gól hann Ásum",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-g.html)",
+    "url": "https://norse.ulver.com/dct/zoega/g.html",
+    "locator": "line 94",
+    "requiredLemmas": [
+      "afl",
+      "gala"
+    ]
+  },
+  {
+    "id": "ON02",
+    "language": "old-norse",
+    "english": "they could not clear the ness",
+    "reference": "þeim gekk ekki fyrir nesit",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-g.html)",
+    "url": "https://norse.ulver.com/dct/zoega/g.html",
+    "locator": "line 123",
+    "requiredLemmas": [
+      "nes"
+    ]
+  },
+  {
+    "id": "ON03",
+    "language": "old-norse",
+    "english": "they made little progress with the attack",
+    "reference": "gekk þeim lítt atsókinn",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-g.html)",
+    "url": "https://norse.ulver.com/dct/zoega/g.html",
+    "locator": "line 123",
+    "requiredLemmas": [
+      "atsókn"
+    ]
+  },
+  {
+    "id": "ON04",
+    "language": "old-norse",
+    "english": "the man confessed and said that he had taken it away",
+    "reference": "maðr gengr í gegn, at á braut kveðst tekit hafa",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-g.html)",
+    "url": "https://norse.ulver.com/dct/zoega/g.html",
+    "locator": "line 123",
+    "requiredLemmas": [
+      "maðr",
+      "taka"
+    ]
+  },
+  {
+    "id": "ON05",
+    "language": "old-norse",
+    "english": "they came to a bargain",
+    "reference": "saman gekk kaupit með þeim",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-g.html)",
+    "url": "https://norse.ulver.com/dct/zoega/g.html",
+    "locator": "line 123",
+    "requiredLemmas": [
+      "kaup"
+    ]
+  },
+  {
+    "id": "ON06",
+    "language": "old-norse",
+    "english": "the winter passes by",
+    "reference": "líðr vetr ór garði",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-g.html)",
+    "url": "https://norse.ulver.com/dct/zoega/g.html",
+    "locator": "line 135",
+    "requiredLemmas": [
+      "vetr",
+      "líða"
+    ]
+  },
+  {
+    "id": "ON07",
+    "language": "old-norse",
+    "english": "he died at sea",
+    "reference": "hann dó í hafi",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-h.html)",
+    "url": "https://norse.ulver.com/dct/zoega/h.html",
+    "locator": "line 53",
+    "requiredLemmas": [
+      "deyja",
+      "haf"
+    ]
+  },
+  {
+    "id": "ON08",
+    "language": "old-norse",
+    "english": "he brought laws hither from Norway",
+    "reference": "hann hafði lög, út hingat ór Noregi",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-h.html)",
+    "url": "https://norse.ulver.com/dct/zoega/h.html",
+    "locator": "line 55",
+    "requiredLemmas": [
+      "lög",
+      "Nóregr"
+    ]
+  },
+  {
+    "id": "ON09",
+    "language": "old-norse",
+    "english": "he got no sleep",
+    "reference": "hann hafði eigi svefn",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-h.html)",
+    "url": "https://norse.ulver.com/dct/zoega/h.html",
+    "locator": "line 55",
+    "requiredLemmas": [
+      "svefn"
+    ]
+  },
+  {
+    "id": "ON10",
+    "language": "old-norse",
+    "english": "he wins that ventures",
+    "reference": "hefir sá jafnan, er hættir",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-h.html)",
+    "url": "https://norse.ulver.com/dct/zoega/h.html",
+    "locator": "line 55",
+    "requiredLemmas": [
+      "hætta"
+    ]
+  },
+  {
+    "id": "ON11",
+    "language": "old-norse",
+    "english": "he wore a blue kirtle",
+    "reference": "hann hafði blán kyrtil",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-h.html)",
+    "url": "https://norse.ulver.com/dct/zoega/h.html",
+    "locator": "line 55",
+    "requiredLemmas": [
+      "kyrtill"
+    ]
+  },
+  {
+    "id": "ON12",
+    "language": "old-norse",
+    "english": "I have sent a man",
+    "reference": "ek hefi sendan mann",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-h.html)",
+    "url": "https://norse.ulver.com/dct/zoega/h.html",
+    "locator": "line 55",
+    "requiredLemmas": [
+      "senda",
+      "maðr"
+    ]
+  },
+  {
+    "id": "ON13",
+    "language": "old-norse",
+    "english": "the ice began to break up into floes",
+    "reference": "tok at leysa ísinn í köflum",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-k.html)",
+    "url": "https://norse.ulver.com/dct/zoega/k.html",
+    "locator": "line 55",
+    "requiredLemmas": [
+      "íss"
+    ]
+  },
+  {
+    "id": "ON14",
+    "language": "old-norse",
+    "english": "the king said that he had found him a good and brave fellow",
+    "reference": "konungr kallaðist hann reynt hafa at góðum dreng",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-k.html)",
+    "url": "https://norse.ulver.com/dct/zoega/k.html",
+    "locator": "line 70",
+    "requiredLemmas": [
+      "konungr",
+      "drengr"
+    ]
+  },
+  {
+    "id": "ON15",
+    "language": "old-norse",
+    "english": "the skin was, as it were, thrown over her bones",
+    "reference": "henni var kastat skinni at beini",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-k.html)",
+    "url": "https://norse.ulver.com/dct/zoega/k.html",
+    "locator": "line 123",
+    "requiredLemmas": [
+      "skinn"
+    ]
+  },
+  {
+    "id": "ON16",
+    "language": "old-norse",
+    "english": "the earth sinks into the sea",
+    "reference": "sígr fold í mar",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-m.html)",
+    "url": "https://norse.ulver.com/dct/zoega/m.html",
+    "locator": "line 145",
+    "requiredLemmas": [
+      "fold",
+      "marr"
+    ]
+  },
+  {
+    "id": "ON17",
+    "language": "old-norse",
+    "english": "they are dumb",
+    "reference": "þau hafa ekki mál",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-m.html)",
+    "url": "https://norse.ulver.com/dct/zoega/m.html",
+    "locator": "line 162",
+    "requiredLemmas": [
+      "mál"
+    ]
+  },
+  {
+    "id": "ON18",
+    "language": "old-norse",
+    "english": "thou canst see her, if thou wilt",
+    "reference": "mátt þú sjá hana, ef þú vill",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-m.html)",
+    "url": "https://norse.ulver.com/dct/zoega/m.html",
+    "locator": "line 237",
+    "requiredLemmas": [
+      "sjá"
+    ]
+  },
+  {
+    "id": "ON19",
+    "language": "old-norse",
+    "english": "he could say nothing",
+    "reference": "hann mátti ekki mæla",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-m.html)",
+    "url": "https://norse.ulver.com/dct/zoega/m.html",
+    "locator": "line 237",
+    "requiredLemmas": [
+      "mæla"
+    ]
+  },
+  {
+    "id": "ON20",
+    "language": "old-norse",
+    "english": "they loved each other fittingly",
+    "reference": "ástir þeirra vóru at góðum sanni",
+    "source": "Geir T. Zoëga, A Concise Dictionary of Old Icelandic (zoega-s.html)",
+    "url": "https://norse.ulver.com/dct/zoega/s.html",
+    "locator": "line 138",
+    "requiredLemmas": [
+      "ást"
+    ]
+  }
+]

@@ -8,8 +8,8 @@ import { OLD_ENGLISH_PHRASES, OLD_ENGLISH_STATS } from "@/lib/generators/oldEngl
 
 const PATH = "/old-english-translator";
 const TITLE = "Old English Translator: Anglo-Saxon Lexicon & Pronunciation";
-const DESCRIPTION = `Free browser-local Old English (Anglo-Saxon) translator with ${OLD_ENGLISH_STATS.lexiconEntries}+ Bosworth-Toller words, ${OLD_ENGLISH_STATS.phrases} phrases, pronunciation, reverse lookup & PNG card.`;
-const INTRO = `Translate Modern English ↔ Anglo-Saxon Old English (c. 450–1100 CE) locally using our ${OLD_ENGLISH_STATS.lexiconEntries}-word open-domain lexicon and ${OLD_ENGLISH_STATS.phrases} set phrases — zero AI, transparent coverage.`;
+const DESCRIPTION = `Free AI-assisted Old English (Anglo-Saxon) translator with ${OLD_ENGLISH_STATS.lexiconEntries}+ Bosworth-Toller words, ${OLD_ENGLISH_STATS.phrases} phrases, pronunciation, reverse lookup & PNG card.`;
+const INTRO = "Free, no sign-up. Type an English sentence and get an Old English draft written by AI, then checked word by word against our dictionary. Drafts can contain grammar mistakes, so have a specialist check anything you plan to engrave or tattoo.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,8 +46,8 @@ const FAQ = [
       "This translates into real Anglo-Saxon Old English (c. 450–1100 CE, the language of Beowulf and King Alfred), not Shakespearean Early Modern English (c. 1500–1700 CE). For example, 'Hello, be well' in Old English is 'Wes þū hāl', whereas Shakespeare's Early Modern English used 'Hail, be thou well'.",
   },
   {
-    question: "How accurate is this zero-AI Old English translator?",
-    answer: `It is a transparent, browser-local lexicon and rule-based engine covering ${OLD_ENGLISH_STATS.lexiconEntries} core West Saxon headwords (${OLD_ENGLISH_STATS.searchableForms} English word forms) and ${OLD_ENGLISH_STATS.phrases} attested idiomatic phrases from Bosworth-Toller and Clark Hall. It preserves unknown words unchanged instead of inventing fake forms, and it approximates rather than fully inflects Old English's four-case noun grammar and strong/weak verb classes.`,
+    question: "How accurate is this Old English translator?",
+    answer: "AI drafts can get case endings, verb forms and word order wrong. We check each base word and its English meaning against our dictionary. We mark a word approximate if either check fails. Ask a specialist to review anything permanent.",
   },
   {
     question: "How do you pronounce thorn (þ), eth (ð), ash (æ), ċ, and ġ?",
@@ -57,7 +57,7 @@ const FAQ = [
   {
     question: "Why do some words stay in Modern English?",
     answer:
-      "Any word outside our core Anglo-Saxon dictionary — especially modern inventions, rare loanwords, or proper names — is kept as-is and clearly tagged in the word-by-word breakdown so you never mistake an unverified guess for historical Old English.",
+      "Word by word keeps unknown words unchanged. A sentence draft may include words outside our dictionary. We mark those as approximate.",
   },
   {
     question: "Can I translate Old English back into Modern English?",
@@ -93,16 +93,16 @@ export default function OldEnglishTranslatorPage() {
       intro={INTRO}
       compactHeroOnMobile
       description={DESCRIPTION}
-      updated="2026-12-27"
+      updated="2027-01-02"
       faq={FAQ}
       afterTool={
         <AnswerFirst
           path={PATH}
           question="How do you translate Modern English into Old English?"
-          answer={`Type a phrase above to look up attested Anglo-Saxon (West Saxon) words and ${OLD_ENGLISH_STATS.phrases} idiomatic expressions instantly in your browser. Every result shows phonetic pronunciation, a word-by-word match breakdown, and honest passthrough flags for words outside the ${OLD_ENGLISH_STATS.lexiconEntries}-word dictionary.`}
+          answer="Click Translate to send your English text to an AI provider for a draft. Check the forms and meanings in the table. Choose Word by word or the reverse direction for a browser lookup."
         />
       }
-      inShort={`This zero-AI Old English translator runs completely in your browser using ${OLD_ENGLISH_STATS.lexiconEntries} attested Anglo-Saxon headwords (${OLD_ENGLISH_STATS.searchableForms} English lookup forms) and ${OLD_ENGLISH_STATS.phrases} common phrases. It shows exact coverage, phonetic pronunciation, and leaves unmatched words untouched instead of fabricating historical grammar.`}
+      inShort="We check each base word against the dictionary. The confidence label also takes account of missing grammatical details and untranslated words. Even a high rating can miss errors."
       related={[
         { href: "/old-norse-translator", label: "Old Norse translator" },
         { href: "/viking-name-generator", label: "Viking name generator" },
@@ -193,7 +193,7 @@ export default function OldEnglishTranslatorPage() {
             <li>
               <strong>Grammatical limits:</strong> Full Old English inflects nouns across four cases (nominative,
               accusative, genitive, dative), three grammatical genders, and complex verb conjugations with V2/SOV word
-              order. This zero-AI local tool matches multi-word idioms first, then maps individual words using base
+              order. Word-by-word lookup matches multi-word idioms first, then maps individual words using base
               citation forms — ideal for inspiration, worldbuilding, and learning, but not a substitute for an academic
               philologist on formal inscriptions or tattoos.
             </li>

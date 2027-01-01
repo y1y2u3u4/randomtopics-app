@@ -1,6 +1,6 @@
 // Regression test suite for Item #2306:
-//   - /old-english-translator (Anglo-Saxon lexicon + phrase rules, zero-AI)
-//   - /old-norse-translator (Old West Norse lexicon + Younger Futhark, zero-AI)
+//   - /old-english-translator (Anglo-Saxon lexicon + phrase rules)
+//   - /old-norse-translator (Old West Norse lexicon + Younger Futhark)
 // Covers >= 40 sentence/phrase translation & mapping accuracy cases PER language
 // (84 total), bidirectional lookup, punctuation/casing, unknown-word fallback,
 // Younger Futhark rules, happy-dom UI interactions, Canvas PNG export, SEO/GEO
@@ -17,6 +17,13 @@ import { load } from "./lib/load-typescript.mjs";
 
 const oe = load("src/lib/generators/oldEnglish.ts");
 const on = load("src/lib/generators/oldNorse.ts");
+
+const failures = [
+  ["old-english", "He gave the old man a loaf of bread", "Hē ġeaf se eald mann ān hlāf of hlāf"],
+  ["old-english", "The brave warrior protected his family from danger", "Se cēne wīġa healdan his cynn of danger"],
+  ["old-norse", "She sleeps under the stars", "Hon sofa undir inn stjarna"],
+  ["old-norse", "The brave warrior protected his family", "Inn hraustr drengr halda hans ætt"],
+];
 
 // ---------------------------------------------------------------------------
 // 1. Old English: 42 translation / mapping accuracy regression cases
@@ -199,7 +206,7 @@ const PAGES = [
     file: "src/app/old-english-translator/page.tsx",
     h1: "Old English Translator",
     events: ["old_english_translator_use", "old_english_translator_download"],
-    disclosureRe: /lexicon|Bosworth-Toller|zero[- ]AI/i,
+    disclosureRe: /lexicon|Bosworth-Toller/i,
     sibling: "/old-norse-translator",
   },
   {
@@ -207,7 +214,7 @@ const PAGES = [
     file: "src/app/old-norse-translator/page.tsx",
     h1: "Old Norse Translator",
     events: ["old_norse_translator_use", "old_norse_translator_download"],
-    disclosureRe: /lexicon|Zoëga|Younger Futhark|zero[- ]AI/i,
+    disclosureRe: /lexicon|Zoëga|Younger Futhark/i,
     sibling: "/old-english-translator",
   },
 ];
@@ -216,6 +223,9 @@ for (const p of PAGES) {
   const mod = load(p.file);
   const title = mod.metadata.title.absolute;
   const desc = mod.metadata.description;
+  assert.equal(title, p.path.includes("english") ? "Old English Translator: Anglo-Saxon Lexicon & Pronunciation" : "Old Norse Translator: Viking Lexicon & Younger Futhark");
+  assert.match(desc, /^Free /);
+  assert.match(llmsTxt.split("\n").find(line => line.includes("randomtopics.app" + p.path)), /Free, no signup/);
   assert.ok(title.length > 0 && title.length <= 60, `${p.path}: title length ${title.length} > 60: ${title}`);
   assert.ok(desc.length >= 135 && desc.length <= 155, `${p.path}: desc length ${desc.length} not in 135..155: ${desc}`);
   assert.equal(mod.metadata.alternates.canonical, p.path);
@@ -225,6 +235,18 @@ for (const p of PAGES) {
   const html = render(mod.default());
   const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1]?.replace(/<[^>]*>/g, "") ?? "";
   assert.equal(h1, p.h1, `${p.path}: unexpected H1 "${h1}"`);
+  const language = p.h1.replace(" Translator", "");
+  assert.ok(html.includes(`Free, no sign-up. Type an English sentence and get an ${language} draft written by AI, then checked word by word against our dictionary. Drafts can contain grammar mistakes, so have a specialist check anything you plan to engrave or tattoo.`));
+  assert.match(llmsTxt.split("\n").find(line => line.includes("randomtopics.app" + p.path)), /shows which words.*dictionary/);
+  const toolHtml = html.match(/<section id="tool".*?<\/section>/s)?.[0];
+  assert.ok(toolHtml);
+  assert.doesNotMatch(read(p.file) + toolHtml, /zero[- ]AI|browser-local|matched[ (]*\d+%/i);
+  assert.match(toolHtml, /lg:grid-cols-2/);
+  assert.ok(toolHtml.includes("3 of 3 words found in our dictionary"));
+  assert.ok(toolHtml.includes("lg:row-start-2"));
+  assert.ok(toolHtml.includes("lg:row-span-2"));
+  assert.match(toolHtml, /<textarea.*?Translate<.*?translation-output.*?Quick|<textarea.*?Translate<.*?translation-output.*?Greeting/s);
+  assert.match(html, /Iċ eom cyning|Ek em konungr/);
   assert.match(html, p.disclosureRe, `${p.path}: missing linguistic honesty disclosure`);
   assert.ok(!/AggregateRating/i.test(html), `${p.path}: AggregateRating forbidden`);
   assert.ok(!/adsterra|popunder/i.test(html), `${p.path}: Adsterra/Popunder forbidden`);
@@ -240,7 +262,7 @@ for (const p of PAGES) {
   assert.equal(sitemapPaths.filter((x) => x === p.path).length, 1, `${p.path}: sitemap count != 1`);
   assert.ok(adPublicPaths.has(p.path), `${p.path}: missing in adPublicPaths.json`);
   assert.ok(llmsTxt.includes(`https://randomtopics.app${p.path}`), `${p.path}: missing in public/llms.txt`);
-  for (const ev of p.events) assert.ok(umamiDirectEvent(ev), `Missing Umami direct event ${ev}`);
+  for (const ev of [...p.events, "old_translator_success", "old_translator_fallback"]) assert.ok(umamiDirectEvent(ev), `Missing Umami direct event ${ev}`);
 
   // Reciprocal SSR links with sibling + 3 uncooled hubs
   assert.ok(html.includes(`href="${p.sibling}"`), `${p.path}: missing sibling link ${p.sibling}`);
@@ -268,6 +290,17 @@ for (const variant of ["old-english", "old-norse"]) {
     IS_REACT_ACT_ENVIRONMENT: true,
   });
 
+  const direct = [];
+  window.umami = { track: (name, data) => direct.push({ name, data }) };
+  load("src/lib/track.ts").track("old_translator_success", { language: variant, confidence: "high", cached: false });
+  const success = direct.find(event => event.name === "old_translator_success");
+  assert.equal(success.data.language, variant);
+  assert.equal(success.data.confidence, "high");
+  assert.equal(success.data.cached, false);
+  assert.ok(!JSON.stringify(direct).includes("morning"));
+  const originalFetch = globalThis.fetch;
+  const pending = [];
+  globalThis.fetch = () => new Promise(resolve => pending.push(value => resolve(Response.json(value))));
   const drawn = [];
   window.HTMLCanvasElement.prototype.getContext = () => ({
     fillRect() {},
@@ -307,6 +340,27 @@ for (const variant of ["old-english", "old-norse"]) {
     assert.ok(container.querySelector('[data-testid="runic-output"]')?.textContent?.length > 0, "old-norse: missing Younger Futhark output");
   }
 
+  const field = container.querySelector("textarea");
+  async function type(value) {
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set.call(field, value);
+      field.dispatchEvent(new window.Event("input", { bubbles: true }));
+    });
+  }
+  for (const [language, english, sentence] of failures.filter(([lang]) => lang === variant)) {
+    await type(english);
+    assert.equal(outEl.textContent, sentence);
+    assert.doesNotMatch(container.textContent, /\d+%\s*matched|matched[ (]*\d+%/i);
+    assert.match(container.textContent, /Word-by-word lookup, not a correct sentence\./);
+    const { checkDraft } = load("src/lib/oldTranslator/model.ts");
+    const words = sentence.split(" ").map(surface => ({
+      surface, lemma: surface, gloss: surface, pos: /sofa|halda|healdan/.test(surface) ? "verb" : "noun",
+      form: "nominative singular",
+    }));
+    assert.equal(checkDraft(language, english, { sentence, words, confidence: "high", notes: [] }).confidence, "low");
+  }
+  await type("Good morning king");
+
   // Click Copy translation
   const clickBtn = async (label) => {
     const btn = [...container.querySelectorAll("button")].find((b) => b.textContent.trim() === label);
@@ -318,23 +372,85 @@ for (const variant of ["old-english", "old-norse"]) {
 
   // Click Share link
   await clickBtn("Share link");
-  assert.equal(new URL(copied).searchParams.get("text"), "Good morning king");
+  assert.equal(new URLSearchParams(new URL(copied).hash.slice(1)).get("text"), "Good morning king");
 
   // Click Download PNG card
   await clickBtn("Download PNG card");
   assert.ok(drawn.length >= 4, `${variant}: Canvas PNG card did not draw`);
 
+  assert.ok(drawn.some(([line]) => line === "Have an expert check this before engraving or tattooing."));
+  assert.ok(drawn.some(([line]) => line === "Word-by-word, not a correct sentence"));
+  assert.ok(drawn.every(([, , y]) => y < 675 - 42), "PNG text must fit inside the inner frame");
+  assert.equal(pending.length, 0, "link restore and edits must stay local");
+  await clickBtn("Translate");
+  assert.match(container.textContent, /Translating…/);
+  await type("a new phrase");
+  await act(async () => {
+    field.dispatchEvent(new window.KeyboardEvent("keydown", { bubbles: true, key: "Enter", metaKey: true }));
+  });
+  assert.equal(pending.length, 2);
+  const response = {
+    sentence: "Nýtt", confidence: "low", cached: true,
+    words: [{ surface: "Nýtt", lemma: "nýr", pos: "adjective", form: "neuter", gloss: "new", approximate: true }],
+  };
+  await act(async () => pending[1](response));
+  await act(async () => pending[0]({ ...response, sentence: "stale" }));
+  assert.equal(outEl.textContent, "Nýtt");
+  assert.match(container.textContent, /0 of 1 words found in our dictionary/);
+  assert.match(container.textContent, /Sentence confidence: Low/);
+  assert.ok(container.textContent.includes("Low means at least one word or form could not be checked. Ask a specialist before using this sentence."));
+  const panel = outEl.parentElement;
+  const info = outEl.nextElementSibling;
+  assert.match(info.textContent, /Sentence confidence: Low/);
+  assert.match(info.textContent, /0 of 1 words/);
+  assert.ok(info.querySelector(".text-amber-200"));
+  assert.ok(panel.textContent.indexOf("Sentence confidence") < panel.textContent.indexOf("Copy translation"));
+  assert.ok(!panel.querySelector(".overflow-x-auto"));
+  const table = panel.querySelector("table");
+  assert.deepEqual([...table.rows[0].cells].slice(1).map(cell => cell.textContent), ["English", "Lemma", "Part of speech", "Form"]);
+  assert.match(table.className, /table-fixed/);
+  assert.match(table.rows[1].className, /sm:table-row/);
+  assert.equal(table.rows[1].cells[1].textContent, "new");
+  const directions = container.querySelector('[aria-label="Translation direction"]');
+  assert.equal(directions.querySelectorAll("button").length, 3);
+  for (const button of directions.querySelectorAll("button")) assert.match(button.className, /min-h-10/);
+  assert.match(directions.querySelector('[aria-label^="Swap"] span:last-child').className, /hidden sm:inline/);
+  assert.match(container.textContent, /approximate/);
+  drawn.length = 0;
+  await clickBtn("Download PNG card");
+  assert.ok(drawn.some(([line]) => line.includes("Have an expert check")));
+  assert.ok(!drawn.some(([line]) => line.includes("not a correct sentence")));
+  assert.ok(events.some(([name, props]) => name === "old_translator_success" && props.language === variant && props.cached && props.confidence === "low"));
+  await clickBtn("Word by word");
+  await type("Good morning king");
+  for (const reason of ["daily_limit", "ip_limit", "model", "missing_key", "database"]) {
+    await clickBtn("Translate");
+    await act(async () => pending.at(-1)({ fallback: true, reason }));
+    assert.match(container.textContent, /Word-by-word lookup, not a correct sentence/);
+    assert.ok(outEl.textContent);
+    if (reason.endsWith("_limit")) {
+      assert.match(container.textContent, /Free sentence translations are used up for today. They reset at midnight UTC./);
+      const buttons = [...container.querySelectorAll("button")].map(b => b.textContent);
+      assert.ok(buttons.includes("Word by word"));
+      assert.ok(!buttons.some(label => /buy|upgrade|checkout/i.test(label)), "no paid plan on these tools");
+    }
+    assert.ok(events.some(([name, props]) => name === "old_translator_fallback" && props.reason === reason));
+  }
+  assert.ok(!JSON.stringify(events).includes("a new phrase"));
+  const count = pending.length;
   // Click Swap and verify reverse direction works
   await clickBtn("⇄ Swap");
   assert.ok(container.querySelector('[data-testid="translation-output"]').textContent.toLowerCase().includes("good morning king"), `${variant}: swap round-trip failed`);
 
+  assert.equal(pending.length, count);
+  globalThis.fetch = originalFetch;
   // Ensure analytics never leak user input text
   assert.ok(!JSON.stringify(events).includes("Good morning king"), `${variant}: leaked user input to analytics`);
 
   await act(async () => root.unmount());
   await window.happyDOM.close();
 }
-console.log("PASS happy-dom interactive UI tests (URL restore, live translation, Younger Futhark, copy, share, PNG card, swap, privacy)");
+console.log("PASS happy-dom: 4 legacy failures, local URL restore, submit/race, fallback, free limits, runes, copy, share, PNG, swap, privacy");
 
 // ---------------------------------------------------------------------------
 // 5. Strict Cooldown & Mediavine Guardrails
@@ -371,3 +487,7 @@ try {
   if (!String(err.message).includes("unknown revision")) throw err;
 }
 console.log("PASS cooldown isolation & Mediavine guardrails");
+
+await import("./old-translator-api-regression.mjs");
+await import("./old-translator-pg-regression.mjs");
+await import("./old-translator-eval-regression.mjs");

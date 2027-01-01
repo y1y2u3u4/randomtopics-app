@@ -55,6 +55,7 @@ export interface HistoricalCardPayload {
   translated: string;
   secondaryLine?: string;
   pronunciation?: string;
+  wordByWord: boolean;
   themeId: CardThemeId;
 }
 
@@ -145,10 +146,10 @@ export function renderHistoricalCardDataUrl(payload: HistoricalCardPayload): str
   const mainSize = payload.translated.length > 75 ? 40 : payload.translated.length > 40 ? 48 : 56;
   ctx.font = `700 ${mainSize}px Georgia, "Times New Roman", serif`;
   const mainLines = wrapText(ctx, payload.translated, contentW, 4);
-  let y = 195;
+  let y = 178;
   for (const line of mainLines) {
     ctx.fillText(line, padX, y);
-    y += mainSize + 14;
+    y += mainSize + 6;
   }
 
   // Optional secondary line (Younger Futhark runes)
@@ -159,7 +160,7 @@ export function renderHistoricalCardDataUrl(payload: HistoricalCardPayload): str
     const runeLines = wrapText(ctx, payload.secondaryLine, contentW, 2);
     for (const line of runeLines) {
       ctx.fillText(line, padX, y);
-      y += 42;
+      y += 34;
     }
   }
 
@@ -171,7 +172,7 @@ export function renderHistoricalCardDataUrl(payload: HistoricalCardPayload): str
     const pronLines = wrapText(ctx, `Pronunciation: ${payload.pronunciation}`, contentW, 2);
     for (const line of pronLines) {
       ctx.fillText(line, padX, y);
-      y += 32;
+      y += 26;
     }
   }
 
@@ -179,7 +180,7 @@ export function renderHistoricalCardDataUrl(payload: HistoricalCardPayload): str
   ctx.fillStyle = theme.subInk;
   ctx.font = '500 22px system-ui, -apple-system, sans-serif';
   const srcLines = wrapText(ctx, `Original: “${payload.source.trim()}”`, contentW, 2);
-  let srcY = height - 122;
+  let srcY = height - 142;
   for (const line of srcLines) {
     ctx.fillText(line, padX, srcY);
     srcY += 30;
@@ -188,7 +189,8 @@ export function renderHistoricalCardDataUrl(payload: HistoricalCardPayload): str
   // Footer
   ctx.fillStyle = theme.accent;
   ctx.font = '700 18px system-ui, -apple-system, sans-serif';
-  ctx.fillText("randomtopics.app · Lexicon & Rule-Based Historical Translator (Zero-AI)", padX, height - 62);
+  ctx.fillText("Have an expert check this before engraving or tattooing.", padX, height - 82);
+  if (payload.wordByWord) ctx.fillText("Word-by-word, not a correct sentence", padX, height - 56);
 
   return canvas.toDataURL("image/png");
 }

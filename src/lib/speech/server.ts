@@ -1,3 +1,4 @@
+import { openRouterRequest } from "../openRouter";
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { createHmac } from "node:crypto";
@@ -130,40 +131,29 @@ export async function modelCall<T>(
       if (remainingMs <= 0) throw new DOMException("Model deadline exceeded", "TimeoutError");
       // Both provider calls share this operation's remaining deadline.
       const signal = AbortSignal.timeout(remainingMs);
-      const request = (model: string) => fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        cache: "no-store",
-        signal,
-        headers: {
-          Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://randomtopics.app",
-          "X-Title": "RandomTopics Speech Practice",
-        },
-        body: JSON.stringify({
-          model,
-          temperature: 0.2,
-          max_tokens: 4500,
-          provider: { data_collection: "deny", require_parameters: true },
-          messages: [
-            { role: "system", content: instruction + (attempt === 2
-              ? name === "speech_transcript"
-                ? "\nThe previous response did not satisfy the transcription JSON schema. Transcribe the same original audio again and return a complete JSON object matching the supplied schema, without markdown. Preserve audible words, repetitions and filler words; do not shorten the speech or invent content to fill a field. Keep [unclear] for inaudible passages and return an empty transcript if there is no intelligible speech."
-                : recoveryStage === "feedback_evidence"
-                ? "\nThe previous response failed evidence validation. Generate a fresh complete JSON object matching the supplied schema. Follow the supplied quote representation: select evidence IDs when the schema provides them; otherwise copy exact, contiguous substrings. Never paraphrase, alter punctuation or combine passages. Current evidence must come from the current transcript, and beforeQuote only from the previous transcript. Every met criterion needs non-empty supporting evidence. A comparison requires a non-empty afterQuote unless its outcome is insufficient_evidence. Only beforeQuote may be empty when the saved target was missing. If the comparison lacks evidence, use insufficient_evidence and explain the limitation instead of inventing a quote."
-                : "\nThe previous response did not satisfy the JSON format. Generate a fresh complete JSON object matching the supplied schema. Include every required field, use non-empty explanatory text, keep within field length limits, and do not add markdown. Preserve exact transcript quotations."
-              : "") + (attempt === 2 ? recoveryHint : "") },
-            { role: "user", content },
-          ],
-          response_format: {
-            type: "json_schema",
-            json_schema: {
-              name,
-              strict: true,
-              schema: z.toJSONSchema(schema, { target: "draft-7", io: "input" }),
-            },
+      const request = (model: string) => openRouterRequest("RandomTopics Speech Practice", signal, {
+        model,
+        temperature: 0.2,
+        max_tokens: 4500,
+        provider: { data_collection: "deny", require_parameters: true },
+        messages: [
+          { role: "system", content: instruction + (attempt === 2
+            ? name === "speech_transcript"
+              ? "\nThe previous response did not satisfy the transcription JSON schema. Transcribe the same original audio again and return a complete JSON object matching the supplied schema, without markdown. Preserve audible words, repetitions and filler words; do not shorten the speech or invent content to fill a field. Keep [unclear] for inaudible passages and return an empty transcript if there is no intelligible speech."
+              : recoveryStage === "feedback_evidence"
+              ? "\nThe previous response failed evidence validation. Generate a fresh complete JSON object matching the supplied schema. Follow the supplied quote representation: select evidence IDs when the schema provides them; otherwise copy exact, contiguous substrings. Never paraphrase, alter punctuation or combine passages. Current evidence must come from the current transcript, and beforeQuote only from the previous transcript. Every met criterion needs non-empty supporting evidence. A comparison requires a non-empty afterQuote unless its outcome is insufficient_evidence. Only beforeQuote may be empty when the saved target was missing. If the comparison lacks evidence, use insufficient_evidence and explain the limitation instead of inventing a quote."
+              : "\nThe previous response did not satisfy the JSON format. Generate a fresh complete JSON object matching the supplied schema. Include every required field, use non-empty explanatory text, keep within field length limits, and do not add markdown. Preserve exact transcript quotations."
+            : "") + (attempt === 2 ? recoveryHint : "") },
+          { role: "user", content },
+        ],
+        response_format: {
+          type: "json_schema",
+          json_schema: {
+            name,
+            strict: true,
+            schema: z.toJSONSchema(schema, { target: "draft-7", io: "input" }),
           },
-        }),
+        },
       });
       let result = await request(primary);
       // A provider-side outage or key problem on the primary (e.g. the Google
