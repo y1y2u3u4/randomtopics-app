@@ -54,6 +54,7 @@ const UMAMI_DIRECT_EVENTS = new Set([
   "round_robin_generator_use", "round_robin_generator_score", "round_robin_generator_download",
   "coat_of_arms_maker_download", "coat_of_arms_maker_pack",
   "online_scoreboard_use", "online_scoreboard_timer", "online_scoreboard_fullscreen", "online_scoreboard_download",
+  "bingo_caller_use", "bingo_caller_flashboard", "bingo_caller_winner_check", "bingo_caller_download",
   "end_of_year_use", "end_of_year_seven_start", "end_of_year_seven_complete", "end_of_year_download", "end_of_year_link_copy", "end_of_year_link_open",
   "val_create", "val_share_click", "val_link_open", "val_complete", "val_recipient_create", "val_checkout_click", "val_paid",
   "host_entry_view", "host_entry_click", "host_trial_start", "host_trial_end", "host_paywall_view",

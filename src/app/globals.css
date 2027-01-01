@@ -1595,6 +1595,83 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
   }
 }
 
+@keyframes bingoCageSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(378deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bingoBallPop {
+  0% {
+    transform: translateY(-22px) scale(0.58) rotate(-14deg);
+    opacity: 0;
+  }
+  58% {
+    transform: translateY(4px) scale(1.07) rotate(4deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-2px) scale(0.97) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bingoBallOrbit {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(6px, -8px);
+  }
+  50% {
+    transform: translate(-7px, -4px);
+  }
+  75% {
+    transform: translate(5px, 6px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.bingo-cage-drum {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.bingo-cage-spinning {
+  animation: bingoCageSpin 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.bingo-ball-pop {
+  animation: bingoBallPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+.bingo-cage-ball-tumble {
+  animation: bingoBallOrbit 440ms ease-in-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bingo-cage-spinning,
+  .bingo-ball-pop,
+  .bingo-cage-ball-tumble {
+    animation: none;
+  }
+}
+
 #party-print { display: none; }
 @media print {
   body:has(> #party-print) > :not(#party-print),

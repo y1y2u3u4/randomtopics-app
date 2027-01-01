@@ -1701,6 +1701,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Online Scoreboard" },
     detail: { en: "Free fullscreen flip-card scoreboard for 2–8 teams with countdown buzzer, undo, local save & PNG export" },
   },
+  {
+    href: "/bingo-caller",
+    emoji: "🎱",
+    label: { en: "Online Bingo Caller" },
+    detail: { en: "Free 75-ball B-I-N-G-O, UK 90-ball & custom range caller with 3D cage, fullscreen flashboard, auto-call & winner check" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {
