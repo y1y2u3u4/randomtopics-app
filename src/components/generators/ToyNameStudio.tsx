@@ -14,17 +14,29 @@ import { launchToyConfetti, prefersReducedMotion } from "@/lib/toy/confetti";
 import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sfx";
 import {
   exportToyCardBlob,
+  renderAestheticUsernameCardBlob,
   renderEnglishNameCardBlob,
   renderGermanNameCardBlob,
   renderLastNameCardBlob,
   renderOcCardBlob,
   renderPirateNamesCardBlob,
   renderRandomPersonCardBlob,
+  renderVampireNamesCardBlob,
   renderWizardNamesCardBlob,
   renderWomanNameCardBlob,
 } from "@/lib/toy/shareCard";
 
-export type ToyNameTheme = "last_name" | "oc" | "woman" | "english" | "german" | "person" | "wizard" | "pirate";
+export type ToyNameTheme =
+  | "last_name"
+  | "oc"
+  | "woman"
+  | "english"
+  | "german"
+  | "person"
+  | "wizard"
+  | "pirate"
+  | "aesthetic_username"
+  | "vampire";
 
 export interface ToyNameStudioProps {
   toolType: string;
@@ -215,7 +227,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                           ? ["#b14eff", "#ffe234", "#00e5ff", "#f8fafc"]
                           : theme === "pirate"
                             ? ["#ffe234", "#00e5ff", "#f97316", "#f8fafc"]
-                            : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
+                            : theme === "aesthetic_username"
+                              ? ["#ff6ba8", "#00e5ff", "#b14eff", "#ffe234"]
+                              : theme === "vampire"
+                                ? ["#e11d48", "#b14eff", "#ffe234", "#f8fafc"]
+                                : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
           });
         }
       };
@@ -355,7 +371,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                     ? await renderWizardNamesCardBlob(payload)
                     : theme === "pirate"
                       ? await renderPirateNamesCardBlob(payload)
-                      : await renderLastNameCardBlob(payload);
+                      : theme === "aesthetic_username"
+                        ? await renderAestheticUsernameCardBlob(payload)
+                        : theme === "vampire"
+                          ? await renderVampireNamesCardBlob(payload)
+                          : await renderLastNameCardBlob(payload);
 
       const leadSlug = targetList[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "names";
       const filePrefix =
@@ -373,7 +393,11 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                     ? "wizard-names"
                     : theme === "pirate"
                       ? "pirate-names"
-                      : "last-names";
+                      : theme === "aesthetic_username"
+                        ? "aesthetic-usernames"
+                        : theme === "vampire"
+                          ? "vampire-names"
+                          : "last-names";
       const res = await exportToyCardBlob(
         blob,
         `${leadSlug}-${filePrefix}-1080x1350.png`,
