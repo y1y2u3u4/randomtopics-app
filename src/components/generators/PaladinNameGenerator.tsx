@@ -1,6 +1,7 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
 import { paladinFilters, paladinGenerator } from "@/lib/generators/paladinNames";
 
 const strings = {
@@ -10,9 +11,13 @@ const strings = {
 
 export default function PaladinNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="paladin_name_generator"
-      locale="en"
+      playNextRoute="/paladin-name-generator"
+      playNextHeading="Keep forging your party"
+      theme="paladin"
+      badgeEmoji="🛡️"
+      badgeLabel="Paladin Oath Studio · Zero-Watermark PNG"
       strings={strings}
       filters={paladinFilters}
       counts={[1, 5, 12, 20]}
@@ -20,8 +25,6 @@ export default function PaladinNameGenerator() {
       poolSize={paladinGenerator.poolSize}
       generate={paladinGenerator.generate}
       resolve={paladinGenerator.resolve}
-      layout="list"
-      lockable
     />
   );
 }

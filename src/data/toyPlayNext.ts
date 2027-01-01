@@ -73,7 +73,11 @@ export type ToyPlayNextRoute =
   | "/orc-name-generator"
   | "/dwarf-name-generator"
   | "/dragonborn-name-generator"
-  | "/viking-name-generator";
+  | "/viking-name-generator"
+  | "/gnome-name-generator"
+  | "/paladin-name-generator"
+  | "/cyberpunk-name-generator"
+  | "/western-baby-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1707,6 +1711,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Roman Name Generator",
       tagline: "Tria nomina & legionary titles",
       accent: "#e2e8f0",
+    },
+  ],
+  "/gnome-name-generator": [
+    {
+      href: "/dwarf-name-generator",
+      emoji: "⛏️",
+      title: "Dwarf Name Generator",
+      tagline: "Clan names, holds & forge titles",
+      accent: "#f59e0b",
+    },
+    {
+      href: "/elf-name-generator",
+      emoji: "🧝",
+      title: "Elf Name Generator",
+      tagline: "High, wood & dark elven lineages",
+      accent: "#34d399",
+    },
+    {
+      href: "/dnd-name-generator",
+      emoji: "🎲",
+      title: "D&D Name Generator",
+      tagline: "Tabletop names by ancestry & class",
+      accent: "#ffe234",
+    },
+  ],
+  "/paladin-name-generator": [
+    {
+      href: "/dnd-name-generator",
+      emoji: "🐉",
+      title: "D&D Name Generator",
+      tagline: "Campaign-ready fantasy names",
+      accent: "#ffe234",
+    },
+    {
+      href: "/medieval-name-generator",
+      emoji: "⚔️",
+      title: "Medieval Name Generator",
+      tagline: "Knights, nobles & old-world titles",
+      accent: "#38bdf8",
+    },
+    {
+      href: "/fantasy-name-generator",
+      emoji: "🏰",
+      title: "Fantasy Name Generator",
+      tagline: "Heroes, mages & mythic surnames",
+      accent: "#b14eff",
+    },
+  ],
+  "/cyberpunk-name-generator": [
+    {
+      href: "/megacorp-name-generator",
+      emoji: "🏙️",
+      title: "Megacorp Name Generator",
+      tagline: "Sci-fi corporations & tech brands",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/aesthetic-username-generator",
+      emoji: "✨",
+      title: "Aesthetic Usernames",
+      tagline: "Clean handles for socials & games",
+      accent: "#ff6ba8",
+    },
+    {
+      href: "/username-generator",
+      emoji: "🎮",
+      title: "Username Generator",
+      tagline: "Instant gamertags & online aliases",
+      accent: "#ffe234",
+    },
+  ],
+  "/western-baby-name-generator": [
+    {
+      href: "/english-name-generator",
+      emoji: "📖",
+      title: "English Name Generator",
+      tagline: "Timeless classics & meanings",
+      accent: "#34d399",
+    },
+    {
+      href: "/middle-name-generator",
+      emoji: "🌿",
+      title: "Middle Name Generator",
+      tagline: "Balanced pairings & flow checks",
+      accent: "#ffe234",
+    },
+    {
+      href: "/last-name-generator",
+      emoji: "🪪",
+      title: "Last Name Generator",
+      tagline: "Surnames by region & vibe",
+      accent: "#38bdf8",
     },
   ],
 };

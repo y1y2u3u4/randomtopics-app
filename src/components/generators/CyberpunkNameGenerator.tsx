@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
 import { cyberpunkFilters, cyberpunkGenerator } from "@/lib/generators/cyberpunkNames";
 
 export default function CyberpunkNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="cyberpunk_name_generator"
-      locale="en"
+      playNextRoute="/cyberpunk-name-generator"
+      playNextHeading="Try another alias generator"
+      theme="cyberpunk"
+      badgeEmoji="⚡"
+      badgeLabel="Cyberpunk Handle Studio · Zero-Watermark PNG"
       strings={GENERATOR_STRINGS_EN}
       filters={cyberpunkFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function CyberpunkNameGenerator() {
       poolSize={cyberpunkGenerator.poolSize}
       generate={cyberpunkGenerator.generate}
       resolve={cyberpunkGenerator.resolve}
-      layout="list"
     />
   );
 }

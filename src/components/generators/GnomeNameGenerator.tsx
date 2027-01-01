@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
 import { gnomeFilters, gnomeGenerator } from "@/lib/generators/gnome";
 
 export default function GnomeNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="gnome_name_generator"
-      locale="en"
+      playNextRoute="/gnome-name-generator"
+      playNextHeading="Roll another fantasy lineage"
+      theme="gnome"
+      badgeEmoji="🍄"
+      badgeLabel="Gnome Name Studio · Zero-Watermark PNG"
       strings={GENERATOR_STRINGS_EN}
       filters={gnomeFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function GnomeNameGenerator() {
       poolSize={gnomeGenerator.poolSize}
       generate={gnomeGenerator.generate}
       resolve={gnomeGenerator.resolve}
-      layout="list"
     />
   );
 }
