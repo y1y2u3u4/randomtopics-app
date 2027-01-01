@@ -8314,6 +8314,378 @@ export async function renderCharacterNamesCardBlob(input: StudioListCardInput): 
 }
 
 /**
+ * Pure client-side 1080×1350 zero-watermark Orc Name PNG card.
+ */
+export async function renderOrcNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#12170a");
+  bg.addColorStop(0.5, "#1f2611");
+  bg.addColorStop(1, "#1c120d");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(132,204,22,0.24)");
+  glow.addColorStop(1, "rgba(132,204,22,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(163,230,53,0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fde047";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED WARBAND SHORTLIST" : `ROLL #${input.rollNumber}  ·  WARBAND LEDGER`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Orc Warband Sheet", w / 2, 196);
+
+  ctx.fillStyle = "#bef264";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Clans & Styles").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(163,230,53,0.42)" : "rgba(249,115,22,0.36)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#fdba74";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(132,204,22,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK ORC NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Dwarf Name PNG card.
+ */
+export async function renderDwarfNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#1c1309");
+  bg.addColorStop(0.5, "#2b1d0d");
+  bg.addColorStop(1, "#121821");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(245,158,11,0.26)");
+  glow.addColorStop(1, "rgba(245,158,11,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(251,191,36,0.44)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fde68a";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED CLAN SHORTLIST" : `ROLL #${input.rollNumber}  ·  FORGE LEDGER`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Dwarf Clan Forge", w / 2, 196);
+
+  ctx.fillStyle = "#fcd34d";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Holds & Clans").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(251,191,36,0.44)" : "rgba(148,163,184,0.36)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#fde68a";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(245,158,11,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK DWARF NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Dragonborn Name PNG card.
+ */
+export async function renderDragonbornNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#1f0b0d");
+  bg.addColorStop(0.5, "#331214");
+  bg.addColorStop(1, "#18100c");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(249,115,22,0.28)");
+  glow.addColorStop(1, "rgba(249,115,22,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(249,115,22,0.46)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fde047";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED LINEAGE SHORTLIST" : `ROLL #${input.rollNumber}  ·  DRACONIC SCROLL`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Dragonborn Lineage", w / 2, 196);
+
+  ctx.fillStyle = "#fdba74";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Clans & Elements").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(249,115,22,0.46)" : "rgba(253,224,71,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#fde68a";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(249,115,22,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK DRAGONBORN CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Viking Name PNG card.
+ */
+export async function renderVikingNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#09131f");
+  bg.addColorStop(0.5, "#102338");
+  bg.addColorStop(1, "#0b1721");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(56,189,248,0.24)");
+  glow.addColorStop(1, "rgba(56,189,248,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(56,189,248,0.44)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fde68a";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED SAGA SHORTLIST" : `ROLL #${input.rollNumber}  ·  LONGSHIP LEDGER`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Viking Longship Saga", w / 2, 196);
+
+  ctx.fillStyle = "#bae6fd";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Norse Styles & Bynames").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(56,189,248,0.44)" : "rgba(245,158,11,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(56,189,248,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK VIKING NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
  * - Otherwise downloads the PNG and best-effort copies image to clipboard

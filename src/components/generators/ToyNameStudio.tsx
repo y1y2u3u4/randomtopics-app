@@ -17,15 +17,19 @@ import {
   renderAestheticUsernameCardBlob,
   renderCharacterNamesCardBlob,
   renderDndNamesCardBlob,
+  renderDragonbornNamesCardBlob,
+  renderDwarfNamesCardBlob,
   renderElfNamesCardBlob,
   renderEnglishNameCardBlob,
   renderFantasyNamesCardBlob,
   renderGermanNameCardBlob,
   renderLastNameCardBlob,
   renderOcCardBlob,
+  renderOrcNamesCardBlob,
   renderPirateNamesCardBlob,
   renderRandomPersonCardBlob,
   renderVampireNamesCardBlob,
+  renderVikingNamesCardBlob,
   renderWizardNamesCardBlob,
   renderWomanNameCardBlob,
 } from "@/lib/toy/shareCard";
@@ -44,7 +48,11 @@ export type ToyNameTheme =
   | "fantasy"
   | "dnd"
   | "elf"
-  | "character";
+  | "character"
+  | "orc"
+  | "dwarf"
+  | "dragonborn"
+  | "viking";
 
 export interface ToyNameStudioProps {
   toolType: string;
@@ -247,7 +255,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                                       ? ["#34d399", "#38bdf8", "#ffe234", "#f8fafc"]
                                       : theme === "character"
                                         ? ["#00e5ff", "#ff2d78", "#ffe234", "#b14eff"]
-                                        : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
+                                        : theme === "orc"
+                                          ? ["#84cc16", "#f97316", "#fde047", "#f8fafc"]
+                                          : theme === "dwarf"
+                                            ? ["#f59e0b", "#fbbf24", "#38bdf8", "#f8fafc"]
+                                            : theme === "dragonborn"
+                                              ? ["#ef4444", "#f97316", "#fde047", "#f8fafc"]
+                                              : theme === "viking"
+                                                ? ["#38bdf8", "#e2e8f0", "#f59e0b", "#00e5ff"]
+                                                : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
           });
         }
       };
@@ -399,7 +415,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                                 ? await renderElfNamesCardBlob(payload)
                                 : theme === "character"
                                   ? await renderCharacterNamesCardBlob(payload)
-                                  : await renderLastNameCardBlob(payload);
+                                  : theme === "orc"
+                                    ? await renderOrcNamesCardBlob(payload)
+                                    : theme === "dwarf"
+                                      ? await renderDwarfNamesCardBlob(payload)
+                                      : theme === "dragonborn"
+                                        ? await renderDragonbornNamesCardBlob(payload)
+                                        : theme === "viking"
+                                          ? await renderVikingNamesCardBlob(payload)
+                                          : await renderLastNameCardBlob(payload);
 
       const leadSlug = targetList[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "names";
       const filePrefix =
@@ -429,7 +453,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                                 ? "elf-names"
                                 : theme === "character"
                                   ? "character-names"
-                                  : "last-names";
+                                  : theme === "orc"
+                                    ? "orc-names"
+                                    : theme === "dwarf"
+                                      ? "dwarf-names"
+                                      : theme === "dragonborn"
+                                        ? "dragonborn-names"
+                                        : theme === "viking"
+                                          ? "viking-names"
+                                          : "last-names";
       const res = await exportToyCardBlob(
         blob,
         `${leadSlug}-${filePrefix}-1080x1350.png`,

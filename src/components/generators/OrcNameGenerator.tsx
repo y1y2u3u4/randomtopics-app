@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { orcFilters, orcGenerator } from "@/lib/generators/orc";
 
 export default function OrcNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="orc_name_generator"
-      locale="en"
+      playNextRoute="/orc-name-generator"
+      playNextHeading="Play Next · Fantasy Ancestries"
+      theme="orc"
+      badgeEmoji="🪓"
+      badgeLabel="Orc Warband Sheet"
       strings={GENERATOR_STRINGS_EN}
       filters={orcFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function OrcNameGenerator() {
       poolSize={orcGenerator.poolSize}
       generate={orcGenerator.generate}
       resolve={orcGenerator.resolve}
-      layout="list"
     />
   );
 }
