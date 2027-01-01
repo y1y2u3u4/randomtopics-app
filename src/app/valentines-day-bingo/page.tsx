@@ -35,6 +35,7 @@ export default function ValentineBingoPage() {
         { href: "/all-about-my-mom-printable", label: "All About My Mom Printable" },
         { href: "/will-you-be-my-valentine", label: "Will you be my Valentine?" },
         { href: "/bingo-card-generator", label: "Bingo card generator" },
+        { href: "/bingo-caller", label: "Online Bingo Caller (75 & 90 Ball)" },
       ]}
       content={<>
         <SectionTitle>Run a round with paper hearts</SectionTitle>

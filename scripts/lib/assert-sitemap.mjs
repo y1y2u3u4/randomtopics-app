@@ -41,6 +41,7 @@ export const sitemapAdditions = [
   "/round-robin-generator",
   "/coat-of-arms-maker",
   "/online-scoreboard",
+  "/bingo-caller",
   "/hieroglyphics-translator",
   "/wow-name-generator",
   "/medieval-name-generator",

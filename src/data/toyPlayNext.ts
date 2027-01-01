@@ -60,7 +60,8 @@ export type ToyPlayNextRoute =
   | "/wizard-name-generator"
   | "/pirate-name-generator"
   | "/random-color-generator"
-  | "/random-letter-generator";
+  | "/random-letter-generator"
+  | "/bingo-caller";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1394,6 +1395,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🎲",
       title: "Dice Roller",
       tagline: "Roll tabletop dice with SFX",
+      accent: "#ff2d78",
+    },
+  ],
+  "/bingo-caller": [
+    {
+      href: "/bingo-card-generator",
+      emoji: "🎱",
+      title: "Bingo Card Generator",
+      tagline: "Print up to 500 unique cards free",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/online-scoreboard",
+      emoji: "🔢",
+      title: "Online Scoreboard",
+      tagline: "Fullscreen 2–8 team flip scores",
+      accent: "#ffe234",
+    },
+    {
+      href: "/wheel-of-names",
+      emoji: "🎡",
+      title: "Wheel of Names",
+      tagline: "Spin prizes & tie-breaker picks",
       accent: "#ff2d78",
     },
   ],

@@ -342,6 +342,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/round-robin-generator", label: "Round Robin Generator", emoji: "🔄", blurb: "2–32 team single or double round robin schedule maker with auto BYE, live standings & watermark-free CSV/PNG/Print", groups: ["party", "classroom"] },
   { href: "/online-scoreboard", label: "Online Scoreboard", emoji: "🔢", blurb: "Free fullscreen flip-card scoreboard for 2–8 teams with countdown clock, buzzer, undo, local auto-save & 1080×1350 PNG card", groups: ["party", "classroom"] },
   { href: "/coat-of-arms-maker", label: "Coat of Arms Maker", emoji: "🛡️", blurb: "Random or custom family crest with shield, symbol, crown and motto; PNG, SVG and coloring page", groups: ["creative", "classroom"] },
+  { href: "/bingo-caller", label: "Online Bingo Caller", emoji: "🎱", blurb: "Free 75-ball B-I-N-G-O, UK 90-ball & custom caller with 3D cage, fullscreen flashboard, auto-call, voice & winner check", groups: ["party", "classroom"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

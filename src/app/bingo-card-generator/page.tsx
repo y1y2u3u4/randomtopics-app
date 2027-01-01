@@ -98,6 +98,7 @@ export default function BingoCardGeneratorPage() {
         </>
       }
       related={[
+        { href: "/bingo-caller", label: "Online Bingo Caller (75 & 90 Ball, fullscreen flashboard)" },
         { href: "/crossword-puzzle-maker", label: "Crossword puzzle maker" },
         { href: "/word-search-maker", label: "Word search maker" },
         { href: "/valentines-day-bingo", label: "Valentine's Day Bingo" },
@@ -125,6 +126,8 @@ export default function BingoCardGeneratorPage() {
             <li><strong>Auto-call</strong> draws a word or number every 5–20 seconds and reads it aloud; the board lights up everything already called.</li>
             <li><strong>Check a winner</strong>: type the card number someone holds up and see the called squares marked on their card, with the winning line highlighted.</li>
             <li><strong>Virtual bingo</strong>: copy the players&apos; link and paste it into the group chat or meeting. Each person gets a different card on their phone, so a remote team or a family call can play without printing.</li>
+            <li><strong>Dedicated fullscreen flashboard</strong>: hosting a 75-ball, UK 90-ball, or custom number game on a TV or projector? Launch our standalone{" "}
+              <Link prefetch={false} href="/bingo-caller" className={linkClass}>free online bingo caller</Link> with a 3D cage, auto-call pace slider, and instant winner check.</li>
           </ul>
 
           <SectionTitle>Compared with other bingo makers</SectionTitle>
