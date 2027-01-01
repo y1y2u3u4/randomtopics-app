@@ -15,7 +15,9 @@ import { playToyClick, playToyFlip, playToyTick, playToyWin } from "@/lib/toy/sf
 import {
   exportToyCardBlob,
   renderAestheticUsernameCardBlob,
+  renderBusinessNamesCardBlob,
   renderCharacterNamesCardBlob,
+  renderCoveyNamesCardBlob,
   renderCyberpunkNamesCardBlob,
   renderDndNamesCardBlob,
   renderDragonbornNamesCardBlob,
@@ -26,10 +28,12 @@ import {
   renderGermanNameCardBlob,
   renderGnomeNamesCardBlob,
   renderLastNameCardBlob,
+  renderMegacorpNamesCardBlob,
   renderOcCardBlob,
   renderOrcNamesCardBlob,
   renderPaladinNamesCardBlob,
   renderPirateNamesCardBlob,
+  renderRandomCharacterCardBlob,
   renderRandomPersonCardBlob,
   renderVampireNamesCardBlob,
   renderVikingNamesCardBlob,
@@ -60,7 +64,11 @@ export type ToyNameTheme =
   | "gnome"
   | "paladin"
   | "cyberpunk"
-  | "western_baby";
+  | "western_baby"
+  | "business"
+  | "megacorp"
+  | "covey"
+  | "random_character";
 
 export interface ToyNameStudioProps {
   toolType: string;
@@ -279,7 +287,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                                                       ? ["#00e5ff", "#ff2d78", "#b14eff", "#ffe234"]
                                                       : theme === "western_baby"
                                                         ? ["#f59e0b", "#fbbf24", "#d97706", "#f8fafc"]
-                                                        : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
+                                                        : theme === "business"
+                                                          ? ["#34d399", "#38bdf8", "#a7f3d0", "#f8fafc"]
+                                                          : theme === "megacorp"
+                                                            ? ["#00e5ff", "#b14eff", "#38bdf8", "#f8fafc"]
+                                                            : theme === "covey"
+                                                              ? ["#f472b6", "#fde047", "#38bdf8", "#f8fafc"]
+                                                              : theme === "random_character"
+                                                                ? ["#b14eff", "#00e5ff", "#ffe234", "#f8fafc"]
+                                                                : ["#00e5ff", "#ffe234", "#00ff88", "#ff2d78"],
           });
         }
       };
@@ -447,7 +463,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                                                 ? await renderCyberpunkNamesCardBlob(payload)
                                                 : theme === "western_baby"
                                                   ? await renderWesternBabyNamesCardBlob(payload)
-                                                  : await renderLastNameCardBlob(payload);
+                                                  : theme === "business"
+                                                    ? await renderBusinessNamesCardBlob(payload)
+                                                    : theme === "megacorp"
+                                                      ? await renderMegacorpNamesCardBlob(payload)
+                                                      : theme === "covey"
+                                                        ? await renderCoveyNamesCardBlob(payload)
+                                                        : theme === "random_character"
+                                                          ? await renderRandomCharacterCardBlob(payload)
+                                                          : await renderLastNameCardBlob(payload);
 
       const leadSlug = targetList[0].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "names";
       const filePrefix =
@@ -493,7 +517,15 @@ export default function ToyNameStudio(props: ToyNameStudioProps) {
                                                 ? "cyberpunk-names"
                                                 : theme === "western_baby"
                                                   ? "western-baby-names"
-                                                  : "last-names";
+                                                  : theme === "business"
+                                                    ? "business-names"
+                                                    : theme === "megacorp"
+                                                      ? "megacorp-names"
+                                                      : theme === "covey"
+                                                        ? "covey-names"
+                                                        : theme === "random_character"
+                                                          ? "random-characters"
+                                                          : "last-names";
       const res = await exportToyCardBlob(
         blob,
         `${leadSlug}-${filePrefix}-1080x1350.png`,
