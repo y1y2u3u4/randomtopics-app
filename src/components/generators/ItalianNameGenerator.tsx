@@ -15,6 +15,12 @@ import {
   type ItalianStyle,
 } from "@/data/italianNames";
 import { track } from "@/lib/track";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
+import { launchToyConfetti } from "@/lib/toy/confetti";
+import { playToyClick, playToyFlip, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderItalianNamesCardBlob } from "@/lib/toy/shareCard";
 
 const STORAGE_KEY = "rt_italian_name_favorites_v1";
 const STORAGE_CHANGE_EVENT = "rt:italian-name-favorites-change";
@@ -99,6 +105,8 @@ export default function ItalianNameGenerator() {
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [rollNumber, setRollNumber] = useState<number>(1);
+  const [cardBusy, setCardBusy] = useState<boolean>(false);
 
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -125,6 +133,14 @@ export default function ItalianNameGenerator() {
     );
     setResults(drawn);
     setUsedKeys(nextUsed.slice(-240));
+    setRollNumber((n) => n + 1);
+    playToyWin();
+    launchToyConfetti({
+      originX: 0.5,
+      originY: 0.34,
+      count: 34,
+      colors: ["#34d399", "#f8fafc", "#fb7185", "#ffe234"],
+    });
     track("generate_success", {
       tool_type: "italian_name_generator",
       gender,
@@ -144,14 +160,52 @@ export default function ItalianNameGenerator() {
         true,
       );
       if (drawn.length === 0) return;
+      playToyFlip();
       setResults((prev) => prev.map((item, i) => (i === index ? drawn[0] : item)));
       setUsedKeys(nextUsed.slice(-240));
     },
     [gender, style, region, format, usedKeys],
   );
 
+  const handleSaveCard = useCallback(async () => {
+    const sourceList = results.length > 0 ? results : favorites;
+    if (sourceList.length === 0 || cardBusy) return;
+    playToyClick();
+    setCardBusy(true);
+    try {
+      const filterLabel = [
+        gender === "all" ? "All Genders" : gender,
+        style === "all" ? "All Styles" : style,
+        region === "all" ? "All Regions" : region,
+      ].join(" · ");
+      const blob = await renderItalianNamesCardBlob({
+        entries: sourceList.slice(0, 6).map((entry) => ({
+          title: entry.displayName,
+          subtitle: `${entry.pronunciation} · ${entry.region} · ${entry.style}`,
+          detail: entry.meaning,
+        })),
+        isShortlist: results.length === 0 && favorites.length > 0,
+        filterLabel,
+        rollNumber,
+      });
+      const lead = sourceList[0].displayName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "italian";
+      const res = await exportToyCardBlob(
+        blob,
+        `${lead}-italian-names-1080x1350.png`,
+        `${sourceList[0].displayName} — Italian name card`,
+      );
+      if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
+        showFeedback("Saved 1080×1350 PNG card ✓");
+        track("toy_share_card", { tool_type: "italian_name_generator", share_method: res.status, locale: "en" });
+      }
+    } finally {
+      setCardBusy(false);
+    }
+  }, [results, favorites, cardBusy, gender, style, region, rollNumber, showFeedback]);
+
   const handleCopy = useCallback(
     async (text: string, id: string, label: string) => {
+      playToyClick();
       try {
         await navigator.clipboard.writeText(text);
         setCopiedId(id);
@@ -288,19 +342,31 @@ export default function ItalianNameGenerator() {
             </label>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              handleCopy(
-                formatItalianCopyText(results),
-                "copy-all",
-                `${results.length} Italian names`,
-              )
-            }
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10 transition"
-          >
-            {copiedId === "copy-all" ? "Copied All ✓" : "Copy All"}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                handleCopy(
+                  formatItalianCopyText(results),
+                  "copy-all",
+                  `${results.length} Italian names`,
+                )
+              }
+              className="toy-press rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10 transition"
+            >
+              {copiedId === "copy-all" ? "Copied All ✓" : "Copy All"}
+            </button>
+            <button
+              type="button"
+              onClick={handleSaveCard}
+              disabled={cardBusy || (results.length === 0 && favorites.length === 0)}
+              data-italian-save-card
+              className="toy-press rounded-lg border border-emerald-400/40 bg-emerald-500/12 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50 transition"
+            >
+              {cardBusy ? "Saving..." : "🖼️ Save PNG"}
+            </button>
+            <ToySoundToggle toolType="italian_name_generator" />
+          </div>
         </div>
 
         <div className="min-h-[20px] text-xs text-[var(--neon-cyan)]" aria-live="polite">
@@ -315,8 +381,9 @@ export default function ItalianNameGenerator() {
 
           return (
             <div
-              key={`${entry.id}-${idx}`}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex flex-col justify-between gap-3 hover:border-white/20 transition"
+              key={`${rollNumber}-${entry.id}-${idx}`}
+              onClick={() => playToyFlip()}
+              className="toy-card-flip rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex flex-col justify-between gap-3 hover:border-white/20 transition"
             >
               <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
@@ -440,6 +507,13 @@ export default function ItalianNameGenerator() {
           </div>
         )}
       </div>
+
+      <ToyPlayNextBar
+        from="/italian-name-generator"
+        toolType="italian_name_generator"
+        items={TOY_PLAY_NEXT["/italian-name-generator"]}
+        heading="Play Next · European & Surname Studios"
+      />
     </div>
   );
 }

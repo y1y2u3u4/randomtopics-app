@@ -7573,6 +7573,375 @@ export async function renderRandomLettersCardBlob(input: RandomLettersCardInput)
 }
 
 /**
+ * Pure client-side 1080×1350 zero-watermark Aesthetic Username PNG card.
+ */
+export async function renderAestheticUsernameCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#1c102e");
+  bg.addColorStop(0.5, "#2b123f");
+  bg.addColorStop(1, "#0f1c3a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.24, 30, w * 0.5, h * 0.24, 520);
+  glow.addColorStop(0, "rgba(255,107,168,0.28)");
+  glow.addColorStop(0.55, "rgba(0,229,255,0.12)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(255,107,168,0.42)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fbcfe8";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED HANDLE BOARD" : `ROLL #${input.rollNumber}  ·  HANDLE STUDIO`, w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${family}`;
+  ctx.fillText("Aesthetic Usernames", w / 2, 194);
+
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Vibes & Styles").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.065)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(255,107,168,0.45)" : "rgba(0,229,255,0.38)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${family}`;
+    ctx.fillText(it.title.slice(0, 34), 134, y + cardH * 0.38);
+
+    const sub = [it.subtitle, it.detail].filter(Boolean).join("  ·  ").slice(0, 60);
+    if (sub) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 21px ${family}`;
+      ctx.fillText(sub, 134, y + cardH * 0.72);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(255,107,168,0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK HANDLE CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Vampire Name PNG card.
+ */
+export async function renderVampireNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#14070e");
+  bg.addColorStop(0.55, "#260919");
+  bg.addColorStop(1, "#0d0918");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.25, 30, w * 0.5, h * 0.25, 480);
+  glow.addColorStop(0, "rgba(225,29,72,0.32)");
+  glow.addColorStop(0.55, "rgba(177,78,255,0.12)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(251,113,133,0.4)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fda4af";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "NIGHTCOURT SHORTLIST" : `ROLL #${input.rollNumber}  ·  BLOODLINE LEDGER`, w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Vampire Name Ledger", w / 2, 194);
+
+  ctx.fillStyle = "#d8b4fe";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Clans & Eras").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.055)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(251,113,133,0.42)" : "rgba(216,180,254,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.38);
+
+    const sub = [it.subtitle, it.detail].filter(Boolean).join("  ·  ").slice(0, 60);
+    if (sub) {
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `600 21px ${family}`;
+      ctx.fillText(sub, 134, y + cardH * 0.72);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(225,29,72,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK NIGHTCOURT CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Surname Catalog PNG card.
+ */
+export async function renderSurnamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1426");
+  bg.addColorStop(0.55, "#10203a");
+  bg.addColorStop(1, "#0a1f24");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.25, 30, w * 0.5, h * 0.25, 500);
+  glow.addColorStop(0, "rgba(0,229,255,0.24)");
+  glow.addColorStop(0.55, "rgba(52,211,153,0.12)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(52,211,153,0.38)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#6ee7b7";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED FAMILY NAMES" : `ROLL #${input.rollNumber}  ·  ORIGIN CATALOG`, w / 2, 128);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Surname Shortlist", w / 2, 194);
+
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "12 Origins · All Rarity Tiers").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(52,211,153,0.4)" : "rgba(0,229,255,0.38)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(52,211,153,0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK SURNAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
+ * Pure client-side 1080×1350 zero-watermark Italian Name PNG card.
+ */
+export async function renderItalianNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1a16");
+  bg.addColorStop(0.5, "#112432");
+  bg.addColorStop(1, "#241118");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle tricolore accent bar at top
+  const barW = (w - 192) / 3;
+  ctx.fillStyle = "rgba(52,211,153,0.85)";
+  ctx.fillRect(96, 76, barW, 8);
+  ctx.fillStyle = "rgba(248,250,252,0.85)";
+  ctx.fillRect(96 + barW, 76, barW, 8);
+  ctx.fillStyle = "rgba(251,113,133,0.85)";
+  ctx.fillRect(96 + barW * 2, 76, barW, 8);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(248,250,252,0.28)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#a7f3d0";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED ITALIAN SHORTLIST" : `ROLL #${input.rollNumber}  ·  REGIONAL ARCHIVE`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 52px ${serif}`;
+  ctx.fillText("Italian Name Folio", w / 2, 196);
+
+  ctx.fillStyle = "#fde68a";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "All Regions & Styles").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(52,211,153,0.4)" : "rgba(251,191,36,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(52,211,153,0.14)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK ITALIAN NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+/**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available
  * - Otherwise downloads the PNG and best-effort copies image to clipboard

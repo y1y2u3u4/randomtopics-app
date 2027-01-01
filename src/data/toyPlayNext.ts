@@ -61,7 +61,11 @@ export type ToyPlayNextRoute =
   | "/pirate-name-generator"
   | "/random-color-generator"
   | "/random-letter-generator"
-  | "/bingo-caller";
+  | "/bingo-caller"
+  | "/aesthetic-username-generator"
+  | "/surname-generator"
+  | "/italian-name-generator"
+  | "/vampire-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1418,6 +1422,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🎡",
       title: "Wheel of Names",
       tagline: "Spin prizes & tie-breaker picks",
+      accent: "#ff2d78",
+    },
+  ],
+  "/aesthetic-username-generator": [
+    {
+      href: "/stylish-name-generator",
+      emoji: "✨",
+      title: "Stylish Name Generator",
+      tagline: "44 copy-paste fancy font styles",
+      accent: "#ff6ba8",
+    },
+    {
+      href: "/username-generator",
+      emoji: "🎮",
+      title: "Username Generator",
+      tagline: "Gaming, clean & rare handles",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/aesthetic-bio-maker",
+      emoji: "🦋",
+      title: "Aesthetic Bio Maker",
+      tagline: "Soft, coquette & Y2K bio templates",
+      accent: "#b14eff",
+    },
+  ],
+  "/surname-generator": [
+    {
+      href: "/last-name-generator",
+      emoji: "📖",
+      title: "Last Name Generator",
+      tagline: "Global family names with origins",
+      accent: "#ffe234",
+    },
+    {
+      href: "/random-name-generator",
+      emoji: "🎲",
+      title: "Random Name Generator",
+      tagline: "Full first & last name combos",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/english-name-generator",
+      emoji: "🇬🇧",
+      title: "English Name Generator",
+      tagline: "Classic & modern British names",
+      accent: "#34d399",
+    },
+  ],
+  "/italian-name-generator": [
+    {
+      href: "/french-name-generator",
+      emoji: "🇫🇷",
+      title: "French Name Generator",
+      tagline: "Classic & modern French names",
+      accent: "#38bdf8",
+    },
+    {
+      href: "/german-name-generator",
+      emoji: "🇩🇪",
+      title: "German Name Generator",
+      tagline: "Regional names & meanings",
+      accent: "#ffe234",
+    },
+    {
+      href: "/surname-generator",
+      emoji: "🏛️",
+      title: "Surname Generator",
+      tagline: "Filter 12 origins & rarity tiers",
+      accent: "#34d399",
+    },
+  ],
+  "/vampire-name-generator": [
+    {
+      href: "/wizard-name-generator",
+      emoji: "🪄",
+      title: "Wizard Name Generator",
+      tagline: "Arcane titles & spellbook names",
+      accent: "#b14eff",
+    },
+    {
+      href: "/pirate-name-generator",
+      emoji: "🏴‍☠️",
+      title: "Pirate Name Generator",
+      tagline: "High-seas crew & captain aliases",
+      accent: "#ffe234",
+    },
+    {
+      href: "/creepy-text-generator",
+      emoji: "🩸",
+      title: "Creepy Text Generator",
+      tagline: "Zalgo & gothic glitch typography",
       accent: "#ff2d78",
     },
   ],

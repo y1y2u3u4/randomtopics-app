@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { vampireFilters, vampireGenerator } from "@/lib/generators/vampire";
 
 export default function VampireNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="vampire_name_generator"
-      locale="en"
+      playNextRoute="/vampire-name-generator"
+      playNextHeading="Play Next · Dark Fantasy & RPG Toybox"
+      theme="vampire"
+      badgeEmoji="🧛"
+      badgeLabel="Nightcourt Name Studio"
       strings={GENERATOR_STRINGS_EN}
       filters={vampireFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function VampireNameGenerator() {
       poolSize={vampireGenerator.poolSize}
       generate={vampireGenerator.generate}
       resolve={vampireGenerator.resolve}
-      layout="list"
     />
   );
 }

@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
 import { aestheticFilters, aestheticGenerator } from "@/lib/generators/aestheticUsername";
 
 export default function AestheticUsernameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="aesthetic_username_generator"
-      locale="en"
+      playNextRoute="/aesthetic-username-generator"
+      playNextHeading="Play Next · Fonts, Handles & Bio Studios"
+      theme="aesthetic_username"
+      badgeEmoji="✨"
+      badgeLabel="Aesthetic Handle Studio"
       strings={GENERATOR_STRINGS_EN}
       filters={aestheticFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function AestheticUsernameGenerator() {
       poolSize={aestheticGenerator.poolSize}
       generate={aestheticGenerator.generate}
       resolve={aestheticGenerator.resolve}
-      layout="list"
     />
   );
 }

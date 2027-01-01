@@ -15,6 +15,12 @@ import {
   type SurnameRarity,
 } from "@/data/surnameCatalog";
 import { track } from "@/lib/track";
+import ToySoundToggle from "@/components/toy/ToySoundToggle";
+import ToyPlayNextBar from "@/components/toy/ToyPlayNextBar";
+import { TOY_PLAY_NEXT } from "@/data/toyPlayNext";
+import { launchToyConfetti } from "@/lib/toy/confetti";
+import { playToyClick, playToyFlip, playToyWin } from "@/lib/toy/sfx";
+import { exportToyCardBlob, renderSurnamesCardBlob } from "@/lib/toy/shareCard";
 
 const STORAGE_KEY = "rt_surname_favorites_v1";
 const STORAGE_CHANGE_EVENT = "rt:surname-favorites-change";
@@ -104,6 +110,8 @@ export default function SurnameGenerator() {
   const favorites = useMemo(() => parseFavorites(rawFavorites), [rawFavorites]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [rollNumber, setRollNumber] = useState<number>(1);
+  const [cardBusy, setCardBusy] = useState<boolean>(false);
 
   const feedbackTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -144,6 +152,14 @@ export default function SurnameGenerator() {
       const { drawn, nextUsed, reshuffled } = drawSurnames(pool, target, usedIds, noRepeat);
       setResults(drawn);
       setUsedIds(nextUsed);
+      setRollNumber((n) => n + 1);
+      playToyWin();
+      launchToyConfetti({
+        originX: 0.5,
+        originY: 0.34,
+        count: 34,
+        colors: ["#34d399", "#00e5ff", "#ffe234", "#f8fafc"],
+      });
       if (reshuffled) {
         showFeedback("Every matching surname shown — reshuffled a fresh pool!");
       }
@@ -160,6 +176,7 @@ export default function SurnameGenerator() {
 
   const handleCopyOne = useCallback(
     async (item: SurnameEntry) => {
+      playToyClick();
       try {
         await navigator.clipboard.writeText(`${item.surname} (${item.origin}) — ${item.meaning}`);
         setCopiedId(item.id);
@@ -210,7 +227,44 @@ export default function SurnameGenerator() {
     }
   }, [favorites, showFeedback]);
 
+  const handleSaveCard = useCallback(async () => {
+    const sourceList = results.length > 0 ? results : favorites;
+    if (sourceList.length === 0 || cardBusy) return;
+    playToyClick();
+    setCardBusy(true);
+    try {
+      const filterLabel = [
+        origin === "all" ? "All 12 Origins" : origin,
+        rarity === "all" ? "All Tiers" : rarity,
+        letter === "all" ? "A–Z" : `Starts with ${letter}`,
+      ].join(" · ");
+      const blob = await renderSurnamesCardBlob({
+        entries: sourceList.slice(0, 6).map((item) => ({
+          title: item.surname,
+          subtitle: `${item.origin} · ${item.rarity} · ${item.type}`,
+          detail: item.meaning,
+        })),
+        isShortlist: results.length === 0 && favorites.length > 0,
+        filterLabel,
+        rollNumber,
+      });
+      const lead = sourceList[0].surname.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "surnames";
+      const res = await exportToyCardBlob(
+        blob,
+        `${lead}-surnames-1080x1350.png`,
+        `${sourceList[0].surname} — surname shortlist card`,
+      );
+      if (res.status === "native" || res.status === "downloaded" || res.status === "copied_and_downloaded") {
+        showFeedback("Saved 1080×1350 PNG card ✓");
+        track("toy_share_card", { tool_type: "surname_generator", share_method: res.status, locale: "en" });
+      }
+    } finally {
+      setCardBusy(false);
+    }
+  }, [results, favorites, cardBusy, origin, rarity, letter, rollNumber, showFeedback]);
+
   const handleReset = useCallback(() => {
+    playToyClick();
     setOrigin("all");
     setLetter("all");
     setRarity("all");
@@ -331,7 +385,7 @@ export default function SurnameGenerator() {
               type="button"
               onClick={() => handleGenerate()}
               data-surname-generate
-              className="rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-emerald-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:opacity-95 transition-opacity cursor-pointer"
+              className="toy-press rounded-xl bg-gradient-to-r from-[var(--neon-cyan)] to-emerald-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 hover:opacity-95 transition-opacity cursor-pointer"
             >
               🎲 Generate Surnames
             </button>
@@ -339,10 +393,20 @@ export default function SurnameGenerator() {
               type="button"
               onClick={handleCopyAll}
               data-surname-copy-all
-              className="rounded-xl border border-white/15 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 cursor-pointer"
+              className="toy-press rounded-xl border border-white/15 bg-[var(--bg-secondary)] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:border-[var(--neon-cyan)]/40 cursor-pointer"
             >
               📋 Copy All
             </button>
+            <button
+              type="button"
+              onClick={handleSaveCard}
+              disabled={cardBusy || (results.length === 0 && favorites.length === 0)}
+              data-surname-save-card
+              className="toy-press rounded-xl border border-emerald-400/40 bg-emerald-500/12 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50 cursor-pointer"
+            >
+              {cardBusy ? "Saving..." : "🖼️ Save PNG Card"}
+            </button>
+            <ToySoundToggle toolType="surname_generator" />
           </div>
 
           <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
@@ -398,9 +462,10 @@ export default function SurnameGenerator() {
               const isFav = favoriteIds.has(item.id);
               return (
                 <div
-                  key={item.id}
+                  key={`${rollNumber}-${item.id}`}
                   data-surname-card={item.id}
-                  className={`rounded-2xl border p-4 transition-all flex flex-col justify-between gap-3 ${
+                  onClick={() => playToyFlip()}
+                  className={`toy-card-flip rounded-2xl border p-4 transition-all flex flex-col justify-between gap-3 ${
                     isCopied
                       ? "border-emerald-400/70 bg-emerald-950/30"
                       : "border-white/15 bg-slate-900/90 hover:border-[var(--neon-cyan)]/45"
@@ -541,6 +606,13 @@ export default function SurnameGenerator() {
           )}
         </div>
       </div>
+
+      <ToyPlayNextBar
+        from="/surname-generator"
+        toolType="surname_generator"
+        items={TOY_PLAY_NEXT["/surname-generator"]}
+        heading="Play Next · Family & Character Names"
+      />
     </section>
   );
 }
