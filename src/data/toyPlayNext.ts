@@ -81,7 +81,12 @@ export type ToyPlayNextRoute =
   | "/business-name-generator"
   | "/megacorp-name-generator"
   | "/covey-name-generator"
-  | "/random-character-generator";
+  | "/random-character-generator"
+  | "/topics/two-truths-and-a-lie-ideas"
+  | "/country-name-generator"
+  | "/random-date-generator"
+  | "/paranoia-questions"
+  | "/icebreaker";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1899,6 +1904,121 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Superhero Builder",
       tagline: "Powers, crests & hero dossiers",
       accent: "#ffe234",
+    },
+  ],
+  "/topics/two-truths-and-a-lie-ideas": [
+    {
+      href: "/two-truths-and-a-lie",
+      emoji: "🎭",
+      title: "Two Truths Theme Picker",
+      tagline: "30 themed categories & card prompts",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/paranoia-questions",
+      emoji: "🤫",
+      title: "Paranoia Questions",
+      tagline: "Whisper prompts + 3D coin flip reveal",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/most-likely-to",
+      emoji: "👉",
+      title: "Most Likely To",
+      tagline: "Point-and-vote party superlatives",
+      accent: "#ffe234",
+    },
+  ],
+  "/country-name-generator": [
+    {
+      href: "/random-country-generator",
+      emoji: "🌍",
+      title: "Real Country Picker",
+      tagline: "Spin 195 real nations, flags & capitals",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/fantasy-world-generator",
+      emoji: "🗺️",
+      title: "Fantasy World Builder",
+      tagline: "Realms, climates & lore hooks",
+      accent: "#b14eff",
+    },
+    {
+      href: "/city-name-generator",
+      emoji: "🏰",
+      title: "City Name Generator",
+      tagline: "Fantasy, sci-fi & real town names",
+      accent: "#ffe234",
+    },
+  ],
+  "/random-date-generator": [
+    {
+      href: "/date-calculator",
+      emoji: "🧮",
+      title: "Date Calculator",
+      tagline: "Days between dates & countdowns",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/date-ideas-generator",
+      emoji: "✨",
+      title: "Date Ideas Generator",
+      tagline: "Fun date-night picks by vibe",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/random-number-generator",
+      emoji: "🔢",
+      title: "Random Number Picker",
+      tagline: "Custom range draws with no repeats",
+      accent: "#ffe234",
+    },
+  ],
+  "/paranoia-questions": [
+    {
+      href: "/most-likely-to",
+      emoji: "👉",
+      title: "Most Likely To",
+      tagline: "Loudest cousin of Paranoia game",
+      accent: "#ffe234",
+    },
+    {
+      href: "/hot-seat-questions",
+      emoji: "🔥",
+      title: "Hot Seat Questions",
+      tagline: "Fast rapid-fire party spotlight",
+      accent: "#ff2d78",
+    },
+    {
+      href: "/truth-or-dare",
+      emoji: "🎲",
+      title: "Truth or Dare",
+      tagline: "Clean group truths & dares",
+      accent: "#00e5ff",
+    },
+  ],
+  "/icebreaker": [
+    {
+      href: "/question-of-the-day",
+      emoji: "☀️",
+      title: "Question of the Day",
+      tagline: "Daily team poll & instant streak",
+      accent: "#ffe234",
+    },
+    {
+      href: "/this-or-that",
+      emoji: "⚖️",
+      title: "This or That",
+      tagline: "182 rapid-fire group picks",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/charades",
+      emoji: "🎭",
+      title: "Charades Generator",
+      tagline: "621 party words + countdown timer",
+      accent: "#ff2d78",
     },
   ],
 };

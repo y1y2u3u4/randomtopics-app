@@ -77,6 +77,7 @@ function builderHarness() {
     "@/data/twoTruthsIdeas": ideas, "@/lib/twoTruthsRound": round,
     "@/lib/track": { track: (name, params) => events.push({ name, params }) },
     "@/components/GeneratedResultActions": { default: ResultActions },
+    "@/components/toy/TwoTruthsBlindGuessToy": { default: () => null },
   }).default;
   const render = () => { cursor = 0; return descendants(Component()); };
   return { events, render, actions: () => render().find((node) => node.type === ResultActions)?.props };

@@ -105,7 +105,13 @@ export default function RandomPickerPage({kind}: {kind: PickerKind}) {
                 badgeEmoji: "🗺️",
                 badgeLabel: "US State Road-Trip",
               }
-            : undefined
+            : {
+                route: "/country-name-generator",
+                toolType: "country_name_generator",
+                playNextHeading: "Play Next · Worldbuilding & Map Toys",
+                badgeEmoji: "🛂",
+                badgeLabel: "Passport Stamp Studio",
+              }
       }
     />
     <TryNext path={`/${c.slug}`} />
