@@ -318,6 +318,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/question-of-the-day/january",
   "/4-characters-i-like",
   "/ship-dynamic-template",
+  "/ship-name-generator",
   "/ship-tier-list",
   "/gnome-name-generator",
   "/warrior-cat-name-generator",

@@ -118,6 +118,7 @@ const expected = [
   "/savings-calculator",
   "/scattergories-list-generator",
   "/seating-chart-generator",
+  "/ship-name-generator",
   "/speech",
   "/spin-the-bottle",
   "/spin-the-wheel",

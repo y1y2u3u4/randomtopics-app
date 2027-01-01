@@ -265,6 +265,7 @@ export const NEXT_GENERATORS: Record<string, NextGeneratorCard[]> = {
   "/hunger-games-district-quiz": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/hunger-games-name-generator": [CHARACTER_NAME, CHARACTER, STORY_PROMPT],
   "/wow-name-generator": [DND_NAME, CHARACTER_NAME, FANTASY_WORLD],
+  "/ship-name-generator": [OTP_PROMPT, SHIP_DYNAMIC, CHARACTER],
   "/poe2-name-generator": [DND_NAME, CHARACTER_NAME, FANTASY_WORLD],
   "/medieval-name-generator": [CHARACTER_NAME, FANTASY_WORLD, STORY_PROMPT],
   "/tiefling-name-generator": [DND_NAME, CHARACTER, STORY_PROMPT],

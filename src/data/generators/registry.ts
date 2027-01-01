@@ -1499,6 +1499,12 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     detail: { en: "First & last names for 18 races, 12 letters or fewer" },
   },
   {
+    href: "/ship-name-generator",
+    emoji: "💞",
+    label: { en: "Ship Name Generator" },
+    detail: { en: "Blend two to four names and save a free card" },
+  },
+  {
     href: "/poe2-name-generator",
     emoji: "⚔️",
     label: { en: "PoE2 Name Generator" },
