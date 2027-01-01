@@ -76,8 +76,8 @@ const pages = [
     src: pickerSrc,
     title: objTitle,
     desc: objDesc,
-    startsWith: "Random Object Generator:",
-    titleHooks: ["Random Object Generator:", "72 Free Random Things", "1-Tap"],
+    startsWith: "Random Object & Random Thing Generator:",
+    titleHooks: ["Random Object & Random Thing Generator:", "72 Items", "Free"],
     descHooks: ["1–10", "random objects", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"],
     linkTargets: [
       "/random-drawing-generator",

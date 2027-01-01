@@ -64,7 +64,7 @@ const ctrPages = [
     path: "/cursed-text-generator",
     title: cursedTitle,
     desc: cursedDesc,
-    startsWith: "Cursed Text & Zalgo Text Generator",
+    startsWith: "Zalgo Text Generator",
     h1Check: () => cursedBlock.includes('heading: ["Zalgo Text Generator", "& Cursed Text"]'),
   },
   {

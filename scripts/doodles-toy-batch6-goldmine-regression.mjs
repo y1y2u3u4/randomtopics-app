@@ -23,40 +23,41 @@ assertSitemap(sitemap);
 const sitemapUrls = new Set(sitemap.map((entry) => entry.url));
 
 // 2. Positive SEO/CTR checks across all 5 Batch 6 goldmine pages.
+//    Titles locked back to pre-PR #561 values per Item #2681 (2027-01-02); doodles.toys UX/PNG/Play Next kept intact.
 const PAGES = [
   {
     path: "/debate",
     file: "src/app/debate/page.tsx",
-    expectedTitle: "Debate Topic Generator: 308 Free Topics & Pro/Con (1-Tap)",
-    titleMust: ["Debate Topic Generator", "308", "Free", "Pro/Con"],
+    expectedTitle: "Debate Topic Generator: 308 Random Debate Topics (2026)",
+    titleMust: ["Debate Topic Generator", "308 Random Debate Topics", "(2026)"],
     descMust: ["308 random debate topics", "pro/con", "1080×1350 png", "no sign-up"],
   },
   {
     path: "/cursed-text-generator",
     file: "src/app/cursed-text-generator/page.tsx",
-    expectedTitle: "Cursed Text & Zalgo Text Generator — 1-Tap Copy (Free)",
-    titleMust: ["Cursed Text", "Zalgo Text Generator", "1-Tap Copy", "Free"],
+    expectedTitle: "Zalgo Text Generator / Cursed Text: 1-Tap Copy (No Login)",
+    titleMust: ["Zalgo Text Generator", "Cursed Text", "1-Tap Copy", "No Login"],
     descMust: ["cursed", "zalgo", "1–10", "1080×1350 png", "no login"],
   },
   {
     path: "/english-name-generator",
     file: "src/app/english-name-generator/page.tsx",
-    expectedTitle: "English Name Generator: Free Names, Surnames & Meanings",
-    titleMust: ["English Name Generator", "Free", "Surnames", "Meanings"],
+    expectedTitle: "English Name Generator: First & Last Names + Meanings",
+    titleMust: ["English Name Generator", "First & Last Names", "Meanings"],
     descMust: ["english first & last names", "victorian", "old english", "1080×1350 png", "no sign-up"],
   },
   {
     path: "/random-object-generator",
     file: "src/app/random-object-generator/page.tsx",
-    expectedTitle: "Random Object Generator: 72 Free Random Things (1-Tap)",
-    titleMust: ["Random Object Generator", "72", "Free", "Random Things"],
+    expectedTitle: "Random Object & Random Thing Generator: 72 Items (Free)",
+    titleMust: ["Random Object", "Random Thing Generator", "72 Items", "Free"],
     descMust: ["random objects", "72 items", "no repeats", "1080×1350 png", "no login"],
   },
   {
     path: "/random-state-generator",
     file: "src/app/random-state-generator/page.tsx",
-    expectedTitle: "Random State Generator: 50 US States & Capitals (Free)",
-    titleMust: ["Random State Generator", "50 US States", "Capitals", "Free"],
+    expectedTitle: "Random State Generator: Pick Any of 50 US States (Free)",
+    titleMust: ["Random State Generator", "50 US States", "Free"],
     descMust: ["50 us states", "capitals", "no repeats", "1080×1350", "no sign-up"],
   },
 ];

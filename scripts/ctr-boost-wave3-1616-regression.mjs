@@ -97,8 +97,8 @@ const pages = [
     path: "/random-object-generator",
     title: objectLine.match(/title:"([^"]+)"/)?.[1],
     desc: objectLine.match(/description:"([^"]+)"/)?.[1],
-    startsWith: "Random Object Generator:",
-    titleHooks: ["72 Free Random Things", "1-Tap"],
+    startsWith: "Random Object & Random Thing Generator:",
+    titleHooks: ["72 Items", "Free"],
     descHooks: ["1–10", "random objects", "72 items", "6 categories", "Pictionary", "no login"],
     extraCheck: () =>
       objectLine.includes('h1:"Random Object & Random Thing Generator: 1-Click 72 Items"') &&

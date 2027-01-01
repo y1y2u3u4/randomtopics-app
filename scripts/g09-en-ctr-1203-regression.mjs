@@ -46,7 +46,7 @@ const pages = [
       description: extractConst(src, "DESCRIPTION"),
     }),
     absoluteRe: /title:\s*\{\s*absolute:\s*TITLE\s*\}/,
-    expectedTitle: "English Name Generator: Free Names, Surnames & Meanings",
+    expectedTitle: "English Name Generator: First & Last Names + Meanings",
     expectedDesc:
       "Roll real English first & last names with meanings across Modern, Victorian & Old English eras. Shortlist picks & 1080×1350 PNG card. Free, no sign-up.",
   },
@@ -55,7 +55,7 @@ const pages = [
     pageFile: "src/app/random-object-generator/page.tsx",
     getMeta: () => extractObjectPickerMeta(),
     absoluteRe: /pickerMetadata\("object"\)/,
-    expectedTitle: "Random Object Generator: 72 Free Random Things (1-Tap)",
+    expectedTitle: "Random Object & Random Thing Generator: 72 Items (Free)",
     expectedDesc:
       "Spin 1–10 random objects & things from 72 items (6 categories) for drawing & Pictionary—no repeats, 1-tap copy & 1080×1350 PNG. Free, no login.",
   },

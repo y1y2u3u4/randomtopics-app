@@ -139,8 +139,8 @@ const objH1 = objectLine.match(/h1:"([^"]+)"/)?.[1];
 const objIntro = objectLine.match(/intro:"([^"]+)"/)?.[1];
 assert.ok(objTitle && objTitle.length >= 50 && objTitle.length <= 58, `/random-object-generator title ${objTitle?.length}/50-58: ${objTitle}`);
 assert.ok(objDesc && objDesc.length >= 140 && objDesc.length <= 148, `/random-object-generator desc ${objDesc?.length}/140-148: ${objDesc}`);
-assert.ok(objTitle.startsWith("Random Object Generator:"), `/random-object-generator title prefix: ${objTitle}`);
-for (const h of ["Random Object Generator", "72 Free Random Things", "1-Tap"]) {
+assert.ok(objTitle.startsWith("Random Object & Random Thing Generator:"), `/random-object-generator title prefix: ${objTitle}`);
+for (const h of ["Random Object", "Random Thing Generator", "72 Items", "Free"]) {
   assert.ok(objTitle.includes(h), `/random-object-generator title missing "${h}" -> ${objTitle}`);
 }
 for (const h of ["spin 1–10 random objects", "1-tap copy", "72 items", "6 categories", "drawing", "pictionary", "no repeats", "no login"]) {

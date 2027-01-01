@@ -26,9 +26,9 @@ const DEBATE_DEPTH_COUNTS = {
 };
 
 export const metadata: Metadata = {
-  // Old title (rollback, 2026-12-30, 55 chars): "Debate Topic Generator: 308 Random Debate Topics (2026)"
+  // Title locked back to pre-PR #561 value (Item #2681, 2027-01-02).
   // Old desc  (rollback, 2026-12-30, 171 chars): "Free debate topic generator: 308 random debate topics for 2026 with pro and con talking points for classrooms, clubs and practice rounds. One click, no repeats, no signup."
-  title: { absolute: "Debate Topic Generator: 308 Free Topics & Pro/Con (1-Tap)" },
+  title: { absolute: "Debate Topic Generator: 308 Random Debate Topics (2026)" },
   description:
     "Roll 308 random debate topics & motions in 1 tap with pro/con talking points, depth filters & 1080×1350 PNG cue card for class or clubs. Free, no sign-up.",
   keywords: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     languages: hreflangAlternates("/debate"),
   },
   openGraph: {
-    title: "Debate Topic Generator: 308 Free Topics & Pro/Con (1-Tap)",
+    title: "Debate Topic Generator: 308 Random Debate Topics (2026)",
     description:
       "Roll 308 random debate topics & motions in 1 tap with pro/con talking points, depth filters & 1080×1350 PNG cue card for class or clubs. Free, no sign-up.",
     url: `${SITE_URL}/debate`,
