@@ -41,6 +41,7 @@ export function canonicalEventName(eventName: string): string | undefined {
 
 // Host Pass funnel (2026-10-24): same names in GA4 and Umami.
 const UMAMI_DIRECT_EVENTS = new Set([
+  "ship_copy", "ship_download", "ship_share", "ship_style", "ship_save", "ship_lock", "ship_more",
   "hieroglyphics_translator_use", "hieroglyphics_translator_download",
   "old_english_translator_use", "old_english_translator_download",
   "old_norse_translator_use", "old_norse_translator_download",

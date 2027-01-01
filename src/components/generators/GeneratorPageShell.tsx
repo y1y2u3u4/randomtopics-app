@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import FaqSchema from "@/components/FaqSchema";
 import { SITE_URL } from "@/i18n/config";
+import { relatedLinks } from "@/data/generators/reciprocalLinks";
 import { generatorsFor } from "@/data/generators/registry";
 import heroSizes from "@/data/generators/heroImages.json";
 import KeepPlaying from "@/components/KeepPlaying";
@@ -17,7 +18,7 @@ import ToolSidebar, { TOOL_DESKTOP_SHELL_CLASS } from "@/components/ToolSidebar"
 import { NEXT_GENERATORS } from "@/data/nextGenerator";
 import { getMainSemanticClassName } from "@/lib/semanticClasses";
 
-export interface FaqItem { question: string; answer: string }
+export interface FaqItem { question: string; answer: string; link?: { href: string; label: string } }
 
 interface Props {
   locale: "en" | "es" | "id";
@@ -62,7 +63,8 @@ function heroFileExists(src: string): boolean {
 }
 
 export default function GeneratorPageShell(props: Props) {
-  const { locale, path, name, heading, intro, description, updated, faq, children, content, related = [], hero, heroHideOnShort, compactHeroOnMobile, inShort, afterTool, schemaType = "WebApplication" } = props;
+  const { locale, path, name, heading, intro, description, updated, faq, children, content, hero, heroHideOnShort, compactHeroOnMobile, inShort, afterTool, schemaType = "WebApplication" } = props;
+  const related = relatedLinks(path, props.related ?? []);
   const ui = UI[locale];
   const shellLocale = locale === "es" ? "es" : "en";
   const others = locale === "id" ? [] : generatorsFor(shellLocale, { crossLinks: true }).filter((g) => g.href !== path);
@@ -134,7 +136,7 @@ export default function GeneratorPageShell(props: Props) {
                   {faq.map((item) => (
                     <div key={item.question} className="space-y-2 pt-2">
                       <h3 className="text-base font-semibold text-[var(--text-primary)]">{item.question}</h3>
-                      <p>{item.answer}</p>
+                      <p>{item.answer}{item.link && <> <a className={linkClass} href={item.link.href}>{item.link.label}</a></>}</p>
                     </div>
                   ))}
                   {related.length > 0 && (

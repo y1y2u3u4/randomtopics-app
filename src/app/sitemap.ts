@@ -330,6 +330,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ path: "/hunger-games-district-quiz", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-23" });
   entries.push({ path: "/hunger-games-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-21" });
   entries.push({ path: "/wow-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
+  entries.push({ path: "/ship-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2027-01-02" });
   entries.push({ path: "/poe2-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2027-01-02" });
   entries.push({ path: "/medieval-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });
   entries.push({ path: "/tiefling-name-generator", changeFrequency: "weekly", priority: 0.92, lastModified: "2026-12-31" });

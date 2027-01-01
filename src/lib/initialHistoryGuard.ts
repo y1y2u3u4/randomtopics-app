@@ -5,6 +5,15 @@
 export const INITIAL_HISTORY_READY = "rt:initial-router-ready";
 
 export const initialHistoryGuardScript = `(() => {
+  const takeShipFragment = () => {
+    if (location.pathname !== '/ship-name-generator' || !location.hash.startsWith('#ship=')) return;
+    const fragment = location.hash;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    window.__rtShipFragment = fragment.length <= 12000 ? fragment : '#ship=';
+  };
+  takeShipFragment();
+  window.addEventListener('hashchange', takeShipFragment, true);
+  window.addEventListener('popstate', takeShipFragment, true);
   let initialRoute = location.pathname + location.search;
   try {
     // CSS can delay even an inline head script. Recover the document's actual

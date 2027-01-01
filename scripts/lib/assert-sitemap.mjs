@@ -44,6 +44,7 @@ export const sitemapAdditions = [
   "/bingo-caller",
   "/hieroglyphics-translator",
   "/wow-name-generator",
+  "/ship-name-generator",
   "/poe2-name-generator",
   "/medieval-name-generator",
   "/tiefling-name-generator",

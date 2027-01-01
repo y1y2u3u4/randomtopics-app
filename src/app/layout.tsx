@@ -119,7 +119,7 @@ export default async function RootLayout({
             // starts. Waiting for load (#97) lost about a third of GA sessions
             // from visitors who left before it fired; ads stay deferred (#96).
             window.__rtUmamiBeforeSend = function (type, payload) {
-              if (payload && location.pathname.startsWith('/will-you-be-my-valentine/r/')) {
+              if (payload && (location.pathname === '/ship-name-generator' || location.pathname.startsWith('/will-you-be-my-valentine/r/'))) {
                 payload.url = location.pathname;
                 payload.referrer = '';
               }
