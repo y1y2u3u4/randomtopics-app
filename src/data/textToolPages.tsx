@@ -136,9 +136,9 @@ export const TEXT_TOOL_PAGES: Record<Exclude<Variant, "pixel">, TextToolPageData
     // Old desc  (rollback, 2026-12-13 Wave-8, 143 chars): "Free instant Zalgo text & cursed glitch generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit — no signup."
     // Old title (rollback, 2026-12-15 #1538, 54 chars): "Zalgo Text Generator (Cursed Text) — Free Copy & Paste"
     // Old desc  (rollback, 2026-12-15 #1538, 139 chars): "Free instant Zalgo text & cursed text generator: 1–10 chaos slider, 10 styles & 1-click copy & paste for Discord, TikTok & Reddit. No signup."
-    // Old title (rollback, 2026-12-16 #1607, 57 chars): "Zalgo Text Generator / Cursed Text: 1-Tap Copy (No Login)"
     // Old desc  (rollback, 2026-12-16 #1607, 145 chars): "Type & 1-tap copy Zalgo text and cursed glitch fonts live! Slide chaos 1–10 across 10 creepy styles for Discord, TikTok & Reddit. Free, no login."
-    title: "Cursed Text & Zalgo Text Generator — 1-Tap Copy (Free)",
+    // Title locked back to pre-PR #561 value (Item #2681, 2027-01-02): restored "(No Login)".
+    title: "Zalgo Text Generator / Cursed Text: 1-Tap Copy (No Login)",
     description:
       "Type & 1-tap copy cursed & Zalgo text live! Slide chaos 1–10 across 10 creepy glitch styles & 1080×1350 PNG for Discord & TikTok. Free, no login.",
     updated: "2026-12-30",
