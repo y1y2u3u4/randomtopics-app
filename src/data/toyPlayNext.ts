@@ -69,7 +69,11 @@ export type ToyPlayNextRoute =
   | "/fantasy-name-generator"
   | "/dnd-name-generator"
   | "/elf-name-generator"
-  | "/character-name-generator";
+  | "/character-name-generator"
+  | "/orc-name-generator"
+  | "/dwarf-name-generator"
+  | "/dragonborn-name-generator"
+  | "/viking-name-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1611,6 +1615,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Fantasy Name Generator",
       tagline: "Heroes, mages & mythic realms",
       accent: "#ffe234",
+    },
+  ],
+  "/orc-name-generator": [
+    {
+      href: "/dwarf-name-generator",
+      emoji: "⛏️",
+      title: "Dwarf Name Generator",
+      tagline: "Clan names, holds & forge titles",
+      accent: "#f59e0b",
+    },
+    {
+      href: "/dragonborn-name-generator",
+      emoji: "🔥",
+      title: "Dragonborn Name Generator",
+      tagline: "Draconic clans & breath lineages",
+      accent: "#f97316",
+    },
+    {
+      href: "/wow-name-generator",
+      emoji: "⚔️",
+      title: "WoW Name Generator",
+      tagline: "12-letter RPG hero names & lore",
+      accent: "#84cc16",
+    },
+  ],
+  "/dwarf-name-generator": [
+    {
+      href: "/orc-name-generator",
+      emoji: "🪓",
+      title: "Orc Name Generator",
+      tagline: "Warband names & iron-clan epithets",
+      accent: "#84cc16",
+    },
+    {
+      href: "/elf-name-generator",
+      emoji: "🧝",
+      title: "Elf Name Generator",
+      tagline: "High, wood & dark elven lineages",
+      accent: "#34d399",
+    },
+    {
+      href: "/dnd-name-generator",
+      emoji: "🐉",
+      title: "D&D Name Generator",
+      tagline: "Tabletop names by ancestry & class",
+      accent: "#ffe234",
+    },
+  ],
+  "/dragonborn-name-generator": [
+    {
+      href: "/dragon-name-generator",
+      emoji: "🐉",
+      title: "Dragon Name Generator",
+      tagline: "Ancient wyrms & elemental titles",
+      accent: "#f97316",
+    },
+    {
+      href: "/dnd-name-generator",
+      emoji: "🎲",
+      title: "D&D Name Generator",
+      tagline: "Campaign-ready fantasy names",
+      accent: "#ffe234",
+    },
+    {
+      href: "/fantasy-name-generator",
+      emoji: "🏰",
+      title: "Fantasy Name Generator",
+      tagline: "Heroes, realms & mythic surnames",
+      accent: "#b14eff",
+    },
+  ],
+  "/viking-name-generator": [
+    {
+      href: "/old-norse-translator",
+      emoji: "ᚠ",
+      title: "Old Norse Translator",
+      tagline: "Younger Futhark runes & epithets",
+      accent: "#38bdf8",
+    },
+    {
+      href: "/german-name-generator",
+      emoji: "🦅",
+      title: "German Name Generator",
+      tagline: "Classic & modern heritage names",
+      accent: "#f59e0b",
+    },
+    {
+      href: "/roman-name-generator",
+      emoji: "🏛️",
+      title: "Roman Name Generator",
+      tagline: "Tria nomina & legionary titles",
+      accent: "#e2e8f0",
     },
   ],
 };
