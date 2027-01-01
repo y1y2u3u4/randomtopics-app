@@ -9057,6 +9057,366 @@ export async function renderWesternBabyNamesCardBlob(input: StudioListCardInput)
   return canvasToPngBlob(canvas);
 }
 
+export async function renderBusinessNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0b1320");
+  bg.addColorStop(0.5, "#102033");
+  bg.addColorStop(1, "#09111c");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(52,211,153,0.22)");
+  glow.addColorStop(1, "rgba(52,211,153,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(52,211,153,0.44)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#a7f3d0";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED BRAND SHORTLIST" : `ROLL #${input.rollNumber}  ·  BRAND NAME PICKS`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${serif}`;
+  ctx.fillText("Business Names", w / 2, 196);
+
+  ctx.fillStyle = "#6ee7b7";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "Startup, Studio & Shop Ideas").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(52,211,153,0.44)" : "rgba(56,189,248,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(52,211,153,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK BUSINESS NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+export async function renderMegacorpNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#090d16");
+  bg.addColorStop(0.5, "#111b2d");
+  bg.addColorStop(1, "#070a12");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(0,229,255,0.22)");
+  glow.addColorStop(1, "rgba(0,229,255,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(0,229,255,0.44)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#a5f3fc";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED MEGACORP SHORTLIST" : `ROLL #${input.rollNumber}  ·  CORPORATE DOSSIER`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${serif}`;
+  ctx.fillText("Megacorp Names", w / 2, 196);
+
+  ctx.fillStyle = "#67e8f9";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "Cyberpunk, Space & Dystopian Corps").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(0,229,255,0.44)" : "rgba(177,78,255,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(0,229,255,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK MEGACORP NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+export async function renderCoveyNamesCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#1c1026");
+  bg.addColorStop(0.5, "#2b1638");
+  bg.addColorStop(1, "#140b1d");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(244,114,182,0.24)");
+  glow.addColorStop(1, "rgba(244,114,182,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(244,114,182,0.46)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fbcfe8";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED COVEY SHORTLIST" : `ROLL #${input.rollNumber}  ·  BALLAD & COLOR PICKS`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${serif}`;
+  ctx.fillText("Covey Names", w / 2, 196);
+
+  ctx.fillStyle = "#f9a8d4";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "Ballad First Name + Color Surname").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(244,114,182,0.44)" : "rgba(253,224,71,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#f9a8d4";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(244,114,182,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK COVEY NAME CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
+export async function renderRandomCharacterCardBlob(input: StudioListCardInput): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  const w = TOY_CARD_WIDTH;
+  const h = TOY_CARD_HEIGHT;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#121024");
+  bg.addColorStop(0.5, "#1f1938");
+  bg.addColorStop(1, "#0d0b1a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w / 2, 260, 40, w / 2, 260, 520);
+  glow.addColorStop(0, "rgba(177,78,255,0.24)");
+  glow.addColorStop(1, "rgba(177,78,255,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  roundRectPath(ctx, 56, 56, w - 112, h - 112, 36);
+  ctx.strokeStyle = "rgba(177,78,255,0.46)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#e9d5ff";
+  ctx.font = `800 22px ${family}`;
+  ctx.fillText(input.isShortlist ? "SAVED CHARACTER SHORTLIST" : `ROLL #${input.rollNumber}  ·  CHARACTER DOSSIERS`, w / 2, 132);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 50px ${serif}`;
+  ctx.fillText("Random Characters", w / 2, 196);
+
+  ctx.fillStyle = "#d8b4fe";
+  ctx.font = `700 23px ${family}`;
+  ctx.fillText((input.filterLabel || "Original Prompts, Traits & Hooks").toUpperCase().slice(0, 48), w / 2, 248);
+
+  const visible = input.entries.slice(0, 6);
+  const startY = 304;
+  const gap = 20;
+  const availableH = h - 170 - startY;
+  const cardH = Math.min(220, Math.floor((availableH - gap * Math.max(0, visible.length - 1)) / Math.max(1, visible.length)));
+
+  visible.forEach((it, idx) => {
+    const y = startY + idx * (cardH + gap);
+    roundRectPath(ctx, 96, y, w - 192, cardH, 24);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = idx % 2 === 0 ? "rgba(177,78,255,0.44)" : "rgba(0,229,255,0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${Math.min(40, Math.max(28, Math.floor(cardH * 0.34)))}px ${serif}`;
+    ctx.fillText(it.title.slice(0, 32), 134, y + cardH * 0.36);
+
+    if (it.subtitle) {
+      ctx.fillStyle = "#d8b4fe";
+      ctx.font = `700 21px ${family}`;
+      ctx.fillText(it.subtitle.slice(0, 56), 134, y + cardH * 0.62);
+    }
+    if (it.detail) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 19px ${family}`;
+      ctx.fillText(it.detail.slice(0, 62), 134, y + cardH * 0.84);
+    }
+  });
+
+  ctx.textAlign = "center";
+  roundRectPath(ctx, 180, h - 134, w - 360, 62, 31);
+  ctx.fillStyle = "rgba(177,78,255,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.24)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 21px ${family}`;
+  ctx.fillText("ZERO-WATERMARK CHARACTER CARD", w / 2, h - 103);
+
+  return canvasToPngBlob(canvas);
+}
+
 /**
  * Exports a 1080x1350 PNG card with one click:
  * - Mobile Web Share API with file when available

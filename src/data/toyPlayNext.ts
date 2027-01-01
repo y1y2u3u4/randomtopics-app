@@ -77,7 +77,11 @@ export type ToyPlayNextRoute =
   | "/gnome-name-generator"
   | "/paladin-name-generator"
   | "/cyberpunk-name-generator"
-  | "/western-baby-name-generator";
+  | "/western-baby-name-generator"
+  | "/business-name-generator"
+  | "/megacorp-name-generator"
+  | "/covey-name-generator"
+  | "/random-character-generator";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -1803,6 +1807,98 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       title: "Last Name Generator",
       tagline: "Surnames by region & vibe",
       accent: "#38bdf8",
+    },
+  ],
+  "/business-name-generator": [
+    {
+      href: "/megacorp-name-generator",
+      emoji: "🏢",
+      title: "Megacorp Name Generator",
+      tagline: "Sci-fi corporations, tickers & slogans",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/podcast-name-generator",
+      emoji: "🎙️",
+      title: "Podcast Name Generator",
+      tagline: "Catchy show titles & taglines",
+      accent: "#ffe234",
+    },
+    {
+      href: "/team-name-generator",
+      emoji: "🏆",
+      title: "Team Name Generator",
+      tagline: "Clubs, trivia crews & squads",
+      accent: "#34d399",
+    },
+  ],
+  "/megacorp-name-generator": [
+    {
+      href: "/cyberpunk-name-generator",
+      emoji: "⚡",
+      title: "Cyberpunk Name Generator",
+      tagline: "Netrunner handles & street aliases",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/business-name-generator",
+      emoji: "💼",
+      title: "Business Name Generator",
+      tagline: "Clean startup & brand names",
+      accent: "#34d399",
+    },
+    {
+      href: "/planet-name-generator",
+      emoji: "🪐",
+      title: "Planet Name Generator",
+      tagline: "Sci-fi worlds & star systems",
+      accent: "#b14eff",
+    },
+  ],
+  "/covey-name-generator": [
+    {
+      href: "/hunger-games-name-generator",
+      emoji: "🔥",
+      title: "Hunger Games Names",
+      tagline: "District tributes & Capitol styles",
+      accent: "#f97316",
+    },
+    {
+      href: "/warrior-cat-name-generator",
+      emoji: "🐾",
+      title: "Warrior Cat Names",
+      tagline: "Clan prefixes, ranks & ceremonies",
+      accent: "#34d399",
+    },
+    {
+      href: "/fantasy-name-generator",
+      emoji: "🏰",
+      title: "Fantasy Name Generator",
+      tagline: "Heroes, mages & mythic surnames",
+      accent: "#b14eff",
+    },
+  ],
+  "/random-character-generator": [
+    {
+      href: "/character-name-generator",
+      emoji: "✍️",
+      title: "Character Name Generator",
+      tagline: "Fresh names for novels & scripts",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/oc-name-generator",
+      emoji: "🎨",
+      title: "OC Name Generator",
+      tagline: "Original character sheets & vibes",
+      accent: "#ff6ba8",
+    },
+    {
+      href: "/superhero-character-builder",
+      emoji: "🦸",
+      title: "Superhero Builder",
+      tagline: "Powers, crests & hero dossiers",
+      accent: "#ffe234",
     },
   ],
 };

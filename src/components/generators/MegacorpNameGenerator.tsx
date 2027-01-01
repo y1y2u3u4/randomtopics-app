@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
 import { megacorpFilters, megacorpGenerator } from "@/lib/generators/megacorpNames";
 
 export default function MegacorpNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="megacorp_name_generator"
-      locale="en"
+      playNextRoute="/megacorp-name-generator"
+      playNextHeading="Keep building your sci-fi world"
+      theme="megacorp"
+      badgeEmoji="🏢"
+      badgeLabel="Megacorp Name Studio · Zero-Watermark PNG"
       strings={GENERATOR_STRINGS_EN}
       filters={megacorpFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function MegacorpNameGenerator() {
       poolSize={megacorpGenerator.poolSize}
       generate={megacorpGenerator.generate}
       resolve={megacorpGenerator.resolve}
-      layout="list"
     />
   );
 }

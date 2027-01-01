@@ -1,13 +1,18 @@
 "use client";
 
-import GeneratorUI, { GENERATOR_STRINGS_EN } from "./GeneratorUI";
+import ToyNameStudio from "./ToyNameStudio";
+import { GENERATOR_STRINGS_EN } from "./GeneratorUI";
 import { coveyFilters, coveyGenerator } from "@/lib/generators/covey";
 
 export default function CoveyNameGenerator() {
   return (
-    <GeneratorUI
+    <ToyNameStudio
       toolType="covey_name_generator"
-      locale="en"
+      playNextRoute="/covey-name-generator"
+      playNextHeading="Spin another fandom name studio"
+      theme="covey"
+      badgeEmoji="🎶"
+      badgeLabel="Covey Name Studio · Zero-Watermark PNG"
       strings={GENERATOR_STRINGS_EN}
       filters={coveyFilters}
       counts={[1, 5, 10, 20]}
@@ -15,7 +20,6 @@ export default function CoveyNameGenerator() {
       poolSize={coveyGenerator.poolSize}
       generate={coveyGenerator.generate}
       resolve={coveyGenerator.resolve}
-      layout="list"
     />
   );
 }
