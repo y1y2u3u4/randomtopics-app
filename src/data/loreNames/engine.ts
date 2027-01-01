@@ -51,13 +51,13 @@ export function seededRandom(seed: number): Rng {
 }
 
 /** Draws ten names whose first words all differ. */
-export function drawBatch(draw: (filters: Filters, random: Rng) => LoreName, filters: Filters, random: Rng = Math.random): LoreName[] {
+export function drawBatch(draw: (filters: Filters, random: Rng, index: number) => LoreName, filters: Filters, random: Rng = Math.random): LoreName[] {
   const batch: LoreName[] = [];
   const firsts = new Set<string>();
   const hooks = new Set<string>();
   for (let tries = 0; batch.length < BATCH_SIZE; tries++) {
     if (tries > 5000) throw new Error(`Name pool too small for ${JSON.stringify(filters)}`);
-    const next = draw(filters, random);
+    const next = draw(filters, random, batch.length);
     const first = next.name.split(" ")[0];
     if (firsts.has(first) || (next.hook && hooks.has(next.hook) && tries < 500)) continue;
     firsts.add(first);

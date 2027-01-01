@@ -319,6 +319,7 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/hunger-games-district-quiz", label: "Hunger Games District Quiz", emoji: "🧭", blurb: "Find your district and share your arena advantage", groups: ["creative"] },
   { href: "/hunger-games-name-generator", label: "Hunger Games Name Generator", emoji: "🎟️", blurb: "Original Panem names by district, gender & style", groups: ["names", "creative"] },
   { href: "/wow-name-generator", label: "WoW Name Generator", emoji: "⚔️", blurb: "First & last names for 18 races, 12 letters or fewer", groups: ["names", "creative"] },
+  { href: "/poe2-name-generator", label: "PoE2 Name Generator", emoji: "⚔️", blurb: "Free names for 10 classes, with optional titles", groups: ["names", "creative"] },
   { href: "/medieval-name-generator", label: "Medieval Name Generator", emoji: "🏰", blurb: "Real first names by region & rank, with meanings", groups: ["names", "creative"] },
   { href: "/tiefling-name-generator", label: "Tiefling Name Generator", emoji: "😈", blurb: "Infernal-style & virtue names with character hooks", groups: ["names", "creative"] },
   { href: "/greek-name-generator", label: "Greek Name Generator", emoji: "🏺", blurb: "Ancient & modern names in Greek letters, with meanings", groups: ["names", "creative"] },

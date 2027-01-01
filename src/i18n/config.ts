@@ -298,6 +298,7 @@ export const EN_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/hunger-games-district-quiz",
   "/hunger-games-name-generator",
   "/wow-name-generator",
+  "/poe2-name-generator",
   "/medieval-name-generator",
   "/tiefling-name-generator",
   "/greek-name-generator",

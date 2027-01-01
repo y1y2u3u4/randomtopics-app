@@ -109,6 +109,7 @@ export default function WowNamePage() {
             share it with your guild so the whole group reads as one clan.
             WoW Forever has fewer playable races than Retail, so check that yours is available there.
           </p>
+          <p>For Path of Exile 2, pick a class in the <Link prefetch={false} href="/poe2-name-generator" className={linkClass}>PoE2 name generator</Link>.</p>
           <SectionTitle>Names for Retail and Classic</SectionTitle>
           <p>
             Retail and Classic use a single name, and short ones went years ago. Choose “First name

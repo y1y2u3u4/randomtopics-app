@@ -79,6 +79,7 @@ const expected = [
   "/percentage-calculator",
   "/planet-name-generator",
   "/podcast-name-generator",
+  "/poe2-name-generator",
   "/question-of-the-day",
   "/random-4-digit-number-generator",
   "/random-adjective-generator",

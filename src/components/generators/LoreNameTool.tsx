@@ -5,7 +5,7 @@ import { ANY, defaultFilters, drawBatch, seededRandom, type FilterDef, type Filt
 import { track } from "@/lib/track";
 import { useFavoriteNames } from "@/lib/useFavoriteNames";
 
-export type LoreTheme = "wow" | "medieval" | "tiefling" | "greek";
+export type LoreTheme = "wow" | "medieval" | "tiefling" | "greek" | "exile";
 
 interface Skin {
   panel: string; field: string; primary: string; list: string; card: string;
@@ -15,6 +15,16 @@ interface Skin {
 // One material per page: war banners, vellum with painted initials, wax seals
 // on a dark contract, and black-figure pottery.
 const SKINS: Record<LoreTheme, Skin> = {
+  exile: {
+    panel: "bg-[#17191a] text-[#ebe3d2]",
+    field: "border-[#82786a] bg-[#2b2f30] text-[#ebe3d2]",
+    primary: "bg-[#d9622f] text-[#100d0b] hover:bg-[#ed7743]",
+    list: "gap-3 md:grid-cols-2",
+    card: "items-center bg-[#2b2f30] px-3 py-2 [clip-path:polygon(10px_0,calc(100%_-_10px)_0,100%_10px,100%_calc(100%_-_10px),calc(100%_-_10px)_100%,10px_100%,0_calc(100%_-_10px),0_10px)]",
+    token: "size-4 rounded-full border-2 border-[#82786a]",
+    tones: ["bg-[#17191a]"],
+    name: "font-serif text-xl [font-variant:small-caps]", muted: "text-[#b5ada0]", action: "text-[#ffa37a]",
+  },
   wow: {
     panel: "bg-[#131c2c] text-[#e9eef7]",
     field: "border-[#4a5d7e] bg-[#1e2a40] text-white",
@@ -88,7 +98,7 @@ interface Props {
   tool: string;
   theme: LoreTheme;
   filters: FilterDef[];
-  draw: (filters: Filters, random: Rng) => LoreName;
+  draw: (filters: Filters, random: Rng, index: number) => LoreName;
   seed: number;
 }
 
@@ -116,31 +126,57 @@ export default function LoreNameTool({ tool, theme, filters: defs, draw, seed }:
     generate(next);
   }
 
+  const exile = theme === "exile";
+  const options = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const details = options.current;
+    if (!details) return;
+    const wide = window.matchMedia("(min-width: 40rem)");
+    const sync = () => { details.open = wide.matches; };
+    sync();
+    wide.addEventListener("change", sync);
+    return () => wide.removeEventListener("change", sync);
+  }, []);
+
+  const controls = defs.map((def, i) => (
+    <label key={def.id} className={!exile && i === 0 ? "col-span-2 sm:col-span-1" : ""}>{def.label}
+      <select className={`mt-1 block ${exile && i === 0 ? "h-12" : "min-h-11"} w-full rounded-md border px-2 text-base ${skin.field}`}
+        value={filters[def.id] ?? ANY} onChange={e => change(def.id, e.target.value)}>
+        <Options def={def} />
+      </select>
+    </label>
+  ));
+  const reroll = <button type="button" className={`${exile ? "h-12" : "mt-3"} ${primary}`} onClick={() => generate(filters)}>Generate 10 names</button>;
+
   return (
     <div className={`mx-auto max-w-4xl p-4 sm:rounded-b-2xl sm:p-6 ${skin.panel}`} data-lore-name-tool={tool}>
-      <div className="grid grid-cols-2 gap-3 text-sm font-semibold sm:grid-cols-3">
-        {defs.map((def, i) => (
-          <label key={def.id} className={i === 0 ? "col-span-2 sm:col-span-1" : ""}>{def.label}
-            <select className={`mt-1 block min-h-11 w-full rounded-md border px-2 text-base ${skin.field}`}
-              value={filters[def.id] ?? ANY} onChange={e => change(def.id, e.target.value)}>
-              <Options def={def} />
-            </select>
-          </label>
-        ))}
-      </div>
-      <button type="button" className={`mt-3 ${primary}`} onClick={() => generate(filters)}>Generate 10 names</button>
+      {exile ? (
+        <div className="grid grid-cols-2 items-end gap-x-3 text-sm font-semibold">
+          {controls[0]}
+          {reroll}
+          <details ref={options} className="col-span-2 sm:mt-3">
+            <summary className="cursor-pointer py-3 text-[#ffa37a] sm:hidden">More options</summary>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{controls.slice(1)}</div>
+          </details>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-3 text-sm font-semibold sm:grid-cols-3">{controls}</div>
+          {reroll}
+        </>
+      )}
       <div ref={results} tabIndex={-1} role="region" aria-label="Generated names" className={`mt-4 grid scroll-mt-24 outline-none ${skin.list}`}>
         {batch.map(item => {
           const starred = favorites.includes(item.name);
           return (
             <div key={item.name} className={`flex gap-3 ${skin.card}`} data-name={item.name}>
               <span aria-hidden="true" className={`flex shrink-0 items-center justify-center font-serif text-2xl font-bold ${skin.token} ${skin.tones[item.tone]}`}>
-                {(item.script ?? item.name).normalize("NFD")[0]}
+                {!exile && (item.script ?? item.name).normalize("NFD")[0]}
               </span>
               <div className="min-w-0 flex-1 pt-1">
                 <strong className={`block leading-tight break-words ${skin.name}`}>{item.name}</strong>
                 {item.script && <span lang="el" className="block text-lg leading-snug">{item.script}</span>}
-                <span className={`block text-xs font-semibold ${skin.muted}`}>{item.tag}</span>
+                <span className={`block text-xs font-semibold ${skin.muted}`}>{item.tag}{exile && ` · ${item.name.length}/23`}</span>
                 <p className="mt-1 text-sm leading-5">{item.note}</p>
               </div>
               <div className="flex shrink-0 flex-col items-end">
