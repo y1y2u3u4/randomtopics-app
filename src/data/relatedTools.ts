@@ -345,6 +345,8 @@ export const RELATED_TOOLS: RelatedTool[] = [
   { href: "/online-scoreboard", label: "Online Scoreboard", emoji: "🔢", blurb: "Free fullscreen flip-card scoreboard for 2–8 teams with countdown clock, buzzer, undo, local auto-save & 1080×1350 PNG card", groups: ["party", "classroom"] },
   { href: "/coat-of-arms-maker", label: "Coat of Arms Maker", emoji: "🛡️", blurb: "Random or custom family crest with shield, symbol, crown and motto; PNG, SVG and coloring page", groups: ["creative", "classroom"] },
   { href: "/bingo-caller", label: "Online Bingo Caller", emoji: "🎱", blurb: "Free 75-ball B-I-N-G-O, UK 90-ball & custom caller with 3D cage, fullscreen flashboard, auto-call, voice & winner check", groups: ["party", "classroom"] },
+  { href: "/jeopardy-game-maker", label: "Jeopardy Game Maker", emoji: "🟦", blurb: "Free 5×5 & 6×5 Jeopardy-style classroom quiz board with 4 presets, Daily Double wagers, 2–6 team scores, URL share & PNG card", groups: ["party", "classroom"] },
+  { href: "/word-of-the-year-generator", label: "Word of the Year Generator", emoji: "✨", blurb: "Draw a 2027 word of the year or answer 5 questions for 3 matches, download a card & compare with a friend", groups: ["party", "creative"] },
 ];
 
 /** When a group has fewer than three other tools, continue with these. */

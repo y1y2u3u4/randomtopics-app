@@ -86,7 +86,8 @@ export type ToyPlayNextRoute =
   | "/country-name-generator"
   | "/random-date-generator"
   | "/paranoia-questions"
-  | "/icebreaker";
+  | "/icebreaker"
+  | "/jeopardy-game-maker";
 
 export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]> = {
   "/wheel-of-names": [
@@ -2018,6 +2019,29 @@ export const TOY_PLAY_NEXT: Record<ToyPlayNextRoute, readonly ToyPlayNextItem[]>
       emoji: "🎭",
       title: "Charades Generator",
       tagline: "621 party words + countdown timer",
+      accent: "#ff2d78",
+    },
+  ],
+  "/jeopardy-game-maker": [
+    {
+      href: "/trivia-questions",
+      emoji: "🧠",
+      title: "Trivia Questions",
+      tagline: "250+ ready Q&As across 6 categories",
+      accent: "#00e5ff",
+    },
+    {
+      href: "/online-scoreboard",
+      emoji: "🔢",
+      title: "Online Scoreboard",
+      tagline: "Fullscreen 2–8 team flip scores & buzzer",
+      accent: "#ffe234",
+    },
+    {
+      href: "/countdown-timer",
+      emoji: "⏱️",
+      title: "Countdown Timer",
+      tagline: "Fullscreen classroom timer & buzzer",
       accent: "#ff2d78",
     },
   ],
