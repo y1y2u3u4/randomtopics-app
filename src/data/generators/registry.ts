@@ -1719,6 +1719,18 @@ export const RANDOM_GENERATORS: GeneratorLink[] = [
     label: { en: "Online Bingo Caller" },
     detail: { en: "Free 75-ball B-I-N-G-O, UK 90-ball & custom range caller with 3D cage, fullscreen flashboard, auto-call & winner check" },
   },
+  {
+    href: "/jeopardy-game-maker",
+    emoji: "🟦",
+    label: { en: "Jeopardy Game Maker" },
+    detail: { en: "Free 5×5 & 6×5 classroom quiz board with 4 presets, Daily Double wagers, 2–6 team scores, URL share & PNG card" },
+  },
+  {
+    href: "/word-of-the-year-generator",
+    emoji: "✨",
+    label: { en: "Word of the Year Generator" },
+    detail: { en: "Pick your 2027 word in 1 click or a 5-question quiz, download a card & compare with a friend" },
+  },
 ];
 
 export function generatorsFor(locale: "en" | "es", opts: { crossLinks?: boolean } = {}): { href: string; emoji: string; label: string; detail: string }[] {

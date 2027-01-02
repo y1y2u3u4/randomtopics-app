@@ -329,3 +329,4 @@ NEXT_STEPS["/round-robin-generator"] = { next: t("/bracket-maker", "Run a single
 NEXT_STEPS["/online-scoreboard"] = { next: t("/round-robin-generator", "Build a 2–32 team round robin schedule next", "🔄"), collection: t("/countdown-timer", "Run fullscreen & multi-timer countdown clocks", "⏱️") };
 NEXT_STEPS["/coat-of-arms-maker"] = { next: t("/fantasy-city-name-generator", "Name the city that flies this banner", "🏰"), collection: t("/last-name-generator", "Find a family name for the scroll", "📜") };
 NEXT_STEPS["/bingo-caller"] = { next: t("/bingo-card-generator", "Print up to 500 unique bingo cards free", "🎱"), collection: t("/online-scoreboard", "Track multi-round team scores fullscreen", "🔢") };
+NEXT_STEPS["/jeopardy-game-maker"] = { next: t("/trivia-questions", "Browse 250+ trivia Q&As for new clues", "🧠"), collection: t("/online-scoreboard", "Track multi-round team scores fullscreen", "🔢") };

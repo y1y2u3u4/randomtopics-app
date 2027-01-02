@@ -1711,6 +1711,44 @@ main:has([data-try-one-more]) [data-play-next] { display: none; }
   }
 }
 
+@keyframes jeopardyClueFlip {
+  0% {
+    transform: perspective(1000px) rotateX(-16deg) scale(0.94);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes jeopardyDdPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.jeopardy-clue-flip {
+  animation: jeopardyClueFlip 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.jeopardy-dd-pulse {
+  animation: jeopardyDdPulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jeopardy-clue-flip,
+  .jeopardy-dd-pulse {
+    animation: none;
+  }
+}
+
 #party-print { display: none; }
 @media print {
   body:has(> #party-print) > :not(#party-print),
